@@ -1,0 +1,30 @@
+project:
+  type: website
+
+website:
+  title: "Vincent Arel-Bundock"
+  navbar:
+    right:
+      - text: CV
+        href: files/arel-bundock_cv.pdf
+      - text: Research 
+        href: index.qmd#sec-research
+      - text: Code 
+        href: index.qmd#sec-code
+      - text: Data
+        href: index.qmd#sec-data
+      - text: Blog
+        href: blog.qmd
+      - text: Livre
+        href: acmq.qmd
+      - text: Fr
+        href: index_fr.qmd
+      - icon: github
+        href: https://github.com/vincentarelbundock
+format:
+  html:
+    theme: lux
+    css: styles.css
+
+
+

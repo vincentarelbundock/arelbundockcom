@@ -1,0 +1,11 @@
+---
+listing:
+  contents: posts
+  sort: "date desc"
+  type: table
+  fields: [image, date, title]
+  sort-ui: false
+  filter-ui: false
+page-layout: full
+title-block-banner: false
+---
