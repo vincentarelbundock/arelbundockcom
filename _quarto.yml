@@ -23,8 +23,9 @@ website:
         href: https://github.com/vincentarelbundock
 format:
   html:
-    theme: lux
-    css: styles.css
+    theme:
+      - lux
+      - custom.scss
 
 
 

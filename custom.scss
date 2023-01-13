@@ -1,5 +1,13 @@
 /*-- scss:defaults --*/
-$headings-font-weight: 700;
-$navbar-brand-font-size: 1.42rem;
-$navbar-brand-font-weight: 300;
-$link-hover-color: #a9a9a9;
+$navbar-bg: lightgrey;
+
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible&display=swap');
+$font-family-sans-serif: 'Atkinson Hyperlegible', sans-serif;
+
+
+
+/*-- scss:rules --*/
+h1, h2, h3, h4, h5, h6 {
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, .3);
+}
+
