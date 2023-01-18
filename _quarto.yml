@@ -1,6 +1,8 @@
 project:
   type: website
 
+site-url: http://arelbundock.com/
+
 website:
   title: "Vincent Arel-Bundock"
   navbar:

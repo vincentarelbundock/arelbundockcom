@@ -6,6 +6,9 @@ listing:
   fields: [image, date, title]
   sort-ui: false
   filter-ui: false
+  feed:
+    categories: [posts, r]
 page-layout: full
 title-block-banner: false
 ---
+
