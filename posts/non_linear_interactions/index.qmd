@@ -15,7 +15,7 @@ theme_set(theme_minimal())
 
 Political Scientists absolutely looove regression models with multiplicative interactions [@brambor2006;@Bra2004]. In "How Much Should we Trust Estimates from Multiplicative Interaction Models?" Hainmueller, Mummolo, and Xu (HMX) criticize the standard practice of entering these interactions linearly, and they propose two alternative strategies, using binning or kernel estimation [@hmx2019].
 
-These two approaches are pretty straightforward to implement, but the specifications can be a little finicky to code up. And while [the authors generously published an `R` package to implement their recommendations,](https://cran.r-project.org/web/packages/interflex/index.html) the objects produced by this package a little "non standard", which makes them hard to use with packages to draw regression tables, etc.
+These two approaches are pretty straightforward to implement, but the specifications can be a little finicky to code up. And while [the authors generously published an `R` package to implement their recommendations,](https://cran.r-project.org/web/packages/interflex/index.html) the objects produced by this package are a little "non standard", which makes them hard to use with packages to draw regression tables, etc.
 
 These are my reading notes on HMX, showing how to estimate and interpret the recommended interaction models with standard `R` commands and the `marginaleffects` package. Very similar code could be used in `Stata` using the `margins` command.
 
