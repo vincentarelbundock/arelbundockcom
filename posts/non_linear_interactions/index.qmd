@@ -154,7 +154,8 @@ That said, it seems useful to know that there are tons of off-the-shelf software
 First, estimate a GAM model with a smooth term of interaction between $X$ and $D$:
 
 ```{r}
-mod <- gam(Y ~ s(X, D), data = dat)
+dat$D <- factor(dat$D)
+mod <- gam(Y ~ s(X, by = D) + D, data = dat)
 ```
 
 Estimate the average marginal effects for different values of $X$ (the midpoints of the bins we used above):
