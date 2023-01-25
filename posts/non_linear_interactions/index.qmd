@@ -107,7 +107,7 @@ mid <- dat[, .(X = median(X), D = 0), by = "bin"]
 dat <- merge(dat, mid[, .(mid = X, bin)])
 ```
 
-Then, we estimate the model in the equation above using using `lm()` and lots of parentheses and interaction terms:
+Then, we estimate the model in the equation above using `lm()` and lots of parentheses and interaction terms:
 
 ```{r}
 lm(Y ~ (1 + D + I(X - mid) + D:I(X - mid)) : bin + bin,
