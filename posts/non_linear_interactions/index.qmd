@@ -6,11 +6,16 @@ date: 2023-01-24
 bibliography: references.bib
 ---
 
-```{r}
+```{r setup}
 #| include: false
+okabeito <- c('#E69F00', '#56B4E9', '#009E73', '#F0E442', '#0072B2', '#D55E00', '#CC79A7', '#999999', '#000000')
+options(ggplot2.discrete.fill = okabeito)
+options(ggplot2.discrete.colour = okabeito)
+# hrbrthemes::import_roboto_condensed()
 options(width = 120)
+library(hrbrthemes)
 library(ggplot2)
-theme_set(theme_minimal())
+ggplot2::theme_set(hrbrthemes::theme_ipsum_ps())
 ```
 
 Political Scientists absolutely looove regression models with multiplicative interactions [@brambor2006;@Bra2004]. In "How Much Should we Trust Estimates from Multiplicative Interaction Models?" Hainmueller, Mummolo, and Xu (HMX) criticize the standard practice of entering these interactions linearly, and they propose two alternative strategies, using binning or kernel estimation [@hmx2019].
@@ -68,14 +73,15 @@ The effect of $D$ on $Y$ depends on $X$, and the moderating effect of $X$ is non
 
 $$Y = \beta_0 + \beta_1 X + \beta_2 D + \beta_3 X\cdot D + \varepsilon$$
 
+
 Indeed, a simple plot (HMX call this a "Linear Interaction Diagnostic Plot") shows that the slope estimated by linear regression is essentially the same in the $D=0$ and $D=1$, even if the relationship is completely different:
 
 ```{r}
 #| message: false
 ggplot(dat, aes(X, Y)) +
     geom_point(alpha = .2) +
-    geom_smooth(se = FALSE, method = "lm", color = "darkgreen") +
-    geom_smooth(se = FALSE, color = "orange") +
+    geom_smooth(se = FALSE, method = "lm", color = "#E69F00") +
+    geom_smooth(se = FALSE, color = "#56B4E9") +
     facet_wrap(~ D)
 ```
 
