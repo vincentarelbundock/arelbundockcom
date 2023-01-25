@@ -33,7 +33,8 @@ Then, we load a few libraries and set a seed:
 #| message: false
 #| warning: false
 library(mgcv)
-library(tidyverse)
+library(ggplot2)
+library(data.table)
 library(marginaleffects)
 set.seed(1024)
 ```
@@ -52,13 +53,13 @@ We can simulate a dataset which conforms to this process as follows:
 #| message: false
 N <- 1e3
 FUN <- function(D, X) 2.5 - X^2 - 5 * D + 2 * D * X^2
-dat <- data.frame(
+
+dat <- data.table(
     X = runif(N, min = -3, max = 3),
     D = rbinom(N, size = 1, prob = .5),
-    z = rnorm(N, mean = 0, sd = 2)
-)
-dat$truth <- FUN(dat$D, dat$X)
-dat$Y <- dat$truth + dat$z
+    z = rnorm(N, mean = 0, sd = 2))[
+    , truth := FUN(D, X)           ][
+    , Y := truth + z               ]
 
 head(dat)
 ```
@@ -93,11 +94,11 @@ How would we do this in `R`? First, we create three bins on the moderator $X$, a
 ```{r}
 # create equal-sized bins 
 bin <- seq(0, 1, length.out = 4)
-dat$bin <- cut(dat$X, quantile(dat$X, prob = bin), include.lowest = TRUE)
+dat[, bin := cut(X, quantile(X, prob = bin), include.lowest = TRUE)]
 
 # midpoints of each bin
-mid <- dat |> group_by(bin) |> summarize(X = median(X), D = 0)
-dat <- left_join(dat, select(mid, bin, mid = X), by = "bin")
+mid <- dat[, .(X = median(X), D = 0), by = "bin"]
+dat <- merge(dat, mid[, .(mid = X, bin)])
 ```
 
 Then, we estimate the model in the equation above using using `lm()` and lots of parentheses and interaction terms:
