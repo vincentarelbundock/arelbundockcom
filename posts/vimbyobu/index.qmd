@@ -1,12 +1,8 @@
 ---
-title: Analyzing data in the terminal with vim and byobu
+title: "Analyzing data in the terminal with vim and byobu"
 author: "Vincent Arel-Bundock"
-date: 2021-09-05
+date: "2021-09-05"
 ---
-
-```{r, include=FALSE}
-knitr::opts_chunk$set(echo=TRUE, warning=TRUE)
-```
 
 This post describes how I conduct interactive data analysis from the terminal using `vim` and `byobu`. Check out this YouTube video to see the setup in action:
 

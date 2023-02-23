@@ -1,13 +1,9 @@
 ---
 title: "Making Sense of Sensitivity: Extending Omitted Variable Bias"
 author: "Vincent Arel-Bundock"
-date: 2021-01-22
+date: "2021-01-22"
 bibliography: bibliography.bib
 ---
-
-```{r, include=FALSE}
-knitr::opts_chunk$set(echo=TRUE)
-```
 
 @CinHaz2020 ask: How strong do omitted confounders have to be in order to change our coefficient estimate by q%? To answer this question, we start with a familiar setup, where we want to estimate the effect of treatment $D$ on outcome $Y$ in the presence of confounder $Z$. The true model is:
 

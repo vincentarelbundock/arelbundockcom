@@ -2,7 +2,7 @@
 title: Which `R` packages do scientists use? 
 subtitle: An analysis of 19,000 `R` scripts hosted by The Dataverse Project
 author: "Vincent Arel-Bundock"
-date: 2023-01-13
+date: "2023-01-13"
 ---
 
 

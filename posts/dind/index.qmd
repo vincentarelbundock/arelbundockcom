@@ -1,12 +1,8 @@
 ---
 title: "Event-study DiD with staggered treatment design"
 author: "Vincent Arel-Bundock"
-date: 2020-08-02
+date: "2020-08-02"
 ---
-
-```{r, include=FALSE}
-knitr::opts_chunk$set(echo=TRUE)
-```
 
 This is another post in my series of attempts to learn the `data.table` package for `R` and to get more comfortable with base `R` graphics. Today, I reimplement the data generating process and one of the models in this excellent blog post by Andrew Baker: [How to create relative time indicators.](https://andrewcbaker.netlify.app/2020/06/27/how-to-create-relative-time-indicators/) I also strongly recommend watching Andrew's talk on [Difference-in-Differences staggered treatment designs.](https://youtu.be/mCOzQxJuvZk)
 

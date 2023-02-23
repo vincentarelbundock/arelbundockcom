@@ -1,12 +1,8 @@
 ---
 title: "Nesting with data.table and tidyverse"
 author: "Vincent Arel-Bundock"
-date: 2020-08-17
+date: "2020-08-17"
 ---
-
-```{r, include=FALSE}
-knitr::opts_chunk$set(echo=TRUE, warning=TRUE)
-```
 
 The `nest`/`unnest` programming pattern can be a useful way to organize your data analyses in `R`. The idea is to store a series of objects (e.g., datasets, models, summaries) in a "list-column." A list-column is simply a column in your data frame where each entry is a list. Each of the lists in your list-column can itself contain any object you want, including other datasets or statistical model objects. The benefit of a list columns is that analysts can operate on them using standard tools such as `lapply` or `purrr::map`. 
 

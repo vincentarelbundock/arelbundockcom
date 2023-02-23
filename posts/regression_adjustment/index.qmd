@@ -1,13 +1,9 @@
 ---
 title: "Regression adjustment in experiments"
 author: "Vincent Arel-Bundock"
-date: 2021-02-07
+date: "2021-02-07"
 bibliography: bibliography.bib
 ---
-
-```{r setup, include=FALSE, eval=TRUE}
-knitr::opts_chunk$set(eval = TRUE, echo = TRUE)
-```
 
 The other day, [Jonathan Roth](https://twitter.com/jondr44/status/1357766518021345282) asked why the interacted regression adjustement strategy advocated by @Lin_2013 was not more popular in experimental settings. In that thread, [Lihua Lei](https://lihualei71.github.io/) pointed readers to an interesting new paper on the topic by @Negi_Wooldridge_2020. The present notebook has three objectives:
 

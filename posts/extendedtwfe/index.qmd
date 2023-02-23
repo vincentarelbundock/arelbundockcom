@@ -1,13 +1,9 @@
 ---
 title: "Staggered Difference-in-Differences with Two-Way Fixed Effects and Interactions"
-author: Vincent Arel-Bundock
-date: 09-30-2021
+author: "Vincent Arel-Bundock"
+date: "09-30-2021"
 bibliography: bibliography.bib
 ---
-
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE, warning = FALSE)
-```
 
 Recently, Wooldridge shared a working paper titled [Two-Way Fixed Effects, the Two-Way Mundlak Regression, and Difference-in-Differences Estimators.](https://www.researchgate.net/publication/353938385_Two-Way_Fixed_Effects_the_Two-Way_Mundlak_Regression_and_Difference-in-Differences_Estimators.) He also shared a video, slides, and code to accompany to paper [on his Twitter account.](https://twitter.com/jmwooldridge/status/1427472491367305219)
 

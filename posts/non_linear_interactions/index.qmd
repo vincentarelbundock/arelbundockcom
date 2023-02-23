@@ -1,8 +1,8 @@
 ---
 title: "Notes on Hainmueller, Mummolo & Xu: How Much Should we Trust Estimates from Multiplicative Interaction Models?"
-subtitle: Part of my ongoing quest to replicate everything I see using the `marginaleffects` package.
+subtitle: "Part of my ongoing quest to replicate everything I see using the `marginaleffects` package."
 author: Vincent Arel-Bundock
-date: 2023-01-24
+date: "2023-01-24"
 bibliography: references.bib
 ---
 

@@ -1,12 +1,8 @@
 ---
 title: "Rowwise operations with data.table"
 author: "Vincent Arel-Bundock"
-date: 2020-08-23
+date: "2020-08-23"
 ---
-
-```{r, include=FALSE}
-knitr::opts_chunk$set(echo=TRUE, warning=TRUE)
-```
 
 This notebook illustrates how one can apply a function to every *row* of a dataset using the `data.table` package. I begin with a trivial example, and continue with a slightly less trivial one.
 

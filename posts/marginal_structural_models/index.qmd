@@ -1,7 +1,7 @@
 ---
 title: "Marginal Structural Models: A Simulation With `R` and `data.table`"
 author: "Vincent Arel-Bundock"
-date: 2021-01-15
+date: "2021-01-15"
 bibliography: bibliography.bib
 ---
 

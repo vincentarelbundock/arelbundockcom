@@ -1,12 +1,9 @@
 ---
 title: "Distribution-Free Prediction Intervals with Conformal Inference using `R`"
 author: "Vincent Arel-Bundock"
-date: 2022-09-09
+date: "2022-09-09"
 ---
 
-```{r, include=FALSE}
-knitr::opts_chunk$set(echo=TRUE, warning=TRUE)
-```
 
 Warning: This notebook is *not* authoritative. I am very new to conformal inference, and this is just my attempt to work things out (in public).  Let me know if you spot mistakes.
 

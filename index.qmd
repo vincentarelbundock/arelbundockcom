@@ -20,9 +20,10 @@ See my [CV for a complete list of writings.](files/arel-bundock_cv.pdf)
 
 # Code {#sec-code}
 
-* <a href="http://github.com/vincentarelbundock/countrycode">countrycode</a>: R package to convert country codes and country names.
+* <a href="https://vincentarelbundock.github.io/marginaleffects/">marginaleffects</a>: R package to compute and plot predictions, slopes, marginal means, and comparisons (contrasts, risk ratios, odds ratios, etc.) for over 70 classes of statistical models in R. Conduct linear and non-linear hypothesis tests, as well as equivalence tests using the delta method.
+* <a href="https://vincentarelbundock.github.io/modelsummary">modelsummary</a>:   Beautiful, customizable, publication-ready model summaries in R.
+* <a href="http://vincentarelbundock.github.io/countrycode">countrycode</a>: R package to convert country codes and country names.
 * <a href="http://github.com/vincentarelbundock/WDI">WDI</a>: R package to search and download thousands of panel data series from the World Bank&#x27;s World Development Indicators.
-* <a href="http://github.com/vincentarelbundock/modelsummary">modelsummary</a>: Beautiful, customizable, publication-ready model summaries in R.
 * <a href="https://github.com/vincentarelbundock/regrets">regrets</a>: R package to print facts and pictures of egrets (h/t Jane Sumner)
 * <a href="https://github.com/vincentarelbundock/violets">violets</a>: Violets are BLUE. OLS is too. An R package which re-estimates fancy statistical models using simple OLS. (h/t Alton BH Worthington)
 

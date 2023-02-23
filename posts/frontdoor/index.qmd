@@ -1,17 +1,9 @@
 ---
 title: "Frontdoor adjustment for causal inference: A primer with examples in `R`"
 author: "Vincent Arel-Bundock"
-date: 2021-01-24
-output:
-  distill::distill_article:
-    self_contained: false
-    highlight: tango
+date: "2021-01-24"
 bibliography: bibliography.bib
 ---
-
-```{r include=FALSE}
-knitr::opts_chunk$set(echo=TRUE)
-```
 
 This notebook has 3 objectives:
 
