@@ -1,10 +1,9 @@
 project:
   type: website
 
-site-url: http://arelbundock.com/
-
 website:
   title: "Vincent Arel-Bundock"
+  site-url: http://arelbundock.com
   navbar:
     right:
       - text: CV
