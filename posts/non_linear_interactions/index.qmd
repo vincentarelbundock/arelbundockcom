@@ -164,16 +164,16 @@ Estimate the average marginal effects for different values of $X$ (the midpoints
 avg_slopes(mod, by = "mid", variables = "D")
 ```
 
-Use the `plot_cap()` function to plot the predictions of our GAM model against the true data generating process. Note that GAM (colors) predictions match the true curves (black dots) very closely:
+Use the `plot_predictions()` function to plot the predictions of our GAM model against the true data generating process. Note that GAM (colors) predictions match the true curves (black dots) very closely:
 
 ```{r}
 #| warning: false
-plot_cap(mod, condition = c("X", "D")) +
+plot_predictions(mod, condition = c("X", "D")) +
     geom_line(data = dat, aes(x = X, y = truth, group = D), linetype = 3)
 ```
 
 We can also use the `plot_cme()` function to plot the marginal effects ($\partial Y / \partial D$) at different values of $X$:
 
 ```{r}
-plot_cme(mod, effect = "D", condition = "X")
+plot_slopes(mod, variables = "D", condition = "X")
 ```
