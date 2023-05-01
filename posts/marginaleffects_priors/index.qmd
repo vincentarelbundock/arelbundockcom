@@ -5,11 +5,11 @@ date: "2023-05-01"
 bibliography: reference.bib
 ---
 
-In their *Bayesian Workflow* paper, @gelman2020bayesian advocate for the use of prior predictive checks. The idea is to conduct simulations from the model, without using the data, in order to refine the model before fitting to data. For example, we could use draw parameter values from the priors, and use the model to simulate values of the outcome, and then determine if those simulated outcomes make sense substantively. This allows us to iterate on the model without looking at the data multiple times.
+Bayesians often advocate for the use of prior predictive checks [@gelman2020bayesian]. The idea is to simulate from the model, without using the data, in order to refine the model before fitting. For example, we could draw parameter values from the priors, and use the model to simulate values of the outcome. Then, could inspect those to determine if the simulated outcomes (and thus the priors) make sense substantively. Prior predictive checks allow us to iterate on the model without looking at the data multiple times.
 
-One challenge with prior predictive checks lies with interpretation: When the parameters of a model are hard to interpret, the analyst will often need to transform them to see if the priors are an appropriate representation of available information.
+One major challenge lies in interpretation: When the parameters of a model are hard to interpret, the analyst will often need to transform before they can assess if the generated quantities make sense, and if the priors are an appropriate representation of available information.
 
-Below, I show how to use the `marginaleffects` and `brms` packages for `R` to facilitate this process. The benefit of the approach shown below is that it allows us to conduct prior predictive checks *on the actual quantities of interest.* For example, if the ultimate quantity that we want to estimate is a contrast or an Average Treatment Effect, then we can use `marginaleffects` to simulate the specific quantity of interest using just the priors and the model.
+In this post I show how to use the `marginaleffects` and `brms` packages for `R` to facilitate this process. The benefit of the approach described below is that it allows us to conduct prior predictive checks *on the actual quantities of interest.* For example, if the ultimate quantity that we want to estimate is a contrast or an Average Treatment Effect, then we can use `marginaleffects` to simulate the specific quantity of interest using just the priors and the model.
 
 In this example, we create two model objects with `brms`. In one of them, we set `sample_prior="only"` to indicate that we do not want to use the dataset at all, and that we only want to use the priors and model for simulation:
 
