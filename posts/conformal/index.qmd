@@ -315,6 +315,7 @@ The code below is an attempt to apply the procedure and check the bounds suggest
 In a very simple simulation the coverage seems fine, but I make no guarantees that the code works as intended. Please let me know if you spot mistakes.
 
 ```{r}
+#| warning: false
 set.seed(1024)
 
 conformal <- function(model, newdata, alpha = 0.05) {
