@@ -22,6 +22,8 @@ website:
         href: index_fr.qmd
       - icon: github
         href: https://github.com/vincentarelbundock
+      - icon: envelope
+        href: mailto:vincent.arel-bundock@umontreal.ca
 format:
   html:
     theme:
