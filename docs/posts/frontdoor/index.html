@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.4.151">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Vincent Arel-Bundock">
+<meta name="dcterms.date" content="2021-01-24">
+
+<title>Vincent Arel-Bundock - Frontdoor adjustment for causal inference: A primer with examples in R</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 20,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+</head>
+
+<body class="nav-fixed fullcontent">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-dark ">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Vincent Arel-Bundock</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../files/arel-bundock_cv.pdf" rel="" target="">
+ <span class="menu-text">CV</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#sec-research" rel="" target="">
+ <span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#sec-code" rel="" target="">
+ <span class="menu-text">Code</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#sec-data" rel="" target="">
+ <span class="menu-text">Data</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../blog.html" rel="" target="">
+ <span class="menu-text">Blog</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../acmq.html" rel="" target="">
+ <span class="menu-text">Livre</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index_fr.html" rel="" target="">
+ <span class="menu-text">Fr</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/vincentarelbundock" rel="" target=""><i class="bi bi-github" role="img">
+</i> 
+ <span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="mailto:vincent.arel-bundock@umontreal.ca" rel="" target=""><i class="bi bi-envelope" role="img">
+</i> 
+ <span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+          <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Frontdoor adjustment for causal inference: A primer with examples in <code>R</code></h1>
+                      </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>Vincent Arel-Bundock </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">January 24, 2021</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+<p>This notebook has 3 objectives:</p>
+<ol type="1">
+<li>Offer some intuition about the “frontdoor” criterion and adjustment formula for causal inference.</li>
+<li>Show how to derive the frontdoor both algebraically and algorithmically using the <code>dosearch</code> package for <code>R</code>.</li>
+<li>Show how to apply the frontdoor adjustment formula in simulated data.</li>
+</ol>
+<p>I assume that you know what a DAG and a backdoor path are.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> The data I will consider follows this data generating process, with a cause <span class="math inline">\(X\)</span>, a mediator <span class="math inline">\(Z\)</span>, an outcome <span class="math inline">\(Y\)</span>, and an unobserved confounder <span class="math inline">\(U\)</span>:</p>
+<div class="cell" data-layout-align="center" data-fig.asp="0.7">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="citation" data-cites="Pea2009">Pearl (<a href="#ref-Pea2009" role="doc-biblioref">2009</a>)</span> uses the <span class="math inline">\(do()\)</span> operator to represent variables on which we intervene or that we manipulate.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> For instance, the expression <span class="math inline">\(P(Y|do(X=x))\)</span> represents the distribution of the <span class="math inline">\(Y\)</span> when we manipulate the treatment variable <span class="math inline">\(X\)</span> to give it a specific value <span class="math inline">\(x\)</span>.</p>
+<p>Our goal is to estimate <span class="math inline">\(P(Y|do(X))\)</span>. Unfortunately, this relationship between <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> is confounded by the unobserved variable <span class="math inline">\(U\)</span>, via this backdoor path: <span class="math inline">\(X \leftarrow U \rightarrow Y\)</span>. Therefore, we cannot estimate the causal quantity of interest directly.</p>
+<p>Instead, we will estimate the effect of <span class="math inline">\(X\)</span> on <span class="math inline">\(Y\)</span> <em>indirectly</em> via frontdoor adjustment. The key intuition behind this approach is this:</p>
+<blockquote class="blockquote">
+<p>In a causal chain with three nodes <span class="math inline">\(X\rightarrow Z\rightarrow Y\)</span>, we can estimate the effect of <span class="math inline">\(X\)</span> on <span class="math inline">\(Y\)</span> indirectly by combining two distinct quantities: (1) an estimate of the effect of <span class="math inline">\(X\)</span> on <span class="math inline">\(Z\)</span>, and (2) an estimate of the effect of <span class="math inline">\(Z\)</span> on <span class="math inline">\(Y\)</span>.</p>
+</blockquote>
+<p>Roughly speaking, frontdoor adjustment thus proceeds in 3 steps:</p>
+<ol type="1">
+<li>Estimate <span class="math inline">\(P(Z|do(X))\)</span></li>
+<li>Estimate <span class="math inline">\(P(Y|do(Z),X)\)</span></li>
+<li>Combine the two</li>
+</ol>
+<p>To illustrate these steps, I will use a simulated dataset that conforms to the DAG above, and where the true effect of <span class="math inline">\(X\)</span> on <span class="math inline">\(Y\)</span> is equal to 0.25:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(data.table)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">731460</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>N <span class="ot">=</span> <span class="fl">1e5</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>U <span class="ot">=</span> <span class="fu">rbinom</span>(N, <span class="dv">1</span>, <span class="at">prob =</span> .<span class="dv">2</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>X <span class="ot">=</span> <span class="fu">rbinom</span>(N, <span class="dv">1</span>, <span class="at">prob =</span> .<span class="dv">1</span> <span class="sc">+</span> U <span class="sc">*</span> .<span class="dv">6</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>Z <span class="ot">=</span> <span class="fu">rbinom</span>(N, <span class="dv">1</span>, <span class="at">prob =</span> .<span class="dv">3</span> <span class="sc">+</span> X <span class="sc">*</span> .<span class="dv">5</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>Y <span class="ot">=</span> <span class="fu">rbinom</span>(N, <span class="dv">1</span>, <span class="at">prob =</span> .<span class="dv">1</span> <span class="sc">+</span> U <span class="sc">*</span> .<span class="dv">3</span> <span class="sc">+</span> Z <span class="sc">*</span> .<span class="dv">5</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">=</span> <span class="fu">data.table</span>(X, Z, Y)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>In the simplest case, we can estimate the effect of <span class="math inline">\(X\)</span> on <span class="math inline">\(Y\)</span> by multiplying two linear regression coefficients.</p>
+<p>Frist we estimate the effect of <span class="math inline">\(Z\)</span> on <span class="math inline">\(X\)</span>. Since there is no open backdoor, we do not need to control for other variables:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>step1 <span class="ot">=</span> <span class="fu">lm</span>(Z <span class="sc">~</span> X, dat)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Then, we estimate the effect of <span class="math inline">\(Z\)</span> on <span class="math inline">\(Y\)</span>, controlling for <span class="math inline">\(X\)</span> to close the backdoor:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>step2 <span class="ot">=</span> <span class="fu">lm</span>(Y <span class="sc">~</span> Z <span class="sc">+</span> X, dat)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Finally, we combine the two estimates by multiplication:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(step1)[<span class="st">"X"</span>] <span class="sc">*</span> <span class="fu">coef</span>(step2)[<span class="st">"Z"</span>] </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        X 
+0.2496002 </code></pre>
+</div>
+</div>
+<p>Why did this produce the correct result (0.25)? To answer this question, we can use do-calculus to derive a frontdoor adjustment formula, or we can use an <code>R</code> package called <code>dosearch</code> to derive the formula automatically. The algorithmic approach is very useful in more complicated cases, but the algebraic approach helps us understand the assumptions that underlie the method.</p>
+<section id="algebraic-frontdoor" class="level1">
+<h1>Algebraic frontdoor</h1>
+<p>I borrow notation from <a href="https://stats.stackexchange.com/questions/312992/causal-effect-by-back-door-and-front-door-adjustments">a nice Cross Validated answer</a>, and make the following assumptions:</p>
+<ol type="1">
+<li><em>Full mediation:</em> there is no directed path from <span class="math inline">\(X\)</span> to <span class="math inline">\(Y\)</span>, except through <span class="math inline">\(Z\)</span>.</li>
+<li><em>Unconfoundedness 1:</em> There is no open backdoor from <span class="math inline">\(X\)</span> to <span class="math inline">\(Z\)</span>.</li>
+<li><em>Unconfoundedness 2:</em> All backdoors from Z to Y are blocked by X.</li>
+</ol>
+<p>The estimation proceeds in three steps.</p>
+<p><em>Step 1:</em> Under assumption 2, the relationship between <span class="math inline">\(X\)</span> and <span class="math inline">\(Z\)</span> <em>is not</em> confounded (see DAG at the top). As a result, we have:</p>
+<p><span class="math display">\[
+P(Z|do(X)) = P(Z|X)
+\]</span></p>
+<p><em>Step 2:</em> In contrast, the relationship between <span class="math inline">\(Z\)</span> and <span class="math inline">\(Y\)</span> is confounded. Thankfully, adjusting for <span class="math inline">\(X\)</span> suffices to estimate the effect of <span class="math inline">\(Z\)</span> on <span class="math inline">\(Y\)</span>, because it blocks the backdoor path. As a result, we can use the backdoor adjustment formula<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> to get:</p>
+<p><span class="math display">\[
+P(Y|do(Z)) = \sum_{X}P(Y|X, Z) P(X)
+\]</span></p>
+<p><em>Step 3:</em> Back out the effect of <span class="math inline">\(X\)</span> on <span class="math inline">\(Y\)</span> by combining what we obtained above:</p>
+<p><span class="math display">\[
+\begin{aligned}
+P(Y|do(X))  &amp;= \sum_{Z} P(Y|Z, do(X))P(Z|do(X)) &amp;&amp; \mbox{(1)}\\
+            &amp;= \sum_{Z} P(Y|do(Z))P(Z|do(X))    &amp;&amp; \mbox{(2)}\\
+            &amp;= \sum_{Z} P(Y|do(Z))P(Z|X)        &amp;&amp; \mbox{(3)}\\
+            &amp;= \sum_{Z} \sum_{X}P(Y|X, Z) P(X)P(Z|X) &amp;&amp; \mbox{(4)}\\
+            &amp;= \sum_{Z}P(Z|X) \sum_{X}P(Y|X, Z) P(X) &amp;&amp; \mbox{(5)}
+\end{aligned}
+\]</span></p>
+<p>Equation (1) conditions on Z and sums over its values. Equation (2) is allowed because the effect of <span class="math inline">\(X\)</span> is entirely mediated by <span class="math inline">\(Z\)</span>, and because <span class="math inline">\(X\)</span> blocks the backdoor path from <span class="math inline">\(Z\)</span> to <span class="math inline">\(Y\)</span>. Intuitively, if we manipulate <span class="math inline">\(Z\)</span>, it no longer matters what happened to <span class="math inline">\(X\)</span>. Equation (3) is allowed because the relationship between <span class="math inline">\(X\)</span> and <span class="math inline">\(Z\)</span> is unconfounded. Equation (4) applies the backdoor adjustment formula to estimate the effect of <span class="math inline">\(Z\)</span> on <span class="math inline">\(Y\)</span> by conditioning on <span class="math inline">\(X\)</span>.</p>
+<p>Equation (5) is the frontdoor adjustment formula. The left part is the effect of <span class="math inline">\(X\)</span> on <span class="math inline">\(Z\)</span>. The right part is the effect of <span class="math inline">\(Z\)</span> on <span class="math inline">\(Y\)</span>.</p>
+</section>
+<section id="algorithmic-frontdoor-r-dosearch" class="level1">
+<h1>Algorithmic frontdoor: <code>R</code> &amp; <code>dosearch</code></h1>
+<p>The <code>dosearch</code> package for <code>R</code> includes an algorithm that can automatically apply the rules of do-calculus to convert DAGs to adjustment formulas. Instead of manipulating equations ourselves like we did above, we can simply call the <code>dosearch</code> function to obtain the frontdoor adjustment formula automatically:</p>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">'dosearch'</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>data1 <span class="ot">=</span> <span class="st">"P(X, Y, Z)"</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>query1 <span class="ot">=</span> <span class="st">"P(Y | do(X))"</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>graph1 <span class="ot">=</span> <span class="st">"</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="st">U -&gt; X</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="st">U -&gt; Y</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="st">X -&gt; Z</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="st">Z -&gt; Y</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="st">"</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="co"># compute</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>frontdoor <span class="ot">=</span> <span class="fu">dosearch</span>(data1, query1, graph1)</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a><span class="co"># convert to Rmarkdown equation</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">paste</span>(<span class="st">"$$"</span>, frontdoor<span class="sc">$</span>formula, <span class="st">"$$"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><span class="math display">\[ \sum_{Z}\left(p(Z|X)\sum_{X}\left(p(X)p(Y|X,Z)\right)\right) \]</span></p>
+<p>Which is equivalent to the formula we obtained above.</p>
+</section>
+<section id="example-frontdoor-simulation" class="level1">
+<h1>Example: Frontdoor simulation</h1>
+<p>With the frontdoor adjustment formula in hand, we can finally estimate the causal effect of <span class="math inline">\(X\)</span> in our simulated data. We will work with this version fo the formula:</p>
+<p><span class="math display">\[
+P(Y|do(X)) = \sum_{Z}P(Z|X) \sum_{X}P(Y|X, Z) P(X)
+\]</span></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>dat[, <span class="st">`</span><span class="at">P(X)</span><span class="st">`</span>     <span class="sc">:</span><span class="er">=</span> <span class="fu">fifelse</span>(X <span class="sc">==</span> <span class="dv">1</span>, <span class="fu">mean</span>(X), <span class="dv">1</span> <span class="sc">-</span> <span class="fu">mean</span>(X)) ][</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    , <span class="st">`</span><span class="at">P(Z|X)</span><span class="st">`</span>   <span class="sc">:</span><span class="er">=</span> <span class="fu">mean</span>(Z), by <span class="ot">=</span> X                       ][</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    , <span class="st">`</span><span class="at">P(Y|Z,X)</span><span class="st">`</span> <span class="sc">:</span><span class="er">=</span> <span class="fu">mean</span>(Y), by <span class="ot">=</span> .(Z, X)                 ][</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    , <span class="st">`</span><span class="at">P(Z|X)</span><span class="st">`</span>   <span class="sc">:</span><span class="er">=</span> <span class="fu">mean</span>(Z), by <span class="ot">=</span> X                       ][</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    , Y <span class="sc">:</span><span class="er">=</span> <span class="cn">NULL</span>                                           ]</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">=</span> <span class="fu">unique</span>(dat)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>dat[, <span class="st">`</span><span class="at">P(Y|do(Z))</span><span class="st">`</span> <span class="sc">:</span><span class="er">=</span> <span class="fu">sum</span>(<span class="st">`</span><span class="at">P(Y|Z,X)</span><span class="st">`</span> <span class="sc">*</span> <span class="st">`</span><span class="at">P(X)</span><span class="st">`</span>), by <span class="ot">=</span> Z]</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="st">`</span><span class="at">P(Y|do(X=0))</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">with</span>(dat[X <span class="sc">==</span> <span class="dv">0</span>], </span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">P(Z|X)</span><span class="st">`</span>           [Z <span class="sc">==</span> <span class="dv">1</span>] <span class="sc">*</span> </span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">P(Y|do(Z))</span><span class="st">`</span>       [Z <span class="sc">==</span> <span class="dv">1</span>] <span class="sc">+</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  (<span class="dv">1</span> <span class="sc">-</span> <span class="st">`</span><span class="at">P(Z|X)</span><span class="st">`</span>)     [Z <span class="sc">==</span> <span class="dv">0</span>] <span class="sc">*</span> </span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">P(Y|do(Z))</span><span class="st">`</span>       [Z <span class="sc">==</span> <span class="dv">0</span>]</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="st">`</span><span class="at">P(Y|do(X=1))</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">with</span>(dat[X <span class="sc">==</span> <span class="dv">1</span>], {</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">P(Z|X)</span><span class="st">`</span>           [Z <span class="sc">==</span> <span class="dv">1</span>] <span class="sc">*</span> </span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">P(Y|do(Z))</span><span class="st">`</span>       [Z <span class="sc">==</span> <span class="dv">1</span>] <span class="sc">+</span></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  (<span class="dv">1</span> <span class="sc">-</span> <span class="st">`</span><span class="at">P(Z|X)</span><span class="st">`</span>)     [Z <span class="sc">==</span> <span class="dv">0</span>] <span class="sc">*</span> </span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">P(Y|do(Z))</span><span class="st">`</span>       [Z <span class="sc">==</span> <span class="dv">0</span>]</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a><span class="st">`</span><span class="at">P(Y|do(X=1))</span><span class="st">`</span> <span class="sc">-</span> <span class="st">`</span><span class="at">P(Y|do(X=0))</span><span class="st">`</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.249766</code></pre>
+</div>
+</div>
+<p>As shown above, we can get essentially the same result using regression and multiplication:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(Y <span class="sc">~</span> Z <span class="sc">+</span> X))[<span class="st">"Z"</span>] <span class="sc">*</span> <span class="fu">coef</span>(<span class="fu">lm</span>(Z <span class="sc">~</span> X))[<span class="st">"X"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        Z 
+0.2496002 </code></pre>
+</div>
+</div>
+<p>Or by estimating an impossible model (remember that <span class="math inline">\(U\)</span> is unobservable):</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(Y <span class="sc">~</span> X <span class="sc">+</span> U))[<span class="st">"X"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        X 
+0.2549541 </code></pre>
+</div>
+</div>
+
+
+
+</section>
+<aside id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Les lecteurs francophones peuvent se référer au chapitre 6 de mon livre “Analyse Causale et Méthodes Quantitatives”, disponible gratuitement en PDF: https://www.pum.umontreal.ca/catalogue/analyse_causale_et_methodes_quantitatives<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>The manipulation could be hypothetical or counterfactual.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>See <span class="citation" data-cites="Pea2009">Pearl (<a href="#ref-Pea2009" role="doc-biblioref">2009</a>)</span> for a detailed treatment of backdoor adjustment, and <span class="citation" data-cites="Pea2016">Pearl, Glymour, and Jewell (<a href="#ref-Pea2016" role="doc-biblioref">2016</a>)</span> for an accessible primer.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Pea2009" class="csl-entry" role="listitem">
+Pearl, Judea. 2009. <em>Causality</em>. Cambridge university press.
+</div>
+<div id="ref-Pea2016" class="csl-entry" role="listitem">
+Pearl, Judea, Madelyn Glymour, and Nicholas P Jewell. 2016. <em>Causal Inference in Statistics: A Primer</em>. John Wiley &amp; Sons.
+</div>
+</div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    if (id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        for (let i = 0; i < 2; i++) {
+          container.appendChild(note.children[i].cloneNode(true));
+        }
+        return container.innerHTML
+      } else {
+        return note.innerHTML;
+      }
+    } else {
+      return note.innerHTML;
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      try { hash = new URL(url).hash; } catch {}
+      const id = hash.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note !== null) {
+        try {
+          const html = processXRef(id, note);
+          instance.setContent(html);
+        } finally {
+          instance.enable();
+          instance.show();
+        }
+      } else {
+        // See if we can fetch this
+        fetch(url.split('#')[0])
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.getElementById(id);
+          if (note !== null) {
+            const html = processXRef(id, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

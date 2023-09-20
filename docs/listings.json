@@ -1,0 +1,26 @@
+[
+  {
+    "listing": "/blog.html",
+    "items": [
+      "/posts/acmq_en_06_dag/index.html",
+      "/posts/marginaleffects_priors/index.html",
+      "/posts/distribution_regression/index.html",
+      "/posts/non_linear_interactions/index.html",
+      "/posts/dataverse_r/index.html",
+      "/posts/conformal/index.html",
+      "/posts/extendedtwfe/index.html",
+      "/posts/vimbyobu/index.html",
+      "/posts/panel_heterogeneous_effects/index.html",
+      "/posts/regression_adjustment/index.html",
+      "/posts/declare_design/index.html",
+      "/posts/frontdoor/index.html",
+      "/posts/robustness_values/index.html",
+      "/posts/marginal_structural_models/index.html",
+      "/posts/dunning_kruger/index.html",
+      "/posts/datatable_rowwise/index.html",
+      "/posts/datatable_nesting/index.html",
+      "/posts/dind/index.html",
+      "/posts/rethinking2/index.html"
+    ]
+  }
+]

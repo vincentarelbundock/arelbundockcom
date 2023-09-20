@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.4.151">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Vincent Arel-Bundock">
+<meta name="dcterms.date" content="2023-01-13">
+
+<title>Vincent Arel-Bundock - Which R packages do scientists use?</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 20,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="../../site_libs/htmlwidgets-1.6.2/htmlwidgets.js"></script>
+<link href="../../site_libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
+<script src="../../site_libs/datatables-binding-0.27/datatables.js"></script>
+<script src="../../site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<link href="../../site_libs/dt-core-1.12.1/css/jquery.dataTables.min.css" rel="stylesheet">
+<link href="../../site_libs/dt-core-1.12.1/css/jquery.dataTables.extra.css" rel="stylesheet">
+<script src="../../site_libs/dt-core-1.12.1/js/jquery.dataTables.min.js"></script>
+<link href="../../site_libs/crosstalk-1.2.0/css/crosstalk.min.css" rel="stylesheet">
+<script src="../../site_libs/crosstalk-1.2.0/js/crosstalk.min.js"></script>
+
+
+</head>
+
+<body class="nav-fixed fullcontent">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-dark ">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Vincent Arel-Bundock</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../files/arel-bundock_cv.pdf" rel="" target="">
+ <span class="menu-text">CV</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#sec-research" rel="" target="">
+ <span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#sec-code" rel="" target="">
+ <span class="menu-text">Code</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#sec-data" rel="" target="">
+ <span class="menu-text">Data</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../blog.html" rel="" target="">
+ <span class="menu-text">Blog</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../acmq.html" rel="" target="">
+ <span class="menu-text">Livre</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index_fr.html" rel="" target="">
+ <span class="menu-text">Fr</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/vincentarelbundock" rel="" target=""><i class="bi bi-github" role="img">
+</i> 
+ <span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="mailto:vincent.arel-bundock@umontreal.ca" rel="" target=""><i class="bi bi-envelope" role="img">
+</i> 
+ <span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+          <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Which <code>R</code> packages do scientists use?</h1>
+            <p class="subtitle lead">An analysis of 19,000 <code>R</code> scripts hosted by The Dataverse Project</p>
+                      </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>Vincent Arel-Bundock </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">January 13, 2023</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+<p>I downloaded 1.9162^{4} <code>R</code> scripts from 4539 projects hosted by the <a href="https://dataverse.org/">The Dataverse Project.</a> This notebook reports usage statistics for <code>R</code> packages in this large sample of real-life scientific applications.</p>
+<p>To download data from Dataverse, I adapted a script from Trisovic et al.&nbsp;(2022) and wrote original Python code. Then, I used the <a href="https://rstudio.github.io/renv/reference/dependencies.html"><code>renv::dependencies()</code> function</a> from the <code>renv</code> package for <code>R</code> (Ushey, 2022) to extract the names of <code>R</code> packages used in each script.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>WARNING: This was a very quick job and I did very little quality control on the data. Please take all this with a grain of salt.</p>
+<blockquote class="blockquote">
+<p>Trisovic, A., Lau, M.K., Pasquier, T. et al.&nbsp;A large-scale study on research code quality and execution. Sci Data 9, 60 (2022). https://doi.org/10.1038/s41597-022-01143-6</p>
+</blockquote>
+<blockquote class="blockquote">
+<p>Ushey K (2022). <em>renv: Project Environments</em>. R package version 0.16.0, <a href="https://rstudio.github.io/renv/" class="uri">https://rstudio.github.io/renv/</a>.</p>
+</blockquote>
+<section id="number-of-projects-and-packages-over-time" class="level1">
+<h1>Number of projects and packages over time</h1>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">=</span> dat[date <span class="sc">&gt;</span> <span class="fu">anytime</span>(<span class="st">"2013-12-31 UTC"</span>)]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in check_tzones(e1, e2): 'tzone' attributes are inconsistent</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>dat[, month <span class="sc">:</span><span class="er">=</span> <span class="fu">anytime</span>(<span class="fu">format</span>(date, <span class="st">"%Y-%m-15"</span>))]</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>projects <span class="ot">=</span> dat[, .(<span class="at">N =</span> <span class="fu">length</span>(<span class="fu">unique</span>(dataset_id))), by <span class="ot">=</span> <span class="st">"month"</span>]</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>packages <span class="ot">=</span> dat[, .N, by <span class="ot">=</span> <span class="st">"month"</span>]</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">=</span> <span class="fu">ggplot</span>(projects, <span class="fu">aes</span>(month, N)) <span class="sc">+</span> </span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">""</span>, <span class="at">y =</span> <span class="st">""</span>, <span class="at">title =</span> <span class="st">"Projects"</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">=</span> <span class="fu">ggplot</span>(packages, <span class="fu">aes</span>(month, N)) <span class="sc">+</span> </span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">""</span>, <span class="at">y =</span> <span class="st">""</span>, <span class="at">title =</span> <span class="st">"Packages"</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>p1 <span class="sc">+</span> p2</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption class="figure-caption">Number of projects uploaded to Dataverse and number of packages used in those projects, by month.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="usage-statistics-for-r-packages-loaded-at-least-twice" class="level1">
+<h1>Usage statistics for <code>R</code> packages loaded at least twice</h1>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># count only one use per project</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>dat_count <span class="ot">=</span> dat[, .(<span class="at">date =</span> <span class="fu">min</span>(date)), by <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"dataset_id"</span>, <span class="st">"Package"</span>)]</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>dat_count <span class="ot">=</span> dat_count[, .(<span class="st">`</span><span class="at">Number of times loaded</span><span class="st">`</span> <span class="ot">=</span> .N), by <span class="ot">=</span> <span class="st">"Package"</span>]</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>dat_count <span class="ot">=</span> dat_count[<span class="fu">order</span>(<span class="sc">-</span><span class="st">`</span><span class="at">Number of times loaded</span><span class="st">`</span>)]</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>dat_count <span class="ot">=</span> dat_count[<span class="st">`</span><span class="at">Number of times loaded</span><span class="st">`</span> <span class="sc">&gt;</span> <span class="dv">1</span>]</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>DT<span class="sc">::</span><span class="fu">datatable</span>(dat_count, <span class="at">options =</span> <span class="fu">list</span>(<span class="at">pageLength =</span> <span class="dv">50</span>), <span class="at">rownames =</span> <span class="cn">FALSE</span>, <span class="at">width =</span> <span class="dv">300</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div id="htmlwidget-271fb3a992f59ea09f1e" style="width:300px;height:auto;" class="datatables html-widget "></div>
+<script type="application/json" data-for="htmlwidget-271fb3a992f59ea09f1e">{"x":{"filter":"none","vertical":false,"data":[["ggplot2","dplyr","foreign","stargazer","tidyverse","xtable","plyr","gridExtra","lmtest","MASS","scales","car","sandwich","reshape2","stringr","haven","data.table","readstata13","tidyr","grid","lme4","Hmisc","texreg","readxl","psych","lubridate","ggpubr","broom","RColorBrewer","arm","plm","readr","lfe","ggthemes","estimatr","cowplot","rgdal","ggrepel","lattice","multiwayvcov","devtools","survey","parallel","AER","maptools","Zelig","magrittr","zoo","reshape","countrycode","margins","sjPlot","survival","knitr","sf","sp","rio","effects","quanteda","stats","nnet","maps","pscl","pacman","igraph","interplot","dotwhisker","boot","rgeos","Matching","extrafont","Amelia","forcats","tm","purrr","mediation","here","foreach","raster","viridis","kableExtra","coefplot","mvtnorm","xlsx","mgcv","MatchIt","stm","doParallel","patchwork","rstudioapi","tibble","Matrix","gtools","coda","ggeffects","stringi","plotrix","corrplot","ggmap","jtools","rms","rdrobust","caret","openxlsx","spdep","gdata","rstan","MCMCpack","mice","memisc","GGally","ggridges","gplots","doBy","janitor","sjmisc","tidytext","apsrtable","randomForest","DataCombine","interflex","modelsummary","glmnet","weights","cjoint","rdd","Rmisc","cregg","matrixStats","lavaan","pastecs","miceadds","fastDummies","ordinal","rjags","wordcloud","hrbrthemes","fixest","sjlabelled","gtable","multcomp","geosphere","clusterSEs","splines","RCurl","ggstance","RItools","cem","ebal","factoextra","base","Rcpp","Cairo","rworldmap","lmerTest","ltm","gmodels","sna","nlme","topicmodels","ri","e1071","pROC","DescTools","emmeans","glue","clubSandwich","SnowballC","latticeExtra","dummies","tmap","mapproj","cobalt","classInt","rgenoud","fields","aod","doMC","list","network","metafor","readtext","labelled","tseries","mapdata","wesanderson","tools","plotly","ZeligChoice","grDevices","statnet","ROCR","cshapes","descr","mlogit","systemfit","interactions","writexl","utils","mfx","FactoMineR","questionr","QCA","colorspace","CBPS","panelView","rlang","XML","directlabels","pwr","rstanarm","rvest","irr","rmarkdown","msm","spatstat","forecast","abind","simcf","optimx","jsonlite","sensemakr","randomizr","SetMethods","survminer","showtext","huxtable","naniar","ivpack","VGAM","sampleSelection","gsynth","vegan","ggcorrplot","brms","rddensity","ggsci","graphics","ergm","MuMIn","DeclareDesign","polycor","R2jags","httr","WDI","rstatix","betareg","srvyr","ggExtra","lemon","egg","latex2exp","coin","reporttools","Formula","broom.mixed","summarytools","gt","vcd","methods","optmatch","FindIt","nFactors","splitstackshape","prediction","tictoc","remotes","bayesplot","performance","psy","SDMTools","bit64","doRNG","rpart","snow","gbm","lsr","VIM","ri2","imputeTS","sjstats","PanelMatch","usmap","rnaturalearth","ggforce","strucchange","wnominate","beepr","xts","stringdist","pander","zeligverse","cluster","visreg","did","glmmADMB","sciplot","pbapply","sqldf","effsize","ineq","runjags","gpclib","merTools","ggbeeswarm","ggraph","tigris","tidycensus","table1","simPH","quantreg","moments","RSQLite","splm","pcse","GPArotation","PRROC","ggfortify","grf","glmmTMB","skimr","arsenal","tikzDevice","pBrackets","manifestoR","pracma","brglm","truncnorm","pglm","digest","wfe","xgboost","TOSTER","expss","tables","TeachingDemos","RcppArmadillo","numDeriv","emIRT","zipcode","commarobust","lm.beta","mitools","olsrr","semTools","statar","meta","spatialreg","flextable","coxme","caTools","Synth","urca","R2WinBUGS","compiler","rbounds","ggtern","xlsxjars","assertthat","rlist","reticulate","ggalluvial","rsample","corrgram","ggsignif","fst","quanteda.textstats","quanteda.textmodels","logr","doSNOW","sem","BayesTree","basicspace","rJava","chron","XLConnect","vars","rmeta","mnormt","mcmcplots","DBI","np","ggalt","DAMisc","shape","loo","lsmeans","rjson","ape","rddtools","ranger","dismo","stopwords","sm","tableone","text2vec","future","conflicted","furrr","gtsummary","effectsize","separationplot","locfit","EnvStats","exactRankTests","RgoogleMaps","hexbin","slam","reldist","MCMCglmm","ncdf4","logistf","poweRlaw","iterators","tile","party","RStata","dtplyr","Rtsne","verification","glmmML","tmaptools","erer","pdftools","pryr","xml2","rdlocrand","fmsb","ipumsr","modelr","rcompanion","glm.predict","ngram","states","viridisLite","tidybayes","ldatuning","starpolishr","BayesFactor","marginaleffects","fracdiff","ggmcmc","sfsmisc","calibrate","btergm","checkpoint","gam","fBasics","vioplot","Lmoments","gmm","rpart.plot","intergraph","png","BBmisc","dbarts","plotROC","quantmod","spacyr","timeDate","sysfonts","bife","lazyeval","htmlTable","ggspatial","renv","oddsratio","vtable","mapview","ggtext","lwgeom","gghighlight","hdm","leaflet","epiR","austin","akima","scatterplot3d","gee","doMPI","combinat","geepack","MatchingFrontier","oc","corpcor","gvlma","AICcmodavg","KRLS","mirt","robust","PBSmapping","bootstrap","shiny","plot3D","ellipse","nortest","ggsn","xergm","mokken","spduration","binom","choroplethr","nloptr","rgl","geometry","phyloseq","picante","corrr","bbmle","twitteR","R.utils","dataverse","dbplyr","rnaturalearthdata","tidyselect","ggplotify","qwraps2","spData","cmdstanr","WeightIt","rtweet","standardize","ZeligMultilevel","rtf","MSBVAR","textclean","ei","leaps","spgwr","quadprog","statmod","RTextTools","proxy","BMA","RecordLinkage","klaR","SuperLearner","mi","sparsereg","robustbase","yaml","semPlot","robustHD","R2OpenBUGS","frailtypack","anytime","fuzzyjoin","rockchalk","colorRamps","dynlm","likert","qdap","shinystan","fs","tinytex","gtrendsR","BRugs","dataMaid","coxed","tidygraph","dmetar","ivreg","anesrake","ATE","progress","VennDiagram","rmapshaper","plspm","missForest","MLmetrics","smacof","feather","cdlTools","crayon","Metrics","ggpmisc","units","tidymodels","parameters","Rfast","tidylog","quanteda.textplots","eha","mosaic","lda","polywog","NPC","wru","blme","qgraph","maxLik","tmvtnorm","WhatIf","neuralnet","FSA","sensitivitymw","venn","openssl","RcppRoll","kernlab","date","ez","tokenizers","multicon","cvTools","PerformanceAnalytics","beanplot","prettyR","preText","RSA","DHARMa","brglm2","diagis","dendextend","multilevel","faux","magick","BMS","speedglm","faraway","rprojroot","rasterVis","fpc","spatialEco","ggmosaic","numform","DT","webshot","urbnmapr","stats4","newsmap","vctrs","officer","circlize","robumeta","bestNormalize","svglite","lsa","DirectEffects","gganimate","changepoint","LSX","gamlss","see","qualtRics","eurostat","NbClust","pdp","vroom","pheatmap","qdapRegex","bcf","fect","ctgt","Design","spam","ggthemr","biglm","geoR","gcookbook","svMisc","tcltk","fitdistrplus","latentnet","pbkrtest","inline","KernSmooth","fossil","dclone","miscTools","goji","RJSONIO","entropy","causalsens","copula","formattable","gender","dichromat","RSiena","shapefiles","Weighted.Desc.Stat","dgo","MplusAutomation","GISTools","ggjoy","datasets","multcompView","gstat","acs","MNP","ecm","repmis","quanteda.dictionaries","BradleyTerry2","QuantPsyc","RSelenium","eeptools","spacetime","MBESS","nleqslv","DiagrammeR","mlr","ResourceSelection","flexmix","gdxrrw","rsq","NetworkInference","rsvd","influence.ME","poliscidata","stminsights","reghelper","geofacet","LiblineaR","fontcm","choroplethrMaps","ggiraphExtra","widyr","poLCA","facetscales","BayesPostEst","itsadug","BAS","partykit","htmltools","ggh4x","textdata","ggstatsplot","epitools","quanteda.corpora","flexsurv","nngeo","lavaan.survey","openintro","wbstats","extraDistr","BART","ade4","alpaca","ggnetwork","vip","mltools","amen","bacondecomp","bayestestR","keras","deldir","hms","segmented","R.matlab","htmlwidgets","DRDID","specr","clipr","ggpattern","collapse","apaTables","CircStats","mrp","mrpdata","arfima","tree","mc2d","permute","fUnitRoots","RWeka","TSA","QMSS","usdm","minqa","languageR","diagram","NLP","ggm","eiPack","epiDisplay","random","HEIfunctions","spBayes","treatSens","mstate","mboost","HH","monomvn","optiscale","circular","rootSolve","bcp","devEMF","simex","koRpus","ggplot","gapminder","packrat","mclogit","albersusa","WRS2","VineCopula","RVAideMemoire","versions","QCAGUI","RArcInfo","snowfall","modeest","ppcor","splines2","rethinking","IRanges","easyGgplot2","compositions","mda","utf8","formula.tools","TraMineR","WeightedCluster","berryFunctions","RPostgreSQL","MCMCvis","sphet","metafolio","gridBase","carData","gsubfn","graphicsQC","itertools","signal","expm","ggnet","Rmpi","StanHeaders","RSpectra","icaeDesign","broman","NetMix","networkD3","forestplot","tensorflow","waffle","censReg","jagsUI","INLA","ANOVAreplication","dfoptim","brant","sessioninfo","pvclust","DesignLibrary","bibliometrix","mvnfast","equivalence","sampling","texteffect","varhandle","scoring","nlWaldTest","githubinstall","velox","bggum","papeR","ggdist","recipes","electionsBR","redist","panelAR","coefplot2","SparseM","LSS","ggiraph","geojsonio","CausalImpact","Publish","vdem","WebPower","qte","frailtyEM","frailtySurv","xfun","insight","wordcloud2","mclust","somebm","tableHTML","base64enc","lawstat","tsibble","HonestDiD","webshot2","lpdensity","usethis","pbmcapply","graphlayouts","irtoys","textstem","semTable","rbow","BiocManager","dfadjust","artyfarty","zaminfluence","LaplacesDemon","EdSurvey","glm2","CircSpatial","timeSeries","sandwhich","R.methodsS3","matlab","ROAuth","anominate","bursts","bda","openNLP","RI2by2","mvnormtest","nonnest2","SemiParBIVProbit","DMwR","translateR","lhs","kknn","RSNNS","QCApro","clue","bayesm","endorse","animation","BenfordTests","attrition","taRifx","McSpatial","oce","games","lmodel2","norm","pamr","emdist","randomForestSRC","frontier","Rglpk","SPARQL","bartMachine","C50","ascii","ca","Gmisc","sensitivitymv","SemiPar","afex","multinomRob","ergm.count","cocor","brm","pbivnorm","superdiag","tis","magic","pwt","rr","ExtremeBounds","bindata","mellonMisc","heatmapFit","sas7bdat","rlecuyer","astsa","psychometric","testthat","jpeg","genderizeR","oglmx","mmpf","Imap","mapDK","MultinomialCI","R2admb","fGarch","ForeCA","xergm.common","modmarg","piecewiseSEM","heavy","pmr","extrafontdb","noncensus","do","Quandl","rbenchmark","hIRT","tnet","DAAG","eiCompare","Exact","EBMAforecast","streg","ifultools","BaylorEdPsych","cmvnorm","fredr","AlgDesign","spatialprobit","QRM","tesseract","sophistication","dotCall64","cleangeo","dyn","irlba","showtextdb","deming","rebus","democracyData","fiftystater","googleLanguageR","nomep","lpSolve","Rvoteview","tsDyn","downloader","markdown","blockTools","ivmodel","syuzhet","Rarity","GWmodel","arabicStemR","rowr","RRreg","reader","lmPerm","clusterSim","clValid","TMB","stmCorrViz","fastmatch","minpack.lm","superheat","wordVectors","yarrr","compute.es","compactr","dynsim","tjbal","BSDA","export","popbio","causalTree","Bullock","FNN","limSolve","rdpower","OpenMx","ancom.R","Benchmarking","DataExplorer","testit","BEST","invgamma","hier.part","psycho","urbnthemes","radiant.model","GADMTools","vegetarian","gdalUtils","gratia","mgcViz","mirtCAT","tnam","textir","shadowtext","santoku","LMERConvenienceFunctions","infer","ragg","shinyjs","overlapping","spDataLarge","oaxaca","countreg","HDtest","RMySQL","causalweight","edstan","benford.analysis","fastLink","formatR","jiebaR","qvcalc","automap","parrot","DiagrammeRsvg","rsvg","ivdesc","fabricatr","experiment","ipw","REdaS","backports","overlap","codebook","timelineS","misreport","KMsurv","vietnamcode","etable","mlbench","quickmatch","rcbalance","ggnewscale","dynpanel","fANCOVA","mgsub","TAM","sirt","biostat3","changepoint.np","socviz","WriteXLS","autumn","nmisc","exact2x2","gsl","jbmisc","swfscMisc","binsreg","robustlmm","tm.plugin.factiva","qpcR","pmdplyr","brew","mFilter","aods3","gmapsdistance","googleway","legislatoR","finalfit","manipulate","randomcoloR","colorBlindness","SDMPlay","proj4","class","dnr","correlation","argo","fpp","prais","RPostgres","ggfittext","designmatch","urltools","starbility","schoolmath","ICC","dtw","TSclust","powerMediation","rspatial","konfound","GLMMadaptive","dynamac","gutenbergr","SortedEffects","geobr","moderndive","zipWRUext2","dagitty","h2o","elastic","Kendall","bookdown","cld2","vdemdata","paletteer","robomit","httpuv","simpleboot","qvalue","future.apply","linkcomm","conjoint","zeallot","shades","TTR","ridge","mixtools","iml","precrec","esc","RobustSE","lmridge","fastglm","htmltab","doStata","tidyquant","ids","DESeq2","roll","ALEPlot","lime","ggtree","fda","USAboundaries","Rwordseg","easypackages","essurvey","gginnards","ggminimal","measurements","abjutils","ROCit","BayesianTools","bizdays","augsynth","tidysynth","ggbiplot","groundhog","cjpowR","colorblindr","psidR","transformr","qqman","arrow","plink","ritest","DIDdesign","readit","GetFREData","keyplayer","geomtextpath","PoissonBinomial","BIFIEsurvey","intsvy","roperators","udpipe","misty","popdictR","hommel","ggeasy","zTree","geodist","KRLS2","terra"],[2092,1583,1361,1243,1136,854,796,721,701,664,631,606,579,579,557,535,480,465,455,451,413,396,389,385,360,359,354,350,330,280,267,257,247,241,238,233,213,204,200,194,189,187,181,172,168,166,166,155,154,152,152,150,149,147,144,143,138,137,136,132,130,127,122,122,121,120,119,117,115,115,115,113,113,112,112,108,107,105,105,105,103,102,100,99,98,98,98,97,96,95,95,93,93,92,90,89,88,88,87,87,85,85,83,79,78,77,75,74,73,73,73,71,70,68,68,67,66,64,62,62,62,61,60,60,59,58,56,55,54,54,53,52,52,51,50,48,47,47,46,44,44,44,43,43,43,43,42,42,42,42,41,41,41,41,41,40,39,39,38,38,38,37,37,37,37,37,36,36,36,36,36,35,35,34,34,34,33,33,33,33,33,33,33,32,32,32,32,32,31,31,31,30,30,30,30,30,30,30,29,29,29,28,28,28,28,28,28,27,27,27,27,27,26,26,26,25,25,25,25,25,25,25,24,24,24,24,24,24,23,23,23,23,23,23,23,23,23,22,22,22,22,21,21,21,21,21,20,20,20,20,20,20,19,19,19,19,19,19,18,18,18,18,18,18,18,18,18,18,18,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,16,16,16,16,16,16,16,16,16,16,16,15,15,15,15,15,15,15,15,15,15,15,15,15,15,14,14,14,14,14,14,14,14,14,14,14,14,14,13,13,13,13,13,13,13,13,13,13,13,13,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Package<\/th>\n      <th>Number of times loaded<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":50,"columnDefs":[{"className":"dt-right","targets":1}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+
+
+</section>
+<aside id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><code>renv</code> was not able to parse every script.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    if (id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        for (let i = 0; i < 2; i++) {
+          container.appendChild(note.children[i].cloneNode(true));
+        }
+        return container.innerHTML
+      } else {
+        return note.innerHTML;
+      }
+    } else {
+      return note.innerHTML;
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      try { hash = new URL(url).hash; } catch {}
+      const id = hash.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note !== null) {
+        try {
+          const html = processXRef(id, note);
+          instance.setContent(html);
+        } finally {
+          instance.enable();
+          instance.show();
+        }
+      } else {
+        // See if we can fetch this
+        fetch(url.split('#')[0])
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.getElementById(id);
+          if (note !== null) {
+            const html = processXRef(id, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
