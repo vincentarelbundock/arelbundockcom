@@ -24,15 +24,7 @@ These two approaches are pretty straightforward to implement, but the specificat
 
 These are my reading notes on HMX, showing how to estimate and interpret the recommended interaction models with standard `R` commands and the `marginaleffects` package. Very similar code could be used in `Stata` using the `margins` command.
 
-Before starting, we install the development versions of `marginaleffects` and `insight`.
-
-```{r}
-#| eval: false
-remotes::install_github("vincentarelbundock/marginaleffects")
-remotes::install_github("easystats/insight")
-```
-
-Then, we load a few libraries and set a seed:
+To start, we load a few libraries:
 
 ```{r}
 #| message: false
@@ -172,7 +164,7 @@ plot_predictions(mod, condition = c("X", "D")) +
     geom_line(data = dat, aes(x = X, y = truth, group = D), linetype = 3)
 ```
 
-We can also use the `plot_cme()` function to plot the marginal effects ($\partial Y / \partial D$) at different values of $X$:
+We can also use the `plot_slopes()` function to plot the marginal effects ($\partial Y / \partial D$) at different values of $X$:
 
 ```{r}
 plot_slopes(mod, variables = "D", condition = "X")
