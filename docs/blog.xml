@@ -38,7 +38,7 @@
 <li>Linear and discrete</li>
 <li>Spline (via a Generalized additive model)</li>
 </ol>
-<p>I use the Titanic data and model the probability of survival using logistic regression.</p>
+<p>First, we load libraries and the the Titanic data from <a href="https://vincentarelbundock.github.io/Rdatasets/">the Rdatasets archive:</a></p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -51,57 +51,53 @@ background-color: null;
 font-style: inherit;">library</span>(ggplot2)</span>
 <span id="cb1-4"><span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">library</span>(mgcv)</span></code></pre></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Loading required package: nlme</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>This is mgcv 1.9-1. For overview type 'help("mgcv-package")'.</code></pre>
-</div>
-<div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><span class="fu" style="color: #4758AB;
+font-style: inherit;">library</span>(mgcv)</span>
+<span id="cb1-5"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">theme_set</span>(<span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">theme_bw</span>())</span>
-<span id="cb4-2"></span>
-<span id="cb4-3">dat <span class="ot" style="color: #003B4F;
+<span id="cb1-6"></span>
+<span id="cb1-7">dat <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"https://vincentarelbundock.github.io/Rdatasets/csv/Stat2Data/Titanic.csv"</span></span>
-<span id="cb4-4">dat <span class="ot" style="color: #003B4F;
+<span id="cb1-8">dat <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">read.csv</span>(dat)</span>
-<span id="cb4-5"></span>
-<span id="cb4-6"><span class="co" style="color: #5E5E5E;
+font-style: inherit;">read.csv</span>(dat)</span></code></pre></div>
+</div>
+<p>Then, we fit 4 different logistic regression models. To create bins, we manually enter the cutpoints in the model-fitting formula, using the <code>I()</code> syntax. This will allow us to work with <code>marginaleffects</code> functions later for plotting and interpretation. For the model with spline, we use the <code>gam()</code> function from the <code>mgcv</code> package:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># Linear</span></span>
-<span id="cb4-7">m1 <span class="ot" style="color: #003B4F;
+<span id="cb2-2">m1 <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">glm</span>(</span>
-<span id="cb4-8">    Survived <span class="sc" style="color: #5E5E5E;
+<span id="cb2-3">    Survived <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">~</span> Age,</span>
-<span id="cb4-9">    <span class="at" style="color: #657422;
+<span id="cb2-4">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">family =</span> binomial,</span>
-<span id="cb4-10">    <span class="at" style="color: #657422;
+<span id="cb2-5">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">data =</span> dat)</span>
-<span id="cb4-11"></span>
-<span id="cb4-12"><span class="co" style="color: #5E5E5E;
+<span id="cb2-6"></span>
+<span id="cb2-7"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># Discrete</span></span>
-<span id="cb4-13">m2 <span class="ot" style="color: #003B4F;
+<span id="cb2-8">m2 <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">glm</span>(</span>
-<span id="cb4-14">    Survived <span class="sc" style="color: #5E5E5E;
+<span id="cb2-9">    Survived <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">~</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -138,22 +134,22 @@ background-color: null;
 font-style: inherit;">&lt;=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">39</span>),</span>
-<span id="cb4-15">    <span class="at" style="color: #657422;
+<span id="cb2-10">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">family =</span> binomial,</span>
-<span id="cb4-16">    <span class="at" style="color: #657422;
+<span id="cb2-11">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">data =</span> dat)</span>
-<span id="cb4-17"></span>
-<span id="cb4-18"><span class="co" style="color: #5E5E5E;
+<span id="cb2-12"></span>
+<span id="cb2-13"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># Linear &amp; Discrete</span></span>
-<span id="cb4-19">m3 <span class="ot" style="color: #003B4F;
+<span id="cb2-14">m3 <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">glm</span>(</span>
-<span id="cb4-20">    Survived <span class="sc" style="color: #5E5E5E;
+<span id="cb2-15">    Survived <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">~</span> Age <span class="sc" style="color: #5E5E5E;
 background-color: null;
@@ -192,30 +188,30 @@ background-color: null;
 font-style: inherit;">&lt;=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">39</span>),</span>
-<span id="cb4-21">    <span class="at" style="color: #657422;
+<span id="cb2-16">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">family =</span> binomial,</span>
-<span id="cb4-22">    <span class="at" style="color: #657422;
+<span id="cb2-17">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">data =</span> dat)</span>
-<span id="cb4-23"></span>
-<span id="cb4-24"><span class="co" style="color: #5E5E5E;
+<span id="cb2-18"></span>
+<span id="cb2-19"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># Spline</span></span>
-<span id="cb4-25">m4 <span class="ot" style="color: #003B4F;
+<span id="cb2-20">m4 <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">gam</span>(</span>
-<span id="cb4-26">    Survived <span class="sc" style="color: #5E5E5E;
+<span id="cb2-21">    Survived <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">~</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">s</span>(Age),</span>
-<span id="cb4-27">    <span class="at" style="color: #657422;
+<span id="cb2-22">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">family =</span> binomial,</span>
-<span id="cb4-28">    <span class="at" style="color: #657422;
+<span id="cb2-23">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">data =</span> dat)</span></code></pre></div>
 </div>
@@ -224,7 +220,7 @@ font-style: inherit;">data =</span> dat)</span></code></pre></div>
 <p>“fitted model looks kind of goofy: it’s a step function with a slope, so has a bit of a sawtooth appearance”</p>
 </blockquote>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1">p1 <span class="ot" style="color: #003B4F;
+<div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1">p1 <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -239,7 +235,7 @@ background-color: null;
 font-style: inherit;">ggtitle</span>(<span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Linear"</span>)</span>
-<span id="cb5-2">p2 <span class="ot" style="color: #003B4F;
+<span id="cb3-2">p2 <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -254,7 +250,7 @@ background-color: null;
 font-style: inherit;">ggtitle</span>(<span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Discrete"</span>)</span>
-<span id="cb5-3">p3 <span class="ot" style="color: #003B4F;
+<span id="cb3-3">p3 <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -269,7 +265,7 @@ background-color: null;
 font-style: inherit;">ggtitle</span>(<span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Linear + Discrete"</span>)</span>
-<span id="cb5-4">p4 <span class="ot" style="color: #003B4F;
+<span id="cb3-4">p4 <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -284,8 +280,8 @@ background-color: null;
 font-style: inherit;">ggtitle</span>(<span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Spline"</span>)</span>
-<span id="cb5-5"></span>
-<span id="cb5-6">p1 <span class="sc" style="color: #5E5E5E;
+<span id="cb3-5"></span>
+<span id="cb3-6">p1 <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span> p2 <span class="sc" style="color: #5E5E5E;
 background-color: null;
@@ -295,14 +291,14 @@ font-style: inherit;">+</span> p4</span></code></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="http://arelbundock.com/posts/age_linear_discrete/age_linear_discrete_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="http://arelbundock.com/posts/age_linear_discrete/age_linear_discrete_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>We can also use the <code>avg_comparisons()</code> function to compute the average effect of increasing the <code>Age</code> variable by 1 unit on the predicted probability of survival.</p>
+<p>We can also use the <code>avg_comparisons()</code> function to compute the average effect of increasing the <code>Age</code> variable by 1 unit on the predicted probability of survival. As you can see, there appear to be meaningful differences in the estimates:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><span class="fu" style="color: #4758AB;
+<div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">avg_comparisons</span>(m1)</span></code></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -313,7 +309,7 @@ font-style: inherit;">avg_comparisons</span>(m1)</span></code></pre></div>
 Columns: term, contrast, estimate, std.error, statistic, p.value, s.value, conf.low, conf.high, predicted_lo, predicted_hi, predicted 
 Type:  response </code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><span class="fu" style="color: #4758AB;
+<div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">avg_comparisons</span>(m2)</span></code></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -324,7 +320,7 @@ font-style: inherit;">avg_comparisons</span>(m2)</span></code></pre></div>
 Columns: term, contrast, estimate, std.error, statistic, p.value, s.value, conf.low, conf.high, predicted_lo, predicted_hi, predicted 
 Type:  response </code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb10" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><span class="fu" style="color: #4758AB;
+<div class="sourceCode cell-code" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">avg_comparisons</span>(m3)</span></code></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -335,7 +331,7 @@ font-style: inherit;">avg_comparisons</span>(m3)</span></code></pre></div>
 Columns: term, contrast, estimate, std.error, statistic, p.value, s.value, conf.low, conf.high, predicted_lo, predicted_hi, predicted 
 Type:  response </code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb12" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><span class="fu" style="color: #4758AB;
+<div class="sourceCode cell-code" id="cb10" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">avg_comparisons</span>(m4)</span></code></pre></div>
 <div class="cell-output cell-output-stdout">

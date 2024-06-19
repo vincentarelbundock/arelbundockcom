@@ -24,10 +24,19 @@ Here, I use the `marginaleffects` package to illustrate four different approache
 3. Linear and discrete
 4. Spline (via a Generalized additive model)
 
-I use the Titanic data and model the probability of survival using logistic regression.
+First, we load libraries and the the Titanic data from [the Rdatasets archive:](https://vincentarelbundock.github.io/Rdatasets/)
+
+
+```{r}
+#| include: false
+library(marginaleffects)
+library(patchwork)
+library(ggplot2)
+library(mgcv)
+theme_set(theme_bw())
+```
 
 ```{r} 
-#| message: false
 library(marginaleffects)
 library(patchwork)
 library(ggplot2)
@@ -36,7 +45,11 @@ theme_set(theme_bw())
 
 dat <- "https://vincentarelbundock.github.io/Rdatasets/csv/Stat2Data/Titanic.csv"
 dat <- read.csv(dat)
+```
 
+Then, we fit 4 different logistic regression models. To create bins, we manually enter the cutpoints in the model-fitting formula, using the `I()` syntax. This will allow us to work with `marginaleffects` functions later for plotting and interpretation. For the model with spline, we use the `gam()` function from the `mgcv` package:
+
+```{r}
 # Linear
 m1 <- glm(
     Survived ~ Age,
