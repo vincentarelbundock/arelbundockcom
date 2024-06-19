@@ -2,6 +2,7 @@
   {
     "listing": "/blog.html",
     "items": [
+      "/posts/age_linear_discrete/age_linear_discrete.html",
       "/posts/acmq_en_06_dag/index.html",
       "/posts/marginaleffects_priors/index.html",
       "/posts/distribution_regression/index.html",

@@ -2,14 +2,14 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.4.151">
+<meta name="generator" content="quarto-1.5.43">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Vincent Arel-Bundock">
 <meta name="dcterms.date" content="2023-08-05">
 
-<title>Vincent Arel-Bundock - Directed Acyclic Graphs</title>
+<title>Vincent Arel-Bundock – Directed Acyclic Graphs</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -24,7 +24,7 @@ ul.task-list li input[type="checkbox"] {
 }
 /* CSS for syntax highlighting */
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span { line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -35,7 +35,7 @@ div.sourceCode { overflow: auto; }
 }
 @media print {
 pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
 }
 pre.numberSource code
   { counter-reset: source-line 0; }
@@ -60,6 +60,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
+  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -100,12 +101,13 @@ div.csl-indent {
   "collapse-after": 3,
   "panel-placement": "end",
   "type": "overlay",
-  "limit": 20,
+  "limit": 50,
   "keyboard-shortcut": [
     "f",
     "/",
     "s"
   ],
+  "show-item-context": false,
   "language": {
     "search-no-results-text": "No results",
     "search-matching-documents-text": "matching documents",
@@ -114,22 +116,50 @@ div.csl-indent {
     "search-more-match-text": "more match in this document",
     "search-more-matches-text": "more matches in this document",
     "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
     "search-detached-cancel-button-title": "Cancel",
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
 }</script>
 
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
 <body class="nav-fixed fullcontent">
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg navbar-dark ">
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
@@ -137,52 +167,52 @@ div.csl-indent {
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../files/arel-bundock_cv.pdf" rel="" target="">
- <span class="menu-text">CV</span></a>
+    <a class="nav-link" href="../../files/arel-bundock_cv.pdf"> 
+<span class="menu-text">CV</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#sec-research" rel="" target="">
- <span class="menu-text">Research</span></a>
+    <a class="nav-link" href="../../index.html#sec-research"> 
+<span class="menu-text">Research</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#sec-code" rel="" target="">
- <span class="menu-text">Code</span></a>
+    <a class="nav-link" href="../../index.html#sec-code"> 
+<span class="menu-text">Code</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#sec-data" rel="" target="">
- <span class="menu-text">Data</span></a>
+    <a class="nav-link" href="../../index.html#sec-data"> 
+<span class="menu-text">Data</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../blog.html" rel="" target="">
- <span class="menu-text">Blog</span></a>
+    <a class="nav-link" href="../../blog.html"> 
+<span class="menu-text">Blog</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../acmq.html" rel="" target="">
- <span class="menu-text">Livre</span></a>
+    <a class="nav-link" href="../../acmq.html"> 
+<span class="menu-text">Livre</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index_fr.html" rel="" target="">
- <span class="menu-text">Fr</span></a>
+    <a class="nav-link" href="../../index_fr.html"> 
+<span class="menu-text">Fr</span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/vincentarelbundock" rel="" target=""><i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/vincentarelbundock"> <i class="bi bi-github" role="img">
 </i> 
- <span class="menu-text"></span></a>
+<span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="mailto:vincent.arel-bundock@umontreal.ca" rel="" target=""><i class="bi bi-envelope" role="img">
+    <a class="nav-link" href="mailto:vincent.arel-bundock@umontreal.ca"> <i class="bi bi-envelope" role="img">
 </i> 
- <span class="menu-text"></span></a>
+<span class="menu-text"></span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
-          <div class="quarto-navbar-tools">
+            <div class="quarto-navbar-tools">
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -227,6 +257,7 @@ div.csl-indent {
 
 
 
+
 <p>This notebook offers an ultra-simple overview of Directed Acyclic Graphs (DAGs). My goal is to introduce readers who are unfamiliar with DAGs to tools which can help answer three critical questions:</p>
 <ol type="1">
 <li>Is it possible to identify the effect of X on Y?</li>
@@ -251,7 +282,11 @@ div.csl-indent {
 <p>These causal relationships can be represented by the following DAG:</p>
 <div class="cell">
 <div class="cell-output-display">
-<p><img src="index_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid" style="width:50.0%"></p>
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" style="width:50.0%"></p>
+</figure>
+</div>
 </div>
 </div>
 <p>Drawing a DAG serves three main functions. First, any causal analysis necessarily relies on theoretical assumptions, not just mathematical or statistical relationships. Drawing a DAG forces the analyst to reveal their assumptions and research hypotheses explicitly and transparently.</p>
@@ -284,13 +319,21 @@ A \rightarrow B \leftarrow C
 <p>For example, this graph is a valid DAG, as it does not include a cycle:</p>
 <div class="cell">
 <div class="cell-output-display">
-<p><img src="index_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid" style="width:25.0%"></p>
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" style="width:25.0%"></p>
+</figure>
+</div>
 </div>
 </div>
 <p>This graph is <em>not</em> a valid DAG, as it includes a cycle:</p>
 <div class="cell">
 <div class="cell-output-display">
-<p><img src="index_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid" style="width:25.0%"></p>
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" style="width:25.0%"></p>
+</figure>
+</div>
 </div>
 </div>
 <p>This characteristic of the DAG is important because the theoretical results that we will introduce later have only been mathematically proven in the context of acyclic graphs <span class="citation" data-cites="Pea2000">(<a href="#ref-Pea2000" role="doc-biblioref">Pearl 2000</a>)</span>.</p>
@@ -302,14 +345,22 @@ A \rightarrow B \leftarrow C
 <p>Consider the following DAG:</p>
 <div class="cell">
 <div class="cell-output-display">
-<p><img src="index_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid" style="width:25.0%"></p>
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" style="width:25.0%"></p>
+</figure>
+</div>
 </div>
 </div>
 <p>When it rains, the soil becomes moist. In this example, rain causes soil moisture and not the other way around. The causal relationship is unidirectional. However, if we see that the soil is moist, we can deduce that it rained recently. The moist soil gives us relevant information to deduce (or predict) whether there was rain in the last few hours. The effect gives us information about the cause. Even if causal relationships are always unidirectional, statistical information can sometimes flow in both directions.</p>
 <p>Statistical information can also flow along more complex paths. For example, individuals with risky sexual behaviors are more likely to contract a sexually transmitted infection (STI) and experience a burning sensation during urination:</p>
 <div class="cell">
 <div class="cell-output-display">
-<p><img src="index_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid" style="width:50.0%"></p>
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" style="width:50.0%"></p>
+</figure>
+</div>
 </div>
 </div>
 <p>In this DAG, the relationship is unidirectional, going from “Risky Behavior” to “Infection” to “Burning”, in that order. However, statistical information flows in both directions.</p>
@@ -327,7 +378,11 @@ A \rightarrow B \leftarrow C
 <p>A fork is composed of a cause <span class="math inline">\(B\)</span> and two effects <span class="math inline">\(A\)</span> and <span class="math inline">\(C\)</span>. For example, a heatwave has two consequences: it raises the mercury level in the thermometer and increases ice cream sales.</p>
 <div class="cell">
 <div class="cell-output-display">
-<p><img src="index_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid" style="width:50.0%"></p>
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" style="width:50.0%"></p>
+</figure>
+</div>
 </div>
 </div>
 <p><em>A fork is open</em> because statistical information flows between its two endpoints: the left endpoint of the fork allows us to better predict the right endpoint, and vice versa. When we see the mercury rise, we can predict that ice cream sales will increase. Conversely, if ice cream sales are high, we can predict that the mercury level in the thermometer is high. Observing one end of the fork gives us information about the other end. The fork is open.</p>
@@ -339,7 +394,11 @@ A \rightarrow B \leftarrow C
 <p>A chain is a sequence of two causal relationships: <span class="math inline">\(A\)</span> causes <span class="math inline">\(B\)</span>, and <span class="math inline">\(B\)</span> causes <span class="math inline">\(C\)</span>. We have already considered an example of a chain in the previous section: risky sexual behaviors increase the likelihood of contracting an STI, and an infection increases the risk of feeling a burning sensation during urination.</p>
 <div class="cell">
 <div class="cell-output-display">
-<p><img src="index_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid" style="width:25.0%"></p>
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" style="width:25.0%"></p>
+</figure>
+</div>
 </div>
 </div>
 <p><em>A chain is open</em> because statistical information flows between its two endpoints: knowing the cause gives us relevant information to predict the effect, and knowing the effect gives us relevant information to predict the cause. Observing one end of the chain gives us information about the other end. The chain is open.</p>
@@ -351,7 +410,11 @@ A \rightarrow B \leftarrow C
 <p>A collider is composed of two variables <span class="math inline">\(A\)</span> and <span class="math inline">\(C\)</span> that contribute to causing the same effect <span class="math inline">\(B\)</span>. For example, a hockey team is more likely to win if it plays well and if the referee is biased in its favor.</p>
 <div class="cell">
 <div class="cell-output-display">
-<p><img src="index_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid" style="width:50.0%"></p>
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" style="width:50.0%"></p>
+</figure>
+</div>
 </div>
 </div>
 <p><em>A collider is closed</em> because statistical information does not flow between its two endpoints. The fact that a referee is biased in favor of a team does not give us any information about the quality of the team’s play.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> Likewise, a team’s performance tells us little about the potential bias of the referee. Observing one end of the collider does not give us any information about the other end. The path is closed.</p>
@@ -372,7 +435,11 @@ A \rightarrow \boxed{B} \leftarrow C &amp;&amp; \mbox{Open}
 <p>Finally, it is useful to highlight a counterintuitive phenomenon: controlling the descendant of a collision opens the path. For example, in the following DAG, the path between <span class="math inline">\(A\)</span> and <span class="math inline">\(C\)</span> is closed by the collision <span class="math inline">\(A\rightarrow B\leftarrow C\)</span>. However, if we control <span class="math inline">\(D\)</span>, the flow of information is reversed, and the path between <span class="math inline">\(A\)</span> and <span class="math inline">\(C\)</span> becomes open:</p>
 <div class="cell">
 <div class="cell-output-display">
-<p><img src="index_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid" style="width:25.0%"></p>
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" style="width:25.0%"></p>
+</figure>
+</div>
 </div>
 </div>
 </section>
@@ -393,7 +460,11 @@ A \rightarrow \boxed{B} \leftarrow C \rightarrow D \rightarrow E &amp;&amp; \mbo
 <p>Since controlling the descendant of a collision reverses the flow of information, this path is open:</p>
 <div class="cell">
 <div class="cell-output-display">
-<p><img src="index_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid" style="width:25.0%"></p>
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" style="width:25.0%"></p>
+</figure>
+</div>
 </div>
 </div>
 </section>
@@ -412,7 +483,11 @@ A \rightarrow \boxed{B} \leftarrow C \rightarrow D \rightarrow E &amp;&amp; \mbo
 <p>To understand the intuition behind this rule, consider a DAG representing a theoretical model of wage determination based on gender:</p>
 <div class="cell">
 <div class="cell-output-display">
-<p><img src="index_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid" style="width:25.0%"></p>
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" style="width:25.0%"></p>
+</figure>
+</div>
 </div>
 </div>
 <p>In this DAG, gender can have an effect on wages through two paths. First, there could be direct discrimination in wage determination. Second, there could be an indirect mechanism of structural discrimination that goes through occupation. For example, if women or transgender people are less likely to be promoted to management positions within a company, their wages will be lower. A study on discrimination “at comparable occupation,” that is, a statistical analysis that controls for the occupation of individuals, would ignore one of the main mechanisms that link gender and wages. In this type of study, the total causal effect of gender on wages is not identified.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
@@ -430,7 +505,11 @@ A \rightarrow \boxed{B} \leftarrow C \rightarrow D \rightarrow E &amp;&amp; \mbo
 <p>For example, imagine a researcher is interested in the causal effect of family breakdown (e.g., divorce) on the likelihood of a person becoming homeless:</p>
 <div class="cell">
 <div class="cell-output-display">
-<p><img src="index_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid" style="width:50.0%"></p>
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" style="width:50.0%"></p>
+</figure>
+</div>
 </div>
 </div>
 <p>This DAG posits that family breakdown causes homelessness. It also suggests that a mental health disorder could be a common cause of the other two phenomena; this disorder could increase the likelihood of family breakdown and homelessness. This third factor opens a backdoor path between the cause and the effect of interest to the researcher. <span class="math display">\[\begin{align*}
@@ -445,14 +524,22 @@ A \rightarrow \boxed{B} \leftarrow C \rightarrow D \rightarrow E &amp;&amp; \mbo
 <p>To illustrate how the rules of causal identification can be deployed in practice, we revisit the DAG with which we opened the chapter:</p>
 <div class="cell">
 <div class="cell-output-display">
-<p><img src="index_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid" style="width:50.0%"></p>
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" style="width:50.0%"></p>
+</figure>
+</div>
 </div>
 </div>
 <p>In this example, the researcher is trying to estimate the causal effect of “Education” on “Political Ideology”. Rule 1 of causal identification tells us not to control the descendants of the cause of interest. Therefore, our statistical model should <em>not</em> control the variable “Individual Income.”</p>
 <p>Rule #2 of causal identification tells us to close all backdoor paths. In this case, there is a backdoor path between the cause and effect:</p>
 <div class="cell">
 <div class="cell-output-display">
-<p><img src="index_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid" style="width:50.0%"></p>
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" style="width:50.0%"></p>
+</figure>
+</div>
 </div>
 </div>
 <p>To close this path, we could control the variable “Parents’ Income” or the variable “Individual Income.” However, since “Individual Income” is a descendant of “Education,” controlling this variable would violate condition 1 of causal identification. Therefore, identifying the causal effect of “Education” on “Political Ideology” requires us to control the variable “Parents’ Income” and <em>not</em> control the variable “Individual Income.”</p>
@@ -463,7 +550,7 @@ A \rightarrow \boxed{B} \leftarrow C \rightarrow D \rightarrow E &amp;&amp; \mbo
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="seven_dags.png" class="img-fluid figure-img"></p>
-<figcaption class="figure-caption">Seven models that allow obtaining an unbiased estimate of the causal effect of X on Y. The squares identify the variables that must be controlled by the statistical model.</figcaption>
+<figcaption>Seven models that allow obtaining an unbiased estimate of the causal effect of X on Y. The squares identify the variables that must be controlled by the statistical model.</figcaption>
 </figure>
 </div>
 <p>In panel (A), there is no backdoor path, so we don’t need to control anything. In order to estimate the causal effect of <span class="math inline">\(X\)</span> on <span class="math inline">\(Y\)</span>, it is enough to measure the bivariate association between these variables.</p>
@@ -529,7 +616,7 @@ Y = \alpha_0 + \alpha_1 Z + \nu \label{eq:interpret-controls2}
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(mod)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(Intercept)           X 
-0.003943813 1.700393858 </code></pre>
+0.003310972 1.702570691 </code></pre>
 </div>
 </div>
 </section>
@@ -545,8 +632,8 @@ Y = \alpha_0 + \alpha_1 Z + \nu \label{eq:interpret-controls2}
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(mod)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code> (Intercept)            X 
--0.004447768  1.504094210 </code></pre>
+<pre><code>(Intercept)           X 
+0.005820593 1.506858822 </code></pre>
 </div>
 </div>
 </section>
@@ -565,7 +652,7 @@ Y = \alpha_0 + \alpha_1 Z + \nu \label{eq:interpret-controls2}
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(mod)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> (Intercept)            X 
--0.004474455  1.701961015 </code></pre>
+3.667189e-05 1.699610e+00 </code></pre>
 </div>
 </div>
 <p>The model with the control variable produces a biased estimate of the causal effect of <span class="math inline">\(X\)</span> on <span class="math inline">\(Y\)</span>, which is about 0.45:</p>
@@ -574,7 +661,7 @@ Y = \alpha_0 + \alpha_1 Z + \nu \label{eq:interpret-controls2}
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(mod)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> (Intercept)            X            Z 
--0.003317301  0.451134986  0.487368695 </code></pre>
+-0.001737372  0.442931454  0.490145138 </code></pre>
 </div>
 </div>
 </section>
@@ -594,7 +681,7 @@ Y = \alpha_0 + \alpha_1 Z + \nu \label{eq:interpret-controls2}
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(mod)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(Intercept)           X          Z2 
-0.002740867 0.496912835 1.002987491 </code></pre>
+ 0.00370118  0.50108887  0.99887038 </code></pre>
 </div>
 </div>
 </section>
@@ -624,7 +711,7 @@ Y = \alpha_0 + \alpha_1 Z + \nu \label{eq:interpret-controls2}
 <p>The next table shows the results of these eight models. As expected, the model with control over the variable <span class="math inline">\(Z_1\)</span> only is accurate (coefficient of 1 for the variable <span class="math inline">\(X\)</span>). On the other hand, <em>the other seven models produce incorrect results.</em> Choosing the right variables to include and exclude from our statistical model is crucial.</p>
 <div class="cell">
 <div class="cell-output-display">
-<table class="table table-sm table-striped small">
+<table class="caption-top table table-sm table-striped small">
 <caption>Results of eight linear regression models in a dataset where the true coefficient associated with variable <span class="math inline">\(X\)</span> is equal to 1.</caption>
 <thead>
 <tr class="header">
@@ -642,13 +729,13 @@ Y = \alpha_0 + \alpha_1 Z + \nu \label{eq:interpret-controls2}
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Constant</td>
-<td style="text-align: left;">-0.0</td>
-<td style="text-align: left;">-0.0</td>
-<td style="text-align: left;">-0.0</td>
-<td style="text-align: left;">-0.0</td>
-<td style="text-align: left;">-0.0</td>
 <td style="text-align: left;">0.0</td>
-<td style="text-align: left;">-0.0</td>
+<td style="text-align: left;">0.0</td>
+<td style="text-align: left;">0.0</td>
+<td style="text-align: left;">0.0</td>
+<td style="text-align: left;">0.0</td>
+<td style="text-align: left;">0.0</td>
+<td style="text-align: left;">0.0</td>
 <td style="text-align: left;">0.0</td>
 </tr>
 <tr class="even">
@@ -657,10 +744,10 @@ Y = \alpha_0 + \alpha_1 Z + \nu \label{eq:interpret-controls2}
 <td style="text-align: left;">1.5</td>
 <td style="text-align: left;">0.5</td>
 <td style="text-align: left;">-0.2</td>
-<td style="text-align: left;">-0.0</td>
+<td style="text-align: left;">0.0</td>
 <td style="text-align: left;">-0.2</td>
 <td style="text-align: left;">0.2</td>
-<td style="text-align: left;">0.0</td>
+<td style="text-align: left;">-0.0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(Z_1\)</span></td>
@@ -682,7 +769,7 @@ Y = \alpha_0 + \alpha_1 Z + \nu \label{eq:interpret-controls2}
 <td style="text-align: left;">0.5</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">-0.4</td>
-<td style="text-align: left;">-0.3</td>
+<td style="text-align: left;">-0.2</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(Z_3\)</span></td>
@@ -707,8 +794,17 @@ Y = \alpha_0 + \alpha_1 Z + \nu \label{eq:interpret-controls2}
 
 
 </section>
-<aside id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
-<hr>
+
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-Are2021" class="csl-entry" role="listitem">
+Arel-Bundock, Vincent. 2021. <em>Analyse Causale Et m<span>é</span>thodes Quantitatives: Une Introduction Avec r, Stata Et SPSS</em>. Presses de l’Universit<span>é</span> de Montr<span>é</span>al.
+</div>
+<div id="ref-Pea2000" class="csl-entry" role="listitem">
+Pearl, Judea. 2000. <em>Causality: Models, Reasoning and Inference</em>. Vol. 29. Springer.
+</div>
+</div></section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
 <ol>
 <li id="fn1"><p>Chapter <span class="math inline">\(\ref{sec:endogeneity}\)</span> discusses bidirectional causality.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn2"><p>More formally, we say that statistical information flows between two variables <span class="math inline">\(A\)</span> and <span class="math inline">\(C\)</span> if observing the value of <span class="math inline">\(A\)</span> changes our estimate of <span class="math inline">\(P(C=c)\)</span>, and if observing the value of <span class="math inline">\(C\)</span> changes our estimate of <span class="math inline">\(P(A=a)\)</span>.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
@@ -718,16 +814,7 @@ Y = \alpha_0 + \alpha_1 Z + \nu \label{eq:interpret-controls2}
 <li id="fn6"><p>Since <span class="math inline">\(X\rightarrow Z \leftarrow Y\)</span> is a collider, controlling <span class="math inline">\(Z\)</span> would open the flow of information on this non-causal path and bias our results.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn7"><p>For more details on the concept of “total” effect, see the chapter on mediation analysis <span class="math inline">\(\ref{sec:mediation}\)</span>.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
-</aside>
-
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-Are2021" class="csl-entry" role="listitem">
-Arel-Bundock, Vincent. 2021. <em>Analyse Causale Et m<span>é</span>thodes Quantitatives: Une Introduction Avec r, Stata Et SPSS</em>. Presses de l’Universit<span>é</span> de Montr<span>é</span>al.
-</div>
-<div id="ref-Pea2000" class="csl-entry" role="listitem">
-Pearl, Judea. 2000. <em>Causality: Models, Reasoning and Inference</em>. Vol. 29. Springer.
-</div>
-</div></section></div></main> <!-- /main -->
+</section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
 window.document.addEventListener("DOMContentLoaded", function (event) {
   const toggleBodyColorMode = (bsSheetEl) => {
@@ -763,18 +850,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     }
     return false;
   }
-  const clipboard = new window.ClipboardJS('.code-copy-button', {
-    text: function(trigger) {
-      const codeEl = trigger.previousElementSibling.cloneNode(true);
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
-        }
-      }
-      return codeEl.innerText;
-    }
-  });
-  clipboard.on('success', function(e) {
+  const onCopySuccess = function(e) {
     // button target
     const button = e.trigger;
     // don't keep focus
@@ -806,7 +882,47 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     }, 1000);
     // clear code selection
     e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
   });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("http:\/\/arelbundock\.com");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
   function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
     const config = {
       allowHTML: true,
@@ -841,24 +957,64 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       try { href = new URL(href).hash; } catch {}
       const id = href.replace(/^#\/?/, "");
       const note = window.document.getElementById(id);
-      return note.innerHTML;
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
     });
   }
   const xrefs = window.document.querySelectorAll('a.quarto-xref');
   const processXRef = (id, note) => {
-    if (id.startsWith('sec-')) {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
       // Special case sections, only their first couple elements
       const container = document.createElement("div");
       if (note.children && note.children.length > 2) {
-        for (let i = 0; i < 2; i++) {
-          container.appendChild(note.children[i].cloneNode(true));
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
         }
         return container.innerHTML
       } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
         return note.innerHTML;
       }
     } else {
-      return note.innerHTML;
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
     }
   }
   for (var i=0; i<xrefs.length; i++) {
@@ -867,27 +1023,56 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       instance.disable();
       let url = xref.getAttribute('href');
       let hash = undefined; 
-      try { hash = new URL(url).hash; } catch {}
-      const id = hash.replace(/^#\/?/, "");
-      const note = window.document.getElementById(id);
-      if (note !== null) {
-        try {
-          const html = processXRef(id, note);
-          instance.setContent(html);
-        } finally {
-          instance.enable();
-          instance.show();
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
         }
       } else {
-        // See if we can fetch this
-        fetch(url.split('#')[0])
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
         .then(res => res.text())
         .then(html => {
           const parser = new DOMParser();
           const htmlDoc = parser.parseFromString(html, "text/html");
-          const note = htmlDoc.getElementById(id);
+          const note = htmlDoc.querySelector('main.content');
           if (note !== null) {
-            const html = processXRef(id, note);
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
             instance.setContent(html);
           } 
         }).finally(() => {
@@ -965,6 +1150,32 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
         });
         selectedAnnoteEl = undefined;
       };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
       // Attach click handler to the DT
       const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
       for (const annoteDlNode of annoteDls) {

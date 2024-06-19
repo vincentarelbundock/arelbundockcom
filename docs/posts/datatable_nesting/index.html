@@ -2,14 +2,14 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.4.151">
+<meta name="generator" content="quarto-1.5.43">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Vincent Arel-Bundock">
 <meta name="dcterms.date" content="2020-08-17">
 
-<title>Vincent Arel-Bundock - Nesting with data.table and tidyverse</title>
+<title>Vincent Arel-Bundock – Nesting with data.table and tidyverse</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -24,7 +24,7 @@ ul.task-list li input[type="checkbox"] {
 }
 /* CSS for syntax highlighting */
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span { line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -35,7 +35,7 @@ div.sourceCode { overflow: auto; }
 }
 @media print {
 pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
 }
 pre.numberSource code
   { counter-reset: source-line 0; }
@@ -81,12 +81,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   "collapse-after": 3,
   "panel-placement": "end",
   "type": "overlay",
-  "limit": 20,
+  "limit": 50,
   "keyboard-shortcut": [
     "f",
     "/",
     "s"
   ],
+  "show-item-context": false,
   "language": {
     "search-no-results-text": "No results",
     "search-matching-documents-text": "matching documents",
@@ -95,13 +96,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-more-match-text": "more match in this document",
     "search-more-matches-text": "more matches in this document",
     "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
     "search-detached-cancel-button-title": "Cancel",
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
 }</script>
-<script src="../../site_libs/kePrint-0.0.1/kePrint.js"></script>
-<link href="../../site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
 
 
 </head>
@@ -109,8 +109,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <body class="nav-fixed fullcontent">
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg navbar-dark ">
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
@@ -118,52 +118,52 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../files/arel-bundock_cv.pdf" rel="" target="">
- <span class="menu-text">CV</span></a>
+    <a class="nav-link" href="../../files/arel-bundock_cv.pdf"> 
+<span class="menu-text">CV</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#sec-research" rel="" target="">
- <span class="menu-text">Research</span></a>
+    <a class="nav-link" href="../../index.html#sec-research"> 
+<span class="menu-text">Research</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#sec-code" rel="" target="">
- <span class="menu-text">Code</span></a>
+    <a class="nav-link" href="../../index.html#sec-code"> 
+<span class="menu-text">Code</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#sec-data" rel="" target="">
- <span class="menu-text">Data</span></a>
+    <a class="nav-link" href="../../index.html#sec-data"> 
+<span class="menu-text">Data</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../blog.html" rel="" target="">
- <span class="menu-text">Blog</span></a>
+    <a class="nav-link" href="../../blog.html"> 
+<span class="menu-text">Blog</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../acmq.html" rel="" target="">
- <span class="menu-text">Livre</span></a>
+    <a class="nav-link" href="../../acmq.html"> 
+<span class="menu-text">Livre</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index_fr.html" rel="" target="">
- <span class="menu-text">Fr</span></a>
+    <a class="nav-link" href="../../index_fr.html"> 
+<span class="menu-text">Fr</span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/vincentarelbundock" rel="" target=""><i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/vincentarelbundock"> <i class="bi bi-github" role="img">
 </i> 
- <span class="menu-text"></span></a>
+<span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="mailto:vincent.arel-bundock@umontreal.ca" rel="" target=""><i class="bi bi-envelope" role="img">
+    <a class="nav-link" href="mailto:vincent.arel-bundock@umontreal.ca"> <i class="bi bi-envelope" role="img">
 </i> 
- <span class="menu-text"></span></a>
+<span class="menu-text"></span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
-          <div class="quarto-navbar-tools">
+            <div class="quarto-navbar-tools">
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -207,197 +207,399 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
+
 <p>The <code>nest</code>/<code>unnest</code> programming pattern can be a useful way to organize your data analyses in <code>R</code>. The idea is to store a series of objects (e.g., datasets, models, summaries) in a “list-column.” A list-column is simply a column in your data frame where each entry is a list. Each of the lists in your list-column can itself contain any object you want, including other datasets or statistical model objects. The benefit of a list columns is that analysts can operate on them using standard tools such as <code>lapply</code> or <code>purrr::map</code>.</p>
 <p>One common use-case is to split a dataset into subgroups, and to “nest” those subgroups of the data into a list-column. Then, we can estimate models and summarize the data easily by operating on that list column.</p>
 <p>I could not find an easy introductory tutorial for nesting list-columns in <code>data.table</code>, so I decided to write this notebook. In it, I compare how list-columns can be created in both <code>data.table</code> and <code>tidyverse</code>.</p>
 <p>To begin, we load libraries and download the Guerry data from <a href="vincentarelbundock.github.io/Rdatasets/">Rdatasets</a>:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(data.table)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in system("timedatectl", intern = TRUE): running command 'timedatectl'
-had status 1</code></pre>
-</div>
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(broom)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(modelsummary)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(microbenchmark)</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>url <span class="ot">&lt;-</span> <span class="st">"https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv"</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">fread</span>(url)</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(dat)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(broom)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(modelsummary)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(microbenchmark)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>url <span class="ot">&lt;-</span> <span class="st">"https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv"</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">fread</span>(url)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(dat)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <section id="data.table" class="level2">
 <h2 class="anchored" data-anchor-id="data.table"><code>data.table</code></h2>
 <p>In <code>data.table</code>, we can split our dataset using the <code>by</code> argument, and return any summary of the data we want inside a list object. For instance, we calculate the standard deviation of the “Clergy” variable for each region by typing:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>dat[, <span class="fu">list</span>(<span class="at">clergy_sd=</span><span class="fu">sd</span>(Clergy)), by<span class="ot">=</span>Region]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>dat[, <span class="fu">list</span>(<span class="at">clergy_sd=</span><span class="fu">sd</span>(Clergy)), by<span class="ot">=</span>Region]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   Region clergy_sd
+   &lt;char&gt;     &lt;num&gt;
 1:      E  19.04754
 2:      N  24.09845
 3:      C  25.03527
 4:      S  25.76706
-5:      W  20.29181</code></pre>
+5:      W  20.29181
+6:               NA</code></pre>
 </div>
 </div>
 <p>To create a list-column, we use the same syntax, but instead of returning a single numeric value (<code>sd(Clergy)</code>), we return a list with the <a href="https://cran.r-project.org/web/packages/data.table/vignettes/datatable-sd-usage.html">“Subset of Data”</a> special object (<code>.SD</code>) inside:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">=</span> dat[, <span class="fu">list</span>(<span class="at">data=</span><span class="fu">list</span>(.SD)), by<span class="ot">=</span>Region]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">=</span> dat[, <span class="fu">list</span>(<span class="at">data=</span><span class="fu">list</span>(.SD)), by<span class="ot">=</span>Region]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>The result is a data table with a new list-column called <code>data</code>. Each element of the <code>data</code> column is now a list, with a data table inside, and each of those data tables has 17 rows and 23 columns:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>dat</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>dat</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   Region                data
+   &lt;char&gt;              &lt;list&gt;
 1:      E &lt;data.table[17x23]&gt;
 2:      N &lt;data.table[17x23]&gt;
 3:      C &lt;data.table[17x23]&gt;
 4:      S &lt;data.table[17x23]&gt;
-5:      W &lt;data.table[17x23]&gt;</code></pre>
+5:      W &lt;data.table[17x23]&gt;
+6:         &lt;data.table[1x23]&gt;</code></pre>
 </div>
 </div>
 <p>This is a convenient data structure, because it allows us to operate on the data subsets with standard commands like <code>lapply</code> or <code>purrr::map</code>. For instance, this estimates a separate linear regression model in each subset of the data:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>dat[, model <span class="sc">:</span><span class="er">=</span> <span class="fu">lapply</span>(data, <span class="cf">function</span>(x) <span class="fu">lm</span>(Donations <span class="sc">~</span> Clergy, x))]</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>dat</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>dat[, model <span class="sc">:</span><span class="er">=</span> <span class="fu">lapply</span>(data, <span class="cf">function</span>(x) <span class="fu">lm</span>(Donations <span class="sc">~</span> Clergy, x))]</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>dat</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   Region                data    model
+   &lt;char&gt;              &lt;list&gt;   &lt;list&gt;
 1:      E &lt;data.table[17x23]&gt; &lt;lm[12]&gt;
 2:      N &lt;data.table[17x23]&gt; &lt;lm[12]&gt;
 3:      C &lt;data.table[17x23]&gt; &lt;lm[12]&gt;
 4:      S &lt;data.table[17x23]&gt; &lt;lm[12]&gt;
-5:      W &lt;data.table[17x23]&gt; &lt;lm[12]&gt;</code></pre>
+5:      W &lt;data.table[17x23]&gt; &lt;lm[12]&gt;
+6:         &lt;data.table[1x23]&gt; &lt;lm[12]&gt;</code></pre>
 </div>
 </div>
 <p>Above, we see that the dataset now includes a new list-column called “model”. Each element of that column is a list, with a <code>lm</code> object inside. We can do cool things with this list-column. For example, we can pass it directly to <code>modelsummary</code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">modelsummary</span>(dat<span class="sc">$</span>model)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">modelsummary</span>(dat<span class="sc">$</span>model)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: Model has zero degrees of freedom!
+Warning: Model has zero degrees of freedom!</code></pre>
+</div>
 <div class="cell-output-display">
-<table class="table table-sm table-striped small" data-quarto-postprocess="true">
-<thead>
-<tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th"></th>
-<th style="text-align: center;" data-quarto-table-cell-role="th">&nbsp;(1)</th>
-<th style="text-align: center;" data-quarto-table-cell-role="th">&nbsp;&nbsp;(2)</th>
-<th style="text-align: center;" data-quarto-table-cell-role="th">&nbsp;&nbsp;(3)</th>
-<th style="text-align: center;" data-quarto-table-cell-role="th">&nbsp;&nbsp;(4)</th>
-<th style="text-align: center;" data-quarto-table-cell-role="th">&nbsp;&nbsp;(5)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">(Intercept)</td>
-<td style="text-align: center;">3459.206</td>
-<td style="text-align: center;">12616.594</td>
-<td style="text-align: center;">1906.380</td>
-<td style="text-align: center;">4792.878</td>
-<td style="text-align: center;">4646.248</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"></td>
-<td style="text-align: center;">(1698.357)</td>
-<td style="text-align: center;">(2708.688)</td>
-<td style="text-align: center;">(1719.969)</td>
-<td style="text-align: center;">(869.711)</td>
-<td style="text-align: center;">(4255.843)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Clergy</td>
-<td style="text-align: center;">43.731</td>
-<td style="text-align: center;">−110.731</td>
-<td style="text-align: center;">107.241</td>
-<td style="text-align: center;">−38.621</td>
-<td style="text-align: center;">91.106</td>
-</tr>
-<tr class="even">
-<td style="text-align: left; box-shadow: 0px 1.5px;"></td>
-<td style="text-align: center; box-shadow: 0px 1.5px;">(43.830)</td>
-<td style="text-align: center; box-shadow: 0px 1.5px;">(53.525)</td>
-<td style="text-align: center; box-shadow: 0px 1.5px;">(29.720)</td>
-<td style="text-align: center; box-shadow: 0px 1.5px;">(21.940)</td>
-<td style="text-align: center; box-shadow: 0px 1.5px;">(70.121)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Num.Obs.</td>
-<td style="text-align: center;">17</td>
-<td style="text-align: center;">17</td>
-<td style="text-align: center;">17</td>
-<td style="text-align: center;">17</td>
-<td style="text-align: center;">17</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">R2</td>
-<td style="text-align: center;">0.062</td>
-<td style="text-align: center;">0.222</td>
-<td style="text-align: center;">0.465</td>
-<td style="text-align: center;">0.171</td>
-<td style="text-align: center;">0.101</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">R2 Adj.</td>
-<td style="text-align: center;">0.000</td>
-<td style="text-align: center;">0.170</td>
-<td style="text-align: center;">0.429</td>
-<td style="text-align: center;">0.116</td>
-<td style="text-align: center;">0.041</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">AIC</td>
-<td style="text-align: center;">328.0</td>
-<td style="text-align: center;">342.8</td>
-<td style="text-align: center;">324.1</td>
-<td style="text-align: center;">314.7</td>
-<td style="text-align: center;">346.1</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">BIC</td>
-<td style="text-align: center;">330.5</td>
-<td style="text-align: center;">345.3</td>
-<td style="text-align: center;">326.6</td>
-<td style="text-align: center;">317.2</td>
-<td style="text-align: center;">348.6</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Log.Lik.</td>
-<td style="text-align: center;">−160.988</td>
-<td style="text-align: center;">−168.384</td>
-<td style="text-align: center;">−159.031</td>
-<td style="text-align: center;">−154.361</td>
-<td style="text-align: center;">−170.052</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">RMSE</td>
-<td style="text-align: center;">3136.83</td>
-<td style="text-align: center;">4846.46</td>
-<td style="text-align: center;">2795.64</td>
-<td style="text-align: center;">2124.14</td>
-<td style="text-align: center;">5346.24</td>
-</tr>
-</tbody>
-</table>
+ 
+
+  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tinytable_mh0jvepfdbvumg6muimc</title>
+    <style>
+.table td.tinytable_css_j183e22cfepvkdwc9p8l, .table th.tinytable_css_j183e22cfepvkdwc9p8l {    border-bottom: solid 0.1em #d3d8dc; }
+.table td.tinytable_css_wvc9iie7rljtlj6hl1gl, .table th.tinytable_css_wvc9iie7rljtlj6hl1gl {    text-align: left; }
+.table td.tinytable_css_g0xtqk2qsz2r1a81r1mr, .table th.tinytable_css_g0xtqk2qsz2r1a81r1mr {    text-align: center; }
+.table td.tinytable_css_pt4jzsecauquluouo5ui, .table th.tinytable_css_pt4jzsecauquluouo5ui {    text-align: center; }
+.table td.tinytable_css_db2l7l54797so35vzhl9, .table th.tinytable_css_db2l7l54797so35vzhl9 {    text-align: center; }
+.table td.tinytable_css_sxfwvkj8rl4do3gsetoe, .table th.tinytable_css_sxfwvkj8rl4do3gsetoe {    text-align: center; }
+.table td.tinytable_css_i7otjxmw91ckl7py7s7j, .table th.tinytable_css_i7otjxmw91ckl7py7s7j {    text-align: center; }
+.table td.tinytable_css_ucnyayiye51o23ka1b21, .table th.tinytable_css_ucnyayiye51o23ka1b21 {    text-align: center; }
+.table td.tinytable_css_3nbbmugdw0iv7700up5r, .table th.tinytable_css_3nbbmugdw0iv7700up5r {    border-bottom: solid 0.05em black; }
+    </style>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+    </script>
+  
+
+  
+    <div class="container">
+      <table class="table table-borderless" id="tinytable_mh0jvepfdbvumg6muimc" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        <thead>
+        
+              <tr>
+                <th scope="col"> </th>
+                <th scope="col">(1)</th>
+                <th scope="col">(2)</th>
+                <th scope="col">(3)</th>
+                <th scope="col">(4)</th>
+                <th scope="col">(5)</th>
+                <th scope="col">(6)</th>
+              </tr>
+        </thead>
+        
+        <tbody>
+                <tr>
+                  <td>(Intercept)</td>
+                  <td>3459.206  </td>
+                  <td>12616.594 </td>
+                  <td>1906.380  </td>
+                  <td>4792.878 </td>
+                  <td>4646.248  </td>
+                  <td>37015.000</td>
+                </tr>
+                <tr>
+                  <td>           </td>
+                  <td>(1698.357)</td>
+                  <td>(2708.688)</td>
+                  <td>(1719.969)</td>
+                  <td>(869.711)</td>
+                  <td>(4255.843)</td>
+                  <td>         </td>
+                </tr>
+                <tr>
+                  <td>Clergy     </td>
+                  <td>43.731    </td>
+                  <td>-110.731  </td>
+                  <td>107.241   </td>
+                  <td>-38.621  </td>
+                  <td>91.106    </td>
+                  <td>         </td>
+                </tr>
+                <tr>
+                  <td>           </td>
+                  <td>(43.830)  </td>
+                  <td>(53.525)  </td>
+                  <td>(29.720)  </td>
+                  <td>(21.940) </td>
+                  <td>(70.121)  </td>
+                  <td>         </td>
+                </tr>
+                <tr>
+                  <td>Num.Obs.   </td>
+                  <td>17        </td>
+                  <td>17        </td>
+                  <td>17        </td>
+                  <td>17       </td>
+                  <td>17        </td>
+                  <td>1        </td>
+                </tr>
+                <tr>
+                  <td>R2         </td>
+                  <td>0.062     </td>
+                  <td>0.222     </td>
+                  <td>0.465     </td>
+                  <td>0.171    </td>
+                  <td>0.101     </td>
+                  <td>0.000    </td>
+                </tr>
+                <tr>
+                  <td>R2 Adj.    </td>
+                  <td>0.000     </td>
+                  <td>0.170     </td>
+                  <td>0.429     </td>
+                  <td>0.116    </td>
+                  <td>0.041     </td>
+                  <td>0.000    </td>
+                </tr>
+                <tr>
+                  <td>AIC        </td>
+                  <td>328.0     </td>
+                  <td>342.8     </td>
+                  <td>324.1     </td>
+                  <td>314.7    </td>
+                  <td>346.1     </td>
+                  <td>         </td>
+                </tr>
+                <tr>
+                  <td>BIC        </td>
+                  <td>330.5     </td>
+                  <td>345.3     </td>
+                  <td>326.6     </td>
+                  <td>317.2    </td>
+                  <td>348.6     </td>
+                  <td>         </td>
+                </tr>
+                <tr>
+                  <td>Log.Lik.   </td>
+                  <td>-160.988  </td>
+                  <td>-168.384  </td>
+                  <td>-159.031  </td>
+                  <td>-154.361 </td>
+                  <td>-170.052  </td>
+                  <td>         </td>
+                </tr>
+                <tr>
+                  <td>RMSE       </td>
+                  <td>3136.83   </td>
+                  <td>4846.46   </td>
+                  <td>2795.64   </td>
+                  <td>2124.14  </td>
+                  <td>5346.24   </td>
+                  <td>0.00     </td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <script>
+      function styleCell_tinytable_95xzqfzcrmfja9jtsx69(i, j, css_id) {
+        var table = document.getElementById("tinytable_mh0jvepfdbvumg6muimc");
+        table.rows[i].cells[j].classList.add(css_id);
+      }
+      function insertSpanRow(i, colspan, content) {
+        var table = document.getElementById('tinytable_mh0jvepfdbvumg6muimc');
+        var newRow = table.insertRow(i);
+        var newCell = newRow.insertCell(0);
+        newCell.setAttribute("colspan", colspan);
+        // newCell.innerText = content;
+        // this may be unsafe, but innerText does not interpret <br>
+        newCell.innerHTML = content;
+      }
+      function spanCell_tinytable_95xzqfzcrmfja9jtsx69(i, j, rowspan, colspan) {
+        var table = document.getElementById("tinytable_mh0jvepfdbvumg6muimc");
+        const targetRow = table.rows[i];
+        const targetCell = targetRow.cells[j];
+        for (let r = 0; r < rowspan; r++) {
+          // Only start deleting cells to the right for the first row (r == 0)
+          if (r === 0) {
+            // Delete cells to the right of the target cell in the first row
+            for (let c = colspan - 1; c > 0; c--) {
+              if (table.rows[i + r].cells[j + c]) {
+                table.rows[i + r].deleteCell(j + c);
+              }
+            }
+          }
+          // For rows below the first, delete starting from the target column
+          if (r > 0) {
+            for (let c = colspan - 1; c >= 0; c--) {
+              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
+                table.rows[i + r].deleteCell(j);
+              }
+            }
+          }
+        }
+        // Set rowspan and colspan of the target cell
+        targetCell.rowSpan = rowspan;
+        targetCell.colSpan = colspan;
+      }
+
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 0, 'tinytable_css_j183e22cfepvkdwc9p8l') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 1, 'tinytable_css_j183e22cfepvkdwc9p8l') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 2, 'tinytable_css_j183e22cfepvkdwc9p8l') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 3, 'tinytable_css_j183e22cfepvkdwc9p8l') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 4, 'tinytable_css_j183e22cfepvkdwc9p8l') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 5, 'tinytable_css_j183e22cfepvkdwc9p8l') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 6, 'tinytable_css_j183e22cfepvkdwc9p8l') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(1, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(2, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(3, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(5, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(6, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(7, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(8, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(9, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(10, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(11, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(1, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(2, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(3, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(5, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(6, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(7, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(8, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(9, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(10, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(11, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(1, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(2, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(3, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(5, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(6, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(7, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(8, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(9, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(10, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(11, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(1, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(2, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(3, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(5, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(6, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(7, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(8, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(9, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(10, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(11, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(1, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(2, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(3, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(5, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(6, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(7, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(8, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(9, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(10, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(11, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(1, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(2, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(3, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(5, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(6, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(7, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(8, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(9, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(10, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(11, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(1, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(2, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(3, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(5, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(6, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(7, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(8, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(9, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(10, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(11, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 0, 'tinytable_css_3nbbmugdw0iv7700up5r') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 1, 'tinytable_css_3nbbmugdw0iv7700up5r') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 2, 'tinytable_css_3nbbmugdw0iv7700up5r') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 3, 'tinytable_css_3nbbmugdw0iv7700up5r') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 4, 'tinytable_css_3nbbmugdw0iv7700up5r') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 5, 'tinytable_css_3nbbmugdw0iv7700up5r') })
+window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 6, 'tinytable_css_3nbbmugdw0iv7700up5r') })
+    </script>
+
+  
 
 
 </div>
 </div>
 <p>We could also use the <code>broom::tidy</code> function to extract model estimates in a tidy format:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>dat[, result <span class="sc">:</span><span class="er">=</span> <span class="fu">lapply</span>(model, tidy)]</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>dat</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>dat[, result <span class="sc">:</span><span class="er">=</span> <span class="fu">lapply</span>(model, tidy)]</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>dat</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   Region                data    model        result
+   &lt;char&gt;              &lt;list&gt;   &lt;list&gt;        &lt;list&gt;
 1:      E &lt;data.table[17x23]&gt; &lt;lm[12]&gt; &lt;tbl_df[2x5]&gt;
 2:      N &lt;data.table[17x23]&gt; &lt;lm[12]&gt; &lt;tbl_df[2x5]&gt;
 3:      C &lt;data.table[17x23]&gt; &lt;lm[12]&gt; &lt;tbl_df[2x5]&gt;
 4:      S &lt;data.table[17x23]&gt; &lt;lm[12]&gt; &lt;tbl_df[2x5]&gt;
-5:      W &lt;data.table[17x23]&gt; &lt;lm[12]&gt; &lt;tbl_df[2x5]&gt;</code></pre>
+5:      W &lt;data.table[17x23]&gt; &lt;lm[12]&gt; &lt;tbl_df[2x5]&gt;
+6:         &lt;data.table[1x23]&gt; &lt;lm[12]&gt; &lt;tbl_df[2x5]&gt;</code></pre>
 </div>
 </div>
 <p>In this new “result” list-column, each entry is a list with a data frame-like object inside (a <code>tibble</code>). This data frame includes information about coefficient estimates, standard errors, etc. To extract that information from the list-column we move to the final step of today’s demonstration: unnesting.</p>
 <p>Since each element of the <code>result</code> column is a list with a single data frame inside, we simply extract that single element with brackets <code>[[1]]</code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>dat[, result[[<span class="dv">1</span>]], by<span class="ot">=</span>Region]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>dat[, result[[<span class="dv">1</span>]], by<span class="ot">=</span>Region]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>    Region        term    estimate  std.error  statistic      p.value
+    &lt;char&gt;      &lt;char&gt;       &lt;num&gt;      &lt;num&gt;      &lt;num&gt;        &lt;num&gt;
  1:      E (Intercept)  3459.20615 1698.35697  2.0367957 5.972055e-02
  2:      E      Clergy    43.73143   43.82991  0.9977531 3.342234e-01
  3:      N (Intercept) 12616.59395 2708.68810  4.6578246 3.094474e-04
@@ -407,34 +609,36 @@ had status 1</code></pre>
  7:      S (Intercept)  4792.87834  869.71107  5.5108857 5.982135e-05
  8:      S      Clergy   -38.62128   21.94008 -1.7603077 9.872506e-02
  9:      W (Intercept)  4646.24822 4255.84350  1.0917338 2.921758e-01
-10:      W      Clergy    91.10633   70.12076  1.2992775 2.134648e-01</code></pre>
+10:      W      Clergy    91.10633   70.12076  1.2992775 2.134648e-01
+11:        (Intercept) 37015.00000        NaN        NaN          NaN
+12:             Clergy          NA         NA         NA           NA</code></pre>
 </div>
 </div>
 <p>Putting everything together, we have:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Nest</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">=</span> dat[, <span class="fu">list</span>(<span class="at">data=</span><span class="fu">list</span>(.SD)), by<span class="ot">=</span>Region]</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Operations</span></span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>dat[, model <span class="sc">:</span><span class="er">=</span> <span class="fu">lapply</span>(data, <span class="cf">function</span>(x) <span class="fu">lm</span>(Donations <span class="sc">~</span> Clergy, x))]</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>dat[, result <span class="sc">:</span><span class="er">=</span> <span class="fu">lapply</span>(model, tidy)]</span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Unnest</span></span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>dat[, result[[<span class="dv">1</span>]], by<span class="ot">=</span>Region]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Nest</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">=</span> dat[, <span class="fu">list</span>(<span class="at">data=</span><span class="fu">list</span>(.SD)), by<span class="ot">=</span>Region]</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Operations</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>dat[, model <span class="sc">:</span><span class="er">=</span> <span class="fu">lapply</span>(data, <span class="cf">function</span>(x) <span class="fu">lm</span>(Donations <span class="sc">~</span> Clergy, x))]</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>dat[, result <span class="sc">:</span><span class="er">=</span> <span class="fu">lapply</span>(model, tidy)]</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Unnest</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>dat[, result[[<span class="dv">1</span>]], by<span class="ot">=</span>Region]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="tidyverse" class="level2">
 <h2 class="anchored" data-anchor-id="tidyverse"><code>tidyverse</code></h2>
 <p>The same result can be achieved in a <code>tidyverse</code> style:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="st">"https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv"</span> <span class="sc">%&gt;%</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>       read_csv <span class="sc">%&gt;%</span></span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>       drop_na <span class="sc">%&gt;%</span></span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>       <span class="fu">nest_by</span>(Region) <span class="sc">%&gt;%</span></span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>       <span class="fu">mutate</span>(<span class="at">model =</span> <span class="fu">list</span>(<span class="fu">lm</span>(Donations <span class="sc">~</span> Clergy, data)),</span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>              <span class="at">result =</span> <span class="fu">list</span>(<span class="fu">tidy</span>(model))) <span class="sc">%&gt;%</span></span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>       <span class="fu">unnest</span>(result)</span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>dat</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="st">"https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv"</span> <span class="sc">%&gt;%</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>       read_csv <span class="sc">%&gt;%</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>       drop_na <span class="sc">%&gt;%</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>       <span class="fu">nest_by</span>(Region) <span class="sc">%&gt;%</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>       <span class="fu">mutate</span>(<span class="at">model =</span> <span class="fu">list</span>(<span class="fu">lm</span>(Donations <span class="sc">~</span> Clergy, data)),</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>              <span class="at">result =</span> <span class="fu">list</span>(<span class="fu">tidy</span>(model))) <span class="sc">%&gt;%</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>       <span class="fu">unnest</span>(result)</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>dat</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 10 × 8
 # Groups:   Region [5]
@@ -457,28 +661,35 @@ had status 1</code></pre>
 <h2 class="anchored" data-anchor-id="benchmarking">Benchmarking</h2>
 <p>Admittedly, benchmarks are pretty useless in this context, because unnesting is unlikely to be your major bottleneck unless you are dealing with a ton of subgroups. Still, it is interesting to note that unnesting <code>data.table</code> is about 8x faster than <code>tidyverse</code> in my naive tests:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">=</span> <span class="cf">function</span>(k) <span class="fu">lm</span>(y <span class="sc">~</span> x, k)</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>dat_dt <span class="ot">=</span> <span class="fu">data.table</span>(<span class="at">group=</span><span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5000</span>, <span class="fl">1e4</span>, <span class="at">replace=</span><span class="cn">TRUE</span>),</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>                    <span class="at">y=</span><span class="fu">rnorm</span>(<span class="fl">1e4</span>), </span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>                    <span class="at">x=</span><span class="fu">rnorm</span>(<span class="fl">1e4</span>))</span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>dat_dt <span class="ot">=</span> dat_dt[, .(<span class="at">data=</span>.(.SD)), by<span class="ot">=</span>group][</span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>                , model <span class="sc">:</span><span class="er">=</span> <span class="fu">lapply</span>(data, fit)][</span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>                , result <span class="sc">:</span><span class="er">=</span> <span class="fu">lapply</span>(model, tidy)]</span>
-<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>dat_tb <span class="ot">=</span> <span class="fu">tibble</span>(dat_dt)</span>
-<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>unnest_dt <span class="ot">=</span> <span class="cf">function</span>() {</span>
-<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>  dat_dt[, result[[1L]], by<span class="ot">=</span>group][dat_dt, on<span class="ot">=</span><span class="st">'group'</span>]</span>
-<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>unnest_tb <span class="ot">=</span> <span class="cf">function</span>() {</span>
-<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>  dat_dt <span class="sc">%&gt;%</span> <span class="fu">unnest</span>(result)</span>
-<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a><span class="fu">microbenchmark</span>(<span class="fu">unnest_dt</span>(), <span class="fu">unnest_tb</span>(), <span class="at">times=</span><span class="dv">5</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">=</span> <span class="cf">function</span>(k) <span class="fu">lm</span>(y <span class="sc">~</span> x, k)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>dat_dt <span class="ot">=</span> <span class="fu">data.table</span>(<span class="at">group=</span><span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5000</span>, <span class="fl">1e4</span>, <span class="at">replace=</span><span class="cn">TRUE</span>),</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>                    <span class="at">y=</span><span class="fu">rnorm</span>(<span class="fl">1e4</span>), </span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>                    <span class="at">x=</span><span class="fu">rnorm</span>(<span class="fl">1e4</span>))</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>dat_dt <span class="ot">=</span> dat_dt[, .(<span class="at">data=</span>.(.SD)), by<span class="ot">=</span>group][</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>                , model <span class="sc">:</span><span class="er">=</span> <span class="fu">lapply</span>(data, fit)][</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>                , result <span class="sc">:</span><span class="er">=</span> <span class="fu">lapply</span>(model, tidy)]</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>dat_tb <span class="ot">=</span> <span class="fu">tibble</span>(dat_dt)</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>unnest_dt <span class="ot">=</span> <span class="cf">function</span>() {</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>  dat_dt[, result[[<span class="dv">1</span>L]], by<span class="ot">=</span>group][dat_dt, on<span class="ot">=</span><span class="st">'group'</span>]</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>unnest_tb <span class="ot">=</span> <span class="cf">function</span>() {</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>  dat_dt <span class="sc">%&gt;%</span> <span class="fu">unnest</span>(result)</span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a><span class="fu">microbenchmark</span>(<span class="fu">unnest_dt</span>(), <span class="fu">unnest_tb</span>(), <span class="at">times=</span><span class="dv">5</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in microbenchmark(unnest_dt(), unnest_tb(), times = 5): less accurate
+nanosecond times to avoid potential integer overflows</code></pre>
+</div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Unit: milliseconds
-        expr      min       lq     mean   median       uq      max neval cld
- unnest_dt() 11.78367 11.98941 14.17848 13.84509 16.08075 17.19348     5  a 
- unnest_tb() 34.83939 35.19415 37.41286 36.53685 39.98738 40.50653     5   b</code></pre>
+        expr       min       lq      mean    median        uq       max neval
+ unnest_dt()  3.152695  3.19554  3.546828  3.320959  3.964905  4.100041     5
+ unnest_tb() 10.551801 10.57566 11.106588 10.777178 11.744491 11.883809     5
+ cld
+  a 
+   b</code></pre>
 </div>
 </div>
 <p>Note that in the code above, I merged the original dataset back into data.table for a fairer comparison (<code>tidyr::unnest</code> returns all the original data).</p>
@@ -522,18 +733,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     }
     return false;
   }
-  const clipboard = new window.ClipboardJS('.code-copy-button', {
-    text: function(trigger) {
-      const codeEl = trigger.previousElementSibling.cloneNode(true);
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
-        }
-      }
-      return codeEl.innerText;
-    }
-  });
-  clipboard.on('success', function(e) {
+  const onCopySuccess = function(e) {
     // button target
     const button = e.trigger;
     // don't keep focus
@@ -565,7 +765,47 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     }, 1000);
     // clear code selection
     e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
   });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("http:\/\/arelbundock\.com");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
   function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
     const config = {
       allowHTML: true,
@@ -600,24 +840,64 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       try { href = new URL(href).hash; } catch {}
       const id = href.replace(/^#\/?/, "");
       const note = window.document.getElementById(id);
-      return note.innerHTML;
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
     });
   }
   const xrefs = window.document.querySelectorAll('a.quarto-xref');
   const processXRef = (id, note) => {
-    if (id.startsWith('sec-')) {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
       // Special case sections, only their first couple elements
       const container = document.createElement("div");
       if (note.children && note.children.length > 2) {
-        for (let i = 0; i < 2; i++) {
-          container.appendChild(note.children[i].cloneNode(true));
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
         }
         return container.innerHTML
       } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
         return note.innerHTML;
       }
     } else {
-      return note.innerHTML;
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
     }
   }
   for (var i=0; i<xrefs.length; i++) {
@@ -626,27 +906,56 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       instance.disable();
       let url = xref.getAttribute('href');
       let hash = undefined; 
-      try { hash = new URL(url).hash; } catch {}
-      const id = hash.replace(/^#\/?/, "");
-      const note = window.document.getElementById(id);
-      if (note !== null) {
-        try {
-          const html = processXRef(id, note);
-          instance.setContent(html);
-        } finally {
-          instance.enable();
-          instance.show();
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
         }
       } else {
-        // See if we can fetch this
-        fetch(url.split('#')[0])
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
         .then(res => res.text())
         .then(html => {
           const parser = new DOMParser();
           const htmlDoc = parser.parseFromString(html, "text/html");
-          const note = htmlDoc.getElementById(id);
+          const note = htmlDoc.querySelector('main.content');
           if (note !== null) {
-            const html = processXRef(id, note);
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
             instance.setContent(html);
           } 
         }).finally(() => {
@@ -724,6 +1033,32 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
         });
         selectedAnnoteEl = undefined;
       };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
       // Attach click handler to the DT
       const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
       for (const annoteDlNode of annoteDls) {

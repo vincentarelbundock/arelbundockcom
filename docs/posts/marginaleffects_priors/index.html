@@ -2,14 +2,14 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.4.151">
+<meta name="generator" content="quarto-1.5.43">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Vincent Arel-Bundock">
 <meta name="dcterms.date" content="2023-05-01">
 
-<title>Vincent Arel-Bundock - Prior Predictive Checks with marginaleffects and brms</title>
+<title>Vincent Arel-Bundock – Prior Predictive Checks with marginaleffects and brms</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -24,7 +24,7 @@ ul.task-list li input[type="checkbox"] {
 }
 /* CSS for syntax highlighting */
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span { line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -35,7 +35,7 @@ div.sourceCode { overflow: auto; }
 }
 @media print {
 pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
 }
 pre.numberSource code
   { counter-reset: source-line 0; }
@@ -60,6 +60,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
+  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -100,12 +101,13 @@ div.csl-indent {
   "collapse-after": 3,
   "panel-placement": "end",
   "type": "overlay",
-  "limit": 20,
+  "limit": 50,
   "keyboard-shortcut": [
     "f",
     "/",
     "s"
   ],
+  "show-item-context": false,
   "language": {
     "search-no-results-text": "No results",
     "search-matching-documents-text": "matching documents",
@@ -114,6 +116,7 @@ div.csl-indent {
     "search-more-match-text": "more match in this document",
     "search-more-matches-text": "more matches in this document",
     "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
     "search-detached-cancel-button-title": "Cancel",
     "search-submit-button-title": "Submit",
     "search-label": "Search"
@@ -126,8 +129,8 @@ div.csl-indent {
 <body class="nav-fixed fullcontent">
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg navbar-dark ">
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
@@ -135,52 +138,52 @@ div.csl-indent {
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../files/arel-bundock_cv.pdf" rel="" target="">
- <span class="menu-text">CV</span></a>
+    <a class="nav-link" href="../../files/arel-bundock_cv.pdf"> 
+<span class="menu-text">CV</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#sec-research" rel="" target="">
- <span class="menu-text">Research</span></a>
+    <a class="nav-link" href="../../index.html#sec-research"> 
+<span class="menu-text">Research</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#sec-code" rel="" target="">
- <span class="menu-text">Code</span></a>
+    <a class="nav-link" href="../../index.html#sec-code"> 
+<span class="menu-text">Code</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#sec-data" rel="" target="">
- <span class="menu-text">Data</span></a>
+    <a class="nav-link" href="../../index.html#sec-data"> 
+<span class="menu-text">Data</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../blog.html" rel="" target="">
- <span class="menu-text">Blog</span></a>
+    <a class="nav-link" href="../../blog.html"> 
+<span class="menu-text">Blog</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../acmq.html" rel="" target="">
- <span class="menu-text">Livre</span></a>
+    <a class="nav-link" href="../../acmq.html"> 
+<span class="menu-text">Livre</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index_fr.html" rel="" target="">
- <span class="menu-text">Fr</span></a>
+    <a class="nav-link" href="../../index_fr.html"> 
+<span class="menu-text">Fr</span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/vincentarelbundock" rel="" target=""><i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/vincentarelbundock"> <i class="bi bi-github" role="img">
 </i> 
- <span class="menu-text"></span></a>
+<span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="mailto:vincent.arel-bundock@umontreal.ca" rel="" target=""><i class="bi bi-envelope" role="img">
+    <a class="nav-link" href="mailto:vincent.arel-bundock@umontreal.ca"> <i class="bi bi-envelope" role="img">
 </i> 
- <span class="menu-text"></span></a>
+<span class="menu-text"></span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
-          <div class="quarto-navbar-tools">
+            <div class="quarto-navbar-tools">
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -220,6 +223,7 @@ div.csl-indent {
     
 <!-- main -->
 <main class="content quarto-banner-title-block" id="quarto-document-content">
+
 
 
 
@@ -268,57 +272,166 @@ div.csl-indent {
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">gof_map =</span> <span class="cn">NA</span>,</span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">shape =</span> term <span class="sc">:</span> contrast <span class="sc">~</span> model)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
-<table class="table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th style="text-align: left;"></th>
-<th style="text-align: right;">Prior</th>
-<th style="text-align: right;">Posterior</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Age +1</td>
-<td style="text-align: right;">-0.0037</td>
-<td style="text-align: right;">-0.0058</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"></td>
-<td style="text-align: right;">[-0.3923, 0.3908]</td>
-<td style="text-align: right;">[-0.0079, -0.0037]</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">PClass 2nd - 1st</td>
-<td style="text-align: right;">-0.0029</td>
-<td style="text-align: right;">-0.19</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"></td>
-<td style="text-align: right;">[-0.3935, 0.3924]</td>
-<td style="text-align: right;">[-0.27, -0.12]</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">PClass 3rd - 1st</td>
-<td style="text-align: right;">0.00095</td>
-<td style="text-align: right;">-0.38</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"></td>
-<td style="text-align: right;">[-0.39828, 0.38614]</td>
-<td style="text-align: right;">[-0.45, -0.31]</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">SexCode 1 - 0</td>
-<td style="text-align: right;">-0.00023</td>
-<td style="text-align: right;">0.49</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"></td>
-<td style="text-align: right;">[-0.39916, 0.39004]</td>
-<td style="text-align: right;">[0.43, 0.55]</td>
-</tr>
-</tbody>
-</table>
+ 
+
+  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tinytable_80tzu777dvqr0bpp8oyp</title>
+    <style>
+.table td.tinytable_css_90owrdwgfygg21wd1wi9, .table th.tinytable_css_90owrdwgfygg21wd1wi9 {    border-bottom: solid 0.1em #d3d8dc; }
+.table td.tinytable_css_fw3biexxzeryjoiclisy, .table th.tinytable_css_fw3biexxzeryjoiclisy {    text-align: left; }
+.table td.tinytable_css_lfvqy1asylh8cq4to2oo, .table th.tinytable_css_lfvqy1asylh8cq4to2oo {    text-align: center; }
+.table td.tinytable_css_foovms8qh278a697ij5j, .table th.tinytable_css_foovms8qh278a697ij5j {    text-align: center; }
+    </style>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+    </script>
+  
+
+  
+    <div class="container">
+      <table class="table table-borderless" id="tinytable_80tzu777dvqr0bpp8oyp" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        <thead>
+        
+              <tr>
+                <th scope="col"> </th>
+                <th scope="col">Prior</th>
+                <th scope="col">Posterior</th>
+              </tr>
+        </thead>
+        
+        <tbody>
+                <tr>
+                  <td>Age mean(+1)                </td>
+                  <td>-0.0036            </td>
+                  <td>-0.0058           </td>
+                </tr>
+                <tr>
+                  <td>                            </td>
+                  <td>[-0.3815, 0.3902]  </td>
+                  <td>[-0.0080, -0.0036]</td>
+                </tr>
+                <tr>
+                  <td>PClass mean(2nd) - mean(1st)</td>
+                  <td>-0.0021            </td>
+                  <td>-0.19             </td>
+                </tr>
+                <tr>
+                  <td>                            </td>
+                  <td>[-0.3959, 0.3977]  </td>
+                  <td>[-0.27, -0.12]    </td>
+                </tr>
+                <tr>
+                  <td>PClass mean(3rd) - mean(1st)</td>
+                  <td>-0.0089            </td>
+                  <td>-0.38             </td>
+                </tr>
+                <tr>
+                  <td>                            </td>
+                  <td>[-0.3858, 0.4000]  </td>
+                  <td>[-0.45, -0.30]    </td>
+                </tr>
+                <tr>
+                  <td>SexCode mean(1) - mean(0)   </td>
+                  <td>0.00037            </td>
+                  <td>0.49              </td>
+                </tr>
+                <tr>
+                  <td>                            </td>
+                  <td>[-0.38998, 0.39533]</td>
+                  <td>[0.44, 0.55]      </td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <script>
+      function styleCell_tinytable_cyq14hkyfq0qfdor0kf0(i, j, css_id) {
+        var table = document.getElementById("tinytable_80tzu777dvqr0bpp8oyp");
+        table.rows[i].cells[j].classList.add(css_id);
+      }
+      function insertSpanRow(i, colspan, content) {
+        var table = document.getElementById('tinytable_80tzu777dvqr0bpp8oyp');
+        var newRow = table.insertRow(i);
+        var newCell = newRow.insertCell(0);
+        newCell.setAttribute("colspan", colspan);
+        // newCell.innerText = content;
+        // this may be unsafe, but innerText does not interpret <br>
+        newCell.innerHTML = content;
+      }
+      function spanCell_tinytable_cyq14hkyfq0qfdor0kf0(i, j, rowspan, colspan) {
+        var table = document.getElementById("tinytable_80tzu777dvqr0bpp8oyp");
+        const targetRow = table.rows[i];
+        const targetCell = targetRow.cells[j];
+        for (let r = 0; r < rowspan; r++) {
+          // Only start deleting cells to the right for the first row (r == 0)
+          if (r === 0) {
+            // Delete cells to the right of the target cell in the first row
+            for (let c = colspan - 1; c > 0; c--) {
+              if (table.rows[i + r].cells[j + c]) {
+                table.rows[i + r].deleteCell(j + c);
+              }
+            }
+          }
+          // For rows below the first, delete starting from the target column
+          if (r > 0) {
+            for (let c = colspan - 1; c >= 0; c--) {
+              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
+                table.rows[i + r].deleteCell(j);
+              }
+            }
+          }
+        }
+        // Set rowspan and colspan of the target cell
+        targetCell.rowSpan = rowspan;
+        targetCell.colSpan = colspan;
+      }
+
+window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(0, 0, 'tinytable_css_90owrdwgfygg21wd1wi9') })
+window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(0, 1, 'tinytable_css_90owrdwgfygg21wd1wi9') })
+window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(0, 2, 'tinytable_css_90owrdwgfygg21wd1wi9') })
+window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(0, 0, 'tinytable_css_fw3biexxzeryjoiclisy') })
+window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(1, 0, 'tinytable_css_fw3biexxzeryjoiclisy') })
+window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(2, 0, 'tinytable_css_fw3biexxzeryjoiclisy') })
+window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(3, 0, 'tinytable_css_fw3biexxzeryjoiclisy') })
+window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(4, 0, 'tinytable_css_fw3biexxzeryjoiclisy') })
+window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(5, 0, 'tinytable_css_fw3biexxzeryjoiclisy') })
+window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(6, 0, 'tinytable_css_fw3biexxzeryjoiclisy') })
+window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(7, 0, 'tinytable_css_fw3biexxzeryjoiclisy') })
+window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(8, 0, 'tinytable_css_fw3biexxzeryjoiclisy') })
+window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(0, 1, 'tinytable_css_lfvqy1asylh8cq4to2oo') })
+window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(1, 1, 'tinytable_css_lfvqy1asylh8cq4to2oo') })
+window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(2, 1, 'tinytable_css_lfvqy1asylh8cq4to2oo') })
+window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(3, 1, 'tinytable_css_lfvqy1asylh8cq4to2oo') })
+window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(4, 1, 'tinytable_css_lfvqy1asylh8cq4to2oo') })
+window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(5, 1, 'tinytable_css_lfvqy1asylh8cq4to2oo') })
+window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(6, 1, 'tinytable_css_lfvqy1asylh8cq4to2oo') })
+window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(7, 1, 'tinytable_css_lfvqy1asylh8cq4to2oo') })
+window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(8, 1, 'tinytable_css_lfvqy1asylh8cq4to2oo') })
+window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(0, 2, 'tinytable_css_foovms8qh278a697ij5j') })
+window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(1, 2, 'tinytable_css_foovms8qh278a697ij5j') })
+window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(2, 2, 'tinytable_css_foovms8qh278a697ij5j') })
+window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(3, 2, 'tinytable_css_foovms8qh278a697ij5j') })
+window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(4, 2, 'tinytable_css_foovms8qh278a697ij5j') })
+window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(5, 2, 'tinytable_css_foovms8qh278a697ij5j') })
+window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(6, 2, 'tinytable_css_foovms8qh278a697ij5j') })
+window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(7, 2, 'tinytable_css_foovms8qh278a697ij5j') })
+window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(8, 2, 'tinytable_css_foovms8qh278a697ij5j') })
+    </script>
+
+  
+
+
 </div>
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>draws <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">names</span>(cmp), \(x) <span class="fu">transform</span>(<span class="fu">posteriordraws</span>(cmp[[x]]), <span class="at">Label =</span> x))</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>draws <span class="ot">&lt;-</span> <span class="fu">do.call</span>(<span class="st">"rbind"</span>, draws)</span>
@@ -328,7 +441,11 @@ div.csl-indent {
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_density</span>() <span class="sc">+</span></span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="sc">~</span>term <span class="sc">+</span> contrast, <span class="at">scales =</span> <span class="st">"free"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
-<p><img src="index_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid" width="672"></p>
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
 </div>
 </div>
 <p>This kind of approach is particularly useful with more complicated models, such as this one with categorical outcomes. In such models, it would be hard to know if a normal prior is appropriate for the different parameters:</p>
@@ -357,36 +474,72 @@ div.csl-indent {
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">comparisons</span>(modcat_prior) <span class="sc">|&gt;</span> <span class="fu">summary</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>
- Group    Term          Contrast  Estimate   2.5 % 97.5 %
-   1st SexCode mean(1) - mean(0) -2.08e-04 -0.1799 0.1816
-   1st Age     mean(+1)           1.30e-03 -0.0333 0.0305
-   2nd SexCode mean(1) - mean(0) -9.28e-05 -0.2090 0.2060
-   2nd Age     mean(+1)           1.44e-03 -0.0352 0.0340
-   3rd SexCode mean(1) - mean(0)  3.17e-06 -0.2063 0.2130
-   3rd Age     mean(+1)           1.58e-03 -0.0353 0.0340
-
-Columns: group, term, contrast, estimate, conf.low, conf.high </code></pre>
+<pre><code>     rowid           term              group             contrast        
+ Min.   :  1.0   Length:4536        Length:4536        Length:4536       
+ 1st Qu.:189.8   Class :character   Class :character   Class :character  
+ Median :378.5   Mode  :character   Mode  :character   Mode  :character  
+ Mean   :378.5                                                           
+ 3rd Qu.:567.2                                                           
+ Max.   :756.0                                                           
+    estimate             conf.low           conf.high        
+ Min.   :-5.309e-03   Min.   :-0.825845   Min.   :0.0000129  
+ 1st Qu.: 0.000e+00   1st Qu.:-0.336282   1st Qu.:0.0153596  
+ Median : 0.000e+00   Median :-0.093857   Median :0.0941601  
+ Mean   :-2.440e-07   Mean   :-0.208931   Mean   :0.2056091  
+ 3rd Qu.: 0.000e+00   3rd Qu.:-0.015540   3rd Qu.:0.3347766  
+ Max.   : 5.199e-03   Max.   :-0.000007   Max.   :0.8549379  
+  predicted_lo        predicted_hi         predicted            tmp_idx     
+ Min.   :0.000e+00   Min.   :0.000e+00   Min.   :0.000e+00   Min.   :  1.0  
+ 1st Qu.:0.000e+00   1st Qu.:0.000e+00   1st Qu.:0.000e+00   1st Qu.:189.8  
+ Median :1.038e-05   Median :1.379e-05   Median :1.038e-05   Median :378.5  
+ Mean   :1.606e-02   Mean   :1.592e-02   Mean   :1.588e-02   Mean   :378.5  
+ 3rd Qu.:2.271e-03   3rd Qu.:2.649e-03   3rd Qu.:2.271e-03   3rd Qu.:567.2  
+ Max.   :1.989e-01   Max.   :1.989e-01   Max.   :1.989e-01   Max.   :756.0  
+    PClass             SexCode           Age       
+ Length:4536        Min.   :0.000   Min.   : 0.17  
+ Class :character   1st Qu.:0.000   1st Qu.:21.00  
+ Mode  :character   Median :0.000   Median :28.00  
+                    Mean   :0.381   Mean   :30.40  
+                    3rd Qu.:1.000   3rd Qu.:39.00  
+                    Max.   :1.000   Max.   :71.00  </code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">comparisons</span>(modcat_posterior) <span class="sc">|&gt;</span> <span class="fu">summary</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>
- Group    Term          Contrast Estimate   2.5 %    97.5 %
-   1st SexCode mean(1) - mean(0)  0.10066  0.0373  0.161259
-   1st Age     mean(+1)           0.01273  0.0111  0.014328
-   2nd SexCode mean(1) - mean(0)  0.02253 -0.0401  0.088568
-   2nd Age     mean(+1)          -0.00196 -0.0041  0.000174
-   3rd SexCode mean(1) - mean(0) -0.12374 -0.1881 -0.058447
-   3rd Age     mean(+1)          -0.01076 -0.0129 -0.008542
-
-Columns: group, term, contrast, estimate, conf.low, conf.high </code></pre>
+<pre><code>     rowid           term              group             contrast        
+ Min.   :  1.0   Length:4536        Length:4536        Length:4536       
+ 1st Qu.:189.8   Class :character   Class :character   Class :character  
+ Median :378.5   Mode  :character   Mode  :character   Mode  :character  
+ Mean   :378.5                                                           
+ 3rd Qu.:567.2                                                           
+ Max.   :756.0                                                           
+    estimate             conf.low           conf.high          predicted_lo    
+ Min.   :-0.1406212   Min.   :-0.216957   Min.   :-0.064154   Min.   :0.02484  
+ 1st Qu.:-0.0122221   1st Qu.:-0.040359   1st Qu.:-0.008319   1st Qu.:0.21662  
+ Median : 0.0005533   Median :-0.008442   Median : 0.005320   Median :0.29577  
+ Mean   :-0.0001178   Mean   :-0.034900   Mean   : 0.035698   Mean   :0.33291  
+ 3rd Qu.: 0.0261681   3rd Qu.: 0.010344   3rd Qu.: 0.093733   3rd Qu.:0.45951  
+ Max.   : 0.1376486   Max.   : 0.050134   Max.   : 0.226206   Max.   :0.89507  
+  predicted_hi       predicted          tmp_idx         PClass         
+ Min.   :0.02697   Min.   :0.02515   Min.   :  1.0   Length:4536       
+ 1st Qu.:0.22391   1st Qu.:0.21662   1st Qu.:189.8   Class :character  
+ Median :0.31421   Median :0.29833   Median :378.5   Mode  :character  
+ Mean   :0.33284   Mean   :0.33289   Mean   :378.5                     
+ 3rd Qu.:0.41985   3rd Qu.:0.44081   3rd Qu.:567.2                     
+ Max.   :0.90747   Max.   :0.89507   Max.   :756.0                     
+    SexCode           Age       
+ Min.   :0.000   Min.   : 0.17  
+ 1st Qu.:0.000   1st Qu.:21.00  
+ Median :0.000   Median :28.00  
+ Mean   :0.381   Mean   :30.40  
+ 3rd Qu.:1.000   3rd Qu.:39.00  
+ Max.   :1.000   Max.   :71.00  </code></pre>
 </div>
 </div>
 
 
 
 
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
 <div id="ref-gelman2020bayesian" class="csl-entry" role="listitem">
 Gelman, Andrew, Aki Vehtari, Daniel Simpson, Charles C. Margossian, Bob Carpenter, Yuling Yao, Lauren Kennedy, Jonah Gabry, Paul-Christian Bürkner, and Martin Modrák. 2020. <span>“Bayesian Workflow.”</span> <a href="https://arxiv.org/abs/2011.01808">https://arxiv.org/abs/2011.01808</a>.
 </div>
@@ -426,18 +579,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     }
     return false;
   }
-  const clipboard = new window.ClipboardJS('.code-copy-button', {
-    text: function(trigger) {
-      const codeEl = trigger.previousElementSibling.cloneNode(true);
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
-        }
-      }
-      return codeEl.innerText;
-    }
-  });
-  clipboard.on('success', function(e) {
+  const onCopySuccess = function(e) {
     // button target
     const button = e.trigger;
     // don't keep focus
@@ -469,7 +611,47 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     }, 1000);
     // clear code selection
     e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
   });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("http:\/\/arelbundock\.com");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
   function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
     const config = {
       allowHTML: true,
@@ -504,24 +686,64 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       try { href = new URL(href).hash; } catch {}
       const id = href.replace(/^#\/?/, "");
       const note = window.document.getElementById(id);
-      return note.innerHTML;
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
     });
   }
   const xrefs = window.document.querySelectorAll('a.quarto-xref');
   const processXRef = (id, note) => {
-    if (id.startsWith('sec-')) {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
       // Special case sections, only their first couple elements
       const container = document.createElement("div");
       if (note.children && note.children.length > 2) {
-        for (let i = 0; i < 2; i++) {
-          container.appendChild(note.children[i].cloneNode(true));
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
         }
         return container.innerHTML
       } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
         return note.innerHTML;
       }
     } else {
-      return note.innerHTML;
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
     }
   }
   for (var i=0; i<xrefs.length; i++) {
@@ -530,27 +752,56 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       instance.disable();
       let url = xref.getAttribute('href');
       let hash = undefined; 
-      try { hash = new URL(url).hash; } catch {}
-      const id = hash.replace(/^#\/?/, "");
-      const note = window.document.getElementById(id);
-      if (note !== null) {
-        try {
-          const html = processXRef(id, note);
-          instance.setContent(html);
-        } finally {
-          instance.enable();
-          instance.show();
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
         }
       } else {
-        // See if we can fetch this
-        fetch(url.split('#')[0])
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
         .then(res => res.text())
         .then(html => {
           const parser = new DOMParser();
           const htmlDoc = parser.parseFromString(html, "text/html");
-          const note = htmlDoc.getElementById(id);
+          const note = htmlDoc.querySelector('main.content');
           if (note !== null) {
-            const html = processXRef(id, note);
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
             instance.setContent(html);
           } 
         }).finally(() => {
@@ -628,6 +879,32 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
         });
         selectedAnnoteEl = undefined;
       };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
       // Attach click handler to the DT
       const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
       for (const annoteDlNode of annoteDls) {

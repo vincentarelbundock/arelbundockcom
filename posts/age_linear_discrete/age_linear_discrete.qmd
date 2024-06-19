@@ -27,6 +27,7 @@ Here, I use the `marginaleffects` package to illustrate four different approache
 I use the Titanic data and model the probability of survival using logistic regression.
 
 ```{r} 
+#| message: false
 library(marginaleffects)
 library(patchwork)
 library(ggplot2)
@@ -74,7 +75,7 @@ p4 <- plot_predictions(m4, condition = "Age") + ggtitle("Spline")
 p1 + p2 + p3 + p4
 ```
 
-We can also use the `avg_comparisons()` function to compute the average effect of increasing the `Age` variable by 1 unit on the predicted probability of survival. 
+We can also use the `avg_comparisons()` function to compute the average effect of increasing the `Age` variable by 1 unit on the predicted probability of survival. As you can see, there appear to be meaningful differences in the estimates:
 
 ```{r}
 avg_comparisons(m1)

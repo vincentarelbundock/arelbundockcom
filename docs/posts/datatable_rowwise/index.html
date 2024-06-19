@@ -2,14 +2,14 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.4.151">
+<meta name="generator" content="quarto-1.5.43">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Vincent Arel-Bundock">
 <meta name="dcterms.date" content="2020-08-23">
 
-<title>Vincent Arel-Bundock - Rowwise operations with data.table</title>
+<title>Vincent Arel-Bundock – Rowwise operations with data.table</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -24,7 +24,7 @@ ul.task-list li input[type="checkbox"] {
 }
 /* CSS for syntax highlighting */
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span { line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -35,7 +35,7 @@ div.sourceCode { overflow: auto; }
 }
 @media print {
 pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
 }
 pre.numberSource code
   { counter-reset: source-line 0; }
@@ -81,12 +81,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   "collapse-after": 3,
   "panel-placement": "end",
   "type": "overlay",
-  "limit": 20,
+  "limit": 50,
   "keyboard-shortcut": [
     "f",
     "/",
     "s"
   ],
+  "show-item-context": false,
   "language": {
     "search-no-results-text": "No results",
     "search-matching-documents-text": "matching documents",
@@ -95,22 +96,50 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-more-match-text": "more match in this document",
     "search-more-matches-text": "more matches in this document",
     "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
     "search-detached-cancel-button-title": "Cancel",
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
 }</script>
 
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
 <body class="nav-fixed fullcontent">
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg navbar-dark ">
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
@@ -118,52 +147,52 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../files/arel-bundock_cv.pdf" rel="" target="">
- <span class="menu-text">CV</span></a>
+    <a class="nav-link" href="../../files/arel-bundock_cv.pdf"> 
+<span class="menu-text">CV</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#sec-research" rel="" target="">
- <span class="menu-text">Research</span></a>
+    <a class="nav-link" href="../../index.html#sec-research"> 
+<span class="menu-text">Research</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#sec-code" rel="" target="">
- <span class="menu-text">Code</span></a>
+    <a class="nav-link" href="../../index.html#sec-code"> 
+<span class="menu-text">Code</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html#sec-data" rel="" target="">
- <span class="menu-text">Data</span></a>
+    <a class="nav-link" href="../../index.html#sec-data"> 
+<span class="menu-text">Data</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../blog.html" rel="" target="">
- <span class="menu-text">Blog</span></a>
+    <a class="nav-link" href="../../blog.html"> 
+<span class="menu-text">Blog</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../acmq.html" rel="" target="">
- <span class="menu-text">Livre</span></a>
+    <a class="nav-link" href="../../acmq.html"> 
+<span class="menu-text">Livre</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../index_fr.html" rel="" target="">
- <span class="menu-text">Fr</span></a>
+    <a class="nav-link" href="../../index_fr.html"> 
+<span class="menu-text">Fr</span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/vincentarelbundock" rel="" target=""><i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/vincentarelbundock"> <i class="bi bi-github" role="img">
 </i> 
- <span class="menu-text"></span></a>
+<span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="mailto:vincent.arel-bundock@umontreal.ca" rel="" target=""><i class="bi bi-envelope" role="img">
+    <a class="nav-link" href="mailto:vincent.arel-bundock@umontreal.ca"> <i class="bi bi-envelope" role="img">
 </i> 
- <span class="menu-text"></span></a>
+<span class="menu-text"></span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
-          <div class="quarto-navbar-tools">
+            <div class="quarto-navbar-tools">
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -207,6 +236,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
+
 <p>This notebook illustrates how one can apply a function to every <em>row</em> of a dataset using the <code>data.table</code> package. I begin with a trivial example, and continue with a slightly less trivial one.</p>
 <section id="trivial-example" class="level1">
 <h1>Trivial example</h1>
@@ -229,11 +259,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>                  <span class="at">y =</span> <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="dv">4</span>))</span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>dat</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>   x y
-1: 9 1
-2: 2 4
-3: 3 9
-4: 1 6</code></pre>
+<pre><code>       x     y
+   &lt;int&gt; &lt;int&gt;
+1:     9     1
+2:     2     4
+3:     3     9
+4:     1     6</code></pre>
 </div>
 </div>
 <p>Since <code>f()</code> is not <em>vectorized</em>, you can’t simply pass the <code>x</code> and <code>y</code> vectors to <code>f()</code>. This would produce a warning and the <em>wrong</em> answer:</p>
@@ -246,11 +277,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>dat[, z2 <span class="sc">:</span><span class="er">=</span> <span class="fu">Map</span>(f, x, y)]</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>dat</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>   x y z1 z2
-1: 9 1  9  9
-2: 2 4  4  4
-3: 3 9  9  9
-4: 1 6  6  6</code></pre>
+<pre><code>       x     y    z1     z2
+   &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;list&gt;
+1:     9     1     9      9
+2:     2     4     4      4
+3:     3     9     9      9
+4:     1     6     6      6</code></pre>
 </div>
 </div>
 <p>In the code above, <code>by=1:nrow(dat)</code> tells <em>data.table</em> that it should treat every row as a distinct group, and that it should apply the <code>f</code> function to each of those groups separately. The <code>Map</code> function (from base <code>R</code>) applies an element-wise operation to the “x” and “y” vectors, and returns a list.</p>
@@ -263,7 +295,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>where <span class="math inline">\(\varepsilon, \nu, x \sim \mbox{Normal}(0, 1)\)</span>. To assess the effect of <span class="math inline">\(x\)</span> on <span class="math inline">\(y\)</span>, we can estimate a linear regression model with <span class="math inline">\(y\)</span> as dependent variable and <span class="math inline">\(x\)</span> as regressor. In <code>R</code>, we could type <code>lm(y~x)</code>. However, if we estimate a more complex model with <em>z</em> as control variable, <code>lm(y ~ x + z)</code>, our estimates are likely to be biased, because <em>z</em> is “post-treatment” with respect to <em>x</em>. In DAG-world, they call this “collider bias”.</p>
 <div class="cell">
 <div class="cell-output-display">
-<p><img src="index_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid" style="width:50.0%"></p>
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" style="width:50.0%"></p>
+</figure>
+</div>
 </div>
 </div>
 <p>Our task will be to estimate the magnitude of this collider bias for different values of <span class="math inline">\(\beta_{yz}\)</span> and <span class="math inline">\(\beta_{xz}\)</span> using rowwise operations in <code>data.table</code>.</p>
@@ -294,13 +330,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span>(params)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>   replication b_xz b_yz
-1:         100    0   -1
-2:         100    0    0
-3:         100    0    1
-4:         100    1   -1
-5:         100    1    0
-6:         100    1    1</code></pre>
+<pre><code>Key: &lt;replication, b_xz, b_yz&gt;
+   replication  b_xz  b_yz
+         &lt;int&gt; &lt;int&gt; &lt;int&gt;
+1:         100     0    -1
+2:         100     0     0
+3:         100     0     1
+4:         100     1    -1
+5:         100     1     0
+6:         100     1     1</code></pre>
 </div>
 </div>
 <p>The <code>simulation</code> function is not <em>vectorized</em>, which means that it only accepts 2 numerical values as arguments; we can’t simply give it the full vectors of parameters in <code>params</code>. We need to apply the <code>simulation</code> function <em>rowwise</em>, that is, to every row of the dataset. To achieve this, we use <code>data.table</code>’s <code>by</code> argument. Typically, <code>by</code> is used to apply an operation to a “group” or “subset” of the data. Here, we assign each row to its own group:</p>
@@ -308,13 +346,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>results <span class="ot">&lt;-</span> params[, <span class="fu">simulation</span>(b_xz, b_yz), by<span class="ot">=</span><span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(params)]</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(results)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>   nrow      Biased  Unbiased
-1:    1 -0.01723128 0.9884276
-2:    2  0.92631128 1.0146390
-3:    3  1.03765059 1.0041715
-4:    4  0.28818854 0.9350003
-5:    5  0.91518233 0.9129573
-6:    6  0.61884030 1.2013585</code></pre>
+<pre><code>    nrow      Biased  Unbiased
+   &lt;int&gt;       &lt;num&gt;     &lt;num&gt;
+1:     1 -0.01723128 0.9884276
+2:     2  0.92631128 1.0146390
+3:     3  1.03765059 1.0041715
+4:     4  0.28818854 0.9350003
+5:     5  0.91518233 0.9129573
+6:     6  0.61884030 1.2013585</code></pre>
 </div>
 </div>
 <p>Great! Now we know that the unbiased estimate for row 1 is equal to -0.0172313, and that the unbiased estimate for row 1 is equal to 0.9884276. The problem, of course, is that “row 1” is not very informative. We lost relevant information about the values of <code>b_yz</code> and <code>b_xz</code> on every row.</p>
@@ -326,29 +365,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>results <span class="ot">&lt;-</span> params[, <span class="fu">simulation</span>(b_xz, b_yz), by<span class="ot">=</span><span class="fu">list</span>(replication, b_xz, b_yz)]</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(results)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>   replication b_xz b_yz     Biased  Unbiased
-1:           1   -1   -1 0.01247715 1.0371168
-2:           1   -1    0 1.03431370 0.9687347
-3:           1   -1    1 1.07899244 0.9738551
-4:           1    0   -1 0.72669444 1.1135464
-5:           1    0    0 0.97200903 0.9751390
-6:           1    0    1 0.70268068 1.1879717</code></pre>
+<pre><code>Key: &lt;replication, b_xz, b_yz&gt;
+   replication  b_xz  b_yz     Biased  Unbiased
+         &lt;int&gt; &lt;int&gt; &lt;int&gt;      &lt;num&gt;     &lt;num&gt;
+1:           1    -1    -1 0.01247715 1.0371168
+2:           1    -1     0 1.03431370 0.9687347
+3:           1    -1     1 1.07899244 0.9738551
+4:           1     0    -1 0.72669444 1.1135464
+5:           1     0     0 0.97200903 0.9751390
+6:           1     0     1 0.70268068 1.1879717</code></pre>
 </div>
 </div>
 <p>Now we can find the mean biased and unbiased estimates using normal <em>data.table</em> operations:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>results[, <span class="fu">list</span>(<span class="at">Biased=</span><span class="fu">mean</span>(Biased), <span class="at">Unbiased=</span><span class="fu">mean</span>(Unbiased)), by<span class="ot">=</span><span class="fu">list</span>(b_xz, b_yz)][]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>   b_xz b_yz      Biased  Unbiased
-1:   -1   -1 0.005753066 1.0060821
-2:   -1    0 1.032445223 1.0195756
-3:   -1    1 0.998845382 0.9945345
-4:    0   -1 0.510010117 0.9965415
-5:    0    0 0.990174328 0.9907054
-6:    0    1 0.497241640 0.9976653
-7:    1   -1 1.006002068 1.0077494
-8:    1    0 1.003550065 0.9986808
-9:    1    1 0.004560044 0.9867779</code></pre>
+<pre><code>    b_xz  b_yz      Biased  Unbiased
+   &lt;int&gt; &lt;int&gt;       &lt;num&gt;     &lt;num&gt;
+1:    -1    -1 0.005753066 1.0060821
+2:    -1     0 1.032445223 1.0195756
+3:    -1     1 0.998845382 0.9945345
+4:     0    -1 0.510010117 0.9965415
+5:     0     0 0.990174328 0.9907054
+6:     0     1 0.497241640 0.9976653
+7:     1    -1 1.006002068 1.0077494
+8:     1     0 1.003550065 0.9986808
+9:     1     1 0.004560044 0.9867779</code></pre>
 </div>
 </div>
 <p>Recall that the true value of the coefficient is 1. There appears to be no collider bias (a) x does not cause z, (b) y does not cause z, or (b) the effects of x and y on z exactly offset each other (-1 and 1).</p>
@@ -361,31 +403,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>params[, coefs <span class="sc">:</span><span class="er">=</span> <span class="fu">Map</span>(simulation, b_xz, b_yz)]</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(params)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>   replication b_xz b_yz     coefs
-1:           1   -1   -1 &lt;list[2]&gt;
-2:           1   -1    0 &lt;list[2]&gt;
-3:           1   -1    1 &lt;list[2]&gt;
-4:           1    0   -1 &lt;list[2]&gt;
-5:           1    0    0 &lt;list[2]&gt;
-6:           1    0    1 &lt;list[2]&gt;</code></pre>
+<pre><code>Key: &lt;replication, b_xz, b_yz&gt;
+   replication  b_xz  b_yz     coefs
+         &lt;int&gt; &lt;int&gt; &lt;int&gt;    &lt;list&gt;
+1:           1    -1    -1 &lt;list[2]&gt;
+2:           1    -1     0 &lt;list[2]&gt;
+3:           1    -1     1 &lt;list[2]&gt;
+4:           1     0    -1 &lt;list[2]&gt;
+5:           1     0     0 &lt;list[2]&gt;
+6:           1     0     1 &lt;list[2]&gt;</code></pre>
 </div>
 </div>
 <p>Notice that each entry in the <code>coefs</code> column is itself a list of coefficients. We can “unnest” that list:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>params[, coefs[[<span class="dv">1</span>]], by<span class="ot">=</span><span class="fu">list</span>(replication, b_xz, b_yz)]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>     replication b_xz b_yz     Biased  Unbiased
-  1:           1   -1   -1 -0.1548834 0.9964310
-  2:           1   -1    0  1.1573618 1.0512472
-  3:           1   -1    1  1.0874509 1.1651031
-  4:           1    0   -1  0.4060620 0.9381167
-  5:           1    0    0  1.0408373 1.0438923
- ---                                           
-896:         100    0    0  0.9937826 0.9890470
-897:         100    0    1  0.5487397 1.1051524
-898:         100    1   -1  0.9404295 1.0078137
-899:         100    1    0  1.0258530 1.0156454
-900:         100    1    1 -0.2287936 0.9910195</code></pre>
+<pre><code>Key: &lt;replication, b_xz, b_yz&gt;
+     replication  b_xz  b_yz     Biased  Unbiased
+           &lt;int&gt; &lt;int&gt; &lt;int&gt;      &lt;num&gt;     &lt;num&gt;
+  1:           1    -1    -1 -0.1548834 0.9964310
+  2:           1    -1     0  1.1573618 1.0512472
+  3:           1    -1     1  1.0874509 1.1651031
+  4:           1     0    -1  0.4060620 0.9381167
+  5:           1     0     0  1.0408373 1.0438923
+ ---                                             
+896:         100     0     0  0.9937826 0.9890470
+897:         100     0     1  0.5487397 1.1051524
+898:         100     1    -1  0.9404295 1.0078137
+899:         100     1     0  1.0258530 1.0156454
+900:         100     1     1 -0.2287936 0.9910195</code></pre>
 </div>
 </div>
 </section>
@@ -412,11 +458,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a><span class="fu">microbenchmark</span>(<span class="fu">f_map</span>(), <span class="fu">f_by</span>(), <span class="at">times=</span><span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in microbenchmark(f_map(), f_by(), times = 3): less accurate nanosecond
+times to avoid potential integer overflows</code></pre>
+</div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Unit: milliseconds
     expr      min       lq     mean   median       uq      max neval cld
- f_map() 937.3289 974.6520 987.6387 1011.975 1012.794 1013.612     3   a
-  f_by() 917.0211 960.0748 985.8642 1003.129 1020.286 1037.443     3   a</code></pre>
+ f_map() 320.6104 323.1660 325.7033 325.7215 328.2497 330.7778     3   a
+  f_by() 316.4650 317.8164 320.8748 319.1679 323.0796 326.9914     3   a</code></pre>
 </div>
 </div>
 
@@ -459,18 +509,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     }
     return false;
   }
-  const clipboard = new window.ClipboardJS('.code-copy-button', {
-    text: function(trigger) {
-      const codeEl = trigger.previousElementSibling.cloneNode(true);
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
-        }
-      }
-      return codeEl.innerText;
-    }
-  });
-  clipboard.on('success', function(e) {
+  const onCopySuccess = function(e) {
     // button target
     const button = e.trigger;
     // don't keep focus
@@ -502,7 +541,47 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     }, 1000);
     // clear code selection
     e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
   });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("http:\/\/arelbundock\.com");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
   function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
     const config = {
       allowHTML: true,
@@ -537,24 +616,64 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       try { href = new URL(href).hash; } catch {}
       const id = href.replace(/^#\/?/, "");
       const note = window.document.getElementById(id);
-      return note.innerHTML;
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
     });
   }
   const xrefs = window.document.querySelectorAll('a.quarto-xref');
   const processXRef = (id, note) => {
-    if (id.startsWith('sec-')) {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
       // Special case sections, only their first couple elements
       const container = document.createElement("div");
       if (note.children && note.children.length > 2) {
-        for (let i = 0; i < 2; i++) {
-          container.appendChild(note.children[i].cloneNode(true));
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
         }
         return container.innerHTML
       } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
         return note.innerHTML;
       }
     } else {
-      return note.innerHTML;
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
     }
   }
   for (var i=0; i<xrefs.length; i++) {
@@ -563,27 +682,56 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       instance.disable();
       let url = xref.getAttribute('href');
       let hash = undefined; 
-      try { hash = new URL(url).hash; } catch {}
-      const id = hash.replace(/^#\/?/, "");
-      const note = window.document.getElementById(id);
-      if (note !== null) {
-        try {
-          const html = processXRef(id, note);
-          instance.setContent(html);
-        } finally {
-          instance.enable();
-          instance.show();
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
         }
       } else {
-        // See if we can fetch this
-        fetch(url.split('#')[0])
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
         .then(res => res.text())
         .then(html => {
           const parser = new DOMParser();
           const htmlDoc = parser.parseFromString(html, "text/html");
-          const note = htmlDoc.getElementById(id);
+          const note = htmlDoc.querySelector('main.content');
           if (note !== null) {
-            const html = processXRef(id, note);
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
             instance.setContent(html);
           } 
         }).finally(() => {
@@ -661,6 +809,32 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
         });
         selectedAnnoteEl = undefined;
       };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
       // Attach click handler to the DT
       const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
       for (const annoteDlNode of annoteDls) {
