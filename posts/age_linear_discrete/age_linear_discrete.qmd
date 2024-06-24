@@ -7,25 +7,24 @@ bibliography: bibliography.bib
 
 In [a blog post](https://statmodeling.stat.columbia.edu/2024/06/19/what/), Andrew @gelman_what_2024 relays this question:
 
->  "The subgroups the examine are 65-74 years old, 75-84, and >85. I’ve seen these types of binning common in medical studies. But why? The actual ages are certainly known, so why not treat age as a continuous variable?"
+> "The subgroups they examine are 65-74 years old, 75-84, and >85. I’ve seen these types of binning common in medical studies. But why? The actual ages are certainly known, so why not treat age as a continuous variable?"
 
 Gelman's answer is:
 
-> "discrete binning isn’t perfect but it’s transparent and can be better than simple linear model."
+> "Discrete binning isn’t perfect, but it’s transparent and can be better than a simple linear model."
 
-The idea is that fitting a model with multiple coefficients associated to bin-specific binary variables allows more flexibility model where age is entered purely linearly, with a single coefficient. The downsides of this strategy are that binning "wastes" information by coarsening a fine-grained measure, and that the cutpoints of the age bins can sometimes feel arbitrary.
+The idea is that fitting a model with multiple coefficients associated with bin-specific binary variables allows more flexibility than a model where age is entered purely linearly, with a single coefficient. The downsides of this strategy are that binning "wastes" information by coarsening a fine-grained measure and that the cutpoints of the age bins can sometimes feel arbitrary.
 
-As Gelman notes, however, analysts can get the best of both worlds, by including age as *both* a set of bins and as a single continuous variable.
+As Gelman notes, however, analysts can get the best of both worlds by including age as *both* a set of bins and as a single continuous variable.
 
-Here, I use the `marginaleffects` package to illustrate four different approaches to modelling age:
+Here, I use the `marginaleffects` package to illustrate four different approaches to modeling age:
 
 1. Linear
 2. Discrete
 3. Linear and discrete
-4. Spline (via a Generalized additive model)
+4. Spline (via a Generalized Additive Model)
 
-First, we load libraries and the the Titanic data from [the Rdatasets archive:](https://vincentarelbundock.github.io/Rdatasets/)
-
+First, we load libraries and the Titanic data from [the Rdatasets archive:](https://vincentarelbundock.github.io/Rdatasets/)
 
 ```{r}
 #| include: false
@@ -47,7 +46,15 @@ dat <- "https://vincentarelbundock.github.io/Rdatasets/csv/Stat2Data/Titanic.csv
 dat <- read.csv(dat)
 ```
 
-Then, we fit 4 different logistic regression models. To create bins, we manually enter the cutpoints in the model-fitting formula, using the `I()` syntax. This will allow us to work with `marginaleffects` functions later for plotting and interpretation. For the model with spline, we use the `gam()` function from the `mgcv` package:
+Then, we fit 4 different logistic regression models. 
+
+To create bins, we manually enter the cutpoints in the model-fitting formula, using the `I()` syntax. This will allow us to work with `marginaleffects` functions later for plotting and interpretation. For somewhat arbitrary reasons, we use quartiles as cutpoints for our bins:
+
+```{r}
+summary(dat$Age)
+```
+
+For the model with a spline, we use the `gam()` function from the `mgcv` package:
 
 ```{r}
 # Linear
@@ -75,9 +82,9 @@ m4 <- gam(
     data = dat)
 ```
 
-After fitting the models, we can plot the predicted probability of survival for different ages, using the `plot_predictions()` function. As Gelman notes, the
+After fitting the models, we can plot the predicted probability of survival for different ages using the `plot_predictions()` function. As Gelman notes, the
 
-> "fitted model looks kind of goofy: it’s a step function with a slope, so has a bit of a sawtooth appearance"
+> "fitted model looks kind of goofy: it’s a step function with a slope, so it has a bit of a sawtooth appearance"
 
 ```{r}
 p1 <- plot_predictions(m1, condition = "Age") + ggtitle("Linear")
