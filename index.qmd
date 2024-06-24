@@ -1,6 +1,6 @@
 I am a political scientist at the Université de Montréal, where I read on comparative and international political economy. I am particularly interested in the politics of international taxation and foreign direct investment, but I have also worked on monetary policy, foreign aid, economic voting, and research methods. 
 
-I write [a lot of code,](https://arelbundock.com/#sec-data) am a fan of Open Source Software, and believe that researchers should [cite the software they use.](https://doi.org/10.1017/S1049096523000239)
+I write [a lot of code,](https://arelbundock.com/#sec-code) am a fan of Open Source Software, and believe that researchers should [cite the software they use.](https://doi.org/10.1017/S1049096523000239)
 
 Here's a picture of me with [Invader](https://en.wikipedia.org/wiki/Invader_(artist)), in case you need to spot me in the hotel lobby at some conference: [vincent.jpg](files/vincent.jpg) (Photo credit: [Amy](https://scholar.google.com/citations?user=DqkXqDAAAAAJ&hl=en)). And here's how I pronounce my weird hyphenated last name: [arel-bundock.mp3](files/arel-bundock.mp3) ("Arel" as in "barrel"; "Bundock" as in "bun" + "duck").
 
@@ -30,9 +30,9 @@ See my [CV for a complete list of writings.](files/arel-bundock_cv.pdf)
 # Code {#sec-code}
 
 * <a href="https://marginaleffects.com">marginaleffects</a>: R package to compute and plot predictions, slopes, marginal means, and comparisons (contrasts, risk ratios, odds ratios, etc.) for over 70 classes of statistical models in R. Conduct linear and non-linear hypothesis tests, as well as equivalence tests using the delta method.
-* <a href="https://modelsummary.com">modelsummary</a>:   Beautiful, customizable, publication-ready data and model summaries in R. See [Arel-Bundock (2022)](https://doi.org/10.18637/jss.v103.i01) in the Journal of Statistical Software.
+* <a href="https://modelsummary.com">modelsummary</a>:   Beautiful, customizable, publication-ready data and model summaries in R.
 * <a href="https://vincentarelbundock.github.io/tinytable/">tinytable</a>: A small but powerful R package to draw beautiful tables in a variety of formats: HTML, LaTeX, Word, PDF, PNG, Markdown, and Typst. The user interface is minimalist and easy to learn, while giving users access to powerful frameworks to create endlessly customizable tables.
-* <a href="http://vincentarelbundock.github.io/countrycode">countrycode</a>: R package to convert country codes and country names. See [Arel-Bundock, Enevoldsen and Yetman (2018)](https://doi.org/10.21105/joss.00848) in the Journal of Open Source Software.
+* <a href="http://vincentarelbundock.github.io/countrycode">countrycode</a>: R package to convert country codes and country names.
 * <a href="https://cran.r-project.org/package=softbib">softbib</a>: Software Bibliographies for R Projects Automatically detect libraries used in a project and create software bibliographies in 'PDF', 'Word', 'Rmarkdown', and 'BibTeX'.
 * <a href="https://altdoc.etiennebacher.com">altdoc</a>: A simple and powerful package to create documentation websites for R packages. altdoc makes it trivial to create beautiful websites for simple R packages, and it can efficiently organize documentation for complex projects with hundreds of functions or dozens vignettes. 
 * <a href="http://vincentarelbundock.github.io/vincentarelbundock/WDI">WDI</a>: R package to search and download thousands of panel data series from the World Bank&#x27;s World Development Indicators.
