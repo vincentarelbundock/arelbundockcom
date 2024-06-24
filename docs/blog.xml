@@ -23,22 +23,22 @@
 
 <p>In <a href="https://statmodeling.stat.columbia.edu/2024/06/19/what/">a blog post</a>, Andrew <span class="citation" data-cites="gelman_what_2024">Gelman (2024)</span> relays this question:</p>
 <blockquote class="blockquote">
-<p>“The subgroups the examine are 65-74 years old, 75-84, and &gt;85. I’ve seen these types of binning common in medical studies. But why? The actual ages are certainly known, so why not treat age as a continuous variable?”</p>
+<p>“The subgroups they examine are 65-74 years old, 75-84, and &gt;85. I’ve seen these types of binning common in medical studies. But why? The actual ages are certainly known, so why not treat age as a continuous variable?”</p>
 </blockquote>
 <p>Gelman’s answer is:</p>
 <blockquote class="blockquote">
-<p>“discrete binning isn’t perfect but it’s transparent and can be better than simple linear model.”</p>
+<p>“Discrete binning isn’t perfect, but it’s transparent and can be better than a simple linear model.”</p>
 </blockquote>
-<p>The idea is that fitting a model with multiple coefficients associated to bin-specific binary variables allows more flexibility model where age is entered purely linearly, with a single coefficient. The downsides of this strategy are that binning “wastes” information by coarsening a fine-grained measure, and that the cutpoints of the age bins can sometimes feel arbitrary.</p>
-<p>As Gelman notes, however, analysts can get the best of both worlds, by including age as <em>both</em> a set of bins and as a single continuous variable.</p>
-<p>Here, I use the <code>marginaleffects</code> package to illustrate four different approaches to modelling age:</p>
+<p>The idea is that fitting a model with multiple coefficients associated with bin-specific binary variables allows more flexibility than a model where age is entered purely linearly, with a single coefficient. The downsides of this strategy are that binning “wastes” information by coarsening a fine-grained measure and that the cutpoints of the age bins can sometimes feel arbitrary.</p>
+<p>As Gelman notes, however, analysts can get the best of both worlds by including age as <em>both</em> a set of bins and as a single continuous variable.</p>
+<p>Here, I use the <code>marginaleffects</code> package to illustrate four different approaches to modeling age:</p>
 <ol type="1">
 <li>Linear</li>
 <li>Discrete</li>
 <li>Linear and discrete</li>
-<li>Spline (via a Generalized additive model)</li>
+<li>Spline (via a Generalized Additive Model)</li>
 </ol>
-<p>First, we load libraries and the the Titanic data from <a href="https://vincentarelbundock.github.io/Rdatasets/">the Rdatasets archive:</a></p>
+<p>First, we load libraries and the Titanic data from <a href="https://vincentarelbundock.github.io/Rdatasets/">the Rdatasets archive:</a></p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -69,35 +69,48 @@ font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">read.csv</span>(dat)</span></code></pre></div>
 </div>
-<p>Then, we fit 4 different logistic regression models. To create bins, we manually enter the cutpoints in the model-fitting formula, using the <code>I()</code> syntax. This will allow us to work with <code>marginaleffects</code> functions later for plotting and interpretation. For the model with spline, we use the <code>gam()</code> function from the <code>mgcv</code> package:</p>
+<p>Then, we fit 4 different logistic regression models.</p>
+<p>To create bins, we manually enter the cutpoints in the model-fitting formula, using the <code>I()</code> syntax. This will allow us to work with <code>marginaleffects</code> functions later for plotting and interpretation. For somewhat arbitrary reasons, we use quartiles as cutpoints for our bins:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="co" style="color: #5E5E5E;
+<div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">summary</span>(dat<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>Age)</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
+   0.17   21.00   28.00   30.40   39.00   71.00     557 </code></pre>
+</div>
+</div>
+<p>For the model with a spline, we use the <code>gam()</code> function from the <code>mgcv</code> package:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># Linear</span></span>
-<span id="cb2-2">m1 <span class="ot" style="color: #003B4F;
+<span id="cb4-2">m1 <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">glm</span>(</span>
-<span id="cb2-3">    Survived <span class="sc" style="color: #5E5E5E;
+<span id="cb4-3">    Survived <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">~</span> Age,</span>
-<span id="cb2-4">    <span class="at" style="color: #657422;
+<span id="cb4-4">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">family =</span> binomial,</span>
-<span id="cb2-5">    <span class="at" style="color: #657422;
+<span id="cb4-5">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">data =</span> dat)</span>
-<span id="cb2-6"></span>
-<span id="cb2-7"><span class="co" style="color: #5E5E5E;
+<span id="cb4-6"></span>
+<span id="cb4-7"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># Discrete</span></span>
-<span id="cb2-8">m2 <span class="ot" style="color: #003B4F;
+<span id="cb4-8">m2 <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">glm</span>(</span>
-<span id="cb2-9">    Survived <span class="sc" style="color: #5E5E5E;
+<span id="cb4-9">    Survived <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">~</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -134,22 +147,22 @@ background-color: null;
 font-style: inherit;">&lt;=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">39</span>),</span>
-<span id="cb2-10">    <span class="at" style="color: #657422;
+<span id="cb4-10">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">family =</span> binomial,</span>
-<span id="cb2-11">    <span class="at" style="color: #657422;
+<span id="cb4-11">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">data =</span> dat)</span>
-<span id="cb2-12"></span>
-<span id="cb2-13"><span class="co" style="color: #5E5E5E;
+<span id="cb4-12"></span>
+<span id="cb4-13"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># Linear &amp; Discrete</span></span>
-<span id="cb2-14">m3 <span class="ot" style="color: #003B4F;
+<span id="cb4-14">m3 <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">glm</span>(</span>
-<span id="cb2-15">    Survived <span class="sc" style="color: #5E5E5E;
+<span id="cb4-15">    Survived <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">~</span> Age <span class="sc" style="color: #5E5E5E;
 background-color: null;
@@ -188,39 +201,39 @@ background-color: null;
 font-style: inherit;">&lt;=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">39</span>),</span>
-<span id="cb2-16">    <span class="at" style="color: #657422;
+<span id="cb4-16">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">family =</span> binomial,</span>
-<span id="cb2-17">    <span class="at" style="color: #657422;
+<span id="cb4-17">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">data =</span> dat)</span>
-<span id="cb2-18"></span>
-<span id="cb2-19"><span class="co" style="color: #5E5E5E;
+<span id="cb4-18"></span>
+<span id="cb4-19"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># Spline</span></span>
-<span id="cb2-20">m4 <span class="ot" style="color: #003B4F;
+<span id="cb4-20">m4 <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">gam</span>(</span>
-<span id="cb2-21">    Survived <span class="sc" style="color: #5E5E5E;
+<span id="cb4-21">    Survived <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">~</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">s</span>(Age),</span>
-<span id="cb2-22">    <span class="at" style="color: #657422;
+<span id="cb4-22">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">family =</span> binomial,</span>
-<span id="cb2-23">    <span class="at" style="color: #657422;
+<span id="cb4-23">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">data =</span> dat)</span></code></pre></div>
 </div>
-<p>After fitting the models, we can plot the predicted probability of survival for different ages, using the <code>plot_predictions()</code> function. As Gelman notes, the</p>
+<p>After fitting the models, we can plot the predicted probability of survival for different ages using the <code>plot_predictions()</code> function. As Gelman notes, the</p>
 <blockquote class="blockquote">
-<p>“fitted model looks kind of goofy: it’s a step function with a slope, so has a bit of a sawtooth appearance”</p>
+<p>“fitted model looks kind of goofy: it’s a step function with a slope, so it has a bit of a sawtooth appearance”</p>
 </blockquote>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1">p1 <span class="ot" style="color: #003B4F;
+<div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1">p1 <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -235,7 +248,7 @@ background-color: null;
 font-style: inherit;">ggtitle</span>(<span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Linear"</span>)</span>
-<span id="cb3-2">p2 <span class="ot" style="color: #003B4F;
+<span id="cb5-2">p2 <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -250,7 +263,7 @@ background-color: null;
 font-style: inherit;">ggtitle</span>(<span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Discrete"</span>)</span>
-<span id="cb3-3">p3 <span class="ot" style="color: #003B4F;
+<span id="cb5-3">p3 <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -265,7 +278,7 @@ background-color: null;
 font-style: inherit;">ggtitle</span>(<span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Linear + Discrete"</span>)</span>
-<span id="cb3-4">p4 <span class="ot" style="color: #003B4F;
+<span id="cb5-4">p4 <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -280,8 +293,8 @@ background-color: null;
 font-style: inherit;">ggtitle</span>(<span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Spline"</span>)</span>
-<span id="cb3-5"></span>
-<span id="cb3-6">p1 <span class="sc" style="color: #5E5E5E;
+<span id="cb5-5"></span>
+<span id="cb5-6">p1 <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span> p2 <span class="sc" style="color: #5E5E5E;
 background-color: null;
@@ -291,14 +304,14 @@ font-style: inherit;">+</span> p4</span></code></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="http://arelbundock.com/posts/age_linear_discrete/age_linear_discrete_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="http://arelbundock.com/posts/age_linear_discrete/age_linear_discrete_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
 <p>We can also use the <code>avg_comparisons()</code> function to compute the average effect of increasing the <code>Age</code> variable by 1 unit on the predicted probability of survival. As you can see, there appear to be meaningful differences in the estimates:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><span class="fu" style="color: #4758AB;
+<div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">avg_comparisons</span>(m1)</span></code></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -309,7 +322,7 @@ font-style: inherit;">avg_comparisons</span>(m1)</span></code></pre></div>
 Columns: term, contrast, estimate, std.error, statistic, p.value, s.value, conf.low, conf.high, predicted_lo, predicted_hi, predicted 
 Type:  response </code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><span class="fu" style="color: #4758AB;
+<div class="sourceCode cell-code" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">avg_comparisons</span>(m2)</span></code></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -320,7 +333,7 @@ font-style: inherit;">avg_comparisons</span>(m2)</span></code></pre></div>
 Columns: term, contrast, estimate, std.error, statistic, p.value, s.value, conf.low, conf.high, predicted_lo, predicted_hi, predicted 
 Type:  response </code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><span class="fu" style="color: #4758AB;
+<div class="sourceCode cell-code" id="cb10" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">avg_comparisons</span>(m3)</span></code></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -331,7 +344,7 @@ font-style: inherit;">avg_comparisons</span>(m3)</span></code></pre></div>
 Columns: term, contrast, estimate, std.error, statistic, p.value, s.value, conf.low, conf.high, predicted_lo, predicted_hi, predicted 
 Type:  response </code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb10" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><span class="fu" style="color: #4758AB;
+<div class="sourceCode cell-code" id="cb12" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">avg_comparisons</span>(m4)</span></code></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -713,7 +726,7 @@ background-color: null;
 font-style: inherit;">coef</span>(mod)</span></code></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(Intercept)           X 
-0.003310972 1.702570691 </code></pre>
+-0.00115975  1.69879419 </code></pre>
 </div>
 </div>
 </section>
@@ -762,7 +775,7 @@ background-color: null;
 font-style: inherit;">coef</span>(mod)</span></code></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(Intercept)           X 
-0.005820593 1.506858822 </code></pre>
+0.005971559 1.497677371 </code></pre>
 </div>
 </div>
 </section>
@@ -819,7 +832,7 @@ background-color: null;
 font-style: inherit;">coef</span>(mod)</span></code></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> (Intercept)            X 
-3.667189e-05 1.699610e+00 </code></pre>
+-0.004078304  1.699742474 </code></pre>
 </div>
 </div>
 <p>The model with the control variable produces a biased estimate of the causal effect of <img src="https://latex.codecogs.com/png.latex?X"> on <img src="https://latex.codecogs.com/png.latex?Y">, which is about 0.45:</p>
@@ -838,7 +851,7 @@ background-color: null;
 font-style: inherit;">coef</span>(mod)</span></code></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> (Intercept)            X            Z 
--0.001737372  0.442931454  0.490145138 </code></pre>
+-0.001163042  0.458079986  0.485937316 </code></pre>
 </div>
 </div>
 </section>
@@ -899,8 +912,8 @@ font-style: inherit;">+</span> Z2)</span>
 background-color: null;
 font-style: inherit;">coef</span>(mod)</span></code></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>(Intercept)           X          Z2 
- 0.00370118  0.50108887  0.99887038 </code></pre>
+<pre><code>  (Intercept)             X            Z2 
+-9.887372e-05  4.995924e-01  9.968738e-01 </code></pre>
 </div>
 </div>
 </section>
@@ -1065,7 +1078,7 @@ font-style: inherit;">+</span> Z3)</span></code></pre></div>
 <td style="text-align: left;">0.0</td>
 <td style="text-align: left;">0.0</td>
 <td style="text-align: left;">0.0</td>
-<td style="text-align: left;">0.0</td>
+<td style="text-align: left;">-0.0</td>
 <td style="text-align: left;">0.0</td>
 <td style="text-align: left;">0.0</td>
 </tr>
@@ -1075,7 +1088,7 @@ font-style: inherit;">+</span> Z3)</span></code></pre></div>
 <td style="text-align: left;">1.5</td>
 <td style="text-align: left;">0.5</td>
 <td style="text-align: left;">-0.2</td>
-<td style="text-align: left;">0.0</td>
+<td style="text-align: left;">-0.0</td>
 <td style="text-align: left;">-0.2</td>
 <td style="text-align: left;">0.2</td>
 <td style="text-align: left;">-0.0</td>
@@ -1100,7 +1113,7 @@ font-style: inherit;">+</span> Z3)</span></code></pre></div>
 <td style="text-align: left;">0.5</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">-0.4</td>
-<td style="text-align: left;">-0.2</td>
+<td style="text-align: left;">-0.3</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><img src="https://latex.codecogs.com/png.latex?Z_3"></td>
@@ -1337,19 +1350,8 @@ font-style: inherit;">:</span> contrast <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">~</span> model)</span></code></pre></div>
 <div class="cell-output-display">
- 
+<!-- preamble start -->
 
-  
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>tinytable_80tzu777dvqr0bpp8oyp</title>
-    <style>
-.table td.tinytable_css_90owrdwgfygg21wd1wi9, .table th.tinytable_css_90owrdwgfygg21wd1wi9 {    border-bottom: solid 0.1em #d3d8dc; }
-.table td.tinytable_css_fw3biexxzeryjoiclisy, .table th.tinytable_css_fw3biexxzeryjoiclisy {    text-align: left; }
-.table td.tinytable_css_lfvqy1asylh8cq4to2oo, .table th.tinytable_css_lfvqy1asylh8cq4to2oo {    text-align: center; }
-.table td.tinytable_css_foovms8qh278a697ij5j, .table th.tinytable_css_foovms8qh278a697ij5j {    text-align: center; }
-    </style>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>
     MathJax = {
@@ -1361,72 +1363,16 @@ font-style: inherit;">~</span> model)</span></code></pre></div>
       }
     };
     </script>
-  
-
-  
-    <div class="container">
-      <table class="table table-borderless" id="tinytable_80tzu777dvqr0bpp8oyp" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
-        <thead>
-        
-              <tr>
-                <th scope="col"> </th>
-                <th scope="col">Prior</th>
-                <th scope="col">Posterior</th>
-              </tr>
-        </thead>
-        
-        <tbody>
-                <tr>
-                  <td>Age mean(+1)                </td>
-                  <td>-0.0036            </td>
-                  <td>-0.0058           </td>
-                </tr>
-                <tr>
-                  <td>                            </td>
-                  <td>[-0.3815, 0.3902]  </td>
-                  <td>[-0.0080, -0.0036]</td>
-                </tr>
-                <tr>
-                  <td>PClass mean(2nd) - mean(1st)</td>
-                  <td>-0.0021            </td>
-                  <td>-0.19             </td>
-                </tr>
-                <tr>
-                  <td>                            </td>
-                  <td>[-0.3959, 0.3977]  </td>
-                  <td>[-0.27, -0.12]    </td>
-                </tr>
-                <tr>
-                  <td>PClass mean(3rd) - mean(1st)</td>
-                  <td>-0.0089            </td>
-                  <td>-0.38             </td>
-                </tr>
-                <tr>
-                  <td>                            </td>
-                  <td>[-0.3858, 0.4000]  </td>
-                  <td>[-0.45, -0.30]    </td>
-                </tr>
-                <tr>
-                  <td>SexCode mean(1) - mean(0)   </td>
-                  <td>0.00037            </td>
-                  <td>0.49              </td>
-                </tr>
-                <tr>
-                  <td>                            </td>
-                  <td>[-0.38998, 0.39533]</td>
-                  <td>[0.44, 0.55]      </td>
-                </tr>
-        </tbody>
-      </table>
-    </div>
-
     <script>
-      function styleCell_tinytable_cyq14hkyfq0qfdor0kf0(i, j, css_id) {
-        var table = document.getElementById("tinytable_80tzu777dvqr0bpp8oyp");
-        table.rows[i].cells[j].classList.add(css_id);
-      }
+      function styleCell_tinytable_nqnnk2absdxs37v6omnm(tableId, cellCoordinates, cssClass) {
+            var table = document.getElementById("tinytable_r6cr80co1id8swd3dgu0");
+            cellCoordinates.forEach(([i, j]) => {
+                table.rows[i].cells[j].classList.add(cssClass);
+            });
+        }
+
       function insertSpanRow(i, colspan, content) {
-        var table = document.getElementById('tinytable_80tzu777dvqr0bpp8oyp');
+        var table = document.getElementById('tinytable_r6cr80co1id8swd3dgu0');
         var newRow = table.insertRow(i);
         var newCell = newRow.insertCell(0);
         newCell.setAttribute("colspan", colspan);
@@ -1434,8 +1380,8 @@ font-style: inherit;">~</span> model)</span></code></pre></div>
         // this may be unsafe, but innerText does not interpret <br>
         newCell.innerHTML = content;
       }
-      function spanCell_tinytable_cyq14hkyfq0qfdor0kf0(i, j, rowspan, colspan) {
-        var table = document.getElementById("tinytable_80tzu777dvqr0bpp8oyp");
+      function spanCell_tinytable_nqnnk2absdxs37v6omnm(i, j, rowspan, colspan) {
+        var table = document.getElementById("tinytable_r6cr80co1id8swd3dgu0");
         const targetRow = table.rows[i];
         const targetCell = targetRow.cells[j];
         for (let r = 0; r < rowspan; r++) {
@@ -1462,41 +1408,105 @@ font-style: inherit;">~</span> model)</span></code></pre></div>
         targetCell.colSpan = colspan;
       }
 
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(0, 0, 'tinytable_css_90owrdwgfygg21wd1wi9') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(0, 1, 'tinytable_css_90owrdwgfygg21wd1wi9') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(0, 2, 'tinytable_css_90owrdwgfygg21wd1wi9') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(0, 0, 'tinytable_css_fw3biexxzeryjoiclisy') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(1, 0, 'tinytable_css_fw3biexxzeryjoiclisy') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(2, 0, 'tinytable_css_fw3biexxzeryjoiclisy') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(3, 0, 'tinytable_css_fw3biexxzeryjoiclisy') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(4, 0, 'tinytable_css_fw3biexxzeryjoiclisy') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(5, 0, 'tinytable_css_fw3biexxzeryjoiclisy') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(6, 0, 'tinytable_css_fw3biexxzeryjoiclisy') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(7, 0, 'tinytable_css_fw3biexxzeryjoiclisy') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(8, 0, 'tinytable_css_fw3biexxzeryjoiclisy') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(0, 1, 'tinytable_css_lfvqy1asylh8cq4to2oo') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(1, 1, 'tinytable_css_lfvqy1asylh8cq4to2oo') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(2, 1, 'tinytable_css_lfvqy1asylh8cq4to2oo') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(3, 1, 'tinytable_css_lfvqy1asylh8cq4to2oo') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(4, 1, 'tinytable_css_lfvqy1asylh8cq4to2oo') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(5, 1, 'tinytable_css_lfvqy1asylh8cq4to2oo') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(6, 1, 'tinytable_css_lfvqy1asylh8cq4to2oo') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(7, 1, 'tinytable_css_lfvqy1asylh8cq4to2oo') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(8, 1, 'tinytable_css_lfvqy1asylh8cq4to2oo') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(0, 2, 'tinytable_css_foovms8qh278a697ij5j') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(1, 2, 'tinytable_css_foovms8qh278a697ij5j') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(2, 2, 'tinytable_css_foovms8qh278a697ij5j') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(3, 2, 'tinytable_css_foovms8qh278a697ij5j') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(4, 2, 'tinytable_css_foovms8qh278a697ij5j') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(5, 2, 'tinytable_css_foovms8qh278a697ij5j') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(6, 2, 'tinytable_css_foovms8qh278a697ij5j') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(7, 2, 'tinytable_css_foovms8qh278a697ij5j') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(8, 2, 'tinytable_css_foovms8qh278a697ij5j') })
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 0], [0, 1], [0, 2]], class: 'tinytable_css_rx8ozt1c4ly2amovwjj2'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_nqnnk2absdxs37v6omnm('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0]], class: 'tinytable_css_ea7hgbzq8ir1p4vwslx2'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_nqnnk2absdxs37v6omnm('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1], [8, 1]], class: 'tinytable_css_q8dw2f69n78agu5p38cu'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_nqnnk2absdxs37v6omnm('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [5, 2], [6, 2], [7, 2], [8, 2]], class: 'tinytable_css_6yf3nuqe4g7v4vk9p94k'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_nqnnk2absdxs37v6omnm('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
     </script>
 
-  
-
-
+    <style>
+.table td.tinytable_css_rx8ozt1c4ly2amovwjj2, .table th.tinytable_css_rx8ozt1c4ly2amovwjj2 {    border-bottom: solid 0.1em #d3d8dc; }
+.table td.tinytable_css_ea7hgbzq8ir1p4vwslx2, .table th.tinytable_css_ea7hgbzq8ir1p4vwslx2 {    text-align: left; }
+.table td.tinytable_css_q8dw2f69n78agu5p38cu, .table th.tinytable_css_q8dw2f69n78agu5p38cu {    text-align: center; }
+.table td.tinytable_css_6yf3nuqe4g7v4vk9p94k, .table th.tinytable_css_6yf3nuqe4g7v4vk9p94k {    text-align: center; }
+    </style>
+    <div class="container">
+      <table class="table table-borderless" id="tinytable_r6cr80co1id8swd3dgu0" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        <thead>
+        
+              <tr>
+                <th scope="col"> </th>
+                <th scope="col">Prior</th>
+                <th scope="col">Posterior</th>
+              </tr>
+        </thead>
+        
+        <tbody>
+                <tr>
+                  <td>Age mean(+1)                </td>
+                  <td>0.0045             </td>
+                  <td>-0.0058           </td>
+                </tr>
+                <tr>
+                  <td>                            </td>
+                  <td>[-0.4056, 0.3890]  </td>
+                  <td>[-0.0080, -0.0036]</td>
+                </tr>
+                <tr>
+                  <td>PClass mean(2nd) - mean(1st)</td>
+                  <td>-0.001             </td>
+                  <td>-0.19             </td>
+                </tr>
+                <tr>
+                  <td>                            </td>
+                  <td>[-0.380, 0.378]    </td>
+                  <td>[-0.27, -0.12]    </td>
+                </tr>
+                <tr>
+                  <td>PClass mean(3rd) - mean(1st)</td>
+                  <td>0.0027             </td>
+                  <td>-0.38             </td>
+                </tr>
+                <tr>
+                  <td>                            </td>
+                  <td>[-0.3893, 0.4070]  </td>
+                  <td>[-0.45, -0.31]    </td>
+                </tr>
+                <tr>
+                  <td>SexCode mean(1) - mean(0)   </td>
+                  <td>-0.00024           </td>
+                  <td>0.49              </td>
+                </tr>
+                <tr>
+                  <td>                            </td>
+                  <td>[-0.39458, 0.38240]</td>
+                  <td>[0.44, 0.55]      </td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
 </div>
 <div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1">draws <span class="ot" style="color: #003B4F;
 background-color: null;
@@ -1720,20 +1730,20 @@ font-style: inherit;">summary</span>()</span></code></pre></div>
  Mean   :378.5                                                           
  3rd Qu.:567.2                                                           
  Max.   :756.0                                                           
-    estimate             conf.low           conf.high        
- Min.   :-5.309e-03   Min.   :-0.825845   Min.   :0.0000129  
- 1st Qu.: 0.000e+00   1st Qu.:-0.336282   1st Qu.:0.0153596  
- Median : 0.000e+00   Median :-0.093857   Median :0.0941601  
- Mean   :-2.440e-07   Mean   :-0.208931   Mean   :0.2056091  
- 3rd Qu.: 0.000e+00   3rd Qu.:-0.015540   3rd Qu.:0.3347766  
- Max.   : 5.199e-03   Max.   :-0.000007   Max.   :0.8549379  
+    estimate             conf.low            conf.high       
+ Min.   :-5.198e-03   Min.   :-0.8306188   Min.   :0.000014  
+ 1st Qu.: 0.000e+00   1st Qu.:-0.3198408   1st Qu.:0.015869  
+ Median : 0.000e+00   Median :-0.1027974   Median :0.098130  
+ Mean   : 2.894e-06   Mean   :-0.2023778   Mean   :0.200776  
+ 3rd Qu.: 0.000e+00   3rd Qu.:-0.0159251   3rd Qu.:0.316416  
+ Max.   : 5.487e-03   Max.   :-0.0000184   Max.   :0.825496  
   predicted_lo        predicted_hi         predicted            tmp_idx     
- Min.   :0.000e+00   Min.   :0.000e+00   Min.   :0.000e+00   Min.   :  1.0  
- 1st Qu.:0.000e+00   1st Qu.:0.000e+00   1st Qu.:0.000e+00   1st Qu.:189.8  
- Median :1.038e-05   Median :1.379e-05   Median :1.038e-05   Median :378.5  
- Mean   :1.606e-02   Mean   :1.592e-02   Mean   :1.588e-02   Mean   :378.5  
- 3rd Qu.:2.271e-03   3rd Qu.:2.649e-03   3rd Qu.:2.271e-03   3rd Qu.:567.2  
- Max.   :1.989e-01   Max.   :1.989e-01   Max.   :1.989e-01   Max.   :756.0  
+ Min.   :0.000e+00   Min.   :0.0000000   Min.   :0.000e+00   Min.   :  1.0  
+ 1st Qu.:0.000e+00   1st Qu.:0.0000000   1st Qu.:0.000e+00   1st Qu.:189.8  
+ Median :1.441e-05   Median :0.0000144   Median :1.441e-05   Median :378.5  
+ Mean   :1.573e-02   Mean   :0.0152974   Mean   :1.553e-02   Mean   :378.5  
+ 3rd Qu.:2.528e-03   3rd Qu.:0.0025283   3rd Qu.:2.528e-03   3rd Qu.:567.2  
+ Max.   :1.999e-01   Max.   :0.1999375   Max.   :1.999e-01   Max.   :756.0  
     PClass             SexCode           Age       
  Length:4536        Min.   :0.000   Min.   : 0.17  
  Class :character   1st Qu.:0.000   1st Qu.:21.00  
@@ -1757,20 +1767,20 @@ font-style: inherit;">summary</span>()</span></code></pre></div>
  Mean   :378.5                                                           
  3rd Qu.:567.2                                                           
  Max.   :756.0                                                           
-    estimate             conf.low           conf.high          predicted_lo    
- Min.   :-0.1406212   Min.   :-0.216957   Min.   :-0.064154   Min.   :0.02484  
- 1st Qu.:-0.0122221   1st Qu.:-0.040359   1st Qu.:-0.008319   1st Qu.:0.21662  
- Median : 0.0005533   Median :-0.008442   Median : 0.005320   Median :0.29577  
- Mean   :-0.0001178   Mean   :-0.034900   Mean   : 0.035698   Mean   :0.33291  
- 3rd Qu.: 0.0261681   3rd Qu.: 0.010344   3rd Qu.: 0.093733   3rd Qu.:0.45951  
- Max.   : 0.1376486   Max.   : 0.050134   Max.   : 0.226206   Max.   :0.89507  
+    estimate             conf.low           conf.high          predicted_lo   
+ Min.   :-1.393e-01   Min.   :-0.212847   Min.   :-0.065427   Min.   :0.0251  
+ 1st Qu.:-1.229e-02   1st Qu.:-0.040337   1st Qu.:-0.008252   1st Qu.:0.2167  
+ Median : 5.596e-04   Median :-0.008396   Median : 0.005376   Median :0.2962  
+ Mean   : 7.354e-05   Mean   :-0.034235   Mean   : 0.034898   Mean   :0.3330  
+ 3rd Qu.: 2.626e-02   3rd Qu.: 0.010557   3rd Qu.: 0.089316   3rd Qu.:0.4589  
+ Max.   : 1.385e-01   Max.   : 0.050483   Max.   : 0.227011   Max.   :0.8954  
   predicted_hi       predicted          tmp_idx         PClass         
- Min.   :0.02697   Min.   :0.02515   Min.   :  1.0   Length:4536       
- 1st Qu.:0.22391   1st Qu.:0.21662   1st Qu.:189.8   Class :character  
- Median :0.31421   Median :0.29833   Median :378.5   Mode  :character  
- Mean   :0.33284   Mean   :0.33289   Mean   :378.5                     
- 3rd Qu.:0.41985   3rd Qu.:0.44081   3rd Qu.:567.2                     
- Max.   :0.90747   Max.   :0.89507   Max.   :756.0                     
+ Min.   :0.02658   Min.   :0.02543   Min.   :  1.0   Length:4536       
+ 1st Qu.:0.22454   1st Qu.:0.21674   1st Qu.:189.8   Class :character  
+ Median :0.31240   Median :0.29864   Median :378.5   Mode  :character  
+ Mean   :0.33276   Mean   :0.33289   Mean   :378.5                     
+ 3rd Qu.:0.41945   3rd Qu.:0.44142   3rd Qu.:567.2                     
+ Max.   :0.90796   Max.   :0.89542   Max.   :756.0                     
     SexCode           Age       
  Min.   :0.000   Min.   : 0.17  
  1st Qu.:0.000   1st Qu.:21.00  
@@ -2204,19 +2214,8 @@ font-style: inherit;">data =</span> dat)</span>
 background-color: null;
 font-style: inherit;">modelsummary</span>(mod)</span></code></pre></div>
 <div class="cell-output-display">
- 
+<!-- preamble start -->
 
-  
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>tinytable_yj8hlb8beqgc9rkf8aez</title>
-    <style>
-.table td.tinytable_css_uc7mhw1tb3usfrvv2er5, .table th.tinytable_css_uc7mhw1tb3usfrvv2er5 {    border-bottom: solid 0.1em #d3d8dc; }
-.table td.tinytable_css_w7z2ct0gymnu5zwwkhtk, .table th.tinytable_css_w7z2ct0gymnu5zwwkhtk {    text-align: left; }
-.table td.tinytable_css_8zwbr8wdbwpbxnihda7o, .table th.tinytable_css_8zwbr8wdbwpbxnihda7o {    text-align: center; }
-.table td.tinytable_css_0jep965dgdwla5rbrdmc, .table th.tinytable_css_0jep965dgdwla5rbrdmc {    border-bottom: solid 0.05em black; }
-    </style>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>
     MathJax = {
@@ -2228,11 +2227,96 @@ font-style: inherit;">modelsummary</span>(mod)</span></code></pre></div>
       }
     };
     </script>
-  
+    <script>
+      function styleCell_tinytable_spb0ytcs8jxys95e23tm(tableId, cellCoordinates, cssClass) {
+            var table = document.getElementById("tinytable_ju36liqawe57a0iedcau");
+            cellCoordinates.forEach(([i, j]) => {
+                table.rows[i].cells[j].classList.add(cssClass);
+            });
+        }
 
-  
+      function insertSpanRow(i, colspan, content) {
+        var table = document.getElementById('tinytable_ju36liqawe57a0iedcau');
+        var newRow = table.insertRow(i);
+        var newCell = newRow.insertCell(0);
+        newCell.setAttribute("colspan", colspan);
+        // newCell.innerText = content;
+        // this may be unsafe, but innerText does not interpret <br>
+        newCell.innerHTML = content;
+      }
+      function spanCell_tinytable_spb0ytcs8jxys95e23tm(i, j, rowspan, colspan) {
+        var table = document.getElementById("tinytable_ju36liqawe57a0iedcau");
+        const targetRow = table.rows[i];
+        const targetCell = targetRow.cells[j];
+        for (let r = 0; r < rowspan; r++) {
+          // Only start deleting cells to the right for the first row (r == 0)
+          if (r === 0) {
+            // Delete cells to the right of the target cell in the first row
+            for (let c = colspan - 1; c > 0; c--) {
+              if (table.rows[i + r].cells[j + c]) {
+                table.rows[i + r].deleteCell(j + c);
+              }
+            }
+          }
+          // For rows below the first, delete starting from the target column
+          if (r > 0) {
+            for (let c = colspan - 1; c >= 0; c--) {
+              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
+                table.rows[i + r].deleteCell(j);
+              }
+            }
+          }
+        }
+        // Set rowspan and colspan of the target cell
+        targetCell.rowSpan = rowspan;
+        targetCell.colSpan = colspan;
+      }
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 0], [0, 1]], class: 'tinytable_css_836w8qm3oz3xny40y4lh'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_spb0ytcs8jxys95e23tm('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0]], class: 'tinytable_css_lh42vua8tu7zz3ahkgr0'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_spb0ytcs8jxys95e23tm('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1], [8, 1], [9, 1], [10, 1], [11, 1], [12, 1], [13, 1], [14, 1], [15, 1], [16, 1], [17, 1], [18, 1], [19, 1], [20, 1]], class: 'tinytable_css_z3zp0s3xys8blk1l9pej'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_spb0ytcs8jxys95e23tm('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[12, 0], [12, 1]], class: 'tinytable_css_0sfpeo60euxzng84sie5'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_spb0ytcs8jxys95e23tm('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+    </script>
+
+    <style>
+.table td.tinytable_css_836w8qm3oz3xny40y4lh, .table th.tinytable_css_836w8qm3oz3xny40y4lh {    border-bottom: solid 0.1em #d3d8dc; }
+.table td.tinytable_css_lh42vua8tu7zz3ahkgr0, .table th.tinytable_css_lh42vua8tu7zz3ahkgr0 {    text-align: left; }
+.table td.tinytable_css_z3zp0s3xys8blk1l9pej, .table th.tinytable_css_z3zp0s3xys8blk1l9pej {    text-align: center; }
+.table td.tinytable_css_0sfpeo60euxzng84sie5, .table th.tinytable_css_0sfpeo60euxzng84sie5 {    border-bottom: solid 0.05em black; }
+    </style>
     <div class="container">
-      <table class="table table-borderless" id="tinytable_yj8hlb8beqgc9rkf8aez" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table table-borderless" id="tinytable_ju36liqawe57a0iedcau" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         <thead>
         
               <tr>
@@ -2325,100 +2409,7 @@ font-style: inherit;">modelsummary</span>(mod)</span></code></pre></div>
         </tbody>
       </table>
     </div>
-
-    <script>
-      function styleCell_tinytable_zoqeb2r97vljn0r6pg1x(i, j, css_id) {
-        var table = document.getElementById("tinytable_yj8hlb8beqgc9rkf8aez");
-        table.rows[i].cells[j].classList.add(css_id);
-      }
-      function insertSpanRow(i, colspan, content) {
-        var table = document.getElementById('tinytable_yj8hlb8beqgc9rkf8aez');
-        var newRow = table.insertRow(i);
-        var newCell = newRow.insertCell(0);
-        newCell.setAttribute("colspan", colspan);
-        // newCell.innerText = content;
-        // this may be unsafe, but innerText does not interpret <br>
-        newCell.innerHTML = content;
-      }
-      function spanCell_tinytable_zoqeb2r97vljn0r6pg1x(i, j, rowspan, colspan) {
-        var table = document.getElementById("tinytable_yj8hlb8beqgc9rkf8aez");
-        const targetRow = table.rows[i];
-        const targetCell = targetRow.cells[j];
-        for (let r = 0; r < rowspan; r++) {
-          // Only start deleting cells to the right for the first row (r == 0)
-          if (r === 0) {
-            // Delete cells to the right of the target cell in the first row
-            for (let c = colspan - 1; c > 0; c--) {
-              if (table.rows[i + r].cells[j + c]) {
-                table.rows[i + r].deleteCell(j + c);
-              }
-            }
-          }
-          // For rows below the first, delete starting from the target column
-          if (r > 0) {
-            for (let c = colspan - 1; c >= 0; c--) {
-              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
-                table.rows[i + r].deleteCell(j);
-              }
-            }
-          }
-        }
-        // Set rowspan and colspan of the target cell
-        targetCell.rowSpan = rowspan;
-        targetCell.colSpan = colspan;
-      }
-
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(0, 0, 'tinytable_css_uc7mhw1tb3usfrvv2er5') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(0, 1, 'tinytable_css_uc7mhw1tb3usfrvv2er5') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(0, 0, 'tinytable_css_w7z2ct0gymnu5zwwkhtk') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(1, 0, 'tinytable_css_w7z2ct0gymnu5zwwkhtk') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(2, 0, 'tinytable_css_w7z2ct0gymnu5zwwkhtk') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(3, 0, 'tinytable_css_w7z2ct0gymnu5zwwkhtk') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(4, 0, 'tinytable_css_w7z2ct0gymnu5zwwkhtk') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(5, 0, 'tinytable_css_w7z2ct0gymnu5zwwkhtk') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(6, 0, 'tinytable_css_w7z2ct0gymnu5zwwkhtk') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(7, 0, 'tinytable_css_w7z2ct0gymnu5zwwkhtk') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(8, 0, 'tinytable_css_w7z2ct0gymnu5zwwkhtk') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(9, 0, 'tinytable_css_w7z2ct0gymnu5zwwkhtk') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(10, 0, 'tinytable_css_w7z2ct0gymnu5zwwkhtk') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(11, 0, 'tinytable_css_w7z2ct0gymnu5zwwkhtk') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(12, 0, 'tinytable_css_w7z2ct0gymnu5zwwkhtk') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(13, 0, 'tinytable_css_w7z2ct0gymnu5zwwkhtk') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(14, 0, 'tinytable_css_w7z2ct0gymnu5zwwkhtk') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(15, 0, 'tinytable_css_w7z2ct0gymnu5zwwkhtk') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(16, 0, 'tinytable_css_w7z2ct0gymnu5zwwkhtk') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(17, 0, 'tinytable_css_w7z2ct0gymnu5zwwkhtk') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(18, 0, 'tinytable_css_w7z2ct0gymnu5zwwkhtk') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(19, 0, 'tinytable_css_w7z2ct0gymnu5zwwkhtk') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(20, 0, 'tinytable_css_w7z2ct0gymnu5zwwkhtk') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(0, 1, 'tinytable_css_8zwbr8wdbwpbxnihda7o') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(1, 1, 'tinytable_css_8zwbr8wdbwpbxnihda7o') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(2, 1, 'tinytable_css_8zwbr8wdbwpbxnihda7o') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(3, 1, 'tinytable_css_8zwbr8wdbwpbxnihda7o') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(4, 1, 'tinytable_css_8zwbr8wdbwpbxnihda7o') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(5, 1, 'tinytable_css_8zwbr8wdbwpbxnihda7o') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(6, 1, 'tinytable_css_8zwbr8wdbwpbxnihda7o') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(7, 1, 'tinytable_css_8zwbr8wdbwpbxnihda7o') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(8, 1, 'tinytable_css_8zwbr8wdbwpbxnihda7o') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(9, 1, 'tinytable_css_8zwbr8wdbwpbxnihda7o') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(10, 1, 'tinytable_css_8zwbr8wdbwpbxnihda7o') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(11, 1, 'tinytable_css_8zwbr8wdbwpbxnihda7o') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(12, 1, 'tinytable_css_8zwbr8wdbwpbxnihda7o') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(13, 1, 'tinytable_css_8zwbr8wdbwpbxnihda7o') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(14, 1, 'tinytable_css_8zwbr8wdbwpbxnihda7o') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(15, 1, 'tinytable_css_8zwbr8wdbwpbxnihda7o') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(16, 1, 'tinytable_css_8zwbr8wdbwpbxnihda7o') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(17, 1, 'tinytable_css_8zwbr8wdbwpbxnihda7o') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(18, 1, 'tinytable_css_8zwbr8wdbwpbxnihda7o') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(19, 1, 'tinytable_css_8zwbr8wdbwpbxnihda7o') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(20, 1, 'tinytable_css_8zwbr8wdbwpbxnihda7o') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(12, 0, 'tinytable_css_0jep965dgdwla5rbrdmc') })
-window.addEventListener('load', function () { styleCell_tinytable_zoqeb2r97vljn0r6pg1x(12, 1, 'tinytable_css_0jep965dgdwla5rbrdmc') })
-    </script>
-
-  
-
-
+<!-- hack to avoid NA insertion in last line -->
 </div>
 </div>
 </section>
@@ -2569,19 +2560,8 @@ font-style: inherit;">family =</span> binomial)</span>
 background-color: null;
 font-style: inherit;">modelsummary</span>(mod)</span></code></pre></div>
 <div class="cell-output-display">
- 
+<!-- preamble start -->
 
-  
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>tinytable_lntmejym3de769iuk0l9</title>
-    <style>
-.table td.tinytable_css_a690ka5nk4qz7l27wz0n, .table th.tinytable_css_a690ka5nk4qz7l27wz0n {    border-bottom: solid 0.1em #d3d8dc; }
-.table td.tinytable_css_ft3017ajfemniv7qi2l0, .table th.tinytable_css_ft3017ajfemniv7qi2l0 {    text-align: left; }
-.table td.tinytable_css_ds0icu1hgvd6ftnq7fsz, .table th.tinytable_css_ds0icu1hgvd6ftnq7fsz {    text-align: center; }
-.table td.tinytable_css_ipi2xz3edbgczra2xr1t, .table th.tinytable_css_ipi2xz3edbgczra2xr1t {    border-bottom: solid 0.05em black; }
-    </style>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>
     MathJax = {
@@ -2593,11 +2573,96 @@ font-style: inherit;">modelsummary</span>(mod)</span></code></pre></div>
       }
     };
     </script>
-  
+    <script>
+      function styleCell_tinytable_zikmnt6ipmcucp046jr3(tableId, cellCoordinates, cssClass) {
+            var table = document.getElementById("tinytable_dmaq1c917zfoqcmdoag8");
+            cellCoordinates.forEach(([i, j]) => {
+                table.rows[i].cells[j].classList.add(cssClass);
+            });
+        }
 
-  
+      function insertSpanRow(i, colspan, content) {
+        var table = document.getElementById('tinytable_dmaq1c917zfoqcmdoag8');
+        var newRow = table.insertRow(i);
+        var newCell = newRow.insertCell(0);
+        newCell.setAttribute("colspan", colspan);
+        // newCell.innerText = content;
+        // this may be unsafe, but innerText does not interpret <br>
+        newCell.innerHTML = content;
+      }
+      function spanCell_tinytable_zikmnt6ipmcucp046jr3(i, j, rowspan, colspan) {
+        var table = document.getElementById("tinytable_dmaq1c917zfoqcmdoag8");
+        const targetRow = table.rows[i];
+        const targetCell = targetRow.cells[j];
+        for (let r = 0; r < rowspan; r++) {
+          // Only start deleting cells to the right for the first row (r == 0)
+          if (r === 0) {
+            // Delete cells to the right of the target cell in the first row
+            for (let c = colspan - 1; c > 0; c--) {
+              if (table.rows[i + r].cells[j + c]) {
+                table.rows[i + r].deleteCell(j + c);
+              }
+            }
+          }
+          // For rows below the first, delete starting from the target column
+          if (r > 0) {
+            for (let c = colspan - 1; c >= 0; c--) {
+              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
+                table.rows[i + r].deleteCell(j);
+              }
+            }
+          }
+        }
+        // Set rowspan and colspan of the target cell
+        targetCell.rowSpan = rowspan;
+        targetCell.colSpan = colspan;
+      }
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 0], [0, 1]], class: 'tinytable_css_zmbgnib3v13fg75wnhjc'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_zikmnt6ipmcucp046jr3('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0]], class: 'tinytable_css_tt9e6l30qznj8t7e2b3k'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_zikmnt6ipmcucp046jr3('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1], [8, 1], [9, 1], [10, 1], [11, 1], [12, 1], [13, 1], [14, 1], [15, 1], [16, 1], [17, 1]], class: 'tinytable_css_f5msr14so9uj2jiknq16'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_zikmnt6ipmcucp046jr3('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[12, 0], [12, 1]], class: 'tinytable_css_os5lqrefhj3sc0555f56'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_zikmnt6ipmcucp046jr3('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+    </script>
+
+    <style>
+.table td.tinytable_css_zmbgnib3v13fg75wnhjc, .table th.tinytable_css_zmbgnib3v13fg75wnhjc {    border-bottom: solid 0.1em #d3d8dc; }
+.table td.tinytable_css_tt9e6l30qznj8t7e2b3k, .table th.tinytable_css_tt9e6l30qznj8t7e2b3k {    text-align: left; }
+.table td.tinytable_css_f5msr14so9uj2jiknq16, .table th.tinytable_css_f5msr14so9uj2jiknq16 {    text-align: center; }
+.table td.tinytable_css_os5lqrefhj3sc0555f56, .table th.tinytable_css_os5lqrefhj3sc0555f56 {    border-bottom: solid 0.05em black; }
+    </style>
     <div class="container">
-      <table class="table table-borderless" id="tinytable_lntmejym3de769iuk0l9" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table table-borderless" id="tinytable_dmaq1c917zfoqcmdoag8" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         <thead>
         
               <tr>
@@ -2678,94 +2743,7 @@ font-style: inherit;">modelsummary</span>(mod)</span></code></pre></div>
         </tbody>
       </table>
     </div>
-
-    <script>
-      function styleCell_tinytable_oq8u0n08x2oibarvr2an(i, j, css_id) {
-        var table = document.getElementById("tinytable_lntmejym3de769iuk0l9");
-        table.rows[i].cells[j].classList.add(css_id);
-      }
-      function insertSpanRow(i, colspan, content) {
-        var table = document.getElementById('tinytable_lntmejym3de769iuk0l9');
-        var newRow = table.insertRow(i);
-        var newCell = newRow.insertCell(0);
-        newCell.setAttribute("colspan", colspan);
-        // newCell.innerText = content;
-        // this may be unsafe, but innerText does not interpret <br>
-        newCell.innerHTML = content;
-      }
-      function spanCell_tinytable_oq8u0n08x2oibarvr2an(i, j, rowspan, colspan) {
-        var table = document.getElementById("tinytable_lntmejym3de769iuk0l9");
-        const targetRow = table.rows[i];
-        const targetCell = targetRow.cells[j];
-        for (let r = 0; r < rowspan; r++) {
-          // Only start deleting cells to the right for the first row (r == 0)
-          if (r === 0) {
-            // Delete cells to the right of the target cell in the first row
-            for (let c = colspan - 1; c > 0; c--) {
-              if (table.rows[i + r].cells[j + c]) {
-                table.rows[i + r].deleteCell(j + c);
-              }
-            }
-          }
-          // For rows below the first, delete starting from the target column
-          if (r > 0) {
-            for (let c = colspan - 1; c >= 0; c--) {
-              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
-                table.rows[i + r].deleteCell(j);
-              }
-            }
-          }
-        }
-        // Set rowspan and colspan of the target cell
-        targetCell.rowSpan = rowspan;
-        targetCell.colSpan = colspan;
-      }
-
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(0, 0, 'tinytable_css_a690ka5nk4qz7l27wz0n') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(0, 1, 'tinytable_css_a690ka5nk4qz7l27wz0n') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(0, 0, 'tinytable_css_ft3017ajfemniv7qi2l0') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(1, 0, 'tinytable_css_ft3017ajfemniv7qi2l0') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(2, 0, 'tinytable_css_ft3017ajfemniv7qi2l0') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(3, 0, 'tinytable_css_ft3017ajfemniv7qi2l0') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(4, 0, 'tinytable_css_ft3017ajfemniv7qi2l0') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(5, 0, 'tinytable_css_ft3017ajfemniv7qi2l0') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(6, 0, 'tinytable_css_ft3017ajfemniv7qi2l0') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(7, 0, 'tinytable_css_ft3017ajfemniv7qi2l0') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(8, 0, 'tinytable_css_ft3017ajfemniv7qi2l0') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(9, 0, 'tinytable_css_ft3017ajfemniv7qi2l0') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(10, 0, 'tinytable_css_ft3017ajfemniv7qi2l0') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(11, 0, 'tinytable_css_ft3017ajfemniv7qi2l0') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(12, 0, 'tinytable_css_ft3017ajfemniv7qi2l0') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(13, 0, 'tinytable_css_ft3017ajfemniv7qi2l0') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(14, 0, 'tinytable_css_ft3017ajfemniv7qi2l0') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(15, 0, 'tinytable_css_ft3017ajfemniv7qi2l0') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(16, 0, 'tinytable_css_ft3017ajfemniv7qi2l0') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(17, 0, 'tinytable_css_ft3017ajfemniv7qi2l0') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(0, 1, 'tinytable_css_ds0icu1hgvd6ftnq7fsz') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(1, 1, 'tinytable_css_ds0icu1hgvd6ftnq7fsz') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(2, 1, 'tinytable_css_ds0icu1hgvd6ftnq7fsz') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(3, 1, 'tinytable_css_ds0icu1hgvd6ftnq7fsz') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(4, 1, 'tinytable_css_ds0icu1hgvd6ftnq7fsz') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(5, 1, 'tinytable_css_ds0icu1hgvd6ftnq7fsz') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(6, 1, 'tinytable_css_ds0icu1hgvd6ftnq7fsz') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(7, 1, 'tinytable_css_ds0icu1hgvd6ftnq7fsz') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(8, 1, 'tinytable_css_ds0icu1hgvd6ftnq7fsz') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(9, 1, 'tinytable_css_ds0icu1hgvd6ftnq7fsz') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(10, 1, 'tinytable_css_ds0icu1hgvd6ftnq7fsz') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(11, 1, 'tinytable_css_ds0icu1hgvd6ftnq7fsz') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(12, 1, 'tinytable_css_ds0icu1hgvd6ftnq7fsz') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(13, 1, 'tinytable_css_ds0icu1hgvd6ftnq7fsz') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(14, 1, 'tinytable_css_ds0icu1hgvd6ftnq7fsz') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(15, 1, 'tinytable_css_ds0icu1hgvd6ftnq7fsz') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(16, 1, 'tinytable_css_ds0icu1hgvd6ftnq7fsz') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(17, 1, 'tinytable_css_ds0icu1hgvd6ftnq7fsz') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(12, 0, 'tinytable_css_ipi2xz3edbgczra2xr1t') })
-window.addEventListener('load', function () { styleCell_tinytable_oq8u0n08x2oibarvr2an(12, 1, 'tinytable_css_ipi2xz3edbgczra2xr1t') })
-    </script>
-
-  
-
-
+<!-- hack to avoid NA insertion in last line -->
 </div>
 <div class="sourceCode cell-code" id="cb55" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -4344,8 +4322,8 @@ font-style: inherit;">width =</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">300</span>)</span></code></pre></div>
 <div class="cell-output-display">
-<div id="htmlwidget-74b33c3deb925b3c5505" style="width:300px;height:auto;" class="datatables html-widget"></div>
-<script type="application/json" data-for="htmlwidget-74b33c3deb925b3c5505">{"x":{"filter":"none","vertical":false,"data":[["ggplot2","dplyr","foreign","stargazer","tidyverse","xtable","plyr","gridExtra","lmtest","MASS","scales","car","sandwich","reshape2","stringr","haven","data.table","readstata13","tidyr","grid","lme4","Hmisc","texreg","readxl","psych","lubridate","ggpubr","broom","RColorBrewer","arm","plm","readr","lfe","ggthemes","estimatr","cowplot","rgdal","ggrepel","lattice","multiwayvcov","devtools","survey","parallel","AER","maptools","Zelig","magrittr","zoo","reshape","countrycode","margins","sjPlot","survival","knitr","sf","sp","rio","effects","quanteda","stats","nnet","maps","pscl","pacman","igraph","interplot","dotwhisker","boot","rgeos","Matching","extrafont","Amelia","forcats","tm","purrr","mediation","here","foreach","raster","viridis","kableExtra","coefplot","mvtnorm","xlsx","mgcv","MatchIt","stm","doParallel","patchwork","rstudioapi","tibble","Matrix","gtools","coda","ggeffects","stringi","plotrix","corrplot","ggmap","jtools","rms","rdrobust","caret","openxlsx","spdep","gdata","rstan","MCMCpack","mice","memisc","GGally","ggridges","gplots","doBy","janitor","sjmisc","tidytext","apsrtable","randomForest","DataCombine","interflex","modelsummary","glmnet","weights","cjoint","rdd","Rmisc","cregg","matrixStats","lavaan","pastecs","miceadds","fastDummies","ordinal","rjags","wordcloud","hrbrthemes","fixest","sjlabelled","gtable","multcomp","geosphere","clusterSEs","splines","RCurl","ggstance","RItools","cem","ebal","factoextra","base","Rcpp","Cairo","rworldmap","lmerTest","ltm","gmodels","sna","nlme","topicmodels","ri","e1071","pROC","DescTools","emmeans","glue","clubSandwich","SnowballC","latticeExtra","dummies","tmap","mapproj","cobalt","classInt","rgenoud","fields","aod","doMC","list","network","metafor","readtext","labelled","tseries","mapdata","wesanderson","tools","plotly","ZeligChoice","grDevices","statnet","ROCR","cshapes","descr","mlogit","systemfit","interactions","writexl","utils","mfx","FactoMineR","questionr","QCA","colorspace","CBPS","panelView","rlang","XML","directlabels","pwr","rstanarm","rvest","irr","rmarkdown","msm","spatstat","forecast","abind","simcf","optimx","jsonlite","sensemakr","randomizr","SetMethods","survminer","showtext","huxtable","naniar","ivpack","VGAM","sampleSelection","gsynth","vegan","ggcorrplot","brms","rddensity","ggsci","graphics","ergm","MuMIn","DeclareDesign","polycor","R2jags","httr","WDI","rstatix","betareg","srvyr","ggExtra","lemon","egg","latex2exp","coin","reporttools","Formula","broom.mixed","summarytools","gt","vcd","methods","optmatch","FindIt","nFactors","splitstackshape","prediction","tictoc","remotes","bayesplot","performance","psy","SDMTools","bit64","doRNG","rpart","snow","gbm","lsr","VIM","ri2","imputeTS","sjstats","PanelMatch","usmap","rnaturalearth","ggforce","strucchange","wnominate","beepr","xts","stringdist","pander","zeligverse","cluster","visreg","did","glmmADMB","sciplot","pbapply","sqldf","effsize","ineq","runjags","gpclib","merTools","ggbeeswarm","ggraph","tigris","tidycensus","table1","simPH","quantreg","moments","RSQLite","splm","pcse","GPArotation","PRROC","ggfortify","grf","glmmTMB","skimr","arsenal","tikzDevice","pBrackets","manifestoR","pracma","brglm","truncnorm","pglm","digest","wfe","xgboost","TOSTER","expss","tables","TeachingDemos","RcppArmadillo","numDeriv","emIRT","zipcode","commarobust","lm.beta","mitools","olsrr","semTools","statar","meta","spatialreg","flextable","coxme","caTools","Synth","urca","R2WinBUGS","compiler","rbounds","ggtern","xlsxjars","assertthat","rlist","reticulate","ggalluvial","rsample","corrgram","ggsignif","fst","quanteda.textstats","quanteda.textmodels","logr","doSNOW","sem","BayesTree","basicspace","rJava","chron","XLConnect","vars","rmeta","mnormt","mcmcplots","DBI","np","ggalt","DAMisc","shape","loo","lsmeans","rjson","ape","rddtools","ranger","dismo","stopwords","sm","tableone","text2vec","future","conflicted","furrr","gtsummary","effectsize","separationplot","locfit","EnvStats","exactRankTests","RgoogleMaps","hexbin","slam","reldist","MCMCglmm","ncdf4","logistf","poweRlaw","iterators","tile","party","RStata","dtplyr","Rtsne","verification","glmmML","tmaptools","erer","pdftools","pryr","xml2","rdlocrand","fmsb","ipumsr","modelr","rcompanion","glm.predict","ngram","states","viridisLite","tidybayes","ldatuning","starpolishr","BayesFactor","marginaleffects","fracdiff","ggmcmc","sfsmisc","calibrate","btergm","checkpoint","gam","fBasics","vioplot","Lmoments","gmm","rpart.plot","intergraph","png","BBmisc","dbarts","plotROC","quantmod","spacyr","timeDate","sysfonts","bife","lazyeval","htmlTable","ggspatial","renv","oddsratio","vtable","mapview","ggtext","lwgeom","gghighlight","hdm","leaflet","epiR","austin","akima","scatterplot3d","gee","doMPI","combinat","geepack","MatchingFrontier","oc","corpcor","gvlma","AICcmodavg","KRLS","mirt","robust","PBSmapping","bootstrap","shiny","plot3D","ellipse","nortest","ggsn","xergm","mokken","spduration","binom","choroplethr","nloptr","rgl","geometry","phyloseq","picante","corrr","bbmle","twitteR","R.utils","dataverse","dbplyr","rnaturalearthdata","tidyselect","ggplotify","qwraps2","spData","cmdstanr","WeightIt","rtweet","standardize","ZeligMultilevel","rtf","MSBVAR","textclean","ei","leaps","spgwr","quadprog","statmod","RTextTools","proxy","BMA","RecordLinkage","klaR","SuperLearner","mi","sparsereg","robustbase","yaml","semPlot","robustHD","R2OpenBUGS","frailtypack","anytime","fuzzyjoin","rockchalk","colorRamps","dynlm","likert","qdap","shinystan","fs","tinytex","gtrendsR","BRugs","dataMaid","coxed","tidygraph","dmetar","ivreg","anesrake","ATE","progress","VennDiagram","rmapshaper","plspm","missForest","MLmetrics","smacof","feather","cdlTools","crayon","Metrics","ggpmisc","units","tidymodels","parameters","Rfast","tidylog","quanteda.textplots","eha","mosaic","lda","polywog","NPC","wru","blme","qgraph","maxLik","tmvtnorm","WhatIf","neuralnet","FSA","sensitivitymw","venn","openssl","RcppRoll","kernlab","date","ez","tokenizers","multicon","cvTools","PerformanceAnalytics","beanplot","prettyR","preText","RSA","DHARMa","brglm2","diagis","dendextend","multilevel","faux","magick","BMS","speedglm","faraway","rprojroot","rasterVis","fpc","spatialEco","ggmosaic","numform","DT","webshot","urbnmapr","stats4","newsmap","vctrs","officer","circlize","robumeta","bestNormalize","svglite","lsa","DirectEffects","gganimate","changepoint","LSX","gamlss","see","qualtRics","eurostat","NbClust","pdp","vroom","pheatmap","qdapRegex","bcf","fect","ctgt","Design","spam","ggthemr","biglm","geoR","gcookbook","svMisc","tcltk","fitdistrplus","latentnet","pbkrtest","inline","KernSmooth","fossil","dclone","miscTools","goji","RJSONIO","entropy","causalsens","copula","formattable","gender","dichromat","RSiena","shapefiles","Weighted.Desc.Stat","dgo","MplusAutomation","GISTools","ggjoy","datasets","multcompView","gstat","acs","MNP","ecm","repmis","quanteda.dictionaries","BradleyTerry2","QuantPsyc","RSelenium","eeptools","spacetime","MBESS","nleqslv","DiagrammeR","mlr","ResourceSelection","flexmix","gdxrrw","rsq","NetworkInference","rsvd","influence.ME","poliscidata","stminsights","reghelper","geofacet","LiblineaR","fontcm","choroplethrMaps","ggiraphExtra","widyr","poLCA","facetscales","BayesPostEst","itsadug","BAS","partykit","htmltools","ggh4x","textdata","ggstatsplot","epitools","quanteda.corpora","flexsurv","nngeo","lavaan.survey","openintro","wbstats","extraDistr","BART","ade4","alpaca","ggnetwork","vip","mltools","amen","bacondecomp","bayestestR","keras","deldir","hms","segmented","R.matlab","htmlwidgets","DRDID","specr","clipr","ggpattern","collapse","apaTables","CircStats","mrp","mrpdata","arfima","tree","mc2d","permute","fUnitRoots","RWeka","TSA","QMSS","usdm","minqa","languageR","diagram","NLP","ggm","eiPack","epiDisplay","random","HEIfunctions","spBayes","treatSens","mstate","mboost","HH","monomvn","optiscale","circular","rootSolve","bcp","devEMF","simex","koRpus","ggplot","gapminder","packrat","mclogit","albersusa","WRS2","VineCopula","RVAideMemoire","versions","QCAGUI","RArcInfo","snowfall","modeest","ppcor","splines2","rethinking","IRanges","easyGgplot2","compositions","mda","utf8","formula.tools","TraMineR","WeightedCluster","berryFunctions","RPostgreSQL","MCMCvis","sphet","metafolio","gridBase","carData","gsubfn","graphicsQC","itertools","signal","expm","ggnet","Rmpi","StanHeaders","RSpectra","icaeDesign","broman","NetMix","networkD3","forestplot","tensorflow","waffle","censReg","jagsUI","INLA","ANOVAreplication","dfoptim","brant","sessioninfo","pvclust","DesignLibrary","bibliometrix","mvnfast","equivalence","sampling","texteffect","varhandle","scoring","nlWaldTest","githubinstall","velox","bggum","papeR","ggdist","recipes","electionsBR","redist","panelAR","coefplot2","SparseM","LSS","ggiraph","geojsonio","CausalImpact","Publish","vdem","WebPower","qte","frailtyEM","frailtySurv","xfun","insight","wordcloud2","mclust","somebm","tableHTML","base64enc","lawstat","tsibble","HonestDiD","webshot2","lpdensity","usethis","pbmcapply","graphlayouts","irtoys","textstem","semTable","rbow","BiocManager","dfadjust","artyfarty","zaminfluence","LaplacesDemon","EdSurvey","glm2","CircSpatial","timeSeries","sandwhich","R.methodsS3","matlab","ROAuth","anominate","bursts","bda","openNLP","RI2by2","mvnormtest","nonnest2","SemiParBIVProbit","DMwR","translateR","lhs","kknn","RSNNS","QCApro","clue","bayesm","endorse","animation","BenfordTests","attrition","taRifx","McSpatial","oce","games","lmodel2","norm","pamr","emdist","randomForestSRC","frontier","Rglpk","SPARQL","bartMachine","C50","ascii","ca","Gmisc","sensitivitymv","SemiPar","afex","multinomRob","ergm.count","cocor","brm","pbivnorm","superdiag","tis","magic","pwt","rr","ExtremeBounds","bindata","mellonMisc","heatmapFit","sas7bdat","rlecuyer","astsa","psychometric","testthat","jpeg","genderizeR","oglmx","mmpf","Imap","mapDK","MultinomialCI","R2admb","fGarch","ForeCA","xergm.common","modmarg","piecewiseSEM","heavy","pmr","extrafontdb","noncensus","do","Quandl","rbenchmark","hIRT","tnet","DAAG","eiCompare","Exact","EBMAforecast","streg","ifultools","BaylorEdPsych","cmvnorm","fredr","AlgDesign","spatialprobit","QRM","tesseract","sophistication","dotCall64","cleangeo","dyn","irlba","showtextdb","deming","rebus","democracyData","fiftystater","googleLanguageR","nomep","lpSolve","Rvoteview","tsDyn","downloader","markdown","blockTools","ivmodel","syuzhet","Rarity","GWmodel","arabicStemR","rowr","RRreg","reader","lmPerm","clusterSim","clValid","TMB","stmCorrViz","fastmatch","minpack.lm","superheat","wordVectors","yarrr","compute.es","compactr","dynsim","tjbal","BSDA","export","popbio","causalTree","Bullock","FNN","limSolve","rdpower","OpenMx","ancom.R","Benchmarking","DataExplorer","testit","BEST","invgamma","hier.part","psycho","urbnthemes","radiant.model","GADMTools","vegetarian","gdalUtils","gratia","mgcViz","mirtCAT","tnam","textir","shadowtext","santoku","LMERConvenienceFunctions","infer","ragg","shinyjs","overlapping","spDataLarge","oaxaca","countreg","HDtest","RMySQL","causalweight","edstan","benford.analysis","fastLink","formatR","jiebaR","qvcalc","automap","parrot","DiagrammeRsvg","rsvg","ivdesc","fabricatr","experiment","ipw","REdaS","backports","overlap","codebook","timelineS","misreport","KMsurv","vietnamcode","etable","mlbench","quickmatch","rcbalance","ggnewscale","dynpanel","fANCOVA","mgsub","TAM","sirt","biostat3","changepoint.np","socviz","WriteXLS","autumn","nmisc","exact2x2","gsl","jbmisc","swfscMisc","binsreg","robustlmm","tm.plugin.factiva","qpcR","pmdplyr","brew","mFilter","aods3","gmapsdistance","googleway","legislatoR","finalfit","manipulate","randomcoloR","colorBlindness","SDMPlay","proj4","class","dnr","correlation","argo","fpp","prais","RPostgres","ggfittext","designmatch","urltools","starbility","schoolmath","ICC","dtw","TSclust","powerMediation","rspatial","konfound","GLMMadaptive","dynamac","gutenbergr","SortedEffects","geobr","moderndive","zipWRUext2","dagitty","h2o","elastic","Kendall","bookdown","cld2","vdemdata","paletteer","robomit","httpuv","simpleboot","qvalue","future.apply","linkcomm","conjoint","zeallot","shades","TTR","ridge","mixtools","iml","precrec","esc","RobustSE","lmridge","fastglm","htmltab","doStata","tidyquant","ids","DESeq2","roll","ALEPlot","lime","ggtree","fda","USAboundaries","Rwordseg","easypackages","essurvey","gginnards","ggminimal","measurements","abjutils","ROCit","BayesianTools","bizdays","augsynth","tidysynth","ggbiplot","groundhog","cjpowR","colorblindr","psidR","transformr","qqman","arrow","plink","ritest","DIDdesign","readit","GetFREData","keyplayer","geomtextpath","PoissonBinomial","BIFIEsurvey","intsvy","roperators","udpipe","misty","popdictR","hommel","ggeasy","zTree","geodist","KRLS2","terra"],[2092,1583,1361,1243,1136,854,796,721,701,664,631,606,579,579,557,535,480,465,455,451,413,396,389,385,360,359,354,350,330,280,267,257,247,241,238,233,213,204,200,194,189,187,181,172,168,166,166,155,154,152,152,150,149,147,144,143,138,137,136,132,130,127,122,122,121,120,119,117,115,115,115,113,113,112,112,108,107,105,105,105,103,102,100,99,98,98,98,97,96,95,95,93,93,92,90,89,88,88,87,87,85,85,83,79,78,77,75,74,73,73,73,71,70,68,68,67,66,64,62,62,62,61,60,60,59,58,56,55,54,54,53,52,52,51,50,48,47,47,46,44,44,44,43,43,43,43,42,42,42,42,41,41,41,41,41,40,39,39,38,38,38,37,37,37,37,37,36,36,36,36,36,35,35,34,34,34,33,33,33,33,33,33,33,32,32,32,32,32,31,31,31,30,30,30,30,30,30,30,29,29,29,28,28,28,28,28,28,27,27,27,27,27,26,26,26,25,25,25,25,25,25,25,24,24,24,24,24,24,23,23,23,23,23,23,23,23,23,22,22,22,22,21,21,21,21,21,20,20,20,20,20,20,19,19,19,19,19,19,18,18,18,18,18,18,18,18,18,18,18,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,16,16,16,16,16,16,16,16,16,16,16,15,15,15,15,15,15,15,15,15,15,15,15,15,15,14,14,14,14,14,14,14,14,14,14,14,14,14,13,13,13,13,13,13,13,13,13,13,13,13,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Package<\/th>\n      <th>Number of times loaded<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":50,"columnDefs":[{"className":"dt-right","targets":1},{"name":"Package","targets":0},{"name":"Number of times loaded","targets":1}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+<div id="htmlwidget-b66a3e41f5057a75bc7d" style="width:300px;height:auto;" class="datatables html-widget"></div>
+<script type="application/json" data-for="htmlwidget-b66a3e41f5057a75bc7d">{"x":{"filter":"none","vertical":false,"data":[["ggplot2","dplyr","foreign","stargazer","tidyverse","xtable","plyr","gridExtra","lmtest","MASS","scales","car","sandwich","reshape2","stringr","haven","data.table","readstata13","tidyr","grid","lme4","Hmisc","texreg","readxl","psych","lubridate","ggpubr","broom","RColorBrewer","arm","plm","readr","lfe","ggthemes","estimatr","cowplot","rgdal","ggrepel","lattice","multiwayvcov","devtools","survey","parallel","AER","maptools","Zelig","magrittr","zoo","reshape","countrycode","margins","sjPlot","survival","knitr","sf","sp","rio","effects","quanteda","stats","nnet","maps","pscl","pacman","igraph","interplot","dotwhisker","boot","rgeos","Matching","extrafont","Amelia","forcats","tm","purrr","mediation","here","foreach","raster","viridis","kableExtra","coefplot","mvtnorm","xlsx","mgcv","MatchIt","stm","doParallel","patchwork","rstudioapi","tibble","Matrix","gtools","coda","ggeffects","stringi","plotrix","corrplot","ggmap","jtools","rms","rdrobust","caret","openxlsx","spdep","gdata","rstan","MCMCpack","mice","memisc","GGally","ggridges","gplots","doBy","janitor","sjmisc","tidytext","apsrtable","randomForest","DataCombine","interflex","modelsummary","glmnet","weights","cjoint","rdd","Rmisc","cregg","matrixStats","lavaan","pastecs","miceadds","fastDummies","ordinal","rjags","wordcloud","hrbrthemes","fixest","sjlabelled","gtable","multcomp","geosphere","clusterSEs","splines","RCurl","ggstance","RItools","cem","ebal","factoextra","base","Rcpp","Cairo","rworldmap","lmerTest","ltm","gmodels","sna","nlme","topicmodels","ri","e1071","pROC","DescTools","emmeans","glue","clubSandwich","SnowballC","latticeExtra","dummies","tmap","mapproj","cobalt","classInt","rgenoud","fields","aod","doMC","list","network","metafor","readtext","labelled","tseries","mapdata","wesanderson","tools","plotly","ZeligChoice","grDevices","statnet","ROCR","cshapes","descr","mlogit","systemfit","interactions","writexl","utils","mfx","FactoMineR","questionr","QCA","colorspace","CBPS","panelView","rlang","XML","directlabels","pwr","rstanarm","rvest","irr","rmarkdown","msm","spatstat","forecast","abind","simcf","optimx","jsonlite","sensemakr","randomizr","SetMethods","survminer","showtext","huxtable","naniar","ivpack","VGAM","sampleSelection","gsynth","vegan","ggcorrplot","brms","rddensity","ggsci","graphics","ergm","MuMIn","DeclareDesign","polycor","R2jags","httr","WDI","rstatix","betareg","srvyr","ggExtra","lemon","egg","latex2exp","coin","reporttools","Formula","broom.mixed","summarytools","gt","vcd","methods","optmatch","FindIt","nFactors","splitstackshape","prediction","tictoc","remotes","bayesplot","performance","psy","SDMTools","bit64","doRNG","rpart","snow","gbm","lsr","VIM","ri2","imputeTS","sjstats","PanelMatch","usmap","rnaturalearth","ggforce","strucchange","wnominate","beepr","xts","stringdist","pander","zeligverse","cluster","visreg","did","glmmADMB","sciplot","pbapply","sqldf","effsize","ineq","runjags","gpclib","merTools","ggbeeswarm","ggraph","tigris","tidycensus","table1","simPH","quantreg","moments","RSQLite","splm","pcse","GPArotation","PRROC","ggfortify","grf","glmmTMB","skimr","arsenal","tikzDevice","pBrackets","manifestoR","pracma","brglm","truncnorm","pglm","digest","wfe","xgboost","TOSTER","expss","tables","TeachingDemos","RcppArmadillo","numDeriv","emIRT","zipcode","commarobust","lm.beta","mitools","olsrr","semTools","statar","meta","spatialreg","flextable","coxme","caTools","Synth","urca","R2WinBUGS","compiler","rbounds","ggtern","xlsxjars","assertthat","rlist","reticulate","ggalluvial","rsample","corrgram","ggsignif","fst","quanteda.textstats","quanteda.textmodels","logr","doSNOW","sem","BayesTree","basicspace","rJava","chron","XLConnect","vars","rmeta","mnormt","mcmcplots","DBI","np","ggalt","DAMisc","shape","loo","lsmeans","rjson","ape","rddtools","ranger","dismo","stopwords","sm","tableone","text2vec","future","conflicted","furrr","gtsummary","effectsize","separationplot","locfit","EnvStats","exactRankTests","RgoogleMaps","hexbin","slam","reldist","MCMCglmm","ncdf4","logistf","poweRlaw","iterators","tile","party","RStata","dtplyr","Rtsne","verification","glmmML","tmaptools","erer","pdftools","pryr","xml2","rdlocrand","fmsb","ipumsr","modelr","rcompanion","glm.predict","ngram","states","viridisLite","tidybayes","ldatuning","starpolishr","BayesFactor","marginaleffects","fracdiff","ggmcmc","sfsmisc","calibrate","btergm","checkpoint","gam","fBasics","vioplot","Lmoments","gmm","rpart.plot","intergraph","png","BBmisc","dbarts","plotROC","quantmod","spacyr","timeDate","sysfonts","bife","lazyeval","htmlTable","ggspatial","renv","oddsratio","vtable","mapview","ggtext","lwgeom","gghighlight","hdm","leaflet","epiR","austin","akima","scatterplot3d","gee","doMPI","combinat","geepack","MatchingFrontier","oc","corpcor","gvlma","AICcmodavg","KRLS","mirt","robust","PBSmapping","bootstrap","shiny","plot3D","ellipse","nortest","ggsn","xergm","mokken","spduration","binom","choroplethr","nloptr","rgl","geometry","phyloseq","picante","corrr","bbmle","twitteR","R.utils","dataverse","dbplyr","rnaturalearthdata","tidyselect","ggplotify","qwraps2","spData","cmdstanr","WeightIt","rtweet","standardize","ZeligMultilevel","rtf","MSBVAR","textclean","ei","leaps","spgwr","quadprog","statmod","RTextTools","proxy","BMA","RecordLinkage","klaR","SuperLearner","mi","sparsereg","robustbase","yaml","semPlot","robustHD","R2OpenBUGS","frailtypack","anytime","fuzzyjoin","rockchalk","colorRamps","dynlm","likert","qdap","shinystan","fs","tinytex","gtrendsR","BRugs","dataMaid","coxed","tidygraph","dmetar","ivreg","anesrake","ATE","progress","VennDiagram","rmapshaper","plspm","missForest","MLmetrics","smacof","feather","cdlTools","crayon","Metrics","ggpmisc","units","tidymodels","parameters","Rfast","tidylog","quanteda.textplots","eha","mosaic","lda","polywog","NPC","wru","blme","qgraph","maxLik","tmvtnorm","WhatIf","neuralnet","FSA","sensitivitymw","venn","openssl","RcppRoll","kernlab","date","ez","tokenizers","multicon","cvTools","PerformanceAnalytics","beanplot","prettyR","preText","RSA","DHARMa","brglm2","diagis","dendextend","multilevel","faux","magick","BMS","speedglm","faraway","rprojroot","rasterVis","fpc","spatialEco","ggmosaic","numform","DT","webshot","urbnmapr","stats4","newsmap","vctrs","officer","circlize","robumeta","bestNormalize","svglite","lsa","DirectEffects","gganimate","changepoint","LSX","gamlss","see","qualtRics","eurostat","NbClust","pdp","vroom","pheatmap","qdapRegex","bcf","fect","ctgt","Design","spam","ggthemr","biglm","geoR","gcookbook","svMisc","tcltk","fitdistrplus","latentnet","pbkrtest","inline","KernSmooth","fossil","dclone","miscTools","goji","RJSONIO","entropy","causalsens","copula","formattable","gender","dichromat","RSiena","shapefiles","Weighted.Desc.Stat","dgo","MplusAutomation","GISTools","ggjoy","datasets","multcompView","gstat","acs","MNP","ecm","repmis","quanteda.dictionaries","BradleyTerry2","QuantPsyc","RSelenium","eeptools","spacetime","MBESS","nleqslv","DiagrammeR","mlr","ResourceSelection","flexmix","gdxrrw","rsq","NetworkInference","rsvd","influence.ME","poliscidata","stminsights","reghelper","geofacet","LiblineaR","fontcm","choroplethrMaps","ggiraphExtra","widyr","poLCA","facetscales","BayesPostEst","itsadug","BAS","partykit","htmltools","ggh4x","textdata","ggstatsplot","epitools","quanteda.corpora","flexsurv","nngeo","lavaan.survey","openintro","wbstats","extraDistr","BART","ade4","alpaca","ggnetwork","vip","mltools","amen","bacondecomp","bayestestR","keras","deldir","hms","segmented","R.matlab","htmlwidgets","DRDID","specr","clipr","ggpattern","collapse","apaTables","CircStats","mrp","mrpdata","arfima","tree","mc2d","permute","fUnitRoots","RWeka","TSA","QMSS","usdm","minqa","languageR","diagram","NLP","ggm","eiPack","epiDisplay","random","HEIfunctions","spBayes","treatSens","mstate","mboost","HH","monomvn","optiscale","circular","rootSolve","bcp","devEMF","simex","koRpus","ggplot","gapminder","packrat","mclogit","albersusa","WRS2","VineCopula","RVAideMemoire","versions","QCAGUI","RArcInfo","snowfall","modeest","ppcor","splines2","rethinking","IRanges","easyGgplot2","compositions","mda","utf8","formula.tools","TraMineR","WeightedCluster","berryFunctions","RPostgreSQL","MCMCvis","sphet","metafolio","gridBase","carData","gsubfn","graphicsQC","itertools","signal","expm","ggnet","Rmpi","StanHeaders","RSpectra","icaeDesign","broman","NetMix","networkD3","forestplot","tensorflow","waffle","censReg","jagsUI","INLA","ANOVAreplication","dfoptim","brant","sessioninfo","pvclust","DesignLibrary","bibliometrix","mvnfast","equivalence","sampling","texteffect","varhandle","scoring","nlWaldTest","githubinstall","velox","bggum","papeR","ggdist","recipes","electionsBR","redist","panelAR","coefplot2","SparseM","LSS","ggiraph","geojsonio","CausalImpact","Publish","vdem","WebPower","qte","frailtyEM","frailtySurv","xfun","insight","wordcloud2","mclust","somebm","tableHTML","base64enc","lawstat","tsibble","HonestDiD","webshot2","lpdensity","usethis","pbmcapply","graphlayouts","irtoys","textstem","semTable","rbow","BiocManager","dfadjust","artyfarty","zaminfluence","LaplacesDemon","EdSurvey","glm2","CircSpatial","timeSeries","sandwhich","R.methodsS3","matlab","ROAuth","anominate","bursts","bda","openNLP","RI2by2","mvnormtest","nonnest2","SemiParBIVProbit","DMwR","translateR","lhs","kknn","RSNNS","QCApro","clue","bayesm","endorse","animation","BenfordTests","attrition","taRifx","McSpatial","oce","games","lmodel2","norm","pamr","emdist","randomForestSRC","frontier","Rglpk","SPARQL","bartMachine","C50","ascii","ca","Gmisc","sensitivitymv","SemiPar","afex","multinomRob","ergm.count","cocor","brm","pbivnorm","superdiag","tis","magic","pwt","rr","ExtremeBounds","bindata","mellonMisc","heatmapFit","sas7bdat","rlecuyer","astsa","psychometric","testthat","jpeg","genderizeR","oglmx","mmpf","Imap","mapDK","MultinomialCI","R2admb","fGarch","ForeCA","xergm.common","modmarg","piecewiseSEM","heavy","pmr","extrafontdb","noncensus","do","Quandl","rbenchmark","hIRT","tnet","DAAG","eiCompare","Exact","EBMAforecast","streg","ifultools","BaylorEdPsych","cmvnorm","fredr","AlgDesign","spatialprobit","QRM","tesseract","sophistication","dotCall64","cleangeo","dyn","irlba","showtextdb","deming","rebus","democracyData","fiftystater","googleLanguageR","nomep","lpSolve","Rvoteview","tsDyn","downloader","markdown","blockTools","ivmodel","syuzhet","Rarity","GWmodel","arabicStemR","rowr","RRreg","reader","lmPerm","clusterSim","clValid","TMB","stmCorrViz","fastmatch","minpack.lm","superheat","wordVectors","yarrr","compute.es","compactr","dynsim","tjbal","BSDA","export","popbio","causalTree","Bullock","FNN","limSolve","rdpower","OpenMx","ancom.R","Benchmarking","DataExplorer","testit","BEST","invgamma","hier.part","psycho","urbnthemes","radiant.model","GADMTools","vegetarian","gdalUtils","gratia","mgcViz","mirtCAT","tnam","textir","shadowtext","santoku","LMERConvenienceFunctions","infer","ragg","shinyjs","overlapping","spDataLarge","oaxaca","countreg","HDtest","RMySQL","causalweight","edstan","benford.analysis","fastLink","formatR","jiebaR","qvcalc","automap","parrot","DiagrammeRsvg","rsvg","ivdesc","fabricatr","experiment","ipw","REdaS","backports","overlap","codebook","timelineS","misreport","KMsurv","vietnamcode","etable","mlbench","quickmatch","rcbalance","ggnewscale","dynpanel","fANCOVA","mgsub","TAM","sirt","biostat3","changepoint.np","socviz","WriteXLS","autumn","nmisc","exact2x2","gsl","jbmisc","swfscMisc","binsreg","robustlmm","tm.plugin.factiva","qpcR","pmdplyr","brew","mFilter","aods3","gmapsdistance","googleway","legislatoR","finalfit","manipulate","randomcoloR","colorBlindness","SDMPlay","proj4","class","dnr","correlation","argo","fpp","prais","RPostgres","ggfittext","designmatch","urltools","starbility","schoolmath","ICC","dtw","TSclust","powerMediation","rspatial","konfound","GLMMadaptive","dynamac","gutenbergr","SortedEffects","geobr","moderndive","zipWRUext2","dagitty","h2o","elastic","Kendall","bookdown","cld2","vdemdata","paletteer","robomit","httpuv","simpleboot","qvalue","future.apply","linkcomm","conjoint","zeallot","shades","TTR","ridge","mixtools","iml","precrec","esc","RobustSE","lmridge","fastglm","htmltab","doStata","tidyquant","ids","DESeq2","roll","ALEPlot","lime","ggtree","fda","USAboundaries","Rwordseg","easypackages","essurvey","gginnards","ggminimal","measurements","abjutils","ROCit","BayesianTools","bizdays","augsynth","tidysynth","ggbiplot","groundhog","cjpowR","colorblindr","psidR","transformr","qqman","arrow","plink","ritest","DIDdesign","readit","GetFREData","keyplayer","geomtextpath","PoissonBinomial","BIFIEsurvey","intsvy","roperators","udpipe","misty","popdictR","hommel","ggeasy","zTree","geodist","KRLS2","terra"],[2092,1583,1361,1243,1136,854,796,721,701,664,631,606,579,579,557,535,480,465,455,451,413,396,389,385,360,359,354,350,330,280,267,257,247,241,238,233,213,204,200,194,189,187,181,172,168,166,166,155,154,152,152,150,149,147,144,143,138,137,136,132,130,127,122,122,121,120,119,117,115,115,115,113,113,112,112,108,107,105,105,105,103,102,100,99,98,98,98,97,96,95,95,93,93,92,90,89,88,88,87,87,85,85,83,79,78,77,75,74,73,73,73,71,70,68,68,67,66,64,62,62,62,61,60,60,59,58,56,55,54,54,53,52,52,51,50,48,47,47,46,44,44,44,43,43,43,43,42,42,42,42,41,41,41,41,41,40,39,39,38,38,38,37,37,37,37,37,36,36,36,36,36,35,35,34,34,34,33,33,33,33,33,33,33,32,32,32,32,32,31,31,31,30,30,30,30,30,30,30,29,29,29,28,28,28,28,28,28,27,27,27,27,27,26,26,26,25,25,25,25,25,25,25,24,24,24,24,24,24,23,23,23,23,23,23,23,23,23,22,22,22,22,21,21,21,21,21,20,20,20,20,20,20,19,19,19,19,19,19,18,18,18,18,18,18,18,18,18,18,18,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,16,16,16,16,16,16,16,16,16,16,16,15,15,15,15,15,15,15,15,15,15,15,15,15,15,14,14,14,14,14,14,14,14,14,14,14,14,14,13,13,13,13,13,13,13,13,13,13,13,13,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Package<\/th>\n      <th>Number of times loaded<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":50,"columnDefs":[{"className":"dt-right","targets":1},{"name":"Package","targets":0},{"name":"Number of times loaded","targets":1}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 
@@ -4575,7 +4553,7 @@ font-style: inherit;">sd =</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">1</span>))</span></code></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] -2.465359  2.277276</code></pre>
+<pre><code>[1] -1.97309  2.34083</code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -4593,7 +4571,7 @@ font-style: inherit;">sd =</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">1</span>))</span></code></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1]  7.283333 12.251817</code></pre>
+<pre><code>[1]  7.541327 11.926666</code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -4611,7 +4589,7 @@ font-style: inherit;">sd =</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">10</span>))</span></code></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] -24.62734  27.74773</code></pre>
+<pre><code>[1] -18.57730  24.58535</code></pre>
 </div>
 </div>
 </section>
@@ -4697,7 +4675,7 @@ font-style: inherit;">1000</span>, <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">simulate</span>()))</span></code></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.950722</code></pre>
+<pre><code>[1] 0.950239</code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb11" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -4717,7 +4695,7 @@ font-style: inherit;">sd =</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">1</span>)))</span></code></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.949746</code></pre>
+<pre><code>[1] 0.949339</code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb13" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -4737,7 +4715,7 @@ font-style: inherit;">sd =</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">10</span>)))</span></code></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.95016</code></pre>
+<pre><code>[1] 0.949795</code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb15" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><span class="co" style="color: #5E5E5E;
 background-color: null;
@@ -4756,7 +4734,7 @@ font-style: inherit;">alpha =</span> .<span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">1</span>)))</span></code></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.899948</code></pre>
+<pre><code>[1] 0.900952</code></pre>
 </div>
 </div>
 <p>In all cases, the average coverage hovers around <img src="https://latex.codecogs.com/png.latex?1-%5Calpha">.</p>
@@ -10615,7 +10593,7 @@ background-color: null;
 font-style: inherit;">"D"</span>] </span></code></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>         D 
--0.7929087 </code></pre>
+-0.7972568 </code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -10642,7 +10620,7 @@ background-color: null;
 font-style: inherit;">"D"</span>]</span></code></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>         D 
--0.7929087 </code></pre>
+-0.7972568 </code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -10652,20 +10630,8 @@ font-style: inherit;">gof_omit =</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">".*"</span>)</span></code></pre></div>
 <div class="cell-output-display">
- 
+<!-- preamble start -->
 
-  
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>tinytable_j9cni758fguj99r67lp9</title>
-    <style>
-.table td.tinytable_css_rlntsxgrejanufch0ukc, .table th.tinytable_css_rlntsxgrejanufch0ukc {    border-bottom: solid 0.1em #d3d8dc; }
-.table td.tinytable_css_re1xc1acmfq3t4hjsm58, .table th.tinytable_css_re1xc1acmfq3t4hjsm58 {    text-align: left; }
-.table td.tinytable_css_m6b7d2grzo58slwbcs87, .table th.tinytable_css_m6b7d2grzo58slwbcs87 {    text-align: center; }
-.table td.tinytable_css_wjxwnfll3ol9u59pqby1, .table th.tinytable_css_wjxwnfll3ol9u59pqby1 {    text-align: center; }
-.table td.tinytable_css_9rvo1bqay1tv2soas89d, .table th.tinytable_css_9rvo1bqay1tv2soas89d {    text-align: center; }
-    </style>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>
     MathJax = {
@@ -10677,69 +10643,16 @@ font-style: inherit;">".*"</span>)</span></code></pre></div>
       }
     };
     </script>
-  
-
-  
-    <div class="container">
-      <table class="table table-borderless" id="tinytable_j9cni758fguj99r67lp9" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
-        <thead>
-        
-              <tr>
-                <th scope="col"> </th>
-                <th scope="col">Correct</th>
-                <th scope="col">Confounded</th>
-                <th scope="col">Auxiliary</th>
-              </tr>
-        </thead>
-        
-        <tbody>
-                <tr>
-                  <td>(Intercept)</td>
-                  <td>-0.041 </td>
-                  <td>2.370  </td>
-                  <td>0.794  </td>
-                </tr>
-                <tr>
-                  <td>           </td>
-                  <td>(0.024)</td>
-                  <td>(0.022)</td>
-                  <td>(0.006)</td>
-                </tr>
-                <tr>
-                  <td>D          </td>
-                  <td>1.025  </td>
-                  <td>-0.793 </td>
-                  <td>-0.599 </td>
-                </tr>
-                <tr>
-                  <td>           </td>
-                  <td>(0.025)</td>
-                  <td>(0.031)</td>
-                  <td>(0.008)</td>
-                </tr>
-                <tr>
-                  <td>Z          </td>
-                  <td>3.036  </td>
-                  <td>       </td>
-                  <td>       </td>
-                </tr>
-                <tr>
-                  <td>           </td>
-                  <td>(0.025)</td>
-                  <td>       </td>
-                  <td>       </td>
-                </tr>
-        </tbody>
-      </table>
-    </div>
-
     <script>
-      function styleCell_tinytable_049dqv1wy1spb9miv2ek(i, j, css_id) {
-        var table = document.getElementById("tinytable_j9cni758fguj99r67lp9");
-        table.rows[i].cells[j].classList.add(css_id);
-      }
+      function styleCell_tinytable_3leyqbdgjcscdkyppmdn(tableId, cellCoordinates, cssClass) {
+            var table = document.getElementById("tinytable_prykuezat6lc9infss02");
+            cellCoordinates.forEach(([i, j]) => {
+                table.rows[i].cells[j].classList.add(cssClass);
+            });
+        }
+
       function insertSpanRow(i, colspan, content) {
-        var table = document.getElementById('tinytable_j9cni758fguj99r67lp9');
+        var table = document.getElementById('tinytable_prykuezat6lc9infss02');
         var newRow = table.insertRow(i);
         var newCell = newRow.insertCell(0);
         newCell.setAttribute("colspan", colspan);
@@ -10747,8 +10660,8 @@ font-style: inherit;">".*"</span>)</span></code></pre></div>
         // this may be unsafe, but innerText does not interpret <br>
         newCell.innerHTML = content;
       }
-      function spanCell_tinytable_049dqv1wy1spb9miv2ek(i, j, rowspan, colspan) {
-        var table = document.getElementById("tinytable_j9cni758fguj99r67lp9");
+      function spanCell_tinytable_3leyqbdgjcscdkyppmdn(i, j, rowspan, colspan) {
+        var table = document.getElementById("tinytable_prykuezat6lc9infss02");
         const targetRow = table.rows[i];
         const targetCell = targetRow.cells[j];
         for (let r = 0; r < rowspan; r++) {
@@ -10775,43 +10688,112 @@ font-style: inherit;">".*"</span>)</span></code></pre></div>
         targetCell.colSpan = colspan;
       }
 
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(0, 0, 'tinytable_css_rlntsxgrejanufch0ukc') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(0, 1, 'tinytable_css_rlntsxgrejanufch0ukc') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(0, 2, 'tinytable_css_rlntsxgrejanufch0ukc') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(0, 3, 'tinytable_css_rlntsxgrejanufch0ukc') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(0, 0, 'tinytable_css_re1xc1acmfq3t4hjsm58') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(1, 0, 'tinytable_css_re1xc1acmfq3t4hjsm58') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(2, 0, 'tinytable_css_re1xc1acmfq3t4hjsm58') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(3, 0, 'tinytable_css_re1xc1acmfq3t4hjsm58') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(4, 0, 'tinytable_css_re1xc1acmfq3t4hjsm58') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(5, 0, 'tinytable_css_re1xc1acmfq3t4hjsm58') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(6, 0, 'tinytable_css_re1xc1acmfq3t4hjsm58') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(0, 1, 'tinytable_css_m6b7d2grzo58slwbcs87') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(1, 1, 'tinytable_css_m6b7d2grzo58slwbcs87') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(2, 1, 'tinytable_css_m6b7d2grzo58slwbcs87') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(3, 1, 'tinytable_css_m6b7d2grzo58slwbcs87') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(4, 1, 'tinytable_css_m6b7d2grzo58slwbcs87') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(5, 1, 'tinytable_css_m6b7d2grzo58slwbcs87') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(6, 1, 'tinytable_css_m6b7d2grzo58slwbcs87') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(0, 2, 'tinytable_css_wjxwnfll3ol9u59pqby1') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(1, 2, 'tinytable_css_wjxwnfll3ol9u59pqby1') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(2, 2, 'tinytable_css_wjxwnfll3ol9u59pqby1') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(3, 2, 'tinytable_css_wjxwnfll3ol9u59pqby1') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(4, 2, 'tinytable_css_wjxwnfll3ol9u59pqby1') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(5, 2, 'tinytable_css_wjxwnfll3ol9u59pqby1') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(6, 2, 'tinytable_css_wjxwnfll3ol9u59pqby1') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(0, 3, 'tinytable_css_9rvo1bqay1tv2soas89d') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(1, 3, 'tinytable_css_9rvo1bqay1tv2soas89d') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(2, 3, 'tinytable_css_9rvo1bqay1tv2soas89d') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(3, 3, 'tinytable_css_9rvo1bqay1tv2soas89d') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(4, 3, 'tinytable_css_9rvo1bqay1tv2soas89d') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(5, 3, 'tinytable_css_9rvo1bqay1tv2soas89d') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(6, 3, 'tinytable_css_9rvo1bqay1tv2soas89d') })
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 0], [0, 1], [0, 2], [0, 3]], class: 'tinytable_css_3o4kn3lfa4ngi9e3cxkt'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_3leyqbdgjcscdkyppmdn('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0]], class: 'tinytable_css_gbukt8yj78ypshm51tv9'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_3leyqbdgjcscdkyppmdn('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1]], class: 'tinytable_css_c4ichts7r4tbqav5ietd'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_3leyqbdgjcscdkyppmdn('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [5, 2], [6, 2]], class: 'tinytable_css_icb7ru64j0ioxe2wem7w'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_3leyqbdgjcscdkyppmdn('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 3], [1, 3], [2, 3], [3, 3], [4, 3], [5, 3], [6, 3]], class: 'tinytable_css_frxwv5x7psap8jjixlxx'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_3leyqbdgjcscdkyppmdn('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
     </script>
 
-  
-
-
+    <style>
+.table td.tinytable_css_3o4kn3lfa4ngi9e3cxkt, .table th.tinytable_css_3o4kn3lfa4ngi9e3cxkt {    border-bottom: solid 0.1em #d3d8dc; }
+.table td.tinytable_css_gbukt8yj78ypshm51tv9, .table th.tinytable_css_gbukt8yj78ypshm51tv9 {    text-align: left; }
+.table td.tinytable_css_c4ichts7r4tbqav5ietd, .table th.tinytable_css_c4ichts7r4tbqav5ietd {    text-align: center; }
+.table td.tinytable_css_icb7ru64j0ioxe2wem7w, .table th.tinytable_css_icb7ru64j0ioxe2wem7w {    text-align: center; }
+.table td.tinytable_css_frxwv5x7psap8jjixlxx, .table th.tinytable_css_frxwv5x7psap8jjixlxx {    text-align: center; }
+    </style>
+    <div class="container">
+      <table class="table table-borderless" id="tinytable_prykuezat6lc9infss02" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        <thead>
+        
+              <tr>
+                <th scope="col"> </th>
+                <th scope="col">Correct</th>
+                <th scope="col">Confounded</th>
+                <th scope="col">Auxiliary</th>
+              </tr>
+        </thead>
+        
+        <tbody>
+                <tr>
+                  <td>(Intercept)</td>
+                  <td>0.004  </td>
+                  <td>2.385  </td>
+                  <td>0.799  </td>
+                </tr>
+                <tr>
+                  <td>           </td>
+                  <td>(0.025)</td>
+                  <td>(0.022)</td>
+                  <td>(0.006)</td>
+                </tr>
+                <tr>
+                  <td>D          </td>
+                  <td>1.008  </td>
+                  <td>-0.797 </td>
+                  <td>-0.606 </td>
+                </tr>
+                <tr>
+                  <td>           </td>
+                  <td>(0.025)</td>
+                  <td>(0.031)</td>
+                  <td>(0.008)</td>
+                </tr>
+                <tr>
+                  <td>Z          </td>
+                  <td>2.979  </td>
+                  <td>       </td>
+                  <td>       </td>
+                </tr>
+                <tr>
+                  <td>           </td>
+                  <td>(0.025)</td>
+                  <td>       </td>
+                  <td>       </td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
 </div>
 </div>
 <p>Knowing the signs of the bias components can be useful, but the <em>magnitudes</em> of <img src="https://latex.codecogs.com/png.latex?%5Cgamma"> and <img src="https://latex.codecogs.com/png.latex?%5Cdelta"> obviously matter as well. Moreover, the omitted variable bias formula with one confounder is of limited use when several confounders act together, possibly in non-linear fashion.</p>
@@ -10933,10 +10915,10 @@ font-style: inherit;">q =</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">1</span>)</span></code></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.2222753</code></pre>
+<pre><code>[1] 0.2262271</code></pre>
 </div>
 </div>
-<p>Confounders which explain 22% of both <img src="https://latex.codecogs.com/png.latex?X"> and <img src="https://latex.codecogs.com/png.latex?Z"> are sufficiently strong to change the estimated treatment effect by 100%.</p>
+<p>Confounders which explain 23% of both <img src="https://latex.codecogs.com/png.latex?X"> and <img src="https://latex.codecogs.com/png.latex?Z"> are sufficiently strong to change the estimated treatment effect by 100%.</p>
 <p>The <img src="https://latex.codecogs.com/png.latex?RV_%7B1/4%7D"> is:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb11" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><span class="fu" style="color: #4758AB;
@@ -10953,7 +10935,7 @@ font-style: inherit;">q =</span> .<span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">25</span>)</span></code></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.06105733</code></pre>
+<pre><code>[1] 0.06226138</code></pre>
 </div>
 </div>
 <p>Confounders which explain 6% of both <img src="https://latex.codecogs.com/png.latex?X"> and <img src="https://latex.codecogs.com/png.latex?Z"> are sufficiently strong to change the estimated treatment effect by 25%.</p>
@@ -10988,14 +10970,14 @@ Model Formula: Y ~ D
 Null hypothesis: q = 0.25 and reduce = TRUE 
 
 Unadjusted Estimates of ' D ':
-  Coef. estimate: -0.79291 
-  Standard Error: 0.03146 
-  t-value: -6.3005 
+  Coef. estimate: -0.79726 
+  Standard Error: 0.031 
+  t-value: -6.42887 
 
 Sensitivity Statistics:
-  Partial R2 of treatment with outcome: 0.05973 
-  Robustness Value, q = 0.25 : 0.06106 
-  Robustness Value, q = 0.25 alpha = 0.05 : 0.04247 
+  Partial R2 of treatment with outcome: 0.06204 
+  Robustness Value, q = 0.25 : 0.06226 
+  Robustness Value, q = 0.25 alpha = 0.05 : 0.0437 
 
 For more information, check summary.</code></pre>
 </div>
@@ -13282,8 +13264,8 @@ times to avoid potential integer overflows</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code>Unit: milliseconds
     expr      min       lq     mean   median       uq      max neval cld
- f_map() 320.6104 323.1660 325.7033 325.7215 328.2497 330.7778     3   a
-  f_by() 316.4650 317.8164 320.8748 319.1679 323.0796 326.9914     3   a</code></pre>
+ f_map() 321.6419 322.4968 326.5200 323.3517 328.9591 334.5664     3  a 
+  f_by() 339.8454 345.0331 347.4263 350.2208 351.2167 352.2126     3   b</code></pre>
 </div>
 </div>
 
@@ -13433,24 +13415,8 @@ font-style: inherit;">$</span>model)</span></code></pre></div>
 Warning: Model has zero degrees of freedom!</code></pre>
 </div>
 <div class="cell-output-display">
- 
+<!-- preamble start -->
 
-  
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>tinytable_mh0jvepfdbvumg6muimc</title>
-    <style>
-.table td.tinytable_css_j183e22cfepvkdwc9p8l, .table th.tinytable_css_j183e22cfepvkdwc9p8l {    border-bottom: solid 0.1em #d3d8dc; }
-.table td.tinytable_css_wvc9iie7rljtlj6hl1gl, .table th.tinytable_css_wvc9iie7rljtlj6hl1gl {    text-align: left; }
-.table td.tinytable_css_g0xtqk2qsz2r1a81r1mr, .table th.tinytable_css_g0xtqk2qsz2r1a81r1mr {    text-align: center; }
-.table td.tinytable_css_pt4jzsecauquluouo5ui, .table th.tinytable_css_pt4jzsecauquluouo5ui {    text-align: center; }
-.table td.tinytable_css_db2l7l54797so35vzhl9, .table th.tinytable_css_db2l7l54797so35vzhl9 {    text-align: center; }
-.table td.tinytable_css_sxfwvkj8rl4do3gsetoe, .table th.tinytable_css_sxfwvkj8rl4do3gsetoe {    text-align: center; }
-.table td.tinytable_css_i7otjxmw91ckl7py7s7j, .table th.tinytable_css_i7otjxmw91ckl7py7s7j {    text-align: center; }
-.table td.tinytable_css_ucnyayiye51o23ka1b21, .table th.tinytable_css_ucnyayiye51o23ka1b21 {    text-align: center; }
-.table td.tinytable_css_3nbbmugdw0iv7700up5r, .table th.tinytable_css_3nbbmugdw0iv7700up5r {    border-bottom: solid 0.05em black; }
-    </style>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>
     MathJax = {
@@ -13462,11 +13428,146 @@ Warning: Model has zero degrees of freedom!</code></pre>
       }
     };
     </script>
-  
+    <script>
+      function styleCell_tinytable_5122igv045nknflp3988(tableId, cellCoordinates, cssClass) {
+            var table = document.getElementById("tinytable_p7u2ayd8km8u6tejvfan");
+            cellCoordinates.forEach(([i, j]) => {
+                table.rows[i].cells[j].classList.add(cssClass);
+            });
+        }
 
-  
+      function insertSpanRow(i, colspan, content) {
+        var table = document.getElementById('tinytable_p7u2ayd8km8u6tejvfan');
+        var newRow = table.insertRow(i);
+        var newCell = newRow.insertCell(0);
+        newCell.setAttribute("colspan", colspan);
+        // newCell.innerText = content;
+        // this may be unsafe, but innerText does not interpret <br>
+        newCell.innerHTML = content;
+      }
+      function spanCell_tinytable_5122igv045nknflp3988(i, j, rowspan, colspan) {
+        var table = document.getElementById("tinytable_p7u2ayd8km8u6tejvfan");
+        const targetRow = table.rows[i];
+        const targetCell = targetRow.cells[j];
+        for (let r = 0; r < rowspan; r++) {
+          // Only start deleting cells to the right for the first row (r == 0)
+          if (r === 0) {
+            // Delete cells to the right of the target cell in the first row
+            for (let c = colspan - 1; c > 0; c--) {
+              if (table.rows[i + r].cells[j + c]) {
+                table.rows[i + r].deleteCell(j + c);
+              }
+            }
+          }
+          // For rows below the first, delete starting from the target column
+          if (r > 0) {
+            for (let c = colspan - 1; c >= 0; c--) {
+              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
+                table.rows[i + r].deleteCell(j);
+              }
+            }
+          }
+        }
+        // Set rowspan and colspan of the target cell
+        targetCell.rowSpan = rowspan;
+        targetCell.colSpan = colspan;
+      }
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 0], [0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6]], class: 'tinytable_css_8jqyerj0m6uau3zg8ckl'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_5122igv045nknflp3988('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0]], class: 'tinytable_css_iii82aeh05vqubiorq4x'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_5122igv045nknflp3988('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1], [8, 1], [9, 1], [10, 1], [11, 1]], class: 'tinytable_css_b0x2ece8kicika10gnn2'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_5122igv045nknflp3988('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [5, 2], [6, 2], [7, 2], [8, 2], [9, 2], [10, 2], [11, 2]], class: 'tinytable_css_ewd9jzbdkvofgktntgmk'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_5122igv045nknflp3988('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 3], [1, 3], [2, 3], [3, 3], [4, 3], [5, 3], [6, 3], [7, 3], [8, 3], [9, 3], [10, 3], [11, 3]], class: 'tinytable_css_kmfcn8oxd2ofq4se9o09'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_5122igv045nknflp3988('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 4], [1, 4], [2, 4], [3, 4], [4, 4], [5, 4], [6, 4], [7, 4], [8, 4], [9, 4], [10, 4], [11, 4]], class: 'tinytable_css_as0txzsoriaiek0nuuod'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_5122igv045nknflp3988('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 5], [1, 5], [2, 5], [3, 5], [4, 5], [5, 5], [6, 5], [7, 5], [8, 5], [9, 5], [10, 5], [11, 5]], class: 'tinytable_css_c0amksogbfg8jor32ad3'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_5122igv045nknflp3988('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 6], [1, 6], [2, 6], [3, 6], [4, 6], [5, 6], [6, 6], [7, 6], [8, 6], [9, 6], [10, 6], [11, 6]], class: 'tinytable_css_3n7mqqvm3oqckcd4e9pz'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_5122igv045nknflp3988('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[4, 0], [4, 1], [4, 2], [4, 3], [4, 4], [4, 5], [4, 6]], class: 'tinytable_css_3ii3zf6fiq6m8k5ycaoe'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_5122igv045nknflp3988('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+    </script>
+
+    <style>
+.table td.tinytable_css_8jqyerj0m6uau3zg8ckl, .table th.tinytable_css_8jqyerj0m6uau3zg8ckl {    border-bottom: solid 0.1em #d3d8dc; }
+.table td.tinytable_css_iii82aeh05vqubiorq4x, .table th.tinytable_css_iii82aeh05vqubiorq4x {    text-align: left; }
+.table td.tinytable_css_b0x2ece8kicika10gnn2, .table th.tinytable_css_b0x2ece8kicika10gnn2 {    text-align: center; }
+.table td.tinytable_css_ewd9jzbdkvofgktntgmk, .table th.tinytable_css_ewd9jzbdkvofgktntgmk {    text-align: center; }
+.table td.tinytable_css_kmfcn8oxd2ofq4se9o09, .table th.tinytable_css_kmfcn8oxd2ofq4se9o09 {    text-align: center; }
+.table td.tinytable_css_as0txzsoriaiek0nuuod, .table th.tinytable_css_as0txzsoriaiek0nuuod {    text-align: center; }
+.table td.tinytable_css_c0amksogbfg8jor32ad3, .table th.tinytable_css_c0amksogbfg8jor32ad3 {    text-align: center; }
+.table td.tinytable_css_3n7mqqvm3oqckcd4e9pz, .table th.tinytable_css_3n7mqqvm3oqckcd4e9pz {    text-align: center; }
+.table td.tinytable_css_3ii3zf6fiq6m8k5ycaoe, .table th.tinytable_css_3ii3zf6fiq6m8k5ycaoe {    border-bottom: solid 0.05em black; }
+    </style>
     <div class="container">
-      <table class="table table-borderless" id="tinytable_mh0jvepfdbvumg6muimc" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table table-borderless" id="tinytable_p7u2ayd8km8u6tejvfan" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         <thead>
         
               <tr>
@@ -13583,152 +13684,7 @@ Warning: Model has zero degrees of freedom!</code></pre>
         </tbody>
       </table>
     </div>
-
-    <script>
-      function styleCell_tinytable_95xzqfzcrmfja9jtsx69(i, j, css_id) {
-        var table = document.getElementById("tinytable_mh0jvepfdbvumg6muimc");
-        table.rows[i].cells[j].classList.add(css_id);
-      }
-      function insertSpanRow(i, colspan, content) {
-        var table = document.getElementById('tinytable_mh0jvepfdbvumg6muimc');
-        var newRow = table.insertRow(i);
-        var newCell = newRow.insertCell(0);
-        newCell.setAttribute("colspan", colspan);
-        // newCell.innerText = content;
-        // this may be unsafe, but innerText does not interpret <br>
-        newCell.innerHTML = content;
-      }
-      function spanCell_tinytable_95xzqfzcrmfja9jtsx69(i, j, rowspan, colspan) {
-        var table = document.getElementById("tinytable_mh0jvepfdbvumg6muimc");
-        const targetRow = table.rows[i];
-        const targetCell = targetRow.cells[j];
-        for (let r = 0; r < rowspan; r++) {
-          // Only start deleting cells to the right for the first row (r == 0)
-          if (r === 0) {
-            // Delete cells to the right of the target cell in the first row
-            for (let c = colspan - 1; c > 0; c--) {
-              if (table.rows[i + r].cells[j + c]) {
-                table.rows[i + r].deleteCell(j + c);
-              }
-            }
-          }
-          // For rows below the first, delete starting from the target column
-          if (r > 0) {
-            for (let c = colspan - 1; c >= 0; c--) {
-              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
-                table.rows[i + r].deleteCell(j);
-              }
-            }
-          }
-        }
-        // Set rowspan and colspan of the target cell
-        targetCell.rowSpan = rowspan;
-        targetCell.colSpan = colspan;
-      }
-
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 0, 'tinytable_css_j183e22cfepvkdwc9p8l') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 1, 'tinytable_css_j183e22cfepvkdwc9p8l') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 2, 'tinytable_css_j183e22cfepvkdwc9p8l') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 3, 'tinytable_css_j183e22cfepvkdwc9p8l') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 4, 'tinytable_css_j183e22cfepvkdwc9p8l') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 5, 'tinytable_css_j183e22cfepvkdwc9p8l') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 6, 'tinytable_css_j183e22cfepvkdwc9p8l') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(1, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(2, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(3, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(5, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(6, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(7, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(8, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(9, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(10, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(11, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(1, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(2, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(3, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(5, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(6, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(7, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(8, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(9, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(10, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(11, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(1, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(2, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(3, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(5, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(6, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(7, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(8, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(9, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(10, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(11, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(1, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(2, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(3, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(5, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(6, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(7, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(8, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(9, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(10, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(11, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(1, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(2, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(3, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(5, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(6, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(7, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(8, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(9, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(10, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(11, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(1, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(2, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(3, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(5, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(6, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(7, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(8, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(9, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(10, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(11, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(1, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(2, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(3, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(5, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(6, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(7, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(8, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(9, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(10, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(11, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 0, 'tinytable_css_3nbbmugdw0iv7700up5r') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 1, 'tinytable_css_3nbbmugdw0iv7700up5r') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 2, 'tinytable_css_3nbbmugdw0iv7700up5r') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 3, 'tinytable_css_3nbbmugdw0iv7700up5r') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 4, 'tinytable_css_3nbbmugdw0iv7700up5r') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 5, 'tinytable_css_3nbbmugdw0iv7700up5r') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 6, 'tinytable_css_3nbbmugdw0iv7700up5r') })
-    </script>
-
-  
-
-
+<!-- hack to avoid NA insertion in last line -->
 </div>
 </div>
 <p>We could also use the <code>broom::tidy</code> function to extract model estimates in a tidy format:</p>
@@ -14015,9 +13971,9 @@ nanosecond times to avoid potential integer overflows</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Unit: milliseconds
-        expr       min       lq      mean    median        uq       max neval
- unnest_dt()  3.152695  3.19554  3.546828  3.320959  3.964905  4.100041     5
- unnest_tb() 10.551801 10.57566 11.106588 10.777178 11.744491 11.883809     5
+        expr       min        lq      mean    median        uq       max neval
+ unnest_dt()  3.204478  3.227971  3.649123  3.310586  4.103034  4.399546     5
+ unnest_tb() 10.484315 10.503175 10.814791 10.506332 11.259338 11.320797     5
  cld
   a 
    b</code></pre>

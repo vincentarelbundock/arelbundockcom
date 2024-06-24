@@ -616,7 +616,7 @@ Y = \alpha_0 + \alpha_1 Z + \nu \label{eq:interpret-controls2}
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(mod)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(Intercept)           X 
-0.003310972 1.702570691 </code></pre>
+-0.00115975  1.69879419 </code></pre>
 </div>
 </div>
 </section>
@@ -633,7 +633,7 @@ Y = \alpha_0 + \alpha_1 Z + \nu \label{eq:interpret-controls2}
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(mod)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(Intercept)           X 
-0.005820593 1.506858822 </code></pre>
+0.005971559 1.497677371 </code></pre>
 </div>
 </div>
 </section>
@@ -652,7 +652,7 @@ Y = \alpha_0 + \alpha_1 Z + \nu \label{eq:interpret-controls2}
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(mod)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> (Intercept)            X 
-3.667189e-05 1.699610e+00 </code></pre>
+-0.004078304  1.699742474 </code></pre>
 </div>
 </div>
 <p>The model with the control variable produces a biased estimate of the causal effect of <span class="math inline">\(X\)</span> on <span class="math inline">\(Y\)</span>, which is about 0.45:</p>
@@ -661,7 +661,7 @@ Y = \alpha_0 + \alpha_1 Z + \nu \label{eq:interpret-controls2}
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(mod)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> (Intercept)            X            Z 
--0.001737372  0.442931454  0.490145138 </code></pre>
+-0.001163042  0.458079986  0.485937316 </code></pre>
 </div>
 </div>
 </section>
@@ -680,8 +680,8 @@ Y = \alpha_0 + \alpha_1 Z + \nu \label{eq:interpret-controls2}
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>mod <span class="ot">&lt;-</span> <span class="fu">lm</span>(Y <span class="sc">~</span> X <span class="sc">+</span> Z2)</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(mod)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>(Intercept)           X          Z2 
- 0.00370118  0.50108887  0.99887038 </code></pre>
+<pre><code>  (Intercept)             X            Z2 
+-9.887372e-05  4.995924e-01  9.968738e-01 </code></pre>
 </div>
 </div>
 </section>
@@ -734,7 +734,7 @@ Y = \alpha_0 + \alpha_1 Z + \nu \label{eq:interpret-controls2}
 <td style="text-align: left;">0.0</td>
 <td style="text-align: left;">0.0</td>
 <td style="text-align: left;">0.0</td>
-<td style="text-align: left;">0.0</td>
+<td style="text-align: left;">-0.0</td>
 <td style="text-align: left;">0.0</td>
 <td style="text-align: left;">0.0</td>
 </tr>
@@ -744,7 +744,7 @@ Y = \alpha_0 + \alpha_1 Z + \nu \label{eq:interpret-controls2}
 <td style="text-align: left;">1.5</td>
 <td style="text-align: left;">0.5</td>
 <td style="text-align: left;">-0.2</td>
-<td style="text-align: left;">0.0</td>
+<td style="text-align: left;">-0.0</td>
 <td style="text-align: left;">-0.2</td>
 <td style="text-align: left;">0.2</td>
 <td style="text-align: left;">-0.0</td>
@@ -769,7 +769,7 @@ Y = \alpha_0 + \alpha_1 Z + \nu \label{eq:interpret-controls2}
 <td style="text-align: left;">0.5</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">-0.4</td>
-<td style="text-align: left;">-0.2</td>
+<td style="text-align: left;">-0.3</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(Z_3\)</span></td>

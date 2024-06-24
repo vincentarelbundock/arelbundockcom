@@ -272,19 +272,8 @@ div.csl-indent {
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">gof_map =</span> <span class="cn">NA</span>,</span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">shape =</span> term <span class="sc">:</span> contrast <span class="sc">~</span> model)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
- 
+<!-- preamble start -->
 
-  
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>tinytable_80tzu777dvqr0bpp8oyp</title>
-    <style>
-.table td.tinytable_css_90owrdwgfygg21wd1wi9, .table th.tinytable_css_90owrdwgfygg21wd1wi9 {    border-bottom: solid 0.1em #d3d8dc; }
-.table td.tinytable_css_fw3biexxzeryjoiclisy, .table th.tinytable_css_fw3biexxzeryjoiclisy {    text-align: left; }
-.table td.tinytable_css_lfvqy1asylh8cq4to2oo, .table th.tinytable_css_lfvqy1asylh8cq4to2oo {    text-align: center; }
-.table td.tinytable_css_foovms8qh278a697ij5j, .table th.tinytable_css_foovms8qh278a697ij5j {    text-align: center; }
-    </style>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>
     MathJax = {
@@ -296,72 +285,16 @@ div.csl-indent {
       }
     };
     </script>
-  
-
-  
-    <div class="container">
-      <table class="table table-borderless" id="tinytable_80tzu777dvqr0bpp8oyp" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
-        <thead>
-        
-              <tr>
-                <th scope="col"> </th>
-                <th scope="col">Prior</th>
-                <th scope="col">Posterior</th>
-              </tr>
-        </thead>
-        
-        <tbody>
-                <tr>
-                  <td>Age mean(+1)                </td>
-                  <td>-0.0036            </td>
-                  <td>-0.0058           </td>
-                </tr>
-                <tr>
-                  <td>                            </td>
-                  <td>[-0.3815, 0.3902]  </td>
-                  <td>[-0.0080, -0.0036]</td>
-                </tr>
-                <tr>
-                  <td>PClass mean(2nd) - mean(1st)</td>
-                  <td>-0.0021            </td>
-                  <td>-0.19             </td>
-                </tr>
-                <tr>
-                  <td>                            </td>
-                  <td>[-0.3959, 0.3977]  </td>
-                  <td>[-0.27, -0.12]    </td>
-                </tr>
-                <tr>
-                  <td>PClass mean(3rd) - mean(1st)</td>
-                  <td>-0.0089            </td>
-                  <td>-0.38             </td>
-                </tr>
-                <tr>
-                  <td>                            </td>
-                  <td>[-0.3858, 0.4000]  </td>
-                  <td>[-0.45, -0.30]    </td>
-                </tr>
-                <tr>
-                  <td>SexCode mean(1) - mean(0)   </td>
-                  <td>0.00037            </td>
-                  <td>0.49              </td>
-                </tr>
-                <tr>
-                  <td>                            </td>
-                  <td>[-0.38998, 0.39533]</td>
-                  <td>[0.44, 0.55]      </td>
-                </tr>
-        </tbody>
-      </table>
-    </div>
-
     <script>
-      function styleCell_tinytable_cyq14hkyfq0qfdor0kf0(i, j, css_id) {
-        var table = document.getElementById("tinytable_80tzu777dvqr0bpp8oyp");
-        table.rows[i].cells[j].classList.add(css_id);
-      }
+      function styleCell_tinytable_nqnnk2absdxs37v6omnm(tableId, cellCoordinates, cssClass) {
+            var table = document.getElementById("tinytable_r6cr80co1id8swd3dgu0");
+            cellCoordinates.forEach(([i, j]) => {
+                table.rows[i].cells[j].classList.add(cssClass);
+            });
+        }
+
       function insertSpanRow(i, colspan, content) {
-        var table = document.getElementById('tinytable_80tzu777dvqr0bpp8oyp');
+        var table = document.getElementById('tinytable_r6cr80co1id8swd3dgu0');
         var newRow = table.insertRow(i);
         var newCell = newRow.insertCell(0);
         newCell.setAttribute("colspan", colspan);
@@ -369,8 +302,8 @@ div.csl-indent {
         // this may be unsafe, but innerText does not interpret <br>
         newCell.innerHTML = content;
       }
-      function spanCell_tinytable_cyq14hkyfq0qfdor0kf0(i, j, rowspan, colspan) {
-        var table = document.getElementById("tinytable_80tzu777dvqr0bpp8oyp");
+      function spanCell_tinytable_nqnnk2absdxs37v6omnm(i, j, rowspan, colspan) {
+        var table = document.getElementById("tinytable_r6cr80co1id8swd3dgu0");
         const targetRow = table.rows[i];
         const targetCell = targetRow.cells[j];
         for (let r = 0; r < rowspan; r++) {
@@ -397,41 +330,105 @@ div.csl-indent {
         targetCell.colSpan = colspan;
       }
 
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(0, 0, 'tinytable_css_90owrdwgfygg21wd1wi9') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(0, 1, 'tinytable_css_90owrdwgfygg21wd1wi9') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(0, 2, 'tinytable_css_90owrdwgfygg21wd1wi9') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(0, 0, 'tinytable_css_fw3biexxzeryjoiclisy') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(1, 0, 'tinytable_css_fw3biexxzeryjoiclisy') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(2, 0, 'tinytable_css_fw3biexxzeryjoiclisy') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(3, 0, 'tinytable_css_fw3biexxzeryjoiclisy') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(4, 0, 'tinytable_css_fw3biexxzeryjoiclisy') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(5, 0, 'tinytable_css_fw3biexxzeryjoiclisy') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(6, 0, 'tinytable_css_fw3biexxzeryjoiclisy') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(7, 0, 'tinytable_css_fw3biexxzeryjoiclisy') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(8, 0, 'tinytable_css_fw3biexxzeryjoiclisy') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(0, 1, 'tinytable_css_lfvqy1asylh8cq4to2oo') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(1, 1, 'tinytable_css_lfvqy1asylh8cq4to2oo') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(2, 1, 'tinytable_css_lfvqy1asylh8cq4to2oo') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(3, 1, 'tinytable_css_lfvqy1asylh8cq4to2oo') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(4, 1, 'tinytable_css_lfvqy1asylh8cq4to2oo') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(5, 1, 'tinytable_css_lfvqy1asylh8cq4to2oo') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(6, 1, 'tinytable_css_lfvqy1asylh8cq4to2oo') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(7, 1, 'tinytable_css_lfvqy1asylh8cq4to2oo') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(8, 1, 'tinytable_css_lfvqy1asylh8cq4to2oo') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(0, 2, 'tinytable_css_foovms8qh278a697ij5j') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(1, 2, 'tinytable_css_foovms8qh278a697ij5j') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(2, 2, 'tinytable_css_foovms8qh278a697ij5j') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(3, 2, 'tinytable_css_foovms8qh278a697ij5j') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(4, 2, 'tinytable_css_foovms8qh278a697ij5j') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(5, 2, 'tinytable_css_foovms8qh278a697ij5j') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(6, 2, 'tinytable_css_foovms8qh278a697ij5j') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(7, 2, 'tinytable_css_foovms8qh278a697ij5j') })
-window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfdor0kf0(8, 2, 'tinytable_css_foovms8qh278a697ij5j') })
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 0], [0, 1], [0, 2]], class: 'tinytable_css_rx8ozt1c4ly2amovwjj2'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_nqnnk2absdxs37v6omnm('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0]], class: 'tinytable_css_ea7hgbzq8ir1p4vwslx2'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_nqnnk2absdxs37v6omnm('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1], [8, 1]], class: 'tinytable_css_q8dw2f69n78agu5p38cu'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_nqnnk2absdxs37v6omnm('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [5, 2], [6, 2], [7, 2], [8, 2]], class: 'tinytable_css_6yf3nuqe4g7v4vk9p94k'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_nqnnk2absdxs37v6omnm('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
     </script>
 
-  
-
-
+    <style>
+.table td.tinytable_css_rx8ozt1c4ly2amovwjj2, .table th.tinytable_css_rx8ozt1c4ly2amovwjj2 {    border-bottom: solid 0.1em #d3d8dc; }
+.table td.tinytable_css_ea7hgbzq8ir1p4vwslx2, .table th.tinytable_css_ea7hgbzq8ir1p4vwslx2 {    text-align: left; }
+.table td.tinytable_css_q8dw2f69n78agu5p38cu, .table th.tinytable_css_q8dw2f69n78agu5p38cu {    text-align: center; }
+.table td.tinytable_css_6yf3nuqe4g7v4vk9p94k, .table th.tinytable_css_6yf3nuqe4g7v4vk9p94k {    text-align: center; }
+    </style>
+    <div class="container">
+      <table class="table table-borderless" id="tinytable_r6cr80co1id8swd3dgu0" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        <thead>
+        
+              <tr>
+                <th scope="col"> </th>
+                <th scope="col">Prior</th>
+                <th scope="col">Posterior</th>
+              </tr>
+        </thead>
+        
+        <tbody>
+                <tr>
+                  <td>Age mean(+1)                </td>
+                  <td>0.0045             </td>
+                  <td>-0.0058           </td>
+                </tr>
+                <tr>
+                  <td>                            </td>
+                  <td>[-0.4056, 0.3890]  </td>
+                  <td>[-0.0080, -0.0036]</td>
+                </tr>
+                <tr>
+                  <td>PClass mean(2nd) - mean(1st)</td>
+                  <td>-0.001             </td>
+                  <td>-0.19             </td>
+                </tr>
+                <tr>
+                  <td>                            </td>
+                  <td>[-0.380, 0.378]    </td>
+                  <td>[-0.27, -0.12]    </td>
+                </tr>
+                <tr>
+                  <td>PClass mean(3rd) - mean(1st)</td>
+                  <td>0.0027             </td>
+                  <td>-0.38             </td>
+                </tr>
+                <tr>
+                  <td>                            </td>
+                  <td>[-0.3893, 0.4070]  </td>
+                  <td>[-0.45, -0.31]    </td>
+                </tr>
+                <tr>
+                  <td>SexCode mean(1) - mean(0)   </td>
+                  <td>-0.00024           </td>
+                  <td>0.49              </td>
+                </tr>
+                <tr>
+                  <td>                            </td>
+                  <td>[-0.39458, 0.38240]</td>
+                  <td>[0.44, 0.55]      </td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
 </div>
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>draws <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">names</span>(cmp), \(x) <span class="fu">transform</span>(<span class="fu">posteriordraws</span>(cmp[[x]]), <span class="at">Label =</span> x))</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>draws <span class="ot">&lt;-</span> <span class="fu">do.call</span>(<span class="st">"rbind"</span>, draws)</span>
@@ -481,20 +478,20 @@ window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfd
  Mean   :378.5                                                           
  3rd Qu.:567.2                                                           
  Max.   :756.0                                                           
-    estimate             conf.low           conf.high        
- Min.   :-5.309e-03   Min.   :-0.825845   Min.   :0.0000129  
- 1st Qu.: 0.000e+00   1st Qu.:-0.336282   1st Qu.:0.0153596  
- Median : 0.000e+00   Median :-0.093857   Median :0.0941601  
- Mean   :-2.440e-07   Mean   :-0.208931   Mean   :0.2056091  
- 3rd Qu.: 0.000e+00   3rd Qu.:-0.015540   3rd Qu.:0.3347766  
- Max.   : 5.199e-03   Max.   :-0.000007   Max.   :0.8549379  
+    estimate             conf.low            conf.high       
+ Min.   :-5.198e-03   Min.   :-0.8306188   Min.   :0.000014  
+ 1st Qu.: 0.000e+00   1st Qu.:-0.3198408   1st Qu.:0.015869  
+ Median : 0.000e+00   Median :-0.1027974   Median :0.098130  
+ Mean   : 2.894e-06   Mean   :-0.2023778   Mean   :0.200776  
+ 3rd Qu.: 0.000e+00   3rd Qu.:-0.0159251   3rd Qu.:0.316416  
+ Max.   : 5.487e-03   Max.   :-0.0000184   Max.   :0.825496  
   predicted_lo        predicted_hi         predicted            tmp_idx     
- Min.   :0.000e+00   Min.   :0.000e+00   Min.   :0.000e+00   Min.   :  1.0  
- 1st Qu.:0.000e+00   1st Qu.:0.000e+00   1st Qu.:0.000e+00   1st Qu.:189.8  
- Median :1.038e-05   Median :1.379e-05   Median :1.038e-05   Median :378.5  
- Mean   :1.606e-02   Mean   :1.592e-02   Mean   :1.588e-02   Mean   :378.5  
- 3rd Qu.:2.271e-03   3rd Qu.:2.649e-03   3rd Qu.:2.271e-03   3rd Qu.:567.2  
- Max.   :1.989e-01   Max.   :1.989e-01   Max.   :1.989e-01   Max.   :756.0  
+ Min.   :0.000e+00   Min.   :0.0000000   Min.   :0.000e+00   Min.   :  1.0  
+ 1st Qu.:0.000e+00   1st Qu.:0.0000000   1st Qu.:0.000e+00   1st Qu.:189.8  
+ Median :1.441e-05   Median :0.0000144   Median :1.441e-05   Median :378.5  
+ Mean   :1.573e-02   Mean   :0.0152974   Mean   :1.553e-02   Mean   :378.5  
+ 3rd Qu.:2.528e-03   3rd Qu.:0.0025283   3rd Qu.:2.528e-03   3rd Qu.:567.2  
+ Max.   :1.999e-01   Max.   :0.1999375   Max.   :1.999e-01   Max.   :756.0  
     PClass             SexCode           Age       
  Length:4536        Min.   :0.000   Min.   : 0.17  
  Class :character   1st Qu.:0.000   1st Qu.:21.00  
@@ -512,20 +509,20 @@ window.addEventListener('load', function () { styleCell_tinytable_cyq14hkyfq0qfd
  Mean   :378.5                                                           
  3rd Qu.:567.2                                                           
  Max.   :756.0                                                           
-    estimate             conf.low           conf.high          predicted_lo    
- Min.   :-0.1406212   Min.   :-0.216957   Min.   :-0.064154   Min.   :0.02484  
- 1st Qu.:-0.0122221   1st Qu.:-0.040359   1st Qu.:-0.008319   1st Qu.:0.21662  
- Median : 0.0005533   Median :-0.008442   Median : 0.005320   Median :0.29577  
- Mean   :-0.0001178   Mean   :-0.034900   Mean   : 0.035698   Mean   :0.33291  
- 3rd Qu.: 0.0261681   3rd Qu.: 0.010344   3rd Qu.: 0.093733   3rd Qu.:0.45951  
- Max.   : 0.1376486   Max.   : 0.050134   Max.   : 0.226206   Max.   :0.89507  
+    estimate             conf.low           conf.high          predicted_lo   
+ Min.   :-1.393e-01   Min.   :-0.212847   Min.   :-0.065427   Min.   :0.0251  
+ 1st Qu.:-1.229e-02   1st Qu.:-0.040337   1st Qu.:-0.008252   1st Qu.:0.2167  
+ Median : 5.596e-04   Median :-0.008396   Median : 0.005376   Median :0.2962  
+ Mean   : 7.354e-05   Mean   :-0.034235   Mean   : 0.034898   Mean   :0.3330  
+ 3rd Qu.: 2.626e-02   3rd Qu.: 0.010557   3rd Qu.: 0.089316   3rd Qu.:0.4589  
+ Max.   : 1.385e-01   Max.   : 0.050483   Max.   : 0.227011   Max.   :0.8954  
   predicted_hi       predicted          tmp_idx         PClass         
- Min.   :0.02697   Min.   :0.02515   Min.   :  1.0   Length:4536       
- 1st Qu.:0.22391   1st Qu.:0.21662   1st Qu.:189.8   Class :character  
- Median :0.31421   Median :0.29833   Median :378.5   Mode  :character  
- Mean   :0.33284   Mean   :0.33289   Mean   :378.5                     
- 3rd Qu.:0.41985   3rd Qu.:0.44081   3rd Qu.:567.2                     
- Max.   :0.90747   Max.   :0.89507   Max.   :756.0                     
+ Min.   :0.02658   Min.   :0.02543   Min.   :  1.0   Length:4536       
+ 1st Qu.:0.22454   1st Qu.:0.21674   1st Qu.:189.8   Class :character  
+ Median :0.31240   Median :0.29864   Median :378.5   Mode  :character  
+ Mean   :0.33276   Mean   :0.33289   Mean   :378.5                     
+ 3rd Qu.:0.41945   3rd Qu.:0.44142   3rd Qu.:567.2                     
+ Max.   :0.90796   Max.   :0.89542   Max.   :756.0                     
     SexCode           Age       
  Min.   :0.000   Min.   : 0.17  
  1st Qu.:0.000   1st Qu.:21.00  

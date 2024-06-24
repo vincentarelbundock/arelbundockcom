@@ -296,29 +296,17 @@ Silence this message forever:
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(mod<span class="sc">$</span>Confounded)[<span class="st">"D"</span>] </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>         D 
--0.7929087 </code></pre>
+-0.7972568 </code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(mod<span class="sc">$</span>Correct)[<span class="st">"D"</span>] <span class="sc">+</span> <span class="fu">coef</span>(mod<span class="sc">$</span>Correct)[<span class="st">"Z"</span>] <span class="sc">*</span> <span class="fu">coef</span>(mod<span class="sc">$</span>Auxiliary)[<span class="st">"D"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>         D 
--0.7929087 </code></pre>
+-0.7972568 </code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">modelsummary</span>(mod, <span class="at">gof_omit =</span> <span class="st">".*"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
- 
+<!-- preamble start -->
 
-  
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>tinytable_j9cni758fguj99r67lp9</title>
-    <style>
-.table td.tinytable_css_rlntsxgrejanufch0ukc, .table th.tinytable_css_rlntsxgrejanufch0ukc {    border-bottom: solid 0.1em #d3d8dc; }
-.table td.tinytable_css_re1xc1acmfq3t4hjsm58, .table th.tinytable_css_re1xc1acmfq3t4hjsm58 {    text-align: left; }
-.table td.tinytable_css_m6b7d2grzo58slwbcs87, .table th.tinytable_css_m6b7d2grzo58slwbcs87 {    text-align: center; }
-.table td.tinytable_css_wjxwnfll3ol9u59pqby1, .table th.tinytable_css_wjxwnfll3ol9u59pqby1 {    text-align: center; }
-.table td.tinytable_css_9rvo1bqay1tv2soas89d, .table th.tinytable_css_9rvo1bqay1tv2soas89d {    text-align: center; }
-    </style>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>
     MathJax = {
@@ -330,69 +318,16 @@ Silence this message forever:
       }
     };
     </script>
-  
-
-  
-    <div class="container">
-      <table class="table table-borderless" id="tinytable_j9cni758fguj99r67lp9" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
-        <thead>
-        
-              <tr>
-                <th scope="col"> </th>
-                <th scope="col">Correct</th>
-                <th scope="col">Confounded</th>
-                <th scope="col">Auxiliary</th>
-              </tr>
-        </thead>
-        
-        <tbody>
-                <tr>
-                  <td>(Intercept)</td>
-                  <td>-0.041 </td>
-                  <td>2.370  </td>
-                  <td>0.794  </td>
-                </tr>
-                <tr>
-                  <td>           </td>
-                  <td>(0.024)</td>
-                  <td>(0.022)</td>
-                  <td>(0.006)</td>
-                </tr>
-                <tr>
-                  <td>D          </td>
-                  <td>1.025  </td>
-                  <td>-0.793 </td>
-                  <td>-0.599 </td>
-                </tr>
-                <tr>
-                  <td>           </td>
-                  <td>(0.025)</td>
-                  <td>(0.031)</td>
-                  <td>(0.008)</td>
-                </tr>
-                <tr>
-                  <td>Z          </td>
-                  <td>3.036  </td>
-                  <td>       </td>
-                  <td>       </td>
-                </tr>
-                <tr>
-                  <td>           </td>
-                  <td>(0.025)</td>
-                  <td>       </td>
-                  <td>       </td>
-                </tr>
-        </tbody>
-      </table>
-    </div>
-
     <script>
-      function styleCell_tinytable_049dqv1wy1spb9miv2ek(i, j, css_id) {
-        var table = document.getElementById("tinytable_j9cni758fguj99r67lp9");
-        table.rows[i].cells[j].classList.add(css_id);
-      }
+      function styleCell_tinytable_3leyqbdgjcscdkyppmdn(tableId, cellCoordinates, cssClass) {
+            var table = document.getElementById("tinytable_prykuezat6lc9infss02");
+            cellCoordinates.forEach(([i, j]) => {
+                table.rows[i].cells[j].classList.add(cssClass);
+            });
+        }
+
       function insertSpanRow(i, colspan, content) {
-        var table = document.getElementById('tinytable_j9cni758fguj99r67lp9');
+        var table = document.getElementById('tinytable_prykuezat6lc9infss02');
         var newRow = table.insertRow(i);
         var newCell = newRow.insertCell(0);
         newCell.setAttribute("colspan", colspan);
@@ -400,8 +335,8 @@ Silence this message forever:
         // this may be unsafe, but innerText does not interpret <br>
         newCell.innerHTML = content;
       }
-      function spanCell_tinytable_049dqv1wy1spb9miv2ek(i, j, rowspan, colspan) {
-        var table = document.getElementById("tinytable_j9cni758fguj99r67lp9");
+      function spanCell_tinytable_3leyqbdgjcscdkyppmdn(i, j, rowspan, colspan) {
+        var table = document.getElementById("tinytable_prykuezat6lc9infss02");
         const targetRow = table.rows[i];
         const targetCell = targetRow.cells[j];
         for (let r = 0; r < rowspan; r++) {
@@ -428,43 +363,112 @@ Silence this message forever:
         targetCell.colSpan = colspan;
       }
 
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(0, 0, 'tinytable_css_rlntsxgrejanufch0ukc') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(0, 1, 'tinytable_css_rlntsxgrejanufch0ukc') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(0, 2, 'tinytable_css_rlntsxgrejanufch0ukc') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(0, 3, 'tinytable_css_rlntsxgrejanufch0ukc') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(0, 0, 'tinytable_css_re1xc1acmfq3t4hjsm58') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(1, 0, 'tinytable_css_re1xc1acmfq3t4hjsm58') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(2, 0, 'tinytable_css_re1xc1acmfq3t4hjsm58') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(3, 0, 'tinytable_css_re1xc1acmfq3t4hjsm58') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(4, 0, 'tinytable_css_re1xc1acmfq3t4hjsm58') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(5, 0, 'tinytable_css_re1xc1acmfq3t4hjsm58') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(6, 0, 'tinytable_css_re1xc1acmfq3t4hjsm58') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(0, 1, 'tinytable_css_m6b7d2grzo58slwbcs87') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(1, 1, 'tinytable_css_m6b7d2grzo58slwbcs87') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(2, 1, 'tinytable_css_m6b7d2grzo58slwbcs87') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(3, 1, 'tinytable_css_m6b7d2grzo58slwbcs87') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(4, 1, 'tinytable_css_m6b7d2grzo58slwbcs87') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(5, 1, 'tinytable_css_m6b7d2grzo58slwbcs87') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(6, 1, 'tinytable_css_m6b7d2grzo58slwbcs87') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(0, 2, 'tinytable_css_wjxwnfll3ol9u59pqby1') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(1, 2, 'tinytable_css_wjxwnfll3ol9u59pqby1') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(2, 2, 'tinytable_css_wjxwnfll3ol9u59pqby1') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(3, 2, 'tinytable_css_wjxwnfll3ol9u59pqby1') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(4, 2, 'tinytable_css_wjxwnfll3ol9u59pqby1') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(5, 2, 'tinytable_css_wjxwnfll3ol9u59pqby1') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(6, 2, 'tinytable_css_wjxwnfll3ol9u59pqby1') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(0, 3, 'tinytable_css_9rvo1bqay1tv2soas89d') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(1, 3, 'tinytable_css_9rvo1bqay1tv2soas89d') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(2, 3, 'tinytable_css_9rvo1bqay1tv2soas89d') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(3, 3, 'tinytable_css_9rvo1bqay1tv2soas89d') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(4, 3, 'tinytable_css_9rvo1bqay1tv2soas89d') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(5, 3, 'tinytable_css_9rvo1bqay1tv2soas89d') })
-window.addEventListener('load', function () { styleCell_tinytable_049dqv1wy1spb9miv2ek(6, 3, 'tinytable_css_9rvo1bqay1tv2soas89d') })
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 0], [0, 1], [0, 2], [0, 3]], class: 'tinytable_css_3o4kn3lfa4ngi9e3cxkt'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_3leyqbdgjcscdkyppmdn('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0]], class: 'tinytable_css_gbukt8yj78ypshm51tv9'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_3leyqbdgjcscdkyppmdn('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1]], class: 'tinytable_css_c4ichts7r4tbqav5ietd'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_3leyqbdgjcscdkyppmdn('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [5, 2], [6, 2]], class: 'tinytable_css_icb7ru64j0ioxe2wem7w'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_3leyqbdgjcscdkyppmdn('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 3], [1, 3], [2, 3], [3, 3], [4, 3], [5, 3], [6, 3]], class: 'tinytable_css_frxwv5x7psap8jjixlxx'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_3leyqbdgjcscdkyppmdn('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
     </script>
 
-  
-
-
+    <style>
+.table td.tinytable_css_3o4kn3lfa4ngi9e3cxkt, .table th.tinytable_css_3o4kn3lfa4ngi9e3cxkt {    border-bottom: solid 0.1em #d3d8dc; }
+.table td.tinytable_css_gbukt8yj78ypshm51tv9, .table th.tinytable_css_gbukt8yj78ypshm51tv9 {    text-align: left; }
+.table td.tinytable_css_c4ichts7r4tbqav5ietd, .table th.tinytable_css_c4ichts7r4tbqav5ietd {    text-align: center; }
+.table td.tinytable_css_icb7ru64j0ioxe2wem7w, .table th.tinytable_css_icb7ru64j0ioxe2wem7w {    text-align: center; }
+.table td.tinytable_css_frxwv5x7psap8jjixlxx, .table th.tinytable_css_frxwv5x7psap8jjixlxx {    text-align: center; }
+    </style>
+    <div class="container">
+      <table class="table table-borderless" id="tinytable_prykuezat6lc9infss02" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        <thead>
+        
+              <tr>
+                <th scope="col"> </th>
+                <th scope="col">Correct</th>
+                <th scope="col">Confounded</th>
+                <th scope="col">Auxiliary</th>
+              </tr>
+        </thead>
+        
+        <tbody>
+                <tr>
+                  <td>(Intercept)</td>
+                  <td>0.004  </td>
+                  <td>2.385  </td>
+                  <td>0.799  </td>
+                </tr>
+                <tr>
+                  <td>           </td>
+                  <td>(0.025)</td>
+                  <td>(0.022)</td>
+                  <td>(0.006)</td>
+                </tr>
+                <tr>
+                  <td>D          </td>
+                  <td>1.008  </td>
+                  <td>-0.797 </td>
+                  <td>-0.606 </td>
+                </tr>
+                <tr>
+                  <td>           </td>
+                  <td>(0.025)</td>
+                  <td>(0.031)</td>
+                  <td>(0.008)</td>
+                </tr>
+                <tr>
+                  <td>Z          </td>
+                  <td>2.979  </td>
+                  <td>       </td>
+                  <td>       </td>
+                </tr>
+                <tr>
+                  <td>           </td>
+                  <td>(0.025)</td>
+                  <td>       </td>
+                  <td>       </td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
 </div>
 </div>
 <p>Knowing the signs of the bias components can be useful, but the <em>magnitudes</em> of <span class="math inline">\(\gamma\)</span> and <span class="math inline">\(\delta\)</span> obviously matter as well. Moreover, the omitted variable bias formula with one confounder is of limited use when several confounders act together, possibly in non-linear fashion.</p>
@@ -501,15 +505,15 @@ RV_q = \frac{1}{2} \left \{ \sqrt{(f_q^4 + 4f_q^2)} - f_q^2 \right \}
 <div class="cell">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">get_RV</span>(mod<span class="sc">$</span>Confounded, <span class="at">treatment =</span> <span class="st">"D"</span>, <span class="at">q =</span> <span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.2222753</code></pre>
+<pre><code>[1] 0.2262271</code></pre>
 </div>
 </div>
-<p>Confounders which explain 22% of both <span class="math inline">\(X\)</span> and <span class="math inline">\(Z\)</span> are sufficiently strong to change the estimated treatment effect by 100%.</p>
+<p>Confounders which explain 23% of both <span class="math inline">\(X\)</span> and <span class="math inline">\(Z\)</span> are sufficiently strong to change the estimated treatment effect by 100%.</p>
 <p>The <span class="math inline">\(RV_{1/4}\)</span> is:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">get_RV</span>(mod<span class="sc">$</span>Confounded, <span class="at">treatment =</span> <span class="st">"D"</span>, <span class="at">q =</span> .<span class="dv">25</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.06105733</code></pre>
+<pre><code>[1] 0.06226138</code></pre>
 </div>
 </div>
 <p>Confounders which explain 6% of both <span class="math inline">\(X\)</span> and <span class="math inline">\(Z\)</span> are sufficiently strong to change the estimated treatment effect by 25%.</p>
@@ -528,14 +532,14 @@ Model Formula: Y ~ D
 Null hypothesis: q = 0.25 and reduce = TRUE 
 
 Unadjusted Estimates of ' D ':
-  Coef. estimate: -0.79291 
-  Standard Error: 0.03146 
-  t-value: -6.3005 
+  Coef. estimate: -0.79726 
+  Standard Error: 0.031 
+  t-value: -6.42887 
 
 Sensitivity Statistics:
-  Partial R2 of treatment with outcome: 0.05973 
-  Robustness Value, q = 0.25 : 0.06106 
-  Robustness Value, q = 0.25 alpha = 0.05 : 0.04247 
+  Partial R2 of treatment with outcome: 0.06204 
+  Robustness Value, q = 0.25 : 0.06226 
+  Robustness Value, q = 0.25 alpha = 0.05 : 0.0437 
 
 For more information, check summary.</code></pre>
 </div>

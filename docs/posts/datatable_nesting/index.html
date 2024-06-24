@@ -280,24 +280,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 Warning: Model has zero degrees of freedom!</code></pre>
 </div>
 <div class="cell-output-display">
- 
+<!-- preamble start -->
 
-  
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>tinytable_mh0jvepfdbvumg6muimc</title>
-    <style>
-.table td.tinytable_css_j183e22cfepvkdwc9p8l, .table th.tinytable_css_j183e22cfepvkdwc9p8l {    border-bottom: solid 0.1em #d3d8dc; }
-.table td.tinytable_css_wvc9iie7rljtlj6hl1gl, .table th.tinytable_css_wvc9iie7rljtlj6hl1gl {    text-align: left; }
-.table td.tinytable_css_g0xtqk2qsz2r1a81r1mr, .table th.tinytable_css_g0xtqk2qsz2r1a81r1mr {    text-align: center; }
-.table td.tinytable_css_pt4jzsecauquluouo5ui, .table th.tinytable_css_pt4jzsecauquluouo5ui {    text-align: center; }
-.table td.tinytable_css_db2l7l54797so35vzhl9, .table th.tinytable_css_db2l7l54797so35vzhl9 {    text-align: center; }
-.table td.tinytable_css_sxfwvkj8rl4do3gsetoe, .table th.tinytable_css_sxfwvkj8rl4do3gsetoe {    text-align: center; }
-.table td.tinytable_css_i7otjxmw91ckl7py7s7j, .table th.tinytable_css_i7otjxmw91ckl7py7s7j {    text-align: center; }
-.table td.tinytable_css_ucnyayiye51o23ka1b21, .table th.tinytable_css_ucnyayiye51o23ka1b21 {    text-align: center; }
-.table td.tinytable_css_3nbbmugdw0iv7700up5r, .table th.tinytable_css_3nbbmugdw0iv7700up5r {    border-bottom: solid 0.05em black; }
-    </style>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>
     MathJax = {
@@ -309,11 +293,146 @@ Warning: Model has zero degrees of freedom!</code></pre>
       }
     };
     </script>
-  
+    <script>
+      function styleCell_tinytable_5122igv045nknflp3988(tableId, cellCoordinates, cssClass) {
+            var table = document.getElementById("tinytable_p7u2ayd8km8u6tejvfan");
+            cellCoordinates.forEach(([i, j]) => {
+                table.rows[i].cells[j].classList.add(cssClass);
+            });
+        }
 
-  
+      function insertSpanRow(i, colspan, content) {
+        var table = document.getElementById('tinytable_p7u2ayd8km8u6tejvfan');
+        var newRow = table.insertRow(i);
+        var newCell = newRow.insertCell(0);
+        newCell.setAttribute("colspan", colspan);
+        // newCell.innerText = content;
+        // this may be unsafe, but innerText does not interpret <br>
+        newCell.innerHTML = content;
+      }
+      function spanCell_tinytable_5122igv045nknflp3988(i, j, rowspan, colspan) {
+        var table = document.getElementById("tinytable_p7u2ayd8km8u6tejvfan");
+        const targetRow = table.rows[i];
+        const targetCell = targetRow.cells[j];
+        for (let r = 0; r < rowspan; r++) {
+          // Only start deleting cells to the right for the first row (r == 0)
+          if (r === 0) {
+            // Delete cells to the right of the target cell in the first row
+            for (let c = colspan - 1; c > 0; c--) {
+              if (table.rows[i + r].cells[j + c]) {
+                table.rows[i + r].deleteCell(j + c);
+              }
+            }
+          }
+          // For rows below the first, delete starting from the target column
+          if (r > 0) {
+            for (let c = colspan - 1; c >= 0; c--) {
+              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
+                table.rows[i + r].deleteCell(j);
+              }
+            }
+          }
+        }
+        // Set rowspan and colspan of the target cell
+        targetCell.rowSpan = rowspan;
+        targetCell.colSpan = colspan;
+      }
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 0], [0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6]], class: 'tinytable_css_8jqyerj0m6uau3zg8ckl'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_5122igv045nknflp3988('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0]], class: 'tinytable_css_iii82aeh05vqubiorq4x'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_5122igv045nknflp3988('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1], [8, 1], [9, 1], [10, 1], [11, 1]], class: 'tinytable_css_b0x2ece8kicika10gnn2'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_5122igv045nknflp3988('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [5, 2], [6, 2], [7, 2], [8, 2], [9, 2], [10, 2], [11, 2]], class: 'tinytable_css_ewd9jzbdkvofgktntgmk'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_5122igv045nknflp3988('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 3], [1, 3], [2, 3], [3, 3], [4, 3], [5, 3], [6, 3], [7, 3], [8, 3], [9, 3], [10, 3], [11, 3]], class: 'tinytable_css_kmfcn8oxd2ofq4se9o09'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_5122igv045nknflp3988('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 4], [1, 4], [2, 4], [3, 4], [4, 4], [5, 4], [6, 4], [7, 4], [8, 4], [9, 4], [10, 4], [11, 4]], class: 'tinytable_css_as0txzsoriaiek0nuuod'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_5122igv045nknflp3988('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 5], [1, 5], [2, 5], [3, 5], [4, 5], [5, 5], [6, 5], [7, 5], [8, 5], [9, 5], [10, 5], [11, 5]], class: 'tinytable_css_c0amksogbfg8jor32ad3'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_5122igv045nknflp3988('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[0, 6], [1, 6], [2, 6], [3, 6], [4, 6], [5, 6], [6, 6], [7, 6], [8, 6], [9, 6], [10, 6], [11, 6]], class: 'tinytable_css_3n7mqqvm3oqckcd4e9pz'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_5122igv045nknflp3988('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+
+     window.addEventListener('load', function () {
+         const cellStyles = [
+             {coords: [[4, 0], [4, 1], [4, 2], [4, 3], [4, 4], [4, 5], [4, 6]], class: 'tinytable_css_3ii3zf6fiq6m8k5ycaoe'},
+         ];
+         cellStyles.forEach(({coords, class: cssClass}) => {
+             styleCell_tinytable_5122igv045nknflp3988('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
+         });
+     });
+    </script>
+
+    <style>
+.table td.tinytable_css_8jqyerj0m6uau3zg8ckl, .table th.tinytable_css_8jqyerj0m6uau3zg8ckl {    border-bottom: solid 0.1em #d3d8dc; }
+.table td.tinytable_css_iii82aeh05vqubiorq4x, .table th.tinytable_css_iii82aeh05vqubiorq4x {    text-align: left; }
+.table td.tinytable_css_b0x2ece8kicika10gnn2, .table th.tinytable_css_b0x2ece8kicika10gnn2 {    text-align: center; }
+.table td.tinytable_css_ewd9jzbdkvofgktntgmk, .table th.tinytable_css_ewd9jzbdkvofgktntgmk {    text-align: center; }
+.table td.tinytable_css_kmfcn8oxd2ofq4se9o09, .table th.tinytable_css_kmfcn8oxd2ofq4se9o09 {    text-align: center; }
+.table td.tinytable_css_as0txzsoriaiek0nuuod, .table th.tinytable_css_as0txzsoriaiek0nuuod {    text-align: center; }
+.table td.tinytable_css_c0amksogbfg8jor32ad3, .table th.tinytable_css_c0amksogbfg8jor32ad3 {    text-align: center; }
+.table td.tinytable_css_3n7mqqvm3oqckcd4e9pz, .table th.tinytable_css_3n7mqqvm3oqckcd4e9pz {    text-align: center; }
+.table td.tinytable_css_3ii3zf6fiq6m8k5ycaoe, .table th.tinytable_css_3ii3zf6fiq6m8k5ycaoe {    border-bottom: solid 0.05em black; }
+    </style>
     <div class="container">
-      <table class="table table-borderless" id="tinytable_mh0jvepfdbvumg6muimc" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table table-borderless" id="tinytable_p7u2ayd8km8u6tejvfan" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         <thead>
         
               <tr>
@@ -430,152 +549,7 @@ Warning: Model has zero degrees of freedom!</code></pre>
         </tbody>
       </table>
     </div>
-
-    <script>
-      function styleCell_tinytable_95xzqfzcrmfja9jtsx69(i, j, css_id) {
-        var table = document.getElementById("tinytable_mh0jvepfdbvumg6muimc");
-        table.rows[i].cells[j].classList.add(css_id);
-      }
-      function insertSpanRow(i, colspan, content) {
-        var table = document.getElementById('tinytable_mh0jvepfdbvumg6muimc');
-        var newRow = table.insertRow(i);
-        var newCell = newRow.insertCell(0);
-        newCell.setAttribute("colspan", colspan);
-        // newCell.innerText = content;
-        // this may be unsafe, but innerText does not interpret <br>
-        newCell.innerHTML = content;
-      }
-      function spanCell_tinytable_95xzqfzcrmfja9jtsx69(i, j, rowspan, colspan) {
-        var table = document.getElementById("tinytable_mh0jvepfdbvumg6muimc");
-        const targetRow = table.rows[i];
-        const targetCell = targetRow.cells[j];
-        for (let r = 0; r < rowspan; r++) {
-          // Only start deleting cells to the right for the first row (r == 0)
-          if (r === 0) {
-            // Delete cells to the right of the target cell in the first row
-            for (let c = colspan - 1; c > 0; c--) {
-              if (table.rows[i + r].cells[j + c]) {
-                table.rows[i + r].deleteCell(j + c);
-              }
-            }
-          }
-          // For rows below the first, delete starting from the target column
-          if (r > 0) {
-            for (let c = colspan - 1; c >= 0; c--) {
-              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
-                table.rows[i + r].deleteCell(j);
-              }
-            }
-          }
-        }
-        // Set rowspan and colspan of the target cell
-        targetCell.rowSpan = rowspan;
-        targetCell.colSpan = colspan;
-      }
-
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 0, 'tinytable_css_j183e22cfepvkdwc9p8l') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 1, 'tinytable_css_j183e22cfepvkdwc9p8l') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 2, 'tinytable_css_j183e22cfepvkdwc9p8l') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 3, 'tinytable_css_j183e22cfepvkdwc9p8l') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 4, 'tinytable_css_j183e22cfepvkdwc9p8l') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 5, 'tinytable_css_j183e22cfepvkdwc9p8l') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 6, 'tinytable_css_j183e22cfepvkdwc9p8l') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(1, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(2, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(3, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(5, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(6, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(7, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(8, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(9, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(10, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(11, 0, 'tinytable_css_wvc9iie7rljtlj6hl1gl') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(1, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(2, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(3, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(5, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(6, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(7, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(8, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(9, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(10, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(11, 1, 'tinytable_css_g0xtqk2qsz2r1a81r1mr') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(1, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(2, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(3, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(5, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(6, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(7, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(8, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(9, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(10, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(11, 2, 'tinytable_css_pt4jzsecauquluouo5ui') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(1, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(2, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(3, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(5, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(6, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(7, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(8, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(9, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(10, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(11, 3, 'tinytable_css_db2l7l54797so35vzhl9') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(1, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(2, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(3, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(5, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(6, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(7, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(8, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(9, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(10, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(11, 4, 'tinytable_css_sxfwvkj8rl4do3gsetoe') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(1, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(2, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(3, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(5, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(6, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(7, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(8, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(9, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(10, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(11, 5, 'tinytable_css_i7otjxmw91ckl7py7s7j') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(0, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(1, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(2, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(3, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(5, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(6, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(7, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(8, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(9, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(10, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(11, 6, 'tinytable_css_ucnyayiye51o23ka1b21') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 0, 'tinytable_css_3nbbmugdw0iv7700up5r') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 1, 'tinytable_css_3nbbmugdw0iv7700up5r') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 2, 'tinytable_css_3nbbmugdw0iv7700up5r') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 3, 'tinytable_css_3nbbmugdw0iv7700up5r') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 4, 'tinytable_css_3nbbmugdw0iv7700up5r') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 5, 'tinytable_css_3nbbmugdw0iv7700up5r') })
-window.addEventListener('load', function () { styleCell_tinytable_95xzqfzcrmfja9jtsx69(4, 6, 'tinytable_css_3nbbmugdw0iv7700up5r') })
-    </script>
-
-  
-
-
+<!-- hack to avoid NA insertion in last line -->
 </div>
 </div>
 <p>We could also use the <code>broom::tidy</code> function to extract model estimates in a tidy format:</p>
@@ -684,9 +658,9 @@ nanosecond times to avoid potential integer overflows</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Unit: milliseconds
-        expr       min       lq      mean    median        uq       max neval
- unnest_dt()  3.152695  3.19554  3.546828  3.320959  3.964905  4.100041     5
- unnest_tb() 10.551801 10.57566 11.106588 10.777178 11.744491 11.883809     5
+        expr       min        lq      mean    median        uq       max neval
+ unnest_dt()  3.204478  3.227971  3.649123  3.310586  4.103034  4.399546     5
+ unnest_tb() 10.484315 10.503175 10.814791 10.506332 11.259338 11.320797     5
  cld
   a 
    b</code></pre>
