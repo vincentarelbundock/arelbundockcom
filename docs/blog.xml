@@ -10,7 +10,7 @@
 <atom:link href="http://arelbundock.com/blog.xml" rel="self" type="application/rss+xml"/>
 <description></description>
 <generator>quarto-1.5.43</generator>
-<lastBuildDate>Wed, 19 Jun 2024 04:00:00 GMT</lastBuildDate>
+<lastBuildDate>Tue, 18 Jun 2024 22:00:00 GMT</lastBuildDate>
 <item>
   <title>What to do with age? Linear, Discrete, Both, or Spline</title>
   <dc:creator>Vincent Arel-Bundock</dc:creator>
@@ -366,7 +366,7 @@ Gelman, Andrew. 2024. <span>“What?”</span> <a href="https://statmodeling.sta
 </div>
 </div></section></div> ]]></description>
   <guid>http://arelbundock.com/posts/age_linear_discrete/age_linear_discrete.html</guid>
-  <pubDate>Wed, 19 Jun 2024 04:00:00 GMT</pubDate>
+  <pubDate>Tue, 18 Jun 2024 22:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Directed Acyclic Graphs</title>
@@ -1160,7 +1160,7 @@ Pearl, Judea. 2000. <em>Causality: Models, Reasoning and Inference</em>. Vol. 29
 </ol>
 </section></div> ]]></description>
   <guid>http://arelbundock.com/posts/acmq_en_06_dag/</guid>
-  <pubDate>Sat, 05 Aug 2023 04:00:00 GMT</pubDate>
+  <pubDate>Fri, 04 Aug 2023 22:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Prior Predictive Checks with marginaleffects and brms</title>
@@ -1800,7 +1800,7 @@ Gelman, Andrew, Aki Vehtari, Daniel Simpson, Charles C. Margossian, Bob Carpente
 </div>
 </div></section></div> ]]></description>
   <guid>http://arelbundock.com/posts/marginaleffects_priors/</guid>
-  <pubDate>Mon, 01 May 2023 04:00:00 GMT</pubDate>
+  <pubDate>Sun, 30 Apr 2023 22:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Distribution regression in R</title>
@@ -3124,7 +3124,7 @@ Huntington-Klein, Nick. 2022. <em>The Effect: An Introduction to Research Design
 </div>
 </div></section></div> ]]></description>
   <guid>http://arelbundock.com/posts/distribution_regression/</guid>
-  <pubDate>Sat, 04 Mar 2023 05:00:00 GMT</pubDate>
+  <pubDate>Fri, 03 Mar 2023 23:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Notes on Hainmueller, Mummolo &amp; Xu: How Much Should we Trust Estimates from Multiplicative Interaction Models?</title>
@@ -4096,7 +4096,7 @@ Hainmueller, Jens, Jonathan Mummolo, and Yiqing Xu. 2019. <span>“How Much Shou
 </div>
 </div></section></div> ]]></description>
   <guid>http://arelbundock.com/posts/non_linear_interactions/</guid>
-  <pubDate>Tue, 24 Jan 2023 05:00:00 GMT</pubDate>
+  <pubDate>Mon, 23 Jan 2023 23:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Which R packages do scientists use?</title>
@@ -4338,7 +4338,7 @@ font-style: inherit;">300</span>)</span></code></pre></div>
 </ol>
 </section></div> ]]></description>
   <guid>http://arelbundock.com/posts/dataverse_r/</guid>
-  <pubDate>Fri, 13 Jan 2023 05:00:00 GMT</pubDate>
+  <pubDate>Thu, 12 Jan 2023 23:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Distribution-Free Prediction Intervals with Conformal Inference using R</title>
@@ -6421,7 +6421,7 @@ font-style: inherit;">Orange: Quantile regression interval"</span>)</span></code
 
  ]]></description>
   <guid>http://arelbundock.com/posts/conformal/</guid>
-  <pubDate>Fri, 09 Sep 2022 04:00:00 GMT</pubDate>
+  <pubDate>Thu, 08 Sep 2022 22:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Staggered Difference-in-Differences with Two-Way Fixed Effects and Interactions</title>
@@ -7617,7 +7617,7 @@ Strezhnev, Anton. 2018. <span>“Semiparametric Weighting Estimators for Multi-P
 </div>
 </div></section></div> ]]></description>
   <guid>http://arelbundock.com/posts/extendedtwfe/</guid>
-  <pubDate>Thu, 30 Sep 2021 04:00:00 GMT</pubDate>
+  <pubDate>Wed, 29 Sep 2021 22:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Analyzing data in the terminal with vim and byobu</title>
@@ -7870,7 +7870,7 @@ font-style: inherit;">,tr</span></span></code></pre></div>
 
  ]]></description>
   <guid>http://arelbundock.com/posts/vimbyobu/</guid>
-  <pubDate>Sun, 05 Sep 2021 04:00:00 GMT</pubDate>
+  <pubDate>Sat, 04 Sep 2021 22:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Causal inference in panel data with heterogeneous treatment effects</title>
@@ -8993,7 +8993,7 @@ Strezhnev, Anton. 2018. <span>“Semiparametric Weighting Estimators for Multi-P
 </div>
 </div></section></div> ]]></description>
   <guid>http://arelbundock.com/posts/panel_heterogeneous_effects/</guid>
-  <pubDate>Mon, 15 Feb 2021 05:00:00 GMT</pubDate>
+  <pubDate>Sun, 14 Feb 2021 23:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Regression adjustment in experiments</title>
@@ -9841,7 +9841,7 @@ Negi, Akanksha, and Jeffrey M. Wooldridge. 2020. <span>“Revisiting Regression 
 </div>
 </div></section></div> ]]></description>
   <guid>http://arelbundock.com/posts/regression_adjustment/</guid>
-  <pubDate>Sun, 07 Feb 2021 05:00:00 GMT</pubDate>
+  <pubDate>Sat, 06 Feb 2021 23:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Simulation-based power calculations and model assessment with R and DeclareDesign</title>
@@ -9858,7 +9858,7 @@ Negi, Akanksha, and Jeffrey M. Wooldridge. 2020. <span>“Revisiting Regression 
 
  ]]></description>
   <guid>http://arelbundock.com/posts/declare_design/</guid>
-  <pubDate>Thu, 04 Feb 2021 05:00:00 GMT</pubDate>
+  <pubDate>Wed, 03 Feb 2021 23:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Frontdoor adjustment for causal inference: A primer with examples in R</title>
@@ -10462,7 +10462,7 @@ Pearl, Judea, Madelyn Glymour, and Nicholas P Jewell. 2016. <em>Causal Inference
 </ol>
 </section></div> ]]></description>
   <guid>http://arelbundock.com/posts/frontdoor/</guid>
-  <pubDate>Sun, 24 Jan 2021 05:00:00 GMT</pubDate>
+  <pubDate>Sat, 23 Jan 2021 23:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Making Sense of Sensitivity: Extending Omitted Variable Bias</title>
@@ -11011,7 +11011,7 @@ Cinelli, Carlos, and Chad Hazlett. 2020. <span>“Making Sense of Sensitivity: E
 </ol>
 </section></div> ]]></description>
   <guid>http://arelbundock.com/posts/robustness_values/</guid>
-  <pubDate>Fri, 22 Jan 2021 05:00:00 GMT</pubDate>
+  <pubDate>Thu, 21 Jan 2021 23:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Marginal Structural Models: A Simulation With R and data.table</title>
@@ -12363,7 +12363,7 @@ Blackwell, Matthew, and Adam N. Glynn. 2018. <span>“How to <span>Make Causal I
 </ol>
 </section></div> ]]></description>
   <guid>http://arelbundock.com/posts/marginal_structural_models/</guid>
-  <pubDate>Fri, 15 Jan 2021 05:00:00 GMT</pubDate>
+  <pubDate>Thu, 14 Jan 2021 23:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Is Dunning-Kruger a statistical artefact?</title>
@@ -12708,7 +12708,7 @@ Kruger, Justin, and David Dunning. 1999. <span>“Unskilled and Unaware of It: H
 </ol>
 </section></div> ]]></description>
   <guid>http://arelbundock.com/posts/dunning_kruger/</guid>
-  <pubDate>Sun, 27 Dec 2020 05:00:00 GMT</pubDate>
+  <pubDate>Sat, 26 Dec 2020 23:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Rowwise operations with data.table</title>
@@ -13274,7 +13274,7 @@ times to avoid potential integer overflows</code></pre>
 
  ]]></description>
   <guid>http://arelbundock.com/posts/datatable_rowwise/</guid>
-  <pubDate>Sun, 23 Aug 2020 04:00:00 GMT</pubDate>
+  <pubDate>Sat, 22 Aug 2020 22:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Nesting with data.table and tidyverse</title>
@@ -13986,7 +13986,7 @@ nanosecond times to avoid potential integer overflows</code></pre>
 
  ]]></description>
   <guid>http://arelbundock.com/posts/datatable_nesting/</guid>
-  <pubDate>Mon, 17 Aug 2020 04:00:00 GMT</pubDate>
+  <pubDate>Sun, 16 Aug 2020 22:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Event-study DiD with staggered treatment design</title>
@@ -14779,7 +14779,7 @@ font-style: inherit;">"dashed"</span>)</span></code></pre></div>
 
  ]]></description>
   <guid>http://arelbundock.com/posts/dind/</guid>
-  <pubDate>Sun, 02 Aug 2020 04:00:00 GMT</pubDate>
+  <pubDate>Sat, 01 Aug 2020 22:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Statistical Rethinking 2 with Stan and the tidyverse</title>
@@ -14817,7 +14817,7 @@ font-style: inherit;">"dashed"</span>)</span></code></pre></div>
 
  ]]></description>
   <guid>http://arelbundock.com/posts/rethinking2/</guid>
-  <pubDate>Sun, 02 Aug 2020 04:00:00 GMT</pubDate>
+  <pubDate>Sat, 01 Aug 2020 22:00:00 GMT</pubDate>
 </item>
 </channel>
 </rss>
