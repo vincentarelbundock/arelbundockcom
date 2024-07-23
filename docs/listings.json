@@ -2,6 +2,7 @@
   {
     "listing": "/blog.html",
     "items": [
+      "/posts/quarto_figures/index.html",
       "/posts/age_linear_discrete/age_linear_discrete.html",
       "/posts/acmq_en_06_dag/index.html",
       "/posts/marginaleffects_priors/index.html",
@@ -20,8 +21,8 @@
       "/posts/dunning_kruger/index.html",
       "/posts/datatable_rowwise/index.html",
       "/posts/datatable_nesting/index.html",
-      "/posts/dind/index.html",
-      "/posts/rethinking2/index.html"
+      "/posts/rethinking2/index.html",
+      "/posts/dind/index.html"
     ]
   }
 ]

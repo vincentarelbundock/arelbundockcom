@@ -2,14 +2,14 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.5.43">
+<meta name="generator" content="quarto-1.4.555">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Vincent Arel-Bundock">
 <meta name="dcterms.date" content="2021-01-22">
 
-<title>Vincent Arel-Bundock – Making Sense of Sensitivity: Extending Omitted Variable Bias</title>
+<title>Vincent Arel-Bundock - Making Sense of Sensitivity: Extending Omitted Variable Bias</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -35,7 +35,7 @@ div.sourceCode { overflow: auto; }
 }
 @media print {
 pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
 }
 pre.numberSource code
   { counter-reset: source-line 0; }
@@ -123,7 +123,7 @@ div.csl-indent {
   }
 }</script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
@@ -167,7 +167,7 @@ window.Quarto = {
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -212,7 +212,7 @@ window.Quarto = {
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
-            <div class="quarto-navbar-tools">
+          <div class="quarto-navbar-tools">
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -296,38 +296,24 @@ Silence this message forever:
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(mod<span class="sc">$</span>Confounded)[<span class="st">"D"</span>] </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>         D 
--0.7972568 </code></pre>
+-0.8089195 </code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(mod<span class="sc">$</span>Correct)[<span class="st">"D"</span>] <span class="sc">+</span> <span class="fu">coef</span>(mod<span class="sc">$</span>Correct)[<span class="st">"Z"</span>] <span class="sc">*</span> <span class="fu">coef</span>(mod<span class="sc">$</span>Auxiliary)[<span class="st">"D"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>         D 
--0.7972568 </code></pre>
+-0.8089195 </code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">modelsummary</span>(mod, <span class="at">gof_omit =</span> <span class="st">".*"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <!-- preamble start -->
 
-    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>
-    MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']]
-      },
-      svg: {
-        fontCache: 'global'
+      function styleCell_a74zqo4azdakvefnzho4(i, j, css_id) {
+        var table = document.getElementById("tinytable_a74zqo4azdakvefnzho4");
+        table.rows[i].cells[j].classList.add(css_id);
       }
-    };
-    </script>
-    <script>
-      function styleCell_tinytable_3leyqbdgjcscdkyppmdn(tableId, cellCoordinates, cssClass) {
-            var table = document.getElementById("tinytable_prykuezat6lc9infss02");
-            cellCoordinates.forEach(([i, j]) => {
-                table.rows[i].cells[j].classList.add(cssClass);
-            });
-        }
-
       function insertSpanRow(i, colspan, content) {
-        var table = document.getElementById('tinytable_prykuezat6lc9infss02');
+        var table = document.getElementById('tinytable_a74zqo4azdakvefnzho4');
         var newRow = table.insertRow(i);
         var newCell = newRow.insertCell(0);
         newCell.setAttribute("colspan", colspan);
@@ -335,8 +321,8 @@ Silence this message forever:
         // this may be unsafe, but innerText does not interpret <br>
         newCell.innerHTML = content;
       }
-      function spanCell_tinytable_3leyqbdgjcscdkyppmdn(i, j, rowspan, colspan) {
-        var table = document.getElementById("tinytable_prykuezat6lc9infss02");
+      function spanCell_a74zqo4azdakvefnzho4(i, j, rowspan, colspan) {
+        var table = document.getElementById("tinytable_a74zqo4azdakvefnzho4");
         const targetRow = table.rows[i];
         const targetCell = targetRow.cells[j];
         for (let r = 0; r < rowspan; r++) {
@@ -362,62 +348,44 @@ Silence this message forever:
         targetCell.rowSpan = rowspan;
         targetCell.colSpan = colspan;
       }
-
-     window.addEventListener('load', function () {
-         const cellStyles = [
-             {coords: [[0, 0], [0, 1], [0, 2], [0, 3]], class: 'tinytable_css_3o4kn3lfa4ngi9e3cxkt'},
-         ];
-         cellStyles.forEach(({coords, class: cssClass}) => {
-             styleCell_tinytable_3leyqbdgjcscdkyppmdn('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
-         });
-     });
-
-     window.addEventListener('load', function () {
-         const cellStyles = [
-             {coords: [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0]], class: 'tinytable_css_gbukt8yj78ypshm51tv9'},
-         ];
-         cellStyles.forEach(({coords, class: cssClass}) => {
-             styleCell_tinytable_3leyqbdgjcscdkyppmdn('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
-         });
-     });
-
-     window.addEventListener('load', function () {
-         const cellStyles = [
-             {coords: [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1]], class: 'tinytable_css_c4ichts7r4tbqav5ietd'},
-         ];
-         cellStyles.forEach(({coords, class: cssClass}) => {
-             styleCell_tinytable_3leyqbdgjcscdkyppmdn('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
-         });
-     });
-
-     window.addEventListener('load', function () {
-         const cellStyles = [
-             {coords: [[0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [5, 2], [6, 2]], class: 'tinytable_css_icb7ru64j0ioxe2wem7w'},
-         ];
-         cellStyles.forEach(({coords, class: cssClass}) => {
-             styleCell_tinytable_3leyqbdgjcscdkyppmdn('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
-         });
-     });
-
-     window.addEventListener('load', function () {
-         const cellStyles = [
-             {coords: [[0, 3], [1, 3], [2, 3], [3, 3], [4, 3], [5, 3], [6, 3]], class: 'tinytable_css_frxwv5x7psap8jjixlxx'},
-         ];
-         cellStyles.forEach(({coords, class: cssClass}) => {
-             styleCell_tinytable_3leyqbdgjcscdkyppmdn('tinytable_szxl8eb7ubljmabuxmyx', coords, cssClass);
-         });
-     });
+window.addEventListener('load', function () { styleCell_a74zqo4azdakvefnzho4(0, 0, 'tinytable_css_ido7sbm0t96yowyaxme860') })
+window.addEventListener('load', function () { styleCell_a74zqo4azdakvefnzho4(0, 1, 'tinytable_css_id62qrn4mrt8jqi1z86dzq') })
+window.addEventListener('load', function () { styleCell_a74zqo4azdakvefnzho4(0, 2, 'tinytable_css_id62qrn4mrt8jqi1z86dzq') })
+window.addEventListener('load', function () { styleCell_a74zqo4azdakvefnzho4(0, 3, 'tinytable_css_id62qrn4mrt8jqi1z86dzq') })
+window.addEventListener('load', function () { styleCell_a74zqo4azdakvefnzho4(1, 0, 'tinytable_css_idin6zh2riilfwamcwk77w') })
+window.addEventListener('load', function () { styleCell_a74zqo4azdakvefnzho4(1, 1, 'tinytable_css_ids5xsrx07jbcmnr2c9ees') })
+window.addEventListener('load', function () { styleCell_a74zqo4azdakvefnzho4(1, 2, 'tinytable_css_ids5xsrx07jbcmnr2c9ees') })
+window.addEventListener('load', function () { styleCell_a74zqo4azdakvefnzho4(1, 3, 'tinytable_css_ids5xsrx07jbcmnr2c9ees') })
+window.addEventListener('load', function () { styleCell_a74zqo4azdakvefnzho4(2, 0, 'tinytable_css_idin6zh2riilfwamcwk77w') })
+window.addEventListener('load', function () { styleCell_a74zqo4azdakvefnzho4(2, 1, 'tinytable_css_ids5xsrx07jbcmnr2c9ees') })
+window.addEventListener('load', function () { styleCell_a74zqo4azdakvefnzho4(2, 2, 'tinytable_css_ids5xsrx07jbcmnr2c9ees') })
+window.addEventListener('load', function () { styleCell_a74zqo4azdakvefnzho4(2, 3, 'tinytable_css_ids5xsrx07jbcmnr2c9ees') })
+window.addEventListener('load', function () { styleCell_a74zqo4azdakvefnzho4(3, 0, 'tinytable_css_idin6zh2riilfwamcwk77w') })
+window.addEventListener('load', function () { styleCell_a74zqo4azdakvefnzho4(3, 1, 'tinytable_css_ids5xsrx07jbcmnr2c9ees') })
+window.addEventListener('load', function () { styleCell_a74zqo4azdakvefnzho4(3, 2, 'tinytable_css_ids5xsrx07jbcmnr2c9ees') })
+window.addEventListener('load', function () { styleCell_a74zqo4azdakvefnzho4(3, 3, 'tinytable_css_ids5xsrx07jbcmnr2c9ees') })
+window.addEventListener('load', function () { styleCell_a74zqo4azdakvefnzho4(4, 0, 'tinytable_css_idin6zh2riilfwamcwk77w') })
+window.addEventListener('load', function () { styleCell_a74zqo4azdakvefnzho4(4, 1, 'tinytable_css_ids5xsrx07jbcmnr2c9ees') })
+window.addEventListener('load', function () { styleCell_a74zqo4azdakvefnzho4(4, 2, 'tinytable_css_ids5xsrx07jbcmnr2c9ees') })
+window.addEventListener('load', function () { styleCell_a74zqo4azdakvefnzho4(4, 3, 'tinytable_css_ids5xsrx07jbcmnr2c9ees') })
+window.addEventListener('load', function () { styleCell_a74zqo4azdakvefnzho4(5, 0, 'tinytable_css_idin6zh2riilfwamcwk77w') })
+window.addEventListener('load', function () { styleCell_a74zqo4azdakvefnzho4(5, 1, 'tinytable_css_ids5xsrx07jbcmnr2c9ees') })
+window.addEventListener('load', function () { styleCell_a74zqo4azdakvefnzho4(5, 2, 'tinytable_css_ids5xsrx07jbcmnr2c9ees') })
+window.addEventListener('load', function () { styleCell_a74zqo4azdakvefnzho4(5, 3, 'tinytable_css_ids5xsrx07jbcmnr2c9ees') })
+window.addEventListener('load', function () { styleCell_a74zqo4azdakvefnzho4(6, 0, 'tinytable_css_idin6zh2riilfwamcwk77w') })
+window.addEventListener('load', function () { styleCell_a74zqo4azdakvefnzho4(6, 1, 'tinytable_css_ids5xsrx07jbcmnr2c9ees') })
+window.addEventListener('load', function () { styleCell_a74zqo4azdakvefnzho4(6, 2, 'tinytable_css_ids5xsrx07jbcmnr2c9ees') })
+window.addEventListener('load', function () { styleCell_a74zqo4azdakvefnzho4(6, 3, 'tinytable_css_ids5xsrx07jbcmnr2c9ees') })
     </script>
 
     <style>
-.table td.tinytable_css_3o4kn3lfa4ngi9e3cxkt, .table th.tinytable_css_3o4kn3lfa4ngi9e3cxkt {    border-bottom: solid 0.1em #d3d8dc; }
-.table td.tinytable_css_gbukt8yj78ypshm51tv9, .table th.tinytable_css_gbukt8yj78ypshm51tv9 {    text-align: left; }
-.table td.tinytable_css_c4ichts7r4tbqav5ietd, .table th.tinytable_css_c4ichts7r4tbqav5ietd {    text-align: center; }
-.table td.tinytable_css_icb7ru64j0ioxe2wem7w, .table th.tinytable_css_icb7ru64j0ioxe2wem7w {    text-align: center; }
-.table td.tinytable_css_frxwv5x7psap8jjixlxx, .table th.tinytable_css_frxwv5x7psap8jjixlxx {    text-align: center; }
+    .table td.tinytable_css_ido7sbm0t96yowyaxme860, .table th.tinytable_css_ido7sbm0t96yowyaxme860 {  text-align: left;  border-bottom: solid 0.1em #d3d8dc; }
+    .table td.tinytable_css_id62qrn4mrt8jqi1z86dzq, .table th.tinytable_css_id62qrn4mrt8jqi1z86dzq {  text-align: center;  border-bottom: solid 0.1em #d3d8dc; }
+    .table td.tinytable_css_idin6zh2riilfwamcwk77w, .table th.tinytable_css_idin6zh2riilfwamcwk77w {  text-align: left; }
+    .table td.tinytable_css_ids5xsrx07jbcmnr2c9ees, .table th.tinytable_css_ids5xsrx07jbcmnr2c9ees {  text-align: center; }
     </style>
     <div class="container">
-      <table class="table table-borderless" id="tinytable_prykuezat6lc9infss02" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table table-borderless" id="tinytable_a74zqo4azdakvefnzho4" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         <thead>
         
               <tr>
@@ -431,9 +399,9 @@ Silence this message forever:
         <tbody>
                 <tr>
                   <td>(Intercept)</td>
-                  <td>0.004  </td>
-                  <td>2.385  </td>
-                  <td>0.799  </td>
+                  <td>-0.031 </td>
+                  <td>2.390  </td>
+                  <td>0.805  </td>
                 </tr>
                 <tr>
                   <td>           </td>
@@ -443,9 +411,9 @@ Silence this message forever:
                 </tr>
                 <tr>
                   <td>D          </td>
-                  <td>1.008  </td>
-                  <td>-0.797 </td>
-                  <td>-0.606 </td>
+                  <td>1.016  </td>
+                  <td>-0.809 </td>
+                  <td>-0.607 </td>
                 </tr>
                 <tr>
                   <td>           </td>
@@ -455,7 +423,7 @@ Silence this message forever:
                 </tr>
                 <tr>
                   <td>Z          </td>
-                  <td>2.979  </td>
+                  <td>3.008  </td>
                   <td>       </td>
                   <td>       </td>
                 </tr>
@@ -505,7 +473,7 @@ RV_q = \frac{1}{2} \left \{ \sqrt{(f_q^4 + 4f_q^2)} - f_q^2 \right \}
 <div class="cell">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">get_RV</span>(mod<span class="sc">$</span>Confounded, <span class="at">treatment =</span> <span class="st">"D"</span>, <span class="at">q =</span> <span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.2262271</code></pre>
+<pre><code>[1] 0.2270224</code></pre>
 </div>
 </div>
 <p>Confounders which explain 23% of both <span class="math inline">\(X\)</span> and <span class="math inline">\(Z\)</span> are sufficiently strong to change the estimated treatment effect by 100%.</p>
@@ -513,7 +481,7 @@ RV_q = \frac{1}{2} \left \{ \sqrt{(f_q^4 + 4f_q^2)} - f_q^2 \right \}
 <div class="cell">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">get_RV</span>(mod<span class="sc">$</span>Confounded, <span class="at">treatment =</span> <span class="st">"D"</span>, <span class="at">q =</span> .<span class="dv">25</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.06226138</code></pre>
+<pre><code>[1] 0.0625043</code></pre>
 </div>
 </div>
 <p>Confounders which explain 6% of both <span class="math inline">\(X\)</span> and <span class="math inline">\(Z\)</span> are sufficiently strong to change the estimated treatment effect by 25%.</p>
@@ -532,14 +500,14 @@ Model Formula: Y ~ D
 Null hypothesis: q = 0.25 and reduce = TRUE 
 
 Unadjusted Estimates of ' D ':
-  Coef. estimate: -0.79726 
-  Standard Error: 0.031 
-  t-value: -6.42887 
+  Coef. estimate: -0.80892 
+  Standard Error: 0.03133 
+  t-value: -6.45479 
 
 Sensitivity Statistics:
-  Partial R2 of treatment with outcome: 0.06204 
-  Robustness Value, q = 0.25 : 0.06226 
-  Robustness Value, q = 0.25 alpha = 0.05 : 0.0437 
+  Partial R2 of treatment with outcome: 0.06251 
+  Robustness Value, q = 0.25 : 0.0625 
+  Robustness Value, q = 0.25 alpha = 0.05 : 0.04395 
 
 For more information, check summary.</code></pre>
 </div>
@@ -605,7 +573,18 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     }
     return false;
   }
-  const onCopySuccess = function(e) {
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
     // button target
     const button = e.trigger;
     // don't keep focus
@@ -637,29 +616,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     }, 1000);
     // clear code selection
     e.clearSelection();
-  }
-  const getTextToCopy = function(trigger) {
-      const codeEl = trigger.previousElementSibling.cloneNode(true);
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
-        }
-      }
-      return codeEl.innerText;
-  }
-  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-    text: getTextToCopy
   });
-  clipboard.on('success', onCopySuccess);
-  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-    // For code content inside modals, clipBoardJS needs to be initialized with a container option
-    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
-    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-      text: getTextToCopy,
-      container: window.document.getElementById('quarto-embedded-source-code-modal')
-    });
-    clipboardModal.on('success', onCopySuccess);
-  }
     var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
     var mailtoRegex = new RegExp(/^mailto:/);
       var filterRegex = new RegExp("http:\/\/arelbundock\.com");
@@ -667,7 +624,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
         return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
     }
     // Inspect non-navigation links and adorn them if external
- 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool)');
     for (var i=0; i<links.length; i++) {
       const link = links[i];
       if (!isInternal(link.href)) {

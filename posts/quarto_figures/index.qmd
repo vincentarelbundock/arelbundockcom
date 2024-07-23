@@ -1,8 +1,12 @@
-Consistent font size in figures with Quarto
+---
+title: "Consistent figures in Quarto"
+author: "Vincent Arel-Bundock"
+date: "2024-07-23"
+---
 
 I've been struggling to correctly size my `ggplot2` or `base` plots in Quarto documents. The main problem I encounter is that when I change the width or size of a figure, the text in figures also changes in size, which makes the document look very inconsistent.
 
-This post documents the (awesome) solution I settled on. There is no explanation, just a series of steps. For discussion, see the links at the bottom of the post.
+This post documents [the (awesome) solution](https://r4ds.had.co.nz/graphics-for-communication.html#figure-sizing) I stumbled upon and settled on. There is no explanation, just a series of steps. For discussion, see the links at the bottom of the post.
 
 # Step 1: Defaults
 
@@ -64,7 +68,7 @@ plot(hp ~ mpg, data = mtcars)
 
 # References
 
-* https://r4ds.had.co.nz/graphics-for-communication.html#figure-sizing
-* https://www.tidyverse.org/blog/2020/08/taking-control-of-plot-scaling/
+* [https://r4ds.had.co.nz/graphics-for-communication.html#figure-sizing]
+* [https://www.tidyverse.org/blog/2020/08/taking-control-of-plot-scaling/]
 
 
