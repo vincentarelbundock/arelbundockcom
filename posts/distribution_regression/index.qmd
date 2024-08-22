@@ -11,9 +11,8 @@ okabeito <- c('#E69F00', '#56B4E9', '#009E73', '#F0E442', '#0072B2', '#D55E00', 
 options(ggplot2.discrete.fill = okabeito)
 options(ggplot2.discrete.colour = okabeito)
 # hrbrthemes::import_roboto_condensed()
-library(hrbrthemes)
 library(ggplot2)
-ggplot2::theme_set(hrbrthemes::theme_ipsum_ps())
+ggplot2::theme_set(ggplot2::theme_bw())
 ```
 ```{css}
 #| echo: false
@@ -38,6 +37,7 @@ Warning: This notebook is *not* authoritative. These are essentially reading/cod
 To illustrate, we will use the restaurant inspections data used in @Hun2022. These data are available in the `causaldata` package for `R`, or in the [`Rdatasets` archive](https://vincentarelbundock.github.io/Rdatasets/).
 
 ```{r}
+#| message: false
 library(ggplot2)
 library(marginaleffects)
 library(modelsummary)
