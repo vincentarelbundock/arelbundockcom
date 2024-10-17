@@ -2,7 +2,7 @@ I am a political scientist at the Université de Montréal, where I read on comp
 
 I write [a lot of code,](https://arelbundock.com/#sec-code) am a fan of Open Source Software, and believe that researchers should [cite the software they use.](https://doi.org/10.1017/S1049096523000239)
 
-Here's a picture of me with [Invader](https://en.wikipedia.org/wiki/Invader_(artist)), in case you need to spot me in the hotel lobby at some conference: [vincent.jpg](files/vincent.jpg) (Photo credit: [Amy](https://scholar.google.com/citations?user=DqkXqDAAAAAJ&hl=en)). And here's how I pronounce my weird hyphenated last name: [arel-bundock.mp3](files/arel-bundock.mp3) ("Arel" as in "barrel"; "Bundock" as in "bun" + "duck").
+Here's a silly picture of me with Chip, in case you need to spot me in the hotel lobby at some conference: [vincent.jpg](files/vincent.jpg). And here's how I pronounce my weird hyphenated last name: [arel-bundock.mp3](files/arel-bundock.mp3) ("Arel" as in "barrel"; "Bundock" as in "bun" + "duck").
 
 Go blue!
 
