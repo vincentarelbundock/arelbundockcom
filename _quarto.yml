@@ -9,7 +9,7 @@ website:
       - text: CV
         href: files/arel-bundock_cv.pdf
       - text: Research 
-        href: index.qmd#sec-research
+        href: research.qmd
       - text: Code 
         href: index.qmd#sec-code
       - text: Data

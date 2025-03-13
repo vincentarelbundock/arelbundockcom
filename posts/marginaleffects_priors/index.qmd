@@ -60,7 +60,7 @@ modelsummary(
     gof_map = NA,
     shape = term : contrast ~ model)
 
-draws <- lapply(names(cmp), \(x) transform(posteriordraws(cmp[[x]]), Label = x))
+draws <- lapply(names(cmp), \(x) transform(get_draws(cmp[[x]]), Label = x))
 draws <- do.call("rbind", draws)
 
 ggplot(draws, aes(x = draw, color = Label)) +
@@ -96,7 +96,7 @@ modcat_prior <- brm(
 ```
 
 ```{r}
-pd <- posteriordraws(comparisons(modcat_prior))
+pd <- get_draws(comparisons(modcat_prior))
 
 comparisons(modcat_prior) |> summary()
 

@@ -6,26 +6,6 @@ Here's a silly picture of me with Chip, in case you need to spot me in the hotel
 
 Go blue!
 
-# Research {#sec-research}
-
-My preprints, data, and code are archived by the <a href="https://osf.io/w3kf4/">Open Science Foundation.</a> The final published versions of my articles are probably available on [Sci-Hub.](https://en.wikipedia.org/wiki/Sci-Hub) 
-
-Some recent papers:
-
-* [Quantitative Political Science Research is Greatly Underpowered](https://doi.org/10.31219/osf.io/7vy2f). With Ryan Briggs, Marco Aviña, TD Stanley, and Chris Doucouliagos. Accepted by the *Journal of Politics*.
-* [Buy-in for Buyouts: Attitudes Toward Compensation for Reform.](https://doi.org/10.31219/osf.io/6nctb) With Krzysztof Pelc. Accepted by the *Journal of Politics.*
-* [Where should multinationals pay taxes?](https://doi.org/10.31219/osf.io/r74zj) With André Blais. Published by *International Studies Quarterly.*
-* [The Power of Boilerplate: Bilateralism, Plurilateralism, and the International Tax System.](https://www.tandfonline.com/doi/full/10.1080/03050629.2024.2359090?src=exp-la) With Lisa Lechner. Published by *International Interactions.*
-* [How to Intepret Statistical Models Using `marginaleffects` for `R` and `Python`.](https://marginaleffects.com/files/marginaleffects_arel-bundock_greifer_heiss_jss5115.pdf) With Noah Greifer and Andrew Heiss. Forthcoming at the *Journal of Statistical Software*.
-
-Some older papers I still kind of like:
-
-* [The Unintended Consequences of Bilateralism: Treaty Shopping and International Tax Policy.](https://doi.org/10.1017/S0020818317000108) Published by *International Organization.*
-* [When Can Multiple Imputation Improve Regression Estimates?](https://doi.org/10.1017/pan.2017.43) With Krzysztof Pelc. Published by *Political Analysis.*
-* [Conditional Tax Competition in the American States.](https://doi.org/10.1017/S0143814X17000071) With Chinnu Parinandi. Published by *Legislative Studies Quarterly.*
-* [Political Risk Insurance: A New Firm-Level Data Set.](https://doi.org/10.1177/0022002719875754) With Amy Pond and Clint Peinhardt. Published by the *Journal of Conflict Resolution*.
-
-See my [CV for a complete list of writings.](files/arel-bundock_cv.pdf)
 
 # Code {#sec-code}
 

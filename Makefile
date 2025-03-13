@@ -10,6 +10,7 @@ deploy: render ## Copy the site to docs/ and delete temp files
 
 render: ## Render the site to _site/
 	quarto render
+	cp research/*pdf _site/research/
 
 clean: ## Delete temp files
 	rm -rf _site

@@ -95,7 +95,7 @@ We can compute these average predictions:
 avg_predictions(mod,
   variables = "Weekend",
   by = "Weekend",
-  hypothesis = "revpairwise")
+  hypothesis = ~revpairwise)
 ```
 
 Equivalently,
