@@ -11,14 +11,12 @@ website:
       - text: Research 
         href: research.qmd
       - text: Code 
-        href: index.qmd#sec-code
+        href: code.qmd
       - text: Data
-        href: index.qmd#sec-data
+        href: data.qmd
       - text: Blog
         href: blog.qmd
-      - text: Livre
-        href: acmq.qmd
-      - text: Fr
+      - text: Français
         href: index_fr.qmd
       - icon: github
         href: https://github.com/vincentarelbundock

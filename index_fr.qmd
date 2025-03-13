@@ -16,29 +16,65 @@ J'ai écrit un livre! La version électronique est disponible gratuitement en li
 
 <a href='acmq.html'><img width='50%' src='files/acmq_couverture.png'/></a>
 
-# Recherche
+* [Version électronique *gratuite* en libre accès](https://www.pum.umontreal.ca/catalogue/analyse_causale_et_methodes_quantitatives)
+* [Version papier à prix raisonnable](https://www.leslibraires.ca/livres/analyse-causale-et-methodes-quantitatives-une-vincent-arel-bundock-9782760643215.html) (redevances versées à une [OSBL](http://www.nwsm.info/))
+* [Table des matières](#table-des-matières)
+* [Chapitre 1 en format PDF](files/acmq_ch1.pdf)
+* [Capsules vidéo sur Youtube (13 heures)](https://youtube.com/playlist?list=PLwV5Cyu4EJ1BviLt-nWJFSTjW30Tawv2R)
+* [Diapositives sous licence "Creative Commons"](https://github.com/vincentarelbundock/ACMQ)
+* [Exercices](https://github.com/vincentarelbundock/ACMQ)
+* [Tutoriel R interactif](https://github.com/vincentarelbundock/ACMQ)
+* [Errata](#errata)
 
-Tous mes articles sont archivés par l'<a href="https://osf.io/w3kf4/">Open Science Foundation</a> avec le code informatique et les données nécessaires pour répliquer les analyses. Les versions finales publiées de mes articles sont presque certainement disponible sur Sci-Hub.
+<aside>
+![](files/acmq_couverture.png)
+</aside>
 
-Pour une liste complète de mes publications, veuillez consulter mon <a href="files/arel-bundock_cv_fr.pdf">curriculum vitae.</a> Ces articles sont liés thématiquement aux trucs sur lesquels je travaille maintenant:
+### Les Presses de l'Université de Montréal écrivent:
 
-* [Where should multinationals pay taxes?](https://doi.org/10.31219/osf.io/r74zj)
-* [Quantitative Political Science Research is Greatly Underpowered](https://doi.org/10.31219/osf.io/7vy2f)
-* [The Unintended Consequences of Bilateralism: Treaty Shopping and International Tax Policy.](https://doi.org/10.1017/S0020818317000108)
-* [Conditional Tax Competition in the American States.](https://doi.org/10.1017/S0143814X17000071)
-* [Political Risk Insurance: A New Firm-Level Data Set.](https://doi.org/10.1177/0022002719875754)
+> Ce livre offre une introduction intégrée à la théorie de l’analyse causale et aux méthodes quantitatives qui permettent d’évaluer les relations de cause à effet en sciences sociales. Il présente les outils classiques de l’analyse descriptive (visualisation, probabilités, statistiques descriptives, inférence statistique et régression linéaire), les cadres théoriques qui facilitent le saut entre description et causalité (modèle Neyman-Rubin et graphes orientés acycliques), les défis de l’inférence causale (biais par variable omise, de sélection, de mesure et de simultanéité) ainsi que les stratégies pour les déjouer. Les exemples tirés de plusieurs disciplines en sciences sociales sont accompagnés de syntaxes informatiques com-plètes pour R, Stata et SPSS, et des annexes de mathématiques et de statistiques viennent ici soutenir les explications données.
 
-# Logiciels
+# Table des matières
 
-* <a href="https://marginaleffects.com">marginaleffects</a>: R package to compute and plot predictions, slopes, marginal means, and comparisons (contrasts, risk ratios, odds ratios, etc.) for over 70 classes of statistical models in R. Conduct linear and non-linear hypothesis tests, as well as equivalence tests using the delta method.
-* <a href="https://modelsummary.com">modelsummary</a>:   Beautiful, customizable, publication-ready data and model summaries in R. See [Arel-Bundock (2022)](https://doi.org/10.18637/jss.v103.i01) in the Journal of Statistical Software.
-* <a href="http://vincentarelbundock.github.io/countrycode">countrycode</a>: R package to convert country codes and country names. See [Arel-Bundock, Enevoldsen and Yetman (2018)](https://doi.org/10.21105/joss.00848) in the Journal of Open Source Software.
-* <a href="http://vincentarelbundock.github.io/vincentarelbundock/WDI">WDI</a>: R package to search and download thousands of panel data series from the World Bank&#x27;s World Development Indicators.
-* <a href="https://github.com/vincentarelbundock/regrets">regrets</a>: R package to print facts and pictures of egrets (h/t Jane Sumner)
-* <a href="https://github.com/vincentarelbundock/violets">violets</a>: Violets are BLUE. OLS is too. An R package which re-estimates fancy statistical models using simple OLS. (h/t Alton BH Worthington)
+### Partie I: Analyse descriptive
 
-# Données
+1. Visualisation 
+2. Probabilités
+3. Statistiques descriptives 
+4. Inférence statistique 
+5. Régression linéaire
 
-* [Political Risk Insurance and Finance](https://github.com/vincentarelbundock/opic): This project aims to make available firm-level information about every insurance contract issued, financing project initiated, and insurance claim settled by the US Overseas Private Investment Corporation.
-* [Central Bankers' speeches](https://osf.io/preprints/socarxiv/bms5n/): A collection of 14601 speeches given by central bankers between 1997 and 2018. Collected in preparation for the article &#x27;Adding rooms onto a house we love: Central banking after the global financial crisis&#x27;, with Juliet Johnson and Vlad Portniaguine.
-* [Rdatasets](http://vincentarelbundock.github.com/Rdatasets): A collection of 1000+ datasets that were originally distributed alongside the statistical software environment R and some of its add-on packages.  The goal is to make these data more broadly accessible for teaching and statistical software development. Each dataset is distributed in comma-separated values format, with detailed html documentation.
+### Partie II: Analyse causale
+
+6. Graphes orientés acycliques
+7. Problème fondamental de l'inférence causale (modèle Neyman-Rubin)
+
+### Partie III: Problèmes
+
+8. Biais par variable omise
+9. Biais de sélection
+10. Biais de mesure
+11. Biais de simultanéité
+
+### Partie IV: Solutions
+
+12. Expériences
+13. Expériences naturelles
+14. Variables instrumentales
+15. Observations répétées ou hiérarchiques
+16. Modèle linéaire généralisé
+17. Modération: effets hétérogènes
+18. Médiation: mécanisme causal
+
+### Partie V: Annexes
+
+19. Mathématiques
+20. Statistiques
+21. R
+22. Stata
+23. SPSS
+
+# Errata
+
+* p.65 Tableau 4.1: La variance entre échantillon devrait être égale à 6.68. Dans `R` nous avons:  `var(c(96.6, 98.4, 102.6, 98))` Par défaut, `R` applique [la correction de Bessel](https://en.wikipedia.org/wiki/Bessel%27s_correction) au calcul de la variance. Sans cette correction, l'estimé de la variance échantillonale serait 5.
+* Dans la version papier je recommande un livre de Monogan. L'auteur a depuis plaidé coupable d'un crime grave. Je ne recommande *pas* d'acheter ou de consulter son livre.
