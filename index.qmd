@@ -1,8 +1,18 @@
+#### About me
+
 I am a Professor at the Université de Montréal, where I read on comparative and international political economy. I am particularly interested in the politics of international taxation and foreign direct investment, but I have also worked on monetary policy, foreign aid, economic voting, and research methods. 
 
 Here's a silly picture of me with Chip, in case you need to spot me in the hotel lobby at some conference: [vincent.jpg](files/vincent.jpg). And here's how I pronounce my weird hyphenated last name: [arel-bundock.mp3](files/arel-bundock.mp3) ("Arel" as in "barrel"; "Bundock" as in "bun" + "duck").
 
+#### Code
+
 I write [a lot of code,](code.html) am a fan of Open Source Software, and believe that researchers should [cite the software they use.](https://doi.org/10.1017/S1049096523000239)
+
+#### Podcasts
+
+Ryan and I recently appeared on a podcast to [talk about statistical power](https://www.youtube.com/watch?v=ayjjiGXkpCo), and I also spoke with Ellie and Lucy [about the interpretation of statistical models with `marginaleffects`](https://casualinfer.libsyn.com/from-model-to-meaning-with-vincent-arel-bundock-season-6-episode-4)
+
+#### Research highlights
 
 My academic articles and books can be downloaded from [the research page](research.html) and are listed on [my CV.](files/arel-bundock_cv.pdf) Recent highlights include:
 
