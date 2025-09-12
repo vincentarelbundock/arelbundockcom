@@ -2,7 +2,7 @@
 
 I am a Professor at the Université de Montréal, where I read on comparative and international political economy. I am particularly interested in the politics of international taxation and foreign direct investment, but I have also worked on monetary policy, foreign aid, economic voting, and research methods. 
 
-Here's a silly picture of me with Chip, in case you need to spot me in the hotel lobby at some conference: [vincent.jpg](files/vincent.jpg). And here's how I pronounce my weird hyphenated last name: [arel-bundock.mp3](files/arel-bundock.mp3) ("Arel" as in "barrel"; "Bundock" as in "bun" + "duck").
+Here's an official university-approved headshot in case you need to spot me in the hotel lobby at some conference: [vincent.jpg](files/vincent.jpg). And here's how I pronounce my weird hyphenated last name: [arel-bundock.mp3](files/arel-bundock.mp3) ("Arel" as in "barrel"; "Bundock" as in "bun" + "duck").
 
 #### Code
 
