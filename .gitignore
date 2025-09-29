@@ -4,3 +4,5 @@ _site
 desktop.ini
 /.quarto/
 docs/
+
+**/*.quarto_ipynb
