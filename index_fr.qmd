@@ -1,7 +1,5 @@
 ---
 title: "En français."
-site: distill::distill_website
-
 ---
 
 Je suis politologue à l’Université de Montréal, où j'enseigne l’économie politique et les méthodes de recherche. Mes travaux portent sur les politiques de taxation internationale et l’investissement direct à l’étranger. J’ai aussi publié sur le vote économique, la politique monétaire, l’aide internationale, et les méthodes de recherche quantitatives.
