@@ -77,7 +77,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-e90bad98e516f7b17791ed06aed0ce78.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-d112aeb535a375cec29e2b92ca8e9758.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -459,11 +459,15 @@ window.Quarto = {
 <span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a><span class="fu">microbenchmark</span>(<span class="fu">f_map</span>(), <span class="fu">f_by</span>(), <span class="at">times=</span><span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in microbenchmark(f_map(), f_by(), times = 3): less accurate nanosecond
+times to avoid potential integer overflows</code></pre>
+</div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Unit: milliseconds
-    expr      min       lq     mean   median       uq      max neval cld
- f_map() 353.1756 353.7146 374.7025 354.2537 385.4660 416.6783     3   a
-  f_by() 352.6630 353.1206 358.2463 353.5781 361.0379 368.4977     3   a</code></pre>
+    expr      min      lq     mean   median       uq      max neval cld
+ f_map() 327.1575 327.703 328.1253 328.2484 328.6092 328.9700     3   a
+  f_by() 322.2630 328.103 333.2066 333.9431 338.6785 343.4139     3   a</code></pre>
 </div>
 </div>
 

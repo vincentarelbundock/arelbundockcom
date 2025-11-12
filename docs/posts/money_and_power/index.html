@@ -77,7 +77,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-e90bad98e516f7b17791ed06aed0ce78.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-d112aeb535a375cec29e2b92ca8e9758.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -300,10 +300,10 @@ Tip
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>d <span class="ot">=</span> <span class="fu">dgp</span>()</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(d, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>   ID           e D b0           Y
-1 001  0.99698328 1  0  1.19698328
-2 002 -0.06093995 0  0 -0.06093995
-3 003  0.07320274 1  0  0.27320274</code></pre>
+<pre><code>   ID          e D b0          Y
+1 001  0.9583184 1  0  1.1583184
+2 002  0.2680605 1  0  0.4680605
+3 003 -0.8123032 1  0 -0.6123032</code></pre>
 </div>
 </div>
 <p>Three different rows from another simulation:</p>
@@ -311,10 +311,10 @@ Tip
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>d <span class="ot">=</span> <span class="fu">dgp</span>()</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(d, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>   ID           e D b0           Y
-1 001 -1.04570865 1  0 -0.84570865
-2 002  0.04444295 0  0  0.04444295
-3 003 -0.23273645 1  0 -0.03273645</code></pre>
+<pre><code>   ID          e D b0          Y
+1 001 -0.1160185 0  0 -0.1160185
+2 002  1.9442361 0  0  1.9442361
+3 003 -0.7943887 0  0 -0.7943887</code></pre>
 </div>
 </div>
 <p>Now, we define a <code>fit()</code> function:</p>
@@ -349,8 +349,8 @@ Tip
 <span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="co"># estimate</span></span>
 <span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="fu">fit</span>(d)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  term   estimate
-D  OLS 0.05900632</code></pre>
+<pre><code>  term  estimate
+D  OLS 0.2589628</code></pre>
 </div>
 </div>
 <p>Instead of extracting the estimates from the <code>lm()</code> model manually, we can use the <code>avg_comparisons()</code> function from the <code>marginaleffects</code> package. In this simple model, the estimate produced by <code>avg_comparisons()</code> will identical to the coefficient estimated by OLS. In more complex models, with interactions or non-linear components, <code>avg_comparisons()</code> will be a convenient way to estimate the average treatment effect (ATE), and to return results in the “tidy” format required by <code>DeclareDesign</code>.</p>
@@ -363,8 +363,8 @@ D  OLS 0.05900632</code></pre>
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">fit</span>(d)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  term contrast   estimate std.error statistic   p.value  s.value   conf.low conf.high
-1    D    1 - 0 0.05900632 0.1830434 0.3223625 0.7471781 0.420476 -0.2997521 0.4177647</code></pre>
+<pre><code>  term contrast  estimate std.error statistic   p.value  s.value   conf.low conf.high predicted_lo predicted_hi   predicted
+1    D    1 - 0 0.2589628 0.1923981  1.345974 0.1783111 2.487532 -0.1181306 0.6360561  -0.07656265    0.1824001 -0.07656265</code></pre>
 </div>
 </div>
 <p>Now, we use <code>DeclareDesign</code> to create an <code>R</code> object that represents a complete “research design”. This object is created by “adding” or “chaining” together calls to different <code>DeclareDesign</code> functions, using the <code>+</code> operator. In particular, we will call three functions:</p>
@@ -413,10 +413,10 @@ D  OLS 0.05900632</code></pre>
 <span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a><span class="fu">diagnose_design</span>(design)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
-Research design diagnosis based on 500 simulations. Diagnosis completed in 4 secs.
+Research design diagnosis based on 500 simulations. Diagnosis completed in 10 secs.
 
  Design Inquiry Term Mean Estimand Mean Estimate Bias SD Estimate RMSE Power Coverage N Sims
- design     ATE    D          0.20          0.22 0.02        0.20 0.20  0.20     0.95    500</code></pre>
+ design     ATE    D          0.20          0.20 0.00        0.21 0.21  0.18     0.95    500</code></pre>
 </div>
 </div>
 <p>These simulation results suggest that our estimation strategy yields unbiased estimates. Unfortunately, the statistical power of our research design is <em>very</em> low.</p>
@@ -434,13 +434,13 @@ Research design diagnosis based on 500 simulations. Diagnosis completed in 4 sec
 <span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="fu">diagnose_design</span>(design_list)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
-Research design diagnosis based on 500 simulations. Diagnosis completed in 7 secs.
+Research design diagnosis based on 500 simulations. Diagnosis completed in 9 secs.
 
    Design sample_size treatment_effect Inquiry Term Mean Estimand Mean Estimate  Bias SD Estimate RMSE Power Coverage N Sims
- design_1         100              0.2     ATE    D          0.20          0.19 -0.01        0.20 0.20  0.14     0.94    500
- design_2         500              0.2     ATE    D          0.20          0.21  0.01        0.09 0.09  0.63     0.93    500
- design_3         100              0.5     ATE    D          0.50          0.50  0.00        0.20 0.20  0.70     0.95    500
- design_4         500              0.5     ATE    D          0.50          0.50 -0.00        0.09 0.09  1.00     0.95    500</code></pre>
+ design_1         100              0.2     ATE    D          0.20          0.21  0.01        0.20 0.20  0.19     0.94    500
+ design_2         500              0.2     ATE    D          0.20          0.20  0.00        0.09 0.09  0.63     0.95    500
+ design_3         100              0.5     ATE    D          0.50          0.51  0.01        0.20 0.20  0.72     0.97    500
+ design_4         500              0.5     ATE    D          0.50          0.50 -0.00        0.09 0.09  1.00     0.96    500</code></pre>
 </div>
 </div>
 <p>Clearly, designs with larger effect and/or sample sizes are better powered.</p>
@@ -493,9 +493,9 @@ Y = \beta_0 + \beta_1 D + \beta_2 X_1 + \beta_3 X_3 + \varepsilon,
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dgp</span>() <span class="sc">|&gt;</span> <span class="fu">fit</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>        term contrast    estimate std.error  statistic    p.value   s.value    conf.low conf.high
-1   Adjusted    1 - 0  0.43473779 0.2072133  2.0980208 0.03590331 4.7997394  0.02860721 0.8408684
-2 Unadjusted    1 - 0 -0.08887159 0.3912062 -0.2271733 0.82028901 0.2857958 -0.85562160 0.6778784</code></pre>
+<pre><code>        term contrast  estimate std.error statistic   p.value  s.value    conf.low conf.high predicted_lo predicted_hi predicted
+1   Adjusted    1 - 0 0.4346008 0.1838637  2.363711 0.0180929 5.788432  0.07423451 0.7949671    3.3696956     3.948897  3.948897
+2 Unadjusted    1 - 0 0.5419386 0.4276202  1.267336 0.2050351 2.286057 -0.29618164 1.3800588    0.7817586     1.323697  1.323697</code></pre>
 </div>
 </div>
 <p>And we can diagnose the research design as before:</p>
@@ -506,11 +506,11 @@ Y = \beta_0 + \beta_1 D + \beta_2 X_1 + \beta_3 X_3 + \varepsilon,
 <span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="fu">diagnose_design</span>(design)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
-Research design diagnosis based on 500 simulations. Diagnosis completed in 5 secs.
+Research design diagnosis based on 500 simulations. Diagnosis completed in 4 secs.
 
  Design Inquiry       Term Mean Estimand Mean Estimate  Bias SD Estimate RMSE Power Coverage N Sims
- design     ATE   Adjusted          0.20          0.19 -0.01        0.20 0.20  0.16     0.95    500
- design     ATE Unadjusted          0.20          0.18 -0.02        0.41 0.41  0.08     0.94    500</code></pre>
+ design     ATE   Adjusted          0.20          0.19 -0.01        0.22 0.22  0.15     0.94    500
+ design     ATE Unadjusted          0.20          0.16 -0.04        0.43 0.43  0.09     0.94    500</code></pre>
 </div>
 </div>
 </section>

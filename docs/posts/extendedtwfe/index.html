@@ -97,7 +97,7 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-e90bad98e516f7b17791ed06aed0ce78.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-d112aeb535a375cec29e2b92ca8e9758.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -290,13 +290,7 @@ div.csl-indent {
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>etwfe <span class="ot">=</span> <span class="fu">feols</span>(y <span class="sc">~</span> treat <span class="sc">:</span> <span class="fu">factor</span>(time_to_treat) <span class="sc">:</span> <span class="fu">factor</span>(cohort) <span class="sc">|</span> firm <span class="sc">+</span> year, <span class="at">data =</span> dat)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>The variables 'treat:factor(time_to_treat)-27:factor(cohort)1989',
-'treat:factor(time_to_treat)-26:factor(cohort)1989',
-'treat:factor(time_to_treat)-25:factor(cohort)1989',
-'treat:factor(time_to_treat)-24:factor(cohort)1989',
-'treat:factor(time_to_treat)-23:factor(cohort)1989',
-'treat:factor(time_to_treat)-22:factor(cohort)1989' and 111 others have been
-removed because of collinearity (see $collin.var).</code></pre>
+<pre><code>The variables 'treat:factor(time_to_treat)-27:factor(cohort)1989', 'treat:factor(time_to_treat)-26:factor(cohort)1989', 'treat:factor(time_to_treat)-25:factor(cohort)1989', 'treat:factor(time_to_treat)-24:factor(cohort)1989', 'treat:factor(time_to_treat)-23:factor(cohort)1989', 'treat:factor(time_to_treat)-22:factor(cohort)1989' and 102 others have been removed because of collinearity (see $collin.var).</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Clean the results</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>etwfe <span class="ot">=</span> <span class="fu">as.data.table</span>(<span class="fu">tidy</span>(etwfe))</span>

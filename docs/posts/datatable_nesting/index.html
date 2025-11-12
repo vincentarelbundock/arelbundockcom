@@ -77,7 +77,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-e90bad98e516f7b17791ed06aed0ce78.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-d112aeb535a375cec29e2b92ca8e9758.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -280,166 +280,205 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>Warning: Model has zero degrees of freedom!
 Warning: Model has zero degrees of freedom!</code></pre>
 </div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Model matrix is rank deficient. Parameters `Clergy` were not estimable.</code></pre>
-</div>
 <div class="cell-output-display">
 <!-- preamble start -->
 
-    <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
-
     <script>
-      // Create table-specific functions using external factory
-      const tableFns_sczooa77dt47v3tdgv0x = TinyTable.createTableFunctions("tinytable_sczooa77dt47v3tdgv0x");
+
+      function styleCell_ttrbtyfbi13ofswqoq0z(i, j, css_id) {
+          var table = document.getElementById("tinytable_ttrbtyfbi13ofswqoq0z");
+          var cell = table.rows[i]?.cells[j];  // Safe navigation to avoid errors
+          if (cell) {
+              console.log(`Styling cell at (${i}, ${j}) with class ${css_id}`);
+              cell.classList.add(css_id);
+          } else {
+              console.warn(`Cell at (${i}, ${j}) not found.`);
+          }
+      }
+      function insertSpanRow(i, colspan, content) {
+        var table = document.getElementById('tinytable_ttrbtyfbi13ofswqoq0z');
+        var newRow = table.insertRow(i);
+        var newCell = newRow.insertCell(0);
+        newCell.setAttribute("colspan", colspan);
+        // newCell.innerText = content;
+        // this may be unsafe, but innerText does not interpret <br>
+        newCell.innerHTML = content;
+      }
+      function spanCell_ttrbtyfbi13ofswqoq0z(i, j, rowspan, colspan) {
+        var table = document.getElementById("tinytable_ttrbtyfbi13ofswqoq0z");
+        const targetRow = table.rows[i];
+        const targetCell = targetRow.cells[j];
+        for (let r = 0; r < rowspan; r++) {
+          // Only start deleting cells to the right for the first row (r == 0)
+          if (r === 0) {
+            // Delete cells to the right of the target cell in the first row
+            for (let c = colspan - 1; c > 0; c--) {
+              if (table.rows[i + r].cells[j + c]) {
+                table.rows[i + r].deleteCell(j + c);
+              }
+            }
+          }
+          // For rows below the first, delete starting from the target column
+          if (r > 0) {
+            for (let c = colspan - 1; c >= 0; c--) {
+              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
+                table.rows[i + r].deleteCell(j);
+              }
+            }
+          }
+        }
+        // Set rowspan and colspan of the target cell
+        targetCell.rowSpan = rowspan;
+        targetCell.colSpan = colspan;
+      }
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 }, { i: '9', j: 2 }, { i: '10', j: 2 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '7', j: 3 }, { i: '8', j: 3 }, { i: '9', j: 3 }, { i: '10', j: 3 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 }, { i: '7', j: 4 }, { i: '8', j: 4 }, { i: '9', j: 4 }, { i: '10', j: 4 }, { i: '1', j: 5 }, { i: '2', j: 5 }, { i: '3', j: 5 }, { i: '5', j: 5 }, { i: '6', j: 5 }, { i: '7', j: 5 }, { i: '8', j: 5 }, { i: '9', j: 5 }, { i: '10', j: 5 }, { i: '1', j: 6 }, { i: '2', j: 6 }, { i: '3', j: 6 }, { i: '5', j: 6 }, { i: '6', j: 6 }, { i: '7', j: 6 }, { i: '8', j: 6 }, { i: '9', j: 6 }, { i: '10', j: 6 }, { i: '1', j: 7 }, { i: '2', j: 7 }, { i: '3', j: 7 }, { i: '5', j: 7 }, { i: '6', j: 7 }, { i: '7', j: 7 }, { i: '8', j: 7 }, { i: '9', j: 7 }, { i: '10', j: 7 } ], css_id: 'tinytable_css_5mmacf62df3wdxus927l',}, 
-          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 }, { i: '9', j: 1 }, { i: '10', j: 1 } ], css_id: 'tinytable_css_d79n7rt8no1tl9lot1i7',}, 
-          { positions: [ { i: '4', j: 2 }, { i: '4', j: 3 }, { i: '4', j: 4 }, { i: '4', j: 5 }, { i: '4', j: 6 }, { i: '4', j: 7 } ], css_id: 'tinytable_css_7unhoixlz69aysmc32m9',}, 
-          { positions: [ { i: '4', j: 1 } ], css_id: 'tinytable_css_xxncway092t2ukvsxwx9',}, 
-          { positions: [ { i: '11', j: 2 }, { i: '11', j: 3 }, { i: '11', j: 4 }, { i: '11', j: 5 }, { i: '11', j: 6 }, { i: '11', j: 7 } ], css_id: 'tinytable_css_f7aheduyns9f46q1xfxk',}, 
-          { positions: [ { i: '11', j: 1 } ], css_id: 'tinytable_css_wi0ugz1ylsng1y1tj10a',}, 
-          { positions: [ { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 }, { i: '0', j: 6 }, { i: '0', j: 7 } ], css_id: 'tinytable_css_uucwhlkj3gfh6m64fwh6',}, 
-          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_do1cw6tzr7t35jckgvf5',}, 
+          { positions: [ { i: 0, j: 1 }, { i: 0, j: 5 }, { i: 0, j: 4 }, { i: 0, j: 3 }, { i: 0, j: 6 }, { i: 0, j: 2 },  ], css_id: 'tinytable_css_ndivgbxlgcvtff01v85n',}, 
+          { positions: [ { i: 11, j: 5 }, { i: 11, j: 1 }, { i: 11, j: 4 }, { i: 11, j: 3 }, { i: 11, j: 2 }, { i: 11, j: 6 },  ], css_id: 'tinytable_css_jovj630ni9uhlo3ybz64',}, 
+          { positions: [ { i: 4, j: 0 },  ], css_id: 'tinytable_css_hf0lvtsvfv3v9p3odexp',}, 
+          { positions: [ { i: 1, j: 0 }, { i: 2, j: 0 }, { i: 3, j: 0 }, { i: 8, j: 0 }, { i: 5, j: 0 }, { i: 6, j: 0 }, { i: 7, j: 0 }, { i: 9, j: 0 }, { i: 10, j: 0 },  ], css_id: 'tinytable_css_g0ydoscn9cl48wql8441',}, 
+          { positions: [ { i: 1, j: 1 }, { i: 2, j: 1 }, { i: 3, j: 1 }, { i: 5, j: 1 }, { i: 6, j: 1 }, { i: 7, j: 1 }, { i: 5, j: 2 }, { i: 1, j: 2 }, { i: 2, j: 2 }, { i: 3, j: 2 }, { i: 5, j: 3 }, { i: 6, j: 3 }, { i: 6, j: 2 }, { i: 7, j: 2 }, { i: 8, j: 2 }, { i: 8, j: 1 }, { i: 9, j: 1 }, { i: 10, j: 1 }, { i: 1, j: 4 }, { i: 1, j: 3 }, { i: 2, j: 3 }, { i: 3, j: 3 }, { i: 5, j: 4 }, { i: 6, j: 4 }, { i: 7, j: 4 }, { i: 7, j: 3 }, { i: 8, j: 3 }, { i: 9, j: 3 }, { i: 9, j: 2 }, { i: 10, j: 2 }, { i: 1, j: 5 }, { i: 2, j: 5 }, { i: 2, j: 4 }, { i: 3, j: 4 }, { i: 5, j: 5 }, { i: 6, j: 5 }, { i: 7, j: 5 }, { i: 8, j: 5 }, { i: 8, j: 4 }, { i: 9, j: 4 }, { i: 10, j: 4 }, { i: 10, j: 3 }, { i: 1, j: 6 }, { i: 2, j: 6 }, { i: 3, j: 6 }, { i: 3, j: 5 }, { i: 5, j: 6 }, { i: 6, j: 6 }, { i: 7, j: 6 }, { i: 8, j: 6 }, { i: 9, j: 6 }, { i: 9, j: 5 }, { i: 10, j: 5 }, { i: 10, j: 6 },  ], css_id: 'tinytable_css_b49ulwuk7jhtwoenhd0a',}, 
+          { positions: [ { i: 0, j: 0 },  ], css_id: 'tinytable_css_8glwwj0610irshz156nl',}, 
+          { positions: [ { i: 11, j: 0 },  ], css_id: 'tinytable_css_5ezrjis9zkksc1okouvj',}, 
+          { positions: [ { i: 4, j: 3 }, { i: 4, j: 6 }, { i: 4, j: 5 }, { i: 4, j: 2 }, { i: 4, j: 1 }, { i: 4, j: 4 },  ], css_id: 'tinytable_css_0pb80vs00btt1mm7ef33',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_sczooa77dt47v3tdgv0x.styleCell(cell.i, cell.j, group.css_id);
+                  styleCell_ttrbtyfbi13ofswqoq0z(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
-    /* tinytable css entries after */
-    #tinytable_sczooa77dt47v3tdgv0x td.tinytable_css_5mmacf62df3wdxus927l, #tinytable_sczooa77dt47v3tdgv0x th.tinytable_css_5mmacf62df3wdxus927l { text-align: center }
-    #tinytable_sczooa77dt47v3tdgv0x td.tinytable_css_d79n7rt8no1tl9lot1i7, #tinytable_sczooa77dt47v3tdgv0x th.tinytable_css_d79n7rt8no1tl9lot1i7 { text-align: left }
-    #tinytable_sczooa77dt47v3tdgv0x td.tinytable_css_7unhoixlz69aysmc32m9, #tinytable_sczooa77dt47v3tdgv0x th.tinytable_css_7unhoixlz69aysmc32m9 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-    #tinytable_sczooa77dt47v3tdgv0x td.tinytable_css_xxncway092t2ukvsxwx9, #tinytable_sczooa77dt47v3tdgv0x th.tinytable_css_xxncway092t2ukvsxwx9 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_sczooa77dt47v3tdgv0x td.tinytable_css_f7aheduyns9f46q1xfxk, #tinytable_sczooa77dt47v3tdgv0x th.tinytable_css_f7aheduyns9f46q1xfxk {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.1em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-    #tinytable_sczooa77dt47v3tdgv0x td.tinytable_css_wi0ugz1ylsng1y1tj10a, #tinytable_sczooa77dt47v3tdgv0x th.tinytable_css_wi0ugz1ylsng1y1tj10a {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.1em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_sczooa77dt47v3tdgv0x td.tinytable_css_uucwhlkj3gfh6m64fwh6, #tinytable_sczooa77dt47v3tdgv0x th.tinytable_css_uucwhlkj3gfh6m64fwh6 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-    #tinytable_sczooa77dt47v3tdgv0x td.tinytable_css_do1cw6tzr7t35jckgvf5, #tinytable_sczooa77dt47v3tdgv0x th.tinytable_css_do1cw6tzr7t35jckgvf5 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+      /* tinytable css entries after */
+      .table td.tinytable_css_ndivgbxlgcvtff01v85n, .table th.tinytable_css_ndivgbxlgcvtff01v85n { text-align: center; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+      .table td.tinytable_css_jovj630ni9uhlo3ybz64, .table th.tinytable_css_jovj630ni9uhlo3ybz64 { text-align: center; border-bottom: solid #d3d8dc 0.1em; }
+      .table td.tinytable_css_hf0lvtsvfv3v9p3odexp, .table th.tinytable_css_hf0lvtsvfv3v9p3odexp { text-align: left; border-bottom: solid black 0.05em; }
+      .table td.tinytable_css_g0ydoscn9cl48wql8441, .table th.tinytable_css_g0ydoscn9cl48wql8441 { text-align: left; }
+      .table td.tinytable_css_b49ulwuk7jhtwoenhd0a, .table th.tinytable_css_b49ulwuk7jhtwoenhd0a { text-align: center; }
+      .table td.tinytable_css_8glwwj0610irshz156nl, .table th.tinytable_css_8glwwj0610irshz156nl { text-align: left; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+      .table td.tinytable_css_5ezrjis9zkksc1okouvj, .table th.tinytable_css_5ezrjis9zkksc1okouvj { text-align: left; border-bottom: solid #d3d8dc 0.1em; }
+      .table td.tinytable_css_0pb80vs00btt1mm7ef33, .table th.tinytable_css_0pb80vs00btt1mm7ef33 { text-align: center; border-bottom: solid black 0.05em; }
     </style>
     <div class="container">
-      <table class="tinytable" id="tinytable_sczooa77dt47v3tdgv0x" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
-        
+      <table class="table table-borderless" id="tinytable_ttrbtyfbi13ofswqoq0z" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         <thead>
+        
               <tr>
-                <th scope="col" data-row="0" data-col="1"> </th>
-                <th scope="col" data-row="0" data-col="2">(1)</th>
-                <th scope="col" data-row="0" data-col="3">(2)</th>
-                <th scope="col" data-row="0" data-col="4">(3)</th>
-                <th scope="col" data-row="0" data-col="5">(4)</th>
-                <th scope="col" data-row="0" data-col="6">(5)</th>
-                <th scope="col" data-row="0" data-col="7">(6)</th>
+                <th scope="col"> </th>
+                <th scope="col">(1)</th>
+                <th scope="col">(2)</th>
+                <th scope="col">(3)</th>
+                <th scope="col">(4)</th>
+                <th scope="col">(5)</th>
+                <th scope="col">(6)</th>
               </tr>
         </thead>
         
         <tbody>
                 <tr>
-                  <td data-row="1" data-col="1">(Intercept)</td>
-                  <td data-row="1" data-col="2">3459.206</td>
-                  <td data-row="1" data-col="3">12616.594</td>
-                  <td data-row="1" data-col="4">1906.380</td>
-                  <td data-row="1" data-col="5">4792.878</td>
-                  <td data-row="1" data-col="6">4646.248</td>
-                  <td data-row="1" data-col="7">37015.000</td>
+                  <td>(Intercept)</td>
+                  <td>3459.206</td>
+                  <td>12616.594</td>
+                  <td>1906.380</td>
+                  <td>4792.878</td>
+                  <td>4646.248</td>
+                  <td>37015.000</td>
                 </tr>
                 <tr>
-                  <td data-row="2" data-col="1"></td>
-                  <td data-row="2" data-col="2">(1698.357)</td>
-                  <td data-row="2" data-col="3">(2708.688)</td>
-                  <td data-row="2" data-col="4">(1719.969)</td>
-                  <td data-row="2" data-col="5">(869.711)</td>
-                  <td data-row="2" data-col="6">(4255.843)</td>
-                  <td data-row="2" data-col="7"></td>
+                  <td></td>
+                  <td>(1698.357)</td>
+                  <td>(2708.688)</td>
+                  <td>(1719.969)</td>
+                  <td>(869.711)</td>
+                  <td>(4255.843)</td>
+                  <td></td>
                 </tr>
                 <tr>
-                  <td data-row="3" data-col="1">Clergy</td>
-                  <td data-row="3" data-col="2">43.731</td>
-                  <td data-row="3" data-col="3">-110.731</td>
-                  <td data-row="3" data-col="4">107.241</td>
-                  <td data-row="3" data-col="5">-38.621</td>
-                  <td data-row="3" data-col="6">91.106</td>
-                  <td data-row="3" data-col="7"></td>
+                  <td>Clergy</td>
+                  <td>43.731</td>
+                  <td>-110.731</td>
+                  <td>107.241</td>
+                  <td>-38.621</td>
+                  <td>91.106</td>
+                  <td></td>
                 </tr>
                 <tr>
-                  <td data-row="4" data-col="1"></td>
-                  <td data-row="4" data-col="2">(43.830)</td>
-                  <td data-row="4" data-col="3">(53.525)</td>
-                  <td data-row="4" data-col="4">(29.720)</td>
-                  <td data-row="4" data-col="5">(21.940)</td>
-                  <td data-row="4" data-col="6">(70.121)</td>
-                  <td data-row="4" data-col="7"></td>
+                  <td></td>
+                  <td>(43.830)</td>
+                  <td>(53.525)</td>
+                  <td>(29.720)</td>
+                  <td>(21.940)</td>
+                  <td>(70.121)</td>
+                  <td></td>
                 </tr>
                 <tr>
-                  <td data-row="5" data-col="1">Num.Obs.</td>
-                  <td data-row="5" data-col="2">17</td>
-                  <td data-row="5" data-col="3">17</td>
-                  <td data-row="5" data-col="4">17</td>
-                  <td data-row="5" data-col="5">17</td>
-                  <td data-row="5" data-col="6">17</td>
-                  <td data-row="5" data-col="7">1</td>
+                  <td>Num.Obs.</td>
+                  <td>17</td>
+                  <td>17</td>
+                  <td>17</td>
+                  <td>17</td>
+                  <td>17</td>
+                  <td>1</td>
                 </tr>
                 <tr>
-                  <td data-row="6" data-col="1">R2</td>
-                  <td data-row="6" data-col="2">0.062</td>
-                  <td data-row="6" data-col="3">0.222</td>
-                  <td data-row="6" data-col="4">0.465</td>
-                  <td data-row="6" data-col="5">0.171</td>
-                  <td data-row="6" data-col="6">0.101</td>
-                  <td data-row="6" data-col="7">0.000</td>
+                  <td>R2</td>
+                  <td>0.062</td>
+                  <td>0.222</td>
+                  <td>0.465</td>
+                  <td>0.171</td>
+                  <td>0.101</td>
+                  <td>0.000</td>
                 </tr>
                 <tr>
-                  <td data-row="7" data-col="1">R2 Adj.</td>
-                  <td data-row="7" data-col="2">-0.000</td>
-                  <td data-row="7" data-col="3">0.170</td>
-                  <td data-row="7" data-col="4">0.429</td>
-                  <td data-row="7" data-col="5">0.116</td>
-                  <td data-row="7" data-col="6">0.041</td>
-                  <td data-row="7" data-col="7">0.000</td>
+                  <td>R2 Adj.</td>
+                  <td>-0.000</td>
+                  <td>0.170</td>
+                  <td>0.429</td>
+                  <td>0.116</td>
+                  <td>0.041</td>
+                  <td>0.000</td>
                 </tr>
                 <tr>
-                  <td data-row="8" data-col="1">AIC</td>
-                  <td data-row="8" data-col="2">328.0</td>
-                  <td data-row="8" data-col="3">342.8</td>
-                  <td data-row="8" data-col="4">324.1</td>
-                  <td data-row="8" data-col="5">314.7</td>
-                  <td data-row="8" data-col="6">346.1</td>
-                  <td data-row="8" data-col="7"></td>
+                  <td>AIC</td>
+                  <td>328.0</td>
+                  <td>342.8</td>
+                  <td>324.1</td>
+                  <td>314.7</td>
+                  <td>346.1</td>
+                  <td></td>
                 </tr>
                 <tr>
-                  <td data-row="9" data-col="1">BIC</td>
-                  <td data-row="9" data-col="2">330.5</td>
-                  <td data-row="9" data-col="3">345.3</td>
-                  <td data-row="9" data-col="4">326.6</td>
-                  <td data-row="9" data-col="5">317.2</td>
-                  <td data-row="9" data-col="6">348.6</td>
-                  <td data-row="9" data-col="7"></td>
+                  <td>BIC</td>
+                  <td>330.5</td>
+                  <td>345.3</td>
+                  <td>326.6</td>
+                  <td>317.2</td>
+                  <td>348.6</td>
+                  <td></td>
                 </tr>
                 <tr>
-                  <td data-row="10" data-col="1">Log.Lik.</td>
-                  <td data-row="10" data-col="2">-160.988</td>
-                  <td data-row="10" data-col="3">-168.384</td>
-                  <td data-row="10" data-col="4">-159.031</td>
-                  <td data-row="10" data-col="5">-154.361</td>
-                  <td data-row="10" data-col="6">-170.052</td>
-                  <td data-row="10" data-col="7"></td>
+                  <td>Log.Lik.</td>
+                  <td>-160.988</td>
+                  <td>-168.384</td>
+                  <td>-159.031</td>
+                  <td>-154.361</td>
+                  <td>-170.052</td>
+                  <td></td>
                 </tr>
                 <tr>
-                  <td data-row="11" data-col="1">RMSE</td>
-                  <td data-row="11" data-col="2">3136.83</td>
-                  <td data-row="11" data-col="3">4846.46</td>
-                  <td data-row="11" data-col="4">2795.64</td>
-                  <td data-row="11" data-col="5">2124.14</td>
-                  <td data-row="11" data-col="6">5346.24</td>
-                  <td data-row="11" data-col="7">0.00</td>
+                  <td>RMSE</td>
+                  <td>3136.83</td>
+                  <td>4846.46</td>
+                  <td>2795.64</td>
+                  <td>2124.14</td>
+                  <td>5346.24</td>
+                  <td>0.00</td>
                 </tr>
         </tbody>
       </table>
@@ -449,8 +488,22 @@ Warning: Model has zero degrees of freedom!</code></pre>
 </div>
 <p>We could also use the <code>broom::tidy</code> function to extract model estimates in a tidy format:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>dat[, result <span class="sc">:</span><span class="er">=</span> <span class="fu">lapply</span>(model, tidy)]</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>dat</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>dat[, result <span class="sc">:</span><span class="er">=</span> <span class="fu">lapply</span>(model, tidy)]</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>dat</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: `...` must be empty in `format.tbl()`
+`...` must be empty in `format.tbl()`
+`...` must be empty in `format.tbl()`
+`...` must be empty in `format.tbl()`
+`...` must be empty in `format.tbl()`
+`...` must be empty in `format.tbl()`
+Caused by error in `format_tbl()`:
+! `...` must be empty.
+✖ Problematic arguments:
+• na.encode = FALSE
+• timezone = timezone
+• justify = justify</code></pre>
+</div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   Region                data    model        result
    &lt;char&gt;              &lt;list&gt;   &lt;list&gt;        &lt;list&gt;
@@ -547,11 +600,15 @@ Warning: Model has zero degrees of freedom!</code></pre>
 <span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a><span class="fu">microbenchmark</span>(<span class="fu">unnest_dt</span>(), <span class="fu">unnest_tb</span>(), <span class="at">times=</span><span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in microbenchmark(unnest_dt(), unnest_tb(), times = 5): less accurate
+nanosecond times to avoid potential integer overflows</code></pre>
+</div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Unit: milliseconds
         expr       min        lq      mean    median        uq       max neval
- unnest_dt()  4.744702  4.941496  6.315508  5.042935  7.144489  9.703919     5
- unnest_tb() 15.745042 16.043001 16.784949 16.473661 16.591763 19.071277     5
+ unnest_dt()  3.723702  3.894344  4.288879  4.095039  4.766127  4.965182     5
+ unnest_tb() 11.767246 11.977781 12.644794 12.553216 13.037016 13.888709     5
  cld
   a 
    b</code></pre>

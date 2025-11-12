@@ -97,7 +97,7 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-e90bad98e516f7b17791ed06aed0ce78.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-d112aeb535a375cec29e2b92ca8e9758.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -273,62 +273,142 @@ div.csl-indent {
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">gof_map =</span> <span class="cn">NA</span>,</span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">shape =</span> term <span class="sc">:</span> contrast <span class="sc">~</span> model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<colgroup>
-<col style="width: 26%">
-<col style="width: 30%">
-<col style="width: 29%">
-</colgroup>
-<thead>
-<tr class="header">
-<th></th>
-<th>Prior</th>
-<th>Posterior</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Age +1</td>
-<td>-0.00099</td>
-<td>-0.0058</td>
-</tr>
-<tr class="even">
-<td></td>
-<td>[-0.37600, 0.37701]</td>
-<td>[-0.0079, -0.0037]</td>
-</tr>
-<tr class="odd">
-<td>PClass 2nd - 1st</td>
-<td>-0.00019</td>
-<td>-0.19</td>
-</tr>
-<tr class="even">
-<td></td>
-<td>[-0.39776, 0.40016]</td>
-<td>[-0.27, -0.12]</td>
-</tr>
-<tr class="odd">
-<td>PClass 3rd - 1st</td>
-<td>0.0028</td>
-<td>-0.38</td>
-</tr>
-<tr class="even">
-<td></td>
-<td>[-0.3862, 0.3881]</td>
-<td>[-0.45, -0.31]</td>
-</tr>
-<tr class="odd">
-<td>SexCode 1 - 0</td>
-<td>0.0028</td>
-<td>0.49</td>
-</tr>
-<tr class="even">
-<td></td>
-<td>[-0.3852, 0.3964]</td>
-<td>[0.44, 0.55]</td>
-</tr>
-</tbody>
-</table>
+<!-- preamble start -->
+
+    <script>
+
+      function styleCell_qs25r4g06iqk2y3fi0p5(i, j, css_id) {
+          var table = document.getElementById("tinytable_qs25r4g06iqk2y3fi0p5");
+          var cell = table.rows[i]?.cells[j];  // Safe navigation to avoid errors
+          if (cell) {
+              console.log(`Styling cell at (${i}, ${j}) with class ${css_id}`);
+              cell.classList.add(css_id);
+          } else {
+              console.warn(`Cell at (${i}, ${j}) not found.`);
+          }
+      }
+      function insertSpanRow(i, colspan, content) {
+        var table = document.getElementById('tinytable_qs25r4g06iqk2y3fi0p5');
+        var newRow = table.insertRow(i);
+        var newCell = newRow.insertCell(0);
+        newCell.setAttribute("colspan", colspan);
+        // newCell.innerText = content;
+        // this may be unsafe, but innerText does not interpret <br>
+        newCell.innerHTML = content;
+      }
+      function spanCell_qs25r4g06iqk2y3fi0p5(i, j, rowspan, colspan) {
+        var table = document.getElementById("tinytable_qs25r4g06iqk2y3fi0p5");
+        const targetRow = table.rows[i];
+        const targetCell = targetRow.cells[j];
+        for (let r = 0; r < rowspan; r++) {
+          // Only start deleting cells to the right for the first row (r == 0)
+          if (r === 0) {
+            // Delete cells to the right of the target cell in the first row
+            for (let c = colspan - 1; c > 0; c--) {
+              if (table.rows[i + r].cells[j + c]) {
+                table.rows[i + r].deleteCell(j + c);
+              }
+            }
+          }
+          // For rows below the first, delete starting from the target column
+          if (r > 0) {
+            for (let c = colspan - 1; c >= 0; c--) {
+              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
+                table.rows[i + r].deleteCell(j);
+              }
+            }
+          }
+        }
+        // Set rowspan and colspan of the target cell
+        targetCell.rowSpan = rowspan;
+        targetCell.colSpan = colspan;
+      }
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: 1, j: 0 }, { i: 2, j: 0 }, { i: 3, j: 0 }, { i: 4, j: 0 }, { i: 5, j: 0 }, { i: 6, j: 0 }, { i: 7, j: 0 },  ], css_id: 'tinytable_css_yy3akuffc3s25n5l0uw0',}, 
+          { positions: [ { i: 8, j: 0 },  ], css_id: 'tinytable_css_q2ry8gb88aa28s266dwx',}, 
+          { positions: [ { i: 0, j: 1 }, { i: 0, j: 2 },  ], css_id: 'tinytable_css_pl0073qirgp63drie34y',}, 
+          { positions: [ { i: 8, j: 1 }, { i: 8, j: 2 },  ], css_id: 'tinytable_css_msodb9akv362u13ka8l8',}, 
+          { positions: [ { i: 0, j: 0 },  ], css_id: 'tinytable_css_5oryv53ur1ocdjm3svra',}, 
+          { positions: [ { i: 2, j: 1 }, { i: 3, j: 1 }, { i: 4, j: 1 }, { i: 1, j: 1 }, { i: 6, j: 1 }, { i: 7, j: 1 }, { i: 3, j: 2 }, { i: 5, j: 1 }, { i: 1, j: 2 }, { i: 2, j: 2 }, { i: 7, j: 2 }, { i: 4, j: 2 }, { i: 5, j: 2 }, { i: 6, j: 2 },  ], css_id: 'tinytable_css_0c7wnkmw690xf05wendz',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  styleCell_qs25r4g06iqk2y3fi0p5(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <style>
+      /* tinytable css entries after */
+      .table td.tinytable_css_yy3akuffc3s25n5l0uw0, .table th.tinytable_css_yy3akuffc3s25n5l0uw0 { text-align: left; }
+      .table td.tinytable_css_q2ry8gb88aa28s266dwx, .table th.tinytable_css_q2ry8gb88aa28s266dwx { text-align: left; border-bottom: solid #d3d8dc 0.1em; }
+      .table td.tinytable_css_pl0073qirgp63drie34y, .table th.tinytable_css_pl0073qirgp63drie34y { text-align: center; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+      .table td.tinytable_css_msodb9akv362u13ka8l8, .table th.tinytable_css_msodb9akv362u13ka8l8 { text-align: center; border-bottom: solid #d3d8dc 0.1em; }
+      .table td.tinytable_css_5oryv53ur1ocdjm3svra, .table th.tinytable_css_5oryv53ur1ocdjm3svra { text-align: left; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+      .table td.tinytable_css_0c7wnkmw690xf05wendz, .table th.tinytable_css_0c7wnkmw690xf05wendz { text-align: center; }
+    </style>
+    <div class="container">
+      <table class="table table-borderless" id="tinytable_qs25r4g06iqk2y3fi0p5" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        <thead>
+        
+              <tr>
+                <th scope="col"> </th>
+                <th scope="col">Prior</th>
+                <th scope="col">Posterior</th>
+              </tr>
+        </thead>
+        
+        <tbody>
+                <tr>
+                  <td>Age +1</td>
+                  <td>0.005</td>
+                  <td>-0.0058</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td>[-0.391, 0.396]</td>
+                  <td>[-0.0080, -0.0037]</td>
+                </tr>
+                <tr>
+                  <td>PClass 2nd - 1st</td>
+                  <td>-0.00099</td>
+                  <td>-0.19</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td>[-0.39570, 0.39466]</td>
+                  <td>[-0.27, -0.12]</td>
+                </tr>
+                <tr>
+                  <td>PClass 3rd - 1st</td>
+                  <td>0.0036</td>
+                  <td>-0.38</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td>[-0.3841, 0.3907]</td>
+                  <td>[-0.45, -0.31]</td>
+                </tr>
+                <tr>
+                  <td>SexCode 1 - 0</td>
+                  <td>0.0072</td>
+                  <td>0.49</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td>[-0.3933, 0.3916]</td>
+                  <td>[0.44, 0.55]</td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>draws <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">names</span>(cmp), \(x) <span class="fu">transform</span>(<span class="fu">get_draws</span>(cmp[[x]]), <span class="at">Label =</span> x))</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>draws <span class="ot">&lt;-</span> <span class="fu">do.call</span>(<span class="st">"rbind"</span>, draws)</span>
@@ -378,39 +458,27 @@ div.csl-indent {
  Mean   :378.5                                                           
  3rd Qu.:567.2                                                           
  Max.   :756.0                                                           
-                                                                         
-    estimate             conf.low            conf.high            rownames     
- Min.   :-3.826e-03   Min.   :-8.137e-01   Min.   :4.940e-06   Min.   :   1.0  
- 1st Qu.: 0.000e+00   1st Qu.:-3.208e-01   1st Qu.:1.575e-02   1st Qu.: 248.8  
- Median : 0.000e+00   Median :-9.689e-02   Median :9.872e-02   Median : 523.0  
- Mean   : 5.491e-07   Mean   :-2.003e-01   Mean   :2.009e-01   Mean   : 520.5  
- 3rd Qu.: 0.000e+00   3rd Qu.:-1.631e-02   3rd Qu.:3.288e-01   3rd Qu.: 746.2  
- Max.   : 4.145e-03   Max.   :-1.639e-05   Max.   :8.266e-01   Max.   :1313.0  
-                                                                               
-     Name              PClass               Age            Sex           
- Length:4536        Length:4536        Min.   : 0.17   Length:4536       
- Class :character   Class :character   1st Qu.:21.00   Class :character  
- Mode  :character   Mode  :character   Median :28.00   Mode  :character  
-                                       Mean   :30.40                     
-                                       3rd Qu.:39.00                     
-                                       Max.   :71.00                     
-                                                                         
-    Survived        SexCode       predicted_lo        predicted_hi      
- Min.   :0.000   Min.   :0.000   Min.   :0.000e+00   Min.   :0.000e+00  
- 1st Qu.:0.000   1st Qu.:0.000   1st Qu.:1.000e-09   1st Qu.:1.000e-09  
- Median :0.000   Median :0.000   Median :1.096e-05   Median :1.098e-05  
- Mean   :0.414   Mean   :0.381   Mean   :1.564e-02   Mean   :1.518e-02  
- 3rd Qu.:1.000   3rd Qu.:1.000   3rd Qu.:2.075e-03   3rd Qu.:2.075e-03  
- Max.   :1.000   Max.   :1.000   Max.   :2.197e-01   Max.   :2.197e-01  
-                                                                        
-   predicted       tmp_idx     
- Min.   : NA    Min.   :  1.0  
- 1st Qu.: NA    1st Qu.:189.8  
- Median : NA    Median :378.5  
- Mean   :NaN    Mean   :378.5  
- 3rd Qu.: NA    3rd Qu.:567.2  
- Max.   : NA    Max.   :756.0  
- NA's   :4536                  </code></pre>
+    estimate             conf.low            conf.high        
+ Min.   :-3.546e-03   Min.   :-0.8241741   Min.   :0.0000188  
+ 1st Qu.: 0.000e+00   1st Qu.:-0.3322749   1st Qu.:0.0162391  
+ Median : 0.000e+00   Median :-0.0947103   Median :0.0917383  
+ Mean   : 4.690e-06   Mean   :-0.2005252   Mean   :0.2005384  
+ 3rd Qu.: 0.000e+00   3rd Qu.:-0.0157481   3rd Qu.:0.3328813  
+ Max.   : 4.111e-03   Max.   :-0.0000197   Max.   :0.8134400  
+  predicted_lo        predicted_hi         predicted            tmp_idx     
+ Min.   :0.000e+00   Min.   :0.000e+00   Min.   :0.000e+00   Min.   :  1.0  
+ 1st Qu.:0.000e+00   1st Qu.:0.000e+00   1st Qu.:0.000e+00   1st Qu.:189.8  
+ Median :1.017e-05   Median :1.466e-05   Median :1.017e-05   Median :378.5  
+ Mean   :1.592e-02   Mean   :1.571e-02   Mean   :1.574e-02   Mean   :378.5  
+ 3rd Qu.:2.471e-03   3rd Qu.:2.550e-03   3rd Qu.:2.471e-03   3rd Qu.:567.2  
+ Max.   :1.966e-01   Max.   :1.966e-01   Max.   :1.966e-01   Max.   :756.0  
+    PClass             SexCode           Age       
+ Length:4536        Min.   :0.000   Min.   : 0.17  
+ Class :character   1st Qu.:0.000   1st Qu.:21.00  
+ Mode  :character   Median :0.000   Median :28.00  
+                    Mean   :0.381   Mean   :30.40  
+                    3rd Qu.:1.000   3rd Qu.:39.00  
+                    Max.   :1.000   Max.   :71.00  </code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">comparisons</span>(modcat_posterior) <span class="sc">|&gt;</span> <span class="fu">summary</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -421,39 +489,27 @@ div.csl-indent {
  Mean   :378.5                                                           
  3rd Qu.:567.2                                                           
  Max.   :756.0                                                           
-                                                                         
-    estimate             conf.low           conf.high            rownames     
- Min.   :-1.413e-01   Min.   :-0.219259   Min.   :-0.065726   Min.   :   1.0  
- 1st Qu.:-1.222e-02   1st Qu.:-0.040514   1st Qu.:-0.008183   1st Qu.: 248.8  
- Median : 5.914e-04   Median :-0.008467   Median : 0.005329   Median : 523.0  
- Mean   :-2.736e-05   Mean   :-0.035147   Mean   : 0.035529   Mean   : 520.5  
- 3rd Qu.: 2.655e-02   3rd Qu.: 0.010505   3rd Qu.: 0.092829   3rd Qu.: 746.2  
- Max.   : 1.390e-01   Max.   : 0.050559   Max.   : 0.227382   Max.   :1313.0  
-                                                                              
-     Name              PClass               Age            Sex           
- Length:4536        Length:4536        Min.   : 0.17   Length:4536       
- Class :character   Class :character   1st Qu.:21.00   Class :character  
- Mode  :character   Mode  :character   Median :28.00   Mode  :character  
-                                       Mean   :30.40                     
-                                       3rd Qu.:39.00                     
-                                       Max.   :71.00                     
-                                                                         
-    Survived        SexCode       predicted_lo      predicted_hi    
- Min.   :0.000   Min.   :0.000   Min.   :0.02492   Min.   :0.02698  
- 1st Qu.:0.000   1st Qu.:0.000   1st Qu.:0.21628   1st Qu.:0.22545  
- Median :0.000   Median :0.000   Median :0.29592   Median :0.31436  
- Mean   :0.414   Mean   :0.381   Mean   :0.33300   Mean   :0.33286  
- 3rd Qu.:1.000   3rd Qu.:1.000   3rd Qu.:0.45898   3rd Qu.:0.41980  
- Max.   :1.000   Max.   :1.000   Max.   :0.89409   Max.   :0.90670  
-                                                                    
-   predicted       tmp_idx     
- Min.   : NA    Min.   :  1.0  
- 1st Qu.: NA    1st Qu.:189.8  
- Median : NA    Median :378.5  
- Mean   :NaN    Mean   :378.5  
- 3rd Qu.: NA    3rd Qu.:567.2  
- Max.   : NA    Max.   :756.0  
- NA's   :4536                  </code></pre>
+    estimate             conf.low           conf.high          predicted_lo    
+ Min.   :-1.407e-01   Min.   :-0.218159   Min.   :-0.065904   Min.   :0.02497  
+ 1st Qu.:-1.223e-02   1st Qu.:-0.039564   1st Qu.:-0.008224   1st Qu.:0.21641  
+ Median : 5.173e-04   Median :-0.008402   Median : 0.005425   Median :0.29599  
+ Mean   : 7.790e-06   Mean   :-0.034669   Mean   : 0.034797   Mean   :0.33287  
+ 3rd Qu.: 2.658e-02   3rd Qu.: 0.010558   3rd Qu.: 0.090094   3rd Qu.:0.45914  
+ Max.   : 1.401e-01   Max.   : 0.051580   Max.   : 0.225256   Max.   :0.89558  
+  predicted_hi       predicted          tmp_idx         PClass         
+ Min.   :0.02701   Min.   :0.02529   Min.   :  1.0   Length:4536       
+ 1st Qu.:0.22373   1st Qu.:0.21641   1st Qu.:189.8   Class :character  
+ Median :0.31450   Median :0.29850   Median :378.5   Mode  :character  
+ Mean   :0.33275   Mean   :0.33283   Mean   :378.5                     
+ 3rd Qu.:0.42014   3rd Qu.:0.44022   3rd Qu.:567.2                     
+ Max.   :0.90812   Max.   :0.89558   Max.   :756.0                     
+    SexCode           Age       
+ Min.   :0.000   Min.   : 0.17  
+ 1st Qu.:0.000   1st Qu.:21.00  
+ Median :0.000   Median :28.00  
+ Mean   :0.381   Mean   :30.40  
+ 3rd Qu.:1.000   3rd Qu.:39.00  
+ Max.   :1.000   Max.   :71.00  </code></pre>
 </div>
 </div>
 

@@ -97,7 +97,7 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-e90bad98e516f7b17791ed06aed0ce78.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-d112aeb535a375cec29e2b92ca8e9758.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -292,136 +292,178 @@ div.csl-indent {
 <div class="cell-output-display">
 <!-- preamble start -->
 
-    <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
-
     <script>
-      // Create table-specific functions using external factory
-      const tableFns_gro64tbm2v06k4ojecc3 = TinyTable.createTableFunctions("tinytable_gro64tbm2v06k4ojecc3");
+
+      function styleCell_lxi0u1nk1waz7x1qmhw2(i, j, css_id) {
+          var table = document.getElementById("tinytable_lxi0u1nk1waz7x1qmhw2");
+          var cell = table.rows[i]?.cells[j];  // Safe navigation to avoid errors
+          if (cell) {
+              console.log(`Styling cell at (${i}, ${j}) with class ${css_id}`);
+              cell.classList.add(css_id);
+          } else {
+              console.warn(`Cell at (${i}, ${j}) not found.`);
+          }
+      }
+      function insertSpanRow(i, colspan, content) {
+        var table = document.getElementById('tinytable_lxi0u1nk1waz7x1qmhw2');
+        var newRow = table.insertRow(i);
+        var newCell = newRow.insertCell(0);
+        newCell.setAttribute("colspan", colspan);
+        // newCell.innerText = content;
+        // this may be unsafe, but innerText does not interpret <br>
+        newCell.innerHTML = content;
+      }
+      function spanCell_lxi0u1nk1waz7x1qmhw2(i, j, rowspan, colspan) {
+        var table = document.getElementById("tinytable_lxi0u1nk1waz7x1qmhw2");
+        const targetRow = table.rows[i];
+        const targetCell = targetRow.cells[j];
+        for (let r = 0; r < rowspan; r++) {
+          // Only start deleting cells to the right for the first row (r == 0)
+          if (r === 0) {
+            // Delete cells to the right of the target cell in the first row
+            for (let c = colspan - 1; c > 0; c--) {
+              if (table.rows[i + r].cells[j + c]) {
+                table.rows[i + r].deleteCell(j + c);
+              }
+            }
+          }
+          // For rows below the first, delete starting from the target column
+          if (r > 0) {
+            for (let c = colspan - 1; c >= 0; c--) {
+              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
+                table.rows[i + r].deleteCell(j);
+              }
+            }
+          }
+        }
+        // Set rowspan and colspan of the target cell
+        targetCell.rowSpan = rowspan;
+        targetCell.colSpan = colspan;
+      }
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 }, { i: '9', j: 2 }, { i: '10', j: 2 }, { i: '11', j: 2 }, { i: '13', j: 2 }, { i: '14', j: 2 }, { i: '15', j: 2 }, { i: '16', j: 2 }, { i: '17', j: 2 }, { i: '18', j: 2 }, { i: '19', j: 2 } ], css_id: 'tinytable_css_l5d6k66gy7x0ep24xwbb',}, 
-          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 }, { i: '9', j: 1 }, { i: '10', j: 1 }, { i: '11', j: 1 }, { i: '13', j: 1 }, { i: '14', j: 1 }, { i: '15', j: 1 }, { i: '16', j: 1 }, { i: '17', j: 1 }, { i: '18', j: 1 }, { i: '19', j: 1 } ], css_id: 'tinytable_css_2mvotbuns5taeu05d7ig',}, 
-          { positions: [ { i: '20', j: 2 } ], css_id: 'tinytable_css_uhv42jdakss1715v4f4s',}, 
-          { positions: [ { i: '20', j: 1 } ], css_id: 'tinytable_css_mhz1xtff9kcvaa9077u5',}, 
-          { positions: [ { i: '12', j: 2 } ], css_id: 'tinytable_css_pzfe1dgyz5dbpt5diovn',}, 
-          { positions: [ { i: '12', j: 1 } ], css_id: 'tinytable_css_6k7ngst46irexveoozpb',}, 
-          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_ty85znm9ti4yujaj2a3w',}, 
-          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_yon0z85l5dfzmvlxltrp',}, 
+          { positions: [ { i: 12, j: 0 },  ], css_id: 'tinytable_css_o32um57nyhcqpshv6wxr',}, 
+          { positions: [ { i: 12, j: 1 },  ], css_id: 'tinytable_css_mhy055sq6s50x7obf7yz',}, 
+          { positions: [ { i: 1, j: 1 }, { i: 2, j: 1 }, { i: 3, j: 1 }, { i: 4, j: 1 }, { i: 5, j: 1 }, { i: 6, j: 1 }, { i: 7, j: 1 }, { i: 8, j: 1 }, { i: 9, j: 1 }, { i: 10, j: 1 }, { i: 11, j: 1 }, { i: 16, j: 1 }, { i: 13, j: 1 }, { i: 14, j: 1 }, { i: 15, j: 1 }, { i: 17, j: 1 }, { i: 18, j: 1 }, { i: 19, j: 1 },  ], css_id: 'tinytable_css_lsfzpc379f1175ew1szf',}, 
+          { positions: [ { i: 1, j: 0 }, { i: 2, j: 0 }, { i: 3, j: 0 }, { i: 4, j: 0 }, { i: 5, j: 0 }, { i: 6, j: 0 }, { i: 7, j: 0 }, { i: 8, j: 0 }, { i: 9, j: 0 }, { i: 10, j: 0 }, { i: 11, j: 0 }, { i: 16, j: 0 }, { i: 13, j: 0 }, { i: 14, j: 0 }, { i: 15, j: 0 }, { i: 17, j: 0 }, { i: 18, j: 0 }, { i: 19, j: 0 },  ], css_id: 'tinytable_css_gj4p70pxj3ee3jiz2jrf',}, 
+          { positions: [ { i: 20, j: 1 },  ], css_id: 'tinytable_css_ejclslip33cqd0sgenou',}, 
+          { positions: [ { i: 20, j: 0 },  ], css_id: 'tinytable_css_5qiafxdwf4x38zm5hzwe',}, 
+          { positions: [ { i: 0, j: 1 },  ], css_id: 'tinytable_css_5b484899ynl055vmlppx',}, 
+          { positions: [ { i: 0, j: 0 },  ], css_id: 'tinytable_css_3olphz5vqrw24ddjaadj',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_gro64tbm2v06k4ojecc3.styleCell(cell.i, cell.j, group.css_id);
+                  styleCell_lxi0u1nk1waz7x1qmhw2(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
-    /* tinytable css entries after */
-    #tinytable_gro64tbm2v06k4ojecc3 td.tinytable_css_l5d6k66gy7x0ep24xwbb, #tinytable_gro64tbm2v06k4ojecc3 th.tinytable_css_l5d6k66gy7x0ep24xwbb { text-align: center }
-    #tinytable_gro64tbm2v06k4ojecc3 td.tinytable_css_2mvotbuns5taeu05d7ig, #tinytable_gro64tbm2v06k4ojecc3 th.tinytable_css_2mvotbuns5taeu05d7ig { text-align: left }
-    #tinytable_gro64tbm2v06k4ojecc3 td.tinytable_css_uhv42jdakss1715v4f4s, #tinytable_gro64tbm2v06k4ojecc3 th.tinytable_css_uhv42jdakss1715v4f4s {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.1em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-    #tinytable_gro64tbm2v06k4ojecc3 td.tinytable_css_mhz1xtff9kcvaa9077u5, #tinytable_gro64tbm2v06k4ojecc3 th.tinytable_css_mhz1xtff9kcvaa9077u5 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.1em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_gro64tbm2v06k4ojecc3 td.tinytable_css_pzfe1dgyz5dbpt5diovn, #tinytable_gro64tbm2v06k4ojecc3 th.tinytable_css_pzfe1dgyz5dbpt5diovn {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-    #tinytable_gro64tbm2v06k4ojecc3 td.tinytable_css_6k7ngst46irexveoozpb, #tinytable_gro64tbm2v06k4ojecc3 th.tinytable_css_6k7ngst46irexveoozpb {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_gro64tbm2v06k4ojecc3 td.tinytable_css_ty85znm9ti4yujaj2a3w, #tinytable_gro64tbm2v06k4ojecc3 th.tinytable_css_ty85znm9ti4yujaj2a3w {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-    #tinytable_gro64tbm2v06k4ojecc3 td.tinytable_css_yon0z85l5dfzmvlxltrp, #tinytable_gro64tbm2v06k4ojecc3 th.tinytable_css_yon0z85l5dfzmvlxltrp {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+      /* tinytable css entries after */
+      .table td.tinytable_css_o32um57nyhcqpshv6wxr, .table th.tinytable_css_o32um57nyhcqpshv6wxr { text-align: left; border-bottom: solid black 0.05em; }
+      .table td.tinytable_css_mhy055sq6s50x7obf7yz, .table th.tinytable_css_mhy055sq6s50x7obf7yz { text-align: center; border-bottom: solid black 0.05em; }
+      .table td.tinytable_css_lsfzpc379f1175ew1szf, .table th.tinytable_css_lsfzpc379f1175ew1szf { text-align: center; }
+      .table td.tinytable_css_gj4p70pxj3ee3jiz2jrf, .table th.tinytable_css_gj4p70pxj3ee3jiz2jrf { text-align: left; }
+      .table td.tinytable_css_ejclslip33cqd0sgenou, .table th.tinytable_css_ejclslip33cqd0sgenou { text-align: center; border-bottom: solid #d3d8dc 0.1em; }
+      .table td.tinytable_css_5qiafxdwf4x38zm5hzwe, .table th.tinytable_css_5qiafxdwf4x38zm5hzwe { text-align: left; border-bottom: solid #d3d8dc 0.1em; }
+      .table td.tinytable_css_5b484899ynl055vmlppx, .table th.tinytable_css_5b484899ynl055vmlppx { text-align: center; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+      .table td.tinytable_css_3olphz5vqrw24ddjaadj, .table th.tinytable_css_3olphz5vqrw24ddjaadj { text-align: left; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
     </style>
     <div class="container">
-      <table class="tinytable" id="tinytable_gro64tbm2v06k4ojecc3" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
-        
+      <table class="table table-borderless" id="tinytable_lxi0u1nk1waz7x1qmhw2" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         <thead>
+        
               <tr>
-                <th scope="col" data-row="0" data-col="1"> </th>
-                <th scope="col" data-row="0" data-col="2">(1)</th>
+                <th scope="col"> </th>
+                <th scope="col">(1)</th>
               </tr>
         </thead>
         
         <tbody>
                 <tr>
-                  <td data-row="1" data-col="1">(Intercept)</td>
-                  <td data-row="1" data-col="2">225.651</td>
+                  <td>(Intercept)</td>
+                  <td>225.651</td>
                 </tr>
                 <tr>
-                  <td data-row="2" data-col="1"></td>
-                  <td data-row="2" data-col="2">(12.472)</td>
+                  <td></td>
+                  <td>(12.472)</td>
                 </tr>
                 <tr>
-                  <td data-row="3" data-col="1">WeekendTRUE</td>
-                  <td data-row="3" data-col="2">-55.462</td>
+                  <td>WeekendTRUE</td>
+                  <td>-55.462</td>
                 </tr>
                 <tr>
-                  <td data-row="4" data-col="1"></td>
-                  <td data-row="4" data-col="2">(130.256)</td>
+                  <td></td>
+                  <td>(130.256)</td>
                 </tr>
                 <tr>
-                  <td data-row="5" data-col="1">Year</td>
-                  <td data-row="5" data-col="2">-0.065</td>
+                  <td>Year</td>
+                  <td>-0.065</td>
                 </tr>
                 <tr>
-                  <td data-row="6" data-col="1"></td>
-                  <td data-row="6" data-col="2">(0.006)</td>
+                  <td></td>
+                  <td>(0.006)</td>
                 </tr>
                 <tr>
-                  <td data-row="7" data-col="1">NumberofLocations</td>
-                  <td data-row="7" data-col="2">-0.019</td>
+                  <td>NumberofLocations</td>
+                  <td>-0.019</td>
                 </tr>
                 <tr>
-                  <td data-row="8" data-col="1"></td>
-                  <td data-row="8" data-col="2">(0.000)</td>
+                  <td></td>
+                  <td>(0.000)</td>
                 </tr>
                 <tr>
-                  <td data-row="9" data-col="1">WeekendTRUE × Year</td>
-                  <td data-row="9" data-col="2">0.028</td>
+                  <td>WeekendTRUE × Year</td>
+                  <td>0.028</td>
                 </tr>
                 <tr>
-                  <td data-row="10" data-col="1"></td>
-                  <td data-row="10" data-col="2">(0.065)</td>
+                  <td></td>
+                  <td>(0.065)</td>
                 </tr>
                 <tr>
-                  <td data-row="11" data-col="1">WeekendTRUE × NumberofLocations</td>
-                  <td data-row="11" data-col="2">-0.009</td>
+                  <td>WeekendTRUE × NumberofLocations</td>
+                  <td>-0.009</td>
                 </tr>
                 <tr>
-                  <td data-row="12" data-col="1"></td>
-                  <td data-row="12" data-col="2">(0.008)</td>
+                  <td></td>
+                  <td>(0.008)</td>
                 </tr>
                 <tr>
-                  <td data-row="13" data-col="1">Num.Obs.</td>
-                  <td data-row="13" data-col="2">27178</td>
+                  <td>Num.Obs.</td>
+                  <td>27178</td>
                 </tr>
                 <tr>
-                  <td data-row="14" data-col="1">R2</td>
-                  <td data-row="14" data-col="2">0.069</td>
+                  <td>R2</td>
+                  <td>0.069</td>
                 </tr>
                 <tr>
-                  <td data-row="15" data-col="1">R2 Adj.</td>
-                  <td data-row="15" data-col="2">0.069</td>
+                  <td>R2 Adj.</td>
+                  <td>0.069</td>
                 </tr>
                 <tr>
-                  <td data-row="16" data-col="1">AIC</td>
-                  <td data-row="16" data-col="2">174873.7</td>
+                  <td>AIC</td>
+                  <td>174873.7</td>
                 </tr>
                 <tr>
-                  <td data-row="17" data-col="1">BIC</td>
-                  <td data-row="17" data-col="2">174931.2</td>
+                  <td>BIC</td>
+                  <td>174931.2</td>
                 </tr>
                 <tr>
-                  <td data-row="18" data-col="1">Log.Lik.</td>
-                  <td data-row="18" data-col="2">-87429.866</td>
+                  <td>Log.Lik.</td>
+                  <td>-87429.866</td>
                 </tr>
                 <tr>
-                  <td data-row="19" data-col="1">F</td>
-                  <td data-row="19" data-col="2">401.830</td>
+                  <td>F</td>
+                  <td>401.830</td>
                 </tr>
                 <tr>
-                  <td data-row="20" data-col="1">RMSE</td>
-                  <td data-row="20" data-col="2">6.04</td>
+                  <td>RMSE</td>
+                  <td>6.04</td>
                 </tr>
         </tbody>
       </table>
@@ -442,7 +484,7 @@ div.csl-indent {
    FALSE     93.6     0.0368 2546   &lt;0.001 Inf  93.6   93.7
     TRUE     95.7     0.4167  230   &lt;0.001 Inf  94.9   96.5
 
-Type: response</code></pre>
+Type:  response </code></pre>
 </div>
 </div>
 <p>Under the hood, <code>avg_predictions()</code> computed the predicted value for each of the observations in the original dataset, and took the average by subgroup. The difference between the predictions in the two rows above represents the combination of two phenomena: the conditional association between <code>Weekend</code> and <code>inspection_score</code>, but also the fact that the distribution of covariates is different for restaurants inspected during weekdays or weekends. This is analogous to what <span class="citation" data-cites="Che2013">Chernozhukov, Fernández-Val, and Melly (<a href="#ref-Che2013" role="doc-biblioref">2013</a>)</span> call the “structural” and the “compositional” effects.</p>
@@ -461,7 +503,7 @@ Type: response</code></pre>
    FALSE     93.6     0.0368 2546   &lt;0.001 Inf  93.6   93.7
     TRUE     94.8     0.4977  190   &lt;0.001 Inf  93.8   95.8
 
-Type: response</code></pre>
+Type:  response </code></pre>
 </div>
 </div>
 <p>Notice that the average counterfactual predictions are slightly different from our initial estimates. This is because we have now marginalized over exactly the same distribution of covariates in the weekday and weekend counterfactual groups.</p>
@@ -476,7 +518,7 @@ Type: response</code></pre>
        Hypothesis Estimate Std. Error     z Pr(&gt;|z|)   S 2.5 % 97.5 %
  (FALSE) - (TRUE)    -1.18      0.499 -2.37    0.018 5.8 -2.16 -0.202
 
-Type: response</code></pre>
+Type:  response </code></pre>
 </div>
 </div>
 <p>Equivalently,</p>
@@ -488,7 +530,7 @@ Type: response</code></pre>
      1.18      0.499 2.36    0.018 5.8 0.202   2.16
 
 Term: Weekend
-Type: response
+Type:  response 
 Comparison: TRUE - FALSE</code></pre>
 </div>
 </div>
@@ -508,177 +550,215 @@ Comparison: TRUE - FALSE</code></pre>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>mod <span class="ot">&lt;-</span> <span class="fu">glm</span>(inspection_score <span class="sc">&lt;</span> qtile <span class="sc">~</span> Weekend <span class="sc">*</span> (Year <span class="sc">+</span> NumberofLocations), <span class="at">data =</span> dat, <span class="at">family =</span> binomial)</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">modelsummary</span>(mod)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Profiled confidence intervals may take longer time to compute.
-  Use `ci_method="wald"` for faster computation of CIs.</code></pre>
-</div>
 <div class="cell-output-display">
 <!-- preamble start -->
 
-    <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
-
     <script>
-      // Create table-specific functions using external factory
-      const tableFns_e0jz3ywk1v7p9i0i3vsv = TinyTable.createTableFunctions("tinytable_e0jz3ywk1v7p9i0i3vsv");
+
+      function styleCell_2e8tt00t4roxr9qvxgf5(i, j, css_id) {
+          var table = document.getElementById("tinytable_2e8tt00t4roxr9qvxgf5");
+          var cell = table.rows[i]?.cells[j];  // Safe navigation to avoid errors
+          if (cell) {
+              console.log(`Styling cell at (${i}, ${j}) with class ${css_id}`);
+              cell.classList.add(css_id);
+          } else {
+              console.warn(`Cell at (${i}, ${j}) not found.`);
+          }
+      }
+      function insertSpanRow(i, colspan, content) {
+        var table = document.getElementById('tinytable_2e8tt00t4roxr9qvxgf5');
+        var newRow = table.insertRow(i);
+        var newCell = newRow.insertCell(0);
+        newCell.setAttribute("colspan", colspan);
+        // newCell.innerText = content;
+        // this may be unsafe, but innerText does not interpret <br>
+        newCell.innerHTML = content;
+      }
+      function spanCell_2e8tt00t4roxr9qvxgf5(i, j, rowspan, colspan) {
+        var table = document.getElementById("tinytable_2e8tt00t4roxr9qvxgf5");
+        const targetRow = table.rows[i];
+        const targetCell = targetRow.cells[j];
+        for (let r = 0; r < rowspan; r++) {
+          // Only start deleting cells to the right for the first row (r == 0)
+          if (r === 0) {
+            // Delete cells to the right of the target cell in the first row
+            for (let c = colspan - 1; c > 0; c--) {
+              if (table.rows[i + r].cells[j + c]) {
+                table.rows[i + r].deleteCell(j + c);
+              }
+            }
+          }
+          // For rows below the first, delete starting from the target column
+          if (r > 0) {
+            for (let c = colspan - 1; c >= 0; c--) {
+              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
+                table.rows[i + r].deleteCell(j);
+              }
+            }
+          }
+        }
+        // Set rowspan and colspan of the target cell
+        targetCell.rowSpan = rowspan;
+        targetCell.colSpan = colspan;
+      }
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 }, { i: '9', j: 2 }, { i: '10', j: 2 }, { i: '11', j: 2 }, { i: '13', j: 2 }, { i: '14', j: 2 }, { i: '15', j: 2 }, { i: '16', j: 2 } ], css_id: 'tinytable_css_8x57725v4qkgc77s1h1f',}, 
-          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 }, { i: '9', j: 1 }, { i: '10', j: 1 }, { i: '11', j: 1 }, { i: '13', j: 1 }, { i: '14', j: 1 }, { i: '15', j: 1 }, { i: '16', j: 1 } ], css_id: 'tinytable_css_6imt61dd3iiggp1ypgsr',}, 
-          { positions: [ { i: '17', j: 2 } ], css_id: 'tinytable_css_mqxbi8q74pgzxzhw2bqf',}, 
-          { positions: [ { i: '17', j: 1 } ], css_id: 'tinytable_css_ynaffu6d9n9gs1xdnjuk',}, 
-          { positions: [ { i: '12', j: 2 } ], css_id: 'tinytable_css_w5ptmce9x8woiv4dkdbe',}, 
-          { positions: [ { i: '12', j: 1 } ], css_id: 'tinytable_css_dfjyeub33t9szkp74akk',}, 
-          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_xmg30rxte8lk6vlgt8rc',}, 
-          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_8tehy1booiamz84za4qk',}, 
+          { positions: [ { i: 17, j: 0 },  ], css_id: 'tinytable_css_tpx7cl96exzkbwcqkhyf',}, 
+          { positions: [ { i: 12, j: 1 },  ], css_id: 'tinytable_css_ndsqhsaq8ovd9kywuw3w',}, 
+          { positions: [ { i: 1, j: 1 }, { i: 2, j: 1 }, { i: 3, j: 1 }, { i: 4, j: 1 }, { i: 5, j: 1 }, { i: 6, j: 1 }, { i: 7, j: 1 }, { i: 8, j: 1 }, { i: 9, j: 1 }, { i: 10, j: 1 }, { i: 11, j: 1 }, { i: 16, j: 1 }, { i: 13, j: 1 }, { i: 14, j: 1 }, { i: 15, j: 1 },  ], css_id: 'tinytable_css_dmc7sa60ylujefpvmill',}, 
+          { positions: [ { i: 1, j: 0 }, { i: 2, j: 0 }, { i: 3, j: 0 }, { i: 4, j: 0 }, { i: 5, j: 0 }, { i: 6, j: 0 }, { i: 7, j: 0 }, { i: 8, j: 0 }, { i: 9, j: 0 }, { i: 10, j: 0 }, { i: 11, j: 0 }, { i: 16, j: 0 }, { i: 13, j: 0 }, { i: 14, j: 0 }, { i: 15, j: 0 },  ], css_id: 'tinytable_css_802d4oio28sjlkenddko',}, 
+          { positions: [ { i: 0, j: 0 },  ], css_id: 'tinytable_css_7psb39pwfg3tpusvapcb',}, 
+          { positions: [ { i: 0, j: 1 },  ], css_id: 'tinytable_css_4f1ehv115yg0k5xqpw63',}, 
+          { positions: [ { i: 12, j: 0 },  ], css_id: 'tinytable_css_2lpi28rdte2p8jovr8ui',}, 
+          { positions: [ { i: 17, j: 1 },  ], css_id: 'tinytable_css_0lsamb4sebianp6nlhc0',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_e0jz3ywk1v7p9i0i3vsv.styleCell(cell.i, cell.j, group.css_id);
+                  styleCell_2e8tt00t4roxr9qvxgf5(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
-    /* tinytable css entries after */
-    #tinytable_e0jz3ywk1v7p9i0i3vsv td.tinytable_css_8x57725v4qkgc77s1h1f, #tinytable_e0jz3ywk1v7p9i0i3vsv th.tinytable_css_8x57725v4qkgc77s1h1f { text-align: center }
-    #tinytable_e0jz3ywk1v7p9i0i3vsv td.tinytable_css_6imt61dd3iiggp1ypgsr, #tinytable_e0jz3ywk1v7p9i0i3vsv th.tinytable_css_6imt61dd3iiggp1ypgsr { text-align: left }
-    #tinytable_e0jz3ywk1v7p9i0i3vsv td.tinytable_css_mqxbi8q74pgzxzhw2bqf, #tinytable_e0jz3ywk1v7p9i0i3vsv th.tinytable_css_mqxbi8q74pgzxzhw2bqf {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.1em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-    #tinytable_e0jz3ywk1v7p9i0i3vsv td.tinytable_css_ynaffu6d9n9gs1xdnjuk, #tinytable_e0jz3ywk1v7p9i0i3vsv th.tinytable_css_ynaffu6d9n9gs1xdnjuk {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.1em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_e0jz3ywk1v7p9i0i3vsv td.tinytable_css_w5ptmce9x8woiv4dkdbe, #tinytable_e0jz3ywk1v7p9i0i3vsv th.tinytable_css_w5ptmce9x8woiv4dkdbe {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-    #tinytable_e0jz3ywk1v7p9i0i3vsv td.tinytable_css_dfjyeub33t9szkp74akk, #tinytable_e0jz3ywk1v7p9i0i3vsv th.tinytable_css_dfjyeub33t9szkp74akk {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_e0jz3ywk1v7p9i0i3vsv td.tinytable_css_xmg30rxte8lk6vlgt8rc, #tinytable_e0jz3ywk1v7p9i0i3vsv th.tinytable_css_xmg30rxte8lk6vlgt8rc {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-    #tinytable_e0jz3ywk1v7p9i0i3vsv td.tinytable_css_8tehy1booiamz84za4qk, #tinytable_e0jz3ywk1v7p9i0i3vsv th.tinytable_css_8tehy1booiamz84za4qk {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+      /* tinytable css entries after */
+      .table td.tinytable_css_tpx7cl96exzkbwcqkhyf, .table th.tinytable_css_tpx7cl96exzkbwcqkhyf { text-align: left; border-bottom: solid #d3d8dc 0.1em; }
+      .table td.tinytable_css_ndsqhsaq8ovd9kywuw3w, .table th.tinytable_css_ndsqhsaq8ovd9kywuw3w { text-align: center; border-bottom: solid black 0.05em; }
+      .table td.tinytable_css_dmc7sa60ylujefpvmill, .table th.tinytable_css_dmc7sa60ylujefpvmill { text-align: center; }
+      .table td.tinytable_css_802d4oio28sjlkenddko, .table th.tinytable_css_802d4oio28sjlkenddko { text-align: left; }
+      .table td.tinytable_css_7psb39pwfg3tpusvapcb, .table th.tinytable_css_7psb39pwfg3tpusvapcb { text-align: left; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+      .table td.tinytable_css_4f1ehv115yg0k5xqpw63, .table th.tinytable_css_4f1ehv115yg0k5xqpw63 { text-align: center; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+      .table td.tinytable_css_2lpi28rdte2p8jovr8ui, .table th.tinytable_css_2lpi28rdte2p8jovr8ui { text-align: left; border-bottom: solid black 0.05em; }
+      .table td.tinytable_css_0lsamb4sebianp6nlhc0, .table th.tinytable_css_0lsamb4sebianp6nlhc0 { text-align: center; border-bottom: solid #d3d8dc 0.1em; }
     </style>
     <div class="container">
-      <table class="tinytable" id="tinytable_e0jz3ywk1v7p9i0i3vsv" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
-        
+      <table class="table table-borderless" id="tinytable_2e8tt00t4roxr9qvxgf5" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         <thead>
+        
               <tr>
-                <th scope="col" data-row="0" data-col="1"> </th>
-                <th scope="col" data-row="0" data-col="2">(1)</th>
+                <th scope="col"> </th>
+                <th scope="col">(1)</th>
               </tr>
         </thead>
         
         <tbody>
                 <tr>
-                  <td data-row="1" data-col="1">(Intercept)</td>
-                  <td data-row="1" data-col="2">-35.138</td>
+                  <td>(Intercept)</td>
+                  <td>-35.138</td>
                 </tr>
                 <tr>
-                  <td data-row="2" data-col="1"></td>
-                  <td data-row="2" data-col="2">(4.806)</td>
+                  <td></td>
+                  <td>(4.806)</td>
                 </tr>
                 <tr>
-                  <td data-row="3" data-col="1">WeekendTRUE</td>
-                  <td data-row="3" data-col="2">-41.335</td>
+                  <td>WeekendTRUE</td>
+                  <td>-41.335</td>
                 </tr>
                 <tr>
-                  <td data-row="4" data-col="1"></td>
-                  <td data-row="4" data-col="2">(72.576)</td>
+                  <td></td>
+                  <td>(72.576)</td>
                 </tr>
                 <tr>
-                  <td data-row="5" data-col="1">Year</td>
-                  <td data-row="5" data-col="2">0.017</td>
+                  <td>Year</td>
+                  <td>0.017</td>
                 </tr>
                 <tr>
-                  <td data-row="6" data-col="1"></td>
-                  <td data-row="6" data-col="2">(0.002)</td>
+                  <td></td>
+                  <td>(0.002)</td>
                 </tr>
                 <tr>
-                  <td data-row="7" data-col="1">NumberofLocations</td>
-                  <td data-row="7" data-col="2">0.006</td>
+                  <td>NumberofLocations</td>
+                  <td>0.006</td>
                 </tr>
                 <tr>
-                  <td data-row="8" data-col="1"></td>
-                  <td data-row="8" data-col="2">(0.000)</td>
+                  <td></td>
+                  <td>(0.000)</td>
                 </tr>
                 <tr>
-                  <td data-row="9" data-col="1">WeekendTRUE × Year</td>
-                  <td data-row="9" data-col="2">0.020</td>
+                  <td>WeekendTRUE × Year</td>
+                  <td>0.020</td>
                 </tr>
                 <tr>
-                  <td data-row="10" data-col="1"></td>
-                  <td data-row="10" data-col="2">(0.036)</td>
+                  <td></td>
+                  <td>(0.036)</td>
                 </tr>
                 <tr>
-                  <td data-row="11" data-col="1">WeekendTRUE × NumberofLocations</td>
-                  <td data-row="11" data-col="2">0.017</td>
+                  <td>WeekendTRUE × NumberofLocations</td>
+                  <td>0.017</td>
                 </tr>
                 <tr>
-                  <td data-row="12" data-col="1"></td>
-                  <td data-row="12" data-col="2">(0.007)</td>
+                  <td></td>
+                  <td>(0.007)</td>
                 </tr>
                 <tr>
-                  <td data-row="13" data-col="1">Num.Obs.</td>
-                  <td data-row="13" data-col="2">27178</td>
+                  <td>Num.Obs.</td>
+                  <td>27178</td>
                 </tr>
                 <tr>
-                  <td data-row="14" data-col="1">AIC</td>
-                  <td data-row="14" data-col="2">30590.4</td>
+                  <td>AIC</td>
+                  <td>30590.4</td>
                 </tr>
                 <tr>
-                  <td data-row="15" data-col="1">BIC</td>
-                  <td data-row="15" data-col="2">30639.7</td>
+                  <td>BIC</td>
+                  <td>30639.7</td>
                 </tr>
                 <tr>
-                  <td data-row="16" data-col="1">F</td>
-                  <td data-row="16" data-col="2">174.844</td>
+                  <td>F</td>
+                  <td>174.844</td>
                 </tr>
                 <tr>
-                  <td data-row="17" data-col="1">RMSE</td>
-                  <td data-row="17" data-col="2">0.43</td>
+                  <td>RMSE</td>
+                  <td>0.43</td>
                 </tr>
         </tbody>
       </table>
     </div>
 <!-- hack to avoid NA insertion in last line -->
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">predictions</span>(mod)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">predictions</span>(mod)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
- Estimate Pr(&gt;|z|)     S 2.5 % 97.5 %
-    0.231   &lt;0.001   Inf 0.223  0.239
-    0.286   &lt;0.001   Inf 0.279  0.293
-    0.305   &lt;0.001   Inf 0.297  0.314
-    0.269   &lt;0.001   Inf 0.260  0.278
-    0.278   &lt;0.001   Inf 0.270  0.286
---- 27168 rows omitted. See ?print.marginaleffects ---
+ Estimate Pr(&gt;|z|)   S 2.5 % 97.5 %
+    0.231   &lt;0.001 Inf 0.223  0.239
+    0.286   &lt;0.001 Inf 0.279  0.293
+    0.305   &lt;0.001 Inf 0.297  0.314
+    0.269   &lt;0.001 Inf 0.260  0.278
+    0.278   &lt;0.001 Inf 0.270  0.286
+--- 27168 rows omitted. See ?print.marginaleffects --- 
     0.374   &lt;0.001 272.5 0.362  0.386
     0.374   &lt;0.001 272.5 0.362  0.386
     0.374   &lt;0.001 272.5 0.362  0.386
     0.374   &lt;0.001 272.5 0.362  0.386
     0.374   &lt;0.001 272.5 0.362  0.386
-Type: invlink(link)</code></pre>
+Type:  invlink(link) </code></pre>
 </div>
 </div>
 <p>And we can estimate the average probability that inspection scores fall below 91:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">avg_predictions</span>(mod, <span class="at">by =</span> <span class="st">"Weekend"</span>, <span class="at">type =</span> <span class="st">"response"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">avg_predictions</span>(mod, <span class="at">by =</span> <span class="st">"Weekend"</span>, <span class="at">type =</span> <span class="st">"response"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
  Weekend Estimate Std. Error      z Pr(&gt;|z|)    S  2.5 % 97.5 %
    FALSE    0.273    0.00265 103.10   &lt;0.001  Inf 0.2677  0.278
     TRUE    0.138    0.02208   6.25   &lt;0.001 31.2 0.0948  0.181
 
-Type: response</code></pre>
+Type:  response </code></pre>
 </div>
 </div>
 <p>The average effect of <code>Weekend</code> on the probability that <code>inspection_score</code> falls below its 30th percentile value is:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">avg_comparisons</span>(mod, <span class="at">variables =</span> <span class="st">"Weekend"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">avg_comparisons</span>(mod, <span class="at">variables =</span> <span class="st">"Weekend"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
  Estimate Std. Error      z Pr(&gt;|z|)   S  2.5 % 97.5 %
   -0.0319     0.0412 -0.773    0.439 1.2 -0.113 0.0489
 
 Term: Weekend
-Type: response
+Type:  response 
 Comparison: TRUE - FALSE</code></pre>
 </div>
 </div>
@@ -690,47 +770,47 @@ Comparison: TRUE - FALSE</code></pre>
 <p>What makes distribution regression especially attractive is that since we can apply it by repeated application of simple regression models, it is easy to customize for specific quantities of interest or identification assumptions.</p>
 <p>For example, we could define 4 distinct quantities of interest using <code>marginaleffects</code> function:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Average predictions for Weekend=TRUE and Weekend=FALSE</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Covariates held at their subgroup-specific observed values</span></span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>FUN_pred_observed <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">avg_predictions</span>(x, <span class="at">by =</span> <span class="st">"Weekend"</span>)</span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Average predictions for Weekend=TRUE and Weekend=FALSE</span></span>
-<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Covariates held at counterfactual values, identical in both subgroups</span></span>
-<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>FUN_pred_counterfactual <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">avg_predictions</span>(x, <span class="at">variables =</span> <span class="st">"Weekend"</span>, <span class="at">by =</span> <span class="st">"Weekend"</span>)</span>
-<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Average predictions for Weekend=TRUE and Weekend=FALSE</span></span>
-<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Covariates held at Year=2010 and NumberofLocations=30</span></span>
-<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>FUN_pred_fixed <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">avg_predictions</span>(x,</span>
-<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">by =</span> <span class="st">"Weekend"</span>,</span>
-<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">newdata =</span> <span class="fu">datagrid</span>(<span class="at">Weekend =</span> <span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">FALSE</span>), <span class="at">NumberofLocations =</span> <span class="dv">30</span>, <span class="at">Year =</span> <span class="dv">2010</span>))</span>
-<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Average contrast between Weekend=TRUE and Weekend=FALSE</span></span>
-<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a>FUN_comp <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">avg_comparisons</span>(x, <span class="at">variables =</span> <span class="st">"Weekend"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Average predictions for Weekend=TRUE and Weekend=FALSE</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Covariates held at their subgroup-specific observed values</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>FUN_pred_observed <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">avg_predictions</span>(x, <span class="at">by =</span> <span class="st">"Weekend"</span>)</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Average predictions for Weekend=TRUE and Weekend=FALSE</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Covariates held at counterfactual values, identical in both subgroups</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>FUN_pred_counterfactual <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">avg_predictions</span>(x, <span class="at">variables =</span> <span class="st">"Weekend"</span>, <span class="at">by =</span> <span class="st">"Weekend"</span>)</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Average predictions for Weekend=TRUE and Weekend=FALSE</span></span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Covariates held at Year=2010 and NumberofLocations=30</span></span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>FUN_pred_fixed <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">avg_predictions</span>(x,</span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">by =</span> <span class="st">"Weekend"</span>,</span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">newdata =</span> <span class="fu">datagrid</span>(<span class="at">Weekend =</span> <span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">FALSE</span>), <span class="at">NumberofLocations =</span> <span class="dv">30</span>, <span class="at">Year =</span> <span class="dv">2010</span>))</span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Average contrast between Weekend=TRUE and Weekend=FALSE</span></span>
+<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a>FUN_comp <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">avg_comparisons</span>(x, <span class="at">variables =</span> <span class="st">"Weekend"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Now we can apply these functions to a series of regression models with quantiles of <code>inspection_score</code> and plot the results:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>distreg <span class="ot">&lt;-</span> <span class="cf">function</span>(FUN) {</span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  out <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (qtile <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">9</span> <span class="sc">/</span> <span class="dv">10</span>) {</span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    <span class="co"># find quantile value</span></span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>    threshold <span class="ot">&lt;-</span> <span class="fu">quantile</span>(dat<span class="sc">$</span>inspection_score, <span class="at">prob =</span> qtile, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>    <span class="co"># model with binary dependent variable</span></span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>    f <span class="ot">&lt;-</span> inspection_score <span class="sc">&lt;</span> threshold <span class="sc">~</span> Weekend <span class="sc">*</span> (Year <span class="sc">+</span> NumberofLocations)</span>
-<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>    model <span class="ot">&lt;-</span> <span class="fu">glm</span>(f, <span class="at">data =</span> dat, <span class="at">family =</span> binomial)</span>
-<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>    <span class="co"># quantity of interest</span></span>
-<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>    tmp <span class="ot">&lt;-</span> <span class="fu">FUN</span>(model) </span>
-<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>    <span class="co"># save quantile for plotting</span></span>
-<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>    tmp<span class="sc">$</span>quantiles <span class="ot">&lt;-</span> qtile</span>
-<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>    out <span class="ot">&lt;-</span> <span class="fu">rbind</span>(out, tmp)</span>
-<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="st">"Weekend"</span> <span class="sc">%in%</span> <span class="fu">colnames</span>(out)) out[[<span class="st">"Weekend"</span>]] <span class="ot">&lt;-</span> <span class="st">"Difference"</span></span>
-<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(out, <span class="fu">aes</span>(<span class="at">x =</span> quantiles, <span class="at">y =</span> estimate, <span class="at">ymin =</span> conf.low, <span class="at">ymax =</span> conf.high, <span class="at">fill =</span> Weekend)) <span class="sc">+</span></span>
-<span id="cb24-17"><a href="#cb24-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_ribbon</span>(<span class="at">alpha =</span> .<span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_line</span>()</span>
-<span id="cb24-19"><a href="#cb24-19" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>distreg <span class="ot">&lt;-</span> <span class="cf">function</span>(FUN) {</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  out <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (qtile <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">9</span> <span class="sc">/</span> <span class="dv">10</span>) {</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    <span class="co"># find quantile value</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>    threshold <span class="ot">&lt;-</span> <span class="fu">quantile</span>(dat<span class="sc">$</span>inspection_score, <span class="at">prob =</span> qtile, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>    <span class="co"># model with binary dependent variable</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>    f <span class="ot">&lt;-</span> inspection_score <span class="sc">&lt;</span> threshold <span class="sc">~</span> Weekend <span class="sc">*</span> (Year <span class="sc">+</span> NumberofLocations)</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>    model <span class="ot">&lt;-</span> <span class="fu">glm</span>(f, <span class="at">data =</span> dat, <span class="at">family =</span> binomial)</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>    <span class="co"># quantity of interest</span></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>    tmp <span class="ot">&lt;-</span> <span class="fu">FUN</span>(model) </span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>    <span class="co"># save quantile for plotting</span></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>    tmp<span class="sc">$</span>quantiles <span class="ot">&lt;-</span> qtile</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>    out <span class="ot">&lt;-</span> <span class="fu">rbind</span>(out, tmp)</span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="st">"Weekend"</span> <span class="sc">%in%</span> <span class="fu">colnames</span>(out)) out[[<span class="st">"Weekend"</span>]] <span class="ot">&lt;-</span> <span class="st">"Difference"</span></span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(out, <span class="fu">aes</span>(<span class="at">x =</span> quantiles, <span class="at">y =</span> estimate, <span class="at">ymin =</span> conf.low, <span class="at">ymax =</span> conf.high, <span class="at">fill =</span> Weekend)) <span class="sc">+</span></span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_ribbon</span>(<span class="at">alpha =</span> .<span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_line</span>()</span>
+<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">distreg</span>(FUN_pred_observed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">distreg</span>(FUN_pred_observed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -742,7 +822,7 @@ Comparison: TRUE - FALSE</code></pre>
 <p>The curves above can be interpreted as CDFs. They suggest that when we hold covariates at subgroup-specific observed values, the probability of obtaining higher scores are greater on a weekend than on a weekday. This observation holds at all nearly all quantiles of the outcome variable, except at the very top of the evaluation scale, where the day of inspection does not appear to make a difference.</p>
 <p>Note that the CDFs do vary quite a bit depending on the quantity of interest:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">distreg</span>(FUN_pred_counterfactual)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">distreg</span>(FUN_pred_counterfactual)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -750,7 +830,7 @@ Comparison: TRUE - FALSE</code></pre>
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">distreg</span>(FUN_pred_fixed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">distreg</span>(FUN_pred_fixed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -758,7 +838,7 @@ Comparison: TRUE - FALSE</code></pre>
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">distreg</span>(FUN_comp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">distreg</span>(FUN_comp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">

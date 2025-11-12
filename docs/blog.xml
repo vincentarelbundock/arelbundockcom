@@ -873,9 +873,9 @@ font-style: inherit;">3</span>)]</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>      V1    V2    V3     V4
    &lt;int&gt; &lt;int&gt; &lt;num&gt; &lt;char&gt;
-1:     1     3   1.5      C
-2:     2     4   0.5      A
-3:     2     6   1.5      C</code></pre>
+1:     2     6   1.5      C
+2:     2     8   1.0      B
+3:     2     4   0.5      A</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1">DT[<span class="fu" style="color: #4758AB;
 background-color: null;
@@ -887,10 +887,10 @@ font-style: inherit;">2</span>)]</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>      V1    V2    V3     V4
    &lt;int&gt; &lt;int&gt; &lt;num&gt; &lt;char&gt;
-1:     1     1   0.5      A
-2:     2     4   0.5      A
-3:     2     8   1.0      B
-4:     2     2   1.0      B</code></pre>
+1:     2     6   1.5      C
+2:     2     8   1.0      B
+3:     1     7   0.5      A
+4:     1     5   1.0      B</code></pre>
 </div>
 </div>
 </div>
@@ -906,8 +906,8 @@ font-style: inherit;">3</span>), ]</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  V1 V2  V3 V4
 3  1  3 1.5  C
-6  2  6 1.5  C
-9  1  9 1.5  C</code></pre>
+5  1  5 1.0  B
+4  2  4 0.5  A</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1">DF[<span class="fu" style="color: #4758AB;
 background-color: null;
@@ -922,10 +922,10 @@ background-color: null;
 font-style: inherit;">2</span>), ]</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  V1 V2  V3 V4
-9  1  9 1.5  C
 2  2  2 1.0  B
-6  2  6 1.5  C
-1  1  1 0.5  A</code></pre>
+9  1  9 1.5  C
+1  1  1 0.5  A
+3  1  3 1.5  C</code></pre>
 </div>
 </div>
 </div>
@@ -944,9 +944,9 @@ font-style: inherit;">3</span>)</span></code></pre></div></div>
 <pre><code># A tibble: 3 × 4
      V1    V2    V3 V4   
   &lt;int&gt; &lt;int&gt; &lt;dbl&gt; &lt;chr&gt;
-1     2     2   1   B    
-2     2     8   1   B    
-3     2     6   1.5 C    </code></pre>
+1     1     5   1   B    
+2     1     7   0.5 A    
+3     1     3   1.5 C    </code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1">TB <span class="sc" style="color: #5E5E5E;
 background-color: null;
@@ -961,10 +961,10 @@ font-style: inherit;">0.5</span>)</span></code></pre></div></div>
 <pre><code># A tibble: 4 × 4
      V1    V2    V3 V4   
   &lt;int&gt; &lt;int&gt; &lt;dbl&gt; &lt;chr&gt;
-1     1     5   1   B    
+1     1     1   0.5 A    
 2     1     9   1.5 C    
-3     1     3   1.5 C    
-4     1     1   0.5 A    </code></pre>
+3     2     6   1.5 C    
+4     1     3   1.5 C    </code></pre>
 </div>
 </div>
 </div>
@@ -6241,12 +6241,12 @@ font-style: inherit;">~</span> c)</span></code></pre></div></div>
 </div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Key: &lt;a, b&gt;
-       a     b         x           y
-   &lt;int&gt; &lt;int&gt;     &lt;num&gt;       &lt;num&gt;
-1:     1     1 -0.465584 -0.58495029
-2:     1     2  1.965241  1.15158879
-3:     2     1  1.428648 -0.06665618
-4:     2     2  1.591498  0.16620115</code></pre>
+       a     b           x          y
+   &lt;int&gt; &lt;int&gt;       &lt;num&gt;      &lt;num&gt;
+1:     1     1  2.68902220  0.5831947
+2:     1     2 -2.63981033 -0.9560305
+3:     2     1 -0.03325292  0.8866986
+4:     2     2 -0.45678554 -1.1640416</code></pre>
 </div>
 </div>
 </div>
@@ -6317,11 +6317,11 @@ font-style: inherit;">direction =</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"wide"</span>)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  a b         d.x        d.y
-1 1 1  0.21661670 -0.9345258
-2 2 1 -0.51075009 -0.4114399
-3 1 2  0.01822638 -0.8433040
-4 2 2 -2.04147351  1.1126330</code></pre>
+<pre><code>  a b        d.x         d.y
+1 1 1 -0.3285512 -2.21124190
+2 2 1 -0.1594908  0.79596831
+3 1 2  1.7166315 -0.02878383
+4 2 2 -1.0624083  0.16262237</code></pre>
 </div>
 </div>
 </div>
@@ -6397,12 +6397,12 @@ background-color: null;
 font-style: inherit;">"d"</span>)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 4
-      a     b      x      y
-  &lt;int&gt; &lt;int&gt;  &lt;dbl&gt;  &lt;dbl&gt;
-1     1     1 -0.141 -1.14 
-2     1     2  0.290  0.551
-3     2     1 -0.249 -0.806
-4     2     2  0.653 -0.788</code></pre>
+      a     b      x       y
+  &lt;int&gt; &lt;int&gt;  &lt;dbl&gt;   &lt;dbl&gt;
+1     1     1  1.07   0.638 
+2     1     2 -0.160 -0.456 
+3     2     1  0.423  2.33  
+4     2     2 -2.08   0.0602</code></pre>
 </div>
 </div>
 </div>
@@ -7948,10 +7948,10 @@ font-style: inherit;">head</span>(d, <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">3</span>)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>   ID           e D b0           Y
-1 001  0.99698328 1  0  1.19698328
-2 002 -0.06093995 0  0 -0.06093995
-3 003  0.07320274 1  0  0.27320274</code></pre>
+<pre><code>   ID          e D b0          Y
+1 001  0.9583184 1  0  1.1583184
+2 002  0.2680605 1  0  0.4680605
+3 003 -0.8123032 1  0 -0.6123032</code></pre>
 </div>
 </div>
 <p>Three different rows from another simulation:</p>
@@ -7967,10 +7967,10 @@ font-style: inherit;">head</span>(d, <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">3</span>)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>   ID           e D b0           Y
-1 001 -1.04570865 1  0 -0.84570865
-2 002  0.04444295 0  0  0.04444295
-3 003 -0.23273645 1  0 -0.03273645</code></pre>
+<pre><code>   ID          e D b0          Y
+1 001 -0.1160185 0  0 -0.1160185
+2 002  1.9442361 0  0  1.9442361
+3 003 -0.7943887 0  0 -0.7943887</code></pre>
 </div>
 </div>
 <p>Now, we define a <code>fit()</code> function:</p>
@@ -8048,8 +8048,8 @@ font-style: inherit;"># estimate</span></span>
 background-color: null;
 font-style: inherit;">fit</span>(d)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  term   estimate
-D  OLS 0.05900632</code></pre>
+<pre><code>  term  estimate
+D  OLS 0.2589628</code></pre>
 </div>
 </div>
 <p>Instead of extracting the estimates from the <code>lm()</code> model manually, we can use the <code>avg_comparisons()</code> function from the <code>marginaleffects</code> package. In this simple model, the estimate produced by <code>avg_comparisons()</code> will identical to the coefficient estimated by OLS. In more complex models, with interactions or non-linear components, <code>avg_comparisons()</code> will be a convenient way to estimate the average treatment effect (ATE), and to return results in the “tidy” format required by <code>DeclareDesign</code>.</p>
@@ -8087,8 +8087,8 @@ font-style: inherit;">return</span>(out)</span>
 background-color: null;
 font-style: inherit;">fit</span>(d)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  term contrast   estimate std.error statistic   p.value  s.value   conf.low conf.high
-1    D    1 - 0 0.05900632 0.1830434 0.3223625 0.7471781 0.420476 -0.2997521 0.4177647</code></pre>
+<pre><code>  term contrast  estimate std.error statistic   p.value  s.value   conf.low conf.high predicted_lo predicted_hi   predicted
+1    D    1 - 0 0.2589628 0.1923981  1.345974 0.1783111 2.487532 -0.1181306 0.6360561  -0.07656265    0.1824001 -0.07656265</code></pre>
 </div>
 </div>
 <p>Now, we use <code>DeclareDesign</code> to create an <code>R</code> object that represents a complete “research design”. This object is created by “adding” or “chaining” together calls to different <code>DeclareDesign</code> functions, using the <code>+</code> operator. In particular, we will call three functions:</p>
@@ -8226,10 +8226,10 @@ background-color: null;
 font-style: inherit;">diagnose_design</span>(design)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
-Research design diagnosis based on 500 simulations. Diagnosis completed in 4 secs.
+Research design diagnosis based on 500 simulations. Diagnosis completed in 10 secs.
 
  Design Inquiry Term Mean Estimand Mean Estimate Bias SD Estimate RMSE Power Coverage N Sims
- design     ATE    D          0.20          0.22 0.02        0.20 0.20  0.20     0.95    500</code></pre>
+ design     ATE    D          0.20          0.20 0.00        0.21 0.21  0.18     0.95    500</code></pre>
 </div>
 </div>
 <p>These simulation results suggest that our estimation strategy yields unbiased estimates. Unfortunately, the statistical power of our research design is <em>very</em> low.</p>
@@ -8269,13 +8269,13 @@ background-color: null;
 font-style: inherit;">diagnose_design</span>(design_list)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
-Research design diagnosis based on 500 simulations. Diagnosis completed in 7 secs.
+Research design diagnosis based on 500 simulations. Diagnosis completed in 9 secs.
 
    Design sample_size treatment_effect Inquiry Term Mean Estimand Mean Estimate  Bias SD Estimate RMSE Power Coverage N Sims
- design_1         100              0.2     ATE    D          0.20          0.19 -0.01        0.20 0.20  0.14     0.94    500
- design_2         500              0.2     ATE    D          0.20          0.21  0.01        0.09 0.09  0.63     0.93    500
- design_3         100              0.5     ATE    D          0.50          0.50  0.00        0.20 0.20  0.70     0.95    500
- design_4         500              0.5     ATE    D          0.50          0.50 -0.00        0.09 0.09  1.00     0.95    500</code></pre>
+ design_1         100              0.2     ATE    D          0.20          0.21  0.01        0.20 0.20  0.19     0.94    500
+ design_2         500              0.2     ATE    D          0.20          0.20  0.00        0.09 0.09  0.63     0.95    500
+ design_3         100              0.5     ATE    D          0.50          0.51  0.01        0.20 0.20  0.72     0.97    500
+ design_4         500              0.5     ATE    D          0.50          0.50 -0.00        0.09 0.09  1.00     0.96    500</code></pre>
 </div>
 </div>
 <p>Clearly, designs with larger effect and/or sample sizes are better powered.</p>
@@ -8507,9 +8507,9 @@ font-style: inherit;">|&gt;</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">fit</span>()</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>        term contrast    estimate std.error  statistic    p.value   s.value    conf.low conf.high
-1   Adjusted    1 - 0  0.43473779 0.2072133  2.0980208 0.03590331 4.7997394  0.02860721 0.8408684
-2 Unadjusted    1 - 0 -0.08887159 0.3912062 -0.2271733 0.82028901 0.2857958 -0.85562160 0.6778784</code></pre>
+<pre><code>        term contrast  estimate std.error statistic   p.value  s.value    conf.low conf.high predicted_lo predicted_hi predicted
+1   Adjusted    1 - 0 0.4346008 0.1838637  2.363711 0.0180929 5.788432  0.07423451 0.7949671    3.3696956     3.948897  3.948897
+2 Unadjusted    1 - 0 0.5419386 0.4276202  1.267336 0.2050351 2.286057 -0.29618164 1.3800588    0.7817586     1.323697  1.323697</code></pre>
 </div>
 </div>
 <p>And we can diagnose the research design as before:</p>
@@ -8540,11 +8540,11 @@ background-color: null;
 font-style: inherit;">diagnose_design</span>(design)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
-Research design diagnosis based on 500 simulations. Diagnosis completed in 5 secs.
+Research design diagnosis based on 500 simulations. Diagnosis completed in 4 secs.
 
  Design Inquiry       Term Mean Estimand Mean Estimate  Bias SD Estimate RMSE Power Coverage N Sims
- design     ATE   Adjusted          0.20          0.19 -0.01        0.20 0.20  0.16     0.95    500
- design     ATE Unadjusted          0.20          0.18 -0.02        0.41 0.41  0.08     0.94    500</code></pre>
+ design     ATE   Adjusted          0.20          0.19 -0.01        0.22 0.22  0.15     0.94    500
+ design     ATE Unadjusted          0.20          0.16 -0.04        0.43 0.43  0.09     0.94    500</code></pre>
 </div>
 </div>
 </section>
@@ -9268,7 +9268,7 @@ font-style: inherit;">avg_comparisons</span>(m1)</span></code></pre></div></div>
  -0.00212    0.00125 -1.69   0.0902 3.5 -0.00458 0.000333
 
 Term: Age
-Type: response
+Type:  response 
 Comparison: +1</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><span class="fu" style="color: #4758AB;
@@ -9280,7 +9280,7 @@ font-style: inherit;">avg_comparisons</span>(m2)</span></code></pre></div></div>
  -0.00169    0.00185 -0.914     0.36 1.5 -0.00532 0.00194
 
 Term: Age
-Type: response
+Type:  response 
 Comparison: +1</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><span class="fu" style="color: #4758AB;
@@ -9292,7 +9292,7 @@ font-style: inherit;">avg_comparisons</span>(m3)</span></code></pre></div></div>
  -0.000438    0.00187 -0.234    0.815 0.3 -0.00411 0.00324
 
 Term: Age
-Type: response
+Type:  response 
 Comparison: +1</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><span class="fu" style="color: #4758AB;
@@ -9304,7 +9304,7 @@ font-style: inherit;">avg_comparisons</span>(m4)</span></code></pre></div></div>
  -0.00322     0.0014 -2.3   0.0215 5.5 -0.00596 -0.000474
 
 Term: Age
-Type: response
+Type:  response 
 Comparison: +1</code></pre>
 </div>
 </div>
@@ -9677,8 +9677,8 @@ font-style: inherit;">~</span> X)</span>
 background-color: null;
 font-style: inherit;">coef</span>(mod)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>(Intercept)           X 
-0.002645653 1.698860415 </code></pre>
+<pre><code> (Intercept)            X 
+0.0003841575 1.7056832651 </code></pre>
 </div>
 </div>
 </section>
@@ -9727,7 +9727,7 @@ background-color: null;
 font-style: inherit;">coef</span>(mod)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> (Intercept)            X 
--0.005582844  1.495980588 </code></pre>
+-0.003920851  1.497183730 </code></pre>
 </div>
 </div>
 </section>
@@ -9783,8 +9783,8 @@ font-style: inherit;">~</span> X)</span>
 background-color: null;
 font-style: inherit;">coef</span>(mod)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>(Intercept)           X 
-0.006383363 1.696201329 </code></pre>
+<pre><code> (Intercept)            X 
+6.965923e-05 1.698331e+00 </code></pre>
 </div>
 </div>
 <p>The model with the control variable produces a biased estimate of the causal effect of <img src="https://latex.codecogs.com/png.latex?X"> on <img src="https://latex.codecogs.com/png.latex?Y">, which is about 0.45:</p>
@@ -9803,7 +9803,7 @@ background-color: null;
 font-style: inherit;">coef</span>(mod)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(Intercept)           X           Z 
-0.001874629 0.447969444 0.488376094 </code></pre>
+0.001220143 0.449989450 0.487882145 </code></pre>
 </div>
 </div>
 </section>
@@ -9865,7 +9865,7 @@ background-color: null;
 font-style: inherit;">coef</span>(mod)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> (Intercept)            X           Z2 
--0.005974197  0.502601146  0.995273339 </code></pre>
+-0.007493872  0.495299482  1.009134033 </code></pre>
 </div>
 </div>
 </section>
@@ -10025,14 +10025,14 @@ font-style: inherit;">+</span> Z3)</span></code></pre></div></div>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Constant</td>
+<td style="text-align: left;">-0.0</td>
 <td style="text-align: left;">0.0</td>
 <td style="text-align: left;">0.0</td>
-<td style="text-align: left;">0.0</td>
-<td style="text-align: left;">0.0</td>
-<td style="text-align: left;">0.0</td>
-<td style="text-align: left;">0.0</td>
-<td style="text-align: left;">0.0</td>
-<td style="text-align: left;">0.0</td>
+<td style="text-align: left;">-0.0</td>
+<td style="text-align: left;">-0.0</td>
+<td style="text-align: left;">-0.0</td>
+<td style="text-align: left;">-0.0</td>
+<td style="text-align: left;">-0.0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><img src="https://latex.codecogs.com/png.latex?X"></td>
@@ -10040,7 +10040,7 @@ font-style: inherit;">+</span> Z3)</span></code></pre></div></div>
 <td style="text-align: left;">1.5</td>
 <td style="text-align: left;">0.5</td>
 <td style="text-align: left;">-0.2</td>
-<td style="text-align: left;">-0.0</td>
+<td style="text-align: left;">0.0</td>
 <td style="text-align: left;">-0.2</td>
 <td style="text-align: left;">0.2</td>
 <td style="text-align: left;">-0.0</td>
@@ -10302,62 +10302,142 @@ font-style: inherit;">:</span> contrast <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">~</span> model)</span></code></pre></div></div>
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<colgroup>
-<col style="width: 26%">
-<col style="width: 30%">
-<col style="width: 29%">
-</colgroup>
-<thead>
-<tr class="header">
-<th></th>
-<th>Prior</th>
-<th>Posterior</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Age +1</td>
-<td>-0.00099</td>
-<td>-0.0058</td>
-</tr>
-<tr class="even">
-<td></td>
-<td>[-0.37600, 0.37701]</td>
-<td>[-0.0079, -0.0037]</td>
-</tr>
-<tr class="odd">
-<td>PClass 2nd - 1st</td>
-<td>-0.00019</td>
-<td>-0.19</td>
-</tr>
-<tr class="even">
-<td></td>
-<td>[-0.39776, 0.40016]</td>
-<td>[-0.27, -0.12]</td>
-</tr>
-<tr class="odd">
-<td>PClass 3rd - 1st</td>
-<td>0.0028</td>
-<td>-0.38</td>
-</tr>
-<tr class="even">
-<td></td>
-<td>[-0.3862, 0.3881]</td>
-<td>[-0.45, -0.31]</td>
-</tr>
-<tr class="odd">
-<td>SexCode 1 - 0</td>
-<td>0.0028</td>
-<td>0.49</td>
-</tr>
-<tr class="even">
-<td></td>
-<td>[-0.3852, 0.3964]</td>
-<td>[0.44, 0.55]</td>
-</tr>
-</tbody>
-</table>
+<!-- preamble start -->
+
+    <script>
+
+      function styleCell_qs25r4g06iqk2y3fi0p5(i, j, css_id) {
+          var table = document.getElementById("tinytable_qs25r4g06iqk2y3fi0p5");
+          var cell = table.rows[i]?.cells[j];  // Safe navigation to avoid errors
+          if (cell) {
+              console.log(`Styling cell at (${i}, ${j}) with class ${css_id}`);
+              cell.classList.add(css_id);
+          } else {
+              console.warn(`Cell at (${i}, ${j}) not found.`);
+          }
+      }
+      function insertSpanRow(i, colspan, content) {
+        var table = document.getElementById('tinytable_qs25r4g06iqk2y3fi0p5');
+        var newRow = table.insertRow(i);
+        var newCell = newRow.insertCell(0);
+        newCell.setAttribute("colspan", colspan);
+        // newCell.innerText = content;
+        // this may be unsafe, but innerText does not interpret <br>
+        newCell.innerHTML = content;
+      }
+      function spanCell_qs25r4g06iqk2y3fi0p5(i, j, rowspan, colspan) {
+        var table = document.getElementById("tinytable_qs25r4g06iqk2y3fi0p5");
+        const targetRow = table.rows[i];
+        const targetCell = targetRow.cells[j];
+        for (let r = 0; r < rowspan; r++) {
+          // Only start deleting cells to the right for the first row (r == 0)
+          if (r === 0) {
+            // Delete cells to the right of the target cell in the first row
+            for (let c = colspan - 1; c > 0; c--) {
+              if (table.rows[i + r].cells[j + c]) {
+                table.rows[i + r].deleteCell(j + c);
+              }
+            }
+          }
+          // For rows below the first, delete starting from the target column
+          if (r > 0) {
+            for (let c = colspan - 1; c >= 0; c--) {
+              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
+                table.rows[i + r].deleteCell(j);
+              }
+            }
+          }
+        }
+        // Set rowspan and colspan of the target cell
+        targetCell.rowSpan = rowspan;
+        targetCell.colSpan = colspan;
+      }
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: 1, j: 0 }, { i: 2, j: 0 }, { i: 3, j: 0 }, { i: 4, j: 0 }, { i: 5, j: 0 }, { i: 6, j: 0 }, { i: 7, j: 0 },  ], css_id: 'tinytable_css_yy3akuffc3s25n5l0uw0',}, 
+          { positions: [ { i: 8, j: 0 },  ], css_id: 'tinytable_css_q2ry8gb88aa28s266dwx',}, 
+          { positions: [ { i: 0, j: 1 }, { i: 0, j: 2 },  ], css_id: 'tinytable_css_pl0073qirgp63drie34y',}, 
+          { positions: [ { i: 8, j: 1 }, { i: 8, j: 2 },  ], css_id: 'tinytable_css_msodb9akv362u13ka8l8',}, 
+          { positions: [ { i: 0, j: 0 },  ], css_id: 'tinytable_css_5oryv53ur1ocdjm3svra',}, 
+          { positions: [ { i: 2, j: 1 }, { i: 3, j: 1 }, { i: 4, j: 1 }, { i: 1, j: 1 }, { i: 6, j: 1 }, { i: 7, j: 1 }, { i: 3, j: 2 }, { i: 5, j: 1 }, { i: 1, j: 2 }, { i: 2, j: 2 }, { i: 7, j: 2 }, { i: 4, j: 2 }, { i: 5, j: 2 }, { i: 6, j: 2 },  ], css_id: 'tinytable_css_0c7wnkmw690xf05wendz',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  styleCell_qs25r4g06iqk2y3fi0p5(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <style>
+      /* tinytable css entries after */
+      .table td.tinytable_css_yy3akuffc3s25n5l0uw0, .table th.tinytable_css_yy3akuffc3s25n5l0uw0 { text-align: left; }
+      .table td.tinytable_css_q2ry8gb88aa28s266dwx, .table th.tinytable_css_q2ry8gb88aa28s266dwx { text-align: left; border-bottom: solid #d3d8dc 0.1em; }
+      .table td.tinytable_css_pl0073qirgp63drie34y, .table th.tinytable_css_pl0073qirgp63drie34y { text-align: center; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+      .table td.tinytable_css_msodb9akv362u13ka8l8, .table th.tinytable_css_msodb9akv362u13ka8l8 { text-align: center; border-bottom: solid #d3d8dc 0.1em; }
+      .table td.tinytable_css_5oryv53ur1ocdjm3svra, .table th.tinytable_css_5oryv53ur1ocdjm3svra { text-align: left; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+      .table td.tinytable_css_0c7wnkmw690xf05wendz, .table th.tinytable_css_0c7wnkmw690xf05wendz { text-align: center; }
+    </style>
+    <div class="container">
+      <table class="table table-borderless" id="tinytable_qs25r4g06iqk2y3fi0p5" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        <thead>
+        
+              <tr>
+                <th scope="col"> </th>
+                <th scope="col">Prior</th>
+                <th scope="col">Posterior</th>
+              </tr>
+        </thead>
+        
+        <tbody>
+                <tr>
+                  <td>Age +1</td>
+                  <td>0.005</td>
+                  <td>-0.0058</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td>[-0.391, 0.396]</td>
+                  <td>[-0.0080, -0.0037]</td>
+                </tr>
+                <tr>
+                  <td>PClass 2nd - 1st</td>
+                  <td>-0.00099</td>
+                  <td>-0.19</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td>[-0.39570, 0.39466]</td>
+                  <td>[-0.27, -0.12]</td>
+                </tr>
+                <tr>
+                  <td>PClass 3rd - 1st</td>
+                  <td>0.0036</td>
+                  <td>-0.38</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td>[-0.3841, 0.3907]</td>
+                  <td>[-0.45, -0.31]</td>
+                </tr>
+                <tr>
+                  <td>SexCode 1 - 0</td>
+                  <td>0.0072</td>
+                  <td>0.49</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td>[-0.3933, 0.3916]</td>
+                  <td>[0.44, 0.55]</td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1">draws <span class="ot" style="color: #003B4F;
 background-color: null;
@@ -10581,39 +10661,27 @@ font-style: inherit;">summary</span>()</span></code></pre></div></div>
  Mean   :378.5                                                           
  3rd Qu.:567.2                                                           
  Max.   :756.0                                                           
-                                                                         
-    estimate             conf.low            conf.high            rownames     
- Min.   :-3.826e-03   Min.   :-8.137e-01   Min.   :4.940e-06   Min.   :   1.0  
- 1st Qu.: 0.000e+00   1st Qu.:-3.208e-01   1st Qu.:1.575e-02   1st Qu.: 248.8  
- Median : 0.000e+00   Median :-9.689e-02   Median :9.872e-02   Median : 523.0  
- Mean   : 5.491e-07   Mean   :-2.003e-01   Mean   :2.009e-01   Mean   : 520.5  
- 3rd Qu.: 0.000e+00   3rd Qu.:-1.631e-02   3rd Qu.:3.288e-01   3rd Qu.: 746.2  
- Max.   : 4.145e-03   Max.   :-1.639e-05   Max.   :8.266e-01   Max.   :1313.0  
-                                                                               
-     Name              PClass               Age            Sex           
- Length:4536        Length:4536        Min.   : 0.17   Length:4536       
- Class :character   Class :character   1st Qu.:21.00   Class :character  
- Mode  :character   Mode  :character   Median :28.00   Mode  :character  
-                                       Mean   :30.40                     
-                                       3rd Qu.:39.00                     
-                                       Max.   :71.00                     
-                                                                         
-    Survived        SexCode       predicted_lo        predicted_hi      
- Min.   :0.000   Min.   :0.000   Min.   :0.000e+00   Min.   :0.000e+00  
- 1st Qu.:0.000   1st Qu.:0.000   1st Qu.:1.000e-09   1st Qu.:1.000e-09  
- Median :0.000   Median :0.000   Median :1.096e-05   Median :1.098e-05  
- Mean   :0.414   Mean   :0.381   Mean   :1.564e-02   Mean   :1.518e-02  
- 3rd Qu.:1.000   3rd Qu.:1.000   3rd Qu.:2.075e-03   3rd Qu.:2.075e-03  
- Max.   :1.000   Max.   :1.000   Max.   :2.197e-01   Max.   :2.197e-01  
-                                                                        
-   predicted       tmp_idx     
- Min.   : NA    Min.   :  1.0  
- 1st Qu.: NA    1st Qu.:189.8  
- Median : NA    Median :378.5  
- Mean   :NaN    Mean   :378.5  
- 3rd Qu.: NA    3rd Qu.:567.2  
- Max.   : NA    Max.   :756.0  
- NA's   :4536                  </code></pre>
+    estimate             conf.low            conf.high        
+ Min.   :-3.546e-03   Min.   :-0.8241741   Min.   :0.0000188  
+ 1st Qu.: 0.000e+00   1st Qu.:-0.3322749   1st Qu.:0.0162391  
+ Median : 0.000e+00   Median :-0.0947103   Median :0.0917383  
+ Mean   : 4.690e-06   Mean   :-0.2005252   Mean   :0.2005384  
+ 3rd Qu.: 0.000e+00   3rd Qu.:-0.0157481   3rd Qu.:0.3328813  
+ Max.   : 4.111e-03   Max.   :-0.0000197   Max.   :0.8134400  
+  predicted_lo        predicted_hi         predicted            tmp_idx     
+ Min.   :0.000e+00   Min.   :0.000e+00   Min.   :0.000e+00   Min.   :  1.0  
+ 1st Qu.:0.000e+00   1st Qu.:0.000e+00   1st Qu.:0.000e+00   1st Qu.:189.8  
+ Median :1.017e-05   Median :1.466e-05   Median :1.017e-05   Median :378.5  
+ Mean   :1.592e-02   Mean   :1.571e-02   Mean   :1.574e-02   Mean   :378.5  
+ 3rd Qu.:2.471e-03   3rd Qu.:2.550e-03   3rd Qu.:2.471e-03   3rd Qu.:567.2  
+ Max.   :1.966e-01   Max.   :1.966e-01   Max.   :1.966e-01   Max.   :756.0  
+    PClass             SexCode           Age       
+ Length:4536        Min.   :0.000   Min.   : 0.17  
+ Class :character   1st Qu.:0.000   1st Qu.:21.00  
+ Mode  :character   Median :0.000   Median :28.00  
+                    Mean   :0.381   Mean   :30.40  
+                    3rd Qu.:1.000   3rd Qu.:39.00  
+                    Max.   :1.000   Max.   :71.00  </code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -10630,39 +10698,27 @@ font-style: inherit;">summary</span>()</span></code></pre></div></div>
  Mean   :378.5                                                           
  3rd Qu.:567.2                                                           
  Max.   :756.0                                                           
-                                                                         
-    estimate             conf.low           conf.high            rownames     
- Min.   :-1.413e-01   Min.   :-0.219259   Min.   :-0.065726   Min.   :   1.0  
- 1st Qu.:-1.222e-02   1st Qu.:-0.040514   1st Qu.:-0.008183   1st Qu.: 248.8  
- Median : 5.914e-04   Median :-0.008467   Median : 0.005329   Median : 523.0  
- Mean   :-2.736e-05   Mean   :-0.035147   Mean   : 0.035529   Mean   : 520.5  
- 3rd Qu.: 2.655e-02   3rd Qu.: 0.010505   3rd Qu.: 0.092829   3rd Qu.: 746.2  
- Max.   : 1.390e-01   Max.   : 0.050559   Max.   : 0.227382   Max.   :1313.0  
-                                                                              
-     Name              PClass               Age            Sex           
- Length:4536        Length:4536        Min.   : 0.17   Length:4536       
- Class :character   Class :character   1st Qu.:21.00   Class :character  
- Mode  :character   Mode  :character   Median :28.00   Mode  :character  
-                                       Mean   :30.40                     
-                                       3rd Qu.:39.00                     
-                                       Max.   :71.00                     
-                                                                         
-    Survived        SexCode       predicted_lo      predicted_hi    
- Min.   :0.000   Min.   :0.000   Min.   :0.02492   Min.   :0.02698  
- 1st Qu.:0.000   1st Qu.:0.000   1st Qu.:0.21628   1st Qu.:0.22545  
- Median :0.000   Median :0.000   Median :0.29592   Median :0.31436  
- Mean   :0.414   Mean   :0.381   Mean   :0.33300   Mean   :0.33286  
- 3rd Qu.:1.000   3rd Qu.:1.000   3rd Qu.:0.45898   3rd Qu.:0.41980  
- Max.   :1.000   Max.   :1.000   Max.   :0.89409   Max.   :0.90670  
-                                                                    
-   predicted       tmp_idx     
- Min.   : NA    Min.   :  1.0  
- 1st Qu.: NA    1st Qu.:189.8  
- Median : NA    Median :378.5  
- Mean   :NaN    Mean   :378.5  
- 3rd Qu.: NA    3rd Qu.:567.2  
- Max.   : NA    Max.   :756.0  
- NA's   :4536                  </code></pre>
+    estimate             conf.low           conf.high          predicted_lo    
+ Min.   :-1.407e-01   Min.   :-0.218159   Min.   :-0.065904   Min.   :0.02497  
+ 1st Qu.:-1.223e-02   1st Qu.:-0.039564   1st Qu.:-0.008224   1st Qu.:0.21641  
+ Median : 5.173e-04   Median :-0.008402   Median : 0.005425   Median :0.29599  
+ Mean   : 7.790e-06   Mean   :-0.034669   Mean   : 0.034797   Mean   :0.33287  
+ 3rd Qu.: 2.658e-02   3rd Qu.: 0.010558   3rd Qu.: 0.090094   3rd Qu.:0.45914  
+ Max.   : 1.401e-01   Max.   : 0.051580   Max.   : 0.225256   Max.   :0.89558  
+  predicted_hi       predicted          tmp_idx         PClass         
+ Min.   :0.02701   Min.   :0.02529   Min.   :  1.0   Length:4536       
+ 1st Qu.:0.22373   1st Qu.:0.21641   1st Qu.:189.8   Class :character  
+ Median :0.31450   Median :0.29850   Median :378.5   Mode  :character  
+ Mean   :0.33275   Mean   :0.33283   Mean   :378.5                     
+ 3rd Qu.:0.42014   3rd Qu.:0.44022   3rd Qu.:567.2                     
+ Max.   :0.90812   Max.   :0.89558   Max.   :756.0                     
+    SexCode           Age       
+ Min.   :0.000   Min.   : 0.17  
+ 1st Qu.:0.000   1st Qu.:21.00  
+ Median :0.000   Median :28.00  
+ Mean   :0.381   Mean   :30.40  
+ 3rd Qu.:1.000   3rd Qu.:39.00  
+ Max.   :1.000   Max.   :71.00  </code></pre>
 </div>
 </div>
 
@@ -10788,136 +10844,178 @@ font-style: inherit;">modelsummary</span>(mod)</span></code></pre></div></div>
 <div class="cell-output-display">
 <!-- preamble start -->
 
-    <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
-
     <script>
-      // Create table-specific functions using external factory
-      const tableFns_gro64tbm2v06k4ojecc3 = TinyTable.createTableFunctions("tinytable_gro64tbm2v06k4ojecc3");
+
+      function styleCell_lxi0u1nk1waz7x1qmhw2(i, j, css_id) {
+          var table = document.getElementById("tinytable_lxi0u1nk1waz7x1qmhw2");
+          var cell = table.rows[i]?.cells[j];  // Safe navigation to avoid errors
+          if (cell) {
+              console.log(`Styling cell at (${i}, ${j}) with class ${css_id}`);
+              cell.classList.add(css_id);
+          } else {
+              console.warn(`Cell at (${i}, ${j}) not found.`);
+          }
+      }
+      function insertSpanRow(i, colspan, content) {
+        var table = document.getElementById('tinytable_lxi0u1nk1waz7x1qmhw2');
+        var newRow = table.insertRow(i);
+        var newCell = newRow.insertCell(0);
+        newCell.setAttribute("colspan", colspan);
+        // newCell.innerText = content;
+        // this may be unsafe, but innerText does not interpret <br>
+        newCell.innerHTML = content;
+      }
+      function spanCell_lxi0u1nk1waz7x1qmhw2(i, j, rowspan, colspan) {
+        var table = document.getElementById("tinytable_lxi0u1nk1waz7x1qmhw2");
+        const targetRow = table.rows[i];
+        const targetCell = targetRow.cells[j];
+        for (let r = 0; r < rowspan; r++) {
+          // Only start deleting cells to the right for the first row (r == 0)
+          if (r === 0) {
+            // Delete cells to the right of the target cell in the first row
+            for (let c = colspan - 1; c > 0; c--) {
+              if (table.rows[i + r].cells[j + c]) {
+                table.rows[i + r].deleteCell(j + c);
+              }
+            }
+          }
+          // For rows below the first, delete starting from the target column
+          if (r > 0) {
+            for (let c = colspan - 1; c >= 0; c--) {
+              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
+                table.rows[i + r].deleteCell(j);
+              }
+            }
+          }
+        }
+        // Set rowspan and colspan of the target cell
+        targetCell.rowSpan = rowspan;
+        targetCell.colSpan = colspan;
+      }
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 }, { i: '9', j: 2 }, { i: '10', j: 2 }, { i: '11', j: 2 }, { i: '13', j: 2 }, { i: '14', j: 2 }, { i: '15', j: 2 }, { i: '16', j: 2 }, { i: '17', j: 2 }, { i: '18', j: 2 }, { i: '19', j: 2 } ], css_id: 'tinytable_css_l5d6k66gy7x0ep24xwbb',}, 
-          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 }, { i: '9', j: 1 }, { i: '10', j: 1 }, { i: '11', j: 1 }, { i: '13', j: 1 }, { i: '14', j: 1 }, { i: '15', j: 1 }, { i: '16', j: 1 }, { i: '17', j: 1 }, { i: '18', j: 1 }, { i: '19', j: 1 } ], css_id: 'tinytable_css_2mvotbuns5taeu05d7ig',}, 
-          { positions: [ { i: '20', j: 2 } ], css_id: 'tinytable_css_uhv42jdakss1715v4f4s',}, 
-          { positions: [ { i: '20', j: 1 } ], css_id: 'tinytable_css_mhz1xtff9kcvaa9077u5',}, 
-          { positions: [ { i: '12', j: 2 } ], css_id: 'tinytable_css_pzfe1dgyz5dbpt5diovn',}, 
-          { positions: [ { i: '12', j: 1 } ], css_id: 'tinytable_css_6k7ngst46irexveoozpb',}, 
-          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_ty85znm9ti4yujaj2a3w',}, 
-          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_yon0z85l5dfzmvlxltrp',}, 
+          { positions: [ { i: 12, j: 0 },  ], css_id: 'tinytable_css_o32um57nyhcqpshv6wxr',}, 
+          { positions: [ { i: 12, j: 1 },  ], css_id: 'tinytable_css_mhy055sq6s50x7obf7yz',}, 
+          { positions: [ { i: 1, j: 1 }, { i: 2, j: 1 }, { i: 3, j: 1 }, { i: 4, j: 1 }, { i: 5, j: 1 }, { i: 6, j: 1 }, { i: 7, j: 1 }, { i: 8, j: 1 }, { i: 9, j: 1 }, { i: 10, j: 1 }, { i: 11, j: 1 }, { i: 16, j: 1 }, { i: 13, j: 1 }, { i: 14, j: 1 }, { i: 15, j: 1 }, { i: 17, j: 1 }, { i: 18, j: 1 }, { i: 19, j: 1 },  ], css_id: 'tinytable_css_lsfzpc379f1175ew1szf',}, 
+          { positions: [ { i: 1, j: 0 }, { i: 2, j: 0 }, { i: 3, j: 0 }, { i: 4, j: 0 }, { i: 5, j: 0 }, { i: 6, j: 0 }, { i: 7, j: 0 }, { i: 8, j: 0 }, { i: 9, j: 0 }, { i: 10, j: 0 }, { i: 11, j: 0 }, { i: 16, j: 0 }, { i: 13, j: 0 }, { i: 14, j: 0 }, { i: 15, j: 0 }, { i: 17, j: 0 }, { i: 18, j: 0 }, { i: 19, j: 0 },  ], css_id: 'tinytable_css_gj4p70pxj3ee3jiz2jrf',}, 
+          { positions: [ { i: 20, j: 1 },  ], css_id: 'tinytable_css_ejclslip33cqd0sgenou',}, 
+          { positions: [ { i: 20, j: 0 },  ], css_id: 'tinytable_css_5qiafxdwf4x38zm5hzwe',}, 
+          { positions: [ { i: 0, j: 1 },  ], css_id: 'tinytable_css_5b484899ynl055vmlppx',}, 
+          { positions: [ { i: 0, j: 0 },  ], css_id: 'tinytable_css_3olphz5vqrw24ddjaadj',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_gro64tbm2v06k4ojecc3.styleCell(cell.i, cell.j, group.css_id);
+                  styleCell_lxi0u1nk1waz7x1qmhw2(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
-    /* tinytable css entries after */
-    #tinytable_gro64tbm2v06k4ojecc3 td.tinytable_css_l5d6k66gy7x0ep24xwbb, #tinytable_gro64tbm2v06k4ojecc3 th.tinytable_css_l5d6k66gy7x0ep24xwbb { text-align: center }
-    #tinytable_gro64tbm2v06k4ojecc3 td.tinytable_css_2mvotbuns5taeu05d7ig, #tinytable_gro64tbm2v06k4ojecc3 th.tinytable_css_2mvotbuns5taeu05d7ig { text-align: left }
-    #tinytable_gro64tbm2v06k4ojecc3 td.tinytable_css_uhv42jdakss1715v4f4s, #tinytable_gro64tbm2v06k4ojecc3 th.tinytable_css_uhv42jdakss1715v4f4s {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.1em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-    #tinytable_gro64tbm2v06k4ojecc3 td.tinytable_css_mhz1xtff9kcvaa9077u5, #tinytable_gro64tbm2v06k4ojecc3 th.tinytable_css_mhz1xtff9kcvaa9077u5 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.1em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_gro64tbm2v06k4ojecc3 td.tinytable_css_pzfe1dgyz5dbpt5diovn, #tinytable_gro64tbm2v06k4ojecc3 th.tinytable_css_pzfe1dgyz5dbpt5diovn {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-    #tinytable_gro64tbm2v06k4ojecc3 td.tinytable_css_6k7ngst46irexveoozpb, #tinytable_gro64tbm2v06k4ojecc3 th.tinytable_css_6k7ngst46irexveoozpb {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_gro64tbm2v06k4ojecc3 td.tinytable_css_ty85znm9ti4yujaj2a3w, #tinytable_gro64tbm2v06k4ojecc3 th.tinytable_css_ty85znm9ti4yujaj2a3w {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-    #tinytable_gro64tbm2v06k4ojecc3 td.tinytable_css_yon0z85l5dfzmvlxltrp, #tinytable_gro64tbm2v06k4ojecc3 th.tinytable_css_yon0z85l5dfzmvlxltrp {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+      /* tinytable css entries after */
+      .table td.tinytable_css_o32um57nyhcqpshv6wxr, .table th.tinytable_css_o32um57nyhcqpshv6wxr { text-align: left; border-bottom: solid black 0.05em; }
+      .table td.tinytable_css_mhy055sq6s50x7obf7yz, .table th.tinytable_css_mhy055sq6s50x7obf7yz { text-align: center; border-bottom: solid black 0.05em; }
+      .table td.tinytable_css_lsfzpc379f1175ew1szf, .table th.tinytable_css_lsfzpc379f1175ew1szf { text-align: center; }
+      .table td.tinytable_css_gj4p70pxj3ee3jiz2jrf, .table th.tinytable_css_gj4p70pxj3ee3jiz2jrf { text-align: left; }
+      .table td.tinytable_css_ejclslip33cqd0sgenou, .table th.tinytable_css_ejclslip33cqd0sgenou { text-align: center; border-bottom: solid #d3d8dc 0.1em; }
+      .table td.tinytable_css_5qiafxdwf4x38zm5hzwe, .table th.tinytable_css_5qiafxdwf4x38zm5hzwe { text-align: left; border-bottom: solid #d3d8dc 0.1em; }
+      .table td.tinytable_css_5b484899ynl055vmlppx, .table th.tinytable_css_5b484899ynl055vmlppx { text-align: center; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+      .table td.tinytable_css_3olphz5vqrw24ddjaadj, .table th.tinytable_css_3olphz5vqrw24ddjaadj { text-align: left; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
     </style>
     <div class="container">
-      <table class="tinytable" id="tinytable_gro64tbm2v06k4ojecc3" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
-        
+      <table class="table table-borderless" id="tinytable_lxi0u1nk1waz7x1qmhw2" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         <thead>
+        
               <tr>
-                <th scope="col" data-row="0" data-col="1"> </th>
-                <th scope="col" data-row="0" data-col="2">(1)</th>
+                <th scope="col"> </th>
+                <th scope="col">(1)</th>
               </tr>
         </thead>
         
         <tbody>
                 <tr>
-                  <td data-row="1" data-col="1">(Intercept)</td>
-                  <td data-row="1" data-col="2">225.651</td>
+                  <td>(Intercept)</td>
+                  <td>225.651</td>
                 </tr>
                 <tr>
-                  <td data-row="2" data-col="1"></td>
-                  <td data-row="2" data-col="2">(12.472)</td>
+                  <td></td>
+                  <td>(12.472)</td>
                 </tr>
                 <tr>
-                  <td data-row="3" data-col="1">WeekendTRUE</td>
-                  <td data-row="3" data-col="2">-55.462</td>
+                  <td>WeekendTRUE</td>
+                  <td>-55.462</td>
                 </tr>
                 <tr>
-                  <td data-row="4" data-col="1"></td>
-                  <td data-row="4" data-col="2">(130.256)</td>
+                  <td></td>
+                  <td>(130.256)</td>
                 </tr>
                 <tr>
-                  <td data-row="5" data-col="1">Year</td>
-                  <td data-row="5" data-col="2">-0.065</td>
+                  <td>Year</td>
+                  <td>-0.065</td>
                 </tr>
                 <tr>
-                  <td data-row="6" data-col="1"></td>
-                  <td data-row="6" data-col="2">(0.006)</td>
+                  <td></td>
+                  <td>(0.006)</td>
                 </tr>
                 <tr>
-                  <td data-row="7" data-col="1">NumberofLocations</td>
-                  <td data-row="7" data-col="2">-0.019</td>
+                  <td>NumberofLocations</td>
+                  <td>-0.019</td>
                 </tr>
                 <tr>
-                  <td data-row="8" data-col="1"></td>
-                  <td data-row="8" data-col="2">(0.000)</td>
+                  <td></td>
+                  <td>(0.000)</td>
                 </tr>
                 <tr>
-                  <td data-row="9" data-col="1">WeekendTRUE × Year</td>
-                  <td data-row="9" data-col="2">0.028</td>
+                  <td>WeekendTRUE × Year</td>
+                  <td>0.028</td>
                 </tr>
                 <tr>
-                  <td data-row="10" data-col="1"></td>
-                  <td data-row="10" data-col="2">(0.065)</td>
+                  <td></td>
+                  <td>(0.065)</td>
                 </tr>
                 <tr>
-                  <td data-row="11" data-col="1">WeekendTRUE × NumberofLocations</td>
-                  <td data-row="11" data-col="2">-0.009</td>
+                  <td>WeekendTRUE × NumberofLocations</td>
+                  <td>-0.009</td>
                 </tr>
                 <tr>
-                  <td data-row="12" data-col="1"></td>
-                  <td data-row="12" data-col="2">(0.008)</td>
+                  <td></td>
+                  <td>(0.008)</td>
                 </tr>
                 <tr>
-                  <td data-row="13" data-col="1">Num.Obs.</td>
-                  <td data-row="13" data-col="2">27178</td>
+                  <td>Num.Obs.</td>
+                  <td>27178</td>
                 </tr>
                 <tr>
-                  <td data-row="14" data-col="1">R2</td>
-                  <td data-row="14" data-col="2">0.069</td>
+                  <td>R2</td>
+                  <td>0.069</td>
                 </tr>
                 <tr>
-                  <td data-row="15" data-col="1">R2 Adj.</td>
-                  <td data-row="15" data-col="2">0.069</td>
+                  <td>R2 Adj.</td>
+                  <td>0.069</td>
                 </tr>
                 <tr>
-                  <td data-row="16" data-col="1">AIC</td>
-                  <td data-row="16" data-col="2">174873.7</td>
+                  <td>AIC</td>
+                  <td>174873.7</td>
                 </tr>
                 <tr>
-                  <td data-row="17" data-col="1">BIC</td>
-                  <td data-row="17" data-col="2">174931.2</td>
+                  <td>BIC</td>
+                  <td>174931.2</td>
                 </tr>
                 <tr>
-                  <td data-row="18" data-col="1">Log.Lik.</td>
-                  <td data-row="18" data-col="2">-87429.866</td>
+                  <td>Log.Lik.</td>
+                  <td>-87429.866</td>
                 </tr>
                 <tr>
-                  <td data-row="19" data-col="1">F</td>
-                  <td data-row="19" data-col="2">401.830</td>
+                  <td>F</td>
+                  <td>401.830</td>
                 </tr>
                 <tr>
-                  <td data-row="20" data-col="1">RMSE</td>
-                  <td data-row="20" data-col="2">6.04</td>
+                  <td>RMSE</td>
+                  <td>6.04</td>
                 </tr>
         </tbody>
       </table>
@@ -10944,7 +11042,7 @@ font-style: inherit;">"Weekend"</span>)</span></code></pre></div></div>
    FALSE     93.6     0.0368 2546   &lt;0.001 Inf  93.6   93.7
     TRUE     95.7     0.4167  230   &lt;0.001 Inf  94.9   96.5
 
-Type: response</code></pre>
+Type:  response </code></pre>
 </div>
 </div>
 <p>Under the hood, <code>avg_predictions()</code> computed the predicted value for each of the observations in the original dataset, and took the average by subgroup. The difference between the predictions in the two rows above represents the combination of two phenomena: the conditional association between <code>Weekend</code> and <code>inspection_score</code>, but also the fact that the distribution of covariates is different for restaurants inspected during weekdays or weekends. This is analogous to what <span class="citation" data-cites="Che2013">Chernozhukov, Fernández-Val, and Melly (2013)</span> call the “structural” and the “compositional” effects.</p>
@@ -10973,7 +11071,7 @@ font-style: inherit;">"Weekend"</span>)</span></code></pre></div></div>
    FALSE     93.6     0.0368 2546   &lt;0.001 Inf  93.6   93.7
     TRUE     94.8     0.4977  190   &lt;0.001 Inf  93.8   95.8
 
-Type: response</code></pre>
+Type:  response </code></pre>
 </div>
 </div>
 <p>Notice that the average counterfactual predictions are slightly different from our initial estimates. This is because we have now marginalized over exactly the same distribution of covariates in the weekday and weekend counterfactual groups.</p>
@@ -11002,7 +11100,7 @@ font-style: inherit;">~</span>revpairwise)</span></code></pre></div></div>
        Hypothesis Estimate Std. Error     z Pr(&gt;|z|)   S 2.5 % 97.5 %
  (FALSE) - (TRUE)    -1.18      0.499 -2.37    0.018 5.8 -2.16 -0.202
 
-Type: response</code></pre>
+Type:  response </code></pre>
 </div>
 </div>
 <p>Equivalently,</p>
@@ -11020,7 +11118,7 @@ font-style: inherit;">"Weekend"</span>)</span></code></pre></div></div>
      1.18      0.499 2.36    0.018 5.8 0.202   2.16
 
 Term: Weekend
-Type: response
+Type:  response 
 Comparison: TRUE - FALSE</code></pre>
 </div>
 </div>
@@ -11068,160 +11166,198 @@ font-style: inherit;">family =</span> binomial)</span>
 <span id="cb15-2"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">modelsummary</span>(mod)</span></code></pre></div></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Profiled confidence intervals may take longer time to compute.
-  Use `ci_method="wald"` for faster computation of CIs.</code></pre>
-</div>
 <div class="cell-output-display">
 <!-- preamble start -->
 
-    <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
-
     <script>
-      // Create table-specific functions using external factory
-      const tableFns_e0jz3ywk1v7p9i0i3vsv = TinyTable.createTableFunctions("tinytable_e0jz3ywk1v7p9i0i3vsv");
+
+      function styleCell_2e8tt00t4roxr9qvxgf5(i, j, css_id) {
+          var table = document.getElementById("tinytable_2e8tt00t4roxr9qvxgf5");
+          var cell = table.rows[i]?.cells[j];  // Safe navigation to avoid errors
+          if (cell) {
+              console.log(`Styling cell at (${i}, ${j}) with class ${css_id}`);
+              cell.classList.add(css_id);
+          } else {
+              console.warn(`Cell at (${i}, ${j}) not found.`);
+          }
+      }
+      function insertSpanRow(i, colspan, content) {
+        var table = document.getElementById('tinytable_2e8tt00t4roxr9qvxgf5');
+        var newRow = table.insertRow(i);
+        var newCell = newRow.insertCell(0);
+        newCell.setAttribute("colspan", colspan);
+        // newCell.innerText = content;
+        // this may be unsafe, but innerText does not interpret <br>
+        newCell.innerHTML = content;
+      }
+      function spanCell_2e8tt00t4roxr9qvxgf5(i, j, rowspan, colspan) {
+        var table = document.getElementById("tinytable_2e8tt00t4roxr9qvxgf5");
+        const targetRow = table.rows[i];
+        const targetCell = targetRow.cells[j];
+        for (let r = 0; r < rowspan; r++) {
+          // Only start deleting cells to the right for the first row (r == 0)
+          if (r === 0) {
+            // Delete cells to the right of the target cell in the first row
+            for (let c = colspan - 1; c > 0; c--) {
+              if (table.rows[i + r].cells[j + c]) {
+                table.rows[i + r].deleteCell(j + c);
+              }
+            }
+          }
+          // For rows below the first, delete starting from the target column
+          if (r > 0) {
+            for (let c = colspan - 1; c >= 0; c--) {
+              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
+                table.rows[i + r].deleteCell(j);
+              }
+            }
+          }
+        }
+        // Set rowspan and colspan of the target cell
+        targetCell.rowSpan = rowspan;
+        targetCell.colSpan = colspan;
+      }
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 }, { i: '9', j: 2 }, { i: '10', j: 2 }, { i: '11', j: 2 }, { i: '13', j: 2 }, { i: '14', j: 2 }, { i: '15', j: 2 }, { i: '16', j: 2 } ], css_id: 'tinytable_css_8x57725v4qkgc77s1h1f',}, 
-          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 }, { i: '9', j: 1 }, { i: '10', j: 1 }, { i: '11', j: 1 }, { i: '13', j: 1 }, { i: '14', j: 1 }, { i: '15', j: 1 }, { i: '16', j: 1 } ], css_id: 'tinytable_css_6imt61dd3iiggp1ypgsr',}, 
-          { positions: [ { i: '17', j: 2 } ], css_id: 'tinytable_css_mqxbi8q74pgzxzhw2bqf',}, 
-          { positions: [ { i: '17', j: 1 } ], css_id: 'tinytable_css_ynaffu6d9n9gs1xdnjuk',}, 
-          { positions: [ { i: '12', j: 2 } ], css_id: 'tinytable_css_w5ptmce9x8woiv4dkdbe',}, 
-          { positions: [ { i: '12', j: 1 } ], css_id: 'tinytable_css_dfjyeub33t9szkp74akk',}, 
-          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_xmg30rxte8lk6vlgt8rc',}, 
-          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_8tehy1booiamz84za4qk',}, 
+          { positions: [ { i: 17, j: 0 },  ], css_id: 'tinytable_css_tpx7cl96exzkbwcqkhyf',}, 
+          { positions: [ { i: 12, j: 1 },  ], css_id: 'tinytable_css_ndsqhsaq8ovd9kywuw3w',}, 
+          { positions: [ { i: 1, j: 1 }, { i: 2, j: 1 }, { i: 3, j: 1 }, { i: 4, j: 1 }, { i: 5, j: 1 }, { i: 6, j: 1 }, { i: 7, j: 1 }, { i: 8, j: 1 }, { i: 9, j: 1 }, { i: 10, j: 1 }, { i: 11, j: 1 }, { i: 16, j: 1 }, { i: 13, j: 1 }, { i: 14, j: 1 }, { i: 15, j: 1 },  ], css_id: 'tinytable_css_dmc7sa60ylujefpvmill',}, 
+          { positions: [ { i: 1, j: 0 }, { i: 2, j: 0 }, { i: 3, j: 0 }, { i: 4, j: 0 }, { i: 5, j: 0 }, { i: 6, j: 0 }, { i: 7, j: 0 }, { i: 8, j: 0 }, { i: 9, j: 0 }, { i: 10, j: 0 }, { i: 11, j: 0 }, { i: 16, j: 0 }, { i: 13, j: 0 }, { i: 14, j: 0 }, { i: 15, j: 0 },  ], css_id: 'tinytable_css_802d4oio28sjlkenddko',}, 
+          { positions: [ { i: 0, j: 0 },  ], css_id: 'tinytable_css_7psb39pwfg3tpusvapcb',}, 
+          { positions: [ { i: 0, j: 1 },  ], css_id: 'tinytable_css_4f1ehv115yg0k5xqpw63',}, 
+          { positions: [ { i: 12, j: 0 },  ], css_id: 'tinytable_css_2lpi28rdte2p8jovr8ui',}, 
+          { positions: [ { i: 17, j: 1 },  ], css_id: 'tinytable_css_0lsamb4sebianp6nlhc0',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_e0jz3ywk1v7p9i0i3vsv.styleCell(cell.i, cell.j, group.css_id);
+                  styleCell_2e8tt00t4roxr9qvxgf5(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
-    /* tinytable css entries after */
-    #tinytable_e0jz3ywk1v7p9i0i3vsv td.tinytable_css_8x57725v4qkgc77s1h1f, #tinytable_e0jz3ywk1v7p9i0i3vsv th.tinytable_css_8x57725v4qkgc77s1h1f { text-align: center }
-    #tinytable_e0jz3ywk1v7p9i0i3vsv td.tinytable_css_6imt61dd3iiggp1ypgsr, #tinytable_e0jz3ywk1v7p9i0i3vsv th.tinytable_css_6imt61dd3iiggp1ypgsr { text-align: left }
-    #tinytable_e0jz3ywk1v7p9i0i3vsv td.tinytable_css_mqxbi8q74pgzxzhw2bqf, #tinytable_e0jz3ywk1v7p9i0i3vsv th.tinytable_css_mqxbi8q74pgzxzhw2bqf {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.1em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-    #tinytable_e0jz3ywk1v7p9i0i3vsv td.tinytable_css_ynaffu6d9n9gs1xdnjuk, #tinytable_e0jz3ywk1v7p9i0i3vsv th.tinytable_css_ynaffu6d9n9gs1xdnjuk {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.1em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_e0jz3ywk1v7p9i0i3vsv td.tinytable_css_w5ptmce9x8woiv4dkdbe, #tinytable_e0jz3ywk1v7p9i0i3vsv th.tinytable_css_w5ptmce9x8woiv4dkdbe {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-    #tinytable_e0jz3ywk1v7p9i0i3vsv td.tinytable_css_dfjyeub33t9szkp74akk, #tinytable_e0jz3ywk1v7p9i0i3vsv th.tinytable_css_dfjyeub33t9szkp74akk {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_e0jz3ywk1v7p9i0i3vsv td.tinytable_css_xmg30rxte8lk6vlgt8rc, #tinytable_e0jz3ywk1v7p9i0i3vsv th.tinytable_css_xmg30rxte8lk6vlgt8rc {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-    #tinytable_e0jz3ywk1v7p9i0i3vsv td.tinytable_css_8tehy1booiamz84za4qk, #tinytable_e0jz3ywk1v7p9i0i3vsv th.tinytable_css_8tehy1booiamz84za4qk {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+      /* tinytable css entries after */
+      .table td.tinytable_css_tpx7cl96exzkbwcqkhyf, .table th.tinytable_css_tpx7cl96exzkbwcqkhyf { text-align: left; border-bottom: solid #d3d8dc 0.1em; }
+      .table td.tinytable_css_ndsqhsaq8ovd9kywuw3w, .table th.tinytable_css_ndsqhsaq8ovd9kywuw3w { text-align: center; border-bottom: solid black 0.05em; }
+      .table td.tinytable_css_dmc7sa60ylujefpvmill, .table th.tinytable_css_dmc7sa60ylujefpvmill { text-align: center; }
+      .table td.tinytable_css_802d4oio28sjlkenddko, .table th.tinytable_css_802d4oio28sjlkenddko { text-align: left; }
+      .table td.tinytable_css_7psb39pwfg3tpusvapcb, .table th.tinytable_css_7psb39pwfg3tpusvapcb { text-align: left; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+      .table td.tinytable_css_4f1ehv115yg0k5xqpw63, .table th.tinytable_css_4f1ehv115yg0k5xqpw63 { text-align: center; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+      .table td.tinytable_css_2lpi28rdte2p8jovr8ui, .table th.tinytable_css_2lpi28rdte2p8jovr8ui { text-align: left; border-bottom: solid black 0.05em; }
+      .table td.tinytable_css_0lsamb4sebianp6nlhc0, .table th.tinytable_css_0lsamb4sebianp6nlhc0 { text-align: center; border-bottom: solid #d3d8dc 0.1em; }
     </style>
     <div class="container">
-      <table class="tinytable" id="tinytable_e0jz3ywk1v7p9i0i3vsv" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
-        
+      <table class="table table-borderless" id="tinytable_2e8tt00t4roxr9qvxgf5" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         <thead>
+        
               <tr>
-                <th scope="col" data-row="0" data-col="1"> </th>
-                <th scope="col" data-row="0" data-col="2">(1)</th>
+                <th scope="col"> </th>
+                <th scope="col">(1)</th>
               </tr>
         </thead>
         
         <tbody>
                 <tr>
-                  <td data-row="1" data-col="1">(Intercept)</td>
-                  <td data-row="1" data-col="2">-35.138</td>
+                  <td>(Intercept)</td>
+                  <td>-35.138</td>
                 </tr>
                 <tr>
-                  <td data-row="2" data-col="1"></td>
-                  <td data-row="2" data-col="2">(4.806)</td>
+                  <td></td>
+                  <td>(4.806)</td>
                 </tr>
                 <tr>
-                  <td data-row="3" data-col="1">WeekendTRUE</td>
-                  <td data-row="3" data-col="2">-41.335</td>
+                  <td>WeekendTRUE</td>
+                  <td>-41.335</td>
                 </tr>
                 <tr>
-                  <td data-row="4" data-col="1"></td>
-                  <td data-row="4" data-col="2">(72.576)</td>
+                  <td></td>
+                  <td>(72.576)</td>
                 </tr>
                 <tr>
-                  <td data-row="5" data-col="1">Year</td>
-                  <td data-row="5" data-col="2">0.017</td>
+                  <td>Year</td>
+                  <td>0.017</td>
                 </tr>
                 <tr>
-                  <td data-row="6" data-col="1"></td>
-                  <td data-row="6" data-col="2">(0.002)</td>
+                  <td></td>
+                  <td>(0.002)</td>
                 </tr>
                 <tr>
-                  <td data-row="7" data-col="1">NumberofLocations</td>
-                  <td data-row="7" data-col="2">0.006</td>
+                  <td>NumberofLocations</td>
+                  <td>0.006</td>
                 </tr>
                 <tr>
-                  <td data-row="8" data-col="1"></td>
-                  <td data-row="8" data-col="2">(0.000)</td>
+                  <td></td>
+                  <td>(0.000)</td>
                 </tr>
                 <tr>
-                  <td data-row="9" data-col="1">WeekendTRUE × Year</td>
-                  <td data-row="9" data-col="2">0.020</td>
+                  <td>WeekendTRUE × Year</td>
+                  <td>0.020</td>
                 </tr>
                 <tr>
-                  <td data-row="10" data-col="1"></td>
-                  <td data-row="10" data-col="2">(0.036)</td>
+                  <td></td>
+                  <td>(0.036)</td>
                 </tr>
                 <tr>
-                  <td data-row="11" data-col="1">WeekendTRUE × NumberofLocations</td>
-                  <td data-row="11" data-col="2">0.017</td>
+                  <td>WeekendTRUE × NumberofLocations</td>
+                  <td>0.017</td>
                 </tr>
                 <tr>
-                  <td data-row="12" data-col="1"></td>
-                  <td data-row="12" data-col="2">(0.007)</td>
+                  <td></td>
+                  <td>(0.007)</td>
                 </tr>
                 <tr>
-                  <td data-row="13" data-col="1">Num.Obs.</td>
-                  <td data-row="13" data-col="2">27178</td>
+                  <td>Num.Obs.</td>
+                  <td>27178</td>
                 </tr>
                 <tr>
-                  <td data-row="14" data-col="1">AIC</td>
-                  <td data-row="14" data-col="2">30590.4</td>
+                  <td>AIC</td>
+                  <td>30590.4</td>
                 </tr>
                 <tr>
-                  <td data-row="15" data-col="1">BIC</td>
-                  <td data-row="15" data-col="2">30639.7</td>
+                  <td>BIC</td>
+                  <td>30639.7</td>
                 </tr>
                 <tr>
-                  <td data-row="16" data-col="1">F</td>
-                  <td data-row="16" data-col="2">174.844</td>
+                  <td>F</td>
+                  <td>174.844</td>
                 </tr>
                 <tr>
-                  <td data-row="17" data-col="1">RMSE</td>
-                  <td data-row="17" data-col="2">0.43</td>
+                  <td>RMSE</td>
+                  <td>0.43</td>
                 </tr>
         </tbody>
       </table>
     </div>
 <!-- hack to avoid NA insertion in last line -->
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><span class="fu" style="color: #4758AB;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">predictions</span>(mod)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
- Estimate Pr(&gt;|z|)     S 2.5 % 97.5 %
-    0.231   &lt;0.001   Inf 0.223  0.239
-    0.286   &lt;0.001   Inf 0.279  0.293
-    0.305   &lt;0.001   Inf 0.297  0.314
-    0.269   &lt;0.001   Inf 0.260  0.278
-    0.278   &lt;0.001   Inf 0.270  0.286
---- 27168 rows omitted. See ?print.marginaleffects ---
+ Estimate Pr(&gt;|z|)   S 2.5 % 97.5 %
+    0.231   &lt;0.001 Inf 0.223  0.239
+    0.286   &lt;0.001 Inf 0.279  0.293
+    0.305   &lt;0.001 Inf 0.297  0.314
+    0.269   &lt;0.001 Inf 0.260  0.278
+    0.278   &lt;0.001 Inf 0.270  0.286
+--- 27168 rows omitted. See ?print.marginaleffects --- 
     0.374   &lt;0.001 272.5 0.362  0.386
     0.374   &lt;0.001 272.5 0.362  0.386
     0.374   &lt;0.001 272.5 0.362  0.386
     0.374   &lt;0.001 272.5 0.362  0.386
     0.374   &lt;0.001 272.5 0.362  0.386
-Type: invlink(link)</code></pre>
+Type:  invlink(link) </code></pre>
 </div>
 </div>
 <p>And we can estimate the average probability that inspection scores fall below 91:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><span class="fu" style="color: #4758AB;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">avg_predictions</span>(mod, <span class="at" style="color: #657422;
 background-color: null;
@@ -11238,12 +11374,12 @@ font-style: inherit;">"response"</span>)</span></code></pre></div></div>
    FALSE    0.273    0.00265 103.10   &lt;0.001  Inf 0.2677  0.278
     TRUE    0.138    0.02208   6.25   &lt;0.001 31.2 0.0948  0.181
 
-Type: response</code></pre>
+Type:  response </code></pre>
 </div>
 </div>
 <p>The average effect of <code>Weekend</code> on the probability that <code>inspection_score</code> falls below its 30th percentile value is:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><span class="fu" style="color: #4758AB;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">avg_comparisons</span>(mod, <span class="at" style="color: #657422;
 background-color: null;
@@ -11256,7 +11392,7 @@ font-style: inherit;">"Weekend"</span>)</span></code></pre></div></div>
   -0.0319     0.0412 -0.773    0.439 1.2 -0.113 0.0489
 
 Term: Weekend
-Type: response
+Type:  response 
 Comparison: TRUE - FALSE</code></pre>
 </div>
 </div>
@@ -11268,13 +11404,13 @@ Comparison: TRUE - FALSE</code></pre>
 <p>What makes distribution regression especially attractive is that since we can apply it by repeated application of simple regression models, it is easy to customize for specific quantities of interest or identification assumptions.</p>
 <p>For example, we could define 4 distinct quantities of interest using <code>marginaleffects</code> function:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><span class="co" style="color: #5E5E5E;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># Average predictions for Weekend=TRUE and Weekend=FALSE</span></span>
-<span id="cb23-2"><span class="co" style="color: #5E5E5E;
+<span id="cb22-2"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># Covariates held at their subgroup-specific observed values</span></span>
-<span id="cb23-3">FUN_pred_observed <span class="ot" style="color: #003B4F;
+<span id="cb22-3">FUN_pred_observed <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
 background-color: null;
@@ -11286,14 +11422,14 @@ background-color: null;
 font-style: inherit;">by =</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Weekend"</span>)</span>
-<span id="cb23-4"></span>
-<span id="cb23-5"><span class="co" style="color: #5E5E5E;
+<span id="cb22-4"></span>
+<span id="cb22-5"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># Average predictions for Weekend=TRUE and Weekend=FALSE</span></span>
-<span id="cb23-6"><span class="co" style="color: #5E5E5E;
+<span id="cb22-6"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># Covariates held at counterfactual values, identical in both subgroups</span></span>
-<span id="cb23-7">FUN_pred_counterfactual <span class="ot" style="color: #003B4F;
+<span id="cb22-7">FUN_pred_counterfactual <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
 background-color: null;
@@ -11309,14 +11445,14 @@ background-color: null;
 font-style: inherit;">by =</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Weekend"</span>)</span>
-<span id="cb23-8"></span>
-<span id="cb23-9"><span class="co" style="color: #5E5E5E;
+<span id="cb22-8"></span>
+<span id="cb22-9"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># Average predictions for Weekend=TRUE and Weekend=FALSE</span></span>
-<span id="cb23-10"><span class="co" style="color: #5E5E5E;
+<span id="cb22-10"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># Covariates held at Year=2010 and NumberofLocations=30</span></span>
-<span id="cb23-11">FUN_pred_fixed <span class="ot" style="color: #003B4F;
+<span id="cb22-11">FUN_pred_fixed <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
 background-color: null;
@@ -11324,12 +11460,12 @@ font-weight: bold;
 font-style: inherit;">function</span>(x) <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">avg_predictions</span>(x,</span>
-<span id="cb23-12">  <span class="at" style="color: #657422;
+<span id="cb22-12">  <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">by =</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Weekend"</span>,</span>
-<span id="cb23-13">  <span class="at" style="color: #657422;
+<span id="cb22-13">  <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">newdata =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -11350,11 +11486,11 @@ background-color: null;
 font-style: inherit;">Year =</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">2010</span>))</span>
-<span id="cb23-14"></span>
-<span id="cb23-15"><span class="co" style="color: #5E5E5E;
+<span id="cb22-14"></span>
+<span id="cb22-15"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># Average contrast between Weekend=TRUE and Weekend=FALSE</span></span>
-<span id="cb23-16">FUN_comp <span class="ot" style="color: #003B4F;
+<span id="cb22-16">FUN_comp <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
 background-color: null;
@@ -11369,18 +11505,18 @@ font-style: inherit;">"Weekend"</span>)</span></code></pre></div></div>
 </div>
 <p>Now we can apply these functions to a series of regression models with quantiles of <code>inspection_score</code> and plot the results:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1">distreg <span class="ot" style="color: #003B4F;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1">distreg <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">function</span>(FUN) {</span>
-<span id="cb24-2">  out <span class="ot" style="color: #003B4F;
+<span id="cb23-2">  out <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="cn" style="color: #8f5902;
 background-color: null;
 font-style: inherit;">NULL</span></span>
-<span id="cb24-3">  <span class="cf" style="color: #003B4F;
+<span id="cb23-3">  <span class="cf" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">for</span> (qtile <span class="cf" style="color: #003B4F;
@@ -11397,10 +11533,10 @@ background-color: null;
 font-style: inherit;">/</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">10</span>) {</span>
-<span id="cb24-4">    <span class="co" style="color: #5E5E5E;
+<span id="cb23-4">    <span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># find quantile value</span></span>
-<span id="cb24-5">    threshold <span class="ot" style="color: #003B4F;
+<span id="cb23-5">    threshold <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -11413,10 +11549,10 @@ background-color: null;
 font-style: inherit;">na.rm =</span> <span class="cn" style="color: #8f5902;
 background-color: null;
 font-style: inherit;">TRUE</span>)</span>
-<span id="cb24-6">    <span class="co" style="color: #5E5E5E;
+<span id="cb23-6">    <span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># model with binary dependent variable</span></span>
-<span id="cb24-7">    f <span class="ot" style="color: #003B4F;
+<span id="cb23-7">    f <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> inspection_score <span class="sc" style="color: #5E5E5E;
 background-color: null;
@@ -11427,7 +11563,7 @@ background-color: null;
 font-style: inherit;">*</span> (Year <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span> NumberofLocations)</span>
-<span id="cb24-8">    model <span class="ot" style="color: #003B4F;
+<span id="cb23-8">    model <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -11436,29 +11572,29 @@ background-color: null;
 font-style: inherit;">data =</span> dat, <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">family =</span> binomial)</span>
-<span id="cb24-9">    <span class="co" style="color: #5E5E5E;
+<span id="cb23-9">    <span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># quantity of interest</span></span>
-<span id="cb24-10">    tmp <span class="ot" style="color: #003B4F;
+<span id="cb23-10">    tmp <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">FUN</span>(model) </span>
-<span id="cb24-11">    <span class="co" style="color: #5E5E5E;
+<span id="cb23-11">    <span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># save quantile for plotting</span></span>
-<span id="cb24-12">    tmp<span class="sc" style="color: #5E5E5E;
+<span id="cb23-12">    tmp<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">$</span>quantiles <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> qtile</span>
-<span id="cb24-13">    out <span class="ot" style="color: #003B4F;
+<span id="cb23-13">    out <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">rbind</span>(out, tmp)</span>
-<span id="cb24-14">  }</span>
-<span id="cb24-15">  <span class="cf" style="color: #003B4F;
+<span id="cb23-14">  }</span>
+<span id="cb23-15">  <span class="cf" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">if</span> (<span class="sc" style="color: #5E5E5E;
@@ -11476,7 +11612,7 @@ background-color: null;
 font-style: inherit;">&lt;-</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Difference"</span></span>
-<span id="cb24-16">  <span class="fu" style="color: #4758AB;
+<span id="cb23-16">  <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">ggplot</span>(out, <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -11493,7 +11629,7 @@ background-color: null;
 font-style: inherit;">fill =</span> Weekend)) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span></span>
-<span id="cb24-17">    <span class="fu" style="color: #4758AB;
+<span id="cb23-17">    <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">geom_ribbon</span>(<span class="at" style="color: #657422;
 background-color: null;
@@ -11502,13 +11638,13 @@ background-color: null;
 font-style: inherit;">3</span>) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span></span>
-<span id="cb24-18">    <span class="fu" style="color: #4758AB;
+<span id="cb23-18">    <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">geom_line</span>()</span>
-<span id="cb24-19">}</span></code></pre></div></div>
+<span id="cb23-19">}</span></code></pre></div></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><span class="fu" style="color: #4758AB;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">distreg</span>(FUN_pred_observed)</span></code></pre></div></div>
 <div class="cell-output-display">
@@ -11522,7 +11658,7 @@ font-style: inherit;">distreg</span>(FUN_pred_observed)</span></code></pre></div
 <p>The curves above can be interpreted as CDFs. They suggest that when we hold covariates at subgroup-specific observed values, the probability of obtaining higher scores are greater on a weekend than on a weekday. This observation holds at all nearly all quantiles of the outcome variable, except at the very top of the evaluation scale, where the day of inspection does not appear to make a difference.</p>
 <p>Note that the CDFs do vary quite a bit depending on the quantity of interest:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><span class="fu" style="color: #4758AB;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">distreg</span>(FUN_pred_counterfactual)</span></code></pre></div></div>
 <div class="cell-output-display">
@@ -11532,7 +11668,7 @@ font-style: inherit;">distreg</span>(FUN_pred_counterfactual)</span></code></pre
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><span class="fu" style="color: #4758AB;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">distreg</span>(FUN_pred_fixed)</span></code></pre></div></div>
 <div class="cell-output-display">
@@ -11542,7 +11678,7 @@ font-style: inherit;">distreg</span>(FUN_pred_fixed)</span></code></pre></div></
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><span class="fu" style="color: #4758AB;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">distreg</span>(FUN_comp)</span></code></pre></div></div>
 <div class="cell-output-display">
@@ -11785,6 +11921,296 @@ background-color: null;
 font-style: inherit;">facet_wrap</span>(<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">~</span> D)</span></code></pre></div></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could be found for family "IBMPlexSans"
+Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could be found for family "IBMPlexSans"
+Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could be found for family "IBMPlexSans"
+Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could be found for family "IBMPlexSans"
+Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could be found for family "IBMPlexSans"
+Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could be found for family "IBMPlexSans"
+Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could be found for family "IBMPlexSans"
+Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could be found for family "IBMPlexSans"
+Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could be found for family "IBMPlexSans"
+Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could be found for family "IBMPlexSans"
+Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could be found for family "IBMPlexSans"
+Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could be found for family "IBMPlexSans"
+Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could be found for family "IBMPlexSans"
+Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could be found for family "IBMPlexSans"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could be found for family "IBMPlexSans-Medium"
+Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could be found for family "IBMPlexSans-Medium"
+Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could be found for family "IBMPlexSans-Medium"
+Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could be found for family "IBMPlexSans-Medium"
+Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could be found for family "IBMPlexSans-Medium"
+Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could be found for family "IBMPlexSans-Medium"
+Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could be found for family "IBMPlexSans-Medium"
+Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could be found for family "IBMPlexSans-Medium"
+Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could be found for family "IBMPlexSans-Medium"
+Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could be found for family "IBMPlexSans-Medium"
+Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could be found for family "IBMPlexSans-Medium"
+Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could be found for family "IBMPlexSans-Medium"
+Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could be found for family "IBMPlexSans-Medium"
+Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could be found for family "IBMPlexSans-Medium"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans-Medium"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans-Medium"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans-Medium"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans-Medium"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans-Medium"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans-Medium"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans-Medium"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans-Medium"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans-Medium"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans-Medium"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans-Medium"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans-Medium"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans-Medium"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"</code></pre>
+</div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -11802,10 +12228,10 @@ font-style: inherit;">~</span> D)</span></code></pre></div></div>
 <p>The clever thing about this specification is that the <img src="https://latex.codecogs.com/png.latex?%5Calpha_j"> coefficients can immediately be interpreted as the marginal effects (partial derivatives) of <img src="https://latex.codecogs.com/png.latex?D"> on <img src="https://latex.codecogs.com/png.latex?Y">, when the moderator <img src="https://latex.codecogs.com/png.latex?X"> is equal to <img src="https://latex.codecogs.com/png.latex?x_1">, <img src="https://latex.codecogs.com/png.latex?x_2">, or <img src="https://latex.codecogs.com/png.latex?x_3">.</p>
 <p>How would we do this in <code>R</code>? First, we create three bins on the moderator <img src="https://latex.codecogs.com/png.latex?X">, and we calculate the midpoint value for each bin:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="co" style="color: #5E5E5E;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># create equal-sized bins </span></span>
-<span id="cb5-2">bin <span class="ot" style="color: #003B4F;
+<span id="cb57-2">bin <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -11818,7 +12244,7 @@ background-color: null;
 font-style: inherit;">length.out =</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">4</span>)</span>
-<span id="cb5-3">dat[, bin <span class="sc" style="color: #5E5E5E;
+<span id="cb57-3">dat[, bin <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">:</span><span class="er" style="color: #AD0000;
 background-color: null;
@@ -11833,11 +12259,11 @@ background-color: null;
 font-style: inherit;">include.lowest =</span> <span class="cn" style="color: #8f5902;
 background-color: null;
 font-style: inherit;">TRUE</span>)]</span>
-<span id="cb5-4"></span>
-<span id="cb5-5"><span class="co" style="color: #5E5E5E;
+<span id="cb57-4"></span>
+<span id="cb57-5"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># midpoints of each bin</span></span>
-<span id="cb5-6">mid <span class="ot" style="color: #003B4F;
+<span id="cb57-6">mid <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> dat[, .(<span class="at" style="color: #657422;
 background-color: null;
@@ -11852,7 +12278,7 @@ background-color: null;
 font-style: inherit;">=</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"bin"</span>]</span>
-<span id="cb5-7">dat <span class="ot" style="color: #003B4F;
+<span id="cb57-7">dat <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -11862,7 +12288,7 @@ font-style: inherit;">mid =</span> X, bin)])</span></code></pre></div></div>
 </div>
 <p>Then, we estimate the model in the equation above using <code>lm()</code> and lots of parentheses and interaction terms:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><span class="fu" style="color: #4758AB;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">lm</span>(Y <span class="sc" style="color: #5E5E5E;
 background-color: null;
@@ -11889,7 +12315,7 @@ background-color: null;
 font-style: inherit;">:</span> bin <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span> bin,</span>
-<span id="cb6-2">   <span class="at" style="color: #657422;
+<span id="cb58-2">   <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">data =</span> dat)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
@@ -11914,7 +12340,7 @@ Coefficients:
 <li>Call the the <code>slopes()</code> function (or <code>margins, dydx at()</code> in Stata) to compute marginal effects at the midpoints of each bin:</li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1">mod <span class="ot" style="color: #003B4F;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1">mod <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -11927,20 +12353,20 @@ background-color: null;
 font-style: inherit;">*</span> bin, <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">data =</span> dat)</span>
-<span id="cb8-2"></span>
-<span id="cb8-3"><span class="fu" style="color: #4758AB;
+<span id="cb60-2"></span>
+<span id="cb60-3"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">slopes</span>(mod,             <span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># model with interactions</span></span>
-<span id="cb8-4">       <span class="at" style="color: #657422;
+<span id="cb60-4">       <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">variables =</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"D"</span>, <span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># slope of Y with respect to D: dY/dD</span></span>
-<span id="cb8-5">       <span class="at" style="color: #657422;
+<span id="cb60-5">       <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">newdata =</span> mid)   <span class="co" style="color: #5E5E5E;
 background-color: null;
@@ -11953,46 +12379,46 @@ font-style: inherit;"># values of the bin midpoints where we want to evaluate dY
     -4.37      0.226 -19.4   &lt;0.001 275.5 -4.81  -3.93
 
 Term: D
-Type: response
+Type:  response 
 Comparison: 1 - 0</code></pre>
 </div>
 </div>
 <p>These are these are exactly the same results that we obtain with <code>interflex</code>, the package written by HMX:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><span class="fu" style="color: #4758AB;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">library</span>(interflex)</span>
-<span id="cb10-2">int <span class="ot" style="color: #003B4F;
+<span id="cb62-2">int <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">interflex</span>(</span>
-<span id="cb10-3">    <span class="at" style="color: #657422;
+<span id="cb62-3">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">Y =</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Y"</span>,</span>
-<span id="cb10-4">    <span class="at" style="color: #657422;
+<span id="cb62-4">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">D =</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"D"</span>,</span>
-<span id="cb10-5">    <span class="at" style="color: #657422;
+<span id="cb62-5">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">X =</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"X"</span>,</span>
-<span id="cb10-6">    <span class="at" style="color: #657422;
+<span id="cb62-6">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">data =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">data.frame</span>(dat),</span>
-<span id="cb10-7">    <span class="at" style="color: #657422;
+<span id="cb62-7">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">estimator =</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"binning"</span>,</span>
-<span id="cb10-8">    <span class="at" style="color: #657422;
+<span id="cb62-8">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">X.eval =</span> mid<span class="sc" style="color: #5E5E5E;
 background-color: null;
@@ -12000,7 +12426,7 @@ font-style: inherit;">$</span>X)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Baseline group not specified; choose treat = 0 as the baseline group. </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1">int<span class="sc" style="color: #5E5E5E;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1">int<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">$</span>est.bin[[<span class="dv" style="color: #AD0000;
 background-color: null;
@@ -12019,7 +12445,7 @@ X:(0.978,2.98]  1.95675821  2.985156 0.2259654  2.541729  3.428584</code></pre>
 <p>That said, it seems useful to know that there are tons of off-the-shelf software to estimate very flexible models with interactions and smooths. For example, a very simple GAM model can easily match the true data generating process simulated by HMX very closely. And since GAM-fitting packages like <code>mgcv</code>, are supported by <code>marginaleffects</code>, analysts can easily report useful quantities and plots.</p>
 <p>First, estimate a GAM model with a smooth term of interaction between <img src="https://latex.codecogs.com/png.latex?X"> and <img src="https://latex.codecogs.com/png.latex?D">:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1">dat<span class="sc" style="color: #5E5E5E;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1">dat<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">$</span>D <span class="ot" style="color: #003B4F;
 background-color: null;
@@ -12028,7 +12454,7 @@ background-color: null;
 font-style: inherit;">factor</span>(dat<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">$</span>D)</span>
-<span id="cb14-2">mod <span class="ot" style="color: #003B4F;
+<span id="cb66-2">mod <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -12046,7 +12472,7 @@ font-style: inherit;">data =</span> dat)</span></code></pre></div></div>
 </div>
 <p>Estimate the average marginal effects for different values of <img src="https://latex.codecogs.com/png.latex?X"> (the midpoints of the bins we used above):</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><span class="fu" style="color: #4758AB;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb67-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">avg_slopes</span>(mod, <span class="at" style="color: #657422;
 background-color: null;
@@ -12065,13 +12491,13 @@ font-style: inherit;">"D"</span>)</span></code></pre></div></div>
   1.9568     3.26      0.215  15.2   &lt;0.001 170.5  2.84   3.68
 
 Term: D
-Type: response
+Type:  response 
 Comparison: 1 - 0</code></pre>
 </div>
 </div>
 <p>Use the <code>plot_predictions()</code> function to plot the predictions of our GAM model against the true data generating process. Note that GAM (colors) predictions match the true curves (black dots) very closely:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><span class="fu" style="color: #4758AB;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">plot_predictions</span>(mod, <span class="at" style="color: #657422;
 background-color: null;
@@ -12084,7 +12510,7 @@ background-color: null;
 font-style: inherit;">"D"</span>)) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span></span>
-<span id="cb17-2">    <span class="fu" style="color: #4758AB;
+<span id="cb69-2">    <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">geom_line</span>(<span class="at" style="color: #657422;
 background-color: null;
@@ -12111,7 +12537,7 @@ font-style: inherit;">3</span>)</span></code></pre></div></div>
 </div>
 <p>We can also use the <code>plot_slopes()</code> function to plot the marginal effects (<img src="https://latex.codecogs.com/png.latex?%5Cpartial%20Y%20/%20%5Cpartial%20D">) at different values of <img src="https://latex.codecogs.com/png.latex?X">:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><span class="fu" style="color: #4758AB;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">plot_slopes</span>(mod, <span class="at" style="color: #657422;
 background-color: null;
@@ -12122,6 +12548,118 @@ background-color: null;
 font-style: inherit;">condition =</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"X"</span>)</span></code></pre></div></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : Unable to calculate text width/height (using
+zero)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"
+Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no font could be found for family
+"IBMPlexSans"</code></pre>
+</div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -12373,8 +12911,8 @@ font-style: inherit;">width =</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">300</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
-<div id="htmlwidget-fb531cc650e6132fab91" style="width:300px;height:auto;" class="datatables html-widget"></div>
-<script type="application/json" data-for="htmlwidget-fb531cc650e6132fab91">{"x":{"filter":"none","vertical":false,"data":[["ggplot2","dplyr","foreign","stargazer","tidyverse","xtable","plyr","gridExtra","lmtest","MASS","scales","car","sandwich","reshape2","stringr","haven","data.table","readstata13","tidyr","grid","lme4","Hmisc","texreg","readxl","psych","lubridate","ggpubr","broom","RColorBrewer","arm","plm","readr","lfe","ggthemes","estimatr","cowplot","rgdal","ggrepel","lattice","multiwayvcov","devtools","survey","parallel","AER","maptools","Zelig","magrittr","zoo","reshape","countrycode","margins","sjPlot","survival","knitr","sf","sp","rio","effects","quanteda","stats","nnet","maps","pscl","pacman","igraph","interplot","dotwhisker","boot","rgeos","Matching","extrafont","Amelia","forcats","tm","purrr","mediation","here","foreach","raster","viridis","kableExtra","coefplot","mvtnorm","xlsx","mgcv","MatchIt","stm","doParallel","patchwork","rstudioapi","tibble","Matrix","gtools","coda","ggeffects","stringi","plotrix","corrplot","ggmap","jtools","rms","rdrobust","caret","openxlsx","spdep","gdata","rstan","MCMCpack","mice","memisc","GGally","ggridges","gplots","doBy","janitor","sjmisc","tidytext","apsrtable","randomForest","DataCombine","interflex","modelsummary","glmnet","weights","cjoint","rdd","Rmisc","cregg","matrixStats","lavaan","pastecs","miceadds","fastDummies","ordinal","rjags","wordcloud","hrbrthemes","fixest","sjlabelled","gtable","multcomp","geosphere","clusterSEs","splines","RCurl","ggstance","RItools","cem","ebal","factoextra","base","Rcpp","Cairo","rworldmap","lmerTest","ltm","gmodels","sna","nlme","topicmodels","ri","e1071","pROC","DescTools","emmeans","glue","clubSandwich","SnowballC","latticeExtra","dummies","tmap","mapproj","cobalt","classInt","rgenoud","fields","aod","doMC","list","network","metafor","readtext","labelled","tseries","mapdata","wesanderson","tools","plotly","ZeligChoice","grDevices","statnet","ROCR","cshapes","descr","mlogit","systemfit","interactions","writexl","utils","mfx","FactoMineR","questionr","QCA","colorspace","CBPS","panelView","rlang","XML","directlabels","pwr","rstanarm","rvest","irr","rmarkdown","msm","spatstat","forecast","abind","simcf","optimx","jsonlite","sensemakr","randomizr","SetMethods","survminer","showtext","huxtable","naniar","ivpack","VGAM","sampleSelection","gsynth","vegan","ggcorrplot","brms","rddensity","ggsci","graphics","ergm","MuMIn","DeclareDesign","polycor","R2jags","httr","WDI","rstatix","betareg","srvyr","ggExtra","lemon","egg","latex2exp","coin","reporttools","Formula","broom.mixed","summarytools","gt","vcd","methods","optmatch","FindIt","nFactors","splitstackshape","prediction","tictoc","remotes","bayesplot","performance","psy","SDMTools","bit64","doRNG","rpart","snow","gbm","lsr","VIM","ri2","imputeTS","sjstats","PanelMatch","usmap","rnaturalearth","ggforce","strucchange","wnominate","beepr","xts","stringdist","pander","zeligverse","cluster","visreg","did","glmmADMB","sciplot","pbapply","sqldf","effsize","ineq","runjags","gpclib","merTools","ggbeeswarm","ggraph","tigris","tidycensus","table1","simPH","quantreg","moments","RSQLite","splm","pcse","GPArotation","PRROC","ggfortify","grf","glmmTMB","skimr","arsenal","tikzDevice","pBrackets","manifestoR","pracma","brglm","truncnorm","pglm","digest","wfe","xgboost","TOSTER","expss","tables","TeachingDemos","RcppArmadillo","numDeriv","emIRT","zipcode","commarobust","lm.beta","mitools","olsrr","semTools","statar","meta","spatialreg","flextable","coxme","caTools","Synth","urca","R2WinBUGS","compiler","rbounds","ggtern","xlsxjars","assertthat","rlist","reticulate","ggalluvial","rsample","corrgram","ggsignif","fst","quanteda.textstats","quanteda.textmodels","logr","doSNOW","sem","BayesTree","basicspace","rJava","chron","XLConnect","vars","rmeta","mnormt","mcmcplots","DBI","np","ggalt","DAMisc","shape","loo","lsmeans","rjson","ape","rddtools","ranger","dismo","stopwords","sm","tableone","text2vec","future","conflicted","furrr","gtsummary","effectsize","separationplot","locfit","EnvStats","exactRankTests","RgoogleMaps","hexbin","slam","reldist","MCMCglmm","ncdf4","logistf","poweRlaw","iterators","tile","party","RStata","dtplyr","Rtsne","verification","glmmML","tmaptools","erer","pdftools","pryr","xml2","rdlocrand","fmsb","ipumsr","modelr","rcompanion","glm.predict","ngram","states","viridisLite","tidybayes","ldatuning","starpolishr","BayesFactor","marginaleffects","fracdiff","ggmcmc","sfsmisc","calibrate","btergm","checkpoint","gam","fBasics","vioplot","Lmoments","gmm","rpart.plot","intergraph","png","BBmisc","dbarts","plotROC","quantmod","spacyr","timeDate","sysfonts","bife","lazyeval","htmlTable","ggspatial","renv","oddsratio","vtable","mapview","ggtext","lwgeom","gghighlight","hdm","leaflet","epiR","austin","akima","scatterplot3d","gee","doMPI","combinat","geepack","MatchingFrontier","oc","corpcor","gvlma","AICcmodavg","KRLS","mirt","robust","PBSmapping","bootstrap","shiny","plot3D","ellipse","nortest","ggsn","xergm","mokken","spduration","binom","choroplethr","nloptr","rgl","geometry","phyloseq","picante","corrr","bbmle","twitteR","R.utils","dataverse","dbplyr","rnaturalearthdata","tidyselect","ggplotify","qwraps2","spData","cmdstanr","WeightIt","rtweet","standardize","ZeligMultilevel","rtf","MSBVAR","textclean","ei","leaps","spgwr","quadprog","statmod","RTextTools","proxy","BMA","RecordLinkage","klaR","SuperLearner","mi","sparsereg","robustbase","yaml","semPlot","robustHD","R2OpenBUGS","frailtypack","anytime","fuzzyjoin","rockchalk","colorRamps","dynlm","likert","qdap","shinystan","fs","tinytex","gtrendsR","BRugs","dataMaid","coxed","tidygraph","dmetar","ivreg","anesrake","ATE","progress","VennDiagram","rmapshaper","plspm","missForest","MLmetrics","smacof","feather","cdlTools","crayon","Metrics","ggpmisc","units","tidymodels","parameters","Rfast","tidylog","quanteda.textplots","eha","mosaic","lda","polywog","NPC","wru","blme","qgraph","maxLik","tmvtnorm","WhatIf","neuralnet","FSA","sensitivitymw","venn","openssl","RcppRoll","kernlab","date","ez","tokenizers","multicon","cvTools","PerformanceAnalytics","beanplot","prettyR","preText","RSA","DHARMa","brglm2","diagis","dendextend","multilevel","faux","magick","BMS","speedglm","faraway","rprojroot","rasterVis","fpc","spatialEco","ggmosaic","numform","DT","webshot","urbnmapr","stats4","newsmap","vctrs","officer","circlize","robumeta","bestNormalize","svglite","lsa","DirectEffects","gganimate","changepoint","LSX","gamlss","see","qualtRics","eurostat","NbClust","pdp","vroom","pheatmap","qdapRegex","bcf","fect","ctgt","Design","spam","ggthemr","biglm","geoR","gcookbook","svMisc","tcltk","fitdistrplus","latentnet","pbkrtest","inline","KernSmooth","fossil","dclone","miscTools","goji","RJSONIO","entropy","causalsens","copula","formattable","gender","dichromat","RSiena","shapefiles","Weighted.Desc.Stat","dgo","MplusAutomation","GISTools","ggjoy","datasets","multcompView","gstat","acs","MNP","ecm","repmis","quanteda.dictionaries","BradleyTerry2","QuantPsyc","RSelenium","eeptools","spacetime","MBESS","nleqslv","DiagrammeR","mlr","ResourceSelection","flexmix","gdxrrw","rsq","NetworkInference","rsvd","influence.ME","poliscidata","stminsights","reghelper","geofacet","LiblineaR","fontcm","choroplethrMaps","ggiraphExtra","widyr","poLCA","facetscales","BayesPostEst","itsadug","BAS","partykit","htmltools","ggh4x","textdata","ggstatsplot","epitools","quanteda.corpora","flexsurv","nngeo","lavaan.survey","openintro","wbstats","extraDistr","BART","ade4","alpaca","ggnetwork","vip","mltools","amen","bacondecomp","bayestestR","keras","deldir","hms","segmented","R.matlab","htmlwidgets","DRDID","specr","clipr","ggpattern","collapse","apaTables","CircStats","mrp","mrpdata","arfima","tree","mc2d","permute","fUnitRoots","RWeka","TSA","QMSS","usdm","minqa","languageR","diagram","NLP","ggm","eiPack","epiDisplay","random","HEIfunctions","spBayes","treatSens","mstate","mboost","HH","monomvn","optiscale","circular","rootSolve","bcp","devEMF","simex","koRpus","ggplot","gapminder","packrat","mclogit","albersusa","WRS2","VineCopula","RVAideMemoire","versions","QCAGUI","RArcInfo","snowfall","modeest","ppcor","splines2","rethinking","IRanges","easyGgplot2","compositions","mda","utf8","formula.tools","TraMineR","WeightedCluster","berryFunctions","RPostgreSQL","MCMCvis","sphet","metafolio","gridBase","carData","gsubfn","graphicsQC","itertools","signal","expm","ggnet","Rmpi","StanHeaders","RSpectra","icaeDesign","broman","NetMix","networkD3","forestplot","tensorflow","waffle","censReg","jagsUI","INLA","ANOVAreplication","dfoptim","brant","sessioninfo","pvclust","DesignLibrary","bibliometrix","mvnfast","equivalence","sampling","texteffect","varhandle","scoring","nlWaldTest","githubinstall","velox","bggum","papeR","ggdist","recipes","electionsBR","redist","panelAR","coefplot2","SparseM","LSS","ggiraph","geojsonio","CausalImpact","Publish","vdem","WebPower","qte","frailtyEM","frailtySurv","xfun","insight","wordcloud2","mclust","somebm","tableHTML","base64enc","lawstat","tsibble","HonestDiD","webshot2","lpdensity","usethis","pbmcapply","graphlayouts","irtoys","textstem","semTable","rbow","BiocManager","dfadjust","artyfarty","zaminfluence","LaplacesDemon","EdSurvey","glm2","CircSpatial","timeSeries","sandwhich","R.methodsS3","matlab","ROAuth","anominate","bursts","bda","openNLP","RI2by2","mvnormtest","nonnest2","SemiParBIVProbit","DMwR","translateR","lhs","kknn","RSNNS","QCApro","clue","bayesm","endorse","animation","BenfordTests","attrition","taRifx","McSpatial","oce","games","lmodel2","norm","pamr","emdist","randomForestSRC","frontier","Rglpk","SPARQL","bartMachine","C50","ascii","ca","Gmisc","sensitivitymv","SemiPar","afex","multinomRob","ergm.count","cocor","brm","pbivnorm","superdiag","tis","magic","pwt","rr","ExtremeBounds","bindata","mellonMisc","heatmapFit","sas7bdat","rlecuyer","astsa","psychometric","testthat","jpeg","genderizeR","oglmx","mmpf","Imap","mapDK","MultinomialCI","R2admb","fGarch","ForeCA","xergm.common","modmarg","piecewiseSEM","heavy","pmr","extrafontdb","noncensus","do","Quandl","rbenchmark","hIRT","tnet","DAAG","eiCompare","Exact","EBMAforecast","streg","ifultools","BaylorEdPsych","cmvnorm","fredr","AlgDesign","spatialprobit","QRM","tesseract","sophistication","dotCall64","cleangeo","dyn","irlba","showtextdb","deming","rebus","democracyData","fiftystater","googleLanguageR","nomep","lpSolve","Rvoteview","tsDyn","downloader","markdown","blockTools","ivmodel","syuzhet","Rarity","GWmodel","arabicStemR","rowr","RRreg","reader","lmPerm","clusterSim","clValid","TMB","stmCorrViz","fastmatch","minpack.lm","superheat","wordVectors","yarrr","compute.es","compactr","dynsim","tjbal","BSDA","export","popbio","causalTree","Bullock","FNN","limSolve","rdpower","OpenMx","ancom.R","Benchmarking","DataExplorer","testit","BEST","invgamma","hier.part","psycho","urbnthemes","radiant.model","GADMTools","vegetarian","gdalUtils","gratia","mgcViz","mirtCAT","tnam","textir","shadowtext","santoku","LMERConvenienceFunctions","infer","ragg","shinyjs","overlapping","spDataLarge","oaxaca","countreg","HDtest","RMySQL","causalweight","edstan","benford.analysis","fastLink","formatR","jiebaR","qvcalc","automap","parrot","DiagrammeRsvg","rsvg","ivdesc","fabricatr","experiment","ipw","REdaS","backports","overlap","codebook","timelineS","misreport","KMsurv","vietnamcode","etable","mlbench","quickmatch","rcbalance","ggnewscale","dynpanel","fANCOVA","mgsub","TAM","sirt","biostat3","changepoint.np","socviz","WriteXLS","autumn","nmisc","exact2x2","gsl","jbmisc","swfscMisc","binsreg","robustlmm","tm.plugin.factiva","qpcR","pmdplyr","brew","mFilter","aods3","gmapsdistance","googleway","legislatoR","finalfit","manipulate","randomcoloR","colorBlindness","SDMPlay","proj4","class","dnr","correlation","argo","fpp","prais","RPostgres","ggfittext","designmatch","urltools","starbility","schoolmath","ICC","dtw","TSclust","powerMediation","rspatial","konfound","GLMMadaptive","dynamac","gutenbergr","SortedEffects","geobr","moderndive","zipWRUext2","dagitty","h2o","elastic","Kendall","bookdown","cld2","vdemdata","paletteer","robomit","httpuv","simpleboot","qvalue","future.apply","linkcomm","conjoint","zeallot","shades","TTR","ridge","mixtools","iml","precrec","esc","RobustSE","lmridge","fastglm","htmltab","doStata","tidyquant","ids","DESeq2","roll","ALEPlot","lime","ggtree","fda","USAboundaries","Rwordseg","easypackages","essurvey","gginnards","ggminimal","measurements","abjutils","ROCit","BayesianTools","bizdays","augsynth","tidysynth","ggbiplot","groundhog","cjpowR","colorblindr","psidR","transformr","qqman","arrow","plink","ritest","DIDdesign","readit","GetFREData","keyplayer","geomtextpath","PoissonBinomial","BIFIEsurvey","intsvy","roperators","udpipe","misty","popdictR","hommel","ggeasy","zTree","geodist","KRLS2","terra"],[2092,1583,1361,1243,1136,854,796,721,701,664,631,606,579,579,557,535,480,465,455,451,413,396,389,385,360,359,354,350,330,280,267,257,247,241,238,233,213,204,200,194,189,187,181,172,168,166,166,155,154,152,152,150,149,147,144,143,138,137,136,132,130,127,122,122,121,120,119,117,115,115,115,113,113,112,112,108,107,105,105,105,103,102,100,99,98,98,98,97,96,95,95,93,93,92,90,89,88,88,87,87,85,85,83,79,78,77,75,74,73,73,73,71,70,68,68,67,66,64,62,62,62,61,60,60,59,58,56,55,54,54,53,52,52,51,50,48,47,47,46,44,44,44,43,43,43,43,42,42,42,42,41,41,41,41,41,40,39,39,38,38,38,37,37,37,37,37,36,36,36,36,36,35,35,34,34,34,33,33,33,33,33,33,33,32,32,32,32,32,31,31,31,30,30,30,30,30,30,30,29,29,29,28,28,28,28,28,28,27,27,27,27,27,26,26,26,25,25,25,25,25,25,25,24,24,24,24,24,24,23,23,23,23,23,23,23,23,23,22,22,22,22,21,21,21,21,21,20,20,20,20,20,20,19,19,19,19,19,19,18,18,18,18,18,18,18,18,18,18,18,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,16,16,16,16,16,16,16,16,16,16,16,15,15,15,15,15,15,15,15,15,15,15,15,15,15,14,14,14,14,14,14,14,14,14,14,14,14,14,13,13,13,13,13,13,13,13,13,13,13,13,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Package<\/th>\n      <th>Number of times loaded<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":50,"columnDefs":[{"className":"dt-right","targets":1},{"name":"Package","targets":0},{"name":"Number of times loaded","targets":1}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+<div id="htmlwidget-7a6b35c75a92c22174cf" style="width:300px;height:auto;" class="datatables html-widget"></div>
+<script type="application/json" data-for="htmlwidget-7a6b35c75a92c22174cf">{"x":{"filter":"none","vertical":false,"data":[["ggplot2","dplyr","foreign","stargazer","tidyverse","xtable","plyr","gridExtra","lmtest","MASS","scales","car","sandwich","reshape2","stringr","haven","data.table","readstata13","tidyr","grid","lme4","Hmisc","texreg","readxl","psych","lubridate","ggpubr","broom","RColorBrewer","arm","plm","readr","lfe","ggthemes","estimatr","cowplot","rgdal","ggrepel","lattice","multiwayvcov","devtools","survey","parallel","AER","maptools","Zelig","magrittr","zoo","reshape","countrycode","margins","sjPlot","survival","knitr","sf","sp","rio","effects","quanteda","stats","nnet","maps","pscl","pacman","igraph","interplot","dotwhisker","boot","rgeos","Matching","extrafont","Amelia","forcats","tm","purrr","mediation","here","foreach","raster","viridis","kableExtra","coefplot","mvtnorm","xlsx","mgcv","MatchIt","stm","doParallel","patchwork","rstudioapi","tibble","Matrix","gtools","coda","ggeffects","stringi","plotrix","corrplot","ggmap","jtools","rms","rdrobust","caret","openxlsx","spdep","gdata","rstan","MCMCpack","mice","memisc","GGally","ggridges","gplots","doBy","janitor","sjmisc","tidytext","apsrtable","randomForest","DataCombine","interflex","modelsummary","glmnet","weights","cjoint","rdd","Rmisc","cregg","matrixStats","lavaan","pastecs","miceadds","fastDummies","ordinal","rjags","wordcloud","hrbrthemes","fixest","sjlabelled","gtable","multcomp","geosphere","clusterSEs","splines","RCurl","ggstance","RItools","cem","ebal","factoextra","base","Rcpp","Cairo","rworldmap","lmerTest","ltm","gmodels","sna","nlme","topicmodels","ri","e1071","pROC","DescTools","emmeans","glue","clubSandwich","SnowballC","latticeExtra","dummies","tmap","mapproj","cobalt","classInt","rgenoud","fields","aod","doMC","list","network","metafor","readtext","labelled","tseries","mapdata","wesanderson","tools","plotly","ZeligChoice","grDevices","statnet","ROCR","cshapes","descr","mlogit","systemfit","interactions","writexl","utils","mfx","FactoMineR","questionr","QCA","colorspace","CBPS","panelView","rlang","XML","directlabels","pwr","rstanarm","rvest","irr","rmarkdown","msm","spatstat","forecast","abind","simcf","optimx","jsonlite","sensemakr","randomizr","SetMethods","survminer","showtext","huxtable","naniar","ivpack","VGAM","sampleSelection","gsynth","vegan","ggcorrplot","brms","rddensity","ggsci","graphics","ergm","MuMIn","DeclareDesign","polycor","R2jags","httr","WDI","rstatix","betareg","srvyr","ggExtra","lemon","egg","latex2exp","coin","reporttools","Formula","broom.mixed","summarytools","gt","vcd","methods","optmatch","FindIt","nFactors","splitstackshape","prediction","tictoc","remotes","bayesplot","performance","psy","SDMTools","bit64","doRNG","rpart","snow","gbm","lsr","VIM","ri2","imputeTS","sjstats","PanelMatch","usmap","rnaturalearth","ggforce","strucchange","wnominate","beepr","xts","stringdist","pander","zeligverse","cluster","visreg","did","glmmADMB","sciplot","pbapply","sqldf","effsize","ineq","runjags","gpclib","merTools","ggbeeswarm","ggraph","tigris","tidycensus","table1","simPH","quantreg","moments","RSQLite","splm","pcse","GPArotation","PRROC","ggfortify","grf","glmmTMB","skimr","arsenal","tikzDevice","pBrackets","manifestoR","pracma","brglm","truncnorm","pglm","digest","wfe","xgboost","TOSTER","expss","tables","TeachingDemos","RcppArmadillo","numDeriv","emIRT","zipcode","commarobust","lm.beta","mitools","olsrr","semTools","statar","meta","spatialreg","flextable","coxme","caTools","Synth","urca","R2WinBUGS","compiler","rbounds","ggtern","xlsxjars","assertthat","rlist","reticulate","ggalluvial","rsample","corrgram","ggsignif","fst","quanteda.textstats","quanteda.textmodels","logr","doSNOW","sem","BayesTree","basicspace","rJava","chron","XLConnect","vars","rmeta","mnormt","mcmcplots","DBI","np","ggalt","DAMisc","shape","loo","lsmeans","rjson","ape","rddtools","ranger","dismo","stopwords","sm","tableone","text2vec","future","conflicted","furrr","gtsummary","effectsize","separationplot","locfit","EnvStats","exactRankTests","RgoogleMaps","hexbin","slam","reldist","MCMCglmm","ncdf4","logistf","poweRlaw","iterators","tile","party","RStata","dtplyr","Rtsne","verification","glmmML","tmaptools","erer","pdftools","pryr","xml2","rdlocrand","fmsb","ipumsr","modelr","rcompanion","glm.predict","ngram","states","viridisLite","tidybayes","ldatuning","starpolishr","BayesFactor","marginaleffects","fracdiff","ggmcmc","sfsmisc","calibrate","btergm","checkpoint","gam","fBasics","vioplot","Lmoments","gmm","rpart.plot","intergraph","png","BBmisc","dbarts","plotROC","quantmod","spacyr","timeDate","sysfonts","bife","lazyeval","htmlTable","ggspatial","renv","oddsratio","vtable","mapview","ggtext","lwgeom","gghighlight","hdm","leaflet","epiR","austin","akima","scatterplot3d","gee","doMPI","combinat","geepack","MatchingFrontier","oc","corpcor","gvlma","AICcmodavg","KRLS","mirt","robust","PBSmapping","bootstrap","shiny","plot3D","ellipse","nortest","ggsn","xergm","mokken","spduration","binom","choroplethr","nloptr","rgl","geometry","phyloseq","picante","corrr","bbmle","twitteR","R.utils","dataverse","dbplyr","rnaturalearthdata","tidyselect","ggplotify","qwraps2","spData","cmdstanr","WeightIt","rtweet","standardize","ZeligMultilevel","rtf","MSBVAR","textclean","ei","leaps","spgwr","quadprog","statmod","RTextTools","proxy","BMA","RecordLinkage","klaR","SuperLearner","mi","sparsereg","robustbase","yaml","semPlot","robustHD","R2OpenBUGS","frailtypack","anytime","fuzzyjoin","rockchalk","colorRamps","dynlm","likert","qdap","shinystan","fs","tinytex","gtrendsR","BRugs","dataMaid","coxed","tidygraph","dmetar","ivreg","anesrake","ATE","progress","VennDiagram","rmapshaper","plspm","missForest","MLmetrics","smacof","feather","cdlTools","crayon","Metrics","ggpmisc","units","tidymodels","parameters","Rfast","tidylog","quanteda.textplots","eha","mosaic","lda","polywog","NPC","wru","blme","qgraph","maxLik","tmvtnorm","WhatIf","neuralnet","FSA","sensitivitymw","venn","openssl","RcppRoll","kernlab","date","ez","tokenizers","multicon","cvTools","PerformanceAnalytics","beanplot","prettyR","preText","RSA","DHARMa","brglm2","diagis","dendextend","multilevel","faux","magick","BMS","speedglm","faraway","rprojroot","rasterVis","fpc","spatialEco","ggmosaic","numform","DT","webshot","urbnmapr","stats4","newsmap","vctrs","officer","circlize","robumeta","bestNormalize","svglite","lsa","DirectEffects","gganimate","changepoint","LSX","gamlss","see","qualtRics","eurostat","NbClust","pdp","vroom","pheatmap","qdapRegex","bcf","fect","ctgt","Design","spam","ggthemr","biglm","geoR","gcookbook","svMisc","tcltk","fitdistrplus","latentnet","pbkrtest","inline","KernSmooth","fossil","dclone","miscTools","goji","RJSONIO","entropy","causalsens","copula","formattable","gender","dichromat","RSiena","shapefiles","Weighted.Desc.Stat","dgo","MplusAutomation","GISTools","ggjoy","datasets","multcompView","gstat","acs","MNP","ecm","repmis","quanteda.dictionaries","BradleyTerry2","QuantPsyc","RSelenium","eeptools","spacetime","MBESS","nleqslv","DiagrammeR","mlr","ResourceSelection","flexmix","gdxrrw","rsq","NetworkInference","rsvd","influence.ME","poliscidata","stminsights","reghelper","geofacet","LiblineaR","fontcm","choroplethrMaps","ggiraphExtra","widyr","poLCA","facetscales","BayesPostEst","itsadug","BAS","partykit","htmltools","ggh4x","textdata","ggstatsplot","epitools","quanteda.corpora","flexsurv","nngeo","lavaan.survey","openintro","wbstats","extraDistr","BART","ade4","alpaca","ggnetwork","vip","mltools","amen","bacondecomp","bayestestR","keras","deldir","hms","segmented","R.matlab","htmlwidgets","DRDID","specr","clipr","ggpattern","collapse","apaTables","CircStats","mrp","mrpdata","arfima","tree","mc2d","permute","fUnitRoots","RWeka","TSA","QMSS","usdm","minqa","languageR","diagram","NLP","ggm","eiPack","epiDisplay","random","HEIfunctions","spBayes","treatSens","mstate","mboost","HH","monomvn","optiscale","circular","rootSolve","bcp","devEMF","simex","koRpus","ggplot","gapminder","packrat","mclogit","albersusa","WRS2","VineCopula","RVAideMemoire","versions","QCAGUI","RArcInfo","snowfall","modeest","ppcor","splines2","rethinking","IRanges","easyGgplot2","compositions","mda","utf8","formula.tools","TraMineR","WeightedCluster","berryFunctions","RPostgreSQL","MCMCvis","sphet","metafolio","gridBase","carData","gsubfn","graphicsQC","itertools","signal","expm","ggnet","Rmpi","StanHeaders","RSpectra","icaeDesign","broman","NetMix","networkD3","forestplot","tensorflow","waffle","censReg","jagsUI","INLA","ANOVAreplication","dfoptim","brant","sessioninfo","pvclust","DesignLibrary","bibliometrix","mvnfast","equivalence","sampling","texteffect","varhandle","scoring","nlWaldTest","githubinstall","velox","bggum","papeR","ggdist","recipes","electionsBR","redist","panelAR","coefplot2","SparseM","LSS","ggiraph","geojsonio","CausalImpact","Publish","vdem","WebPower","qte","frailtyEM","frailtySurv","xfun","insight","wordcloud2","mclust","somebm","tableHTML","base64enc","lawstat","tsibble","HonestDiD","webshot2","lpdensity","usethis","pbmcapply","graphlayouts","irtoys","textstem","semTable","rbow","BiocManager","dfadjust","artyfarty","zaminfluence","LaplacesDemon","EdSurvey","glm2","CircSpatial","timeSeries","sandwhich","R.methodsS3","matlab","ROAuth","anominate","bursts","bda","openNLP","RI2by2","mvnormtest","nonnest2","SemiParBIVProbit","DMwR","translateR","lhs","kknn","RSNNS","QCApro","clue","bayesm","endorse","animation","BenfordTests","attrition","taRifx","McSpatial","oce","games","lmodel2","norm","pamr","emdist","randomForestSRC","frontier","Rglpk","SPARQL","bartMachine","C50","ascii","ca","Gmisc","sensitivitymv","SemiPar","afex","multinomRob","ergm.count","cocor","brm","pbivnorm","superdiag","tis","magic","pwt","rr","ExtremeBounds","bindata","mellonMisc","heatmapFit","sas7bdat","rlecuyer","astsa","psychometric","testthat","jpeg","genderizeR","oglmx","mmpf","Imap","mapDK","MultinomialCI","R2admb","fGarch","ForeCA","xergm.common","modmarg","piecewiseSEM","heavy","pmr","extrafontdb","noncensus","do","Quandl","rbenchmark","hIRT","tnet","DAAG","eiCompare","Exact","EBMAforecast","streg","ifultools","BaylorEdPsych","cmvnorm","fredr","AlgDesign","spatialprobit","QRM","tesseract","sophistication","dotCall64","cleangeo","dyn","irlba","showtextdb","deming","rebus","democracyData","fiftystater","googleLanguageR","nomep","lpSolve","Rvoteview","tsDyn","downloader","markdown","blockTools","ivmodel","syuzhet","Rarity","GWmodel","arabicStemR","rowr","RRreg","reader","lmPerm","clusterSim","clValid","TMB","stmCorrViz","fastmatch","minpack.lm","superheat","wordVectors","yarrr","compute.es","compactr","dynsim","tjbal","BSDA","export","popbio","causalTree","Bullock","FNN","limSolve","rdpower","OpenMx","ancom.R","Benchmarking","DataExplorer","testit","BEST","invgamma","hier.part","psycho","urbnthemes","radiant.model","GADMTools","vegetarian","gdalUtils","gratia","mgcViz","mirtCAT","tnam","textir","shadowtext","santoku","LMERConvenienceFunctions","infer","ragg","shinyjs","overlapping","spDataLarge","oaxaca","countreg","HDtest","RMySQL","causalweight","edstan","benford.analysis","fastLink","formatR","jiebaR","qvcalc","automap","parrot","DiagrammeRsvg","rsvg","ivdesc","fabricatr","experiment","ipw","REdaS","backports","overlap","codebook","timelineS","misreport","KMsurv","vietnamcode","etable","mlbench","quickmatch","rcbalance","ggnewscale","dynpanel","fANCOVA","mgsub","TAM","sirt","biostat3","changepoint.np","socviz","WriteXLS","autumn","nmisc","exact2x2","gsl","jbmisc","swfscMisc","binsreg","robustlmm","tm.plugin.factiva","qpcR","pmdplyr","brew","mFilter","aods3","gmapsdistance","googleway","legislatoR","finalfit","manipulate","randomcoloR","colorBlindness","SDMPlay","proj4","class","dnr","correlation","argo","fpp","prais","RPostgres","ggfittext","designmatch","urltools","starbility","schoolmath","ICC","dtw","TSclust","powerMediation","rspatial","konfound","GLMMadaptive","dynamac","gutenbergr","SortedEffects","geobr","moderndive","zipWRUext2","dagitty","h2o","elastic","Kendall","bookdown","cld2","vdemdata","paletteer","robomit","httpuv","simpleboot","qvalue","future.apply","linkcomm","conjoint","zeallot","shades","TTR","ridge","mixtools","iml","precrec","esc","RobustSE","lmridge","fastglm","htmltab","doStata","tidyquant","ids","DESeq2","roll","ALEPlot","lime","ggtree","fda","USAboundaries","Rwordseg","easypackages","essurvey","gginnards","ggminimal","measurements","abjutils","ROCit","BayesianTools","bizdays","augsynth","tidysynth","ggbiplot","groundhog","cjpowR","colorblindr","psidR","transformr","qqman","arrow","plink","ritest","DIDdesign","readit","GetFREData","keyplayer","geomtextpath","PoissonBinomial","BIFIEsurvey","intsvy","roperators","udpipe","misty","popdictR","hommel","ggeasy","zTree","geodist","KRLS2","terra"],[2092,1583,1361,1243,1136,854,796,721,701,664,631,606,579,579,557,535,480,465,455,451,413,396,389,385,360,359,354,350,330,280,267,257,247,241,238,233,213,204,200,194,189,187,181,172,168,166,166,155,154,152,152,150,149,147,144,143,138,137,136,132,130,127,122,122,121,120,119,117,115,115,115,113,113,112,112,108,107,105,105,105,103,102,100,99,98,98,98,97,96,95,95,93,93,92,90,89,88,88,87,87,85,85,83,79,78,77,75,74,73,73,73,71,70,68,68,67,66,64,62,62,62,61,60,60,59,58,56,55,54,54,53,52,52,51,50,48,47,47,46,44,44,44,43,43,43,43,42,42,42,42,41,41,41,41,41,40,39,39,38,38,38,37,37,37,37,37,36,36,36,36,36,35,35,34,34,34,33,33,33,33,33,33,33,32,32,32,32,32,31,31,31,30,30,30,30,30,30,30,29,29,29,28,28,28,28,28,28,27,27,27,27,27,26,26,26,25,25,25,25,25,25,25,24,24,24,24,24,24,23,23,23,23,23,23,23,23,23,22,22,22,22,21,21,21,21,21,20,20,20,20,20,20,19,19,19,19,19,19,18,18,18,18,18,18,18,18,18,18,18,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,16,16,16,16,16,16,16,16,16,16,16,15,15,15,15,15,15,15,15,15,15,15,15,15,15,14,14,14,14,14,14,14,14,14,14,14,14,14,13,13,13,13,13,13,13,13,13,13,13,13,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Package<\/th>\n      <th>Number of times loaded<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":50,"columnDefs":[{"className":"dt-right","targets":1},{"name":"Package","targets":0},{"name":"Number of times loaded","targets":1}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 
@@ -12604,7 +13142,7 @@ font-style: inherit;">sd =</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">1</span>))</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] -2.200131  2.109852</code></pre>
+<pre><code>[1] -1.784790  1.980944</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -12622,7 +13160,7 @@ font-style: inherit;">sd =</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">1</span>))</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1]  8.111646 11.623129</code></pre>
+<pre><code>[1]  7.765565 12.238691</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -12640,7 +13178,7 @@ font-style: inherit;">sd =</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">10</span>))</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] -17.87705  23.42228</code></pre>
+<pre><code>[1] -22.61690  22.66648</code></pre>
 </div>
 </div>
 </section>
@@ -12726,7 +13264,7 @@ font-style: inherit;">1000</span>, <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">simulate</span>()))</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.949792</code></pre>
+<pre><code>[1] 0.950329</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -12746,7 +13284,7 @@ font-style: inherit;">sd =</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">1</span>)))</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.950398</code></pre>
+<pre><code>[1] 0.949736</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -12766,7 +13304,7 @@ font-style: inherit;">sd =</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">10</span>)))</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.950256</code></pre>
+<pre><code>[1] 0.949711</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><span class="co" style="color: #5E5E5E;
 background-color: null;
@@ -12785,7 +13323,7 @@ font-style: inherit;">alpha =</span> .<span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">1</span>)))</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.900727</code></pre>
+<pre><code>[1] 0.900389</code></pre>
 </div>
 </div>
 <p>In all cases, the average coverage hovers around <img src="https://latex.codecogs.com/png.latex?1-%5Calpha">.</p>
@@ -14780,13 +15318,7 @@ font-style: inherit;">+</span> year, <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">data =</span> dat)</span></code></pre></div></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>The variables 'treat:factor(time_to_treat)-27:factor(cohort)1989',
-'treat:factor(time_to_treat)-26:factor(cohort)1989',
-'treat:factor(time_to_treat)-25:factor(cohort)1989',
-'treat:factor(time_to_treat)-24:factor(cohort)1989',
-'treat:factor(time_to_treat)-23:factor(cohort)1989',
-'treat:factor(time_to_treat)-22:factor(cohort)1989' and 111 others have been
-removed because of collinearity (see $collin.var).</code></pre>
+<pre><code>The variables 'treat:factor(time_to_treat)-27:factor(cohort)1989', 'treat:factor(time_to_treat)-26:factor(cohort)1989', 'treat:factor(time_to_treat)-25:factor(cohort)1989', 'treat:factor(time_to_treat)-24:factor(cohort)1989', 'treat:factor(time_to_treat)-23:factor(cohort)1989', 'treat:factor(time_to_treat)-22:factor(cohort)1989' and 102 others have been removed because of collinearity (see $collin.var).</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><span class="co" style="color: #5E5E5E;
 background-color: null;
@@ -18637,7 +19169,7 @@ background-color: null;
 font-style: inherit;">"D"</span>] </span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>         D 
--0.7680385 </code></pre>
+-0.8089633 </code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -18664,7 +19196,7 @@ background-color: null;
 font-style: inherit;">"D"</span>]</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>         D 
--0.7680385 </code></pre>
+-0.8089633 </code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -18676,90 +19208,132 @@ font-style: inherit;">".*"</span>)</span></code></pre></div></div>
 <div class="cell-output-display">
 <!-- preamble start -->
 
-    <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
-
     <script>
-      // Create table-specific functions using external factory
-      const tableFns_5nutxhvo2eulmhulcdfh = TinyTable.createTableFunctions("tinytable_5nutxhvo2eulmhulcdfh");
+
+      function styleCell_3swjd7dwercdbdb4bo6i(i, j, css_id) {
+          var table = document.getElementById("tinytable_3swjd7dwercdbdb4bo6i");
+          var cell = table.rows[i]?.cells[j];  // Safe navigation to avoid errors
+          if (cell) {
+              console.log(`Styling cell at (${i}, ${j}) with class ${css_id}`);
+              cell.classList.add(css_id);
+          } else {
+              console.warn(`Cell at (${i}, ${j}) not found.`);
+          }
+      }
+      function insertSpanRow(i, colspan, content) {
+        var table = document.getElementById('tinytable_3swjd7dwercdbdb4bo6i');
+        var newRow = table.insertRow(i);
+        var newCell = newRow.insertCell(0);
+        newCell.setAttribute("colspan", colspan);
+        // newCell.innerText = content;
+        // this may be unsafe, but innerText does not interpret <br>
+        newCell.innerHTML = content;
+      }
+      function spanCell_3swjd7dwercdbdb4bo6i(i, j, rowspan, colspan) {
+        var table = document.getElementById("tinytable_3swjd7dwercdbdb4bo6i");
+        const targetRow = table.rows[i];
+        const targetCell = targetRow.cells[j];
+        for (let r = 0; r < rowspan; r++) {
+          // Only start deleting cells to the right for the first row (r == 0)
+          if (r === 0) {
+            // Delete cells to the right of the target cell in the first row
+            for (let c = colspan - 1; c > 0; c--) {
+              if (table.rows[i + r].cells[j + c]) {
+                table.rows[i + r].deleteCell(j + c);
+              }
+            }
+          }
+          // For rows below the first, delete starting from the target column
+          if (r > 0) {
+            for (let c = colspan - 1; c >= 0; c--) {
+              if (table.rows[i + r] && table.rows[i + r].cells[j]) {
+                table.rows[i + r].deleteCell(j);
+              }
+            }
+          }
+        }
+        // Set rowspan and colspan of the target cell
+        targetCell.rowSpan = rowspan;
+        targetCell.colSpan = colspan;
+      }
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 } ], css_id: 'tinytable_css_yvtxifhpyikwndgieseo',}, 
-          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 } ], css_id: 'tinytable_css_du1s7do4n6kpku240ygh',}, 
-          { positions: [ { i: '6', j: 2 }, { i: '6', j: 3 }, { i: '6', j: 4 } ], css_id: 'tinytable_css_728z3pdvnjidx7dgs7bc',}, 
-          { positions: [ { i: '6', j: 1 } ], css_id: 'tinytable_css_5cpvvazsw06fyewxkyil',}, 
-          { positions: [ { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 } ], css_id: 'tinytable_css_1usy6v8srldyi9bmtt3j',}, 
-          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_054m032mhil30a1hrjb7',}, 
+          { positions: [ { i: 0, j: 1 }, { i: 0, j: 3 }, { i: 0, j: 2 },  ], css_id: 'tinytable_css_zdf348ge57jl08k4u0pl',}, 
+          { positions: [ { i: 0, j: 0 },  ], css_id: 'tinytable_css_wfofekklgrunv8orvi9s',}, 
+          { positions: [ { i: 6, j: 0 },  ], css_id: 'tinytable_css_sedr70v0qlxeojj2dh60',}, 
+          { positions: [ { i: 1, j: 0 }, { i: 2, j: 0 }, { i: 3, j: 0 }, { i: 4, j: 0 }, { i: 5, j: 0 },  ], css_id: 'tinytable_css_oqfa04tskyysroctkscy',}, 
+          { positions: [ { i: 1, j: 1 }, { i: 4, j: 1 }, { i: 5, j: 1 }, { i: 2, j: 1 }, { i: 3, j: 1 }, { i: 1, j: 2 }, { i: 2, j: 2 }, { i: 3, j: 2 }, { i: 4, j: 2 }, { i: 5, j: 2 }, { i: 3, j: 3 }, { i: 4, j: 3 }, { i: 1, j: 3 }, { i: 2, j: 3 }, { i: 5, j: 3 },  ], css_id: 'tinytable_css_g9iq6jmbn0z4d7mv26b6',}, 
+          { positions: [ { i: 6, j: 2 }, { i: 6, j: 1 }, { i: 6, j: 3 },  ], css_id: 'tinytable_css_31idsw1qbg43hwd0rcmr',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_5nutxhvo2eulmhulcdfh.styleCell(cell.i, cell.j, group.css_id);
+                  styleCell_3swjd7dwercdbdb4bo6i(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
-    /* tinytable css entries after */
-    #tinytable_5nutxhvo2eulmhulcdfh td.tinytable_css_yvtxifhpyikwndgieseo, #tinytable_5nutxhvo2eulmhulcdfh th.tinytable_css_yvtxifhpyikwndgieseo { text-align: center }
-    #tinytable_5nutxhvo2eulmhulcdfh td.tinytable_css_du1s7do4n6kpku240ygh, #tinytable_5nutxhvo2eulmhulcdfh th.tinytable_css_du1s7do4n6kpku240ygh { text-align: left }
-    #tinytable_5nutxhvo2eulmhulcdfh td.tinytable_css_728z3pdvnjidx7dgs7bc, #tinytable_5nutxhvo2eulmhulcdfh th.tinytable_css_728z3pdvnjidx7dgs7bc {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.1em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-    #tinytable_5nutxhvo2eulmhulcdfh td.tinytable_css_5cpvvazsw06fyewxkyil, #tinytable_5nutxhvo2eulmhulcdfh th.tinytable_css_5cpvvazsw06fyewxkyil {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.1em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_5nutxhvo2eulmhulcdfh td.tinytable_css_1usy6v8srldyi9bmtt3j, #tinytable_5nutxhvo2eulmhulcdfh th.tinytable_css_1usy6v8srldyi9bmtt3j {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-    #tinytable_5nutxhvo2eulmhulcdfh td.tinytable_css_054m032mhil30a1hrjb7, #tinytable_5nutxhvo2eulmhulcdfh th.tinytable_css_054m032mhil30a1hrjb7 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+      /* tinytable css entries after */
+      .table td.tinytable_css_zdf348ge57jl08k4u0pl, .table th.tinytable_css_zdf348ge57jl08k4u0pl { text-align: center; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+      .table td.tinytable_css_wfofekklgrunv8orvi9s, .table th.tinytable_css_wfofekklgrunv8orvi9s { text-align: left; border-top: solid #d3d8dc 0.1em; border-bottom: solid #d3d8dc 0.05em; }
+      .table td.tinytable_css_sedr70v0qlxeojj2dh60, .table th.tinytable_css_sedr70v0qlxeojj2dh60 { text-align: left; border-bottom: solid #d3d8dc 0.1em; }
+      .table td.tinytable_css_oqfa04tskyysroctkscy, .table th.tinytable_css_oqfa04tskyysroctkscy { text-align: left; }
+      .table td.tinytable_css_g9iq6jmbn0z4d7mv26b6, .table th.tinytable_css_g9iq6jmbn0z4d7mv26b6 { text-align: center; }
+      .table td.tinytable_css_31idsw1qbg43hwd0rcmr, .table th.tinytable_css_31idsw1qbg43hwd0rcmr { text-align: center; border-bottom: solid #d3d8dc 0.1em; }
     </style>
     <div class="container">
-      <table class="tinytable" id="tinytable_5nutxhvo2eulmhulcdfh" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
-        
+      <table class="table table-borderless" id="tinytable_3swjd7dwercdbdb4bo6i" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         <thead>
+        
               <tr>
-                <th scope="col" data-row="0" data-col="1"> </th>
-                <th scope="col" data-row="0" data-col="2">Correct</th>
-                <th scope="col" data-row="0" data-col="3">Confounded</th>
-                <th scope="col" data-row="0" data-col="4">Auxiliary</th>
+                <th scope="col"> </th>
+                <th scope="col">Correct</th>
+                <th scope="col">Confounded</th>
+                <th scope="col">Auxiliary</th>
               </tr>
         </thead>
         
         <tbody>
                 <tr>
-                  <td data-row="1" data-col="1">(Intercept)</td>
-                  <td data-row="1" data-col="2">-0.042</td>
-                  <td data-row="1" data-col="3">2.357</td>
-                  <td data-row="1" data-col="4">0.795</td>
+                  <td>(Intercept)</td>
+                  <td>-0.022</td>
+                  <td>2.388</td>
+                  <td>0.797</td>
                 </tr>
                 <tr>
-                  <td data-row="2" data-col="1"></td>
-                  <td data-row="2" data-col="2">(0.024)</td>
-                  <td data-row="2" data-col="3">(0.022)</td>
-                  <td data-row="2" data-col="4">(0.006)</td>
+                  <td></td>
+                  <td>(0.024)</td>
+                  <td>(0.022)</td>
+                  <td>(0.006)</td>
                 </tr>
                 <tr>
-                  <td data-row="3" data-col="1">D</td>
-                  <td data-row="3" data-col="2">1.051</td>
-                  <td data-row="3" data-col="3">-0.768</td>
-                  <td data-row="3" data-col="4">-0.603</td>
+                  <td>D</td>
+                  <td>1.011</td>
+                  <td>-0.809</td>
+                  <td>-0.602</td>
                 </tr>
                 <tr>
-                  <td data-row="4" data-col="1"></td>
-                  <td data-row="4" data-col="2">(0.025)</td>
-                  <td data-row="4" data-col="3">(0.031)</td>
-                  <td data-row="4" data-col="4">(0.008)</td>
+                  <td></td>
+                  <td>(0.025)</td>
+                  <td>(0.031)</td>
+                  <td>(0.008)</td>
                 </tr>
                 <tr>
-                  <td data-row="5" data-col="1">Z</td>
-                  <td data-row="5" data-col="2">3.016</td>
-                  <td data-row="5" data-col="3"></td>
-                  <td data-row="5" data-col="4"></td>
+                  <td>Z</td>
+                  <td>3.025</td>
+                  <td></td>
+                  <td></td>
                 </tr>
                 <tr>
-                  <td data-row="6" data-col="1"></td>
-                  <td data-row="6" data-col="2">(0.025)</td>
-                  <td data-row="6" data-col="3"></td>
-                  <td data-row="6" data-col="4"></td>
+                  <td></td>
+                  <td>(0.025)</td>
+                  <td></td>
+                  <td></td>
                 </tr>
         </tbody>
       </table>
@@ -18886,10 +19460,10 @@ font-style: inherit;">q =</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">1</span>)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.2174983</code></pre>
+<pre><code>[1] 0.2269998</code></pre>
 </div>
 </div>
-<p>Confounders which explain 22% of both <img src="https://latex.codecogs.com/png.latex?X"> and <img src="https://latex.codecogs.com/png.latex?Z"> are sufficiently strong to change the estimated treatment effect by 100%.</p>
+<p>Confounders which explain 23% of both <img src="https://latex.codecogs.com/png.latex?X"> and <img src="https://latex.codecogs.com/png.latex?Z"> are sufficiently strong to change the estimated treatment effect by 100%.</p>
 <p>The <img src="https://latex.codecogs.com/png.latex?RV_%7B1/4%7D"> is:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><span class="fu" style="color: #4758AB;
@@ -18906,7 +19480,7 @@ font-style: inherit;">q =</span> .<span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">25</span>)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.05960842</code></pre>
+<pre><code>[1] 0.0624974</code></pre>
 </div>
 </div>
 <p>Confounders which explain 6% of both <img src="https://latex.codecogs.com/png.latex?X"> and <img src="https://latex.codecogs.com/png.latex?Z"> are sufficiently strong to change the estimated treatment effect by 25%.</p>
@@ -18941,14 +19515,14 @@ Model Formula: Y ~ D
 Null hypothesis: q = 0.25 and reduce = TRUE 
 
 Unadjusted Estimates of ' D ':
-  Coef. estimate: -0.76804 
-  Standard Error: 0.03124 
-  t-value: -6.14624 
+  Coef. estimate: -0.80896 
+  Standard Error: 0.03134 
+  t-value: -6.45405 
 
 Sensitivity Statistics:
-  Partial R2 of treatment with outcome: 0.05701 
-  Robustness Value, q = 0.25 : 0.05961 
-  Robustness Value, q = 0.25 alpha = 0.05 : 0.041 
+  Partial R2 of treatment with outcome: 0.06249 
+  Robustness Value, q = 0.25 : 0.0625 
+  Robustness Value, q = 0.25 alpha = 0.05 : 0.04394 
 
 For more information, check summary.</code></pre>
 </div>
@@ -21228,11 +21802,15 @@ background-color: null;
 font-style: inherit;">times=</span><span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">3</span>)</span></code></pre></div></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in microbenchmark(f_map(), f_by(), times = 3): less accurate nanosecond
+times to avoid potential integer overflows</code></pre>
+</div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Unit: milliseconds
-    expr      min       lq     mean   median       uq      max neval cld
- f_map() 353.1756 353.7146 374.7025 354.2537 385.4660 416.6783     3   a
-  f_by() 352.6630 353.1206 358.2463 353.5781 361.0379 368.4977     3   a</code></pre>
+    expr      min      lq     mean   median       uq      max neval cld
+ f_map() 327.1575 327.703 328.1253 328.2484 328.6092 328.9700     3   a
+  f_by() 322.2630 328.103 333.2066 333.9431 338.6785 343.4139     3   a</code></pre>
 </div>
 </div>
 

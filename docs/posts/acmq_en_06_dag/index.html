@@ -97,7 +97,7 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-e90bad98e516f7b17791ed06aed0ce78.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-d112aeb535a375cec29e2b92ca8e9758.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -616,8 +616,8 @@ Y = \alpha_0 + \alpha_1 Z + \nu \label{eq:interpret-controls2}
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>mod <span class="ot">&lt;-</span> <span class="fu">lm</span>(Y <span class="sc">~</span> X)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(mod)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>(Intercept)           X 
-0.002645653 1.698860415 </code></pre>
+<pre><code> (Intercept)            X 
+0.0003841575 1.7056832651 </code></pre>
 </div>
 </div>
 </section>
@@ -634,7 +634,7 @@ Y = \alpha_0 + \alpha_1 Z + \nu \label{eq:interpret-controls2}
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(mod)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> (Intercept)            X 
--0.005582844  1.495980588 </code></pre>
+-0.003920851  1.497183730 </code></pre>
 </div>
 </div>
 </section>
@@ -652,8 +652,8 @@ Y = \alpha_0 + \alpha_1 Z + \nu \label{eq:interpret-controls2}
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>mod <span class="ot">&lt;-</span> <span class="fu">lm</span>(Y <span class="sc">~</span> X)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(mod)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>(Intercept)           X 
-0.006383363 1.696201329 </code></pre>
+<pre><code> (Intercept)            X 
+6.965923e-05 1.698331e+00 </code></pre>
 </div>
 </div>
 <p>The model with the control variable produces a biased estimate of the causal effect of <span class="math inline">\(X\)</span> on <span class="math inline">\(Y\)</span>, which is about 0.45:</p>
@@ -662,7 +662,7 @@ Y = \alpha_0 + \alpha_1 Z + \nu \label{eq:interpret-controls2}
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(mod)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(Intercept)           X           Z 
-0.001874629 0.447969444 0.488376094 </code></pre>
+0.001220143 0.449989450 0.487882145 </code></pre>
 </div>
 </div>
 </section>
@@ -682,7 +682,7 @@ Y = \alpha_0 + \alpha_1 Z + \nu \label{eq:interpret-controls2}
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(mod)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> (Intercept)            X           Z2 
--0.005974197  0.502601146  0.995273339 </code></pre>
+-0.007493872  0.495299482  1.009134033 </code></pre>
 </div>
 </div>
 </section>
@@ -730,14 +730,14 @@ Y = \alpha_0 + \alpha_1 Z + \nu \label{eq:interpret-controls2}
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Constant</td>
+<td style="text-align: left;">-0.0</td>
 <td style="text-align: left;">0.0</td>
 <td style="text-align: left;">0.0</td>
-<td style="text-align: left;">0.0</td>
-<td style="text-align: left;">0.0</td>
-<td style="text-align: left;">0.0</td>
-<td style="text-align: left;">0.0</td>
-<td style="text-align: left;">0.0</td>
-<td style="text-align: left;">0.0</td>
+<td style="text-align: left;">-0.0</td>
+<td style="text-align: left;">-0.0</td>
+<td style="text-align: left;">-0.0</td>
+<td style="text-align: left;">-0.0</td>
+<td style="text-align: left;">-0.0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(X\)</span></td>
@@ -745,7 +745,7 @@ Y = \alpha_0 + \alpha_1 Z + \nu \label{eq:interpret-controls2}
 <td style="text-align: left;">1.5</td>
 <td style="text-align: left;">0.5</td>
 <td style="text-align: left;">-0.2</td>
-<td style="text-align: left;">-0.0</td>
+<td style="text-align: left;">0.0</td>
 <td style="text-align: left;">-0.2</td>
 <td style="text-align: left;">0.2</td>
 <td style="text-align: left;">-0.0</td>
