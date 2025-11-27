@@ -110,6 +110,11 @@ APT_PKGS=(
   fonts-dejavu-core
   fonts-liberation
 
+  # languages
+  php-cli
+  luarocks
+  composer
+
   # build tools
   build-essential
 )
@@ -197,6 +202,8 @@ if prompt_block "uv"; then
   uv python install --default
   uv tool install ruff
   uv tool install pytest
+  cd $HOME
+  uv venv
 fi
 
 ###############################################################################
