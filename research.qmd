@@ -9,9 +9,10 @@ The data and code used in my research are usually archived by the <a href="https
 
 ## Articles
 
-- Arel-Bundock, Briggs, Doucouliagos, Aviña Mendoza, and Stanley. Forthcoming. [Quantitative political science research is greatly underpowered.](research/arel-bundock_briggs_doucouliagos_avina_stanley_2025_quantitative_political_science_research_is_greatly_underpowered.pdf) *Journal of Politics*  
-- Arel-Bundock, Pelc. Forthcoming. [Buy-in for buyouts: attitudes toward compensation for reforms.](research/arel-bundock_pelc_2025_buy_in_for_buyouts_attitudes_toward_compensation_for_reforms.pdf) *Journal of Politics.*  
-* Fraccaroli, Arel-Bundock, Blyth. 2025. [What do central bankers talk about when they talk about inflation? The rise and fall of inflation narratives.](https://doi.org/10.1080/13563467.2025.2504392) *New Political Economy.*
+- Arel-Bundock, Briggs, Doucouliagos, Aviña Mendoza, and Stanley. 2026 [Quantitative political science research is greatly underpowered.](research/arel-bundock_briggs_doucouliagos_avina_stanley_2025_quantitative_political_science_research_is_greatly_underpowered.pdf) *Journal of Politics*  
+- Arel-Bundock, Pelc. 2026 [Buy-in for buyouts: attitudes toward compensation for reforms.](research/arel-bundock_pelc_2025_buy_in_for_buyouts_attitudes_toward_compensation_for_reforms.pdf) *Journal of Politics.*  
+- Rohrer, Arel-Bundock. 2026. [Models as prediction machines: How to convert confusing coefficients into clear quantities](research/rohrer_arel-bundock_2025_models_as_prediction_machines_how_to_convert_confusing_coefficients_into_clear_quantities.pdf). *Advances in Methods and Practices in Psychological Science.*
+- Fraccaroli, Arel-Bundock, Blyth. 2026. [What do central bankers talk about when they talk about inflation? The rise and fall of inflation narratives.](https://doi.org/10.1080/13563467.2025.2504392) *New Political Economy.*
 - Roland, Arel-Bundock, Crasnic, Römgens. 2025. [What do citizens in tax havens think? The EU blacklist and public opinion in Switzerland](research/roland_arel-bundock_crasnic_romgens_2025_what_do_citizens_in_tax_havens_think.pdf). *Journal of European Integration.*  
 - Arel-Bundock, Greifer, Heiss. 2024. [How to interpret statistical models using marginaleffects in R and Python.](research/arel-bundock_greifer_heiss_2024_how_to_interpret_statistical_models_using_marginaleffects_in_r_and_python.pdf) *Journal of Statistical Software.*  
 - Arel-Bundock, McCrain. 2024. [Software citations in political science.](research/arel-bundock_mccrain_2023_software_citations_in_political_science.pdf) *PS: Political Science.*  
