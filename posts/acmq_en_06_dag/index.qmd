@@ -49,7 +49,7 @@ and (4) parental income increases their children's income.
 
 These causal relationships can be represented by the following DAG:
 
-```{tikz, echo=FALSE, out-width="50%"}
+```{tikz, echo=FALSE, out.width="50%"}
 \usetikzlibrary{graphs,arrows,positioning}    
 \tikzset{main node/.style={circle,draw,minimum size=1cm,inner sep=0pt}}    
 \tikzset{    
@@ -131,8 +131,7 @@ The second important characteristic of a DAG is that it is "acyclic". In this co
 
 For example, this graph is a valid DAG, as it does not include a cycle:
 
-```{tikz, echo=FALSE}
-#| out-width: 25%
+```{tikz, echo=FALSE, out.width="25%"}
 \begin{tikzpicture}[->, x=1cm, y=1cm]
 \node (X) at (0,0) {$A$};
 \node (Z1) at (1,0) {$B$};
@@ -146,8 +145,7 @@ For example, this graph is a valid DAG, as it does not include a cycle:
 
 This graph is *not* a valid DAG, as it includes a cycle:
 
-```{tikz, echo=FALSE}
-#| out-width: 25%
+```{tikz, echo=FALSE, out.width="25%"}
 \begin{tikzpicture}[->, x=1cm, y=1cm]
 \node (X) at (0,0) {$A$};
 \node (Z1) at (1,0) {$B$};
@@ -170,8 +168,7 @@ Previously, we saw that a DAG can only represent a unidirectional causal effect.
 
 Consider the following DAG:
 
-```{tikz, echo=FALSE}
-#| out-width: 25%
+```{tikz, echo=FALSE, out.width="25%"}
 \begin{tikzpicture}[->, x=3cm]
 \node (X) at (0,0) {Rain};
 \node (Y) at (1,0) {Soil Moisture};
@@ -183,8 +180,7 @@ When it rains, the soil becomes moist. In this example, rain causes soil moistur
 
 Statistical information can also flow along more complex paths. For example, individuals with risky sexual behaviors are more likely to contract a sexually transmitted infection (STI) and experience a burning sensation during urination:
 
-```{tikz, echo = FALSE}
-#| out-width: 50%
+```{tikz, echo = FALSE, out.width="25%"}
 \begin{tikzpicture}[->, x=3cm]
 \node (X) at (0,0) [align=center] {Risky\\Behavior};
 \node (Y) at (1,0) {Infection};
@@ -219,9 +215,7 @@ The rest of this section describes the characteristics of these three types of p
 
 A fork is composed of a cause $B$ and two effects $A$ and $C$. For example, a heatwave has two consequences: it raises the mercury level in the thermometer and increases ice cream sales.
 
-```{tikz}
-#| echo: false
-#| out-width: 50%
+```{tikz, echo=FALSE, out.width="50%"}
 \begin{tikzpicture}[->, x=3cm]
 \node (X) at (0,0) {Mercury};
 \node (Y) at (1,0) {Temperature};
@@ -242,9 +236,7 @@ In chapter \ref{sec:ols}, we studied the linear regression model using least squ
 
 A chain is a sequence of two causal relationships: $A$ causes $B$, and $B$ causes $C$. We have already considered an example of a chain in the previous section: risky sexual behaviors increase the likelihood of contracting an STI, and an infection increases the risk of feeling a burning sensation during urination.
 
-```{tikz}
-#| echo: false
-#| out-width: 25%
+```{tikz, echo=FALSE, out.width="25%"}
 \begin{tikzpicture}[->, x=3cm]
 \node (X) at (0,0) [align=center] {Risky behavior};
 \node (Y) at (1,0) {Infection};
@@ -264,9 +256,7 @@ After observing the central link of a chain, the effect no longer helps us predi
 
 A collider is composed of two variables $A$ and $C$ that contribute to causing the same effect $B$. For example, a hockey team is more likely to win if it plays well and if the referee is biased in its favor.
 
-```{tikz}
-#| echo: false
-#| out-width: 50%
+```{tikz, echo=FALSE, out.width="50%"}
 \begin{tikzpicture}[->, x=3cm]
 \node (X) at (0,0)  [align=center] {Team\\Performance};
 \node (Y) at (1,0)  [align=center] {Victory};
@@ -299,9 +289,7 @@ A \rightarrow \boxed{B} \leftarrow C && \mbox{Open}
 
 Finally, it is useful to highlight a counterintuitive phenomenon: controlling the descendant of a collision opens the path. For example, in the following DAG, the path between $A$ and $C$ is closed by the collision $A\rightarrow B\leftarrow C$. However, if we control $D$, the flow of information is reversed, and the path between $A$ and $C$ becomes open:
 
-```{tikz}
-#| echo: false
-#| out-width: 25%
+```{tikz, echo=FALSE, out.width="25%"}
 \begin{tikzpicture}[->, x=1cm, y=1cm]
 \node (X) at (0,0) {$A$};
 \node (Y) at (1,0) {$B$};
@@ -336,9 +324,7 @@ A \rightarrow \boxed{B} \leftarrow C \rightarrow D \rightarrow E && \mbox{Open}
 
 Since controlling the descendant of a collision reverses the flow of information, this path is open:
 
-```{tikz}
-#| echo: false
-#| out-width: 25%
+```{tikz, echo=FALSE, out.width="25%"}
 \begin{tikzpicture}[->, x=1cm, y=1cm]
 \node (V) at (0,0) {$A$};
 \node (W) at (1,0) {$B$};
@@ -370,9 +356,7 @@ The first rule of causal identification is to avoid controlling for a variable t
 
 To understand the intuition behind this rule, consider a DAG representing a theoretical model of wage determination based on gender:
 
-```{tikz}
-#| echo: false
-#| out-width: 25%
+```{tikz, echo=FALSE, out.width="25%"}
 \begin{tikzpicture}[->]
 \node (G) at (0,0) {Gender};
 \node (O) at (1,-1) {Occupation};
@@ -406,9 +390,7 @@ To check if condition 2 of causal identification is met, proceed in three steps:
 
 For example, imagine a researcher is interested in the causal effect of family breakdown (e.g., divorce) on the likelihood of a person becoming homeless:
 
-```{tikz}
-#| echo: false
-#| out-width: 50%
+```{tikz, echo=FALSE, out.width="50%"}
 \begin{tikzpicture}[->, x=2cm]
 \node (X) at (0,0) [align=center] {Family Breakdown};
 \node (Y) at (2,0) [align=center] {Homelessness};
@@ -432,9 +414,7 @@ Intuitively, rule 2 of causal identification indicates how to eliminate spurious
 
 To illustrate how the rules of causal identification can be deployed in practice, we revisit the DAG with which we opened the chapter:
 
-```{tikz}
-#| echo: false
-#| out-width: 50%
+```{tikz, echo=FALSE, out.width="50%"}
 \begin{tikzpicture}[->, x=3cm, y=2cm]
 \node (E) at (0,0) {Education};
 \node (R) at (1,0) [align=center] {Individual\\ Income};
@@ -452,9 +432,7 @@ In this example, the researcher is trying to estimate the causal effect of "Educ
 
 Rule #2 of causal identification tells us to close all backdoor paths. In this case, there is a backdoor path between the cause and effect:
 
-```{tikz}
-#| echo: false
-#| out-width: 50%
+```{tikz, echo=FALSE, out.width="50%"}
 \begin{tikzpicture}[->, x=2.8cm]
 \node (E) at (0,0) {Education};
 \node (P) at (1,0) [align=center] {Parents'\\ Income};
