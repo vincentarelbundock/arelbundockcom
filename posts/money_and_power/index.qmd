@@ -130,7 +130,7 @@ Instead of extracting the estimates from the `lm()` model manually, we can use t
 ```{r}
 fit = function(data) {
   model = lm(Y ~ D, data = data)
-  out = avg_comparisons(model, variables = "D")
+  out = marginaleffects::avg_comparisons(model, variables = "D")
   return(out)
 }
 
@@ -168,7 +168,7 @@ dgp = declare_model(
 estimator = declare_estimator(handler = 
   function(data) {
     model = lm(Y ~ D, data = data)
-    out = avg_comparisons(model, variables = "D")
+    out = marginaleffects::avg_comparisons(model, variables = "D")
     return(out)
   }
 )
@@ -233,11 +233,11 @@ dgp = declare_model(
 fit = function(data) {
   # Linear model with regression adjustement for covariates
   adjusted =  lm(Y ~ D * (X1 + X2), data = data)
-  adjusted = avg_comparisons(adjusted, variables = "D", vcov = "HC3")
+  adjusted = marginaleffects::avg_comparisons(adjusted, variables = "D", vcov = "HC3")
 
   # Linear model with a single binary predictor
   unadjusted =  lm(Y ~ D, data = data)
-  unadjusted = avg_comparisons(unadjusted, variables = "D", vcov = "HC3")
+  unadjusted = marginaleffects::avg_comparisons(unadjusted, variables = "D", vcov = "HC3")
 
   # Combine the results
   out = rbind(adjusted, unadjusted)
@@ -295,7 +295,7 @@ estimator = declare_estimator(handler =
   function(data) {
     # average treatment effect
     model = lm(Y ~ D, data = data)
-    out = avg_comparisons(model, variables = "D")
+    out = marginaleffects::avg_comparisons(model, variables = "D")
 
     # fixed cost
     fixed = 1000
@@ -345,4 +345,3 @@ plot(cost ~ sample_size, data = p, type = "l")
 ```
 
 This graph shows that the costs increase linearly in sample size, but that the gains in terms of statistical power flatten out. After about 1500 observations, statistical power does not increase much anymore, even if we pour more money into data collection.
-

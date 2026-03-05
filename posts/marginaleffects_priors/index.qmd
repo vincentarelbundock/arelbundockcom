@@ -21,7 +21,6 @@ library(brms)
 library(ggplot2)
 library(marginaleffects)
 library(modelsummary)
-options(brms.backend = "cmdstanr")
 theme_set(theme_minimal())
 
 titanic <- read.csv("https://vincentarelbundock.github.io/Rdatasets/csv/Stat2Data/Titanic.csv")

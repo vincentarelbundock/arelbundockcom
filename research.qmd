@@ -4,7 +4,10 @@ The data and code used in my research are usually archived by the <a href="https
 
 ## Books
 
-- Arel-Bundock, Vincent. 2026. *Model to Meaning: How to Interpret Statistical Models with `marginaleffects` for R and Python. CRC Press.* [Free online version](https://marginaleffects.com) and [paper copy available from Routledge.](https://routledge.com/9781032908724)
+- Arel-Bundock, Vincent. 2026. *Model to Meaning: How to Interpret Statistical Models with `marginaleffects` for R and Python. CRC Press.* 
+    - [Free online version](https://marginaleffects.com) 
+    - [Paper copy](https://routledge.com/9781032908724) available from Routledge.. 
+    - [Book review](https://doi.org/10.1080/01621459.2026.2626478) by Professor Betancourt in the Journal of the American Statistical Association.
 - Arel-Bundock. 2021. [Analyse Causale et Méthodes Quantitatives.](research/arel-bundock_2021_analyse_causale_et_methodes_quantitatives.pdf) Presses de l'Université de Montréal.
 
 ## Articles
