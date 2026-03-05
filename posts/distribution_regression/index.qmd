@@ -14,8 +14,7 @@ options(ggplot2.discrete.colour = okabeito)
 library(ggplot2)
 ggplot2::theme_set(ggplot2::theme_bw())
 ```
-```{css}
-#| echo: false
+```{css, echo=FALSE}
 .table {
   font-size: smaller;
   line-height: .2em;
@@ -188,7 +187,7 @@ distreg <- function(FUN) {
 ```
 
 ```{r}
-#| warning = FALSE
+#| warning: false
 distreg(FUN_pred_observed)
 ```
 
