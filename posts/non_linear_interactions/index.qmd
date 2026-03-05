@@ -11,11 +11,9 @@ bibliography: references.bib
 okabeito <- c('#E69F00', '#56B4E9', '#009E73', '#F0E442', '#0072B2', '#D55E00', '#CC79A7', '#999999', '#000000')
 options(ggplot2.discrete.fill = okabeito)
 options(ggplot2.discrete.colour = okabeito)
-# hrbrthemes::import_roboto_condensed()
 options(width = 120)
-library(hrbrthemes)
 library(ggplot2)
-ggplot2::theme_set(hrbrthemes::theme_ipsum_ps())
+ggplot2::theme_set(theme_bw())
 ```
 
 Political Scientists absolutely looove regression models with multiplicative interactions [@brambor2006;@Bra2004]. In "How Much Should we Trust Estimates from Multiplicative Interaction Models?" Hainmueller, Mummolo, and Xu (HMX) criticize the standard practice of entering these interactions linearly, and they propose two alternative strategies, using binning or kernel estimation [@hmx2019].
