@@ -49,8 +49,7 @@ and (4) parental income increases their children's income.
 
 These causal relationships can be represented by the following DAG:
 
-```{tikz, echo=FALSE}
-#| out-width: 50%
+```{tikz, echo=FALSE, out-width="50%"}
 \usetikzlibrary{graphs,arrows,positioning}    
 \tikzset{main node/.style={circle,draw,minimum size=1cm,inner sep=0pt}}    
 \tikzset{    
