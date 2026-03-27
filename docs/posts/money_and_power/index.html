@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sample Size Calculations in <code>R</code>: Money vs. Power — Vincent Arel-Bundock</title>
+  
+  
+  
+  <link rel="stylesheet" href="/assets/page.css">
+  <link rel="stylesheet" href="/assets/calepin.css">
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '\\[', right: '\\]', display: true}
+    ],
+    ignoredClasses: ['nodollar']
+  });"></script>
+  
+</head>
+<body>
+  <a href="#main-content" class="visually-hidden focusable">Skip to main content</a>
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="navbar-inner">
+    <button class="navbar-btn navbar-toggle" id="sidebar-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+    </button>
+    
+<ul class="navbar-nav left" id="navbar-left-menu">
+  
+  
+    
+      
+  <li>
+    <a href="/index.html">
+      About
+    </a>
+  </li>
+      
+  <li>
+    <a href="/blog.html">
+      Blog
+    </a>
+  </li>
+      
+  <li>
+    <a href="/research.html">
+      Research
+    </a>
+  </li>
+      
+  <li>
+    <a href="/books.html">
+      Books
+    </a>
+  </li>
+      
+  <li>
+    <a href="/code.html">
+      Code
+    </a>
+  </li>
+      
+  <li>
+    <a href="/data.html">
+      Data
+    </a>
+  </li>
+      
+    
+  
+  
+  
+  
+</ul>
+
+    <ul class="navbar-nav right">
+  
+  
+  <li>
+    <a href="mailto:vincent.arel-bundock@umontreal.ca">
+      <span class="nav-icon" style="-webkit-mask-image: url(/assets/fontawesome/solid/envelope.svg); mask-image: url(/assets/fontawesome/solid/envelope.svg); width: 20px; height: 20px;"></span>
+      
+      
+    </a>
+  </li>
+  
+  
+  
+  <li>
+    <a href="https://bsky.app/profile/vincentab.bsky.social">
+      <span class="nav-icon" style="-webkit-mask-image: url(/assets/fontawesome/brands/bluesky.svg); mask-image: url(/assets/fontawesome/brands/bluesky.svg); width: 20px; height: 20px;"></span>
+      
+      
+    </a>
+  </li>
+  
+  
+  
+  <li>
+    <a href="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&hl">
+      <span class="nav-icon" style="-webkit-mask-image: url(/assets/fontawesome/brands/google-scholar.svg); mask-image: url(/assets/fontawesome/brands/google-scholar.svg); width: 20px; height: 20px;"></span>
+      
+      
+    </a>
+  </li>
+  
+  
+  
+  
+  
+  
+  
+  <li>
+  <button class="navbar-btn" data-search-toggle aria-label="Search (Ctrl+K)">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+  </button>
+</li>
+<div class="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="search-modal">
+    <div class="search-input-wrap">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input class="search-input" type="text" placeholder="Search..." aria-label="Search" aria-controls="search-results" aria-autocomplete="list" role="combobox" aria-expanded="false">
+      <span class="search-kbd">Esc</span>
+    </div>
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results">
+      <div class="search-hint">Start typing to search... <span class="search-kbd">Ctrl</span>+<span class="search-kbd">K</span></div>
+    </div>
+    <div class="visually-hidden" aria-live="polite" id="search-status"></div>
+  </div>
+</div>
+<script type="module">
+  const overlay = document.querySelector('.search-overlay');
+  const toggle = document.querySelector('[data-search-toggle]');
+  const input = overlay.querySelector('.search-input');
+  const resultsEl = overlay.querySelector('.search-results');
+  let selectedIdx = -1;
+
+  // Preload pagefind immediately
+  const pagefind = await import('/pagefind/pagefind.js');
+
+  function escHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  const statusEl = document.getElementById('search-status');
+
+  async function doSearch(query) {
+    if (!query.trim()) {
+      resultsEl.innerHTML = '<div class="search-hint">Start typing to search... <span class="search-kbd">Ctrl</span>+<span class="search-kbd">K</span></div>';
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+      statusEl.textContent = '';
+      selectedIdx = -1;
+      return;
+    }
+
+    const search = await pagefind.search(query);
+    const results = await Promise.all(search.results.slice(0, 15).map(r => r.data()));
+    selectedIdx = -1;
+    input.removeAttribute('aria-activedescendant');
+
+    if (results.length === 0) {
+      resultsEl.innerHTML = '<div class="search-hint">No results found.</div>';
+      input.setAttribute('aria-expanded', 'false');
+      statusEl.textContent = 'No results found.';
+      return;
+    }
+
+    input.setAttribute('aria-expanded', 'true');
+    statusEl.textContent = results.length + ' result' + (results.length === 1 ? '' : 's') + ' found.';
+    resultsEl.innerHTML = results.map((r, i) =>
+      '<a class="search-result" id="search-result-' + i + '" role="option" href="' + escHtml(r.url) + '">' +
+        '<div class="search-result-title">' + escHtml(r.meta.title || r.url) + '</div>' +
+        '<div class="search-result-text">' + (r.excerpt || '') + '</div>' +
+      '</a>'
+    ).join('');
+  }
+
+  function updateSelected() {
+    const items = resultsEl.querySelectorAll('.search-result');
+    items.forEach((el, i) => {
+      el.classList.toggle('selected', i === selectedIdx);
+      el.setAttribute('aria-selected', i === selectedIdx ? 'true' : 'false');
+    });
+    if (items[selectedIdx]) {
+      items[selectedIdx].scrollIntoView({ block: 'nearest' });
+      input.setAttribute('aria-activedescendant', 'search-result-' + selectedIdx);
+    }
+  }
+
+  function open() {
+    overlay.classList.add('active');
+    input.value = '';
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
+    resultsEl.innerHTML = '<div class="search-hint">Start typing to search... <span class="search-kbd">Ctrl</span>+<span class="search-kbd">K</span></div>';
+    statusEl.textContent = '';
+    selectedIdx = -1;
+    setTimeout(() => input.focus(), 50);
+  }
+  function close() {
+    overlay.classList.remove('active');
+    // Return focus to the toggle button
+    if (toggle) toggle.focus();
+  }
+
+  let debounce = null;
+  input.addEventListener('input', function() {
+    clearTimeout(debounce);
+    debounce = setTimeout(() => doSearch(input.value), 100);
+  });
+
+  input.addEventListener('keydown', function(e) {
+    const items = resultsEl.querySelectorAll('.search-result');
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      selectedIdx = Math.min(selectedIdx + 1, items.length - 1);
+      updateSelected();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      selectedIdx = Math.max(selectedIdx - 1, 0);
+      updateSelected();
+    } else if (e.key === 'Enter' && items[selectedIdx]) {
+      e.preventDefault();
+      items[selectedIdx].click();
+    }
+  });
+
+  if (toggle) toggle.addEventListener('click', open);
+  overlay.addEventListener('click', function(e) {
+    if (e.target === overlay) close();
+  });
+  document.addEventListener('keydown', function(e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); open(); }
+    if (e.key === 'Escape') close();
+  });
+</script>
+  
+  
+  
+  <li>
+  <button class="navbar-btn" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+    <span class="icon-sun" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+    <span class="icon-moon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+  </button>
+</li>
+<script src="/assets/theme.js"></script>
+  
+  
+</ul>
+  </div>
+</nav>
+
+  <div class="site-container no-sidebar">
+
+    <main id="main-content" class="content-main">
+      <article>
+        
+
+<nav class="breadcrumbs" aria-label="Breadcrumbs">
+  
+  
+    <a href="/">Home</a>
+    <span class="separator">/</span>
+  
+  
+  
+    <span>Posts</span>
+    <span class="separator">/</span>
+  
+  
+  
+    <a href="/posts/money_and_power/">Money And Power</a>
+    <span class="separator">/</span>
+  
+  
+  
+    <span aria-current="page">Sample Size Calculations in <code>R</code>: Money vs. Power</span>
+  
+  
+</nav>
+
+
+<header class="page-header">
+  <h1>Sample Size Calculations in <code>R</code>: Money vs. Power</h1>
+  
+  <p class="date">November 29, 2024</p>
+  
+</header>
+
+<div class="split-wrapper">
+  <div class="split-rendered">
+    <style>
+@media (prefers-color-scheme: light) {
+/*
+ * theme "GitHub" generated by syntect
+ */
+
+.code {
+ color: #333333;
+ background-color: #ffffff;
+}
+
+.comment {
+ color: #969896;
+}
+.keyword.operator, .support.constant {
+ color: #a71d5d;
+}
+.constant.language {
+ color: #0086b3;
+}
+.keyword, .storage {
+ color: #a71d5d;
+}
+.storage.type {
+ color: #a71d5d;
+}
+.support.type {
+ color: #0086b3;
+}
+.variable {
+ color: #0086b3;
+}
+.variable.language {
+ color: #df5000;
+}
+.variable.parameter.function {
+ color: #030303;
+}
+.entity.name.function, .entity {
+ color: #795da3;
+}
+.support.function {
+ color: #0086b3;
+}
+.entity.name.type, .entity.other.inherited-class {
+ color: #000000;
+}
+.support.class {
+ color: #0086b3;
+}
+.entity.name.exception {
+ color: #f93232;
+}
+.entity.name.section {
+}
+.constant.numeric, .constant {
+ color: #0086b3;
+}
+.constant.character, .string, .string .punctuation {
+ color: #183691;
+}
+.string.regexp, .string.regexp .constant.character, .string.regexp .punctuation {
+ color: #009926;
+}
+.constant.other.symbol {
+ color: #990073;
+}
+.string .source, .text .source {
+ color: #333333;
+}
+.variable.other.property {
+ color: #030303;
+}
+.entity.name {
+ color: #333333;
+}
+.invalid {
+ color: #0f0000;
+}
+.entity.name.tag {
+ color: #63a35c;
+}
+.punctuation.definition.tag {
+ color: #030303;
+}
+.meta.tag .string .punctuation {
+ color: #183691;
+}
+.constant.character.entity {
+ color: #000000;
+}
+.entity.other.attribute-name {
+ color: #795da3;
+}
+.meta.tag .string.quoted, .meta.tag .string.quoted .constant.character.entity {
+ color: #183691;
+}
+.meta.selector, .meta.selector .entity, .meta.selector .entity .punctuation, .entity.name.tag.css, .entity.other.attribute-name.class, .keyword.control.html.sass {
+ color: #63a35c;
+}
+.entity.other.attribute-name.class, .constant.other.unit {
+ color: #795da3;
+}
+.support.type.property-name, .support.constant.property-value {
+ color: #0086b3;
+}
+.keyword.other.special-method.ruby.gem {
+ color: #0086b3;
+}
+.variable.other.block.ruby {
+ color: #000000;
+}
+.support.function.prelude, .variable.other.generic-type.haskell {
+ color: #000000;
+}
+.constant.other.haskell, .support.constant.haskell {
+ color: #445588;
+}
+.meta.diff, .meta.diff.header {
+ color: #75715e;
+}
+.markup.deleted {
+ color: #770000;
+ background-color: #ffdddd;
+}
+.markup.inserted {
+ color: #003300;
+ background-color: #ddffdd;
+}
+.markup.changed {
+ color: #ececec;
+}
+
+pre:has(> code.code), pre:has(> code.output), pre:has(> code.warning), pre:has(> code.error), pre:has(> code.message) { background-color: #ffffff; color: #333333; }
+}
+@media (prefers-color-scheme: dark) {
+/*
+ * theme "Nord" generated by syntect
+ */
+
+.code {
+ color: #d8dee9;
+ background-color: #2e3440;
+}
+
+.comment, .punctuation.definition.comment {
+ color: #616e88;
+}
+.constant.numeric {
+ color: #b48ead;
+}
+.constant.language {
+ color: #81a1c1;
+}
+.constant.character.escape {
+ color: #ebcb8b;
+}
+.constant.other.placeholder {
+ color: #ebcb8b;
+}
+.constant.other {
+ color: #d8dee9;
+}
+.entity.name.class {
+ color: #8fbcbb;
+}
+.entity.name.struct {
+ color: #8fbcbb;
+}
+.entity.name.enum {
+ color: #8fbcbb;
+}
+.entity.name.union {
+ color: #8fbcbb;
+}
+.entity.name.trait {
+ color: #8fbcbb;
+}
+.entity.name.interface {
+ color: #8fbcbb;
+font-weight: bold;
+}
+.entity.name.type {
+ color: #81a1c1;
+}
+.entity.other.inherited-class {
+ color: #8fbcbb;
+}
+.entity.name.function {
+ color: #88c0d0;
+}
+.entity.name.function.constructor {
+ color: #88c0d0;
+}
+.entity.name.function.destructor {
+ color: #88c0d0;
+}
+.entity.name.namespace {
+ color: #8fbcbb;
+}
+.entity.name.constant {
+ color: #81a1c1;
+}
+.entity.name.label {
+ color: #5e81ac;
+}
+.entity.name.section {
+ color: #88c0d0;
+}
+.entity.name.tag {
+ color: #81a1c1;
+}
+.entity.other.attribute-name {
+ color: #8fbcbb;
+}
+.invalid.illegal {
+ color: #d8dee9;
+ background-color: #bf616a;
+}
+.invalid.deprecated {
+ color: #d8dee9;
+ background-color: #ebcb8b;
+}
+.keyword.control {
+ color: #81a1c1;
+}
+.keyword.control.conditional {
+ color: #81a1c1;
+}
+.keyword.control.import {
+ color: #81a1c1;
+}
+.punctuation.definition.keyword {
+ color: #81a1c1;
+}
+.keyword.other {
+ color: #81a1c1;
+}
+.keyword.operator, .keyword.operator.assignment, .keyword.operator.arithmetic, .keyword.operator.bitwise, .keyword.operator.logical, .keyword.operator.word {
+ color: #81a1c1;
+}
+.markup.heading {
+ color: #88c0d0;
+}
+.markup.list.unnumbered, .markup.list.numbered {
+ color: #d8dee9;
+}
+.markup.bold {
+font-weight: bold;
+}
+.markup.italic {
+font-style: italic;
+}
+.markup.inserted {
+ color: #a3be8c;
+}
+.markup.deleted {
+ color: #bf616a;
+}
+.markup.changed {
+ color: #ebcb8b;
+}
+.markup.quote {
+ color: #616e88;
+}
+.markup.raw.inline, .markup.raw.block {
+ color: #8fbcbb;
+}
+.markup.other {
+ background-color: #eceff4;
+}
+.punctuation.separator, .punctuation.terminator {
+ color: #eceff4;
+}
+.punctuation.separator.continuation, .punctuation.accessor {
+ color: #81a1c1;
+}
+.punctuation.definition.tag {
+ color: #81a1c1;
+}
+.storage.type, .storage.modifier {
+ color: #81a1c1;
+}
+.string.quoted.single, .string.quoted.double, .string.quoted.triple, .string.quoted.other, .string.unquoted {
+ color: #a3be8c;
+}
+.punctuation.definition.string.begin, .punctuation.definition.string.end {
+ color: #a3be8c;
+}
+.string.regexp {
+ color: #ebcb8b;
+}
+.support.constant {
+ color: #8fbcbb;
+}
+.support.function {
+ color: #88c0d0;
+}
+.support.module {
+ color: #8fbcbb;
+}
+.support.type {
+ color: #8fbcbb;
+}
+.support.class {
+ color: #8fbcbb;
+}
+.text.html.basic, .text.xml {
+ color: #eceff4;
+}
+.variable.other, .variable.other.readwrite {
+ color: #d8dee9;
+}
+.punctuation.definition.variable {
+ color: #81a1c1;
+}
+.variable.other.constant {
+ color: #81a1c1;
+}
+.variable.language {
+ color: #81a1c1;
+}
+.variable.parameter {
+ color: #d8dee9;
+}
+.variable.other.member {
+ color: #d8dee9;
+}
+.variable.function {
+ color: #88c0d0;
+}
+.constant.numeric.line-number.find-in-files {
+ color: #d8dee9;
+}
+.constant.numeric.line-number.match.find-in-files {
+ color: #88c0d0;
+}
+.entity.name.filename.find-in-files {
+ color: #8fbcbb;
+}
+.text.find-in-files {
+ color: #d8dee9;
+}
+.source.c .keyword.control.import.include.c, .source.c .meta.preprocessor.c .keyword.control.import.c, .source.c\2b \2b  .keyword.control.import.include.c\2b \2b , .source.c\2b \2b  .meta.preprocessor.c\2b \2b  .keyword.control.import.c\2b \2b  {
+ color: #5e81ac;
+}
+.source.c .keyword.operator.word.c, .source.c\2b \2b  .keyword.operator.word.c\2b \2b  {
+ color: #88c0d0;
+font-style: italic;
+}
+.source.css .support.type.property-name.css, .source.sass .support.type.property-name.sass, .source.css .support.type.vendor-prefix.css {
+ color: #d8dee9;
+}
+.source.css .constant.other.color.rgb-value.css, .source.sass .constant.other.rgb-value.sass {
+ color: #b48ead;
+}
+.source.css .support.constant.color.w3c-special-color-keyword.css, .source.css .support.constant.property-value.css, .source.sass .support.constant.property-value.sass {
+ color: #81a1c1;
+}
+.source.css .entity.other.pseudo-class.css {
+ color: #8fbcbb;
+}
+.source.css .keyword.control.at-rule.media.css, .source.css .punctuation.definition.keyword.css, .source.sass .keyword.control.at-rule.sass {
+ color: #d08770;
+}
+.source.css .support.constant.color.w3c-standard-color-name.css {
+ color: #81a1c1;
+font-style: italic;
+}
+.source.css .entity.other.attribute-name.id.css, .source.sass .entity.other.attribute-name.id.sass {
+font-weight: bold;
+}
+.source.diff .meta.diff.range.context {
+ color: #8fbcbb;
+}
+.source.diff .meta.diff.header.from-file {
+ color: #8fbcbb;
+}
+.source.diff .punctuation.definition.from-file {
+ color: #8fbcbb;
+}
+.source.diff .punctuation.definition.separator {
+ color: #81a1c1;
+}
+.source.go .support.function.builtin.go {
+font-style: italic;
+}
+.text.html.basic .constant.character.entity.html {
+ color: #ebcb8b;
+}
+.variable.annotation.java, .punctuation.definition.annotation.java {
+ color: #d08770;
+}
+.punctuation.accessor.dot.java {
+ color: #eceff4;
+}
+.support.other.package.java {
+ color: #8fbcbb;
+}
+.source.java .comment.block.documentation.javadoc .punctuation.definition.entity.html {
+ color: #81a1c1;
+}
+.source.java .entity.name.constant {
+ color: #d8dee9;
+}
+.source.java .keyword.other.documentation, .source.java .comment.block.documentation.javadoc .punctuation.definition.keyword.javadoc {
+ color: #8fbcbb;
+}
+.source.java .variable.parameter.type.java {
+ color: #8fbcbb;
+}
+.source.java .entity.other.inherited-class.java {
+ color: #8fbcbb;
+font-weight: bold;
+}
+.source.java .keyword.declaration.implements.java {
+ color: #81a1c1;
+}
+.source.json .meta.structure.dictionary.json .meta.structure.dictionary.key.json .string.quoted.double.json, .source.json.sublime .meta.structure.dictionary.json .meta.structure.dictionary.key.json .string.quoted.double.json {
+ color: #8fbcbb;
+}
+.source.json .meta.structure.dictionary.json .punctuation.definition.string.begin.json, .source.json .meta.structure.dictionary.json .punctuation.definition.string.end.json, .source.json.sublime .meta.structure.dictionary.json .punctuation.definition.string.begin.json, .source.json.sublime .meta.structure.dictionary.json .punctuation.definition.string.end.json {
+ color: #eceff4;
+}
+.text.html.markdown .punctuation.definition.raw.code-fence.begin.markdown, .text.html.markdown .punctuation.definition.raw.code-fence.end.markdown, .text.html.markdown .markup.raw.code-fence.markdown .constant.other.language-name.markdown {
+ color: #8fbcbb;
+}
+.text.html.markdown .punctuation.definition.list_item.markdown, .text.html.markdown .markup.list.numbered.bullet.markdown {
+ color: #81a1c1;
+}
+.text.html.markdown .markup.quote.markdown .punctuation.definition.blockquote.markdown {
+ color: #8fbcbb;
+}
+.text.html.markdown .meta.link.inline.description.markdown, .text.html.markdown .meta.image.inline.description.markdown, .text.html.markdown .meta.link.reference.description.markdown, .text.html.markdown .constant.other.reference.link.markdown, .text.html.markdown .entity.name.reference.link.markdown {
+ color: #88c0d0;
+}
+.text.html.markdown .punctuation.definition.link.begin.markdown, .text.html.markdown .punctuation.definition.link.end.markdown, .text.html.markdown .punctuation.definition.image.begin.markdown, .text.html.markdown .punctuation.definition.image.end.markdown, .text.html.markdown .punctuation.definition.constant.begin.markdown, .text.html.markdown .punctuation.definition.constant.end.markdown {
+ color: #81a1c1;
+}
+.text.html.markdown .punctuation.separator.table-cell.markdown, .text.html.markdown .punctuation.section.table-header.markdown {
+ color: #81a1c1;
+}
+.text.html.markdown .meta.table.header.markdown {
+ color: #88c0d0;
+}
+.text.html.markdown .punctuation.definition.thematic-break.markdown {
+ color: #81a1c1;
+font-weight: bold;
+}
+.embedding.php .text.html.basic .punctuation.section.embedded.begin.php, .embedding.php .text.html.basic .punctuation.section.embedded.end.php {
+ color: #5e81ac;
+}
+.embedding.php .text.html.basic .comment.block.documentation.phpdoc.php .keyword.other.phpdoc.php {
+ color: #8fbcbb;
+}
+.embedding.php .text.html.basic .support.other.namespace.php {
+ color: #8fbcbb;
+}
+.source.python .meta.annotation.python .meta.qualified-name.python .support.function.builtin.python, .source.python .punctuation.definition.annotation.python {
+ color: #d08770;
+}
+.support.function.builtin.python {
+font-style: italic;
+}
+.source.python .support.type.exception.python {
+ color: #8fbcbb;
+}
+.source.python .support.type.python {
+ color: #81a1c1;
+}
+.source.sass .variable.parameter.sass {
+ color: #d8dee9;
+font-weight: bold;
+}
+.source.ruby .support.function.builtin.ruby {
+font-style: italic;
+}
+.source.shell .support.function.builtin.shell {
+font-style: italic;
+}
+.text.xml .entity.name.tag.namespace {
+ color: #8fbcbb;
+}
+.text.xml .meta.tag.sgml.doctype.xml, .text.xml .meta.tag.preprocessor .entity.name.tag, .text.xml .meta.tag.preprocessor.xml .punctuation.definition.tag.begin.xml, .text.xml .meta.tag.preprocessor.xml .punctuation.definition.tag.end.xml, .text.xml .meta.tag.sgml.doctype.xml .punctuation.definition.tag.begin.xml, .text.xml .meta.tag.sgml.doctype.xml .punctuation.definition.tag.end.xml {
+ color: #5e81ac;
+}
+.text.xml .string.unquoted.cdata.xml .punctuation.definition.string.begin.xml, .text.xml .string.unquoted.cdata.xml .punctuation.definition.string.end.xml {
+ color: #d08770;
+font-style: italic;
+}
+.source.yaml .entity.name.tag {
+ color: #8fbcbb;
+}
+.sublimelinter.mark.warning {
+ color: #ebcb8b;
+}
+.sublimelinter.mark.error {
+ color: #bf616a;
+}
+.markup.ignored.git_gutter {
+ color: #616e88;
+}
+.markup.untracked.git_gutter {
+ color: #88c0d0;
+}
+.markup.inserted.git_gutter {
+ color: #a3be8c;
+}
+.markup.changed.git_gutter {
+ color: #ebcb8b;
+}
+.markup.deleted.git_gutter {
+ color: #bf616a;
+}
+.source.js .tag.decorator.js .entity.name.tag.js, .source.js .tag.decorator.js .punctuation.definition.tag.js {
+ color: #d08770;
+}
+.source.js .string.quoted.js, .source.js .string.quoted.jsx, .source.js .meta.class.js .meta.class.property.js .string.interpolated.js, .source.js .string.interpolated.js, .source.js .string.template.js {
+ color: #a3be8c;
+}
+.source.js .variable.other.constant.js {
+ color: #d8dee9;
+font-weight: bold;
+}
+.source.js .constant.other.object.key.js .string.unquoted.label.js, .source.js .variable.other.readwrite.js {
+ color: #d8dee9;
+}
+.source.js .meta.class.js .meta.class.property.js .variable.other.property.js {
+ color: #88c0d0;
+}
+.source.js .variable.other.property.static.js {
+font-style: italic;
+}
+.source.js .variable.other.class.js {
+ color: #8fbcbb;
+}
+.source.js .string.interpolated.js .keyword.other.substitution.begin.js, .source.js .string.interpolated.js .keyword.other.substitution.end.js, .source.js .punctuation.definition.template-expression.begin.js, .source.js .punctuation.definition.template-expression.end.js {
+ color: #5e81ac;
+}
+.source.js .keyword.operator.spread.js {
+ color: #81a1c1;
+}
+.source.js .meta.export.js .variable.other.readwrite.js {
+ color: #8fbcbb;
+}
+.source.ts .meta.class.ts .entity.other.inherited-class.ts {
+ color: #8fbcbb;
+font-weight: bold;
+}
+.source.ts .entity.name.type.class.ts, .source.ts .entity.name.type.enum.ts {
+ color: #8fbcbb;
+}
+.source.ts .entity.name.type.ts {
+ color: #8fbcbb;
+}
+.source.ts .support.type.primitive.ts {
+ color: #81a1c1;
+}
+.source.ts .meta.class.ts .meta.method.declaration.ts .meta.parameters.ts .meta.decorator.ts .variable.other.readwrite.ts, .source.ts .meta.class.ts .meta.method.declaration.ts .meta.parameters.ts .meta.decorator.ts .punctuation.decorator.ts {
+ color: #d08770;
+}
+.source.ts .punctuation.definition.template-expression.begin.ts, .source.ts .punctuation.definition.template-expression.end.ts {
+ color: #5e81ac;
+}
+.source.ts .string.template.ts {
+ color: #a3be8c;
+}
+.source.ts .support.function.math.ts {
+font-style: italic;
+}
+.source.ts .variable.other.constant.property.ts, .source.ts .variable.other.enummember.ts, .source.ts .variable.other.constant.ts {
+ color: #d8dee9;
+font-weight: bold;
+}
+.source.ts .comment.block.documentation.ts .storage.type.class.jsdoc {
+ color: #8fbcbb;
+}
+
+pre:has(> code.code), pre:has(> code.output), pre:has(> code.warning), pre:has(> code.error), pre:has(> code.message) { background-color: #2e3440; color: #d8dee9; }
+}
+[data-theme='light'] {
+/*
+ * theme "GitHub" generated by syntect
+ */
+
+.code {
+ color: #333333;
+ background-color: #ffffff;
+}
+
+.comment {
+ color: #969896;
+}
+.keyword.operator, .support.constant {
+ color: #a71d5d;
+}
+.constant.language {
+ color: #0086b3;
+}
+.keyword, .storage {
+ color: #a71d5d;
+}
+.storage.type {
+ color: #a71d5d;
+}
+.support.type {
+ color: #0086b3;
+}
+.variable {
+ color: #0086b3;
+}
+.variable.language {
+ color: #df5000;
+}
+.variable.parameter.function {
+ color: #030303;
+}
+.entity.name.function, .entity {
+ color: #795da3;
+}
+.support.function {
+ color: #0086b3;
+}
+.entity.name.type, .entity.other.inherited-class {
+ color: #000000;
+}
+.support.class {
+ color: #0086b3;
+}
+.entity.name.exception {
+ color: #f93232;
+}
+.entity.name.section {
+}
+.constant.numeric, .constant {
+ color: #0086b3;
+}
+.constant.character, .string, .string .punctuation {
+ color: #183691;
+}
+.string.regexp, .string.regexp .constant.character, .string.regexp .punctuation {
+ color: #009926;
+}
+.constant.other.symbol {
+ color: #990073;
+}
+.string .source, .text .source {
+ color: #333333;
+}
+.variable.other.property {
+ color: #030303;
+}
+.entity.name {
+ color: #333333;
+}
+.invalid {
+ color: #0f0000;
+}
+.entity.name.tag {
+ color: #63a35c;
+}
+.punctuation.definition.tag {
+ color: #030303;
+}
+.meta.tag .string .punctuation {
+ color: #183691;
+}
+.constant.character.entity {
+ color: #000000;
+}
+.entity.other.attribute-name {
+ color: #795da3;
+}
+.meta.tag .string.quoted, .meta.tag .string.quoted .constant.character.entity {
+ color: #183691;
+}
+.meta.selector, .meta.selector .entity, .meta.selector .entity .punctuation, .entity.name.tag.css, .entity.other.attribute-name.class, .keyword.control.html.sass {
+ color: #63a35c;
+}
+.entity.other.attribute-name.class, .constant.other.unit {
+ color: #795da3;
+}
+.support.type.property-name, .support.constant.property-value {
+ color: #0086b3;
+}
+.keyword.other.special-method.ruby.gem {
+ color: #0086b3;
+}
+.variable.other.block.ruby {
+ color: #000000;
+}
+.support.function.prelude, .variable.other.generic-type.haskell {
+ color: #000000;
+}
+.constant.other.haskell, .support.constant.haskell {
+ color: #445588;
+}
+.meta.diff, .meta.diff.header {
+ color: #75715e;
+}
+.markup.deleted {
+ color: #770000;
+ background-color: #ffdddd;
+}
+.markup.inserted {
+ color: #003300;
+ background-color: #ddffdd;
+}
+.markup.changed {
+ color: #ececec;
+}
+
+pre:has(> code.code), pre:has(> code.output), pre:has(> code.warning), pre:has(> code.error), pre:has(> code.message) { background-color: #ffffff; color: #333333; }
+}
+[data-theme='dark'] {
+/*
+ * theme "Nord" generated by syntect
+ */
+
+.code {
+ color: #d8dee9;
+ background-color: #2e3440;
+}
+
+.comment, .punctuation.definition.comment {
+ color: #616e88;
+}
+.constant.numeric {
+ color: #b48ead;
+}
+.constant.language {
+ color: #81a1c1;
+}
+.constant.character.escape {
+ color: #ebcb8b;
+}
+.constant.other.placeholder {
+ color: #ebcb8b;
+}
+.constant.other {
+ color: #d8dee9;
+}
+.entity.name.class {
+ color: #8fbcbb;
+}
+.entity.name.struct {
+ color: #8fbcbb;
+}
+.entity.name.enum {
+ color: #8fbcbb;
+}
+.entity.name.union {
+ color: #8fbcbb;
+}
+.entity.name.trait {
+ color: #8fbcbb;
+}
+.entity.name.interface {
+ color: #8fbcbb;
+font-weight: bold;
+}
+.entity.name.type {
+ color: #81a1c1;
+}
+.entity.other.inherited-class {
+ color: #8fbcbb;
+}
+.entity.name.function {
+ color: #88c0d0;
+}
+.entity.name.function.constructor {
+ color: #88c0d0;
+}
+.entity.name.function.destructor {
+ color: #88c0d0;
+}
+.entity.name.namespace {
+ color: #8fbcbb;
+}
+.entity.name.constant {
+ color: #81a1c1;
+}
+.entity.name.label {
+ color: #5e81ac;
+}
+.entity.name.section {
+ color: #88c0d0;
+}
+.entity.name.tag {
+ color: #81a1c1;
+}
+.entity.other.attribute-name {
+ color: #8fbcbb;
+}
+.invalid.illegal {
+ color: #d8dee9;
+ background-color: #bf616a;
+}
+.invalid.deprecated {
+ color: #d8dee9;
+ background-color: #ebcb8b;
+}
+.keyword.control {
+ color: #81a1c1;
+}
+.keyword.control.conditional {
+ color: #81a1c1;
+}
+.keyword.control.import {
+ color: #81a1c1;
+}
+.punctuation.definition.keyword {
+ color: #81a1c1;
+}
+.keyword.other {
+ color: #81a1c1;
+}
+.keyword.operator, .keyword.operator.assignment, .keyword.operator.arithmetic, .keyword.operator.bitwise, .keyword.operator.logical, .keyword.operator.word {
+ color: #81a1c1;
+}
+.markup.heading {
+ color: #88c0d0;
+}
+.markup.list.unnumbered, .markup.list.numbered {
+ color: #d8dee9;
+}
+.markup.bold {
+font-weight: bold;
+}
+.markup.italic {
+font-style: italic;
+}
+.markup.inserted {
+ color: #a3be8c;
+}
+.markup.deleted {
+ color: #bf616a;
+}
+.markup.changed {
+ color: #ebcb8b;
+}
+.markup.quote {
+ color: #616e88;
+}
+.markup.raw.inline, .markup.raw.block {
+ color: #8fbcbb;
+}
+.markup.other {
+ background-color: #eceff4;
+}
+.punctuation.separator, .punctuation.terminator {
+ color: #eceff4;
+}
+.punctuation.separator.continuation, .punctuation.accessor {
+ color: #81a1c1;
+}
+.punctuation.definition.tag {
+ color: #81a1c1;
+}
+.storage.type, .storage.modifier {
+ color: #81a1c1;
+}
+.string.quoted.single, .string.quoted.double, .string.quoted.triple, .string.quoted.other, .string.unquoted {
+ color: #a3be8c;
+}
+.punctuation.definition.string.begin, .punctuation.definition.string.end {
+ color: #a3be8c;
+}
+.string.regexp {
+ color: #ebcb8b;
+}
+.support.constant {
+ color: #8fbcbb;
+}
+.support.function {
+ color: #88c0d0;
+}
+.support.module {
+ color: #8fbcbb;
+}
+.support.type {
+ color: #8fbcbb;
+}
+.support.class {
+ color: #8fbcbb;
+}
+.text.html.basic, .text.xml {
+ color: #eceff4;
+}
+.variable.other, .variable.other.readwrite {
+ color: #d8dee9;
+}
+.punctuation.definition.variable {
+ color: #81a1c1;
+}
+.variable.other.constant {
+ color: #81a1c1;
+}
+.variable.language {
+ color: #81a1c1;
+}
+.variable.parameter {
+ color: #d8dee9;
+}
+.variable.other.member {
+ color: #d8dee9;
+}
+.variable.function {
+ color: #88c0d0;
+}
+.constant.numeric.line-number.find-in-files {
+ color: #d8dee9;
+}
+.constant.numeric.line-number.match.find-in-files {
+ color: #88c0d0;
+}
+.entity.name.filename.find-in-files {
+ color: #8fbcbb;
+}
+.text.find-in-files {
+ color: #d8dee9;
+}
+.source.c .keyword.control.import.include.c, .source.c .meta.preprocessor.c .keyword.control.import.c, .source.c\2b \2b  .keyword.control.import.include.c\2b \2b , .source.c\2b \2b  .meta.preprocessor.c\2b \2b  .keyword.control.import.c\2b \2b  {
+ color: #5e81ac;
+}
+.source.c .keyword.operator.word.c, .source.c\2b \2b  .keyword.operator.word.c\2b \2b  {
+ color: #88c0d0;
+font-style: italic;
+}
+.source.css .support.type.property-name.css, .source.sass .support.type.property-name.sass, .source.css .support.type.vendor-prefix.css {
+ color: #d8dee9;
+}
+.source.css .constant.other.color.rgb-value.css, .source.sass .constant.other.rgb-value.sass {
+ color: #b48ead;
+}
+.source.css .support.constant.color.w3c-special-color-keyword.css, .source.css .support.constant.property-value.css, .source.sass .support.constant.property-value.sass {
+ color: #81a1c1;
+}
+.source.css .entity.other.pseudo-class.css {
+ color: #8fbcbb;
+}
+.source.css .keyword.control.at-rule.media.css, .source.css .punctuation.definition.keyword.css, .source.sass .keyword.control.at-rule.sass {
+ color: #d08770;
+}
+.source.css .support.constant.color.w3c-standard-color-name.css {
+ color: #81a1c1;
+font-style: italic;
+}
+.source.css .entity.other.attribute-name.id.css, .source.sass .entity.other.attribute-name.id.sass {
+font-weight: bold;
+}
+.source.diff .meta.diff.range.context {
+ color: #8fbcbb;
+}
+.source.diff .meta.diff.header.from-file {
+ color: #8fbcbb;
+}
+.source.diff .punctuation.definition.from-file {
+ color: #8fbcbb;
+}
+.source.diff .punctuation.definition.separator {
+ color: #81a1c1;
+}
+.source.go .support.function.builtin.go {
+font-style: italic;
+}
+.text.html.basic .constant.character.entity.html {
+ color: #ebcb8b;
+}
+.variable.annotation.java, .punctuation.definition.annotation.java {
+ color: #d08770;
+}
+.punctuation.accessor.dot.java {
+ color: #eceff4;
+}
+.support.other.package.java {
+ color: #8fbcbb;
+}
+.source.java .comment.block.documentation.javadoc .punctuation.definition.entity.html {
+ color: #81a1c1;
+}
+.source.java .entity.name.constant {
+ color: #d8dee9;
+}
+.source.java .keyword.other.documentation, .source.java .comment.block.documentation.javadoc .punctuation.definition.keyword.javadoc {
+ color: #8fbcbb;
+}
+.source.java .variable.parameter.type.java {
+ color: #8fbcbb;
+}
+.source.java .entity.other.inherited-class.java {
+ color: #8fbcbb;
+font-weight: bold;
+}
+.source.java .keyword.declaration.implements.java {
+ color: #81a1c1;
+}
+.source.json .meta.structure.dictionary.json .meta.structure.dictionary.key.json .string.quoted.double.json, .source.json.sublime .meta.structure.dictionary.json .meta.structure.dictionary.key.json .string.quoted.double.json {
+ color: #8fbcbb;
+}
+.source.json .meta.structure.dictionary.json .punctuation.definition.string.begin.json, .source.json .meta.structure.dictionary.json .punctuation.definition.string.end.json, .source.json.sublime .meta.structure.dictionary.json .punctuation.definition.string.begin.json, .source.json.sublime .meta.structure.dictionary.json .punctuation.definition.string.end.json {
+ color: #eceff4;
+}
+.text.html.markdown .punctuation.definition.raw.code-fence.begin.markdown, .text.html.markdown .punctuation.definition.raw.code-fence.end.markdown, .text.html.markdown .markup.raw.code-fence.markdown .constant.other.language-name.markdown {
+ color: #8fbcbb;
+}
+.text.html.markdown .punctuation.definition.list_item.markdown, .text.html.markdown .markup.list.numbered.bullet.markdown {
+ color: #81a1c1;
+}
+.text.html.markdown .markup.quote.markdown .punctuation.definition.blockquote.markdown {
+ color: #8fbcbb;
+}
+.text.html.markdown .meta.link.inline.description.markdown, .text.html.markdown .meta.image.inline.description.markdown, .text.html.markdown .meta.link.reference.description.markdown, .text.html.markdown .constant.other.reference.link.markdown, .text.html.markdown .entity.name.reference.link.markdown {
+ color: #88c0d0;
+}
+.text.html.markdown .punctuation.definition.link.begin.markdown, .text.html.markdown .punctuation.definition.link.end.markdown, .text.html.markdown .punctuation.definition.image.begin.markdown, .text.html.markdown .punctuation.definition.image.end.markdown, .text.html.markdown .punctuation.definition.constant.begin.markdown, .text.html.markdown .punctuation.definition.constant.end.markdown {
+ color: #81a1c1;
+}
+.text.html.markdown .punctuation.separator.table-cell.markdown, .text.html.markdown .punctuation.section.table-header.markdown {
+ color: #81a1c1;
+}
+.text.html.markdown .meta.table.header.markdown {
+ color: #88c0d0;
+}
+.text.html.markdown .punctuation.definition.thematic-break.markdown {
+ color: #81a1c1;
+font-weight: bold;
+}
+.embedding.php .text.html.basic .punctuation.section.embedded.begin.php, .embedding.php .text.html.basic .punctuation.section.embedded.end.php {
+ color: #5e81ac;
+}
+.embedding.php .text.html.basic .comment.block.documentation.phpdoc.php .keyword.other.phpdoc.php {
+ color: #8fbcbb;
+}
+.embedding.php .text.html.basic .support.other.namespace.php {
+ color: #8fbcbb;
+}
+.source.python .meta.annotation.python .meta.qualified-name.python .support.function.builtin.python, .source.python .punctuation.definition.annotation.python {
+ color: #d08770;
+}
+.support.function.builtin.python {
+font-style: italic;
+}
+.source.python .support.type.exception.python {
+ color: #8fbcbb;
+}
+.source.python .support.type.python {
+ color: #81a1c1;
+}
+.source.sass .variable.parameter.sass {
+ color: #d8dee9;
+font-weight: bold;
+}
+.source.ruby .support.function.builtin.ruby {
+font-style: italic;
+}
+.source.shell .support.function.builtin.shell {
+font-style: italic;
+}
+.text.xml .entity.name.tag.namespace {
+ color: #8fbcbb;
+}
+.text.xml .meta.tag.sgml.doctype.xml, .text.xml .meta.tag.preprocessor .entity.name.tag, .text.xml .meta.tag.preprocessor.xml .punctuation.definition.tag.begin.xml, .text.xml .meta.tag.preprocessor.xml .punctuation.definition.tag.end.xml, .text.xml .meta.tag.sgml.doctype.xml .punctuation.definition.tag.begin.xml, .text.xml .meta.tag.sgml.doctype.xml .punctuation.definition.tag.end.xml {
+ color: #5e81ac;
+}
+.text.xml .string.unquoted.cdata.xml .punctuation.definition.string.begin.xml, .text.xml .string.unquoted.cdata.xml .punctuation.definition.string.end.xml {
+ color: #d08770;
+font-style: italic;
+}
+.source.yaml .entity.name.tag {
+ color: #8fbcbb;
+}
+.sublimelinter.mark.warning {
+ color: #ebcb8b;
+}
+.sublimelinter.mark.error {
+ color: #bf616a;
+}
+.markup.ignored.git_gutter {
+ color: #616e88;
+}
+.markup.untracked.git_gutter {
+ color: #88c0d0;
+}
+.markup.inserted.git_gutter {
+ color: #a3be8c;
+}
+.markup.changed.git_gutter {
+ color: #ebcb8b;
+}
+.markup.deleted.git_gutter {
+ color: #bf616a;
+}
+.source.js .tag.decorator.js .entity.name.tag.js, .source.js .tag.decorator.js .punctuation.definition.tag.js {
+ color: #d08770;
+}
+.source.js .string.quoted.js, .source.js .string.quoted.jsx, .source.js .meta.class.js .meta.class.property.js .string.interpolated.js, .source.js .string.interpolated.js, .source.js .string.template.js {
+ color: #a3be8c;
+}
+.source.js .variable.other.constant.js {
+ color: #d8dee9;
+font-weight: bold;
+}
+.source.js .constant.other.object.key.js .string.unquoted.label.js, .source.js .variable.other.readwrite.js {
+ color: #d8dee9;
+}
+.source.js .meta.class.js .meta.class.property.js .variable.other.property.js {
+ color: #88c0d0;
+}
+.source.js .variable.other.property.static.js {
+font-style: italic;
+}
+.source.js .variable.other.class.js {
+ color: #8fbcbb;
+}
+.source.js .string.interpolated.js .keyword.other.substitution.begin.js, .source.js .string.interpolated.js .keyword.other.substitution.end.js, .source.js .punctuation.definition.template-expression.begin.js, .source.js .punctuation.definition.template-expression.end.js {
+ color: #5e81ac;
+}
+.source.js .keyword.operator.spread.js {
+ color: #81a1c1;
+}
+.source.js .meta.export.js .variable.other.readwrite.js {
+ color: #8fbcbb;
+}
+.source.ts .meta.class.ts .entity.other.inherited-class.ts {
+ color: #8fbcbb;
+font-weight: bold;
+}
+.source.ts .entity.name.type.class.ts, .source.ts .entity.name.type.enum.ts {
+ color: #8fbcbb;
+}
+.source.ts .entity.name.type.ts {
+ color: #8fbcbb;
+}
+.source.ts .support.type.primitive.ts {
+ color: #81a1c1;
+}
+.source.ts .meta.class.ts .meta.method.declaration.ts .meta.parameters.ts .meta.decorator.ts .variable.other.readwrite.ts, .source.ts .meta.class.ts .meta.method.declaration.ts .meta.parameters.ts .meta.decorator.ts .punctuation.decorator.ts {
+ color: #d08770;
+}
+.source.ts .punctuation.definition.template-expression.begin.ts, .source.ts .punctuation.definition.template-expression.end.ts {
+ color: #5e81ac;
+}
+.source.ts .string.template.ts {
+ color: #a3be8c;
+}
+.source.ts .support.function.math.ts {
+font-style: italic;
+}
+.source.ts .variable.other.constant.property.ts, .source.ts .variable.other.enummember.ts, .source.ts .variable.other.constant.ts {
+ color: #d8dee9;
+font-weight: bold;
+}
+.source.ts .comment.block.documentation.ts .storage.type.class.jsdoc {
+ color: #8fbcbb;
+}
+
+pre:has(> code.code), pre:has(> code.output), pre:has(> code.warning), pre:has(> code.error), pre:has(> code.message) { background-color: #2e3440; color: #d8dee9; }
+}
+</style>
+<p>My colleagues and I have argued that <a href="https://doi.org/10.31219/osf.io/7vy2f">Quantitative Research in Political Science is Greatly Underpowered</a>. Since we posted that paper, a lot of colleagues have asked me how big their sample needs to be to have sufficient statistical power. How many observations must one collect to have a good chance of rejecting the null hypothesis where it is false?</p>
+<p>As always with such questions, the answer is: it depends. In theory, the appropriate sample size for a research project depends on the strength of the effect, the measurement instrument, the amount of noise, and numerous other features of the research design.</p>
+<p>In practice, though, my honest answer to the “how big?” question is usually: “You need a bigger sample than you can afford.” Since the binding constraint in research design is often funding, I would argue that it is crucial to tackle this problem head-on, and integrate cost explicitly in sample size calculations and power analyses.</p>
+<p>In this post, I illustrate how researchers can study the trade-off between money and power in research design. To do this, we will use the <code>DeclareDesign</code> package for <code>R</code>.</p>
+<p><a href="https://declaredesign.org/"><code>DeclareDesign</code> is an extremely powerful package</a> to conduct simulations and assess the properties of a research design: power, bias, RMSE, etc. The amount of flexibility afforded by <code>DeclareDesign</code> is impressive, but it necessarily comes with some complexity. To people like me, that complexity can feel intimidating.</p>
+<p>This notebook strips out most of the package’s bells and whistles, and uses only its most basic functionality. I hope it will serve as both a self-contained introduction to <code>DeclareDesign</code>, and as a case study on the trade-off between money and power in research design.</p>
+<p>Before jumping in, we load some <code>R</code> packages.</p>
+
+
+
+<pre><code class="language-r code"><span class="source r"><span class="meta function-call r"><span class="support function r">library</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">MASS</span><span class="punctuation section parens end r">)</span></span>
+<span class="meta function-call r"><span class="support function r">library</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">ggplot2</span><span class="punctuation section parens end r">)</span></span>
+<span class="meta function-call r"><span class="support function r">library</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">fabricatr</span><span class="punctuation section parens end r">)</span></span>
+<span class="meta function-call r"><span class="support function r">library</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">patchwork</span><span class="punctuation section parens end r">)</span></span>
+<span class="meta function-call r"><span class="support function r">library</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">DeclareDesign</span><span class="punctuation section parens end r">)</span></span>
+<span class="meta function-call r"><span class="support function r">library</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">marginaleffects</span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<h2 id="two-arm-randomized-controlled-trial">Two-Arm Randomized Controlled Trial</h2>
+<p>The first data generating process that we consider is an ultra-simple randomized experiment with binary treatment $D$, outcome $Y$, and noise $\varepsilon$.</p>
+<p><div class="equation" id="eq-two-arm">
+<span class="eq-number">(1)</span>
+$$
+Y = \beta_0 + \beta_1 D + \varepsilon
+$$
+</div></p>
+<p>Our objective is to estimate the treatment effect $\beta_1$, and to see how the statistical power of our research design varies as a function of sample size and treatment effects size.</p>
+<p>To simulate data that conform to <a class="cross-ref-eq" href="#eq-two-arm">Equation 1</a>, we call the <code>declare_model()</code> function. <code>declare_model()</code> is a convenience wrapper around the <code>fabricate()</code> function from <a href="https://declaredesign.org/r/fabricatr/">the <code>fabricatr</code> package</a>. It allows researchers to simulate very complex datasets, with hierarchical structures, weird sampling strategies, and complex treatment assignment schemes (e.g., blocks and/or clusters). In our case, the DGP is so simple that the code below is self-explanatory.</p>
+
+
+
+<pre><code class="language-r code"><span class="source r">sample_size <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">100</span>
+treatment_effect <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">0.2</span>
+
+dgp <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_model</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+  <span class="variable parameter r">N</span> <span class="keyword operator assignment r">=</span> sample_size<span class="punctuation separator parameters r">,</span>
+
+  <span class="comment line number-sign r"><span class="punctuation definition comment r">#</span> standard normal noise
+</span>  <span class="variable parameter r">e</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">rnorm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">N<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">mean</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">0</span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">sd</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">1</span></span><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span>
+
+  <span class="comment line number-sign r"><span class="punctuation definition comment r">#</span> random dummy treatment with equal probability of treatment and control
+</span>  <span class="variable parameter r">D</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">rbinom</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">N<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">size</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">1</span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">prob</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">0.5</span></span><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span>
+
+  <span class="comment line number-sign r"><span class="punctuation definition comment r">#</span> intercept
+</span>  <span class="variable parameter r">b0</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">0</span><span class="punctuation separator parameters r">,</span>
+
+  <span class="comment line number-sign r"><span class="punctuation definition comment r">#</span> outcome equation
+</span>  <span class="variable parameter r">Y</span> <span class="keyword operator assignment r">=</span> b0 <span class="keyword operator arithmetic r">+</span> treatment_effect <span class="keyword operator arithmetic r">*</span> D <span class="keyword operator arithmetic r">+</span> e
+</span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+
+<div class="callout callout-tip callout-default" role="note">
+<div class="callout-header">💡 Tip</div>
+<div class="callout-body">
+<p>Our ultimate goal is to study how the statistical power of the research design varies when the sample size and treatment effect change. In <code>DeclareDesign</code>, the parameters that we intend to vary—like the <code>sample_size</code> and <code>treatment_effect</code> variables—must be defined <em>before</em> and <em>outside</em> the <code>declare_model()</code> call. See the code block above for an example.</p>
+
+</div>
+</div>
+
+<p><code>declare_model()</code> is what we call a “function factory”: it is a function that returns another function. Indeed, the <code>dgp</code> object that we created above can be called repeatedly to simulate new datasets from the same DGP.</p>
+<p>Three rows from one simulation:</p>
+
+
+
+<pre><code class="language-r code"><span class="source r">d <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">dgp</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span>
+<span class="meta function-call r"><span class="support function r">head</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">d<span class="punctuation separator parameters r">,</span> <span class="constant numeric float decimal r">3</span></span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<pre><code class="output">>    ID          e D b0          Y
+> 1 001 -0.6279458 1  0 -0.4279458
+> 2 002  0.3628527 1  0  0.5628527
+> 3 003  0.6208865 1  0  0.8208865</code></pre>
+
+<p>Three different rows from another simulation:</p>
+
+
+
+<pre><code class="language-r code"><span class="source r">d <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">dgp</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span>
+<span class="meta function-call r"><span class="support function r">head</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">d<span class="punctuation separator parameters r">,</span> <span class="constant numeric float decimal r">3</span></span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<pre><code class="output">>    ID         e D b0         Y
+> 1 001 0.6571324 0  0 0.6571324
+> 2 002 0.1520231 0  0 0.1520231
+> 3 003 1.3117547 1  0 1.5117547</code></pre>
+
+<p>Now, we define a <code>fit()</code> function:</p>
+<ul>
+<li>Input:
+<ul>
+<li>Data frame called <code>data</code>
+</li>
+</ul>
+</li>
+<li>
+<p>Output:</p>
+<ul>
+<li>1-row data frame with mandatory and optional columns.
+<ul>
+<li>Mandatory: <code>term</code>, <code>estimate</code>
+</li>
+<li>Optional: <code>std.error</code>, <code>conf.low</code>, <code>conf.high</code>, <code>p.value</code>, <code>cost</code>, etc.
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>The <code>fit()</code> function defined below accepts a data frame, fits a linear regression model, and return a 1-row data frame as results.</p>
+
+
+
+<pre><code class="language-r code"><span class="source r"><span class="meta function r"><span class="entity name function r">fit</span> <span class="keyword operator assignment r">=</span> </span><span class="meta function r"><span class="keyword control r">function</span><span class="punctuation section parens begin r">(</span></span><span class="meta function r"><span class="meta function parameters r"><span class="variable parameter r">data</span></span><span class="punctuation section parens end r">)</span></span> <span class="punctuation section braces begin r">{</span>
+  model <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">lm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">Y <span class="keyword other r">~</span> D<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">data</span> <span class="keyword operator assignment r">=</span> data</span><span class="punctuation section parens end r">)</span></span>
+  out <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">data.frame</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">
+    <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>term<span class="punctuation definition string end r">&quot;</span></span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>OLS<span class="punctuation definition string end r">&quot;</span></span><span class="punctuation separator parameters r">,</span>
+    <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>estimate<span class="punctuation definition string end r">&quot;</span></span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">coef</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">model</span><span class="punctuation section parens end r">)</span></span><span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r"><span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>D<span class="punctuation definition string end r">&quot;</span></span></span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span>
+  </span><span class="punctuation section parens end r">)</span></span>
+  <span class="keyword control r">return</span><span class="punctuation section parens begin r">(</span>out<span class="punctuation section parens end r">)</span>
+<span class="punctuation section braces end r">}</span>
+
+<span class="comment line number-sign r"><span class="punctuation definition comment r">#</span> simulate
+</span>d <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">dgp</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span>
+
+<span class="comment line number-sign r"><span class="punctuation definition comment r">#</span> estimate
+</span><span class="meta function-call r"><span class="variable function r">fit</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">d</span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<pre><code class="output">>   term  estimate
+> D  OLS 0.4527634</code></pre>
+
+<p>Instead of extracting the estimates from the <code>lm()</code> model manually, we can use the <code>avg_comparisons()</code> function from the <code>marginaleffects</code> package. In this simple model, the estimate produced by <code>avg_comparisons()</code> will identical to the coefficient estimated by OLS. In more complex models, with interactions or non-linear components, <code>avg_comparisons()</code> will be a convenient way to estimate the average treatment effect (ATE), and to return results in the “tidy” format required by <code>DeclareDesign</code>.</p>
+
+
+
+<pre><code class="language-r code"><span class="source r"><span class="meta function r"><span class="entity name function r">fit</span> <span class="keyword operator assignment r">=</span> </span><span class="meta function r"><span class="keyword control r">function</span><span class="punctuation section parens begin r">(</span></span><span class="meta function r"><span class="meta function parameters r"><span class="variable parameter r">data</span></span><span class="punctuation section parens end r">)</span></span> <span class="punctuation section braces begin r">{</span>
+  model <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">lm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">Y <span class="keyword other r">~</span> D<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">data</span> <span class="keyword operator assignment r">=</span> data</span><span class="punctuation section parens end r">)</span></span>
+  out <span class="keyword operator assignment r">=</span> marginaleffects<span class="keyword other r">:</span><span class="keyword other r">:</span><span class="meta function-call r"><span class="variable function r">avg_comparisons</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">model<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">variables</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>D<span class="punctuation definition string end r">&quot;</span></span></span><span class="punctuation section parens end r">)</span></span>
+  <span class="keyword control r">return</span><span class="punctuation section parens begin r">(</span>out<span class="punctuation section parens end r">)</span>
+<span class="punctuation section braces end r">}</span>
+
+<span class="meta function-call r"><span class="variable function r">fit</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">d</span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<pre><code class="output">>   term contrast  estimate std.error statistic    p.value  s.value  conf.low conf.high
+> 1    D    1 - 0 0.4527634  0.197028  2.297965 0.02156377 5.535247 0.0665957 0.8389311</code></pre>
+
+<p>Now, we use <code>DeclareDesign</code> to create an <code>R</code> object that represents a complete “research design”. This object is created by “adding” or “chaining” together calls to different <code>DeclareDesign</code> functions, using the <code>+</code> operator. In particular, we will call three functions:</p>
+<ol>
+<li><code>declare_model()</code>
+<ul>
+<li>Data generating process
+</li>
+</ul>
+</li>
+<li>
+<p><code>declare_inquiry()</code></p>
+<ul>
+<li>True value of the quantity of interest
+</li>
+</ul>
+</li>
+<li>
+<p><code>declare_estimator()</code></p>
+<ul>
+<li>Estimation procedure
+</li>
+</ul>
+</li>
+</ol>
+<p>Finally, once we have defined the research design, we can call the <code>diagnose_design()</code> function to assess its properties. This function will run simulations, estimate the treatment effect, and compute power, bias, etc.</p>
+<p>Putting it all together:</p>
+
+
+
+<pre><code class="language-r code"><span class="source r"><span class="meta function-call r"><span class="support function r">library</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">DeclareDesign</span><span class="punctuation section parens end r">)</span></span>
+<span class="meta function-call r"><span class="support function r">library</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">marginaleffects</span><span class="punctuation section parens end r">)</span></span>
+
+sample_size <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">100</span>
+treatment_effect <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">0.2</span>
+
+dgp <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_model</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+  <span class="variable parameter r">N</span> <span class="keyword operator assignment r">=</span> sample_size<span class="punctuation separator parameters r">,</span>
+  <span class="variable parameter r">e</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">rnorm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">N<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">mean</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">0</span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">sd</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">1</span></span><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span>
+  <span class="variable parameter r">D</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">rbinom</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">N<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">size</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">1</span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">prob</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">0.5</span></span><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span>
+  <span class="variable parameter r">Y</span> <span class="keyword operator assignment r">=</span> treatment_effect <span class="keyword operator arithmetic r">*</span> D <span class="keyword operator arithmetic r">+</span> e
+</span><span class="punctuation section parens end r">)</span></span>
+
+estimator <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_estimator</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">handler</span> <span class="keyword operator assignment r">=</span> 
+  <span class="meta function r"><span class="keyword control r">function</span><span class="punctuation section parens begin r">(</span></span><span class="meta function r"><span class="meta function parameters r"><span class="variable parameter r">data</span></span><span class="punctuation section parens end r">)</span></span> <span class="punctuation section braces begin r">{</span>
+    model <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">lm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">Y <span class="keyword other r">~</span> D<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">data</span> <span class="keyword operator assignment r">=</span> data</span><span class="punctuation section parens end r">)</span></span>
+    out <span class="keyword operator assignment r">=</span> marginaleffects<span class="keyword other r">:</span><span class="keyword other r">:</span><span class="meta function-call r"><span class="variable function r">avg_comparisons</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">model<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">variables</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>D<span class="punctuation definition string end r">&quot;</span></span></span><span class="punctuation section parens end r">)</span></span>
+    <span class="keyword control r">return</span><span class="punctuation section parens begin r">(</span>out<span class="punctuation section parens end r">)</span>
+  <span class="punctuation section braces end r">}</span>
+</span><span class="punctuation section parens end r">)</span></span>
+
+truth <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_inquiry</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">ATE</span> <span class="keyword operator assignment r">=</span> treatment_effect</span><span class="punctuation section parens end r">)</span></span>
+
+design <span class="keyword operator assignment r">=</span> dgp <span class="keyword operator arithmetic r">+</span> estimator <span class="keyword operator arithmetic r">+</span> truth
+
+<span class="meta function-call r"><span class="variable function r">diagnose_design</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">design</span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<pre><code class="output">> 
+> Research design diagnosis based on 500 simulations. Diagnosis completed in 5 secs.
+> 
+>  Design Inquiry Term Mean Estimand Mean Estimate Bias SD Estimate RMSE Power Coverage N Sims
+>  design     ATE    D          0.20          0.21 0.01        0.20 0.20  0.21     0.95    500</code></pre>
+
+<p>These simulation results suggest that our estimation strategy yields unbiased estimates. Unfortunately, the statistical power of our research design is <em>very</em> low.</p>
+<h2 id="comparing-dgps">Comparing DGPs</h2>
+<p>The statistical power of the research design we studied in the previous section is woefully low. To increase the power, we can increase the sample size, the treatment effect, or both.</p>
+<p>To see this, we use the <code>redesign()</code> function from <code>DeclareDesign</code> to create a list of new research designs, with different combinations of effect and sample sizes. We then call the <code>diagnose_design()</code> function to compare the power of the different research designs.</p>
+
+
+
+<pre><code class="language-r code"><span class="source r">design_list <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">redesign</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">design<span class="punctuation separator parameters r">,</span>
+  <span class="variable parameter r">sample_size</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">c</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="constant numeric float decimal r">100</span><span class="punctuation separator parameters r">,</span> <span class="constant numeric float decimal r">500</span></span><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span>
+  <span class="variable parameter r">treatment_effect</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">c</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="constant numeric float decimal r">0.2</span><span class="punctuation separator parameters r">,</span> <span class="constant numeric float decimal r">0.5</span></span><span class="punctuation section parens end r">)</span></span>
+</span><span class="punctuation section parens end r">)</span></span>
+
+<span class="meta function-call r"><span class="variable function r">diagnose_design</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">design_list</span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<pre><code class="output">> 
+> Research design diagnosis based on 500 simulations. Diagnosis completed in 10 secs.
+> 
+>    Design sample_size treatment_effect Inquiry Term Mean Estimand Mean Estimate Bias SD Estimate RMSE Power Coverage N Sims
+>  design_1         100              0.2     ATE    D          0.20          0.21 0.01        0.20 0.20  0.15     0.95    500
+>  design_2         500              0.2     ATE    D          0.20          0.20 0.00        0.10 0.10  0.63     0.92    500
+>  design_3         100              0.5     ATE    D          0.50          0.51 0.01        0.20 0.20  0.71     0.95    500
+>  design_4         500              0.5     ATE    D          0.50          0.51 0.01        0.09 0.09  1.00     0.96    500</code></pre>
+
+<p>Clearly, designs with larger effect and/or sample sizes are better powered.</p>
+<h2 id="comparing-estimators">Comparing estimators</h2>
+<p>The data generating process that we consider follows this equation:</p>
+<p>$$
+Y = \beta_0 + \beta_1 D + \beta_2 X_1 + \beta_3 X_3 + \varepsilon,
+$$</p>
+<p>where $Y$ is the outcome, $D$ a randomized binary treatment, $X_1$ and $X_2$ are covariates drawn from a multivariate normal distribution, and $\varepsilon$ is a standard normal noise term.</p>
+
+
+
+<pre><code class="language-r code"><span class="source r">sample_size <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">100</span>
+treatment_effect <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">0.2</span>
+
+dgp <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_model</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+  <span class="variable parameter r">N</span> <span class="keyword operator assignment r">=</span> sample_size<span class="punctuation separator parameters r">,</span>
+  <span class="variable parameter r">e</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">rnorm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">N<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">mean</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">0</span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">sd</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">1</span></span><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span>
+  <span class="variable parameter r">D</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">rbinom</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">N<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">size</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">1</span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">prob</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">0.5</span></span><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span>
+
+  <span class="comment line number-sign r"><span class="punctuation definition comment r">#</span> random normal covariates
+</span>  fabricatr<span class="keyword other r">:</span><span class="keyword other r">:</span><span class="meta function-call r"><span class="variable function r">draw_multivariate</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="meta function-call r"><span class="support function r">c</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">X1<span class="punctuation separator parameters r">,</span> X2</span><span class="punctuation section parens end r">)</span></span> <span class="keyword other r">~</span> MASS<span class="keyword other r">:</span><span class="keyword other r">:</span><span class="meta function-call r"><span class="variable function r">mvrnorm</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+    <span class="variable parameter r">n</span> <span class="keyword operator assignment r">=</span> N<span class="punctuation separator parameters r">,</span>
+    <span class="variable parameter r">mu</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">c</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="constant numeric float decimal r">0</span><span class="punctuation separator parameters r">,</span> <span class="constant numeric float decimal r">0</span></span><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span>
+    <span class="variable parameter r">Sigma</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">matrix</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="meta function-call r"><span class="support function r">c</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="constant numeric float decimal r">1</span><span class="punctuation separator parameters r">,</span> <span class="constant numeric float decimal r">0.5</span><span class="punctuation separator parameters r">,</span> <span class="constant numeric float decimal r">0.5</span><span class="punctuation separator parameters r">,</span> <span class="constant numeric float decimal r">1</span></span><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span> <span class="constant numeric float decimal r">2</span><span class="punctuation separator parameters r">,</span> <span class="constant numeric float decimal r">2</span></span><span class="punctuation section parens end r">)</span></span>
+  </span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span>
+
+  <span class="variable parameter r">Y</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">1</span> <span class="keyword operator arithmetic r">+</span> treatment_effect <span class="keyword operator arithmetic r">*</span> D <span class="keyword operator arithmetic r">+</span> <span class="constant numeric float decimal r">1</span> <span class="keyword operator arithmetic r">*</span> X1 <span class="keyword operator arithmetic r">+</span> <span class="constant numeric float decimal r">1</span> <span class="keyword operator arithmetic r">*</span> X2 <span class="keyword operator arithmetic r">+</span> e
+</span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+
+<pre><code class="language-r code"><span class="source r"><span class="meta function r"><span class="entity name function r">fit</span> <span class="keyword operator assignment r">=</span> </span><span class="meta function r"><span class="keyword control r">function</span><span class="punctuation section parens begin r">(</span></span><span class="meta function r"><span class="meta function parameters r"><span class="variable parameter r">data</span></span><span class="punctuation section parens end r">)</span></span> <span class="punctuation section braces begin r">{</span>
+  <span class="comment line number-sign r"><span class="punctuation definition comment r">#</span> Linear model with regression adjustement for covariates
+</span>  adjusted <span class="keyword operator assignment r">=</span>  <span class="meta function-call r"><span class="support function r">lm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">Y <span class="keyword other r">~</span> D <span class="keyword operator arithmetic r">*</span> <span class="punctuation section parens begin r">(</span>X1 <span class="keyword operator arithmetic r">+</span> X2<span class="punctuation section parens end r">)</span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">data</span> <span class="keyword operator assignment r">=</span> data</span><span class="punctuation section parens end r">)</span></span>
+  adjusted <span class="keyword operator assignment r">=</span> marginaleffects<span class="keyword other r">:</span><span class="keyword other r">:</span><span class="meta function-call r"><span class="variable function r">avg_comparisons</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">adjusted<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">variables</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>D<span class="punctuation definition string end r">&quot;</span></span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">vcov</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>HC3<span class="punctuation definition string end r">&quot;</span></span></span><span class="punctuation section parens end r">)</span></span>
+
+  <span class="comment line number-sign r"><span class="punctuation definition comment r">#</span> Linear model with a single binary predictor
+</span>  unadjusted <span class="keyword operator assignment r">=</span>  <span class="meta function-call r"><span class="support function r">lm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">Y <span class="keyword other r">~</span> D<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">data</span> <span class="keyword operator assignment r">=</span> data</span><span class="punctuation section parens end r">)</span></span>
+  unadjusted <span class="keyword operator assignment r">=</span> marginaleffects<span class="keyword other r">:</span><span class="keyword other r">:</span><span class="meta function-call r"><span class="variable function r">avg_comparisons</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">unadjusted<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">variables</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>D<span class="punctuation definition string end r">&quot;</span></span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">vcov</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>HC3<span class="punctuation definition string end r">&quot;</span></span></span><span class="punctuation section parens end r">)</span></span>
+
+  <span class="comment line number-sign r"><span class="punctuation definition comment r">#</span> Combine the results
+</span>  out <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">rbind</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">adjusted<span class="punctuation separator parameters r">,</span> unadjusted</span><span class="punctuation section parens end r">)</span></span>
+
+  <span class="comment line number-sign r"><span class="punctuation definition comment r">#</span> Label the results
+</span>  out<span class="keyword other r">$</span>term <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">c</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>Adjusted<span class="punctuation definition string end r">&quot;</span></span><span class="punctuation separator parameters r">,</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>Unadjusted<span class="punctuation definition string end r">&quot;</span></span></span><span class="punctuation section parens end r">)</span></span>
+  <span class="keyword control r">return</span><span class="punctuation section parens begin r">(</span>out<span class="punctuation section parens end r">)</span>
+<span class="punctuation section braces end r">}</span></span></code></pre>
+
+<p>We can fit this model directly to the output of <code>dgp()</code>:</p>
+
+
+
+<pre><code class="language-r code"><span class="source r"><span class="meta function-call r"><span class="variable function r">dgp</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span> <span class="keyword operator logical r">|</span><span class="keyword operator comparison r">&gt;</span> <span class="meta function-call r"><span class="variable function r">fit</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<pre><code class="output">>         term contrast   estimate std.error  statistic   p.value   s.value   conf.low conf.high
+> 1   Adjusted    1 - 0 -0.1184108 0.2593147 -0.4566297 0.6479372 0.6260741 -0.6266583 0.3898367
+> 2 Unadjusted    1 - 0 -0.5210549 0.4119484 -1.2648547 0.2059234 2.2798202 -1.3284589 0.2863492</code></pre>
+
+<p>And we can diagnose the research design as before:</p>
+
+
+
+<pre><code class="language-r code"><span class="source r">truth <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_inquiry</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">ATE</span> <span class="keyword operator assignment r">=</span> treatment_effect</span><span class="punctuation section parens end r">)</span></span>
+estimators <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_estimator</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">handler</span> <span class="keyword operator assignment r">=</span> fit</span><span class="punctuation section parens end r">)</span></span>
+design <span class="keyword operator assignment r">=</span> dgp <span class="keyword operator arithmetic r">+</span> truth <span class="keyword operator arithmetic r">+</span> estimators
+<span class="meta function-call r"><span class="variable function r">diagnose_design</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">design</span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<pre><code class="output">> 
+> Research design diagnosis based on 500 simulations. Diagnosis completed in 5 secs.
+> 
+>  Design Inquiry       Term Mean Estimand Mean Estimate Bias SD Estimate RMSE Power Coverage N Sims
+>  design     ATE   Adjusted          0.20          0.20 0.00        0.20 0.20  0.15     0.98    500
+>  design     ATE Unadjusted          0.20          0.22 0.02        0.41 0.41  0.10     0.95    500</code></pre>
+
+<h2 id="cost-vs-power">Cost ($) vs. Power</h2>
+<p>In practice, the main constraint on research design is often the budget. To assess the trade-off between statistical power and cost, we start with the same data generating process as before:</p>
+
+
+
+<pre><code class="language-r code"><span class="source r"><span class="meta function-call r"><span class="support function r">library</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">DeclareDesign</span><span class="punctuation section parens end r">)</span></span>
+<span class="meta function-call r"><span class="support function r">library</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">marginaleffects</span><span class="punctuation section parens end r">)</span></span>
+
+sample_size <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">100</span>
+treatment_effect <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">0.2</span>
+
+dgp <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_model</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+  <span class="variable parameter r">N</span> <span class="keyword operator assignment r">=</span> sample_size<span class="punctuation separator parameters r">,</span>
+  <span class="variable parameter r">e</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">rnorm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">N<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">mean</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">0</span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">sd</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">1</span></span><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span>
+  <span class="variable parameter r">D</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">rbinom</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">N<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">size</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">1</span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">prob</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">0.5</span></span><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span>
+  <span class="variable parameter r">Y</span> <span class="keyword operator assignment r">=</span> treatment_effect <span class="keyword operator arithmetic r">*</span> D <span class="keyword operator arithmetic r">+</span> e
+</span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<p>Now, we modify the <code>declare_estimator()</code> call used above, by adding a new column called <code>cost</code> to the output data frame. For each simulated dataset, this function will compute the total cost of data collection based on:</p>
+<ul>
+<li>Fixed data collection costs: 1000$
+- Marginal cost of a unit in the treatment group: 10$
+</li>
+<li>Marginal cost of a unit in the control group: 5$
+</li>
+</ul>
+<p>The cost of data collection will vary from dataset to dataset, depending on the number of units assigned to the treatment and control groups, and depending on the size of the datset we collect.</p>
+
+
+
+<pre><code class="language-r code"><span class="source r">estimator <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_estimator</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">handler</span> <span class="keyword operator assignment r">=</span> 
+  <span class="meta function r"><span class="keyword control r">function</span><span class="punctuation section parens begin r">(</span></span><span class="meta function r"><span class="meta function parameters r"><span class="variable parameter r">data</span></span><span class="punctuation section parens end r">)</span></span> <span class="punctuation section braces begin r">{</span>
+    <span class="comment line number-sign r"><span class="punctuation definition comment r">#</span> average treatment effect
+</span>    model <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">lm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">Y <span class="keyword other r">~</span> D<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">data</span> <span class="keyword operator assignment r">=</span> data</span><span class="punctuation section parens end r">)</span></span>
+    out <span class="keyword operator assignment r">=</span> marginaleffects<span class="keyword other r">:</span><span class="keyword other r">:</span><span class="meta function-call r"><span class="variable function r">avg_comparisons</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">model<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">variables</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>D<span class="punctuation definition string end r">&quot;</span></span></span><span class="punctuation section parens end r">)</span></span>
+
+    <span class="comment line number-sign r"><span class="punctuation definition comment r">#</span> fixed cost
+</span>    fixed <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">1000</span>
+
+    <span class="comment line number-sign r"><span class="punctuation definition comment r">#</span> marginal cost
+</span>    marginal_0 <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">5</span>
+    marginal_1 <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">10</span>
+
+    <span class="comment line number-sign r"><span class="punctuation definition comment r">#</span> total cost
+</span>    out<span class="keyword other r">$</span>cost <span class="keyword operator assignment r">=</span> fixed <span class="keyword operator arithmetic r">+</span> <span class="meta function-call r"><span class="support function r">sum</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="keyword control r">ifelse</span><span class="punctuation section parens begin r">(</span>data<span class="keyword other r">$</span>D <span class="keyword operator assignment r">=</span><span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">1</span>, marginal_1, marginal_0<span class="punctuation section parens end r">)</span></span><span class="punctuation section parens end r">)</span></span>
+
+    <span class="keyword control r">return</span><span class="punctuation section parens begin r">(</span>out<span class="punctuation section parens end r">)</span>
+  <span class="punctuation section braces end r">}</span>
+</span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<p>Our goal is to contrast the statistical power of a design, to the maximum cost of dataset collection, for a range of potential sample sizes. <code>DeclareDesign</code> does not have a cost calculator built-in, so we must define one. In the language of <code>DeclareDesign</code>, the cost calculator is called a “diagnosand”, that is, a feature of the research design that we wish to diagnose.</p>
+<p>To define diagnosands, we use the <code>declare_diagnosands()</code> function.</p>
+
+
+
+<pre><code class="language-r code"><span class="source r">diagnosands <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_diagnosands</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+  <span class="variable parameter r">power</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">mean</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">p.value <span class="keyword operator comparison r">&lt;</span><span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">0.05</span></span><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span>
+  <span class="variable parameter r">cost</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">max</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">cost</span><span class="punctuation section parens end r">)</span></span>
+</span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<p>Finally, we build the design as before, and run simulations for many sample sizes.</p>
+
+
+
+<pre><code class="language-r code"><span class="source r">truth <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_inquiry</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">ATE</span> <span class="keyword operator assignment r">=</span> treatment_effect</span><span class="punctuation section parens end r">)</span></span>
+
+design <span class="keyword operator assignment r">=</span> dgp <span class="keyword operator arithmetic r">+</span> estimator <span class="keyword operator arithmetic r">+</span> truth
+
+design_list <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">redesign</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+  design<span class="punctuation separator parameters r">,</span> 
+  <span class="variable parameter r">sample_size</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">round</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="meta function-call r"><span class="support function r">seq</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="constant numeric float decimal r">100</span><span class="punctuation separator parameters r">,</span> <span class="constant numeric float decimal r">3000</span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">length.out</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">25</span></span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span>
+</span><span class="punctuation section parens end r">)</span></span>
+
+results <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">diagnose_design</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">design_list<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">diagnosands</span> <span class="keyword operator assignment r">=</span> diagnosands</span><span class="punctuation section parens end r">)</span></span>
+
+p <span class="keyword operator assignment r">=</span> results<span class="keyword other r">$</span>diagnosands_df
+
+<span class="meta function-call r"><span class="support function r">par</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">mfrow</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">1</span><span class="keyword other r">:</span><span class="constant numeric float decimal r">2</span></span><span class="punctuation section parens end r">)</span></span>
+<span class="meta function-call r"><span class="support function r">plot</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">power <span class="keyword other r">~</span> sample_size<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">data</span> <span class="keyword operator assignment r">=</span> p<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">type</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>l<span class="punctuation definition string end r">&quot;</span></span></span><span class="punctuation section parens end r">)</span></span>
+<span class="meta function-call r"><span class="support function r">plot</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">cost <span class="keyword other r">~</span> sample_size<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">data</span> <span class="keyword operator assignment r">=</span> p<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">type</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>l<span class="punctuation definition string end r">&quot;</span></span></span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+
+<figure id="chunk-17" style="text-align:center">
+<img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNDMyIiBoZWlnaHQ9IjI2NiIgdmlld0JveD0iMCAwIDQzMiAyNjYiPgo8ZGVmcz4KPGc+CjxnIGlkPSJnbHlwaC0wLTAiPgo8cGF0aCBkPSJNIDAuMzkwNjI1IDAgTCAwLjM5MDYyNSAtOC42MDkzNzUgTCA3LjIxODc1IC04LjYwOTM3NSBMIDcuMjE4NzUgMCBaIE0gNi4xNDA2MjUgLTEuMDc4MTI1IEwgNi4xNDA2MjUgLTcuNTMxMjUgTCAxLjQ2ODc1IC03LjUzMTI1IEwgMS40Njg3NSAtMS4wNzgxMjUgWiBNIDYuMTQwNjI1IC0xLjA3ODEyNSAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMC0xIj4KPHBhdGggZD0iTSAzLjI1IC04LjM5MDYyNSBDIDQuMzMyMDMxIC04LjM5MDYyNSA1LjExNzE4OCAtNy45NDE0MDYgNS42MDkzNzUgLTcuMDQ2ODc1IEMgNS45ODQzNzUgLTYuMzU5Mzc1IDYuMTcxODc1IC01LjQxMDE1NiA2LjE3MTg3NSAtNC4yMDMxMjUgQyA2LjE3MTg3NSAtMy4wNjY0MDYgNiAtMi4xMjUgNS42NTYyNSAtMS4zNzUgQyA1LjE2NDA2MiAtMC4zMDA3ODEgNC4zNTkzNzUgMC4yMzQzNzUgMy4yMzQzNzUgMC4yMzQzNzUgQyAyLjIzNDM3NSAwLjIzNDM3NSAxLjQ4NDM3NSAtMC4yMDMxMjUgMC45ODQzNzUgLTEuMDc4MTI1IEMgMC41NzgxMjUgLTEuODE2NDA2IDAuMzc1IC0yLjgwMDc4MSAwLjM3NSAtNC4wMzEyNSBDIDAuMzc1IC00Ljk3NjU2MiAwLjUgLTUuNzk2ODc1IDAuNzUgLTYuNDg0Mzc1IEMgMS4yMDcwMzEgLTcuNzUzOTA2IDIuMDM5MDYyIC04LjM5MDYyNSAzLjI1IC04LjM5MDYyNSBaIE0gMy4yMzQzNzUgLTAuNzM0Mzc1IEMgMy43ODUxNTYgLTAuNzM0Mzc1IDQuMjIyNjU2IC0wLjk3MjY1NiA0LjU0Njg3NSAtMS40NTMxMjUgQyA0Ljg2NzE4OCAtMS45NDE0MDYgNS4wMzEyNSAtMi44NDc2NTYgNS4wMzEyNSAtNC4xNzE4NzUgQyA1LjAzMTI1IC01LjExNzE4OCA0LjkxMDE1NiAtNS44OTg0MzggNC42NzE4NzUgLTYuNTE1NjI1IEMgNC40NDE0MDYgLTcuMTI4OTA2IDMuOTg4MjgxIC03LjQzNzUgMy4zMTI1IC03LjQzNzUgQyAyLjY4NzUgLTcuNDM3NSAyLjIyNjU2MiAtNy4xNDQ1MzEgMS45Mzc1IC02LjU2MjUgQyAxLjY1NjI1IC01Ljk3NjU2MiAxLjUxNTYyNSAtNS4xMTcxODggMS41MTU2MjUgLTMuOTg0Mzc1IEMgMS41MTU2MjUgLTMuMTI4OTA2IDEuNjA5Mzc1IC0yLjQ0MTQwNiAxLjc5Njg3NSAtMS45MjE4NzUgQyAyLjA3ODEyNSAtMS4xMjg5MDYgMi41NTQ2ODggLTAuNzM0Mzc1IDMuMjM0Mzc1IC0wLjczNDM3NSBaIE0gMy4yMzQzNzUgLTAuNzM0Mzc1ICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0wLTIiPgo8cGF0aCBkPSJNIDEuMTU2MjUgLTUuOTM3NSBMIDEuMTU2MjUgLTYuNzUgQyAxLjkxNDA2MiAtNi44MjAzMTIgMi40NDE0MDYgLTYuOTQ1MzEyIDIuNzM0Mzc1IC03LjEyNSBDIDMuMDM1MTU2IC03LjMwMDc4MSAzLjI2NTYyNSAtNy43MTA5MzggMy40MjE4NzUgLTguMzU5Mzc1IEwgNC4yNSAtOC4zNTkzNzUgTCA0LjI1IDAgTCAzLjEyNSAwIEwgMy4xMjUgLTUuOTM3NSBaIE0gMS4xNTYyNSAtNS45Mzc1ICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0wLTMiPgo8cGF0aCBkPSJNIDAuMzc1IDAgQyAwLjQxNDA2MiAtMC43MTg3NSAwLjU2NjQwNiAtMS4zNDM3NSAwLjgyODEyNSAtMS44NzUgQyAxLjA4NTkzOCAtMi40MTQwNjIgMS41OTM3NSAtMi45MDYyNSAyLjM0Mzc1IC0zLjM0Mzc1IEwgMy40Njg3NSAtNCBDIDMuOTY4NzUgLTQuMjg5MDYyIDQuMzIwMzEyIC00LjUzOTA2MiA0LjUzMTI1IC00Ljc1IEMgNC44NTE1NjIgLTUuMDcwMzEyIDUuMDE1NjI1IC01LjQ0MTQwNiA1LjAxNTYyNSAtNS44NTkzNzUgQyA1LjAxNTYyNSAtNi4zNDc2NTYgNC44NjMyODEgLTYuNzM0Mzc1IDQuNTYyNSAtNy4wMTU2MjUgQyA0LjI2OTUzMSAtNy4zMDQ2ODggMy44ODI4MTIgLTcuNDUzMTI1IDMuNDA2MjUgLTcuNDUzMTI1IEMgMi42NzU3ODEgLTcuNDUzMTI1IDIuMTc1NzgxIC03LjE3OTY4OCAxLjkwNjI1IC02LjY0MDYyNSBDIDEuNzUgLTYuMzM1OTM4IDEuNjY0MDYyIC01LjkyOTY4OCAxLjY1NjI1IC01LjQyMTg3NSBMIDAuNTc4MTI1IC01LjQyMTg3NSBDIDAuNTg1OTM4IC02LjE0ODQzOCAwLjcyMjY1NiAtNi43NDIxODggMC45ODQzNzUgLTcuMjAzMTI1IEMgMS40NDE0MDYgLTguMDE1NjI1IDIuMjUgLTguNDIxODc1IDMuNDA2MjUgLTguNDIxODc1IEMgNC4zNjMyODEgLTguNDIxODc1IDUuMDYyNSAtOC4xNjAxNTYgNS41IC03LjY0MDYyNSBDIDUuOTQ1MzEyIC03LjExNzE4OCA2LjE3MTg3NSAtNi41MzkwNjIgNi4xNzE4NzUgLTUuOTA2MjUgQyA2LjE3MTg3NSAtNS4yMzgyODEgNS45Mzc1IC00LjY2NDA2MiA1LjQ2ODc1IC00LjE4NzUgQyA1LjE5NTMxMiAtMy45MDYyNSA0LjcwNzAzMSAtMy41NjY0MDYgNCAtMy4xNzE4NzUgTCAzLjE4NzUgLTIuNzM0Mzc1IEMgMi44MTI1IC0yLjUyMzQzOCAyLjUxNTYyNSAtMi4zMjAzMTIgMi4yOTY4NzUgLTIuMTI1IEMgMS44OTg0MzggLTEuNzg5MDYyIDEuNjQ4NDM4IC0xLjQxNDA2MiAxLjU0Njg3NSAtMSBMIDYuMTQwNjI1IC0xIEwgNi4xNDA2MjUgMCBaIE0gMC4zNzUgMCAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMC00Ij4KPHBhdGggZD0iTSAzLjEyNSAwLjIzNDM3NSBDIDIuMTI1IDAuMjM0Mzc1IDEuMzk4NDM4IC0wLjAzNTE1NjIgMC45NTMxMjUgLTAuNTc4MTI1IEMgMC41MDM5MDYgLTEuMTI4OTA2IDAuMjgxMjUgLTEuNzk2ODc1IDAuMjgxMjUgLTIuNTc4MTI1IEwgMS4zOTA2MjUgLTIuNTc4MTI1IEMgMS40Mjk2ODggLTIuMDM1MTU2IDEuNTMxMjUgLTEuNjQwNjI1IDEuNjg3NSAtMS4zOTA2MjUgQyAxLjk2ODc1IC0wLjk1MzEyNSAyLjQ2MDkzOCAtMC43MzQzNzUgMy4xNzE4NzUgLTAuNzM0Mzc1IEMgMy43MzQzNzUgLTAuNzM0Mzc1IDQuMTc5Njg4IC0wLjg3ODkwNiA0LjUxNTYyNSAtMS4xNzE4NzUgQyA0Ljg0NzY1NiAtMS40NzI2NTYgNS4wMTU2MjUgLTEuODU5Mzc1IDUuMDE1NjI1IC0yLjMyODEyNSBDIDUuMDE1NjI1IC0yLjg5ODQzOCA0LjgzNTkzOCAtMy4zMDA3ODEgNC40ODQzNzUgLTMuNTMxMjUgQyA0LjEyODkwNiAtMy43Njk1MzEgMy42NDA2MjUgLTMuODkwNjI1IDMuMDE1NjI1IC0zLjg5MDYyNSBDIDIuOTQxNDA2IC0zLjg5MDYyNSAyLjg2NzE4OCAtMy44ODI4MTIgMi43OTY4NzUgLTMuODc1IEMgMi43MjI2NTYgLTMuODc1IDIuNjQ4NDM4IC0zLjg3NSAyLjU3ODEyNSAtMy44NzUgTCAyLjU3ODEyNSAtNC44MTI1IEMgMi42OTE0MDYgLTQuNzg5MDYyIDIuNzg1MTU2IC00Ljc4MTI1IDIuODU5Mzc1IC00Ljc4MTI1IEMgMi45Mjk2ODggLTQuNzgxMjUgMy4wMDc4MTIgLTQuNzgxMjUgMy4wOTM3NSAtNC43ODEyNSBDIDMuNDg4MjgxIC00Ljc4MTI1IDMuODEyNSAtNC44NDM3NSA0LjA2MjUgLTQuOTY4NzUgQyA0LjUwNzgxMiAtNS4xODc1IDQuNzM0Mzc1IC01LjU3ODEyNSA0LjczNDM3NSAtNi4xNDA2MjUgQyA0LjczNDM3NSAtNi41NTQ2ODggNC41ODIwMzEgLTYuODc1IDQuMjgxMjUgLTcuMDkzNzUgQyAzLjk4ODI4MSAtNy4zMjAzMTIgMy42NDQ1MzEgLTcuNDM3NSAzLjI1IC03LjQzNzUgQyAyLjU1MDc4MSAtNy40Mzc1IDIuMDY2NDA2IC03LjIwMzEyNSAxLjc5Njg3NSAtNi43MzQzNzUgQyAxLjY0ODQzOCAtNi40ODQzNzUgMS41NjY0MDYgLTYuMTE3MTg4IDEuNTQ2ODc1IC01LjY0MDYyNSBMIDAuNSAtNS42NDA2MjUgQyAwLjUgLTYuMjY1NjI1IDAuNjI1IC02Ljc5Njg3NSAwLjg3NSAtNy4yMzQzNzUgQyAxLjMwMDc4MSAtOC4wMTU2MjUgMi4wNTQ2ODggLTguNDA2MjUgMy4xNDA2MjUgLTguNDA2MjUgQyAzLjk5MjE4OCAtOC40MDYyNSA0LjY1NjI1IC04LjIxMDkzOCA1LjEyNSAtNy44MjgxMjUgQyA1LjU5Mzc1IC03LjQ1MzEyNSA1LjgyODEyNSAtNi44OTg0MzggNS44MjgxMjUgLTYuMTcxODc1IEMgNS44MjgxMjUgLTUuNjYwMTU2IDUuNjkxNDA2IC01LjI0MjE4OCA1LjQyMTg3NSAtNC45MjE4NzUgQyA1LjI0MjE4OCAtNC43MjI2NTYgNS4wMTk1MzEgLTQuNTY2NDA2IDQuNzUgLTQuNDUzMTI1IEMgNS4xODc1IC00LjMyODEyNSA1LjUzMTI1IC00LjA5Mzc1IDUuNzgxMjUgLTMuNzUgQyA2LjAzMTI1IC0zLjQwNjI1IDYuMTU2MjUgLTIuOTg0Mzc1IDYuMTU2MjUgLTIuNDg0Mzc1IEMgNi4xNTYyNSAtMS42Nzk2ODggNS44OTA2MjUgLTEuMDIzNDM4IDUuMzU5Mzc1IC0wLjUxNTYyNSBDIDQuODM1OTM4IC0wLjAxNTYyNSA0LjA5Mzc1IDAuMjM0Mzc1IDMuMTI1IDAuMjM0Mzc1IFogTSAzLjEyNSAwLjIzNDM3NSAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMC01Ij4KPHBhdGggZD0iTSAxLjQwNjI1IC0xLjk2ODc1IEMgMS40Mzc1IC0xLjYxMzI4MSAxLjUyMzQzOCAtMS4zNDM3NSAxLjY3MTg3NSAtMS4xNTYyNSBDIDEuOTI5Njg4IC0wLjgyMDMxMiAyLjM5MDYyNSAtMC42NTYyNSAzLjA0Njg3NSAtMC42NTYyNSBDIDMuNDQxNDA2IC0wLjY1NjI1IDMuNzg1MTU2IC0wLjczODI4MSA0LjA3ODEyNSAtMC45MDYyNSBDIDQuMzc4OTA2IC0xLjA3MDMxMiA0LjUzMTI1IC0xLjMzMjAzMSA0LjUzMTI1IC0xLjY4NzUgQyA0LjUzMTI1IC0xLjk1NzAzMSA0LjQxMDE1NiAtMi4xNjQwNjIgNC4xNzE4NzUgLTIuMzEyNSBDIDQuMDE1NjI1IC0yLjM5NDUzMSAzLjcxMDkzOCAtMi40OTIxODggMy4yNjU2MjUgLTIuNjA5Mzc1IEwgMi40MjE4NzUgLTIuODEyNSBDIDEuODkwNjI1IC0yLjk0NTMxMiAxLjUgLTMuMDk3NjU2IDEuMjUgLTMuMjY1NjI1IEMgMC43ODkwNjIgLTMuNTQ2ODc1IDAuNTYyNSAtMy45NDE0MDYgMC41NjI1IC00LjQ1MzEyNSBDIDAuNTYyNSAtNS4wNDY4NzUgMC43NzM0MzggLTUuNTIzNDM4IDEuMjAzMTI1IC01Ljg5MDYyNSBDIDEuNjI4OTA2IC02LjI1MzkwNiAyLjIwNzAzMSAtNi40Mzc1IDIuOTM3NSAtNi40Mzc1IEMgMy44NzUgLTYuNDM3NSA0LjU1MDc4MSAtNi4xNjAxNTYgNC45Njg3NSAtNS42MDkzNzUgQyA1LjIzODI4MSAtNS4yNTM5MDYgNS4zNjcxODggLTQuODc1IDUuMzU5Mzc1IC00LjQ2ODc1IEwgNC4zNTkzNzUgLTQuNDY4NzUgQyA0LjMzNTkzOCAtNC43MDcwMzEgNC4yNTM5MDYgLTQuOTI1NzgxIDQuMTA5Mzc1IC01LjEyNSBDIDMuODY3MTg4IC01LjM5NDUzMSAzLjQ0NTMxMiAtNS41MzEyNSAyLjg0Mzc1IC01LjUzMTI1IEMgMi40NDUzMTIgLTUuNTMxMjUgMi4xNDQ1MzEgLTUuNDUzMTI1IDEuOTM3NSAtNS4yOTY4NzUgQyAxLjczODI4MSAtNS4xNDg0MzggMS42NDA2MjUgLTQuOTUzMTI1IDEuNjQwNjI1IC00LjcwMzEyNSBDIDEuNjQwNjI1IC00LjQyOTY4OCAxLjc3MzQzOCAtNC4yMTA5MzggMi4wNDY4NzUgLTQuMDQ2ODc1IEMgMi4yMDMxMjUgLTMuOTUzMTI1IDIuNDI5Njg4IC0zLjg2NzE4OCAyLjczNDM3NSAtMy43OTY4NzUgTCAzLjQyMTg3NSAtMy42MjUgQyA0LjE3OTY4OCAtMy40Mzc1IDQuNjkxNDA2IC0zLjI1NzgxMiA0Ljk1MzEyNSAtMy4wOTM3NSBDIDUuMzU5Mzc1IC0yLjgyMDMxMiA1LjU2MjUgLTIuMzk0NTMxIDUuNTYyNSAtMS44MTI1IEMgNS41NjI1IC0xLjI1NzgxMiA1LjM0NzY1NiAtMC43ODEyNSA0LjkyMTg3NSAtMC4zNzUgQyA0LjUwMzkwNiAwLjAyNzM0MzggMy44NjMyODEgMC4yMzQzNzUgMyAwLjIzNDM3NSBDIDIuMDYyNSAwLjIzNDM3NSAxLjM5NDUzMSAwLjAyMzQzNzUgMSAtMC4zOTA2MjUgQyAwLjYxMzI4MSAtMC44MTY0MDYgMC40MTAxNTYgLTEuMzQzNzUgMC4zOTA2MjUgLTEuOTY4NzUgWiBNIDIuOTUzMTI1IC02LjQyMTg3NSBaIE0gMi45NTMxMjUgLTYuNDIxODc1ICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0wLTYiPgo8cGF0aCBkPSJNIDEuNTc4MTI1IC0xLjY3MTg3NSBDIDEuNTc4MTI1IC0xLjM2NzE4OCAxLjY4NzUgLTEuMTI4OTA2IDEuOTA2MjUgLTAuOTUzMTI1IEMgMi4xMzI4MTIgLTAuNzczNDM4IDIuMzk4NDM4IC0wLjY4NzUgMi43MDMxMjUgLTAuNjg3NSBDIDMuMDc4MTI1IC0wLjY4NzUgMy40Mzc1IC0wLjc2OTUzMSAzLjc4MTI1IC0wLjkzNzUgQyA0LjM3NSAtMS4yMjY1NjIgNC42NzE4NzUgLTEuNjk1MzEyIDQuNjcxODc1IC0yLjM0Mzc1IEwgNC42NzE4NzUgLTMuMTg3NSBDIDQuNTM1MTU2IC0zLjExMzI4MSA0LjM2MzI4MSAtMy4wNDY4NzUgNC4xNTYyNSAtMi45ODQzNzUgQyAzLjk1NzAzMSAtMi45Mjk2ODggMy43NTc4MTIgLTIuODk0NTMxIDMuNTYyNSAtMi44NzUgTCAyLjkzNzUgLTIuNzk2ODc1IEMgMi41NTA3ODEgLTIuNzQyMTg4IDIuMjU3ODEyIC0yLjY2MDE1NiAyLjA2MjUgLTIuNTQ2ODc1IEMgMS43MzgyODEgLTIuMzY3MTg4IDEuNTc4MTI1IC0yLjA3ODEyNSAxLjU3ODEyNSAtMS42NzE4NzUgWiBNIDQuMTQwNjI1IC0zLjc5Njg3NSBDIDQuMzc4OTA2IC0zLjgyODEyNSA0LjUzOTA2MiAtMy45Mjk2ODggNC42MjUgLTQuMTA5Mzc1IEMgNC42NjQwNjIgLTQuMjAzMTI1IDQuNjg3NSAtNC4zMzU5MzggNC42ODc1IC00LjUxNTYyNSBDIDQuNjg3NSAtNC44NjcxODggNC41NTQ2ODggLTUuMTI1IDQuMjk2ODc1IC01LjI4MTI1IEMgNC4wNDY4NzUgLTUuNDQ1MzEyIDMuNjg3NSAtNS41MzEyNSAzLjIxODc1IC01LjUzMTI1IEMgMi42NjQwNjIgLTUuNTMxMjUgMi4yNzM0MzggLTUuMzgyODEyIDIuMDQ2ODc1IC01LjA5Mzc1IEMgMS45MTAxNTYgLTQuOTI1NzgxIDEuODIwMzEyIC00LjY3OTY4OCAxLjc4MTI1IC00LjM1OTM3NSBMIDAuNzk2ODc1IC00LjM1OTM3NSBDIDAuODE2NDA2IC01LjEyODkwNiAxLjA2NjQwNiAtNS42NjQwNjIgMS41NDY4NzUgLTUuOTY4NzUgQyAyLjAzNTE1NiAtNi4yNjk1MzEgMi41OTc2NTYgLTYuNDIxODc1IDMuMjM0Mzc1IC02LjQyMTg3NSBDIDMuOTcyNjU2IC02LjQyMTg3NSA0LjU3MDMxMiAtNi4yODEyNSA1LjAzMTI1IC02IEMgNS40ODgyODEgLTUuNzE4NzUgNS43MTg3NSAtNS4yODEyNSA1LjcxODc1IC00LjY4NzUgTCA1LjcxODc1IC0xLjA3ODEyNSBDIDUuNzE4NzUgLTAuOTcyNjU2IDUuNzM4MjgxIC0wLjg4MjgxMiA1Ljc4MTI1IC0wLjgxMjUgQyA1LjgzMjAzMSAtMC43NSA1LjkyOTY4OCAtMC43MTg3NSA2LjA3ODEyNSAtMC43MTg3NSBDIDYuMTE3MTg4IC0wLjcxODc1IDYuMTY0MDYyIC0wLjcxODc1IDYuMjE4NzUgLTAuNzE4NzUgQyA2LjI4MTI1IC0wLjcyNjU2MiA2LjM0NzY1NiAtMC43MzgyODEgNi40MjE4NzUgLTAuNzUgTCA2LjQyMTg3NSAwLjAzMTI1IEMgNi4yNTM5MDYgMC4wNzAzMTI1IDYuMTI1IDAuMDk3NjU2MiA2LjAzMTI1IDAuMTA5Mzc1IEMgNS45NDUzMTIgMC4xMjg5MDYgNS44MzIwMzEgMC4xNDA2MjUgNS42ODc1IDAuMTQwNjI1IEMgNS4zMjAzMTIgMC4xNDA2MjUgNS4wNjI1IDAuMDA3ODEyNSA0LjkwNjI1IC0wLjI1IEMgNC44MTI1IC0wLjM4MjgxMiA0Ljc1IC0wLjU3ODEyNSA0LjcxODc1IC0wLjgyODEyNSBDIDQuNSAtMC41NDY4NzUgNC4xODc1IC0wLjMwMDc4MSAzLjc4MTI1IC0wLjA5Mzc1IEMgMy4zODI4MTIgMC4xMTMyODEgMi45NDUzMTIgMC4yMTg3NSAyLjQ2ODc1IDAuMjE4NzUgQyAxLjg4MjgxMiAwLjIxODc1IDEuNDA2MjUgMC4wMzkwNjI1IDEuMDMxMjUgLTAuMzEyNSBDIDAuNjY0MDYyIC0wLjY2NDA2MiAwLjQ4NDM3NSAtMS4xMDkzNzUgMC40ODQzNzUgLTEuNjQwNjI1IEMgMC40ODQzNzUgLTIuMjIyNjU2IDAuNjY0MDYyIC0yLjY3NTc4MSAxLjAzMTI1IC0zIEMgMS4zOTQ1MzEgLTMuMzIwMzEyIDEuODY3MTg4IC0zLjUxOTUzMSAyLjQ1MzEyNSAtMy41OTM3NSBaIE0gMy4yNjU2MjUgLTYuNDIxODc1IFogTSAzLjI2NTYyNSAtNi40MjE4NzUgIi8+CjwvZz4KPGcgaWQ9ImdseXBoLTAtNyI+CjxwYXRoIGQ9Ik0gMC43ODEyNSAtNi4yODEyNSBMIDEuODEyNSAtNi4yODEyNSBMIDEuODEyNSAtNS4zOTA2MjUgQyAyLjA2MjUgLTUuNjkxNDA2IDIuMjg5MDYyIC01LjkxNDA2MiAyLjUgLTYuMDYyNSBDIDIuODQzNzUgLTYuMzAwNzgxIDMuMjM4MjgxIC02LjQyMTg3NSAzLjY4NzUgLTYuNDIxODc1IEMgNC4xODc1IC02LjQyMTg3NSA0LjU4NTkzOCAtNi4yOTY4NzUgNC44OTA2MjUgLTYuMDQ2ODc1IEMgNS4wNTQ2ODggLTUuOTEwMTU2IDUuMjEwOTM4IC01LjcwMzEyNSA1LjM1OTM3NSAtNS40MjE4NzUgQyA1LjU4NTkzOCAtNS43NjU2MjUgNS44NTkzNzUgLTYuMDE1NjI1IDYuMTcxODc1IC02LjE3MTg3NSBDIDYuNDkyMTg4IC02LjMzNTkzOCA2Ljg1MTU2MiAtNi40MjE4NzUgNy4yNSAtNi40MjE4NzUgQyA4LjA5Mzc1IC02LjQyMTg3NSA4LjY2NDA2MiAtNi4xMTMyODEgOC45Njg3NSAtNS41IEMgOS4xMzI4MTIgLTUuMTc1NzgxIDkuMjE4NzUgLTQuNzM0Mzc1IDkuMjE4NzUgLTQuMTcxODc1IEwgOS4yMTg3NSAwIEwgOC4xMjUgMCBMIDguMTI1IC00LjM1OTM3NSBDIDguMTI1IC00Ljc3MzQzOCA4LjAxOTUzMSAtNS4wNjI1IDcuODEyNSAtNS4yMTg3NSBDIDcuNjAxNTYyIC01LjM3NSA3LjM0NzY1NiAtNS40NTMxMjUgNy4wNDY4NzUgLTUuNDUzMTI1IEMgNi42Mjg5MDYgLTUuNDUzMTI1IDYuMjY5NTMxIC01LjMxMjUgNS45Njg3NSAtNS4wMzEyNSBDIDUuNjc1NzgxIC00Ljc1NzgxMiA1LjUzMTI1IC00LjMwMDc4MSA1LjUzMTI1IC0zLjY1NjI1IEwgNS41MzEyNSAwIEwgNC40NTMxMjUgMCBMIDQuNDUzMTI1IC00LjA5Mzc1IEMgNC40NTMxMjUgLTQuNTE5NTMxIDQuMzk4NDM4IC00LjgzMjAzMSA0LjI5Njg3NSAtNS4wMzEyNSBDIDQuMTQwNjI1IC01LjMyMDMxMiAzLjg0Mzc1IC01LjQ2ODc1IDMuNDA2MjUgLTUuNDY4NzUgQyAzLjAwNzgxMiAtNS40Njg3NSAyLjY0NDUzMSAtNS4zMTI1IDIuMzEyNSAtNSBDIDEuOTg4MjgxIC00LjY5NTMxMiAxLjgyODEyNSAtNC4xNDA2MjUgMS44MjgxMjUgLTMuMzI4MTI1IEwgMS44MjgxMjUgMCBMIDAuNzgxMjUgMCBaIE0gMC43ODEyNSAtNi4yODEyNSAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMC04Ij4KPHBhdGggZD0iTSAzLjQyMTg3NSAtMC43MDMxMjUgQyAzLjkxMDE1NiAtMC43MDMxMjUgNC4zMTY0MDYgLTAuOTEwMTU2IDQuNjQwNjI1IC0xLjMyODEyNSBDIDQuOTcyNjU2IC0xLjc0MjE4OCA1LjE0MDYyNSAtMi4zNTkzNzUgNS4xNDA2MjUgLTMuMTcxODc1IEMgNS4xNDA2MjUgLTMuNjcxODc1IDUuMDY2NDA2IC00LjEwMTU2MiA0LjkyMTg3NSAtNC40Njg3NSBDIDQuNjQ4NDM4IC01LjE1NjI1IDQuMTQ4NDM4IC01LjUgMy40MjE4NzUgLTUuNSBDIDIuNjkxNDA2IC01LjUgMi4xOTE0MDYgLTUuMTMyODEyIDEuOTIxODc1IC00LjQwNjI1IEMgMS43NzM0MzggLTQuMDE5NTMxIDEuNzAzMTI1IC0zLjUyMzQzOCAxLjcwMzEyNSAtMi45MjE4NzUgQyAxLjcwMzEyNSAtMi40Mjk2ODggMS43NzM0MzggLTIuMDE5NTMxIDEuOTIxODc1IC0xLjY4NzUgQyAyLjE5MTQwNiAtMS4wMzEyNSAyLjY5MTQwNiAtMC43MDMxMjUgMy40MjE4NzUgLTAuNzAzMTI1IFogTSAwLjY4NzUgLTYuMjUgTCAxLjcxODc1IC02LjI1IEwgMS43MTg3NSAtNS40MjE4NzUgQyAxLjkyNTc4MSAtNS43MDMxMjUgMi4xNTYyNSAtNS45MjE4NzUgMi40MDYyNSAtNi4wNzgxMjUgQyAyLjc1NzgxMiAtNi4zMDQ2ODggMy4xNzU3ODEgLTYuNDIxODc1IDMuNjU2MjUgLTYuNDIxODc1IEMgNC4zNzUgLTYuNDIxODc1IDQuOTc2NTYyIC02LjE0ODQzOCA1LjQ2ODc1IC01LjYwOTM3NSBDIDUuOTY4NzUgLTUuMDY2NDA2IDYuMjE4NzUgLTQuMjg5MDYyIDYuMjE4NzUgLTMuMjgxMjUgQyA2LjIxODc1IC0xLjkwNjI1IDUuODU5Mzc1IC0wLjkyNTc4MSA1LjE0MDYyNSAtMC4zNDM3NSBDIDQuNjkxNDA2IDAuMDI3MzQzOCA0LjE2NDA2MiAwLjIxODc1IDMuNTYyNSAwLjIxODc1IEMgMy4wOTM3NSAwLjIxODc1IDIuNjk1MzEyIDAuMTEzMjgxIDIuMzc1IC0wLjA5Mzc1IEMgMi4xODc1IC0wLjIxODc1IDEuOTc2NTYyIC0wLjQyMTg3NSAxLjc1IC0wLjcwMzEyNSBMIDEuNzUgMi41IEwgMC42ODc1IDIuNSBaIE0gMC42ODc1IC02LjI1ICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0wLTkiPgo8cGF0aCBkPSJNIDAuNzk2ODc1IC04LjYwOTM3NSBMIDEuODU5Mzc1IC04LjYwOTM3NSBMIDEuODU5Mzc1IDAgTCAwLjc5Njg3NSAwIFogTSAwLjc5Njg3NSAtOC42MDkzNzUgIi8+CjwvZz4KPGcgaWQ9ImdseXBoLTAtMTAiPgo8cGF0aCBkPSJNIDMuMzkwNjI1IC02LjQyMTg3NSBDIDMuODM1OTM4IC02LjQyMTg3NSA0LjI2OTUzMSAtNi4zMTY0MDYgNC42ODc1IC02LjEwOTM3NSBDIDUuMTAxNTYyIC01Ljg5ODQzOCA1LjQyMTg3NSAtNS42Mjg5MDYgNS42NDA2MjUgLTUuMjk2ODc1IEMgNS44NDc2NTYgLTQuOTcyNjU2IDUuOTg4MjgxIC00LjYwMTU2MiA2LjA2MjUgLTQuMTg3NSBDIDYuMTI1IC0zLjg5NDUzMSA2LjE1NjI1IC0zLjQyOTY4OCA2LjE1NjI1IC0yLjc5Njg3NSBMIDEuNTQ2ODc1IC0yLjc5Njg3NSBDIDEuNTY2NDA2IC0yLjE2MDE1NiAxLjcxODc1IC0xLjY0ODQzOCAyIC0xLjI2NTYyNSBDIDIuMjgxMjUgLTAuODc4OTA2IDIuNzE4NzUgLTAuNjg3NSAzLjMxMjUgLTAuNjg3NSBDIDMuODYzMjgxIC0wLjY4NzUgNC4zMDA3ODEgLTAuODY3MTg4IDQuNjI1IC0xLjIzNDM3NSBDIDQuODEyNSAtMS40NDE0MDYgNC45NDUzMTIgLTEuNjg3NSA1LjAzMTI1IC0xLjk2ODc1IEwgNi4wNjI1IC0xLjk2ODc1IEMgNi4wMzkwNjIgLTEuNzM4MjgxIDUuOTUzMTI1IC0xLjQ4NDM3NSA1Ljc5Njg3NSAtMS4yMDMxMjUgQyA1LjY0MDYyNSAtMC45MjE4NzUgNS40Njg3NSAtMC42ODc1IDUuMjgxMjUgLTAuNSBDIDQuOTU3MDMxIC0wLjE4NzUgNC41NTQ2ODggMC4wMTk1MzEyIDQuMDc4MTI1IDAuMTI1IEMgMy44MjgxMjUgMC4xODc1IDMuNTM5MDYyIDAuMjE4NzUgMy4yMTg3NSAwLjIxODc1IEMgMi40Mzc1IDAuMjE4NzUgMS43NzM0MzggLTAuMDYyNSAxLjIzNDM3NSAtMC42MjUgQyAwLjY5MTQwNiAtMS4xOTUzMTIgMC40MjE4NzUgLTEuOTkyMTg4IDAuNDIxODc1IC0zLjAxNTYyNSBDIDAuNDIxODc1IC00LjAyMzQzOCAwLjY5MTQwNiAtNC44NDM3NSAxLjIzNDM3NSAtNS40Njg3NSBDIDEuNzg1MTU2IC02LjEwMTU2MiAyLjUwMzkwNiAtNi40MjE4NzUgMy4zOTA2MjUgLTYuNDIxODc1IFogTSA1LjA2MjUgLTMuNjQwNjI1IEMgNS4wMTk1MzEgLTQuMDk3NjU2IDQuOTIxODc1IC00LjQ2MDkzOCA0Ljc2NTYyNSAtNC43MzQzNzUgQyA0LjQ4NDM3NSAtNS4yNDIxODggNC4wMDM5MDYgLTUuNSAzLjMyODEyNSAtNS41IEMgMi44MzU5MzggLTUuNSAyLjQyNTc4MSAtNS4zMjAzMTIgMi4wOTM3NSAtNC45Njg3NSBDIDEuNzY5NTMxIC00LjYyNSAxLjU5NzY1NiAtNC4xNzk2ODggMS41NzgxMjUgLTMuNjQwNjI1IFogTSAzLjI4MTI1IC02LjQyMTg3NSBaIE0gMy4yODEyNSAtNi40MjE4NzUgIi8+CjwvZz4KPGcgaWQ9ImdseXBoLTAtMTEiPgo8cGF0aCBkPSJNIDAgMS41IEwgMCAwLjkwNjI1IEwgNi42NzE4NzUgMC45MDYyNSBMIDYuNjcxODc1IDEuNSBaIE0gMCAxLjUgIi8+CjwvZz4KPGcgaWQ9ImdseXBoLTAtMTIiPgo8cGF0aCBkPSJNIDAuNzgxMjUgLTYuMjUgTCAxLjg0Mzc1IC02LjI1IEwgMS44NDM3NSAwIEwgMC43ODEyNSAwIFogTSAwLjc4MTI1IC04LjYwOTM3NSBMIDEuODQzNzUgLTguNjA5Mzc1IEwgMS44NDM3NSAtNy40MDYyNSBMIDAuNzgxMjUgLTcuNDA2MjUgWiBNIDAuNzgxMjUgLTguNjA5Mzc1ICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0wLTEzIj4KPHBhdGggZD0iTSAwLjMxMjUgLTAuODI4MTI1IEwgNC4wMzEyNSAtNS4zMjgxMjUgTCAwLjU3ODEyNSAtNS4zMjgxMjUgTCAwLjU3ODEyNSAtNi4yODEyNSBMIDUuNDM3NSAtNi4yODEyNSBMIDUuNDM3NSAtNS40MjE4NzUgTCAxLjc1IC0wLjkzNzUgTCA1LjU2MjUgLTAuOTM3NSBMIDUuNTYyNSAwIEwgMC4zMTI1IDAgWiBNIDMuMDE1NjI1IC02LjQyMTg3NSBaIE0gMy4wMTU2MjUgLTYuNDIxODc1ICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0xLTAiPgo8cGF0aCBkPSJNIDAgLTAuMzkwNjI1IEwgLTguNjA5Mzc1IC0wLjM5MDYyNSBMIC04LjYwOTM3NSAtNy4yMTg3NSBMIDAgLTcuMjE4NzUgWiBNIC0xLjA3ODEyNSAtNi4xNDA2MjUgTCAtNy41MzEyNSAtNi4xNDA2MjUgTCAtNy41MzEyNSAtMS40Njg3NSBMIC0xLjA3ODEyNSAtMS40Njg3NSBaIE0gLTEuMDc4MTI1IC02LjE0MDYyNSAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMS0xIj4KPHBhdGggZD0iTSAtOC4zOTA2MjUgLTMuMjUgQyAtOC4zOTA2MjUgLTQuMzMyMDMxIC03Ljk0MTQwNiAtNS4xMTcxODggLTcuMDQ2ODc1IC01LjYwOTM3NSBDIC02LjM1OTM3NSAtNS45ODQzNzUgLTUuNDEwMTU2IC02LjE3MTg3NSAtNC4yMDMxMjUgLTYuMTcxODc1IEMgLTMuMDY2NDA2IC02LjE3MTg3NSAtMi4xMjUgLTYgLTEuMzc1IC01LjY1NjI1IEMgLTAuMzAwNzgxIC01LjE2NDA2MiAwLjIzNDM3NSAtNC4zNTkzNzUgMC4yMzQzNzUgLTMuMjM0Mzc1IEMgMC4yMzQzNzUgLTIuMjM0Mzc1IC0wLjIwMzEyNSAtMS40ODQzNzUgLTEuMDc4MTI1IC0wLjk4NDM3NSBDIC0xLjgxNjQwNiAtMC41NzgxMjUgLTIuODAwNzgxIC0wLjM3NSAtNC4wMzEyNSAtMC4zNzUgQyAtNC45NzY1NjIgLTAuMzc1IC01Ljc5Njg3NSAtMC41IC02LjQ4NDM3NSAtMC43NSBDIC03Ljc1MzkwNiAtMS4yMDcwMzEgLTguMzkwNjI1IC0yLjAzOTA2MiAtOC4zOTA2MjUgLTMuMjUgWiBNIC0wLjczNDM3NSAtMy4yMzQzNzUgQyAtMC43MzQzNzUgLTMuNzg1MTU2IC0wLjk3MjY1NiAtNC4yMjI2NTYgLTEuNDUzMTI1IC00LjU0Njg3NSBDIC0xLjk0MTQwNiAtNC44NjcxODggLTIuODQ3NjU2IC01LjAzMTI1IC00LjE3MTg3NSAtNS4wMzEyNSBDIC01LjExNzE4OCAtNS4wMzEyNSAtNS44OTg0MzggLTQuOTEwMTU2IC02LjUxNTYyNSAtNC42NzE4NzUgQyAtNy4xMjg5MDYgLTQuNDQxNDA2IC03LjQzNzUgLTMuOTg4MjgxIC03LjQzNzUgLTMuMzEyNSBDIC03LjQzNzUgLTIuNjg3NSAtNy4xNDQ1MzEgLTIuMjI2NTYyIC02LjU2MjUgLTEuOTM3NSBDIC01Ljk3NjU2MiAtMS42NTYyNSAtNS4xMTcxODggLTEuNTE1NjI1IC0zLjk4NDM3NSAtMS41MTU2MjUgQyAtMy4xMjg5MDYgLTEuNTE1NjI1IC0yLjQ0MTQwNiAtMS42MDkzNzUgLTEuOTIxODc1IC0xLjc5Njg3NSBDIC0xLjEyODkwNiAtMi4wNzgxMjUgLTAuNzM0Mzc1IC0yLjU1NDY4OCAtMC43MzQzNzUgLTMuMjM0Mzc1IFogTSAtMC43MzQzNzUgLTMuMjM0Mzc1ICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0xLTIiPgo8cGF0aCBkPSJNIC0xLjI4MTI1IC0xLjAzMTI1IEwgLTEuMjgxMjUgLTIuMjUgTCAwIC0yLjI1IEwgMCAtMS4wMzEyNSBaIE0gLTEuMjgxMjUgLTEuMDMxMjUgIi8+CjwvZz4KPGcgaWQ9ImdseXBoLTEtMyI+CjxwYXRoIGQ9Ik0gMCAtMC4zNzUgQyAtMC43MTg3NSAtMC40MTQwNjIgLTEuMzQzNzUgLTAuNTY2NDA2IC0xLjg3NSAtMC44MjgxMjUgQyAtMi40MTQwNjIgLTEuMDg1OTM4IC0yLjkwNjI1IC0xLjU5Mzc1IC0zLjM0Mzc1IC0yLjM0Mzc1IEwgLTQgLTMuNDY4NzUgQyAtNC4yODkwNjIgLTMuOTY4NzUgLTQuNTM5MDYyIC00LjMyMDMxMiAtNC43NSAtNC41MzEyNSBDIC01LjA3MDMxMiAtNC44NTE1NjIgLTUuNDQxNDA2IC01LjAxNTYyNSAtNS44NTkzNzUgLTUuMDE1NjI1IEMgLTYuMzQ3NjU2IC01LjAxNTYyNSAtNi43MzQzNzUgLTQuODYzMjgxIC03LjAxNTYyNSAtNC41NjI1IEMgLTcuMzA0Njg4IC00LjI2OTUzMSAtNy40NTMxMjUgLTMuODgyODEyIC03LjQ1MzEyNSAtMy40MDYyNSBDIC03LjQ1MzEyNSAtMi42NzU3ODEgLTcuMTc5Njg4IC0yLjE3NTc4MSAtNi42NDA2MjUgLTEuOTA2MjUgQyAtNi4zMzU5MzggLTEuNzUgLTUuOTI5Njg4IC0xLjY2NDA2MiAtNS40MjE4NzUgLTEuNjU2MjUgTCAtNS40MjE4NzUgLTAuNTc4MTI1IEMgLTYuMTQ4NDM4IC0wLjU4NTkzOCAtNi43NDIxODggLTAuNzIyNjU2IC03LjIwMzEyNSAtMC45ODQzNzUgQyAtOC4wMTU2MjUgLTEuNDQxNDA2IC04LjQyMTg3NSAtMi4yNSAtOC40MjE4NzUgLTMuNDA2MjUgQyAtOC40MjE4NzUgLTQuMzYzMjgxIC04LjE2MDE1NiAtNS4wNjI1IC03LjY0MDYyNSAtNS41IEMgLTcuMTE3MTg4IC01Ljk0NTMxMiAtNi41MzkwNjIgLTYuMTcxODc1IC01LjkwNjI1IC02LjE3MTg3NSBDIC01LjIzODI4MSAtNi4xNzE4NzUgLTQuNjY0MDYyIC01LjkzNzUgLTQuMTg3NSAtNS40Njg3NSBDIC0zLjkwNjI1IC01LjE5NTMxMiAtMy41NjY0MDYgLTQuNzA3MDMxIC0zLjE3MTg3NSAtNCBMIC0yLjczNDM3NSAtMy4xODc1IEMgLTIuNTIzNDM4IC0yLjgxMjUgLTIuMzIwMzEyIC0yLjUxNTYyNSAtMi4xMjUgLTIuMjk2ODc1IEMgLTEuNzg5MDYyIC0xLjg5ODQzOCAtMS40MTQwNjIgLTEuNjQ4NDM4IC0xIC0xLjU0Njg3NSBMIC0xIC02LjE0MDYyNSBMIDAgLTYuMTQwNjI1IFogTSAwIC0wLjM3NSAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMS00Ij4KPHBhdGggZD0iTSAtMi45Njg3NSAtMy45Njg3NSBMIC02Ljc4MTI1IC0zLjk2ODc1IEwgLTIuOTY4NzUgLTEuMjgxMjUgWiBNIDAgLTMuOTg0Mzc1IEwgLTIuMDQ2ODc1IC0zLjk4NDM3NSBMIC0yLjA0Njg3NSAtMC4zMTI1IEwgLTMuMDc4MTI1IC0wLjMxMjUgTCAtOC40MjE4NzUgLTQuMTU2MjUgTCAtOC40MjE4NzUgLTUuMDQ2ODc1IEwgLTIuOTY4NzUgLTUuMDQ2ODc1IEwgLTIuOTY4NzUgLTYuMjgxMjUgTCAtMi4wNDY4NzUgLTYuMjgxMjUgTCAtMi4wNDY4NzUgLTUuMDQ2ODc1IEwgMCAtNS4wNDY4NzUgWiBNIDAgLTMuOTg0Mzc1ICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0xLTUiPgo8cGF0aCBkPSJNIC04LjQyMTg3NSAtMy41MTU2MjUgQyAtOC40MjE4NzUgLTQuNDUzMTI1IC04LjE3NTc4MSAtNS4xMDE1NjIgLTcuNjg3NSAtNS40Njg3NSBDIC03LjIwNzAzMSAtNS44NDM3NSAtNi43MDcwMzEgLTYuMDMxMjUgLTYuMTg3NSAtNi4wMzEyNSBMIC02LjE4NzUgLTQuOTg0Mzc1IEMgLTYuNTE5NTMxIC00LjkyMTg3NSAtNi43ODEyNSAtNC44MjAzMTIgLTYuOTY4NzUgLTQuNjg3NSBDIC03LjMyMDMxMiAtNC40MjU3ODEgLTcuNSAtNC4wMzkwNjIgLTcuNSAtMy41MzEyNSBDIC03LjUgLTIuOTM3NSAtNy4yMjI2NTYgLTIuNDYwOTM4IC02LjY3MTg3NSAtMi4xMDkzNzUgQyAtNi4xMjg5MDYgLTEuNzY1NjI1IC01LjM1MTU2MiAtMS41NzgxMjUgLTQuMzQzNzUgLTEuNTQ2ODc1IEMgLTQuNjk1MzEyIC0xLjc4NTE1NiAtNC45NjA5MzggLTIuMDg1OTM4IC01LjE0MDYyNSAtMi40NTMxMjUgQyAtNS4yOTY4NzUgLTIuNzg1MTU2IC01LjM3NSAtMy4xNjAxNTYgLTUuMzc1IC0zLjU3ODEyNSBDIC01LjM3NSAtNC4yODUxNTYgLTUuMTQ4NDM4IC00Ljg5ODQzOCAtNC43MDMxMjUgLTUuNDIxODc1IEMgLTQuMjUzOTA2IC01Ljk0MTQwNiAtMy41ODIwMzEgLTYuMjAzMTI1IC0yLjY4NzUgLTYuMjAzMTI1IEMgLTEuOTI1NzgxIC02LjIwMzEyNSAtMS4yNSAtNS45NTMxMjUgLTAuNjU2MjUgLTUuNDUzMTI1IEMgLTAuMDcwMzEyNSAtNC45NjA5MzggMC4yMTg3NSAtNC4yNTc4MTIgMC4yMTg3NSAtMy4zNDM3NSBDIDAuMjE4NzUgLTIuNTUwNzgxIC0wLjA3ODEyNSAtMS44NjcxODggLTAuNjcxODc1IC0xLjI5Njg3NSBDIC0xLjI3MzQzOCAtMC43MzQzNzUgLTIuMjgxMjUgLTAuNDUzMTI1IC0zLjY4NzUgLTAuNDUzMTI1IEMgLTQuNzI2NTYyIC0wLjQ1MzEyNSAtNS42MTMyODEgLTAuNTc4MTI1IC02LjM0Mzc1IC0wLjgyODEyNSBDIC03LjcyNjU2MiAtMS4zMTY0MDYgLTguNDIxODc1IC0yLjIxMDkzOCAtOC40MjE4NzUgLTMuNTE1NjI1IFogTSAtMC43MTg3NSAtMy40Mzc1IEMgLTAuNzE4NzUgLTMuOTg4MjgxIC0wLjkwNjI1IC00LjM5ODQzOCAtMS4yODEyNSAtNC42NzE4NzUgQyAtMS42NTYyNSAtNC45NTMxMjUgLTIuMDk3NjU2IC01LjA5Mzc1IC0yLjYwOTM3NSAtNS4wOTM3NSBDIC0zLjAzNTE1NiAtNS4wOTM3NSAtMy40NDE0MDYgLTQuOTY4NzUgLTMuODI4MTI1IC00LjcxODc1IEMgLTQuMjEwOTM4IC00LjQ3NjU2MiAtNC40MDYyNSAtNC4wMzEyNSAtNC40MDYyNSAtMy4zNzUgQyAtNC40MDYyNSAtMi45MjU3ODEgLTQuMjUzOTA2IC0yLjUzMTI1IC0zLjk1MzEyNSAtMi4xODc1IEMgLTMuNjYwMTU2IC0xLjg0Mzc1IC0zLjIxMDkzOCAtMS42NzE4NzUgLTIuNjA5Mzc1IC0xLjY3MTg3NSBDIC0yLjA3ODEyNSAtMS42NzE4NzUgLTEuNjI4OTA2IC0xLjgyODEyNSAtMS4yNjU2MjUgLTIuMTQwNjI1IEMgLTAuODk4NDM4IC0yLjQ1MzEyNSAtMC43MTg3NSAtMi44ODI4MTIgLTAuNzE4NzUgLTMuNDM3NSBaIE0gLTAuNzE4NzUgLTMuNDM3NSAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMS02Ij4KPHBhdGggZD0iTSAtNC44NzUgLTMuMjY1NjI1IEMgLTQuODc1IC0zLjczNDM3NSAtNS4wMDM5MDYgLTQuMDk3NjU2IC01LjI2NTYyNSAtNC4zNTkzNzUgQyAtNS41MjM0MzggLTQuNjE3MTg4IC01LjgzMjAzMSAtNC43NSAtNi4xODc1IC00Ljc1IEMgLTYuNSAtNC43NSAtNi43ODUxNTYgLTQuNjI1IC03LjA0Njg3NSAtNC4zNzUgQyAtNy4zMTY0MDYgLTQuMTI1IC03LjQ1MzEyNSAtMy43NDIxODggLTcuNDUzMTI1IC0zLjIzNDM3NSBDIC03LjQ1MzEyNSAtMi43MjI2NTYgLTcuMzE2NDA2IC0yLjM1MTU2MiAtNy4wNDY4NzUgLTIuMTI1IEMgLTYuNzg1MTU2IC0xLjg5NDUzMSAtNi40ODQzNzUgLTEuNzgxMjUgLTYuMTQwNjI1IC0xLjc4MTI1IEMgLTUuNzQyMTg4IC0xLjc4MTI1IC01LjQyOTY4OCAtMS45MjU3ODEgLTUuMjAzMTI1IC0yLjIxODc1IEMgLTQuOTg0Mzc1IC0yLjUxOTUzMSAtNC44NzUgLTIuODY3MTg4IC00Ljg3NSAtMy4yNjU2MjUgWiBNIC0wLjcxODc1IC0zLjMyODEyNSBDIC0wLjcxODc1IC0zLjgxNjQwNiAtMC44NDc2NTYgLTQuMjIyNjU2IC0xLjEwOTM3NSAtNC41NDY4NzUgQyAtMS4zNzg5MDYgLTQuODY3MTg4IC0xLjc3MzQzOCAtNS4wMzEyNSAtMi4yOTY4NzUgLTUuMDMxMjUgQyAtMi44MzU5MzggLTUuMDMxMjUgLTMuMjUgLTQuODYzMjgxIC0zLjUzMTI1IC00LjUzMTI1IEMgLTMuODEyNSAtNC4xOTUzMTIgLTMuOTUzMTI1IC0zLjc2OTUzMSAtMy45NTMxMjUgLTMuMjUgQyAtMy45NTMxMjUgLTIuNzUgLTMuODA0Njg4IC0yLjMzNTkzOCAtMy41MTU2MjUgLTIuMDE1NjI1IEMgLTMuMjM0Mzc1IC0xLjcwMzEyNSAtMi44MzU5MzggLTEuNTQ2ODc1IC0yLjMyODEyNSAtMS41NDY4NzUgQyAtMS44OTA2MjUgLTEuNTQ2ODc1IC0xLjUwNzgxMiAtMS42OTE0MDYgLTEuMTg3NSAtMS45ODQzNzUgQyAtMC44NzUgLTIuMjczNDM4IC0wLjcxODc1IC0yLjcyMjY1NiAtMC43MTg3NSAtMy4zMjgxMjUgWiBNIC00LjQ2ODc1IC0xLjgyODEyNSBDIC00LjU5Mzc1IC0xLjUzNTE1NiAtNC43MzgyODEgLTEuMzA0Njg4IC00LjkwNjI1IC0xLjE0MDYyNSBDIC01LjIxODc1IC0wLjgzNTkzOCAtNS42MjUgLTAuNjg3NSAtNi4xMjUgLTAuNjg3NSBDIC02Ljc1IC0wLjY4NzUgLTcuMjg1MTU2IC0wLjkxMDE1NiAtNy43MzQzNzUgLTEuMzU5Mzc1IEMgLTguMTkxNDA2IC0xLjgxNjQwNiAtOC40MjE4NzUgLTIuNDU3MDMxIC04LjQyMTg3NSAtMy4yODEyNSBDIC04LjQyMTg3NSAtNC4wOTM3NSAtOC4yMDcwMzEgLTQuNzIyNjU2IC03Ljc4MTI1IC01LjE3MTg3NSBDIC03LjM1MTU2MiAtNS42Mjg5MDYgLTYuODU5Mzc1IC01Ljg1OTM3NSAtNi4yOTY4NzUgLTUuODU5Mzc1IEMgLTUuNzczNDM4IC01Ljg1OTM3NSAtNS4zNDc2NTYgLTUuNzI2NTYyIC01LjAxNTYyNSAtNS40Njg3NSBDIC00LjgzNTkzOCAtNS4zMjAzMTIgLTQuNjYwMTU2IC01LjA5Mzc1IC00LjQ4NDM3NSAtNC43ODEyNSBDIC00LjMyODEyNSAtNS4xMjUgLTQuMTQ0NTMxIC01LjM5NDUzMSAtMy45Mzc1IC01LjU5Mzc1IEMgLTMuNTM5MDYyIC01Ljk2ODc1IC0zLjAzMTI1IC02LjE1NjI1IC0yLjQwNjI1IC02LjE1NjI1IEMgLTEuNjY0MDYyIC02LjE1NjI1IC0xLjAzOTA2MiAtNS45MDYyNSAtMC41MzEyNSAtNS40MDYyNSBDIC0wLjAxOTUzMTIgLTQuOTE0MDYyIDAuMjM0Mzc1IC00LjIxODc1IDAuMjM0Mzc1IC0zLjMxMjUgQyAwLjIzNDM3NSAtMi40ODgyODEgMC4wMTE3MTg4IC0xLjc5Njg3NSAtMC40MjE4NzUgLTEuMjM0Mzc1IEMgLTAuODY3MTg4IC0wLjY3MTg3NSAtMS41MTU2MjUgLTAuMzkwNjI1IC0yLjM1OTM3NSAtMC4zOTA2MjUgQyAtMi44NDc2NTYgLTAuMzkwNjI1IC0zLjI3MzQzOCAtMC41MDc4MTIgLTMuNjQwNjI1IC0wLjc1IEMgLTQuMDAzOTA2IC0wLjk4ODI4MSAtNC4yODEyNSAtMS4zNDc2NTYgLTQuNDY4NzUgLTEuODI4MTI1IFogTSAtNC40Njg3NSAtMS44MjgxMjUgIi8+CjwvZz4KPGcgaWQ9ImdseXBoLTEtNyI+CjxwYXRoIGQ9Ik0gLTUuOTM3NSAtMS4xNTYyNSBMIC02Ljc1IC0xLjE1NjI1IEMgLTYuODIwMzEyIC0xLjkxNDA2MiAtNi45NDUzMTIgLTIuNDQxNDA2IC03LjEyNSAtMi43MzQzNzUgQyAtNy4zMDA3ODEgLTMuMDM1MTU2IC03LjcxMDkzOCAtMy4yNjU2MjUgLTguMzU5Mzc1IC0zLjQyMTg3NSBMIC04LjM1OTM3NSAtNC4yNSBMIDAgLTQuMjUgTCAwIC0zLjEyNSBMIC01LjkzNzUgLTMuMTI1IFogTSAtNS45Mzc1IC0xLjE1NjI1ICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0xLTgiPgo8cGF0aCBkPSJNIC0wLjcwMzEyNSAtMy40MjE4NzUgQyAtMC43MDMxMjUgLTMuOTEwMTU2IC0wLjkxMDE1NiAtNC4zMTY0MDYgLTEuMzI4MTI1IC00LjY0MDYyNSBDIC0xLjc0MjE4OCAtNC45NzI2NTYgLTIuMzU5Mzc1IC01LjE0MDYyNSAtMy4xNzE4NzUgLTUuMTQwNjI1IEMgLTMuNjcxODc1IC01LjE0MDYyNSAtNC4xMDE1NjIgLTUuMDY2NDA2IC00LjQ2ODc1IC00LjkyMTg3NSBDIC01LjE1NjI1IC00LjY0ODQzOCAtNS41IC00LjE0ODQzOCAtNS41IC0zLjQyMTg3NSBDIC01LjUgLTIuNjkxNDA2IC01LjEzMjgxMiAtMi4xOTE0MDYgLTQuNDA2MjUgLTEuOTIxODc1IEMgLTQuMDE5NTMxIC0xLjc3MzQzOCAtMy41MjM0MzggLTEuNzAzMTI1IC0yLjkyMTg3NSAtMS43MDMxMjUgQyAtMi40Mjk2ODggLTEuNzAzMTI1IC0yLjAxOTUzMSAtMS43NzM0MzggLTEuNjg3NSAtMS45MjE4NzUgQyAtMS4wMzEyNSAtMi4xOTE0MDYgLTAuNzAzMTI1IC0yLjY5MTQwNiAtMC43MDMxMjUgLTMuNDIxODc1IFogTSAtNi4yNSAtMC42ODc1IEwgLTYuMjUgLTEuNzE4NzUgTCAtNS40MjE4NzUgLTEuNzE4NzUgQyAtNS43MDMxMjUgLTEuOTI1NzgxIC01LjkyMTg3NSAtMi4xNTYyNSAtNi4wNzgxMjUgLTIuNDA2MjUgQyAtNi4zMDQ2ODggLTIuNzU3ODEyIC02LjQyMTg3NSAtMy4xNzU3ODEgLTYuNDIxODc1IC0zLjY1NjI1IEMgLTYuNDIxODc1IC00LjM3NSAtNi4xNDg0MzggLTQuOTc2NTYyIC01LjYwOTM3NSAtNS40Njg3NSBDIC01LjA2NjQwNiAtNS45Njg3NSAtNC4yODkwNjIgLTYuMjE4NzUgLTMuMjgxMjUgLTYuMjE4NzUgQyAtMS45MDYyNSAtNi4yMTg3NSAtMC45MjU3ODEgLTUuODU5Mzc1IC0wLjM0Mzc1IC01LjE0MDYyNSBDIDAuMDI3MzQzOCAtNC42OTE0MDYgMC4yMTg3NSAtNC4xNjQwNjIgMC4yMTg3NSAtMy41NjI1IEMgMC4yMTg3NSAtMy4wOTM3NSAwLjExMzI4MSAtMi42OTUzMTIgLTAuMDkzNzUgLTIuMzc1IEMgLTAuMjE4NzUgLTIuMTg3NSAtMC40MjE4NzUgLTEuOTc2NTYyIC0wLjcwMzEyNSAtMS43NSBMIDIuNSAtMS43NSBMIDIuNSAtMC42ODc1IFogTSAtNi4yNSAtMC42ODc1ICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0xLTkiPgo8cGF0aCBkPSJNIC0wLjY4NzUgLTMuMjY1NjI1IEMgLTAuNjg3NSAtMy45NjA5MzggLTAuOTQ1MzEyIC00LjQ0MTQwNiAtMS40Njg3NSAtNC43MDMxMjUgQyAtMiAtNC45NjA5MzggLTIuNTg1OTM4IC01LjA5Mzc1IC0zLjIzNDM3NSAtNS4wOTM3NSBDIC0zLjgyODEyNSAtNS4wOTM3NSAtNC4zMDQ2ODggLTUgLTQuNjcxODc1IC00LjgxMjUgQyAtNS4yNDIxODggLTQuNTA3ODEyIC01LjUzMTI1IC00IC01LjUzMTI1IC0zLjI4MTI1IEMgLTUuNTMxMjUgLTIuNjMyODEyIC01LjI4NTE1NiAtMi4xNjQwNjIgLTQuNzk2ODc1IC0xLjg3NSBDIC00LjMwNDY4OCAtMS41ODIwMzEgLTMuNzEwOTM4IC0xLjQzNzUgLTMuMDE1NjI1IC0xLjQzNzUgQyAtMi4zNDc2NTYgLTEuNDM3NSAtMS43ODkwNjIgLTEuNTgyMDMxIC0xLjM0Mzc1IC0xLjg3NSBDIC0wLjkwNjI1IC0yLjE2NDA2MiAtMC42ODc1IC0yLjYyODkwNiAtMC42ODc1IC0zLjI2NTYyNSBaIE0gLTYuNDUzMTI1IC0zLjMxMjUgQyAtNi40NTMxMjUgLTQuMTEzMjgxIC02LjE3OTY4OCAtNC43ODkwNjIgLTUuNjQwNjI1IC01LjM0Mzc1IEMgLTUuMTA5Mzc1IC01LjkwNjI1IC00LjMxNjQwNiAtNi4xODc1IC0zLjI2NTYyNSAtNi4xODc1IEMgLTIuMjUzOTA2IC02LjE4NzUgLTEuNDE0MDYyIC01Ljk0MTQwNiAtMC43NSAtNS40NTMxMjUgQyAtMC4wOTM3NSAtNC45NjA5MzggMC4yMzQzNzUgLTQuMjAzMTI1IDAuMjM0Mzc1IC0zLjE3MTg3NSBDIDAuMjM0Mzc1IC0yLjMwNDY4OCAtMC4wNTQ2ODc1IC0xLjYxNzE4OCAtMC42NDA2MjUgLTEuMTA5Mzc1IEMgLTEuMjM0Mzc1IC0wLjU5NzY1NiAtMi4wMTk1MzEgLTAuMzQzNzUgLTMgLTAuMzQzNzUgQyAtNC4wNTA3ODEgLTAuMzQzNzUgLTQuODkwNjI1IC0wLjYwOTM3NSAtNS41MTU2MjUgLTEuMTQwNjI1IEMgLTYuMTQwNjI1IC0xLjY3OTY4OCAtNi40NTMxMjUgLTIuNDA2MjUgLTYuNDUzMTI1IC0zLjMxMjUgWiBNIC02LjQyMTg3NSAtMy4yNjU2MjUgWiBNIC02LjQyMTg3NSAtMy4yNjU2MjUgIi8+CjwvZz4KPGcgaWQ9ImdseXBoLTEtMTAiPgo8cGF0aCBkPSJNIC02LjI4MTI1IC0xLjI2NTYyNSBMIC0xLjMyODEyNSAtMi40Njg3NSBMIC02LjI4MTI1IC0zLjY4NzUgTCAtNi4yODEyNSAtNC44NzUgTCAtMS4zNTkzNzUgLTYuMTA5Mzc1IEwgLTYuMjgxMjUgLTcuMzkwNjI1IEwgLTYuMjgxMjUgLTguNDM3NSBMIDAgLTYuNjI1IEwgMCAtNS41MzEyNSBMIC00Ljg1OTM3NSAtNC4yNSBMIDAgLTMuMDE1NjI1IEwgMCAtMS45MjE4NzUgTCAtNi4yODEyNSAtMC4xMDkzNzUgWiBNIC02LjI4MTI1IC0xLjI2NTYyNSAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMS0xMSI+CjxwYXRoIGQ9Ik0gLTYuNDIxODc1IC0zLjM5MDYyNSBDIC02LjQyMTg3NSAtMy44MzU5MzggLTYuMzE2NDA2IC00LjI2OTUzMSAtNi4xMDkzNzUgLTQuNjg3NSBDIC01Ljg5ODQzOCAtNS4xMDE1NjIgLTUuNjI4OTA2IC01LjQyMTg3NSAtNS4yOTY4NzUgLTUuNjQwNjI1IEMgLTQuOTcyNjU2IC01Ljg0NzY1NiAtNC42MDE1NjIgLTUuOTg4MjgxIC00LjE4NzUgLTYuMDYyNSBDIC0zLjg5NDUzMSAtNi4xMjUgLTMuNDI5Njg4IC02LjE1NjI1IC0yLjc5Njg3NSAtNi4xNTYyNSBMIC0yLjc5Njg3NSAtMS41NDY4NzUgQyAtMi4xNjAxNTYgLTEuNTY2NDA2IC0xLjY0ODQzOCAtMS43MTg3NSAtMS4yNjU2MjUgLTIgQyAtMC44Nzg5MDYgLTIuMjgxMjUgLTAuNjg3NSAtMi43MTg3NSAtMC42ODc1IC0zLjMxMjUgQyAtMC42ODc1IC0zLjg2MzI4MSAtMC44NjcxODggLTQuMzAwNzgxIC0xLjIzNDM3NSAtNC42MjUgQyAtMS40NDE0MDYgLTQuODEyNSAtMS42ODc1IC00Ljk0NTMxMiAtMS45Njg3NSAtNS4wMzEyNSBMIC0xLjk2ODc1IC02LjA2MjUgQyAtMS43MzgyODEgLTYuMDM5MDYyIC0xLjQ4NDM3NSAtNS45NTMxMjUgLTEuMjAzMTI1IC01Ljc5Njg3NSBDIC0wLjkyMTg3NSAtNS42NDA2MjUgLTAuNjg3NSAtNS40Njg3NSAtMC41IC01LjI4MTI1IEMgLTAuMTg3NSAtNC45NTcwMzEgMC4wMTk1MzEyIC00LjU1NDY4OCAwLjEyNSAtNC4wNzgxMjUgQyAwLjE4NzUgLTMuODI4MTI1IDAuMjE4NzUgLTMuNTM5MDYyIDAuMjE4NzUgLTMuMjE4NzUgQyAwLjIxODc1IC0yLjQzNzUgLTAuMDYyNSAtMS43NzM0MzggLTAuNjI1IC0xLjIzNDM3NSBDIC0xLjE5NTMxMiAtMC42OTE0MDYgLTEuOTkyMTg4IC0wLjQyMTg3NSAtMy4wMTU2MjUgLTAuNDIxODc1IEMgLTQuMDIzNDM4IC0wLjQyMTg3NSAtNC44NDM3NSAtMC42OTE0MDYgLTUuNDY4NzUgLTEuMjM0Mzc1IEMgLTYuMTAxNTYyIC0xLjc4NTE1NiAtNi40MjE4NzUgLTIuNTAzOTA2IC02LjQyMTg3NSAtMy4zOTA2MjUgWiBNIC0zLjY0MDYyNSAtNS4wNjI1IEMgLTQuMDk3NjU2IC01LjAxOTUzMSAtNC40NjA5MzggLTQuOTIxODc1IC00LjczNDM3NSAtNC43NjU2MjUgQyAtNS4yNDIxODggLTQuNDg0Mzc1IC01LjUgLTQuMDAzOTA2IC01LjUgLTMuMzI4MTI1IEMgLTUuNSAtMi44MzU5MzggLTUuMzIwMzEyIC0yLjQyNTc4MSAtNC45Njg3NSAtMi4wOTM3NSBDIC00LjYyNSAtMS43Njk1MzEgLTQuMTc5Njg4IC0xLjU5NzY1NiAtMy42NDA2MjUgLTEuNTc4MTI1IFogTSAtNi40MjE4NzUgLTMuMjgxMjUgWiBNIC02LjQyMTg3NSAtMy4yODEyNSAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMS0xMiI+CjxwYXRoIGQ9Ik0gLTYuMjgxMjUgLTAuNzk2ODc1IEwgLTYuMjgxMjUgLTEuODEyNSBMIC01LjE4NzUgLTEuODEyNSBDIC01LjQwNjI1IC0xLjg4MjgxMiAtNS42NjQwNjIgLTIuMDgyMDMxIC01Ljk2ODc1IC0yLjQwNjI1IEMgLTYuMjY5NTMxIC0yLjcyNjU2MiAtNi40MjE4NzUgLTMuMDk3NjU2IC02LjQyMTg3NSAtMy41MTU2MjUgQyAtNi40MjE4NzUgLTMuNTM1MTU2IC02LjQxNDA2MiAtMy41NjY0MDYgLTYuNDA2MjUgLTMuNjA5Mzc1IEMgLTYuNDA2MjUgLTMuNjYwMTU2IC02LjM5ODQzOCAtMy43NDIxODggLTYuMzkwNjI1IC0zLjg1OTM3NSBMIC01LjI4MTI1IC0zLjg1OTM3NSBDIC01LjI4OTA2MiAtMy43OTY4NzUgLTUuMjk2ODc1IC0zLjczODI4MSAtNS4yOTY4NzUgLTMuNjg3NSBDIC01LjI5Njg3NSAtMy42MzI4MTIgLTUuMjk2ODc1IC0zLjU3ODEyNSAtNS4yOTY4NzUgLTMuNTE1NjI1IEMgLTUuMjk2ODc1IC0yLjk4NDM3NSAtNS4xMjUgLTIuNTcwMzEyIC00Ljc4MTI1IC0yLjI4MTI1IEMgLTQuNDQ1MzEyIC0yIC00LjA1NDY4OCAtMS44NTkzNzUgLTMuNjA5Mzc1IC0xLjg1OTM3NSBMIDAgLTEuODU5Mzc1IEwgMCAtMC43OTY4NzUgWiBNIC02LjI4MTI1IC0wLjc5Njg3NSAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMS0xMyI+CjxwYXRoIGQ9Ik0gLTIuMTQwNjI1IC0xLjQ4NDM3NSBDIC0xLjUzNTE1NiAtMS41NTQ2ODggLTEuMTE3MTg4IC0xLjgzNTkzOCAtMC44OTA2MjUgLTIuMzI4MTI1IEMgLTAuNzczNDM4IC0yLjU3ODEyNSAtMC43MTg3NSAtMi44NjMyODEgLTAuNzE4NzUgLTMuMTg3NSBDIC0wLjcxODc1IC0zLjgxMjUgLTAuOTE0MDYyIC00LjI3MzQzOCAtMS4zMTI1IC00LjU3ODEyNSBDIC0xLjcwNzAzMSAtNC44Nzg5MDYgLTIuMTQ4NDM4IC01LjAzMTI1IC0yLjY0MDYyNSAtNS4wMzEyNSBDIC0zLjIyMjY1NiAtNS4wMzEyNSAtMy42NzU3ODEgLTQuODQ3NjU2IC00IC00LjQ4NDM3NSBDIC00LjMyMDMxMiAtNC4xMjg5MDYgLTQuNDg0Mzc1IC0zLjcwMzEyNSAtNC40ODQzNzUgLTMuMjAzMTI1IEMgLTQuNDg0Mzc1IC0yLjgzNTkzOCAtNC40MTAxNTYgLTIuNTIzNDM4IC00LjI2NTYyNSAtMi4yNjU2MjUgQyAtNC4xMjg5MDYgLTIuMDAzOTA2IC0zLjkzNzUgLTEuNzg1MTU2IC0zLjY4NzUgLTEuNjA5Mzc1IEwgLTMuNzM0Mzc1IC0wLjY4NzUgTCAtOC4yNSAtMS4zMjgxMjUgTCAtOC4yNSAtNS42ODc1IEwgLTcuMjM0Mzc1IC01LjY4NzUgTCAtNy4yMzQzNzUgLTIuMTI1IEwgLTQuOTA2MjUgLTEuNzY1NjI1IEMgLTUuMDUwNzgxIC0xLjk2MDkzOCAtNS4xNjAxNTYgLTIuMTQ4NDM4IC01LjIzNDM3NSAtMi4zMjgxMjUgQyAtNS4zNTkzNzUgLTIuNjQwNjI1IC01LjQyMTg3NSAtMyAtNS40MjE4NzUgLTMuNDA2MjUgQyAtNS40MjE4NzUgLTQuMTc1NzgxIC01LjE3MTg3NSAtNC44MjgxMjUgLTQuNjcxODc1IC01LjM1OTM3NSBDIC00LjE3OTY4OCAtNS44OTg0MzggLTMuNTU0Njg4IC02LjE3MTg3NSAtMi43OTY4NzUgLTYuMTcxODc1IEMgLTIuMDAzOTA2IC02LjE3MTg3NSAtMS4zMDA3ODEgLTUuOTIxODc1IC0wLjY4NzUgLTUuNDIxODc1IEMgLTAuMDgyMDMxMiAtNC45Mjk2ODggMC4yMTg3NSAtNC4xNDg0MzggMC4yMTg3NSAtMy4wNzgxMjUgQyAwLjIxODc1IC0yLjM5ODQzOCAwLjAyMzQzNzUgLTEuNzk2ODc1IC0wLjM1OTM3NSAtMS4yNjU2MjUgQyAtMC43NDIxODggLTAuNzQyMTg4IC0xLjMzNTkzOCAtMC40NTMxMjUgLTIuMTQwNjI1IC0wLjM5MDYyNSBaIE0gLTIuMTQwNjI1IC0xLjQ4NDM3NSAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMS0xNCI+CjxwYXRoIGQ9Ik0gLTYuNDUzMTI1IC0zLjE4NzUgQyAtNi40NTMxMjUgLTMuODk0NTMxIC02LjI4MTI1IC00LjQ2ODc1IC01LjkzNzUgLTQuOTA2MjUgQyAtNS41OTM3NSAtNS4zNTE1NjIgLTUuMDAzOTA2IC01LjYyNSAtNC4xNzE4NzUgLTUuNzE4NzUgTCAtNC4xNzE4NzUgLTQuNjg3NSBDIC00LjU1NDY4OCAtNC42MjUgLTQuODc1IC00LjQ4NDM3NSAtNS4xMjUgLTQuMjY1NjI1IEMgLTUuMzgyODEyIC00LjA0Njg3NSAtNS41MTU2MjUgLTMuNjg3NSAtNS41MTU2MjUgLTMuMTg3NSBDIC01LjUxNTYyNSAtMi41MTk1MzEgLTUuMTg3NSAtMi4wMzkwNjIgLTQuNTMxMjUgLTEuNzUgQyAtNC4xMDE1NjIgLTEuNTYyNSAtMy41NzgxMjUgLTEuNDY4NzUgLTIuOTUzMTI1IC0xLjQ2ODc1IEMgLTIuMzI4MTI1IC0xLjQ2ODc1IC0xLjc5Njg3NSAtMS41OTc2NTYgLTEuMzU5Mzc1IC0xLjg1OTM3NSBDIC0wLjkyOTY4OCAtMi4xMjg5MDYgLTAuNzE4NzUgLTIuNTUwNzgxIC0wLjcxODc1IC0zLjEyNSBDIC0wLjcxODc1IC0zLjU2MjUgLTAuODUxNTYyIC0zLjkwNjI1IC0xLjEyNSAtNC4xNTYyNSBDIC0xLjM5NDUzMSAtNC40MTQwNjIgLTEuNzU3ODEyIC00LjU5Mzc1IC0yLjIxODc1IC00LjY4NzUgTCAtMi4yMTg3NSAtNS43MTg3NSBDIC0xLjM4MjgxMiAtNS42MDE1NjIgLTAuNzczNDM4IC01LjMxMjUgLTAuMzkwNjI1IC00Ljg0Mzc1IEMgLTAuMDAzOTA2MjUgLTQuMzc1IDAuMTg3NSAtMy43NzM0MzggMC4xODc1IC0zLjA0Njg3NSBDIDAuMTg3NSAtMi4yMjI2NTYgLTAuMTEzMjgxIC0xLjU2NjQwNiAtMC43MTg3NSAtMS4wNzgxMjUgQyAtMS4zMjAzMTIgLTAuNTg1OTM4IC0yLjA3MDMxMiAtMC4zNDM3NSAtMi45Njg3NSAtMC4zNDM3NSBDIC00LjA3MDMxMiAtMC4zNDM3NSAtNC45MjU3ODEgLTAuNjA5Mzc1IC01LjUzMTI1IC0xLjE0MDYyNSBDIC02LjE0NDUzMSAtMS42Nzk2ODggLTYuNDUzMTI1IC0yLjM2MzI4MSAtNi40NTMxMjUgLTMuMTg3NSBaIE0gLTYuNDIxODc1IC0zLjAzMTI1IFogTSAtNi40MjE4NzUgLTMuMDMxMjUgIi8+CjwvZz4KPGcgaWQ9ImdseXBoLTEtMTUiPgo8cGF0aCBkPSJNIC0xLjk2ODc1IC0xLjQwNjI1IEMgLTEuNjEzMjgxIC0xLjQzNzUgLTEuMzQzNzUgLTEuNTIzNDM4IC0xLjE1NjI1IC0xLjY3MTg3NSBDIC0wLjgyMDMxMiAtMS45Mjk2ODggLTAuNjU2MjUgLTIuMzkwNjI1IC0wLjY1NjI1IC0zLjA0Njg3NSBDIC0wLjY1NjI1IC0zLjQ0MTQwNiAtMC43MzgyODEgLTMuNzg1MTU2IC0wLjkwNjI1IC00LjA3ODEyNSBDIC0xLjA3MDMxMiAtNC4zNzg5MDYgLTEuMzMyMDMxIC00LjUzMTI1IC0xLjY4NzUgLTQuNTMxMjUgQyAtMS45NTcwMzEgLTQuNTMxMjUgLTIuMTY0MDYyIC00LjQxMDE1NiAtMi4zMTI1IC00LjE3MTg3NSBDIC0yLjM5NDUzMSAtNC4wMTU2MjUgLTIuNDkyMTg4IC0zLjcxMDkzOCAtMi42MDkzNzUgLTMuMjY1NjI1IEwgLTIuODEyNSAtMi40MjE4NzUgQyAtMi45NDUzMTIgLTEuODkwNjI1IC0zLjA5NzY1NiAtMS41IC0zLjI2NTYyNSAtMS4yNSBDIC0zLjU0Njg3NSAtMC43ODkwNjIgLTMuOTQxNDA2IC0wLjU2MjUgLTQuNDUzMTI1IC0wLjU2MjUgQyAtNS4wNDY4NzUgLTAuNTYyNSAtNS41MjM0MzggLTAuNzczNDM4IC01Ljg5MDYyNSAtMS4yMDMxMjUgQyAtNi4yNTM5MDYgLTEuNjI4OTA2IC02LjQzNzUgLTIuMjA3MDMxIC02LjQzNzUgLTIuOTM3NSBDIC02LjQzNzUgLTMuODc1IC02LjE2MDE1NiAtNC41NTA3ODEgLTUuNjA5Mzc1IC00Ljk2ODc1IEMgLTUuMjUzOTA2IC01LjIzODI4MSAtNC44NzUgLTUuMzY3MTg4IC00LjQ2ODc1IC01LjM1OTM3NSBMIC00LjQ2ODc1IC00LjM1OTM3NSBDIC00LjcwNzAzMSAtNC4zMzU5MzggLTQuOTI1NzgxIC00LjI1MzkwNiAtNS4xMjUgLTQuMTA5Mzc1IEMgLTUuMzk0NTMxIC0zLjg2NzE4OCAtNS41MzEyNSAtMy40NDUzMTIgLTUuNTMxMjUgLTIuODQzNzUgQyAtNS41MzEyNSAtMi40NDUzMTIgLTUuNDUzMTI1IC0yLjE0NDUzMSAtNS4yOTY4NzUgLTEuOTM3NSBDIC01LjE0ODQzOCAtMS43MzgyODEgLTQuOTUzMTI1IC0xLjY0MDYyNSAtNC43MDMxMjUgLTEuNjQwNjI1IEMgLTQuNDI5Njg4IC0xLjY0MDYyNSAtNC4yMTA5MzggLTEuNzczNDM4IC00LjA0Njg3NSAtMi4wNDY4NzUgQyAtMy45NTMxMjUgLTIuMjAzMTI1IC0zLjg2NzE4OCAtMi40Mjk2ODggLTMuNzk2ODc1IC0yLjczNDM3NSBMIC0zLjYyNSAtMy40MjE4NzUgQyAtMy40Mzc1IC00LjE3OTY4OCAtMy4yNTc4MTIgLTQuNjkxNDA2IC0zLjA5Mzc1IC00Ljk1MzEyNSBDIC0yLjgyMDMxMiAtNS4zNTkzNzUgLTIuMzk0NTMxIC01LjU2MjUgLTEuODEyNSAtNS41NjI1IEMgLTEuMjU3ODEyIC01LjU2MjUgLTAuNzgxMjUgLTUuMzQ3NjU2IC0wLjM3NSAtNC45MjE4NzUgQyAwLjAyNzM0MzggLTQuNTAzOTA2IDAuMjM0Mzc1IC0zLjg2MzI4MSAwLjIzNDM3NSAtMyBDIDAuMjM0Mzc1IC0yLjA2MjUgMC4wMjM0Mzc1IC0xLjM5NDUzMSAtMC4zOTA2MjUgLTEgQyAtMC44MTY0MDYgLTAuNjEzMjgxIC0xLjM0Mzc1IC0wLjQxMDE1NiAtMS45Njg3NSAtMC4zOTA2MjUgWiBNIC02LjQyMTg3NSAtMi45NTMxMjUgWiBNIC02LjQyMTg3NSAtMi45NTMxMjUgIi8+CjwvZz4KPGcgaWQ9ImdseXBoLTEtMTYiPgo8cGF0aCBkPSJNIC04LjAzMTI1IC0wLjk4NDM3NSBMIC04LjAzMTI1IC0yLjA0Njg3NSBMIC02LjI4MTI1IC0yLjA0Njg3NSBMIC02LjI4MTI1IC0zLjA0Njg3NSBMIC01LjQyMTg3NSAtMy4wNDY4NzUgTCAtNS40MjE4NzUgLTIuMDQ2ODc1IEwgLTEuMzEyNSAtMi4wNDY4NzUgQyAtMS4wOTM3NSAtMi4wNDY4NzUgLTAuOTQ1MzEyIC0yLjEyNSAtMC44NzUgLTIuMjgxMjUgQyAtMC44MzIwMzEgLTIuMzUxNTYyIC0wLjgxMjUgLTIuNDg4MjgxIC0wLjgxMjUgLTIuNjg3NSBDIC0wLjgxMjUgLTIuNzM4MjgxIC0wLjgxMjUgLTIuNzg5MDYyIC0wLjgxMjUgLTIuODQzNzUgQyAtMC44MjAzMTIgLTIuOTA2MjUgLTAuODI4MTI1IC0yLjk3MjY1NiAtMC44MjgxMjUgLTMuMDQ2ODc1IEwgMCAtMy4wNDY4NzUgQyAwLjAzMTI1IC0yLjkyOTY4OCAwLjA1MDc4MTIgLTIuODA0Njg4IDAuMDYyNSAtMi42NzE4NzUgQyAwLjA4MjAzMTIgLTIuNTQ2ODc1IDAuMDkzNzUgLTIuNDA2MjUgMC4wOTM3NSAtMi4yNSBDIDAuMDkzNzUgLTEuNzU3ODEyIC0wLjAzMTI1IC0xLjQyNTc4MSAtMC4yODEyNSAtMS4yNSBDIC0wLjUzMTI1IC0xLjA3MDMxMiAtMC44NTkzNzUgLTAuOTg0Mzc1IC0xLjI2NTYyNSAtMC45ODQzNzUgTCAtNS40MjE4NzUgLTAuOTg0Mzc1IEwgLTUuNDIxODc1IC0wLjE0MDYyNSBMIC02LjI4MTI1IC0wLjE0MDYyNSBMIC02LjI4MTI1IC0wLjk4NDM3NSBaIE0gLTguMDMxMjUgLTAuOTg0Mzc1ICIvPgo8L2c+CjwvZz4KPC9kZWZzPgo8cmVjdCB4PSItNDMuMiIgeT0iLTI2LjYiIHdpZHRoPSI1MTguNCIgaGVpZ2h0PSIzMTkuMiIgZmlsbD0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBmaWxsLW9wYWNpdHk9IjEiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDAlLCAwJSwgMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDYzLjczNDM3NSAxODcuNjEzMjgxIEwgNjguNjI4OTA2IDE2OS43NDIxODggTCA3My41MjM0MzggMTUwLjA3ODEyNSBMIDc4LjM3ODkwNiAxMzEuOTA2MjUgTCA4My4yNzczNDQgMTExLjY0ODQzOCBMIDg4LjE3MTg3NSA5Ny4wNTA3ODEgTCA5My4wNjY0MDYgODcuNTE5NTMxIEwgOTcuOTYwOTM4IDgzLjM0NzY1NiBMIDEwMi44NTkzNzUgNzkuNzczNDM4IEwgMTA3Ljc1MzkwNiA3NC43MTA5MzggTCAxMTIuNjA5Mzc1IDcwLjI0MjE4OCBMIDExNy41MDM5MDYgNjguNDUzMTI1IEwgMTIyLjM5ODQzOCA2Ny41NTg1OTQgTCAxMjcuMjk2ODc1IDY3LjI2MTcxOSBMIDEzMi4xOTE0MDYgNjQuODc4OTA2IEwgMTM3LjA0Njg3NSA2NS40NzY1NjIgTCAxNDEuOTQxNDA2IDY0Ljg3ODkwNiBMIDE0Ni44MzU5MzggNjMuOTg0Mzc1IEwgMTYxLjUyMzQzOCA2My45ODQzNzUgTCAxNjYuNDIxODc1IDY0LjI4MTI1IEwgMTcxLjI3NzM0NCA2My45ODQzNzUgTCAxODEuMDY2NDA2IDYzLjk4NDM3NSAiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDAlLCAwJSwgMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDU5LjY4NzUgMTkyLjU1ODU5NCBMIDE4MS4wNjY0MDYgMTkyLjU1ODU5NCAiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDAlLCAwJSwgMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDU5LjY4NzUgMTkyLjU1ODU5NCBMIDU5LjY4NzUgMTk5Ljc2MTcxOSAiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDAlLCAwJSwgMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDc5LjkxNzk2OSAxOTIuNTU4NTk0IEwgNzkuOTE3OTY5IDE5OS43NjE3MTkgIi8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMC43NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigwJSwgMCUsIDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAxMDAuMTQ4NDM4IDE5Mi41NTg1OTQgTCAxMDAuMTQ4NDM4IDE5OS43NjE3MTkgIi8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMC43NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigwJSwgMCUsIDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAxMjAuMzc4OTA2IDE5Mi41NTg1OTQgTCAxMjAuMzc4OTA2IDE5OS43NjE3MTkgIi8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMC43NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigwJSwgMCUsIDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAxNDAuNjA1NDY5IDE5Mi41NTg1OTQgTCAxNDAuNjA1NDY5IDE5OS43NjE3MTkgIi8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMC43NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigwJSwgMCUsIDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAxNjAuODM1OTM4IDE5Mi41NTg1OTQgTCAxNjAuODM1OTM4IDE5OS43NjE3MTkgIi8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMC43NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigwJSwgMCUsIDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAxODEuMDY2NDA2IDE5Mi41NTg1OTQgTCAxODEuMDY2NDA2IDE5OS43NjE3MTkgIi8+CjxnIGZpbGw9InJnYigwJSwgMCUsIDAlKSIgZmlsbC1vcGFjaXR5PSIxIj4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0xIiB4PSI1Ni4xODc1IiB5PSIyMTcuNzIwNzAzIi8+CjwvZz4KPGcgZmlsbD0icmdiKDAlLCAwJSwgMCUpIiBmaWxsLW9wYWNpdHk9IjEiPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTIiIHg9Ijg2LjE0ODQzOCIgeT0iMjE3LjcyMDcwMyIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTEiIHg9IjkzLjE0ODQzOCIgeT0iMjE3LjcyMDcwMyIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTEiIHg9IjEwMC4xNDg0MzgiIHk9IjIxNy43MjA3MDMiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0xIiB4PSIxMDcuMTQ4NDM4IiB5PSIyMTcuNzIwNzAzIi8+CjwvZz4KPGcgZmlsbD0icmdiKDAlLCAwJSwgMCUpIiBmaWxsLW9wYWNpdHk9IjEiPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTMiIHg9IjEyNi42MDU0NjkiIHk9IjIxNy43MjA3MDMiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0xIiB4PSIxMzMuNjA1NDY5IiB5PSIyMTcuNzIwNzAzIi8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMSIgeD0iMTQwLjYwNTQ2OSIgeT0iMjE3LjcyMDcwMyIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTEiIHg9IjE0Ny42MDU0NjkiIHk9IjIxNy43MjA3MDMiLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoMCUsIDAlLCAwJSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtNCIgeD0iMTY3LjA2NjQwNiIgeT0iMjE3LjcyMDcwMyIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTEiIHg9IjE3NC4wNjY0MDYiIHk9IjIxNy43MjA3MDMiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0xIiB4PSIxODEuMDY2NDA2IiB5PSIyMTcuNzIwNzAzIi8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMSIgeD0iMTg4LjA2NjQwNiIgeT0iMjE3LjcyMDcwMyIvPgo8L2c+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMC43NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigwJSwgMCUsIDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSA1OS4wMzkwNjIgMTgzLjE0NDUzMSBMIDU5LjAzOTA2MiA2My45ODQzNzUgIi8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMC43NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigwJSwgMCUsIDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSA1OS4wMzkwNjIgMTgzLjE0NDUzMSBMIDUxLjgzOTg0NCAxODMuMTQ0NTMxICIvPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjAuNzUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMCUsIDAlLCAwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gNTkuMDM5MDYyIDE1My4zNTU0NjkgTCA1MS44Mzk4NDQgMTUzLjM1NTQ2OSAiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDAlLCAwJSwgMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDU5LjAzOTA2MiAxMjMuNTY2NDA2IEwgNTEuODM5ODQ0IDEyMy41NjY0MDYgIi8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMC43NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigwJSwgMCUsIDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSA1OS4wMzkwNjIgOTMuNzc3MzQ0IEwgNTEuODM5ODQ0IDkzLjc3NzM0NCAiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDAlLCAwJSwgMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDU5LjAzOTA2MiA2My45ODQzNzUgTCA1MS44Mzk4NDQgNjMuOTg0Mzc1ICIvPgo8ZyBmaWxsPSJyZ2IoMCUsIDAlLCAwJSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMSIgeD0iNDEuMDAxOTUzIiB5PSIxOTEuNjQ0NTMxIi8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMiIgeD0iNDEuMDAxOTUzIiB5PSIxODQuNjQ0NTMxIi8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMyIgeD0iNDEuMDAxOTUzIiB5PSIxODEuNjQ0NTMxIi8+CjwvZz4KPGcgZmlsbD0icmdiKDAlLCAwJSwgMCUpIiBmaWxsLW9wYWNpdHk9IjEiPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTEiIHg9IjQxLjAwMTk1MyIgeT0iMTYxLjg1NTQ2OSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTIiIHg9IjQxLjAwMTk1MyIgeT0iMTU0Ljg1NTQ2OSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTQiIHg9IjQxLjAwMTk1MyIgeT0iMTUxLjg1NTQ2OSIvPgo8L2c+CjxnIGZpbGw9InJnYigwJSwgMCUsIDAlKSIgZmlsbC1vcGFjaXR5PSIxIj4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0xIiB4PSI0MS4wMDE5NTMiIHk9IjEzMi4wNjY0MDYiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0yIiB4PSI0MS4wMDE5NTMiIHk9IjEyNS4wNjY0MDYiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS01IiB4PSI0MS4wMDE5NTMiIHk9IjEyMi4wNjY0MDYiLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoMCUsIDAlLCAwJSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMSIgeD0iNDEuMDAxOTUzIiB5PSIxMDIuMjc3MzQ0Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMiIgeD0iNDEuMDAxOTUzIiB5PSI5NS4yNzczNDQiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS02IiB4PSI0MS4wMDE5NTMiIHk9IjkyLjI3NzM0NCIvPgo8L2c+CjxnIGZpbGw9InJnYigwJSwgMCUsIDAlKSIgZmlsbC1vcGFjaXR5PSIxIj4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS03IiB4PSI0MS4wMDE5NTMiIHk9IjcyLjQ4NDM3NSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTIiIHg9IjQxLjAwMTk1MyIgeT0iNjUuNDg0Mzc1Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMSIgeD0iNDEuMDAxOTUzIiB5PSI2Mi40ODQzNzUiLz4KPC9nPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjAuNzUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMCUsIDAlLCAwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gNTkuMDM5MDYyIDE5Mi41NTg1OTQgTCAxODUuNzYxNzE5IDE5Mi41NTg1OTQgTCAxODUuNzYxNzE5IDU5LjAzOTA2MiBMIDU5LjAzOTA2MiA1OS4wMzkwNjIgWiBNIDU5LjAzOTA2MiAxOTIuNTU4NTk0ICIvPgo8ZyBmaWxsPSJyZ2IoMCUsIDAlLCAwJSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtNSIgeD0iODcuODk4NDM4IiB5PSIyNDYuNTIxNDg0Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtNiIgeD0iOTMuODk4NDM4IiB5PSIyNDYuNTIxNDg0Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtNyIgeD0iMTAwLjg5ODQzOCIgeT0iMjQ2LjUyMTQ4NCIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTgiIHg9IjExMC44OTg0MzgiIHk9IjI0Ni41MjE0ODQiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC05IiB4PSIxMTcuODk4NDM4IiB5PSIyNDYuNTIxNDg0Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMTAiIHg9IjEyMC44OTg0MzgiIHk9IjI0Ni41MjE0ODQiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0xMSIgeD0iMTI3Ljg5ODQzOCIgeT0iMjQ2LjUyMTQ4NCIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTUiIHg9IjEzNC44OTg0MzgiIHk9IjI0Ni41MjE0ODQiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0xMiIgeD0iMTQwLjg5ODQzOCIgeT0iMjQ2LjUyMTQ4NCIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTEzIiB4PSIxNDMuODk4NDM4IiB5PSIyNDYuNTIxNDg0Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMTAiIHg9IjE0OS44OTg0MzgiIHk9IjI0Ni41MjE0ODQiLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoMCUsIDAlLCAwJSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtOCIgeD0iMTIuMjAxMTcyIiB5PSIxNDIuODAwNzgxIi8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtOSIgeD0iMTIuMjAxMTcyIiB5PSIxMzUuODAwNzgxIi8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMTAiIHg9IjEyLjIwMTE3MiIgeT0iMTI4LjgwMDc4MSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTExIiB4PSIxMi4yMDExNzIiIHk9IjExOS44MDA3ODEiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0xMiIgeD0iMTIuMjAxMTcyIiB5PSIxMTIuODAwNzgxIi8+CjwvZz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDAlLCAwJSwgMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDI3OS43MzQzNzUgMTg3LjYxMzI4MSBMIDI4NC42Mjg5MDYgMTgyLjM0NzY1NiBMIDI4OS41MjM0MzggMTc3LjI1IEwgMjk0LjM3ODkwNiAxNzIuMDQyOTY5IEwgMjk5LjI3NzM0NCAxNjYuNzE4NzUgTCAzMDQuMTcxODc1IDE2MS41MTE3MTkgTCAzMDkuMDY2NDA2IDE1Ni40NDE0MDYgTCAzMTMuOTYwOTM4IDE1MS4xMjEwOTQgTCAzMTguODU5Mzc1IDE0NS45OTYwOTQgTCAzMjMuNzUzOTA2IDE0MC42NDQ1MzEgTCAzMjguNjA5Mzc1IDEzNS44ODI4MTIgTCAzMzMuNTAzOTA2IDEzMC41ODk4NDQgTCAzMzguMzk4NDM4IDEyNS4xMDE1NjIgTCAzNDMuMjk2ODc1IDExOS42Njc5NjkgTCAzNDguMTkxNDA2IDExNS4xODM1OTQgTCAzNTMuMDQ2ODc1IDExMC4yODUxNTYgTCAzNTcuOTQxNDA2IDEwNC45ODgyODEgTCAzNjIuODM1OTM4IDEwMC4wODk4NDQgTCAzNjcuNzM0Mzc1IDk0LjkzMzU5NCBMIDM3Mi42Mjg5MDYgODkuMzMyMDMxIEwgMzc3LjUyMzQzOCA4NC41NzAzMTIgTCAzODIuNDIxODc1IDc5LjM2MzI4MSBMIDM4Ny4yNzczNDQgNzMuNzg5MDYyIEwgMzkyLjE3MTg3NSA2OC4xNjAxNTYgTCAzOTcuMDY2NDA2IDYzLjk4NDM3NSAiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDAlLCAwJSwgMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDI3NS42ODc1IDE5Mi41NTg1OTQgTCAzOTcuMDY2NDA2IDE5Mi41NTg1OTQgIi8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMC43NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigwJSwgMCUsIDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAyNzUuNjg3NSAxOTIuNTU4NTk0IEwgMjc1LjY4NzUgMTk5Ljc2MTcxOSAiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDAlLCAwJSwgMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDI5NS45MTc5NjkgMTkyLjU1ODU5NCBMIDI5NS45MTc5NjkgMTk5Ljc2MTcxOSAiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDAlLCAwJSwgMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDMxNi4xNDg0MzggMTkyLjU1ODU5NCBMIDMxNi4xNDg0MzggMTk5Ljc2MTcxOSAiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDAlLCAwJSwgMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDMzNi4zNzg5MDYgMTkyLjU1ODU5NCBMIDMzNi4zNzg5MDYgMTk5Ljc2MTcxOSAiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDAlLCAwJSwgMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDM1Ni42MDU0NjkgMTkyLjU1ODU5NCBMIDM1Ni42MDU0NjkgMTk5Ljc2MTcxOSAiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDAlLCAwJSwgMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDM3Ni44MzU5MzggMTkyLjU1ODU5NCBMIDM3Ni44MzU5MzggMTk5Ljc2MTcxOSAiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDAlLCAwJSwgMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDM5Ny4wNjY0MDYgMTkyLjU1ODU5NCBMIDM5Ny4wNjY0MDYgMTk5Ljc2MTcxOSAiLz4KPGcgZmlsbD0icmdiKDAlLCAwJSwgMCUpIiBmaWxsLW9wYWNpdHk9IjEiPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTEiIHg9IjI3Mi4xODc1IiB5PSIyMTcuNzIwNzAzIi8+CjwvZz4KPGcgZmlsbD0icmdiKDAlLCAwJSwgMCUpIiBmaWxsLW9wYWNpdHk9IjEiPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTIiIHg9IjMwMi4xNDg0MzgiIHk9IjIxNy43MjA3MDMiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0xIiB4PSIzMDkuMTQ4NDM4IiB5PSIyMTcuNzIwNzAzIi8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMSIgeD0iMzE2LjE0ODQzOCIgeT0iMjE3LjcyMDcwMyIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTEiIHg9IjMyMy4xNDg0MzgiIHk9IjIxNy43MjA3MDMiLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoMCUsIDAlLCAwJSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMyIgeD0iMzQyLjYwNTQ2OSIgeT0iMjE3LjcyMDcwMyIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTEiIHg9IjM0OS42MDU0NjkiIHk9IjIxNy43MjA3MDMiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0xIiB4PSIzNTYuNjA1NDY5IiB5PSIyMTcuNzIwNzAzIi8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMSIgeD0iMzYzLjYwNTQ2OSIgeT0iMjE3LjcyMDcwMyIvPgo8L2c+CjxnIGZpbGw9InJnYigwJSwgMCUsIDAlKSIgZmlsbC1vcGFjaXR5PSIxIj4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC00IiB4PSIzODMuMDY2NDA2IiB5PSIyMTcuNzIwNzAzIi8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMSIgeD0iMzkwLjA2NjQwNiIgeT0iMjE3LjcyMDcwMyIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTEiIHg9IjM5Ny4wNjY0MDYiIHk9IjIxNy43MjA3MDMiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0xIiB4PSI0MDQuMDY2NDA2IiB5PSIyMTcuNzIwNzAzIi8+CjwvZz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDAlLCAwJSwgMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDI3NS4wMzkwNjIgMTY5LjgyODEyNSBMIDI3NS4wMzkwNjIgODUuODA0Njg4ICIvPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjAuNzUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMCUsIDAlLCAwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gMjc1LjAzOTA2MiAxNjkuODI4MTI1IEwgMjY3LjgzOTg0NCAxNjkuODI4MTI1ICIvPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjAuNzUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMCUsIDAlLCAwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gMjc1LjAzOTA2MiAxNDEuODIwMzEyIEwgMjY3LjgzOTg0NCAxNDEuODIwMzEyICIvPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjAuNzUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMCUsIDAlLCAwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gMjc1LjAzOTA2MiAxMTMuODEyNSBMIDI2Ny44Mzk4NDQgMTEzLjgxMjUgIi8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMC43NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigwJSwgMCUsIDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAyNzUuMDM5MDYyIDg1LjgwNDY4OCBMIDI2Ny44Mzk4NDQgODUuODA0Njg4ICIvPgo8ZyBmaWxsPSJyZ2IoMCUsIDAlLCAwJSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMTMiIHg9IjI1Ny4wMDE5NTMiIHk9IjE4My44MjgxMjUiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0xIiB4PSIyNTcuMDAxOTUzIiB5PSIxNzYuODI4MTI1Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMSIgeD0iMjU3LjAwMTk1MyIgeT0iMTY5LjgyODEyNSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTEiIHg9IjI1Ny4wMDE5NTMiIHk9IjE2Mi44MjgxMjUiLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoMCUsIDAlLCAwJSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtNyIgeD0iMjU3LjAwMTk1MyIgeT0iMTMxLjMxMjUiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0xMyIgeD0iMjU3LjAwMTk1MyIgeT0iMTI0LjMxMjUiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0xIiB4PSIyNTcuMDAxOTUzIiB5PSIxMTcuMzEyNSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTEiIHg9IjI1Ny4wMDE5NTMiIHk9IjExMC4zMTI1Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMSIgeD0iMjU3LjAwMTk1MyIgeT0iMTAzLjMxMjUiLz4KPC9nPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjAuNzUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMCUsIDAlLCAwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gMjc1LjAzOTA2MiAxOTIuNTU4NTk0IEwgNDAxLjc2MTcxOSAxOTIuNTU4NTk0IEwgNDAxLjc2MTcxOSA1OS4wMzkwNjIgTCAyNzUuMDM5MDYyIDU5LjAzOTA2MiBaIE0gMjc1LjAzOTA2MiAxOTIuNTU4NTk0ICIvPgo8ZyBmaWxsPSJyZ2IoMCUsIDAlLCAwJSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtNSIgeD0iMzAzLjg5ODQzOCIgeT0iMjQ2LjUyMTQ4NCIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTYiIHg9IjMwOS44OTg0MzgiIHk9IjI0Ni41MjE0ODQiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC03IiB4PSIzMTYuODk4NDM4IiB5PSIyNDYuNTIxNDg0Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtOCIgeD0iMzI2Ljg5ODQzOCIgeT0iMjQ2LjUyMTQ4NCIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTkiIHg9IjMzMy44OTg0MzgiIHk9IjI0Ni41MjE0ODQiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0xMCIgeD0iMzM2Ljg5ODQzOCIgeT0iMjQ2LjUyMTQ4NCIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTExIiB4PSIzNDMuODk4NDM4IiB5PSIyNDYuNTIxNDg0Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtNSIgeD0iMzUwLjg5ODQzOCIgeT0iMjQ2LjUyMTQ4NCIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTEyIiB4PSIzNTYuODk4NDM4IiB5PSIyNDYuNTIxNDg0Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMTMiIHg9IjM1OS44OTg0MzgiIHk9IjI0Ni41MjE0ODQiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0xMCIgeD0iMzY1Ljg5ODQzOCIgeT0iMjQ2LjUyMTQ4NCIvPgo8L2c+CjxnIGZpbGw9InJnYigwJSwgMCUsIDAlKSIgZmlsbC1vcGFjaXR5PSIxIj4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0xNCIgeD0iMjI4LjIwMTE3MiIgeT0iMTM2LjgwMDc4MSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTkiIHg9IjIyOC4yMDExNzIiIHk9IjEzMC44MDA3ODEiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0xNSIgeD0iMjI4LjIwMTE3MiIgeT0iMTIzLjgwMDc4MSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTE2IiB4PSIyMjguMjAxMTcyIiB5PSIxMTcuODAwNzgxIi8+CjwvZz4KPC9zdmc+Cg==" alt="" style="width:70%;max-width:70%"/>
+</figure>
+
+<p>This graph shows that the costs increase linearly in sample size, but that the gains in terms of statistical power flatten out. After about 1500 observations, statistical power does not increase much anymore, even if we pour more money into data collection.</p>
+
+  </div>
+  <div class="split-source" aria-live="polite">
+    <pre><code id="source-code">Loading source...</code></pre>
+  </div>
+</div>
+
+      </article>
+
+      
+
+
+    </main>
+
+  </div>
+
+  <footer class="site-footer">
+  <p>Built with <a href="https://vincentarelbundock.github.io/calepin">
+    
+    Calepin
+    
+  </a></p>
+</footer>
+</body>
+</html>

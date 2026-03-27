@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulation-based power calculations and model assessment with R and DeclareDesign — Vincent Arel-Bundock</title>
+  
+  
+  
+  <link rel="stylesheet" href="/assets/page.css">
+  <link rel="stylesheet" href="/assets/calepin.css">
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '\\[', right: '\\]', display: true}
+    ],
+    ignoredClasses: ['nodollar']
+  });"></script>
+  
+</head>
+<body>
+  <a href="#main-content" class="visually-hidden focusable">Skip to main content</a>
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="navbar-inner">
+    <button class="navbar-btn navbar-toggle" id="sidebar-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+    </button>
+    
+<ul class="navbar-nav left" id="navbar-left-menu">
+  
+  
+    
+      
+  <li>
+    <a href="/index.html">
+      About
+    </a>
+  </li>
+      
+  <li>
+    <a href="/blog.html">
+      Blog
+    </a>
+  </li>
+      
+  <li>
+    <a href="/research.html">
+      Research
+    </a>
+  </li>
+      
+  <li>
+    <a href="/books.html">
+      Books
+    </a>
+  </li>
+      
+  <li>
+    <a href="/code.html">
+      Code
+    </a>
+  </li>
+      
+  <li>
+    <a href="/data.html">
+      Data
+    </a>
+  </li>
+      
+    
+  
+  
+  
+  
+</ul>
+
+    <ul class="navbar-nav right">
+  
+  
+  <li>
+    <a href="mailto:vincent.arel-bundock@umontreal.ca">
+      <span class="nav-icon" style="-webkit-mask-image: url(/assets/fontawesome/solid/envelope.svg); mask-image: url(/assets/fontawesome/solid/envelope.svg); width: 20px; height: 20px;"></span>
+      
+      
+    </a>
+  </li>
+  
+  
+  
+  <li>
+    <a href="https://bsky.app/profile/vincentab.bsky.social">
+      <span class="nav-icon" style="-webkit-mask-image: url(/assets/fontawesome/brands/bluesky.svg); mask-image: url(/assets/fontawesome/brands/bluesky.svg); width: 20px; height: 20px;"></span>
+      
+      
+    </a>
+  </li>
+  
+  
+  
+  <li>
+    <a href="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&hl">
+      <span class="nav-icon" style="-webkit-mask-image: url(/assets/fontawesome/brands/google-scholar.svg); mask-image: url(/assets/fontawesome/brands/google-scholar.svg); width: 20px; height: 20px;"></span>
+      
+      
+    </a>
+  </li>
+  
+  
+  
+  
+  
+  
+  
+  <li>
+  <button class="navbar-btn" data-search-toggle aria-label="Search (Ctrl+K)">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+  </button>
+</li>
+<div class="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="search-modal">
+    <div class="search-input-wrap">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input class="search-input" type="text" placeholder="Search..." aria-label="Search" aria-controls="search-results" aria-autocomplete="list" role="combobox" aria-expanded="false">
+      <span class="search-kbd">Esc</span>
+    </div>
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results">
+      <div class="search-hint">Start typing to search... <span class="search-kbd">Ctrl</span>+<span class="search-kbd">K</span></div>
+    </div>
+    <div class="visually-hidden" aria-live="polite" id="search-status"></div>
+  </div>
+</div>
+<script type="module">
+  const overlay = document.querySelector('.search-overlay');
+  const toggle = document.querySelector('[data-search-toggle]');
+  const input = overlay.querySelector('.search-input');
+  const resultsEl = overlay.querySelector('.search-results');
+  let selectedIdx = -1;
+
+  // Preload pagefind immediately
+  const pagefind = await import('/pagefind/pagefind.js');
+
+  function escHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  const statusEl = document.getElementById('search-status');
+
+  async function doSearch(query) {
+    if (!query.trim()) {
+      resultsEl.innerHTML = '<div class="search-hint">Start typing to search... <span class="search-kbd">Ctrl</span>+<span class="search-kbd">K</span></div>';
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+      statusEl.textContent = '';
+      selectedIdx = -1;
+      return;
+    }
+
+    const search = await pagefind.search(query);
+    const results = await Promise.all(search.results.slice(0, 15).map(r => r.data()));
+    selectedIdx = -1;
+    input.removeAttribute('aria-activedescendant');
+
+    if (results.length === 0) {
+      resultsEl.innerHTML = '<div class="search-hint">No results found.</div>';
+      input.setAttribute('aria-expanded', 'false');
+      statusEl.textContent = 'No results found.';
+      return;
+    }
+
+    input.setAttribute('aria-expanded', 'true');
+    statusEl.textContent = results.length + ' result' + (results.length === 1 ? '' : 's') + ' found.';
+    resultsEl.innerHTML = results.map((r, i) =>
+      '<a class="search-result" id="search-result-' + i + '" role="option" href="' + escHtml(r.url) + '">' +
+        '<div class="search-result-title">' + escHtml(r.meta.title || r.url) + '</div>' +
+        '<div class="search-result-text">' + (r.excerpt || '') + '</div>' +
+      '</a>'
+    ).join('');
+  }
+
+  function updateSelected() {
+    const items = resultsEl.querySelectorAll('.search-result');
+    items.forEach((el, i) => {
+      el.classList.toggle('selected', i === selectedIdx);
+      el.setAttribute('aria-selected', i === selectedIdx ? 'true' : 'false');
+    });
+    if (items[selectedIdx]) {
+      items[selectedIdx].scrollIntoView({ block: 'nearest' });
+      input.setAttribute('aria-activedescendant', 'search-result-' + selectedIdx);
+    }
+  }
+
+  function open() {
+    overlay.classList.add('active');
+    input.value = '';
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
+    resultsEl.innerHTML = '<div class="search-hint">Start typing to search... <span class="search-kbd">Ctrl</span>+<span class="search-kbd">K</span></div>';
+    statusEl.textContent = '';
+    selectedIdx = -1;
+    setTimeout(() => input.focus(), 50);
+  }
+  function close() {
+    overlay.classList.remove('active');
+    // Return focus to the toggle button
+    if (toggle) toggle.focus();
+  }
+
+  let debounce = null;
+  input.addEventListener('input', function() {
+    clearTimeout(debounce);
+    debounce = setTimeout(() => doSearch(input.value), 100);
+  });
+
+  input.addEventListener('keydown', function(e) {
+    const items = resultsEl.querySelectorAll('.search-result');
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      selectedIdx = Math.min(selectedIdx + 1, items.length - 1);
+      updateSelected();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      selectedIdx = Math.max(selectedIdx - 1, 0);
+      updateSelected();
+    } else if (e.key === 'Enter' && items[selectedIdx]) {
+      e.preventDefault();
+      items[selectedIdx].click();
+    }
+  });
+
+  if (toggle) toggle.addEventListener('click', open);
+  overlay.addEventListener('click', function(e) {
+    if (e.target === overlay) close();
+  });
+  document.addEventListener('keydown', function(e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); open(); }
+    if (e.key === 'Escape') close();
+  });
+</script>
+  
+  
+  
+  <li>
+  <button class="navbar-btn" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+    <span class="icon-sun" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+    <span class="icon-moon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+  </button>
+</li>
+<script src="/assets/theme.js"></script>
+  
+  
+</ul>
+  </div>
+</nav>
+
+  <div class="site-container no-sidebar">
+
+    <main id="main-content" class="content-main">
+      <article>
+        
+
+<nav class="breadcrumbs" aria-label="Breadcrumbs">
+  
+  
+    <a href="/">Home</a>
+    <span class="separator">/</span>
+  
+  
+  
+    <span>Posts</span>
+    <span class="separator">/</span>
+  
+  
+  
+    <a href="/posts/declare_design/">Declare Design</a>
+    <span class="separator">/</span>
+  
+  
+  
+    <span aria-current="page">Simulation-based power calculations and model assessment with R and DeclareDesign</span>
+  
+  
+</nav>
+
+
+<header class="page-header">
+  <h1>Simulation-based power calculations and model assessment with R and DeclareDesign</h1>
+  
+  <p class="date">February 4, 2021</p>
+  
+</header>
+
+<div class="split-wrapper">
+  <div class="split-rendered">
+    <style>
+@media (prefers-color-scheme: light) {
+/*
+ * theme "GitHub" generated by syntect
+ */
+
+.code {
+ color: #333333;
+ background-color: #ffffff;
+}
+
+.comment {
+ color: #969896;
+}
+.keyword.operator, .support.constant {
+ color: #a71d5d;
+}
+.constant.language {
+ color: #0086b3;
+}
+.keyword, .storage {
+ color: #a71d5d;
+}
+.storage.type {
+ color: #a71d5d;
+}
+.support.type {
+ color: #0086b3;
+}
+.variable {
+ color: #0086b3;
+}
+.variable.language {
+ color: #df5000;
+}
+.variable.parameter.function {
+ color: #030303;
+}
+.entity.name.function, .entity {
+ color: #795da3;
+}
+.support.function {
+ color: #0086b3;
+}
+.entity.name.type, .entity.other.inherited-class {
+ color: #000000;
+}
+.support.class {
+ color: #0086b3;
+}
+.entity.name.exception {
+ color: #f93232;
+}
+.entity.name.section {
+}
+.constant.numeric, .constant {
+ color: #0086b3;
+}
+.constant.character, .string, .string .punctuation {
+ color: #183691;
+}
+.string.regexp, .string.regexp .constant.character, .string.regexp .punctuation {
+ color: #009926;
+}
+.constant.other.symbol {
+ color: #990073;
+}
+.string .source, .text .source {
+ color: #333333;
+}
+.variable.other.property {
+ color: #030303;
+}
+.entity.name {
+ color: #333333;
+}
+.invalid {
+ color: #0f0000;
+}
+.entity.name.tag {
+ color: #63a35c;
+}
+.punctuation.definition.tag {
+ color: #030303;
+}
+.meta.tag .string .punctuation {
+ color: #183691;
+}
+.constant.character.entity {
+ color: #000000;
+}
+.entity.other.attribute-name {
+ color: #795da3;
+}
+.meta.tag .string.quoted, .meta.tag .string.quoted .constant.character.entity {
+ color: #183691;
+}
+.meta.selector, .meta.selector .entity, .meta.selector .entity .punctuation, .entity.name.tag.css, .entity.other.attribute-name.class, .keyword.control.html.sass {
+ color: #63a35c;
+}
+.entity.other.attribute-name.class, .constant.other.unit {
+ color: #795da3;
+}
+.support.type.property-name, .support.constant.property-value {
+ color: #0086b3;
+}
+.keyword.other.special-method.ruby.gem {
+ color: #0086b3;
+}
+.variable.other.block.ruby {
+ color: #000000;
+}
+.support.function.prelude, .variable.other.generic-type.haskell {
+ color: #000000;
+}
+.constant.other.haskell, .support.constant.haskell {
+ color: #445588;
+}
+.meta.diff, .meta.diff.header {
+ color: #75715e;
+}
+.markup.deleted {
+ color: #770000;
+ background-color: #ffdddd;
+}
+.markup.inserted {
+ color: #003300;
+ background-color: #ddffdd;
+}
+.markup.changed {
+ color: #ececec;
+}
+
+pre:has(> code.code), pre:has(> code.output), pre:has(> code.warning), pre:has(> code.error), pre:has(> code.message) { background-color: #ffffff; color: #333333; }
+}
+@media (prefers-color-scheme: dark) {
+/*
+ * theme "Nord" generated by syntect
+ */
+
+.code {
+ color: #d8dee9;
+ background-color: #2e3440;
+}
+
+.comment, .punctuation.definition.comment {
+ color: #616e88;
+}
+.constant.numeric {
+ color: #b48ead;
+}
+.constant.language {
+ color: #81a1c1;
+}
+.constant.character.escape {
+ color: #ebcb8b;
+}
+.constant.other.placeholder {
+ color: #ebcb8b;
+}
+.constant.other {
+ color: #d8dee9;
+}
+.entity.name.class {
+ color: #8fbcbb;
+}
+.entity.name.struct {
+ color: #8fbcbb;
+}
+.entity.name.enum {
+ color: #8fbcbb;
+}
+.entity.name.union {
+ color: #8fbcbb;
+}
+.entity.name.trait {
+ color: #8fbcbb;
+}
+.entity.name.interface {
+ color: #8fbcbb;
+font-weight: bold;
+}
+.entity.name.type {
+ color: #81a1c1;
+}
+.entity.other.inherited-class {
+ color: #8fbcbb;
+}
+.entity.name.function {
+ color: #88c0d0;
+}
+.entity.name.function.constructor {
+ color: #88c0d0;
+}
+.entity.name.function.destructor {
+ color: #88c0d0;
+}
+.entity.name.namespace {
+ color: #8fbcbb;
+}
+.entity.name.constant {
+ color: #81a1c1;
+}
+.entity.name.label {
+ color: #5e81ac;
+}
+.entity.name.section {
+ color: #88c0d0;
+}
+.entity.name.tag {
+ color: #81a1c1;
+}
+.entity.other.attribute-name {
+ color: #8fbcbb;
+}
+.invalid.illegal {
+ color: #d8dee9;
+ background-color: #bf616a;
+}
+.invalid.deprecated {
+ color: #d8dee9;
+ background-color: #ebcb8b;
+}
+.keyword.control {
+ color: #81a1c1;
+}
+.keyword.control.conditional {
+ color: #81a1c1;
+}
+.keyword.control.import {
+ color: #81a1c1;
+}
+.punctuation.definition.keyword {
+ color: #81a1c1;
+}
+.keyword.other {
+ color: #81a1c1;
+}
+.keyword.operator, .keyword.operator.assignment, .keyword.operator.arithmetic, .keyword.operator.bitwise, .keyword.operator.logical, .keyword.operator.word {
+ color: #81a1c1;
+}
+.markup.heading {
+ color: #88c0d0;
+}
+.markup.list.unnumbered, .markup.list.numbered {
+ color: #d8dee9;
+}
+.markup.bold {
+font-weight: bold;
+}
+.markup.italic {
+font-style: italic;
+}
+.markup.inserted {
+ color: #a3be8c;
+}
+.markup.deleted {
+ color: #bf616a;
+}
+.markup.changed {
+ color: #ebcb8b;
+}
+.markup.quote {
+ color: #616e88;
+}
+.markup.raw.inline, .markup.raw.block {
+ color: #8fbcbb;
+}
+.markup.other {
+ background-color: #eceff4;
+}
+.punctuation.separator, .punctuation.terminator {
+ color: #eceff4;
+}
+.punctuation.separator.continuation, .punctuation.accessor {
+ color: #81a1c1;
+}
+.punctuation.definition.tag {
+ color: #81a1c1;
+}
+.storage.type, .storage.modifier {
+ color: #81a1c1;
+}
+.string.quoted.single, .string.quoted.double, .string.quoted.triple, .string.quoted.other, .string.unquoted {
+ color: #a3be8c;
+}
+.punctuation.definition.string.begin, .punctuation.definition.string.end {
+ color: #a3be8c;
+}
+.string.regexp {
+ color: #ebcb8b;
+}
+.support.constant {
+ color: #8fbcbb;
+}
+.support.function {
+ color: #88c0d0;
+}
+.support.module {
+ color: #8fbcbb;
+}
+.support.type {
+ color: #8fbcbb;
+}
+.support.class {
+ color: #8fbcbb;
+}
+.text.html.basic, .text.xml {
+ color: #eceff4;
+}
+.variable.other, .variable.other.readwrite {
+ color: #d8dee9;
+}
+.punctuation.definition.variable {
+ color: #81a1c1;
+}
+.variable.other.constant {
+ color: #81a1c1;
+}
+.variable.language {
+ color: #81a1c1;
+}
+.variable.parameter {
+ color: #d8dee9;
+}
+.variable.other.member {
+ color: #d8dee9;
+}
+.variable.function {
+ color: #88c0d0;
+}
+.constant.numeric.line-number.find-in-files {
+ color: #d8dee9;
+}
+.constant.numeric.line-number.match.find-in-files {
+ color: #88c0d0;
+}
+.entity.name.filename.find-in-files {
+ color: #8fbcbb;
+}
+.text.find-in-files {
+ color: #d8dee9;
+}
+.source.c .keyword.control.import.include.c, .source.c .meta.preprocessor.c .keyword.control.import.c, .source.c\2b \2b  .keyword.control.import.include.c\2b \2b , .source.c\2b \2b  .meta.preprocessor.c\2b \2b  .keyword.control.import.c\2b \2b  {
+ color: #5e81ac;
+}
+.source.c .keyword.operator.word.c, .source.c\2b \2b  .keyword.operator.word.c\2b \2b  {
+ color: #88c0d0;
+font-style: italic;
+}
+.source.css .support.type.property-name.css, .source.sass .support.type.property-name.sass, .source.css .support.type.vendor-prefix.css {
+ color: #d8dee9;
+}
+.source.css .constant.other.color.rgb-value.css, .source.sass .constant.other.rgb-value.sass {
+ color: #b48ead;
+}
+.source.css .support.constant.color.w3c-special-color-keyword.css, .source.css .support.constant.property-value.css, .source.sass .support.constant.property-value.sass {
+ color: #81a1c1;
+}
+.source.css .entity.other.pseudo-class.css {
+ color: #8fbcbb;
+}
+.source.css .keyword.control.at-rule.media.css, .source.css .punctuation.definition.keyword.css, .source.sass .keyword.control.at-rule.sass {
+ color: #d08770;
+}
+.source.css .support.constant.color.w3c-standard-color-name.css {
+ color: #81a1c1;
+font-style: italic;
+}
+.source.css .entity.other.attribute-name.id.css, .source.sass .entity.other.attribute-name.id.sass {
+font-weight: bold;
+}
+.source.diff .meta.diff.range.context {
+ color: #8fbcbb;
+}
+.source.diff .meta.diff.header.from-file {
+ color: #8fbcbb;
+}
+.source.diff .punctuation.definition.from-file {
+ color: #8fbcbb;
+}
+.source.diff .punctuation.definition.separator {
+ color: #81a1c1;
+}
+.source.go .support.function.builtin.go {
+font-style: italic;
+}
+.text.html.basic .constant.character.entity.html {
+ color: #ebcb8b;
+}
+.variable.annotation.java, .punctuation.definition.annotation.java {
+ color: #d08770;
+}
+.punctuation.accessor.dot.java {
+ color: #eceff4;
+}
+.support.other.package.java {
+ color: #8fbcbb;
+}
+.source.java .comment.block.documentation.javadoc .punctuation.definition.entity.html {
+ color: #81a1c1;
+}
+.source.java .entity.name.constant {
+ color: #d8dee9;
+}
+.source.java .keyword.other.documentation, .source.java .comment.block.documentation.javadoc .punctuation.definition.keyword.javadoc {
+ color: #8fbcbb;
+}
+.source.java .variable.parameter.type.java {
+ color: #8fbcbb;
+}
+.source.java .entity.other.inherited-class.java {
+ color: #8fbcbb;
+font-weight: bold;
+}
+.source.java .keyword.declaration.implements.java {
+ color: #81a1c1;
+}
+.source.json .meta.structure.dictionary.json .meta.structure.dictionary.key.json .string.quoted.double.json, .source.json.sublime .meta.structure.dictionary.json .meta.structure.dictionary.key.json .string.quoted.double.json {
+ color: #8fbcbb;
+}
+.source.json .meta.structure.dictionary.json .punctuation.definition.string.begin.json, .source.json .meta.structure.dictionary.json .punctuation.definition.string.end.json, .source.json.sublime .meta.structure.dictionary.json .punctuation.definition.string.begin.json, .source.json.sublime .meta.structure.dictionary.json .punctuation.definition.string.end.json {
+ color: #eceff4;
+}
+.text.html.markdown .punctuation.definition.raw.code-fence.begin.markdown, .text.html.markdown .punctuation.definition.raw.code-fence.end.markdown, .text.html.markdown .markup.raw.code-fence.markdown .constant.other.language-name.markdown {
+ color: #8fbcbb;
+}
+.text.html.markdown .punctuation.definition.list_item.markdown, .text.html.markdown .markup.list.numbered.bullet.markdown {
+ color: #81a1c1;
+}
+.text.html.markdown .markup.quote.markdown .punctuation.definition.blockquote.markdown {
+ color: #8fbcbb;
+}
+.text.html.markdown .meta.link.inline.description.markdown, .text.html.markdown .meta.image.inline.description.markdown, .text.html.markdown .meta.link.reference.description.markdown, .text.html.markdown .constant.other.reference.link.markdown, .text.html.markdown .entity.name.reference.link.markdown {
+ color: #88c0d0;
+}
+.text.html.markdown .punctuation.definition.link.begin.markdown, .text.html.markdown .punctuation.definition.link.end.markdown, .text.html.markdown .punctuation.definition.image.begin.markdown, .text.html.markdown .punctuation.definition.image.end.markdown, .text.html.markdown .punctuation.definition.constant.begin.markdown, .text.html.markdown .punctuation.definition.constant.end.markdown {
+ color: #81a1c1;
+}
+.text.html.markdown .punctuation.separator.table-cell.markdown, .text.html.markdown .punctuation.section.table-header.markdown {
+ color: #81a1c1;
+}
+.text.html.markdown .meta.table.header.markdown {
+ color: #88c0d0;
+}
+.text.html.markdown .punctuation.definition.thematic-break.markdown {
+ color: #81a1c1;
+font-weight: bold;
+}
+.embedding.php .text.html.basic .punctuation.section.embedded.begin.php, .embedding.php .text.html.basic .punctuation.section.embedded.end.php {
+ color: #5e81ac;
+}
+.embedding.php .text.html.basic .comment.block.documentation.phpdoc.php .keyword.other.phpdoc.php {
+ color: #8fbcbb;
+}
+.embedding.php .text.html.basic .support.other.namespace.php {
+ color: #8fbcbb;
+}
+.source.python .meta.annotation.python .meta.qualified-name.python .support.function.builtin.python, .source.python .punctuation.definition.annotation.python {
+ color: #d08770;
+}
+.support.function.builtin.python {
+font-style: italic;
+}
+.source.python .support.type.exception.python {
+ color: #8fbcbb;
+}
+.source.python .support.type.python {
+ color: #81a1c1;
+}
+.source.sass .variable.parameter.sass {
+ color: #d8dee9;
+font-weight: bold;
+}
+.source.ruby .support.function.builtin.ruby {
+font-style: italic;
+}
+.source.shell .support.function.builtin.shell {
+font-style: italic;
+}
+.text.xml .entity.name.tag.namespace {
+ color: #8fbcbb;
+}
+.text.xml .meta.tag.sgml.doctype.xml, .text.xml .meta.tag.preprocessor .entity.name.tag, .text.xml .meta.tag.preprocessor.xml .punctuation.definition.tag.begin.xml, .text.xml .meta.tag.preprocessor.xml .punctuation.definition.tag.end.xml, .text.xml .meta.tag.sgml.doctype.xml .punctuation.definition.tag.begin.xml, .text.xml .meta.tag.sgml.doctype.xml .punctuation.definition.tag.end.xml {
+ color: #5e81ac;
+}
+.text.xml .string.unquoted.cdata.xml .punctuation.definition.string.begin.xml, .text.xml .string.unquoted.cdata.xml .punctuation.definition.string.end.xml {
+ color: #d08770;
+font-style: italic;
+}
+.source.yaml .entity.name.tag {
+ color: #8fbcbb;
+}
+.sublimelinter.mark.warning {
+ color: #ebcb8b;
+}
+.sublimelinter.mark.error {
+ color: #bf616a;
+}
+.markup.ignored.git_gutter {
+ color: #616e88;
+}
+.markup.untracked.git_gutter {
+ color: #88c0d0;
+}
+.markup.inserted.git_gutter {
+ color: #a3be8c;
+}
+.markup.changed.git_gutter {
+ color: #ebcb8b;
+}
+.markup.deleted.git_gutter {
+ color: #bf616a;
+}
+.source.js .tag.decorator.js .entity.name.tag.js, .source.js .tag.decorator.js .punctuation.definition.tag.js {
+ color: #d08770;
+}
+.source.js .string.quoted.js, .source.js .string.quoted.jsx, .source.js .meta.class.js .meta.class.property.js .string.interpolated.js, .source.js .string.interpolated.js, .source.js .string.template.js {
+ color: #a3be8c;
+}
+.source.js .variable.other.constant.js {
+ color: #d8dee9;
+font-weight: bold;
+}
+.source.js .constant.other.object.key.js .string.unquoted.label.js, .source.js .variable.other.readwrite.js {
+ color: #d8dee9;
+}
+.source.js .meta.class.js .meta.class.property.js .variable.other.property.js {
+ color: #88c0d0;
+}
+.source.js .variable.other.property.static.js {
+font-style: italic;
+}
+.source.js .variable.other.class.js {
+ color: #8fbcbb;
+}
+.source.js .string.interpolated.js .keyword.other.substitution.begin.js, .source.js .string.interpolated.js .keyword.other.substitution.end.js, .source.js .punctuation.definition.template-expression.begin.js, .source.js .punctuation.definition.template-expression.end.js {
+ color: #5e81ac;
+}
+.source.js .keyword.operator.spread.js {
+ color: #81a1c1;
+}
+.source.js .meta.export.js .variable.other.readwrite.js {
+ color: #8fbcbb;
+}
+.source.ts .meta.class.ts .entity.other.inherited-class.ts {
+ color: #8fbcbb;
+font-weight: bold;
+}
+.source.ts .entity.name.type.class.ts, .source.ts .entity.name.type.enum.ts {
+ color: #8fbcbb;
+}
+.source.ts .entity.name.type.ts {
+ color: #8fbcbb;
+}
+.source.ts .support.type.primitive.ts {
+ color: #81a1c1;
+}
+.source.ts .meta.class.ts .meta.method.declaration.ts .meta.parameters.ts .meta.decorator.ts .variable.other.readwrite.ts, .source.ts .meta.class.ts .meta.method.declaration.ts .meta.parameters.ts .meta.decorator.ts .punctuation.decorator.ts {
+ color: #d08770;
+}
+.source.ts .punctuation.definition.template-expression.begin.ts, .source.ts .punctuation.definition.template-expression.end.ts {
+ color: #5e81ac;
+}
+.source.ts .string.template.ts {
+ color: #a3be8c;
+}
+.source.ts .support.function.math.ts {
+font-style: italic;
+}
+.source.ts .variable.other.constant.property.ts, .source.ts .variable.other.enummember.ts, .source.ts .variable.other.constant.ts {
+ color: #d8dee9;
+font-weight: bold;
+}
+.source.ts .comment.block.documentation.ts .storage.type.class.jsdoc {
+ color: #8fbcbb;
+}
+
+pre:has(> code.code), pre:has(> code.output), pre:has(> code.warning), pre:has(> code.error), pre:has(> code.message) { background-color: #2e3440; color: #d8dee9; }
+}
+[data-theme='light'] {
+/*
+ * theme "GitHub" generated by syntect
+ */
+
+.code {
+ color: #333333;
+ background-color: #ffffff;
+}
+
+.comment {
+ color: #969896;
+}
+.keyword.operator, .support.constant {
+ color: #a71d5d;
+}
+.constant.language {
+ color: #0086b3;
+}
+.keyword, .storage {
+ color: #a71d5d;
+}
+.storage.type {
+ color: #a71d5d;
+}
+.support.type {
+ color: #0086b3;
+}
+.variable {
+ color: #0086b3;
+}
+.variable.language {
+ color: #df5000;
+}
+.variable.parameter.function {
+ color: #030303;
+}
+.entity.name.function, .entity {
+ color: #795da3;
+}
+.support.function {
+ color: #0086b3;
+}
+.entity.name.type, .entity.other.inherited-class {
+ color: #000000;
+}
+.support.class {
+ color: #0086b3;
+}
+.entity.name.exception {
+ color: #f93232;
+}
+.entity.name.section {
+}
+.constant.numeric, .constant {
+ color: #0086b3;
+}
+.constant.character, .string, .string .punctuation {
+ color: #183691;
+}
+.string.regexp, .string.regexp .constant.character, .string.regexp .punctuation {
+ color: #009926;
+}
+.constant.other.symbol {
+ color: #990073;
+}
+.string .source, .text .source {
+ color: #333333;
+}
+.variable.other.property {
+ color: #030303;
+}
+.entity.name {
+ color: #333333;
+}
+.invalid {
+ color: #0f0000;
+}
+.entity.name.tag {
+ color: #63a35c;
+}
+.punctuation.definition.tag {
+ color: #030303;
+}
+.meta.tag .string .punctuation {
+ color: #183691;
+}
+.constant.character.entity {
+ color: #000000;
+}
+.entity.other.attribute-name {
+ color: #795da3;
+}
+.meta.tag .string.quoted, .meta.tag .string.quoted .constant.character.entity {
+ color: #183691;
+}
+.meta.selector, .meta.selector .entity, .meta.selector .entity .punctuation, .entity.name.tag.css, .entity.other.attribute-name.class, .keyword.control.html.sass {
+ color: #63a35c;
+}
+.entity.other.attribute-name.class, .constant.other.unit {
+ color: #795da3;
+}
+.support.type.property-name, .support.constant.property-value {
+ color: #0086b3;
+}
+.keyword.other.special-method.ruby.gem {
+ color: #0086b3;
+}
+.variable.other.block.ruby {
+ color: #000000;
+}
+.support.function.prelude, .variable.other.generic-type.haskell {
+ color: #000000;
+}
+.constant.other.haskell, .support.constant.haskell {
+ color: #445588;
+}
+.meta.diff, .meta.diff.header {
+ color: #75715e;
+}
+.markup.deleted {
+ color: #770000;
+ background-color: #ffdddd;
+}
+.markup.inserted {
+ color: #003300;
+ background-color: #ddffdd;
+}
+.markup.changed {
+ color: #ececec;
+}
+
+pre:has(> code.code), pre:has(> code.output), pre:has(> code.warning), pre:has(> code.error), pre:has(> code.message) { background-color: #ffffff; color: #333333; }
+}
+[data-theme='dark'] {
+/*
+ * theme "Nord" generated by syntect
+ */
+
+.code {
+ color: #d8dee9;
+ background-color: #2e3440;
+}
+
+.comment, .punctuation.definition.comment {
+ color: #616e88;
+}
+.constant.numeric {
+ color: #b48ead;
+}
+.constant.language {
+ color: #81a1c1;
+}
+.constant.character.escape {
+ color: #ebcb8b;
+}
+.constant.other.placeholder {
+ color: #ebcb8b;
+}
+.constant.other {
+ color: #d8dee9;
+}
+.entity.name.class {
+ color: #8fbcbb;
+}
+.entity.name.struct {
+ color: #8fbcbb;
+}
+.entity.name.enum {
+ color: #8fbcbb;
+}
+.entity.name.union {
+ color: #8fbcbb;
+}
+.entity.name.trait {
+ color: #8fbcbb;
+}
+.entity.name.interface {
+ color: #8fbcbb;
+font-weight: bold;
+}
+.entity.name.type {
+ color: #81a1c1;
+}
+.entity.other.inherited-class {
+ color: #8fbcbb;
+}
+.entity.name.function {
+ color: #88c0d0;
+}
+.entity.name.function.constructor {
+ color: #88c0d0;
+}
+.entity.name.function.destructor {
+ color: #88c0d0;
+}
+.entity.name.namespace {
+ color: #8fbcbb;
+}
+.entity.name.constant {
+ color: #81a1c1;
+}
+.entity.name.label {
+ color: #5e81ac;
+}
+.entity.name.section {
+ color: #88c0d0;
+}
+.entity.name.tag {
+ color: #81a1c1;
+}
+.entity.other.attribute-name {
+ color: #8fbcbb;
+}
+.invalid.illegal {
+ color: #d8dee9;
+ background-color: #bf616a;
+}
+.invalid.deprecated {
+ color: #d8dee9;
+ background-color: #ebcb8b;
+}
+.keyword.control {
+ color: #81a1c1;
+}
+.keyword.control.conditional {
+ color: #81a1c1;
+}
+.keyword.control.import {
+ color: #81a1c1;
+}
+.punctuation.definition.keyword {
+ color: #81a1c1;
+}
+.keyword.other {
+ color: #81a1c1;
+}
+.keyword.operator, .keyword.operator.assignment, .keyword.operator.arithmetic, .keyword.operator.bitwise, .keyword.operator.logical, .keyword.operator.word {
+ color: #81a1c1;
+}
+.markup.heading {
+ color: #88c0d0;
+}
+.markup.list.unnumbered, .markup.list.numbered {
+ color: #d8dee9;
+}
+.markup.bold {
+font-weight: bold;
+}
+.markup.italic {
+font-style: italic;
+}
+.markup.inserted {
+ color: #a3be8c;
+}
+.markup.deleted {
+ color: #bf616a;
+}
+.markup.changed {
+ color: #ebcb8b;
+}
+.markup.quote {
+ color: #616e88;
+}
+.markup.raw.inline, .markup.raw.block {
+ color: #8fbcbb;
+}
+.markup.other {
+ background-color: #eceff4;
+}
+.punctuation.separator, .punctuation.terminator {
+ color: #eceff4;
+}
+.punctuation.separator.continuation, .punctuation.accessor {
+ color: #81a1c1;
+}
+.punctuation.definition.tag {
+ color: #81a1c1;
+}
+.storage.type, .storage.modifier {
+ color: #81a1c1;
+}
+.string.quoted.single, .string.quoted.double, .string.quoted.triple, .string.quoted.other, .string.unquoted {
+ color: #a3be8c;
+}
+.punctuation.definition.string.begin, .punctuation.definition.string.end {
+ color: #a3be8c;
+}
+.string.regexp {
+ color: #ebcb8b;
+}
+.support.constant {
+ color: #8fbcbb;
+}
+.support.function {
+ color: #88c0d0;
+}
+.support.module {
+ color: #8fbcbb;
+}
+.support.type {
+ color: #8fbcbb;
+}
+.support.class {
+ color: #8fbcbb;
+}
+.text.html.basic, .text.xml {
+ color: #eceff4;
+}
+.variable.other, .variable.other.readwrite {
+ color: #d8dee9;
+}
+.punctuation.definition.variable {
+ color: #81a1c1;
+}
+.variable.other.constant {
+ color: #81a1c1;
+}
+.variable.language {
+ color: #81a1c1;
+}
+.variable.parameter {
+ color: #d8dee9;
+}
+.variable.other.member {
+ color: #d8dee9;
+}
+.variable.function {
+ color: #88c0d0;
+}
+.constant.numeric.line-number.find-in-files {
+ color: #d8dee9;
+}
+.constant.numeric.line-number.match.find-in-files {
+ color: #88c0d0;
+}
+.entity.name.filename.find-in-files {
+ color: #8fbcbb;
+}
+.text.find-in-files {
+ color: #d8dee9;
+}
+.source.c .keyword.control.import.include.c, .source.c .meta.preprocessor.c .keyword.control.import.c, .source.c\2b \2b  .keyword.control.import.include.c\2b \2b , .source.c\2b \2b  .meta.preprocessor.c\2b \2b  .keyword.control.import.c\2b \2b  {
+ color: #5e81ac;
+}
+.source.c .keyword.operator.word.c, .source.c\2b \2b  .keyword.operator.word.c\2b \2b  {
+ color: #88c0d0;
+font-style: italic;
+}
+.source.css .support.type.property-name.css, .source.sass .support.type.property-name.sass, .source.css .support.type.vendor-prefix.css {
+ color: #d8dee9;
+}
+.source.css .constant.other.color.rgb-value.css, .source.sass .constant.other.rgb-value.sass {
+ color: #b48ead;
+}
+.source.css .support.constant.color.w3c-special-color-keyword.css, .source.css .support.constant.property-value.css, .source.sass .support.constant.property-value.sass {
+ color: #81a1c1;
+}
+.source.css .entity.other.pseudo-class.css {
+ color: #8fbcbb;
+}
+.source.css .keyword.control.at-rule.media.css, .source.css .punctuation.definition.keyword.css, .source.sass .keyword.control.at-rule.sass {
+ color: #d08770;
+}
+.source.css .support.constant.color.w3c-standard-color-name.css {
+ color: #81a1c1;
+font-style: italic;
+}
+.source.css .entity.other.attribute-name.id.css, .source.sass .entity.other.attribute-name.id.sass {
+font-weight: bold;
+}
+.source.diff .meta.diff.range.context {
+ color: #8fbcbb;
+}
+.source.diff .meta.diff.header.from-file {
+ color: #8fbcbb;
+}
+.source.diff .punctuation.definition.from-file {
+ color: #8fbcbb;
+}
+.source.diff .punctuation.definition.separator {
+ color: #81a1c1;
+}
+.source.go .support.function.builtin.go {
+font-style: italic;
+}
+.text.html.basic .constant.character.entity.html {
+ color: #ebcb8b;
+}
+.variable.annotation.java, .punctuation.definition.annotation.java {
+ color: #d08770;
+}
+.punctuation.accessor.dot.java {
+ color: #eceff4;
+}
+.support.other.package.java {
+ color: #8fbcbb;
+}
+.source.java .comment.block.documentation.javadoc .punctuation.definition.entity.html {
+ color: #81a1c1;
+}
+.source.java .entity.name.constant {
+ color: #d8dee9;
+}
+.source.java .keyword.other.documentation, .source.java .comment.block.documentation.javadoc .punctuation.definition.keyword.javadoc {
+ color: #8fbcbb;
+}
+.source.java .variable.parameter.type.java {
+ color: #8fbcbb;
+}
+.source.java .entity.other.inherited-class.java {
+ color: #8fbcbb;
+font-weight: bold;
+}
+.source.java .keyword.declaration.implements.java {
+ color: #81a1c1;
+}
+.source.json .meta.structure.dictionary.json .meta.structure.dictionary.key.json .string.quoted.double.json, .source.json.sublime .meta.structure.dictionary.json .meta.structure.dictionary.key.json .string.quoted.double.json {
+ color: #8fbcbb;
+}
+.source.json .meta.structure.dictionary.json .punctuation.definition.string.begin.json, .source.json .meta.structure.dictionary.json .punctuation.definition.string.end.json, .source.json.sublime .meta.structure.dictionary.json .punctuation.definition.string.begin.json, .source.json.sublime .meta.structure.dictionary.json .punctuation.definition.string.end.json {
+ color: #eceff4;
+}
+.text.html.markdown .punctuation.definition.raw.code-fence.begin.markdown, .text.html.markdown .punctuation.definition.raw.code-fence.end.markdown, .text.html.markdown .markup.raw.code-fence.markdown .constant.other.language-name.markdown {
+ color: #8fbcbb;
+}
+.text.html.markdown .punctuation.definition.list_item.markdown, .text.html.markdown .markup.list.numbered.bullet.markdown {
+ color: #81a1c1;
+}
+.text.html.markdown .markup.quote.markdown .punctuation.definition.blockquote.markdown {
+ color: #8fbcbb;
+}
+.text.html.markdown .meta.link.inline.description.markdown, .text.html.markdown .meta.image.inline.description.markdown, .text.html.markdown .meta.link.reference.description.markdown, .text.html.markdown .constant.other.reference.link.markdown, .text.html.markdown .entity.name.reference.link.markdown {
+ color: #88c0d0;
+}
+.text.html.markdown .punctuation.definition.link.begin.markdown, .text.html.markdown .punctuation.definition.link.end.markdown, .text.html.markdown .punctuation.definition.image.begin.markdown, .text.html.markdown .punctuation.definition.image.end.markdown, .text.html.markdown .punctuation.definition.constant.begin.markdown, .text.html.markdown .punctuation.definition.constant.end.markdown {
+ color: #81a1c1;
+}
+.text.html.markdown .punctuation.separator.table-cell.markdown, .text.html.markdown .punctuation.section.table-header.markdown {
+ color: #81a1c1;
+}
+.text.html.markdown .meta.table.header.markdown {
+ color: #88c0d0;
+}
+.text.html.markdown .punctuation.definition.thematic-break.markdown {
+ color: #81a1c1;
+font-weight: bold;
+}
+.embedding.php .text.html.basic .punctuation.section.embedded.begin.php, .embedding.php .text.html.basic .punctuation.section.embedded.end.php {
+ color: #5e81ac;
+}
+.embedding.php .text.html.basic .comment.block.documentation.phpdoc.php .keyword.other.phpdoc.php {
+ color: #8fbcbb;
+}
+.embedding.php .text.html.basic .support.other.namespace.php {
+ color: #8fbcbb;
+}
+.source.python .meta.annotation.python .meta.qualified-name.python .support.function.builtin.python, .source.python .punctuation.definition.annotation.python {
+ color: #d08770;
+}
+.support.function.builtin.python {
+font-style: italic;
+}
+.source.python .support.type.exception.python {
+ color: #8fbcbb;
+}
+.source.python .support.type.python {
+ color: #81a1c1;
+}
+.source.sass .variable.parameter.sass {
+ color: #d8dee9;
+font-weight: bold;
+}
+.source.ruby .support.function.builtin.ruby {
+font-style: italic;
+}
+.source.shell .support.function.builtin.shell {
+font-style: italic;
+}
+.text.xml .entity.name.tag.namespace {
+ color: #8fbcbb;
+}
+.text.xml .meta.tag.sgml.doctype.xml, .text.xml .meta.tag.preprocessor .entity.name.tag, .text.xml .meta.tag.preprocessor.xml .punctuation.definition.tag.begin.xml, .text.xml .meta.tag.preprocessor.xml .punctuation.definition.tag.end.xml, .text.xml .meta.tag.sgml.doctype.xml .punctuation.definition.tag.begin.xml, .text.xml .meta.tag.sgml.doctype.xml .punctuation.definition.tag.end.xml {
+ color: #5e81ac;
+}
+.text.xml .string.unquoted.cdata.xml .punctuation.definition.string.begin.xml, .text.xml .string.unquoted.cdata.xml .punctuation.definition.string.end.xml {
+ color: #d08770;
+font-style: italic;
+}
+.source.yaml .entity.name.tag {
+ color: #8fbcbb;
+}
+.sublimelinter.mark.warning {
+ color: #ebcb8b;
+}
+.sublimelinter.mark.error {
+ color: #bf616a;
+}
+.markup.ignored.git_gutter {
+ color: #616e88;
+}
+.markup.untracked.git_gutter {
+ color: #88c0d0;
+}
+.markup.inserted.git_gutter {
+ color: #a3be8c;
+}
+.markup.changed.git_gutter {
+ color: #ebcb8b;
+}
+.markup.deleted.git_gutter {
+ color: #bf616a;
+}
+.source.js .tag.decorator.js .entity.name.tag.js, .source.js .tag.decorator.js .punctuation.definition.tag.js {
+ color: #d08770;
+}
+.source.js .string.quoted.js, .source.js .string.quoted.jsx, .source.js .meta.class.js .meta.class.property.js .string.interpolated.js, .source.js .string.interpolated.js, .source.js .string.template.js {
+ color: #a3be8c;
+}
+.source.js .variable.other.constant.js {
+ color: #d8dee9;
+font-weight: bold;
+}
+.source.js .constant.other.object.key.js .string.unquoted.label.js, .source.js .variable.other.readwrite.js {
+ color: #d8dee9;
+}
+.source.js .meta.class.js .meta.class.property.js .variable.other.property.js {
+ color: #88c0d0;
+}
+.source.js .variable.other.property.static.js {
+font-style: italic;
+}
+.source.js .variable.other.class.js {
+ color: #8fbcbb;
+}
+.source.js .string.interpolated.js .keyword.other.substitution.begin.js, .source.js .string.interpolated.js .keyword.other.substitution.end.js, .source.js .punctuation.definition.template-expression.begin.js, .source.js .punctuation.definition.template-expression.end.js {
+ color: #5e81ac;
+}
+.source.js .keyword.operator.spread.js {
+ color: #81a1c1;
+}
+.source.js .meta.export.js .variable.other.readwrite.js {
+ color: #8fbcbb;
+}
+.source.ts .meta.class.ts .entity.other.inherited-class.ts {
+ color: #8fbcbb;
+font-weight: bold;
+}
+.source.ts .entity.name.type.class.ts, .source.ts .entity.name.type.enum.ts {
+ color: #8fbcbb;
+}
+.source.ts .entity.name.type.ts {
+ color: #8fbcbb;
+}
+.source.ts .support.type.primitive.ts {
+ color: #81a1c1;
+}
+.source.ts .meta.class.ts .meta.method.declaration.ts .meta.parameters.ts .meta.decorator.ts .variable.other.readwrite.ts, .source.ts .meta.class.ts .meta.method.declaration.ts .meta.parameters.ts .meta.decorator.ts .punctuation.decorator.ts {
+ color: #d08770;
+}
+.source.ts .punctuation.definition.template-expression.begin.ts, .source.ts .punctuation.definition.template-expression.end.ts {
+ color: #5e81ac;
+}
+.source.ts .string.template.ts {
+ color: #a3be8c;
+}
+.source.ts .support.function.math.ts {
+font-style: italic;
+}
+.source.ts .variable.other.constant.property.ts, .source.ts .variable.other.enummember.ts, .source.ts .variable.other.constant.ts {
+ color: #d8dee9;
+font-weight: bold;
+}
+.source.ts .comment.block.documentation.ts .storage.type.class.jsdoc {
+ color: #8fbcbb;
+}
+
+pre:has(> code.code), pre:has(> code.output), pre:has(> code.warning), pre:has(> code.error), pre:has(> code.message) { background-color: #2e3440; color: #d8dee9; }
+}
+</style>
+
+<pre><code class="language-r code"><span class="source r"><span class="meta function-call r"><span class="support function r">library</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">future.apply</span><span class="punctuation section parens end r">)</span></span>
+<span class="meta function-call r"><span class="variable function r">plan</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">multicore<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">workers</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">7</span></span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<pre><code class="warning">package ‘future.apply’ was built under R version 4.5.2
+package ‘future’ was built under R version 4.5.2</code></pre>
+
+<pre><code class="message">Loading required package: future</code></pre>
+
+<p>The <code>DeclareDesign</code> package for <code>R</code> is a flexible tool to <em>describe</em> the elements of a research design, and to <em>assess</em> the properties of that design  using simulations (power, coverage, etc.).</p>
+<p>The authors of this package clearly put in a lot of effort to document their work. Make sure you <a href="https://declaredesign.org/">visit their website</a> and the <a href="https://declaredesign.org/r/designlibrary/">examples library</a> for an in-depth treatment. Also, check out @BlaCooCopHum2019 for a more conceptual treatment of the <code>DeclareDesign</code> approach.</p>
+<p>The present notebook has four goals:</p>
+<ol>
+<li>Explain how to use the <code>DeclareDesign</code> package for <code>R</code> to conduct simulation-based power analyses and model assessments.
+</li>
+<li>Show how to easily compare the performance of several estimators and sampling strategies.
+</li>
+<li>Work through 3 detailed examples: Two-Arm Trial, Blocking vs. Adjusting, and Cluster Sampling.
+</li>
+<li>Illustrate how users can use “custom” estimators and estimands.
+</li>
+</ol>
+<h2 id="a-modular-approach">A modular approach</h2>
+<p><code>DeclareDesign</code> offers a modular “grammar” to encode the core features of a research design: data generating process, treatment assignment, sampling scheme, estimands, and estimators. Each of these features is specified using a distinct function from the <code>declare_*</code> family. This modular design is powerful, because it allows us to swap out parts of a research design to, for example, compare the power of different sampling schemes while keeping everything else constant.</p>
+<p>In this notebook, we will use several <code>declare_*</code> functions. Their names are self-explanatory:</p>
+<ul>
+<li><code>declare_population</code>
+</li>
+<li><code>declare_potential_outcomes</code>
+</li>
+<li><code>declare_inquiry</code>
+</li>
+<li><code>declare_assignment</code>
+</li>
+<li><code>declare_sampling</code>
+</li>
+<li><code>declare_estimator</code>
+</li>
+</ul>
+<aside>
+Technical note: the `declare_*` functions are in fact "function factories." They do not simulate data themselves, but rather produce subsidiary functions that we can call repeatedly to simulate data. This sounds a bit weird, but the examples below should clarify things.
+</aside>
+<h2 id="two-arm-design">Two-arm design</h2>
+<p>This section illustrates how <code>DeclareDesign</code> works in a simple two-arm experimental design with outcome $Y$, treatment $Z$, covariate $W$, and noise $e$.</p>
+<p>To begin, we use the <code>declare_population</code> function to define the basic structure of the dataset, and to generate exogenous variables. The <code>declare_population</code> function can create hierarchical data (e.g., cities in counties, or time in unit), but here we build a flat dataset with 100 observations:</p>
+
+
+
+<pre><code class="language-r code"><span class="source r"><span class="meta function-call r"><span class="support function r">library</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">DeclareDesign</span><span class="punctuation section parens end r">)</span></span>
+<span class="meta function-call r"><span class="support function r">library</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">tidyverse</span><span class="punctuation section parens end r">)</span></span>
+<span class="meta function-call r"><span class="support function r">set.seed</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="constant numeric float decimal r">924033</span></span><span class="punctuation section parens end r">)</span></span>
+
+population <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_population</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+  <span class="variable parameter r">N</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">100</span><span class="punctuation separator parameters r">,</span> 
+  <span class="variable parameter r">e</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">rnorm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">N</span><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span>
+  <span class="variable parameter r">W</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">rnorm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">N</span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<pre><code class="warning">package ‘ggplot2’ was built under R version 4.5.2
+package ‘tibble’ was built under R version 4.5.2
+package ‘tidyr’ was built under R version 4.5.2
+package ‘readr’ was built under R version 4.5.2
+package ‘purrr’ was built under R version 4.5.2
+package ‘dplyr’ was built under R version 4.5.2
+package ‘lubridate’ was built under R version 4.5.2</code></pre>
+
+<pre><code class="message">Loading required package: randomizr
+
+Loading required package: fabricatr
+
+Loading required package: estimatr
+
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.0     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.2     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.1     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors</code></pre>
+
+<p>The code above called the <code>declare_population</code> function and assigned the result to a new object called <code>population</code>. This new object is itself a function that can be used to simulate data. Every time we call <code>population()</code>, we get a new simulated dataset of 100 observations with different numerical values for $e$ and $W$:</p>
+
+
+
+<pre><code class="language-r code"><span class="source r"><span class="meta function-call r"><span class="variable function r">population</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span> <span class="keyword operator other r">%&gt;%</span> 
+  <span class="meta function-call r"><span class="support function r">head</span>(</span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<pre><code class="output">>    ID          e           W
+> 1 001  0.3780865  0.79871157
+> 2 002  0.8795205 -0.64124924
+> 3 003  1.0258454  0.03580886
+> 4 004 -0.9988735  0.46703447
+> 5 005  0.5194171  1.22085659
+> 6 006  0.6018485 -0.65019074</code></pre>
+
+<p>The next step is to assign units to different treatment conditions using <code>declare_assignment</code>. This function can randomize treatment in a variety of ways, with blocks, clusters, factorial, or multi-arm designs. Here, we use simple random assignment with a 45% probability of receiving treatment $Z=1$:</p>
+
+
+
+<pre><code class="language-r code"><span class="source r">assignment <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_assignment</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">Z</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">conduct_ra</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">N</span> <span class="keyword operator assignment r">=</span> N<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">prob</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">0.45</span></span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<p>We have now defined a new function called <code>assignment</code>. Every time we call it, we obtain a new simulated dataset with randomly assigned $Z$ treatment:</p>
+
+
+
+<pre><code class="language-r code"><span class="source r"><span class="meta function-call r"><span class="variable function r">population</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span> <span class="keyword operator other r">%&gt;%</span> 
+  <span class="meta function-call r"><span class="variable function r">assignment</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span> <span class="keyword operator other r">%&gt;%</span>
+  <span class="meta function-call r"><span class="support function r">head</span>(</span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<pre><code class="output">>    ID           e          W Z
+> 1 001 -0.90802590  1.3979111 1
+> 2 002  1.87353318  0.3681868 0
+> 3 003  0.25383880  1.0398030 0
+> 4 004  1.18620026 -0.6756406 1
+> 5 005  0.04633063  0.9697663 0
+> 6 006  0.02695792 -0.4390266 0</code></pre>
+
+<p>To define the potential outcomes, we use <code>declare_potential_outcomes</code>. This function takes two main arguments: (1) a formula to link treatment, exogenous variables, and potential outcomes; and (2) the list of conditions that we want to consider. In principle, we could consider several conditions (and their interactions) in some kind of factorial design. Here we only consider treatment $Z\in\{0,1\}$ in a linear data generating process:</p>
+<p>$$Y = 0.31416 \cdot X + W + e,$$</p>
+
+
+
+<pre><code class="language-r code"><span class="source r">potential_outcomes <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_potential_outcomes</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+  Y <span class="keyword other r">~</span> <span class="constant numeric float decimal r">0.31416</span> <span class="keyword operator arithmetic r">*</span> Z <span class="keyword operator arithmetic r">+</span> W <span class="keyword operator arithmetic r">+</span> e<span class="punctuation separator parameters r">,</span>
+  <span class="variable parameter r">conditions</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="storage type r">list</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">Z</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">0</span><span class="keyword other r">:</span><span class="constant numeric float decimal r">1</span></span><span class="punctuation section parens end r">)</span></span>
+</span><span class="punctuation section parens end r">)</span></span>
+
+<span class="meta function-call r"><span class="variable function r">population</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span> <span class="keyword operator other r">%&gt;%</span> 
+  <span class="meta function-call r"><span class="variable function r">assignment</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span> <span class="keyword operator other r">%&gt;%</span>
+  <span class="meta function-call r"><span class="variable function r">potential_outcomes</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span> <span class="keyword operator other r">%&gt;%</span>
+  <span class="meta function-call r"><span class="variable function r">reveal_outcomes</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">Y <span class="keyword other r">~</span> Z</span><span class="punctuation section parens end r">)</span></span>
+</span></code></pre>
+
+<pre><code class="error">unused argument (Y ~ Z)</code></pre>
+
+<p>Our data generation process is now fully specified. Now, we need to declare the estimand, that is, the quantity that we are trying to estimate. To do this, we use the <code>declare_inquiry</code> function.</p>
+<aside>
+Technical note: `declare_inquiry` evaluates in the scope of an input data frame called `data`, so we can take the average difference without having to use `$`.
+</aside>
+
+
+
+<pre><code class="language-r code"><span class="source r">inquiry <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_inquiry</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+  <span class="meta function-call r"><span class="support function r">mean</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">Y_Z_1 <span class="keyword operator arithmetic r">-</span> Y_Z_0</span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span> 
+
+<span class="meta function-call r"><span class="variable function r">population</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span> <span class="keyword operator other r">%&gt;%</span> 
+  <span class="meta function-call r"><span class="variable function r">assignment</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span> <span class="keyword operator other r">%&gt;%</span>
+  <span class="meta function-call r"><span class="variable function r">potential_outcomes</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span> <span class="keyword operator other r">%&gt;%</span> 
+
+  <span class="meta function-call r"><span class="variable function r">inquiry</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span> <span class="keyword operator other r">%&gt;%</span></span></code></pre>
+
+<pre><code class="error"><text>:9:0: unexpected end of input
+7: 
+8:   inquiry() %>%
+  ^</code></pre>
+
+<p>The last thing we need to define is the estimation strategy using <code>declare_estimator</code>. This function is flexible enough to accomodate pretty much any estimator (see the last section of this notebook). Here, we will use the <code>lm</code> model from Base <code>R</code>:</p>
+
+
+
+<pre><code class="language-r code"><span class="source r">estimator <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_estimator</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+  <span class="variable parameter r">formula</span> <span class="keyword operator assignment r">=</span> Y <span class="keyword other r">~</span> Z<span class="punctuation separator parameters r">,</span> 
+  <span class="variable parameter r">model</span> <span class="keyword operator assignment r">=</span> lm</span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<p>It’s now time for the big payoff! We can chain all our functions to run a simulation, power analysis, and model assessment automatically:</p>
+
+
+
+<pre><code class="language-r code"><span class="source r">design <span class="keyword operator assignment r">=</span> population <span class="keyword operator arithmetic r">+</span>
+         assignment <span class="keyword operator arithmetic r">+</span>
+         potential_outcomes <span class="keyword operator arithmetic r">+</span>
+         inquiry <span class="keyword operator arithmetic r">+</span>
+         estimator
+
+<span class="meta function-call r"><span class="variable function r">diagnose_design</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">design</span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<pre><code class="error">object 'inquiry' not found</code></pre>
+
+<p>Our simulation suggests power and coverage of about 0.20 and 0.95 (for $\alpha=0.05$).</p>
+<p>Here’s a compact version of what we have done so far:</p>
+
+
+
+<pre><code class="language-r code"><span class="source r">design <span class="keyword operator assignment r">=</span> 
+  <span class="meta function-call r"><span class="variable function r">declare_population</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">N</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">100</span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">e</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">rnorm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">N</span><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">W</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">rnorm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">N</span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span> <span class="keyword operator arithmetic r">+</span>
+  <span class="meta function-call r"><span class="variable function r">declare_assignment</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">assignment_variable</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>Z<span class="punctuation definition string end r">&quot;</span></span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">prob</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">0.45</span></span><span class="punctuation section parens end r">)</span></span> <span class="keyword operator arithmetic r">+</span>
+  <span class="meta function-call r"><span class="variable function r">declare_potential_outcomes</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">Y <span class="keyword other r">~</span> <span class="constant numeric float decimal r">0.31416</span> <span class="keyword operator arithmetic r">*</span> Z <span class="keyword operator arithmetic r">+</span> W <span class="keyword operator arithmetic r">+</span> e</span><span class="punctuation section parens end r">)</span></span> <span class="keyword operator arithmetic r">+</span>
+  <span class="meta function-call r"><span class="variable function r">declare_inquiry</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="meta function-call r"><span class="support function r">mean</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">Y_Z_1 <span class="keyword operator arithmetic r">-</span> Y_Z_0</span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span> <span class="keyword operator arithmetic r">+</span>
+  <span class="meta function-call r"><span class="variable function r">declare_estimator</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">formula</span> <span class="keyword operator assignment r">=</span> Y <span class="keyword other r">~</span> Z<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">model</span> <span class="keyword operator assignment r">=</span> lm</span><span class="punctuation section parens end r">)</span></span>
+
+<span class="meta function-call r"><span class="variable function r">diagnose_design</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">design</span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<h2 id="comparing-estimators">Comparing estimators</h2>
+<p>One benefit of the modular <code>DeclareDesign</code> approach is that we can easily compare different estimators. For instance, to see what happens when I adjust for $W$ (a cause of outcome $Y$), I define a new estimator and simply add it to the chain:</p>
+
+
+
+<pre><code class="language-r code"><span class="source r">estimator <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_estimator</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+  <span class="variable parameter r">formula</span> <span class="keyword operator assignment r">=</span> Y <span class="keyword other r">~</span> Z<span class="punctuation separator parameters r">,</span> 
+  <span class="variable parameter r">model</span> <span class="keyword operator assignment r">=</span> lm<span class="punctuation separator parameters r">,</span> 
+  <span class="variable parameter r">label</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>LM<span class="punctuation definition string end r">&quot;</span></span></span><span class="punctuation section parens end r">)</span></span>
+
+estimator_w <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_estimator</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+  <span class="variable parameter r">formula</span> <span class="keyword operator assignment r">=</span> Y <span class="keyword other r">~</span> Z <span class="keyword operator arithmetic r">+</span> W<span class="punctuation separator parameters r">,</span> 
+  <span class="variable parameter r">model</span> <span class="keyword operator assignment r">=</span> lm<span class="punctuation separator parameters r">,</span> 
+  <span class="variable parameter r">label</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>LM w/ W<span class="punctuation definition string end r">&quot;</span></span></span><span class="punctuation section parens end r">)</span></span>
+
+design <span class="keyword operator assignment r">=</span> population <span class="keyword operator arithmetic r">+</span>
+         assignment <span class="keyword operator arithmetic r">+</span>
+         potential_outcomes <span class="keyword operator arithmetic r">+</span>
+         estimand <span class="keyword operator arithmetic r">+</span>
+         estimator <span class="keyword operator arithmetic r">+</span>
+         estimator_w
+
+<span class="meta function-call r"><span class="variable function r">diagnose_design</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">design</span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<pre><code class="error">object 'estimand' not found</code></pre>
+
+<p>Controlling for $W$ increases power and decreases RMSE.</p>
+<h2 id="blocking-vs-adjusting">Blocking vs. adjusting</h2>
+<p>In experimental settings, researchers often try to improve the precision of their estimates by using “block” randomization or by adjusting for pre-treatment covariates in a regression framework. We can use <code>DeclareDesign</code> to compare those two strategies in a two-arm design with outcome $Y$, treatment $Z\in\{0,1\}$, blocking covariate $W\in\{0,1\}$ and noise $e$.</p>
+<p>First, we declare the data generation mechanism and estimand:</p>
+
+
+
+<pre><code class="language-r code"><span class="source r">population <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_population</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+  <span class="variable parameter r">N</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">1000</span><span class="punctuation separator parameters r">,</span>
+  <span class="variable parameter r">W</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">rbinom</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">N<span class="punctuation separator parameters r">,</span> <span class="constant numeric float decimal r">1</span><span class="punctuation separator parameters r">,</span> <span class="constant numeric float decimal r">.5</span></span><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span>
+  <span class="variable parameter r">e</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">rnorm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">N</span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span>
+
+
+potential_outcomes <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_potential_outcomes</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+  Y <span class="keyword other r">~</span> <span class="constant numeric float decimal r">0.31416</span> <span class="keyword operator arithmetic r">*</span> Z <span class="keyword operator arithmetic r">+</span> <span class="constant numeric float decimal r">2</span> <span class="keyword operator arithmetic r">*</span> W <span class="keyword operator arithmetic r">+</span> e</span><span class="punctuation section parens end r">)</span></span>
+
+estimand <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_inquiry</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+  <span class="meta function-call r"><span class="support function r">mean</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">Y_Z_1 <span class="keyword operator arithmetic r">-</span> Y_Z_0</span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<p>Second, we declare two alternative assignment mechanisms: blocking vs. no blocking.</p>
+
+
+
+<pre><code class="language-r code"><span class="source r">assignment <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_assignment</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+  <span class="variable parameter r">prob</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">.5</span><span class="punctuation separator parameters r">,</span> 
+  <span class="variable parameter r">assignment_variable</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>Z<span class="punctuation definition string end r">&quot;</span></span></span><span class="punctuation section parens end r">)</span></span>
+
+assignment_block <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_assignment</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+  <span class="variable parameter r">prob</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">.5</span><span class="punctuation separator parameters r">,</span> 
+  <span class="variable parameter r">blocks</span> <span class="keyword operator assignment r">=</span> W<span class="punctuation separator parameters r">,</span>
+  <span class="variable parameter r">assignment_variable</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>Z<span class="punctuation definition string end r">&quot;</span></span></span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<pre><code class="error">You appear to have used legacy declare_assignment() syntax. Consider:
+
+declare_assignment(Z = conduct_ra(N = N, prob = 0.5))
+
+Alternatively, you can set legacy = TRUE to restore the previous functionality.
+
+If you received this message in error, please ensure that you do not name variables 'blocks', 'clusters', 'm', 'm_unit', 'm_each', 'prob', 'prob_unit', 'prob_each', 'block_m', 'block_m_each', 'block_prob', 'block_prob_each', 'num_arms', 'conditions', or 'simple'.</code></pre>
+
+<p>Third, we declare two alternative estimators: linear regression models with or without control for $W$.</p>
+
+
+
+<pre><code class="language-r code"><span class="source r">estimator <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_estimator</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+  <span class="variable parameter r">formula</span> <span class="keyword operator assignment r">=</span> Y <span class="keyword other r">~</span> Z<span class="punctuation separator parameters r">,</span> 
+  <span class="variable parameter r">model</span> <span class="keyword operator assignment r">=</span> lm<span class="punctuation separator parameters r">,</span> 
+  <span class="variable parameter r">label</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>LM<span class="punctuation definition string end r">&quot;</span></span></span><span class="punctuation section parens end r">)</span></span>
+
+estimator_control <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_estimator</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+  <span class="variable parameter r">formula</span> <span class="keyword operator assignment r">=</span> Y <span class="keyword other r">~</span> Z <span class="keyword operator arithmetic r">+</span> W<span class="punctuation separator parameters r">,</span> 
+  <span class="variable parameter r">model</span> <span class="keyword operator assignment r">=</span> lm<span class="punctuation separator parameters r">,</span> 
+  <span class="variable parameter r">term</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>Z<span class="punctuation definition string end r">&quot;</span></span><span class="punctuation separator parameters r">,</span> 
+  <span class="variable parameter r">label</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>LM + control<span class="punctuation definition string end r">&quot;</span></span></span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<p>Finally, we combine all the steps to create two distinct designs: <code>design</code> and <code>design_block</code>. Since the two designs are identical except for one “step,” we use the <code>replace_step</code> function to avoid code duplication:</p>
+
+
+
+<pre><code class="language-r code"><span class="source r">design <span class="keyword operator assignment r">=</span> population <span class="keyword operator arithmetic r">+</span>
+         assignment <span class="keyword operator arithmetic r">+</span> 
+         potential_outcomes <span class="keyword operator arithmetic r">+</span>
+         estimand <span class="keyword operator arithmetic r">+</span>
+         estimator <span class="keyword operator arithmetic r">+</span>
+         estimator_control
+
+design_block <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">replace_step</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+  design<span class="punctuation separator parameters r">,</span> assignment<span class="punctuation separator parameters r">,</span> assignment_block</span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<pre><code class="error">object 'assignment_block' not found</code></pre>
+
+<p>At this stage, we could use the <code>diagnose_design</code> function to compare power, coverage and other diagnostics. A useful alternative is to run the simulations with <code>simulate_design</code>, and to plot the results with <code>ggplot2</code>:</p>
+
+
+
+<pre><code class="language-r code"><span class="source r">sims <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">simulate_design</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">design<span class="punctuation separator parameters r">,</span> design_block</span><span class="punctuation section parens end r">)</span></span> 
+
+<span class="meta function-call r"><span class="variable function r">ggplot</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">sims<span class="punctuation separator parameters r">,</span> <span class="meta function-call r"><span class="variable function r">aes</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">estimate</span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span> <span class="keyword operator arithmetic r">+</span>
+  <span class="meta function-call r"><span class="variable function r">geom_histogram</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span> <span class="keyword operator arithmetic r">+</span>
+  <span class="meta function-call r"><span class="variable function r">geom_vline</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">xintercept</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">0.31416</span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">color</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>red<span class="punctuation definition string end r">&quot;</span></span></span><span class="punctuation section parens end r">)</span></span> <span class="keyword operator arithmetic r">+</span>
+  <span class="meta function-call r"><span class="variable function r">facet_grid</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="keyword other r">~</span>design_label <span class="keyword operator arithmetic r">+</span> estimator_label</span><span class="punctuation section parens end r">)</span></span> <span class="keyword operator arithmetic r">+</span>
+  <span class="meta function-call r"><span class="variable function r">theme_minimal</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<pre><code class="error">object 'design_block' not found</code></pre>
+
+<p>The histograms show that simulations are more spread-out (i.e., less precise) in the left-most panel, which is the design with linear regression, no blocking, and no adjustement. In this context, it seems useful to block or adjust.</p>
+<h2 id="cluster-sampling-design">Cluster sampling design</h2>
+<p>This example is copied almost line-for-line from the <a href="https://declaredesign.org/r/designlibrary/">DeclareDesign library.</a> I think it is useful to describe it here as a contrast to the other examples.</p>
+<p>We want to estimate the mean of an outcome $Y$ in some large population (e.g., the population of Canada). For practical reasons, we cannot take a simple random sample. Instead, we draw a sample of 600 subjects in two steps:</p>
+<ol>
+<li>Sample 30 clusters from the larger populations (e.g., 30 districts).
+</li>
+<li>Sample 20 subjects within each cluster.
+</li>
+</ol>
+<p>One problem with this strategy is that observations on $Y$ might be correlated within clusters. To simulate this, we use <code>draw_normal_icc</code> to create a latent outcome variable with intra-cluster correlation, and <code>draw_ordered</code> to convert the latent into an ordinal variable. We also use the <code>add_level</code> function to create a nested data structure.</p>
+
+
+
+<pre><code class="language-r code"><span class="source r">population_total <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_population</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+  <span class="variable parameter r">block</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">add_level</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">N</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">1</span></span><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span>
+  <span class="variable parameter r">cluster</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">add_level</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">N</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">1000</span></span><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span>
+  <span class="variable parameter r">subject</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">add_level</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+    <span class="variable parameter r">N</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">50</span><span class="punctuation separator parameters r">,</span>
+    <span class="variable parameter r">latent</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">draw_normal_icc</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">mean</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">0</span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">N</span> <span class="keyword operator assignment r">=</span> N<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">clusters</span> <span class="keyword operator assignment r">=</span> cluster<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">ICC</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">0.5</span></span><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span>
+    <span class="variable parameter r">Y</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">draw_ordered</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">x</span> <span class="keyword operator assignment r">=</span> latent<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">breaks</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">qnorm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="meta function-call r"><span class="support function r">seq</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="constant numeric float decimal r">0</span><span class="punctuation separator parameters r">,</span> <span class="constant numeric float decimal r">1</span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">length.out</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">10</span></span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span>
+
+<span class="meta function-call r"><span class="variable function r">population_total</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span> <span class="keyword operator other r">%&gt;%</span> 
+  head</span></code></pre>
+
+<pre><code class="output">>   block cluster subject     latent Y
+> 1     1    0001   00001  0.5208240 7
+> 2     1    0001   00002 -0.6083444 3
+> 3     1    0001   00003  1.0096762 8
+> 4     1    0001   00004 -0.6930921 3
+> 5     1    0001   00005 -0.4665348 3
+> 6     1    0001   00006 -1.7920082 1</code></pre>
+
+
+<pre><code class="language-r code"><span class="source r">
+<span class="meta function-call r"><span class="variable function r">population_total</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span> <span class="keyword operator other r">%&gt;%</span>
+  nrow</span></code></pre>
+
+<pre><code class="output">> [1] 50000</code></pre>
+
+<p>Our total population has 50000 observations: 1000 clusters of 50 individuals.</p>
+<p>In this application, we want to treat the total population as <em>fixed</em>, and to simulate what happens when different clusters are sampled. To do this, we create a single data.frame to hold population-level information. Then, we tell the <code>declare_population</code> function to draw from that fixed population:</p>
+
+
+
+<pre><code class="language-r code"><span class="source r">population_fixed <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">population_total</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span>
+
+population <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_population</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+  <span class="variable parameter r">data</span> <span class="keyword operator assignment r">=</span> population_fixed</span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<p>We declare the two stages of our sampling strategy using the <code>declare_sampling</code> function. When we apply those two stages to a simulated data, we obtain a dataset with 600 observations (30 clusters and 20 subjects per cluster):</p>
+
+
+
+<pre><code class="language-r code"><span class="source r">sampling_stage1 <span class="keyword operator assignment r">&lt;-</span> <span class="meta function-call r"><span class="variable function r">declare_sampling</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+  <span class="variable parameter r">strata</span> <span class="keyword operator assignment r">=</span> block<span class="punctuation separator parameters r">,</span> 
+  <span class="variable parameter r">clusters</span> <span class="keyword operator assignment r">=</span> cluster<span class="punctuation separator parameters r">,</span> 
+  <span class="variable parameter r">n</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">30</span><span class="punctuation separator parameters r">,</span> 
+  <span class="variable parameter r">sampling_variable</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>Population<span class="punctuation definition string end r">&quot;</span></span></span><span class="punctuation section parens end r">)</span></span>
+
+sampling_stage2 <span class="keyword operator assignment r">&lt;-</span> <span class="meta function-call r"><span class="variable function r">declare_sampling</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+  <span class="variable parameter r">strata</span> <span class="keyword operator assignment r">=</span> cluster<span class="punctuation separator parameters r">,</span> 
+  <span class="variable parameter r">n</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">20</span><span class="punctuation separator parameters r">,</span>
+  <span class="variable parameter r">sampling_variable</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>Cluster<span class="punctuation definition string end r">&quot;</span></span></span><span class="punctuation section parens end r">)</span></span>
+
+<span class="meta function-call r"><span class="variable function r">population</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span> <span class="keyword operator other r">%&gt;%</span>
+  sampling_stage1 <span class="keyword operator other r">%&gt;%</span>
+  sampling_stage2 <span class="keyword operator other r">%&gt;%</span>
+  nrow</span></code></pre>
+
+<pre><code class="error">You appear to have used legacy declare_sampling() syntax. Consider:
+
+declare_sampling(Population = draw_rs(N = N, strata = block, clusters = cluster, n = 30), filter = Population == 1)
+
+Alternatively, you can set legacy = TRUE to restore the previous functionality.
+
+If you received this message in error, please ensure that you do not name variables 'strata', 'clusters', 'n', 'n_unit', 'prob', 'prob_unit', 'strata_n', 'strata_prob', or 'simple'.</code></pre>
+
+<p>We wish to estimate the mean of outcome $Y$:</p>
+
+
+
+<pre><code class="language-r code"><span class="source r">estimand <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_inquiry</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+  <span class="meta function-call r"><span class="support function r">mean</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">Y</span><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">label</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>Ybar<span class="punctuation definition string end r">&quot;</span></span></span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<p>Finally, we check the coverage of confidence intervals computed using classical or clustered standard errors.</p>
+
+
+
+<pre><code class="language-r code"><span class="source r">estimator_cluster <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_estimator</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+  <span class="variable parameter r">formula</span> <span class="keyword operator assignment r">=</span> Y <span class="keyword other r">~</span> <span class="constant numeric float decimal r">1</span><span class="punctuation separator parameters r">,</span> 
+  <span class="variable parameter r">model</span> <span class="keyword operator assignment r">=</span> lm_robust<span class="punctuation separator parameters r">,</span> 
+  <span class="variable parameter r">clusters</span> <span class="keyword operator assignment r">=</span> cluster<span class="punctuation separator parameters r">,</span>
+  <span class="variable parameter r">label</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>Clustered<span class="punctuation definition string end r">&quot;</span></span></span><span class="punctuation section parens end r">)</span></span>
+
+estimator_classical <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_estimator</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+  <span class="variable parameter r">formula</span> <span class="keyword operator assignment r">=</span> Y <span class="keyword other r">~</span> <span class="constant numeric float decimal r">1</span><span class="punctuation separator parameters r">,</span> 
+  <span class="variable parameter r">model</span> <span class="keyword operator assignment r">=</span> lm<span class="punctuation separator parameters r">,</span>
+  <span class="variable parameter r">label</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>Classical<span class="punctuation definition string end r">&quot;</span></span></span><span class="punctuation section parens end r">)</span></span>
+
+design <span class="keyword operator assignment r">=</span> 
+  population <span class="keyword operator arithmetic r">+</span> 
+  sampling_stage1 <span class="keyword operator arithmetic r">+</span> 
+  sampling_stage2 <span class="keyword operator arithmetic r">+</span> 
+  estimand <span class="keyword operator arithmetic r">+</span> 
+  estimator_classical <span class="keyword operator arithmetic r">+</span> 
+  estimator_cluster
+
+sim <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">simulate_design</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">design</span><span class="punctuation section parens end r">)</span></span>
+
+sim <span class="keyword operator other r">%&gt;%</span>
+  <span class="meta function-call r"><span class="variable function r">mutate</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">Covered</span> <span class="keyword operator assignment r">=</span> conf.low <span class="keyword operator comparison r">&lt;</span> <span class="constant numeric float decimal r">5</span> <span class="keyword operator logical r">&amp;</span> conf.high <span class="keyword operator comparison r">&gt;</span> <span class="constant numeric float decimal r">5</span></span><span class="punctuation section parens end r">)</span></span> <span class="keyword operator other r">%&gt;%</span>
+  <span class="meta function-call r"><span class="variable function r">arrange</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">estimator_label<span class="punctuation separator parameters r">,</span> conf.low</span><span class="punctuation section parens end r">)</span></span> <span class="keyword operator other r">%&gt;%</span>
+  <span class="meta function-call r"><span class="variable function r">mutate</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">sim_ID</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">factor</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">sim_ID<span class="punctuation separator parameters r">,</span> <span class="meta function-call r"><span class="support function r">unique</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">sim_ID</span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span> <span class="keyword operator other r">%&gt;%</span>
+  <span class="meta function-call r"><span class="variable function r">ggplot</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="meta function-call r"><span class="variable function r">aes</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">x</span> <span class="keyword operator assignment r">=</span> sim_ID<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">ymin</span> <span class="keyword operator assignment r">=</span> conf.low<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">ymax</span> <span class="keyword operator assignment r">=</span> conf.high<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">color</span> <span class="keyword operator assignment r">=</span> Covered</span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span> <span class="keyword operator arithmetic r">+</span>
+    <span class="meta function-call r"><span class="variable function r">geom_linerange</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span> <span class="keyword operator arithmetic r">+</span>
+    <span class="meta function-call r"><span class="variable function r">geom_hline</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">yintercept</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">5</span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">color</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>red<span class="punctuation definition string end r">&quot;</span></span></span><span class="punctuation section parens end r">)</span></span> <span class="keyword operator arithmetic r">+</span>
+    <span class="meta function-call r"><span class="variable function r">facet_wrap</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="keyword other r">~</span>estimator_label</span><span class="punctuation section parens end r">)</span></span> <span class="keyword operator arithmetic r">+</span>
+    <span class="meta function-call r"><span class="variable function r">theme_minimal</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span> <span class="keyword operator arithmetic r">+</span>
+    <span class="meta function-call r"><span class="variable function r">theme</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">axis.text.x</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">element_blank</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span>
+          <span class="variable parameter r">axis.ticks.x</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">element_blank</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span>
+          <span class="variable parameter r">panel.grid</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">element_blank</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span> <span class="keyword operator arithmetic r">+</span>
+    <span class="meta function-call r"><span class="variable function r">scale_colour_grey</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span> <span class="keyword operator arithmetic r">+</span>
+    <span class="meta function-call r"><span class="variable function r">xlab</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>500 Simulations<span class="punctuation definition string end r">&quot;</span></span></span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<pre><code class="error">object 'sampling_stage1' not found</code></pre>
+
+<h2 id="custom-estimands-and-estimators">Custom estimands and estimators</h2>
+<p>Above, we saw how to use built-in estimation and estimand functions from the <code>DeclareDesign</code> package. Now, we’ll see how to easily define custom estimands and estimators.</p>
+<p>This function has a nice shortcut syntax, but to properly understand what it does, I think it is useful to use the more flexible (and verbose) <code>handler</code> argument.</p>
+<p>The <code>handler</code> argument accepts a function that takes our simulated dataset as a <code>data.frame</code>, and returns a <code>data.frame</code> with two entries. Here, the “handler” takes <code>data</code> and calcualtes the average of the difference between potential outcomes. This is the average treatment effect that we ultimately want to estimate:</p>
+
+
+
+<pre><code class="language-r code"><span class="source r">estimand <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_inquiry</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+<span class="meta function r">  <span class="entity name function r">handler</span> <span class="keyword operator assignment r">=</span> </span><span class="meta function r"><span class="keyword control r">function</span><span class="punctuation section parens begin r">(</span></span><span class="meta function r"><span class="meta function parameters r"><span class="variable parameter r">data</span></span><span class="punctuation section parens end r">)</span></span> <span class="punctuation section braces begin r">{</span>
+    <span class="meta function-call r"><span class="support function r">data.frame</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">
+      <span class="variable parameter r">estimand_label</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>ATE<span class="punctuation definition string end r">&quot;</span></span><span class="punctuation separator parameters r">,</span>
+      <span class="variable parameter r">estimand</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">mean</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">data<span class="keyword other r">$</span>Y_Z_1 <span class="keyword operator arithmetic r">-</span> data<span class="keyword other r">$</span>Y_Z_0</span><span class="punctuation section parens end r">)</span></span>
+    </span><span class="punctuation section parens end r">)</span></span>
+  <span class="punctuation section braces end r">}</span><span class="punctuation separator parameters r">,</span>
+  <span class="variable parameter r">label</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>ATE<span class="punctuation definition string end r">&quot;</span></span></span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<p>The “handler” argument of the <code>declare_estimator</code> function accepts a simulated dataset, and returns a <code>data.frame</code> that conforms to the <a href="https://broom.tidymodels.org/">tidy <code>broom</code> package format.</a> This is nice, because it means that <code>DeclareDesign</code> can easily accomodate pretty much any estimation strategy.</p>
+
+
+
+<pre><code class="language-r code"><span class="source r">estimator <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">declare_estimator</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">
+  <span class="variable parameter r">handler</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">label_estimator</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="meta function r"><span class="keyword control r">function</span><span class="punctuation section parens begin r">(</span></span><span class="meta function r"><span class="meta function parameters r"><span class="variable parameter r">data</span></span><span class="punctuation section parens end r">)</span></span> <span class="punctuation section braces begin r">{</span>
+    mod <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">lm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">Y <span class="keyword other r">~</span> Z<span class="punctuation separator parameters r">,</span> data</span><span class="punctuation section parens end r">)</span></span>
+    out <span class="keyword operator assignment r">=</span> broom<span class="keyword other r">:</span><span class="keyword other r">:</span><span class="meta function-call r"><span class="variable function r">tidy</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">mod<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">conf.int</span> <span class="keyword operator assignment r">=</span> <span class="constant language r">TRUE</span></span><span class="punctuation section parens end r">)</span></span>
+    out<span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">out<span class="keyword other r">$</span>term <span class="keyword operator assignment r">=</span><span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>Z<span class="punctuation definition string end r">&quot;</span></span>,</span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span>
+  <span class="punctuation section braces end r">}</span></span><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span>
+  <span class="variable parameter r">label</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>LM<span class="punctuation definition string end r">&quot;</span></span></span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<p>These functions can be plugged in to any of the workflows described above and should work immediately. I hope these examples make clear that <code>DeclareDesign</code> can accept pretty much any estimator or quantity of interest.</p>
+
+  </div>
+  <div class="split-source" aria-live="polite">
+    <pre><code id="source-code">Loading source...</code></pre>
+  </div>
+</div>
+
+      </article>
+
+      
+
+
+    </main>
+
+  </div>
+
+  <footer class="site-footer">
+  <p>Built with <a href="https://vincentarelbundock.github.io/calepin">
+    
+    Calepin
+    
+  </a></p>
+</footer>
+</body>
+</html>

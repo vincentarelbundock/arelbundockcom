@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which <code>R</code> packages do scientists use? — Vincent Arel-Bundock</title>
+  
+  
+  
+  <link rel="stylesheet" href="/assets/page.css">
+  <link rel="stylesheet" href="/assets/calepin.css">
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '\\[', right: '\\]', display: true}
+    ],
+    ignoredClasses: ['nodollar']
+  });"></script>
+  
+</head>
+<body>
+  <a href="#main-content" class="visually-hidden focusable">Skip to main content</a>
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="navbar-inner">
+    <button class="navbar-btn navbar-toggle" id="sidebar-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+    </button>
+    
+<ul class="navbar-nav left" id="navbar-left-menu">
+  
+  
+    
+      
+  <li>
+    <a href="/index.html">
+      About
+    </a>
+  </li>
+      
+  <li>
+    <a href="/blog.html">
+      Blog
+    </a>
+  </li>
+      
+  <li>
+    <a href="/research.html">
+      Research
+    </a>
+  </li>
+      
+  <li>
+    <a href="/books.html">
+      Books
+    </a>
+  </li>
+      
+  <li>
+    <a href="/code.html">
+      Code
+    </a>
+  </li>
+      
+  <li>
+    <a href="/data.html">
+      Data
+    </a>
+  </li>
+      
+    
+  
+  
+  
+  
+</ul>
+
+    <ul class="navbar-nav right">
+  
+  
+  <li>
+    <a href="mailto:vincent.arel-bundock@umontreal.ca">
+      <span class="nav-icon" style="-webkit-mask-image: url(/assets/fontawesome/solid/envelope.svg); mask-image: url(/assets/fontawesome/solid/envelope.svg); width: 20px; height: 20px;"></span>
+      
+      
+    </a>
+  </li>
+  
+  
+  
+  <li>
+    <a href="https://bsky.app/profile/vincentab.bsky.social">
+      <span class="nav-icon" style="-webkit-mask-image: url(/assets/fontawesome/brands/bluesky.svg); mask-image: url(/assets/fontawesome/brands/bluesky.svg); width: 20px; height: 20px;"></span>
+      
+      
+    </a>
+  </li>
+  
+  
+  
+  <li>
+    <a href="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&hl">
+      <span class="nav-icon" style="-webkit-mask-image: url(/assets/fontawesome/brands/google-scholar.svg); mask-image: url(/assets/fontawesome/brands/google-scholar.svg); width: 20px; height: 20px;"></span>
+      
+      
+    </a>
+  </li>
+  
+  
+  
+  
+  
+  
+  
+  <li>
+  <button class="navbar-btn" data-search-toggle aria-label="Search (Ctrl+K)">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+  </button>
+</li>
+<div class="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="search-modal">
+    <div class="search-input-wrap">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input class="search-input" type="text" placeholder="Search..." aria-label="Search" aria-controls="search-results" aria-autocomplete="list" role="combobox" aria-expanded="false">
+      <span class="search-kbd">Esc</span>
+    </div>
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results">
+      <div class="search-hint">Start typing to search... <span class="search-kbd">Ctrl</span>+<span class="search-kbd">K</span></div>
+    </div>
+    <div class="visually-hidden" aria-live="polite" id="search-status"></div>
+  </div>
+</div>
+<script type="module">
+  const overlay = document.querySelector('.search-overlay');
+  const toggle = document.querySelector('[data-search-toggle]');
+  const input = overlay.querySelector('.search-input');
+  const resultsEl = overlay.querySelector('.search-results');
+  let selectedIdx = -1;
+
+  // Preload pagefind immediately
+  const pagefind = await import('/pagefind/pagefind.js');
+
+  function escHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  const statusEl = document.getElementById('search-status');
+
+  async function doSearch(query) {
+    if (!query.trim()) {
+      resultsEl.innerHTML = '<div class="search-hint">Start typing to search... <span class="search-kbd">Ctrl</span>+<span class="search-kbd">K</span></div>';
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+      statusEl.textContent = '';
+      selectedIdx = -1;
+      return;
+    }
+
+    const search = await pagefind.search(query);
+    const results = await Promise.all(search.results.slice(0, 15).map(r => r.data()));
+    selectedIdx = -1;
+    input.removeAttribute('aria-activedescendant');
+
+    if (results.length === 0) {
+      resultsEl.innerHTML = '<div class="search-hint">No results found.</div>';
+      input.setAttribute('aria-expanded', 'false');
+      statusEl.textContent = 'No results found.';
+      return;
+    }
+
+    input.setAttribute('aria-expanded', 'true');
+    statusEl.textContent = results.length + ' result' + (results.length === 1 ? '' : 's') + ' found.';
+    resultsEl.innerHTML = results.map((r, i) =>
+      '<a class="search-result" id="search-result-' + i + '" role="option" href="' + escHtml(r.url) + '">' +
+        '<div class="search-result-title">' + escHtml(r.meta.title || r.url) + '</div>' +
+        '<div class="search-result-text">' + (r.excerpt || '') + '</div>' +
+      '</a>'
+    ).join('');
+  }
+
+  function updateSelected() {
+    const items = resultsEl.querySelectorAll('.search-result');
+    items.forEach((el, i) => {
+      el.classList.toggle('selected', i === selectedIdx);
+      el.setAttribute('aria-selected', i === selectedIdx ? 'true' : 'false');
+    });
+    if (items[selectedIdx]) {
+      items[selectedIdx].scrollIntoView({ block: 'nearest' });
+      input.setAttribute('aria-activedescendant', 'search-result-' + selectedIdx);
+    }
+  }
+
+  function open() {
+    overlay.classList.add('active');
+    input.value = '';
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
+    resultsEl.innerHTML = '<div class="search-hint">Start typing to search... <span class="search-kbd">Ctrl</span>+<span class="search-kbd">K</span></div>';
+    statusEl.textContent = '';
+    selectedIdx = -1;
+    setTimeout(() => input.focus(), 50);
+  }
+  function close() {
+    overlay.classList.remove('active');
+    // Return focus to the toggle button
+    if (toggle) toggle.focus();
+  }
+
+  let debounce = null;
+  input.addEventListener('input', function() {
+    clearTimeout(debounce);
+    debounce = setTimeout(() => doSearch(input.value), 100);
+  });
+
+  input.addEventListener('keydown', function(e) {
+    const items = resultsEl.querySelectorAll('.search-result');
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      selectedIdx = Math.min(selectedIdx + 1, items.length - 1);
+      updateSelected();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      selectedIdx = Math.max(selectedIdx - 1, 0);
+      updateSelected();
+    } else if (e.key === 'Enter' && items[selectedIdx]) {
+      e.preventDefault();
+      items[selectedIdx].click();
+    }
+  });
+
+  if (toggle) toggle.addEventListener('click', open);
+  overlay.addEventListener('click', function(e) {
+    if (e.target === overlay) close();
+  });
+  document.addEventListener('keydown', function(e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); open(); }
+    if (e.key === 'Escape') close();
+  });
+</script>
+  
+  
+  
+  <li>
+  <button class="navbar-btn" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+    <span class="icon-sun" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+    <span class="icon-moon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+  </button>
+</li>
+<script src="/assets/theme.js"></script>
+  
+  
+</ul>
+  </div>
+</nav>
+
+  <div class="site-container no-sidebar">
+
+    <main id="main-content" class="content-main">
+      <article>
+        
+
+<nav class="breadcrumbs" aria-label="Breadcrumbs">
+  
+  
+    <a href="/">Home</a>
+    <span class="separator">/</span>
+  
+  
+  
+    <span>Posts</span>
+    <span class="separator">/</span>
+  
+  
+  
+    <a href="/posts/dataverse_r/">Dataverse R</a>
+    <span class="separator">/</span>
+  
+  
+  
+    <span aria-current="page">Which <code>R</code> packages do scientists use?</span>
+  
+  
+</nav>
+
+
+<header class="page-header">
+  <h1>Which <code>R</code> packages do scientists use?</h1>
+  <p class="subtitle">An analysis of 19,000 <code>R</code> scripts hosted by The Dataverse Project</p>
+  <p class="date">January 13, 2023</p>
+  
+</header>
+
+<div class="split-wrapper">
+  <div class="split-rendered">
+    <style>
+@media (prefers-color-scheme: light) {
+/*
+ * theme "GitHub" generated by syntect
+ */
+
+.code {
+ color: #333333;
+ background-color: #ffffff;
+}
+
+.comment {
+ color: #969896;
+}
+.keyword.operator, .support.constant {
+ color: #a71d5d;
+}
+.constant.language {
+ color: #0086b3;
+}
+.keyword, .storage {
+ color: #a71d5d;
+}
+.storage.type {
+ color: #a71d5d;
+}
+.support.type {
+ color: #0086b3;
+}
+.variable {
+ color: #0086b3;
+}
+.variable.language {
+ color: #df5000;
+}
+.variable.parameter.function {
+ color: #030303;
+}
+.entity.name.function, .entity {
+ color: #795da3;
+}
+.support.function {
+ color: #0086b3;
+}
+.entity.name.type, .entity.other.inherited-class {
+ color: #000000;
+}
+.support.class {
+ color: #0086b3;
+}
+.entity.name.exception {
+ color: #f93232;
+}
+.entity.name.section {
+}
+.constant.numeric, .constant {
+ color: #0086b3;
+}
+.constant.character, .string, .string .punctuation {
+ color: #183691;
+}
+.string.regexp, .string.regexp .constant.character, .string.regexp .punctuation {
+ color: #009926;
+}
+.constant.other.symbol {
+ color: #990073;
+}
+.string .source, .text .source {
+ color: #333333;
+}
+.variable.other.property {
+ color: #030303;
+}
+.entity.name {
+ color: #333333;
+}
+.invalid {
+ color: #0f0000;
+}
+.entity.name.tag {
+ color: #63a35c;
+}
+.punctuation.definition.tag {
+ color: #030303;
+}
+.meta.tag .string .punctuation {
+ color: #183691;
+}
+.constant.character.entity {
+ color: #000000;
+}
+.entity.other.attribute-name {
+ color: #795da3;
+}
+.meta.tag .string.quoted, .meta.tag .string.quoted .constant.character.entity {
+ color: #183691;
+}
+.meta.selector, .meta.selector .entity, .meta.selector .entity .punctuation, .entity.name.tag.css, .entity.other.attribute-name.class, .keyword.control.html.sass {
+ color: #63a35c;
+}
+.entity.other.attribute-name.class, .constant.other.unit {
+ color: #795da3;
+}
+.support.type.property-name, .support.constant.property-value {
+ color: #0086b3;
+}
+.keyword.other.special-method.ruby.gem {
+ color: #0086b3;
+}
+.variable.other.block.ruby {
+ color: #000000;
+}
+.support.function.prelude, .variable.other.generic-type.haskell {
+ color: #000000;
+}
+.constant.other.haskell, .support.constant.haskell {
+ color: #445588;
+}
+.meta.diff, .meta.diff.header {
+ color: #75715e;
+}
+.markup.deleted {
+ color: #770000;
+ background-color: #ffdddd;
+}
+.markup.inserted {
+ color: #003300;
+ background-color: #ddffdd;
+}
+.markup.changed {
+ color: #ececec;
+}
+
+pre:has(> code.code), pre:has(> code.output), pre:has(> code.warning), pre:has(> code.error), pre:has(> code.message) { background-color: #ffffff; color: #333333; }
+}
+@media (prefers-color-scheme: dark) {
+/*
+ * theme "Nord" generated by syntect
+ */
+
+.code {
+ color: #d8dee9;
+ background-color: #2e3440;
+}
+
+.comment, .punctuation.definition.comment {
+ color: #616e88;
+}
+.constant.numeric {
+ color: #b48ead;
+}
+.constant.language {
+ color: #81a1c1;
+}
+.constant.character.escape {
+ color: #ebcb8b;
+}
+.constant.other.placeholder {
+ color: #ebcb8b;
+}
+.constant.other {
+ color: #d8dee9;
+}
+.entity.name.class {
+ color: #8fbcbb;
+}
+.entity.name.struct {
+ color: #8fbcbb;
+}
+.entity.name.enum {
+ color: #8fbcbb;
+}
+.entity.name.union {
+ color: #8fbcbb;
+}
+.entity.name.trait {
+ color: #8fbcbb;
+}
+.entity.name.interface {
+ color: #8fbcbb;
+font-weight: bold;
+}
+.entity.name.type {
+ color: #81a1c1;
+}
+.entity.other.inherited-class {
+ color: #8fbcbb;
+}
+.entity.name.function {
+ color: #88c0d0;
+}
+.entity.name.function.constructor {
+ color: #88c0d0;
+}
+.entity.name.function.destructor {
+ color: #88c0d0;
+}
+.entity.name.namespace {
+ color: #8fbcbb;
+}
+.entity.name.constant {
+ color: #81a1c1;
+}
+.entity.name.label {
+ color: #5e81ac;
+}
+.entity.name.section {
+ color: #88c0d0;
+}
+.entity.name.tag {
+ color: #81a1c1;
+}
+.entity.other.attribute-name {
+ color: #8fbcbb;
+}
+.invalid.illegal {
+ color: #d8dee9;
+ background-color: #bf616a;
+}
+.invalid.deprecated {
+ color: #d8dee9;
+ background-color: #ebcb8b;
+}
+.keyword.control {
+ color: #81a1c1;
+}
+.keyword.control.conditional {
+ color: #81a1c1;
+}
+.keyword.control.import {
+ color: #81a1c1;
+}
+.punctuation.definition.keyword {
+ color: #81a1c1;
+}
+.keyword.other {
+ color: #81a1c1;
+}
+.keyword.operator, .keyword.operator.assignment, .keyword.operator.arithmetic, .keyword.operator.bitwise, .keyword.operator.logical, .keyword.operator.word {
+ color: #81a1c1;
+}
+.markup.heading {
+ color: #88c0d0;
+}
+.markup.list.unnumbered, .markup.list.numbered {
+ color: #d8dee9;
+}
+.markup.bold {
+font-weight: bold;
+}
+.markup.italic {
+font-style: italic;
+}
+.markup.inserted {
+ color: #a3be8c;
+}
+.markup.deleted {
+ color: #bf616a;
+}
+.markup.changed {
+ color: #ebcb8b;
+}
+.markup.quote {
+ color: #616e88;
+}
+.markup.raw.inline, .markup.raw.block {
+ color: #8fbcbb;
+}
+.markup.other {
+ background-color: #eceff4;
+}
+.punctuation.separator, .punctuation.terminator {
+ color: #eceff4;
+}
+.punctuation.separator.continuation, .punctuation.accessor {
+ color: #81a1c1;
+}
+.punctuation.definition.tag {
+ color: #81a1c1;
+}
+.storage.type, .storage.modifier {
+ color: #81a1c1;
+}
+.string.quoted.single, .string.quoted.double, .string.quoted.triple, .string.quoted.other, .string.unquoted {
+ color: #a3be8c;
+}
+.punctuation.definition.string.begin, .punctuation.definition.string.end {
+ color: #a3be8c;
+}
+.string.regexp {
+ color: #ebcb8b;
+}
+.support.constant {
+ color: #8fbcbb;
+}
+.support.function {
+ color: #88c0d0;
+}
+.support.module {
+ color: #8fbcbb;
+}
+.support.type {
+ color: #8fbcbb;
+}
+.support.class {
+ color: #8fbcbb;
+}
+.text.html.basic, .text.xml {
+ color: #eceff4;
+}
+.variable.other, .variable.other.readwrite {
+ color: #d8dee9;
+}
+.punctuation.definition.variable {
+ color: #81a1c1;
+}
+.variable.other.constant {
+ color: #81a1c1;
+}
+.variable.language {
+ color: #81a1c1;
+}
+.variable.parameter {
+ color: #d8dee9;
+}
+.variable.other.member {
+ color: #d8dee9;
+}
+.variable.function {
+ color: #88c0d0;
+}
+.constant.numeric.line-number.find-in-files {
+ color: #d8dee9;
+}
+.constant.numeric.line-number.match.find-in-files {
+ color: #88c0d0;
+}
+.entity.name.filename.find-in-files {
+ color: #8fbcbb;
+}
+.text.find-in-files {
+ color: #d8dee9;
+}
+.source.c .keyword.control.import.include.c, .source.c .meta.preprocessor.c .keyword.control.import.c, .source.c\2b \2b  .keyword.control.import.include.c\2b \2b , .source.c\2b \2b  .meta.preprocessor.c\2b \2b  .keyword.control.import.c\2b \2b  {
+ color: #5e81ac;
+}
+.source.c .keyword.operator.word.c, .source.c\2b \2b  .keyword.operator.word.c\2b \2b  {
+ color: #88c0d0;
+font-style: italic;
+}
+.source.css .support.type.property-name.css, .source.sass .support.type.property-name.sass, .source.css .support.type.vendor-prefix.css {
+ color: #d8dee9;
+}
+.source.css .constant.other.color.rgb-value.css, .source.sass .constant.other.rgb-value.sass {
+ color: #b48ead;
+}
+.source.css .support.constant.color.w3c-special-color-keyword.css, .source.css .support.constant.property-value.css, .source.sass .support.constant.property-value.sass {
+ color: #81a1c1;
+}
+.source.css .entity.other.pseudo-class.css {
+ color: #8fbcbb;
+}
+.source.css .keyword.control.at-rule.media.css, .source.css .punctuation.definition.keyword.css, .source.sass .keyword.control.at-rule.sass {
+ color: #d08770;
+}
+.source.css .support.constant.color.w3c-standard-color-name.css {
+ color: #81a1c1;
+font-style: italic;
+}
+.source.css .entity.other.attribute-name.id.css, .source.sass .entity.other.attribute-name.id.sass {
+font-weight: bold;
+}
+.source.diff .meta.diff.range.context {
+ color: #8fbcbb;
+}
+.source.diff .meta.diff.header.from-file {
+ color: #8fbcbb;
+}
+.source.diff .punctuation.definition.from-file {
+ color: #8fbcbb;
+}
+.source.diff .punctuation.definition.separator {
+ color: #81a1c1;
+}
+.source.go .support.function.builtin.go {
+font-style: italic;
+}
+.text.html.basic .constant.character.entity.html {
+ color: #ebcb8b;
+}
+.variable.annotation.java, .punctuation.definition.annotation.java {
+ color: #d08770;
+}
+.punctuation.accessor.dot.java {
+ color: #eceff4;
+}
+.support.other.package.java {
+ color: #8fbcbb;
+}
+.source.java .comment.block.documentation.javadoc .punctuation.definition.entity.html {
+ color: #81a1c1;
+}
+.source.java .entity.name.constant {
+ color: #d8dee9;
+}
+.source.java .keyword.other.documentation, .source.java .comment.block.documentation.javadoc .punctuation.definition.keyword.javadoc {
+ color: #8fbcbb;
+}
+.source.java .variable.parameter.type.java {
+ color: #8fbcbb;
+}
+.source.java .entity.other.inherited-class.java {
+ color: #8fbcbb;
+font-weight: bold;
+}
+.source.java .keyword.declaration.implements.java {
+ color: #81a1c1;
+}
+.source.json .meta.structure.dictionary.json .meta.structure.dictionary.key.json .string.quoted.double.json, .source.json.sublime .meta.structure.dictionary.json .meta.structure.dictionary.key.json .string.quoted.double.json {
+ color: #8fbcbb;
+}
+.source.json .meta.structure.dictionary.json .punctuation.definition.string.begin.json, .source.json .meta.structure.dictionary.json .punctuation.definition.string.end.json, .source.json.sublime .meta.structure.dictionary.json .punctuation.definition.string.begin.json, .source.json.sublime .meta.structure.dictionary.json .punctuation.definition.string.end.json {
+ color: #eceff4;
+}
+.text.html.markdown .punctuation.definition.raw.code-fence.begin.markdown, .text.html.markdown .punctuation.definition.raw.code-fence.end.markdown, .text.html.markdown .markup.raw.code-fence.markdown .constant.other.language-name.markdown {
+ color: #8fbcbb;
+}
+.text.html.markdown .punctuation.definition.list_item.markdown, .text.html.markdown .markup.list.numbered.bullet.markdown {
+ color: #81a1c1;
+}
+.text.html.markdown .markup.quote.markdown .punctuation.definition.blockquote.markdown {
+ color: #8fbcbb;
+}
+.text.html.markdown .meta.link.inline.description.markdown, .text.html.markdown .meta.image.inline.description.markdown, .text.html.markdown .meta.link.reference.description.markdown, .text.html.markdown .constant.other.reference.link.markdown, .text.html.markdown .entity.name.reference.link.markdown {
+ color: #88c0d0;
+}
+.text.html.markdown .punctuation.definition.link.begin.markdown, .text.html.markdown .punctuation.definition.link.end.markdown, .text.html.markdown .punctuation.definition.image.begin.markdown, .text.html.markdown .punctuation.definition.image.end.markdown, .text.html.markdown .punctuation.definition.constant.begin.markdown, .text.html.markdown .punctuation.definition.constant.end.markdown {
+ color: #81a1c1;
+}
+.text.html.markdown .punctuation.separator.table-cell.markdown, .text.html.markdown .punctuation.section.table-header.markdown {
+ color: #81a1c1;
+}
+.text.html.markdown .meta.table.header.markdown {
+ color: #88c0d0;
+}
+.text.html.markdown .punctuation.definition.thematic-break.markdown {
+ color: #81a1c1;
+font-weight: bold;
+}
+.embedding.php .text.html.basic .punctuation.section.embedded.begin.php, .embedding.php .text.html.basic .punctuation.section.embedded.end.php {
+ color: #5e81ac;
+}
+.embedding.php .text.html.basic .comment.block.documentation.phpdoc.php .keyword.other.phpdoc.php {
+ color: #8fbcbb;
+}
+.embedding.php .text.html.basic .support.other.namespace.php {
+ color: #8fbcbb;
+}
+.source.python .meta.annotation.python .meta.qualified-name.python .support.function.builtin.python, .source.python .punctuation.definition.annotation.python {
+ color: #d08770;
+}
+.support.function.builtin.python {
+font-style: italic;
+}
+.source.python .support.type.exception.python {
+ color: #8fbcbb;
+}
+.source.python .support.type.python {
+ color: #81a1c1;
+}
+.source.sass .variable.parameter.sass {
+ color: #d8dee9;
+font-weight: bold;
+}
+.source.ruby .support.function.builtin.ruby {
+font-style: italic;
+}
+.source.shell .support.function.builtin.shell {
+font-style: italic;
+}
+.text.xml .entity.name.tag.namespace {
+ color: #8fbcbb;
+}
+.text.xml .meta.tag.sgml.doctype.xml, .text.xml .meta.tag.preprocessor .entity.name.tag, .text.xml .meta.tag.preprocessor.xml .punctuation.definition.tag.begin.xml, .text.xml .meta.tag.preprocessor.xml .punctuation.definition.tag.end.xml, .text.xml .meta.tag.sgml.doctype.xml .punctuation.definition.tag.begin.xml, .text.xml .meta.tag.sgml.doctype.xml .punctuation.definition.tag.end.xml {
+ color: #5e81ac;
+}
+.text.xml .string.unquoted.cdata.xml .punctuation.definition.string.begin.xml, .text.xml .string.unquoted.cdata.xml .punctuation.definition.string.end.xml {
+ color: #d08770;
+font-style: italic;
+}
+.source.yaml .entity.name.tag {
+ color: #8fbcbb;
+}
+.sublimelinter.mark.warning {
+ color: #ebcb8b;
+}
+.sublimelinter.mark.error {
+ color: #bf616a;
+}
+.markup.ignored.git_gutter {
+ color: #616e88;
+}
+.markup.untracked.git_gutter {
+ color: #88c0d0;
+}
+.markup.inserted.git_gutter {
+ color: #a3be8c;
+}
+.markup.changed.git_gutter {
+ color: #ebcb8b;
+}
+.markup.deleted.git_gutter {
+ color: #bf616a;
+}
+.source.js .tag.decorator.js .entity.name.tag.js, .source.js .tag.decorator.js .punctuation.definition.tag.js {
+ color: #d08770;
+}
+.source.js .string.quoted.js, .source.js .string.quoted.jsx, .source.js .meta.class.js .meta.class.property.js .string.interpolated.js, .source.js .string.interpolated.js, .source.js .string.template.js {
+ color: #a3be8c;
+}
+.source.js .variable.other.constant.js {
+ color: #d8dee9;
+font-weight: bold;
+}
+.source.js .constant.other.object.key.js .string.unquoted.label.js, .source.js .variable.other.readwrite.js {
+ color: #d8dee9;
+}
+.source.js .meta.class.js .meta.class.property.js .variable.other.property.js {
+ color: #88c0d0;
+}
+.source.js .variable.other.property.static.js {
+font-style: italic;
+}
+.source.js .variable.other.class.js {
+ color: #8fbcbb;
+}
+.source.js .string.interpolated.js .keyword.other.substitution.begin.js, .source.js .string.interpolated.js .keyword.other.substitution.end.js, .source.js .punctuation.definition.template-expression.begin.js, .source.js .punctuation.definition.template-expression.end.js {
+ color: #5e81ac;
+}
+.source.js .keyword.operator.spread.js {
+ color: #81a1c1;
+}
+.source.js .meta.export.js .variable.other.readwrite.js {
+ color: #8fbcbb;
+}
+.source.ts .meta.class.ts .entity.other.inherited-class.ts {
+ color: #8fbcbb;
+font-weight: bold;
+}
+.source.ts .entity.name.type.class.ts, .source.ts .entity.name.type.enum.ts {
+ color: #8fbcbb;
+}
+.source.ts .entity.name.type.ts {
+ color: #8fbcbb;
+}
+.source.ts .support.type.primitive.ts {
+ color: #81a1c1;
+}
+.source.ts .meta.class.ts .meta.method.declaration.ts .meta.parameters.ts .meta.decorator.ts .variable.other.readwrite.ts, .source.ts .meta.class.ts .meta.method.declaration.ts .meta.parameters.ts .meta.decorator.ts .punctuation.decorator.ts {
+ color: #d08770;
+}
+.source.ts .punctuation.definition.template-expression.begin.ts, .source.ts .punctuation.definition.template-expression.end.ts {
+ color: #5e81ac;
+}
+.source.ts .string.template.ts {
+ color: #a3be8c;
+}
+.source.ts .support.function.math.ts {
+font-style: italic;
+}
+.source.ts .variable.other.constant.property.ts, .source.ts .variable.other.enummember.ts, .source.ts .variable.other.constant.ts {
+ color: #d8dee9;
+font-weight: bold;
+}
+.source.ts .comment.block.documentation.ts .storage.type.class.jsdoc {
+ color: #8fbcbb;
+}
+
+pre:has(> code.code), pre:has(> code.output), pre:has(> code.warning), pre:has(> code.error), pre:has(> code.message) { background-color: #2e3440; color: #d8dee9; }
+}
+[data-theme='light'] {
+/*
+ * theme "GitHub" generated by syntect
+ */
+
+.code {
+ color: #333333;
+ background-color: #ffffff;
+}
+
+.comment {
+ color: #969896;
+}
+.keyword.operator, .support.constant {
+ color: #a71d5d;
+}
+.constant.language {
+ color: #0086b3;
+}
+.keyword, .storage {
+ color: #a71d5d;
+}
+.storage.type {
+ color: #a71d5d;
+}
+.support.type {
+ color: #0086b3;
+}
+.variable {
+ color: #0086b3;
+}
+.variable.language {
+ color: #df5000;
+}
+.variable.parameter.function {
+ color: #030303;
+}
+.entity.name.function, .entity {
+ color: #795da3;
+}
+.support.function {
+ color: #0086b3;
+}
+.entity.name.type, .entity.other.inherited-class {
+ color: #000000;
+}
+.support.class {
+ color: #0086b3;
+}
+.entity.name.exception {
+ color: #f93232;
+}
+.entity.name.section {
+}
+.constant.numeric, .constant {
+ color: #0086b3;
+}
+.constant.character, .string, .string .punctuation {
+ color: #183691;
+}
+.string.regexp, .string.regexp .constant.character, .string.regexp .punctuation {
+ color: #009926;
+}
+.constant.other.symbol {
+ color: #990073;
+}
+.string .source, .text .source {
+ color: #333333;
+}
+.variable.other.property {
+ color: #030303;
+}
+.entity.name {
+ color: #333333;
+}
+.invalid {
+ color: #0f0000;
+}
+.entity.name.tag {
+ color: #63a35c;
+}
+.punctuation.definition.tag {
+ color: #030303;
+}
+.meta.tag .string .punctuation {
+ color: #183691;
+}
+.constant.character.entity {
+ color: #000000;
+}
+.entity.other.attribute-name {
+ color: #795da3;
+}
+.meta.tag .string.quoted, .meta.tag .string.quoted .constant.character.entity {
+ color: #183691;
+}
+.meta.selector, .meta.selector .entity, .meta.selector .entity .punctuation, .entity.name.tag.css, .entity.other.attribute-name.class, .keyword.control.html.sass {
+ color: #63a35c;
+}
+.entity.other.attribute-name.class, .constant.other.unit {
+ color: #795da3;
+}
+.support.type.property-name, .support.constant.property-value {
+ color: #0086b3;
+}
+.keyword.other.special-method.ruby.gem {
+ color: #0086b3;
+}
+.variable.other.block.ruby {
+ color: #000000;
+}
+.support.function.prelude, .variable.other.generic-type.haskell {
+ color: #000000;
+}
+.constant.other.haskell, .support.constant.haskell {
+ color: #445588;
+}
+.meta.diff, .meta.diff.header {
+ color: #75715e;
+}
+.markup.deleted {
+ color: #770000;
+ background-color: #ffdddd;
+}
+.markup.inserted {
+ color: #003300;
+ background-color: #ddffdd;
+}
+.markup.changed {
+ color: #ececec;
+}
+
+pre:has(> code.code), pre:has(> code.output), pre:has(> code.warning), pre:has(> code.error), pre:has(> code.message) { background-color: #ffffff; color: #333333; }
+}
+[data-theme='dark'] {
+/*
+ * theme "Nord" generated by syntect
+ */
+
+.code {
+ color: #d8dee9;
+ background-color: #2e3440;
+}
+
+.comment, .punctuation.definition.comment {
+ color: #616e88;
+}
+.constant.numeric {
+ color: #b48ead;
+}
+.constant.language {
+ color: #81a1c1;
+}
+.constant.character.escape {
+ color: #ebcb8b;
+}
+.constant.other.placeholder {
+ color: #ebcb8b;
+}
+.constant.other {
+ color: #d8dee9;
+}
+.entity.name.class {
+ color: #8fbcbb;
+}
+.entity.name.struct {
+ color: #8fbcbb;
+}
+.entity.name.enum {
+ color: #8fbcbb;
+}
+.entity.name.union {
+ color: #8fbcbb;
+}
+.entity.name.trait {
+ color: #8fbcbb;
+}
+.entity.name.interface {
+ color: #8fbcbb;
+font-weight: bold;
+}
+.entity.name.type {
+ color: #81a1c1;
+}
+.entity.other.inherited-class {
+ color: #8fbcbb;
+}
+.entity.name.function {
+ color: #88c0d0;
+}
+.entity.name.function.constructor {
+ color: #88c0d0;
+}
+.entity.name.function.destructor {
+ color: #88c0d0;
+}
+.entity.name.namespace {
+ color: #8fbcbb;
+}
+.entity.name.constant {
+ color: #81a1c1;
+}
+.entity.name.label {
+ color: #5e81ac;
+}
+.entity.name.section {
+ color: #88c0d0;
+}
+.entity.name.tag {
+ color: #81a1c1;
+}
+.entity.other.attribute-name {
+ color: #8fbcbb;
+}
+.invalid.illegal {
+ color: #d8dee9;
+ background-color: #bf616a;
+}
+.invalid.deprecated {
+ color: #d8dee9;
+ background-color: #ebcb8b;
+}
+.keyword.control {
+ color: #81a1c1;
+}
+.keyword.control.conditional {
+ color: #81a1c1;
+}
+.keyword.control.import {
+ color: #81a1c1;
+}
+.punctuation.definition.keyword {
+ color: #81a1c1;
+}
+.keyword.other {
+ color: #81a1c1;
+}
+.keyword.operator, .keyword.operator.assignment, .keyword.operator.arithmetic, .keyword.operator.bitwise, .keyword.operator.logical, .keyword.operator.word {
+ color: #81a1c1;
+}
+.markup.heading {
+ color: #88c0d0;
+}
+.markup.list.unnumbered, .markup.list.numbered {
+ color: #d8dee9;
+}
+.markup.bold {
+font-weight: bold;
+}
+.markup.italic {
+font-style: italic;
+}
+.markup.inserted {
+ color: #a3be8c;
+}
+.markup.deleted {
+ color: #bf616a;
+}
+.markup.changed {
+ color: #ebcb8b;
+}
+.markup.quote {
+ color: #616e88;
+}
+.markup.raw.inline, .markup.raw.block {
+ color: #8fbcbb;
+}
+.markup.other {
+ background-color: #eceff4;
+}
+.punctuation.separator, .punctuation.terminator {
+ color: #eceff4;
+}
+.punctuation.separator.continuation, .punctuation.accessor {
+ color: #81a1c1;
+}
+.punctuation.definition.tag {
+ color: #81a1c1;
+}
+.storage.type, .storage.modifier {
+ color: #81a1c1;
+}
+.string.quoted.single, .string.quoted.double, .string.quoted.triple, .string.quoted.other, .string.unquoted {
+ color: #a3be8c;
+}
+.punctuation.definition.string.begin, .punctuation.definition.string.end {
+ color: #a3be8c;
+}
+.string.regexp {
+ color: #ebcb8b;
+}
+.support.constant {
+ color: #8fbcbb;
+}
+.support.function {
+ color: #88c0d0;
+}
+.support.module {
+ color: #8fbcbb;
+}
+.support.type {
+ color: #8fbcbb;
+}
+.support.class {
+ color: #8fbcbb;
+}
+.text.html.basic, .text.xml {
+ color: #eceff4;
+}
+.variable.other, .variable.other.readwrite {
+ color: #d8dee9;
+}
+.punctuation.definition.variable {
+ color: #81a1c1;
+}
+.variable.other.constant {
+ color: #81a1c1;
+}
+.variable.language {
+ color: #81a1c1;
+}
+.variable.parameter {
+ color: #d8dee9;
+}
+.variable.other.member {
+ color: #d8dee9;
+}
+.variable.function {
+ color: #88c0d0;
+}
+.constant.numeric.line-number.find-in-files {
+ color: #d8dee9;
+}
+.constant.numeric.line-number.match.find-in-files {
+ color: #88c0d0;
+}
+.entity.name.filename.find-in-files {
+ color: #8fbcbb;
+}
+.text.find-in-files {
+ color: #d8dee9;
+}
+.source.c .keyword.control.import.include.c, .source.c .meta.preprocessor.c .keyword.control.import.c, .source.c\2b \2b  .keyword.control.import.include.c\2b \2b , .source.c\2b \2b  .meta.preprocessor.c\2b \2b  .keyword.control.import.c\2b \2b  {
+ color: #5e81ac;
+}
+.source.c .keyword.operator.word.c, .source.c\2b \2b  .keyword.operator.word.c\2b \2b  {
+ color: #88c0d0;
+font-style: italic;
+}
+.source.css .support.type.property-name.css, .source.sass .support.type.property-name.sass, .source.css .support.type.vendor-prefix.css {
+ color: #d8dee9;
+}
+.source.css .constant.other.color.rgb-value.css, .source.sass .constant.other.rgb-value.sass {
+ color: #b48ead;
+}
+.source.css .support.constant.color.w3c-special-color-keyword.css, .source.css .support.constant.property-value.css, .source.sass .support.constant.property-value.sass {
+ color: #81a1c1;
+}
+.source.css .entity.other.pseudo-class.css {
+ color: #8fbcbb;
+}
+.source.css .keyword.control.at-rule.media.css, .source.css .punctuation.definition.keyword.css, .source.sass .keyword.control.at-rule.sass {
+ color: #d08770;
+}
+.source.css .support.constant.color.w3c-standard-color-name.css {
+ color: #81a1c1;
+font-style: italic;
+}
+.source.css .entity.other.attribute-name.id.css, .source.sass .entity.other.attribute-name.id.sass {
+font-weight: bold;
+}
+.source.diff .meta.diff.range.context {
+ color: #8fbcbb;
+}
+.source.diff .meta.diff.header.from-file {
+ color: #8fbcbb;
+}
+.source.diff .punctuation.definition.from-file {
+ color: #8fbcbb;
+}
+.source.diff .punctuation.definition.separator {
+ color: #81a1c1;
+}
+.source.go .support.function.builtin.go {
+font-style: italic;
+}
+.text.html.basic .constant.character.entity.html {
+ color: #ebcb8b;
+}
+.variable.annotation.java, .punctuation.definition.annotation.java {
+ color: #d08770;
+}
+.punctuation.accessor.dot.java {
+ color: #eceff4;
+}
+.support.other.package.java {
+ color: #8fbcbb;
+}
+.source.java .comment.block.documentation.javadoc .punctuation.definition.entity.html {
+ color: #81a1c1;
+}
+.source.java .entity.name.constant {
+ color: #d8dee9;
+}
+.source.java .keyword.other.documentation, .source.java .comment.block.documentation.javadoc .punctuation.definition.keyword.javadoc {
+ color: #8fbcbb;
+}
+.source.java .variable.parameter.type.java {
+ color: #8fbcbb;
+}
+.source.java .entity.other.inherited-class.java {
+ color: #8fbcbb;
+font-weight: bold;
+}
+.source.java .keyword.declaration.implements.java {
+ color: #81a1c1;
+}
+.source.json .meta.structure.dictionary.json .meta.structure.dictionary.key.json .string.quoted.double.json, .source.json.sublime .meta.structure.dictionary.json .meta.structure.dictionary.key.json .string.quoted.double.json {
+ color: #8fbcbb;
+}
+.source.json .meta.structure.dictionary.json .punctuation.definition.string.begin.json, .source.json .meta.structure.dictionary.json .punctuation.definition.string.end.json, .source.json.sublime .meta.structure.dictionary.json .punctuation.definition.string.begin.json, .source.json.sublime .meta.structure.dictionary.json .punctuation.definition.string.end.json {
+ color: #eceff4;
+}
+.text.html.markdown .punctuation.definition.raw.code-fence.begin.markdown, .text.html.markdown .punctuation.definition.raw.code-fence.end.markdown, .text.html.markdown .markup.raw.code-fence.markdown .constant.other.language-name.markdown {
+ color: #8fbcbb;
+}
+.text.html.markdown .punctuation.definition.list_item.markdown, .text.html.markdown .markup.list.numbered.bullet.markdown {
+ color: #81a1c1;
+}
+.text.html.markdown .markup.quote.markdown .punctuation.definition.blockquote.markdown {
+ color: #8fbcbb;
+}
+.text.html.markdown .meta.link.inline.description.markdown, .text.html.markdown .meta.image.inline.description.markdown, .text.html.markdown .meta.link.reference.description.markdown, .text.html.markdown .constant.other.reference.link.markdown, .text.html.markdown .entity.name.reference.link.markdown {
+ color: #88c0d0;
+}
+.text.html.markdown .punctuation.definition.link.begin.markdown, .text.html.markdown .punctuation.definition.link.end.markdown, .text.html.markdown .punctuation.definition.image.begin.markdown, .text.html.markdown .punctuation.definition.image.end.markdown, .text.html.markdown .punctuation.definition.constant.begin.markdown, .text.html.markdown .punctuation.definition.constant.end.markdown {
+ color: #81a1c1;
+}
+.text.html.markdown .punctuation.separator.table-cell.markdown, .text.html.markdown .punctuation.section.table-header.markdown {
+ color: #81a1c1;
+}
+.text.html.markdown .meta.table.header.markdown {
+ color: #88c0d0;
+}
+.text.html.markdown .punctuation.definition.thematic-break.markdown {
+ color: #81a1c1;
+font-weight: bold;
+}
+.embedding.php .text.html.basic .punctuation.section.embedded.begin.php, .embedding.php .text.html.basic .punctuation.section.embedded.end.php {
+ color: #5e81ac;
+}
+.embedding.php .text.html.basic .comment.block.documentation.phpdoc.php .keyword.other.phpdoc.php {
+ color: #8fbcbb;
+}
+.embedding.php .text.html.basic .support.other.namespace.php {
+ color: #8fbcbb;
+}
+.source.python .meta.annotation.python .meta.qualified-name.python .support.function.builtin.python, .source.python .punctuation.definition.annotation.python {
+ color: #d08770;
+}
+.support.function.builtin.python {
+font-style: italic;
+}
+.source.python .support.type.exception.python {
+ color: #8fbcbb;
+}
+.source.python .support.type.python {
+ color: #81a1c1;
+}
+.source.sass .variable.parameter.sass {
+ color: #d8dee9;
+font-weight: bold;
+}
+.source.ruby .support.function.builtin.ruby {
+font-style: italic;
+}
+.source.shell .support.function.builtin.shell {
+font-style: italic;
+}
+.text.xml .entity.name.tag.namespace {
+ color: #8fbcbb;
+}
+.text.xml .meta.tag.sgml.doctype.xml, .text.xml .meta.tag.preprocessor .entity.name.tag, .text.xml .meta.tag.preprocessor.xml .punctuation.definition.tag.begin.xml, .text.xml .meta.tag.preprocessor.xml .punctuation.definition.tag.end.xml, .text.xml .meta.tag.sgml.doctype.xml .punctuation.definition.tag.begin.xml, .text.xml .meta.tag.sgml.doctype.xml .punctuation.definition.tag.end.xml {
+ color: #5e81ac;
+}
+.text.xml .string.unquoted.cdata.xml .punctuation.definition.string.begin.xml, .text.xml .string.unquoted.cdata.xml .punctuation.definition.string.end.xml {
+ color: #d08770;
+font-style: italic;
+}
+.source.yaml .entity.name.tag {
+ color: #8fbcbb;
+}
+.sublimelinter.mark.warning {
+ color: #ebcb8b;
+}
+.sublimelinter.mark.error {
+ color: #bf616a;
+}
+.markup.ignored.git_gutter {
+ color: #616e88;
+}
+.markup.untracked.git_gutter {
+ color: #88c0d0;
+}
+.markup.inserted.git_gutter {
+ color: #a3be8c;
+}
+.markup.changed.git_gutter {
+ color: #ebcb8b;
+}
+.markup.deleted.git_gutter {
+ color: #bf616a;
+}
+.source.js .tag.decorator.js .entity.name.tag.js, .source.js .tag.decorator.js .punctuation.definition.tag.js {
+ color: #d08770;
+}
+.source.js .string.quoted.js, .source.js .string.quoted.jsx, .source.js .meta.class.js .meta.class.property.js .string.interpolated.js, .source.js .string.interpolated.js, .source.js .string.template.js {
+ color: #a3be8c;
+}
+.source.js .variable.other.constant.js {
+ color: #d8dee9;
+font-weight: bold;
+}
+.source.js .constant.other.object.key.js .string.unquoted.label.js, .source.js .variable.other.readwrite.js {
+ color: #d8dee9;
+}
+.source.js .meta.class.js .meta.class.property.js .variable.other.property.js {
+ color: #88c0d0;
+}
+.source.js .variable.other.property.static.js {
+font-style: italic;
+}
+.source.js .variable.other.class.js {
+ color: #8fbcbb;
+}
+.source.js .string.interpolated.js .keyword.other.substitution.begin.js, .source.js .string.interpolated.js .keyword.other.substitution.end.js, .source.js .punctuation.definition.template-expression.begin.js, .source.js .punctuation.definition.template-expression.end.js {
+ color: #5e81ac;
+}
+.source.js .keyword.operator.spread.js {
+ color: #81a1c1;
+}
+.source.js .meta.export.js .variable.other.readwrite.js {
+ color: #8fbcbb;
+}
+.source.ts .meta.class.ts .entity.other.inherited-class.ts {
+ color: #8fbcbb;
+font-weight: bold;
+}
+.source.ts .entity.name.type.class.ts, .source.ts .entity.name.type.enum.ts {
+ color: #8fbcbb;
+}
+.source.ts .entity.name.type.ts {
+ color: #8fbcbb;
+}
+.source.ts .support.type.primitive.ts {
+ color: #81a1c1;
+}
+.source.ts .meta.class.ts .meta.method.declaration.ts .meta.parameters.ts .meta.decorator.ts .variable.other.readwrite.ts, .source.ts .meta.class.ts .meta.method.declaration.ts .meta.parameters.ts .meta.decorator.ts .punctuation.decorator.ts {
+ color: #d08770;
+}
+.source.ts .punctuation.definition.template-expression.begin.ts, .source.ts .punctuation.definition.template-expression.end.ts {
+ color: #5e81ac;
+}
+.source.ts .string.template.ts {
+ color: #a3be8c;
+}
+.source.ts .support.function.math.ts {
+font-style: italic;
+}
+.source.ts .variable.other.constant.property.ts, .source.ts .variable.other.enummember.ts, .source.ts .variable.other.constant.ts {
+ color: #d8dee9;
+font-weight: bold;
+}
+.source.ts .comment.block.documentation.ts .storage.type.class.jsdoc {
+ color: #8fbcbb;
+}
+
+pre:has(> code.code), pre:has(> code.output), pre:has(> code.warning), pre:has(> code.error), pre:has(> code.message) { background-color: #2e3440; color: #d8dee9; }
+}
+</style>
+
+<pre><code class="language-r code"><span class="source r">pkgs <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">c</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">
+    <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>renv<span class="punctuation definition string end r">&quot;</span></span><span class="punctuation separator parameters r">,</span>
+    <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>ggplot2<span class="punctuation definition string end r">&quot;</span></span><span class="punctuation separator parameters r">,</span>
+    <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>anytime<span class="punctuation definition string end r">&quot;</span></span><span class="punctuation separator parameters r">,</span>
+    <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>DT<span class="punctuation definition string end r">&quot;</span></span><span class="punctuation separator parameters r">,</span>
+    <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>here<span class="punctuation definition string end r">&quot;</span></span><span class="punctuation separator parameters r">,</span>
+    <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>parallel<span class="punctuation definition string end r">&quot;</span></span><span class="punctuation separator parameters r">,</span>
+    <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>patchwork<span class="punctuation definition string end r">&quot;</span></span><span class="punctuation separator parameters r">,</span>
+    <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>data.table<span class="punctuation definition string end r">&quot;</span></span>
+</span><span class="punctuation section parens end r">)</span></span>
+<span class="meta function-call r"><span class="support function r">sapply</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">pkgs<span class="punctuation separator parameters r">,</span> require<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">character.only</span> <span class="keyword operator assignment r">=</span> <span class="constant language r">TRUE</span></span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<pre><code class="output">>       renv    ggplot2    anytime         DT       here   parallel  patchwork 
+>       TRUE       TRUE       TRUE       TRUE       TRUE       TRUE       TRUE 
+> data.table 
+>       TRUE</code></pre>
+
+
+<pre><code class="language-r code"><span class="source r"><span class="meta function-call r"><span class="variable function r">theme_set</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="meta function-call r"><span class="variable function r">theme_minimal</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span>
+dat <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">readRDS</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>usage.rds<span class="punctuation definition string end r">&quot;</span></span></span><span class="punctuation section parens end r">)</span></span>
+n_projects <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">4539</span>
+n_scripts <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">19162</span>
+<span class="comment line number-sign r"><span class="punctuation definition comment r">#</span> n_projects = length(Sys.glob(&quot;~/Dropbox/research/dataverse/archive/*&quot;))
+</span><span class="comment line number-sign r"><span class="punctuation definition comment r">#</span> n_scripts = length(Sys.glob(&quot;~/Dropbox/research/dataverse/archive/**/*R&quot;))</span></span></code></pre>
+
+<pre><code class="warning">package ‘renv’ was built under R version 4.5.2
+package ‘ggplot2’ was built under R version 4.5.2
+package ‘data.table’ was built under R version 4.5.2</code></pre>
+
+<pre><code class="message">Loading required package: renv
+
+
+Attaching package: ‘renv’
+
+
+The following objects are masked from ‘package:stats’:
+
+    embed, update
+
+
+The following objects are masked from ‘package:utils’:
+
+    history, upgrade
+
+
+The following objects are masked from ‘package:base’:
+
+    autoload, load, remove, use
+
+
+Loading required package: ggplot2
+
+Loading required package: anytime
+
+Loading required package: DT
+
+Loading required package: here
+
+here() starts at /Users/vincent/repos/calepin
+
+Loading required package: parallel
+
+Loading required package: patchwork
+
+Loading required package: data.table</code></pre>
+
+<p>I downloaded <code>r n_scripts</code> <code>R</code> scripts from <code>r n_projects</code> projects hosted by the <a href="https://dataverse.org/">The Dataverse Project.</a> This notebook reports usage statistics for <code>R</code> packages in this large sample of real-life scientific applications.</p>
+<p>To download data from Dataverse, I adapted a script from Trisovic et al. (2022) and wrote original Python code. Then, I used the <a href="https://rstudio.github.io/renv/reference/dependencies.html"><code>renv::dependencies()</code> function</a> from the <code>renv</code> package for <code>R</code> (Ushey, 2022) to extract the names of <code>R</code> packages used in each script.<sup class="footnote-ref" id="fnref-1"><a href="#fn-1" data-footnote-ref>1</a></sup></p>
+<p>WARNING: This was a very quick job and I did very little quality control on the data. Please take all this with a grain of salt.</p>
+<blockquote>
+<p>Trisovic, A., Lau, M.K., Pasquier, T. et al. A large-scale study on research code quality and execution. Sci Data 9, 60 (2022). <a href="https://doi.org/10.1038/s41597-022-01143-6">https://doi.org/10.1038/s41597-022-01143-6</a></p>
+</blockquote>
+<blockquote>
+<p>Ushey K (2022). <em>renv: Project Environments</em>. R package version 0.16.0, <a href="https://rstudio.github.io/renv/">https://rstudio.github.io/renv/</a>.</p>
+</blockquote>
+<h2 id="number-of-projects-and-packages-over-time">Number of projects and packages over time</h2>
+
+
+
+<pre><code class="language-r code"><span class="source r">dat <span class="keyword operator assignment r">=</span> dat<span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">date <span class="keyword operator comparison r">&gt;</span> <span class="meta function-call r"><span class="variable function r">anytime</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>2013-12-31 UTC<span class="punctuation definition string end r">&quot;</span></span></span><span class="punctuation section parens end r">)</span></span></span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span>
+dat<span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">, month <span class="keyword operator other r">:=</span> <span class="meta function-call r"><span class="variable function r">anytime</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="meta function-call r"><span class="support function r">format</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">date<span class="punctuation separator parameters r">,</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>%Y-%m-15<span class="punctuation definition string end r">&quot;</span></span></span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span></span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span></span></code></pre>
+
+<pre><code class="output">>        dataset_id   Package                date
+>             <int>    <char>              <POSc>
+>     1:      46760       car 2015-07-29 11:32:37
+>     2:      46890      epiR 2016-03-11 17:54:53
+>     3:      46890       irr 2016-03-11 17:54:53
+>     4:      46890    austin 2016-03-11 17:54:53
+>     5:      46935  MCMCpack 2016-03-11 17:33:12
+>    ---                                         
+> 41818:    6789403   sjstats 2022-12-06 10:41:05
+> 41819:    6789403     srvyr 2022-12-06 10:41:05
+> 41820:    6789403 tidyverse 2022-12-06 10:41:05
+> 41821:    6789403   weights 2022-12-06 10:41:05
+> 41822:    6789403   writexl 2022-12-06 10:41:05
+>                                                                                                                                                                                                                                                                                       dataset_citation
+>                                                                                                                                                                                                                                                                                                 <char>
+>     1:    Simons, Joseph; Mallinson, Daniel J., 2015, ""Replication data for: Party Control and Perverse Effects in Majority-Minority Districting: Replication Challenges When Using DW-NOMINATE"", https://doi.org/10.7910/DVN/28763, Harvard Dataverse, V1, UNF:6:COakdf2t21U/4QgnYTB5cQ== [fileUNF]
+>     2: Dolezal, Martin; Ennser-Jedenastik, Laurenz; MÃ¼ller, Wolfgang C.; Winkler, Anna Katharina, 2016, ""Replication data for: Analyzing Manifestos in their Electoral Context: A New Approach Applied to Austria, 2002â\u0080\u00932008"", https://doi.org/10.7910/DVN/27864, Harvard Dataverse, V1
+>     3: Dolezal, Martin; Ennser-Jedenastik, Laurenz; MÃ¼ller, Wolfgang C.; Winkler, Anna Katharina, 2016, ""Replication data for: Analyzing Manifestos in their Electoral Context: A New Approach Applied to Austria, 2002â\u0080\u00932008"", https://doi.org/10.7910/DVN/27864, Harvard Dataverse, V1
+>     4: Dolezal, Martin; Ennser-Jedenastik, Laurenz; MÃ¼ller, Wolfgang C.; Winkler, Anna Katharina, 2016, ""Replication data for: Analyzing Manifestos in their Electoral Context: A New Approach Applied to Austria, 2002â\u0080\u00932008"", https://doi.org/10.7910/DVN/27864, Harvard Dataverse, V1
+>     5:                                           Schwarz, Daniel; Traber, Denise; Benoit, Kenneth, 2016, ""Replication data for: Estimating Intra-Party Preferences: Comparing Speeches to Votes"", https://doi.org/10.7910/DVN/27702, Harvard Dataverse, V1, UNF:6:lzjSYjrMMhScH7QDurVAAw== [fileUNF]
+>    ---                                                                                                                                                                                                                                                                                                
+> 41818:                     Stefkovics, Adam, 2022, ""Global warming vs. climate change frames. Revisiting framing effects based on new experimental evidence collected in 30 European countries"", https://doi.org/10.7910/DVN/OYWFB9, Harvard Dataverse, V1, UNF:6:q7NQHWV34EwjSer8wMmT+g== [fileUNF]
+> 41819:                     Stefkovics, Adam, 2022, ""Global warming vs. climate change frames. Revisiting framing effects based on new experimental evidence collected in 30 European countries"", https://doi.org/10.7910/DVN/OYWFB9, Harvard Dataverse, V1, UNF:6:q7NQHWV34EwjSer8wMmT+g== [fileUNF]
+> 41820:                     Stefkovics, Adam, 2022, ""Global warming vs. climate change frames. Revisiting framing effects based on new experimental evidence collected in 30 European countries"", https://doi.org/10.7910/DVN/OYWFB9, Harvard Dataverse, V1, UNF:6:q7NQHWV34EwjSer8wMmT+g== [fileUNF]
+> 41821:                     Stefkovics, Adam, 2022, ""Global warming vs. climate change frames. Revisiting framing effects based on new experimental evidence collected in 30 European countries"", https://doi.org/10.7910/DVN/OYWFB9, Harvard Dataverse, V1, UNF:6:q7NQHWV34EwjSer8wMmT+g== [fileUNF]
+> 41822:                     Stefkovics, Adam, 2022, ""Global warming vs. climate change frames. Revisiting framing effects based on new experimental evidence collected in 30 European countries"", https://doi.org/10.7910/DVN/OYWFB9, Harvard Dataverse, V1, UNF:6:q7NQHWV34EwjSer8wMmT+g== [fileUNF]
+>             month
+>            <POSc>
+>     1: 2015-07-15
+>     2: 2016-03-15
+>     3: 2016-03-15
+>     4: 2016-03-15
+>     5: 2016-03-15
+>    ---           
+> 41818: 2022-12-15
+> 41819: 2022-12-15
+> 41820: 2022-12-15
+> 41821: 2022-12-15
+> 41822: 2022-12-15</code></pre>
+
+
+<pre><code class="language-r code"><span class="source r">
+projects <span class="keyword operator assignment r">=</span> dat<span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">, <span class="meta function-call r"><span class="variable function r">.</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">N</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">length</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="meta function-call r"><span class="support function r">unique</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">dataset_id</span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span>, by <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>month<span class="punctuation definition string end r">&quot;</span></span></span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span>
+packages <span class="keyword operator assignment r">=</span> dat<span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">, .N, by <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>month<span class="punctuation definition string end r">&quot;</span></span></span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span>
+
+p1 <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">ggplot</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">projects<span class="punctuation separator parameters r">,</span> <span class="meta function-call r"><span class="variable function r">aes</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">month<span class="punctuation separator parameters r">,</span> N</span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span> <span class="keyword operator arithmetic r">+</span> 
+    <span class="meta function-call r"><span class="variable function r">geom_line</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span> <span class="keyword operator arithmetic r">+</span>
+    <span class="meta function-call r"><span class="variable function r">labs</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">x</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span><span class="punctuation definition string end r">&quot;</span></span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">y</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span><span class="punctuation definition string end r">&quot;</span></span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">title</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>Projects<span class="punctuation definition string end r">&quot;</span></span></span><span class="punctuation section parens end r">)</span></span>
+p2 <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">ggplot</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">packages<span class="punctuation separator parameters r">,</span> <span class="meta function-call r"><span class="variable function r">aes</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">month<span class="punctuation separator parameters r">,</span> N</span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span> <span class="keyword operator arithmetic r">+</span> 
+    <span class="meta function-call r"><span class="variable function r">geom_line</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span> <span class="keyword operator arithmetic r">+</span>
+    <span class="meta function-call r"><span class="variable function r">labs</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">x</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span><span class="punctuation definition string end r">&quot;</span></span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">y</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span><span class="punctuation definition string end r">&quot;</span></span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">title</span> <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>Packages<span class="punctuation definition string end r">&quot;</span></span></span><span class="punctuation section parens end r">)</span></span>
+p1 <span class="keyword operator arithmetic r">+</span> p2</span></code></pre>
+
+<pre><code class="warning">'tzone' attributes are inconsistent</code></pre>
+
+
+<figure id="chunk-2" style="text-align:center">
+<img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNDMyIiBoZWlnaHQ9IjI2NiIgdmlld0JveD0iMCAwIDQzMiAyNjYiPgo8ZGVmcz4KPGc+CjxnIGlkPSJnbHlwaC0wLTAiPgo8cGF0aCBkPSJNIDAuMjgxMjUgMCBMIDAuMjgxMjUgLTYuMzEyNSBMIDUuMjk2ODc1IC02LjMxMjUgTCA1LjI5Njg3NSAwIFogTSA0LjUgLTAuNzk2ODc1IEwgNC41IC01LjUxNTYyNSBMIDEuMDc4MTI1IC01LjUxNTYyNSBMIDEuMDc4MTI1IC0wLjc5Njg3NSBaIE0gNC41IC0wLjc5Njg3NSAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMC0xIj4KPHBhdGggZD0iTSAyLjM3NSAtNi4xNTYyNSBDIDMuMTc1NzgxIC02LjE1NjI1IDMuNzUzOTA2IC01LjgyODEyNSA0LjEwOTM3NSAtNS4xNzE4NzUgQyA0LjM3ODkwNiAtNC42NjAxNTYgNC41MTU2MjUgLTMuOTYwOTM4IDQuNTE1NjI1IC0zLjA3ODEyNSBDIDQuNTE1NjI1IC0yLjI0MjE4OCA0LjM5MDYyNSAtMS41NTQ2ODggNC4xNDA2MjUgLTEuMDE1NjI1IEMgMy43ODUxNTYgLTAuMjIyNjU2IDMuMTk1MzEyIDAuMTcxODc1IDIuMzc1IDAuMTcxODc1IEMgMS42MzI4MTIgMC4xNzE4NzUgMS4wODIwMzEgLTAuMTQ4NDM4IDAuNzE4NzUgLTAuNzk2ODc1IEMgMC40MjU3ODEgLTEuMzI4MTI1IDAuMjgxMjUgLTIuMDQ2ODc1IDAuMjgxMjUgLTIuOTUzMTI1IEMgMC4yODEyNSAtMy42NDg0MzggMC4zNjcxODggLTQuMjUgMC41NDY4NzUgLTQuNzUgQyAwLjg3ODkwNiAtNS42ODc1IDEuNDg4MjgxIC02LjE1NjI1IDIuMzc1IC02LjE1NjI1IFogTSAyLjM3NSAtMC41MzEyNSBDIDIuNzY5NTMxIC0wLjUzMTI1IDMuMDg1OTM4IC0wLjcwNzAzMSAzLjMyODEyNSAtMS4wNjI1IEMgMy41NjY0MDYgLTEuNDI1NzgxIDMuNjg3NSAtMi4wODU5MzggMy42ODc1IC0zLjA0Njg3NSBDIDMuNjg3NSAtMy43NTM5MDYgMy41OTc2NTYgLTQuMzMyMDMxIDMuNDIxODc1IC00Ljc4MTI1IEMgMy4yNTM5MDYgLTUuMjI2NTYyIDIuOTIxODc1IC01LjQ1MzEyNSAyLjQyMTg3NSAtNS40NTMxMjUgQyAxLjk3MjY1NiAtNS40NTMxMjUgMS42NDA2MjUgLTUuMjM4MjgxIDEuNDIxODc1IC00LjgxMjUgQyAxLjIxMDkzOCAtNC4zODI4MTIgMS4xMDkzNzUgLTMuNzUzOTA2IDEuMTA5Mzc1IC0yLjkyMTg3NSBDIDEuMTA5Mzc1IC0yLjI5Njg3NSAxLjE3NTc4MSAtMS43ODkwNjIgMS4zMTI1IC0xLjQwNjI1IEMgMS41MTk1MzEgLTAuODIwMzEyIDEuODc1IC0wLjUzMTI1IDIuMzc1IC0wLjUzMTI1IFogTSAyLjM3NSAtMC41MzEyNSAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMC0yIj4KPHBhdGggZD0iTSAwLjI4MTI1IDAgQyAwLjMwMDc4MSAtMC41MzEyNSAwLjQwNjI1IC0wLjk4ODI4MSAwLjU5Mzc1IC0xLjM3NSBDIDAuNzg5MDYyIC0xLjc2OTUzMSAxLjE2NDA2MiAtMi4xMjg5MDYgMS43MTg3NSAtMi40NTMxMjUgTCAyLjU0Njg3NSAtMi45MjE4NzUgQyAyLjkxMDE1NiAtMy4xNDA2MjUgMy4xNjQwNjIgLTMuMzI4MTI1IDMuMzEyNSAtMy40ODQzNzUgQyAzLjU1MDc4MSAtMy43MTA5MzggMy42NzE4NzUgLTMuOTg0Mzc1IDMuNjcxODc1IC00LjI5Njg3NSBDIDMuNjcxODc1IC00LjY0ODQzOCAzLjU2MjUgLTQuOTI5Njg4IDMuMzQzNzUgLTUuMTQwNjI1IEMgMy4xMzI4MTIgLTUuMzU5Mzc1IDIuODQ3NjU2IC01LjQ2ODc1IDIuNDg0Mzc1IC01LjQ2ODc1IEMgMS45NjA5MzggLTUuNDY4NzUgMS41OTc2NTYgLTUuMjY1NjI1IDEuMzkwNjI1IC00Ljg1OTM3NSBDIDEuMjg1MTU2IC00LjY0ODQzOCAxLjIyNjU2MiAtNC4zNTE1NjIgMS4yMTg3NSAtMy45Njg3NSBMIDAuNDIxODc1IC0zLjk2ODc1IEMgMC40Mjk2ODggLTQuNSAwLjUzMTI1IC00LjkzNzUgMC43MTg3NSAtNS4yODEyNSBDIDEuMDUwNzgxIC01Ljg3NSAxLjY0NDUzMSAtNi4xNzE4NzUgMi41IC02LjE3MTg3NSBDIDMuMTk1MzEyIC02LjE3MTg3NSAzLjcwNzAzMSAtNS45NzY1NjIgNC4wMzEyNSAtNS41OTM3NSBDIDQuMzYzMjgxIC01LjIxODc1IDQuNTMxMjUgLTQuNzk2ODc1IDQuNTMxMjUgLTQuMzI4MTI1IEMgNC41MzEyNSAtMy44MzU5MzggNC4zNTE1NjIgLTMuNDE0MDYyIDQgLTMuMDYyNSBDIDMuODAwNzgxIC0yLjg2MzI4MSAzLjQ0MTQwNiAtMi42MTcxODggMi45MjE4NzUgLTIuMzI4MTI1IEwgMi4zNDM3NSAtMiBDIDIuMDYyNSAtMS44NDM3NSAxLjgzNTkzOCAtMS42OTUzMTIgMS42NzE4NzUgLTEuNTYyNSBDIDEuMzkwNjI1IC0xLjMxMjUgMS4yMTA5MzggLTEuMDM1MTU2IDEuMTQwNjI1IC0wLjczNDM3NSBMIDQuNSAtMC43MzQzNzUgTCA0LjUgMCBaIE0gMC4yODEyNSAwICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0wLTMiPgo8cGF0aCBkPSJNIDEuMDkzNzUgLTEuNTYyNSBDIDEuMTMyODEyIC0xLjEyNSAxLjMzNTkzOCAtMC44MjAzMTIgMS43MDMxMjUgLTAuNjU2MjUgQyAxLjg3ODkwNiAtMC41NzAzMTIgMi4wOTM3NSAtMC41MzEyNSAyLjM0Mzc1IC0wLjUzMTI1IEMgMi44MDA3ODEgLTAuNTMxMjUgMy4xNDA2MjUgLTAuNjc1NzgxIDMuMzU5Mzc1IC0wLjk2ODc1IEMgMy41NzgxMjUgLTEuMjU3ODEyIDMuNjg3NSAtMS41ODIwMzEgMy42ODc1IC0xLjkzNzUgQyAzLjY4NzUgLTIuMzYzMjgxIDMuNTU0Njg4IC0yLjY5MTQwNiAzLjI5Njg3NSAtMi45MjE4NzUgQyAzLjAzNTE1NiAtMy4xNjAxNTYgMi43MTg3NSAtMy4yODEyNSAyLjM0Mzc1IC0zLjI4MTI1IEMgMi4wODIwMzEgLTMuMjgxMjUgMS44NTE1NjIgLTMuMjI2NTYyIDEuNjU2MjUgLTMuMTI1IEMgMS40Njg3NSAtMy4wMTk1MzEgMS4zMDQ2ODggLTIuODc4OTA2IDEuMTcxODc1IC0yLjcwMzEyNSBMIDAuNSAtMi43MzQzNzUgTCAwLjk2ODc1IC02LjA0Njg3NSBMIDQuMTcxODc1IC02LjA0Njg3NSBMIDQuMTcxODc1IC01LjI5Njg3NSBMIDEuNTYyNSAtNS4yOTY4NzUgTCAxLjI5Njg3NSAtMy41OTM3NSBDIDEuNDI5Njg4IC0zLjY5NTMxMiAxLjU2NjQwNiAtMy43NzM0MzggMS43MDMxMjUgLTMuODI4MTI1IEMgMS45Mjk2ODggLTMuOTI5Njg4IDIuMTk1MzEyIC0zLjk4NDM3NSAyLjUgLTMuOTg0Mzc1IEMgMy4wNjI1IC0zLjk4NDM3NSAzLjUzNTE1NiAtMy44MDA3ODEgMy45MjE4NzUgLTMuNDM3NSBDIDQuMzE2NDA2IC0zLjA3MDMxMiA0LjUxNTYyNSAtMi42MDkzNzUgNC41MTU2MjUgLTIuMDQ2ODc1IEMgNC41MTU2MjUgLTEuNDYwOTM4IDQuMzMyMDMxIC0wLjk0NTMxMiAzLjk2ODc1IC0wLjUgQyAzLjYxMzI4MSAtMC4wNjI1IDMuMDQ2ODc1IDAuMTU2MjUgMi4yNjU2MjUgMC4xNTYyNSBDIDEuNzUzOTA2IDAuMTU2MjUgMS4zMDQ2ODggMC4wMTE3MTg4IDAuOTIxODc1IC0wLjI2NTYyNSBDIDAuNTQ2ODc1IC0wLjU0Njg3NSAwLjMzMjAzMSAtMC45NzY1NjIgMC4yODEyNSAtMS41NjI1IFogTSAxLjA5Mzc1IC0xLjU2MjUgIi8+CjwvZz4KPGcgaWQ9ImdseXBoLTAtNCI+CjxwYXRoIGQ9Ik0gNC41OTM3NSAtNi4wNDY4NzUgTCA0LjU5Mzc1IC01LjM3NSBDIDQuMzk0NTMxIC01LjE3NTc4MSA0LjEyODkwNiAtNC44MzU5MzggMy43OTY4NzUgLTQuMzU5Mzc1IEMgMy40NzI2NTYgLTMuODkwNjI1IDMuMTg3NSAtMy4zNzg5MDYgMi45Mzc1IC0yLjgyODEyNSBDIDIuNjg3NSAtMi4yOTY4NzUgMi41IC0xLjgxMjUgMi4zNzUgLTEuMzc1IEMgMi4yODkwNjIgLTEuMDgyMDMxIDIuMTc5Njg4IC0wLjYyNSAyLjA0Njg3NSAwIEwgMS4yMDMxMjUgMCBDIDEuMzkwNjI1IC0xLjE3NTc4MSAxLjgxNjQwNiAtMi4zNDM3NSAyLjQ4NDM3NSAtMy41IEMgMi44Nzg5MDYgLTQuMTg3NSAzLjI4OTA2MiAtNC43NzM0MzggMy43MTg3NSAtNS4yNjU2MjUgTCAwLjMyODEyNSAtNS4yNjU2MjUgTCAwLjMyODEyNSAtNi4wNDY4NzUgWiBNIDQuNTkzNzUgLTYuMDQ2ODc1ICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0wLTUiPgo8cGF0aCBkPSJNIDAuODQzNzUgLTQuMzU5Mzc1IEwgMC44NDM3NSAtNC45NTMxMjUgQyAxLjM5NDUzMSAtNS4wMDM5MDYgMS43ODEyNSAtNS4wOTM3NSAyIC01LjIxODc1IEMgMi4yMjY1NjIgLTUuMzQzNzUgMi4zOTQ1MzEgLTUuNjQ0NTMxIDIuNSAtNi4xMjUgTCAzLjEwOTM3NSAtNi4xMjUgTCAzLjEwOTM3NSAwIEwgMi4yOTY4NzUgMCBMIDIuMjk2ODc1IC00LjM1OTM3NSBaIE0gMC44NDM3NSAtNC4zNTkzNzUgIi8+CjwvZz4KPGcgaWQ9ImdseXBoLTAtNiI+CjxwYXRoIGQ9Ik0gMi45MDYyNSAtMi4xNzE4NzUgTCAyLjkwNjI1IC00Ljk2ODc1IEwgMC45Mzc1IC0yLjE3MTg3NSBaIE0gMi45MjE4NzUgMCBMIDIuOTIxODc1IC0xLjUgTCAwLjIxODc1IC0xLjUgTCAwLjIxODc1IC0yLjI2NTYyNSBMIDMuMDQ2ODc1IC02LjE3MTg3NSBMIDMuNjg3NSAtNi4xNzE4NzUgTCAzLjY4NzUgLTIuMTcxODc1IEwgNC41OTM3NSAtMi4xNzE4NzUgTCA0LjU5Mzc1IC0xLjUgTCAzLjY4NzUgLTEuNSBMIDMuNjg3NSAwIFogTSAyLjkyMTg3NSAwICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0wLTciPgo8cGF0aCBkPSJNIDIuNTc4MTI1IC02LjE3MTg3NSBDIDMuMjY1NjI1IC02LjE3MTg3NSAzLjc0MjE4OCAtNS45OTIxODggNC4wMTU2MjUgLTUuNjQwNjI1IEMgNC4yODUxNTYgLTUuMjg1MTU2IDQuNDIxODc1IC00LjkyMTg3NSA0LjQyMTg3NSAtNC41NDY4NzUgTCAzLjY1NjI1IC00LjU0Njg3NSBDIDMuNjAxNTYyIC00Ljc4NTE1NiAzLjUzMTI1IC00Ljk3MjY1NiAzLjQzNzUgLTUuMTA5Mzc1IEMgMy4yNSAtNS4zNjcxODggMi45NjA5MzggLTUuNSAyLjU3ODEyNSAtNS41IEMgMi4xNDg0MzggLTUuNSAxLjgwNDY4OCAtNS4yOTY4NzUgMS41NDY4NzUgLTQuODkwNjI1IEMgMS4yOTY4NzUgLTQuNDkyMTg4IDEuMTU2MjUgLTMuOTI1NzgxIDEuMTI1IC0zLjE4NzUgQyAxLjMwMDc4MSAtMy40NDUzMTIgMS41MjM0MzggLTMuNjQwNjI1IDEuNzk2ODc1IC0zLjc2NTYyNSBDIDIuMDQ2ODc1IC0zLjg3ODkwNiAyLjMyMDMxMiAtMy45Mzc1IDIuNjI1IC0zLjkzNzUgQyAzLjEzMjgxMiAtMy45Mzc1IDMuNTgyMDMxIC0zLjc2OTUzMSAzLjk2ODc1IC0zLjQzNzUgQyA0LjM1MTU2MiAtMy4xMTMyODEgNC41NDY4NzUgLTIuNjI1IDQuNTQ2ODc1IC0xLjk2ODc1IEMgNC41NDY4NzUgLTEuNDE0MDYyIDQuMzYzMjgxIC0wLjkyMTg3NSA0IC0wLjQ4NDM3NSBDIDMuNjMyODEyIC0wLjA1NDY4NzUgMy4xMTcxODggMC4xNTYyNSAyLjQ1MzEyNSAwLjE1NjI1IEMgMS44NjcxODggMC4xNTYyNSAxLjM2NzE4OCAtMC4wNjI1IDAuOTUzMTI1IC0wLjUgQyAwLjUzNTE1NiAtMC45Mzc1IDAuMzI4MTI1IC0xLjY3MTg3NSAwLjMyODEyNSAtMi43MDMxMjUgQyAwLjMyODEyNSAtMy40NjA5MzggMC40MjE4NzUgLTQuMTA5Mzc1IDAuNjA5Mzc1IC00LjY0MDYyNSBDIDAuOTYwOTM4IC01LjY2MDE1NiAxLjYxNzE4OCAtNi4xNzE4NzUgMi41NzgxMjUgLTYuMTcxODc1IFogTSAyLjUxNTYyNSAtMC41MzEyNSBDIDIuOTIxODc1IC0wLjUzMTI1IDMuMjIyNjU2IC0wLjY2NDA2MiAzLjQyMTg3NSAtMC45Mzc1IEMgMy42Mjg5MDYgLTEuMjA3MDMxIDMuNzM0Mzc1IC0xLjUzMTI1IDMuNzM0Mzc1IC0xLjkwNjI1IEMgMy43MzQzNzUgLTIuMjE4NzUgMy42NDA2MjUgLTIuNTE1NjI1IDMuNDUzMTI1IC0yLjc5Njg3NSBDIDMuMjczNDM4IC0zLjA4NTkzOCAyLjk1MzEyNSAtMy4yMzQzNzUgMi40ODQzNzUgLTMuMjM0Mzc1IEMgMi4xNDg0MzggLTMuMjM0Mzc1IDEuODU5Mzc1IC0zLjEyNSAxLjYwOTM3NSAtMi45MDYyNSBDIDEuMzU5Mzc1IC0yLjY4NzUgMS4yMzQzNzUgLTIuMzUxNTYyIDEuMjM0Mzc1IC0xLjkwNjI1IEMgMS4yMzQzNzUgLTEuNTE5NTMxIDEuMzQzNzUgLTEuMTkxNDA2IDEuNTYyNSAtMC45MjE4NzUgQyAxLjc4OTA2MiAtMC42NjAxNTYgMi4xMDkzNzUgLTAuNTMxMjUgMi41MTU2MjUgLTAuNTMxMjUgWiBNIDIuNTE1NjI1IC0wLjUzMTI1ICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0wLTgiPgo8cGF0aCBkPSJNIDIuMzkwNjI1IC0zLjU3ODEyNSBDIDIuNzM0Mzc1IC0zLjU3ODEyNSAzIC0zLjY3MTg3NSAzLjE4NzUgLTMuODU5Mzc1IEMgMy4zODI4MTIgLTQuMDQ2ODc1IDMuNDg0Mzc1IC00LjI3MzQzOCAzLjQ4NDM3NSAtNC41NDY4NzUgQyAzLjQ4NDM3NSAtNC43NzM0MzggMy4zOTA2MjUgLTQuOTg0Mzc1IDMuMjAzMTI1IC01LjE3MTg3NSBDIDMuMDE1NjI1IC01LjM1OTM3NSAyLjczNDM3NSAtNS40NTMxMjUgMi4zNTkzNzUgLTUuNDUzMTI1IEMgMS45OTIxODggLTUuNDUzMTI1IDEuNzI2NTYyIC01LjM1OTM3NSAxLjU2MjUgLTUuMTcxODc1IEMgMS4zOTQ1MzEgLTQuOTg0Mzc1IDEuMzEyNSAtNC43NTc4MTIgMS4zMTI1IC00LjUgQyAxLjMxMjUgLTQuMjA3MDMxIDEuNDE0MDYyIC0zLjk3NjU2MiAxLjYyNSAtMy44MTI1IEMgMS44NDM3NSAtMy42NTYyNSAyLjA5NzY1NiAtMy41NzgxMjUgMi4zOTA2MjUgLTMuNTc4MTI1IFogTSAyLjQzNzUgLTAuNTMxMjUgQyAyLjgwMDc4MSAtMC41MzEyNSAzLjA5NzY1NiAtMC42MjUgMy4zMjgxMjUgLTAuODEyNSBDIDMuNTY2NDA2IC0xLjAwNzgxMiAzLjY4NzUgLTEuMzAwNzgxIDMuNjg3NSAtMS42ODc1IEMgMy42ODc1IC0yLjA4MjAzMSAzLjU2MjUgLTIuMzgyODEyIDMuMzEyNSAtMi41OTM3NSBDIDMuMDcwMzEyIC0yLjgwMDc4MSAyLjc2NTYyNSAtMi45MDYyNSAyLjM5MDYyNSAtMi45MDYyNSBDIDIuMDE1NjI1IC0yLjkwNjI1IDEuNzA3MDMxIC0yLjc5Njg3NSAxLjQ2ODc1IC0yLjU3ODEyNSBDIDEuMjM4MjgxIC0yLjM2NzE4OCAxLjEyNSAtMi4wNzgxMjUgMS4xMjUgLTEuNzAzMTI1IEMgMS4xMjUgLTEuMzkwNjI1IDEuMjI2NTYyIC0xLjExMzI4MSAxLjQzNzUgLTAuODc1IEMgMS42NTYyNSAtMC42NDQ1MzEgMS45ODgyODEgLTAuNTMxMjUgMi40Mzc1IC0wLjUzMTI1IFogTSAxLjM0Mzc1IC0zLjI4MTI1IEMgMS4xMjUgLTMuMzc1IDAuOTU3MDMxIC0zLjQ3NjU2MiAwLjg0Mzc1IC0zLjU5Mzc1IEMgMC42MTMyODEgLTMuODIwMzEyIDAuNSAtNC4xMjUgMC41IC00LjUgQyAwLjUgLTQuOTU3MDMxIDAuNjY0MDYyIC01LjM0NzY1NiAxIC01LjY3MTg3NSBDIDEuMzMyMDMxIC02LjAwMzkwNiAxLjgwMDc4MSAtNi4xNzE4NzUgMi40MDYyNSAtNi4xNzE4NzUgQyAzIC02LjE3MTg3NSAzLjQ2MDkzOCAtNi4wMTU2MjUgMy43OTY4NzUgLTUuNzAzMTI1IEMgNC4xMjg5MDYgLTUuMzkwNjI1IDQuMjk2ODc1IC01LjAyMzQzOCA0LjI5Njg3NSAtNC42MDkzNzUgQyA0LjI5Njg3NSAtNC4yMjI2NTYgNC4xOTUzMTIgLTMuOTE0MDYyIDQgLTMuNjg3NSBDIDMuODk0NTMxIC0zLjU1MDc4MSAzLjcyNjU2MiAtMy40MTQwNjIgMy41IC0zLjI4MTI1IEMgMy43NTc4MTIgLTMuMTY0MDYyIDMuOTYwOTM4IC0zLjAzMTI1IDQuMTA5Mzc1IC0yLjg3NSBDIDQuMzc4OTA2IC0yLjU5Mzc1IDQuNTE1NjI1IC0yLjIyMjY1NiA0LjUxNTYyNSAtMS43NjU2MjUgQyA0LjUxNTYyNSAtMS4yMjI2NTYgNC4zMzIwMzEgLTAuNzY1NjI1IDMuOTY4NzUgLTAuMzkwNjI1IEMgMy42MDE1NjIgLTAuMDE1NjI1IDMuMDg1OTM4IDAuMTcxODc1IDIuNDIxODc1IDAuMTcxODc1IEMgMS44MjgxMjUgMC4xNzE4NzUgMS4zMjAzMTIgMC4wMDc4MTI1IDAuOTA2MjUgLTAuMzEyNSBDIDAuNDg4MjgxIC0wLjYzMjgxMiAwLjI4MTI1IC0xLjEwOTM3NSAwLjI4MTI1IC0xLjczNDM3NSBDIDAuMjgxMjUgLTIuMDg1OTM4IDAuMzY3MTg4IC0yLjM5NDUzMSAwLjU0Njg3NSAtMi42NTYyNSBDIDAuNzIyNjU2IC0yLjkyNTc4MSAwLjk4ODI4MSAtMy4xMzI4MTIgMS4zNDM3NSAtMy4yODEyNSBaIE0gMS4zNDM3NSAtMy4yODEyNSAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMC05Ij4KPHBhdGggZD0iTSAyLjI4MTI1IDAuMTcxODc1IEMgMS41NTA3ODEgMC4xNzE4NzUgMS4wMTk1MzEgLTAuMDIzNDM3NSAwLjY4NzUgLTAuNDIxODc1IEMgMC4zNjMyODEgLTAuODI4MTI1IDAuMjAzMTI1IC0xLjMxNjQwNiAwLjIwMzEyNSAtMS44OTA2MjUgTCAxLjAxNTYyNSAtMS44OTA2MjUgQyAxLjA0Njg3NSAtMS40OTIxODggMS4xMTcxODggLTEuMjAzMTI1IDEuMjM0Mzc1IC0xLjAxNTYyNSBDIDEuNDQxNDA2IC0wLjY5MTQwNiAxLjgwNDY4OCAtMC41MzEyNSAyLjMyODEyNSAtMC41MzEyNSBDIDIuNzM0Mzc1IC0wLjUzMTI1IDMuMDU0Njg4IC0wLjY0MDYyNSAzLjI5Njg3NSAtMC44NTkzNzUgQyAzLjU0Njg3NSAtMS4wNzgxMjUgMy42NzE4NzUgLTEuMzU5Mzc1IDMuNjcxODc1IC0xLjcwMzEyNSBDIDMuNjcxODc1IC0yLjEyODkwNiAzLjUzOTA2MiAtMi40MjU3ODEgMy4yODEyNSAtMi41OTM3NSBDIDMuMDMxMjUgLTIuNzU3ODEyIDIuNjcxODc1IC0yLjg0Mzc1IDIuMjAzMTI1IC0yLjg0Mzc1IEMgMi4xNDg0MzggLTIuODQzNzUgMi4wOTc2NTYgLTIuODQzNzUgMi4wNDY4NzUgLTIuODQzNzUgQyAxLjk5MjE4OCAtMi44NDM3NSAxLjk0MTQwNiAtMi44NDM3NSAxLjg5MDYyNSAtMi44NDM3NSBMIDEuODkwNjI1IC0zLjUxNTYyNSBDIDEuOTcyNjU2IC0zLjUxNTYyNSAyLjAzOTA2MiAtMy41MDc4MTIgMi4wOTM3NSAtMy41IEMgMi4xNDQ1MzEgLTMuNSAyLjIwMzEyNSAtMy41IDIuMjY1NjI1IC0zLjUgQyAyLjU1NDY4OCAtMy41IDIuNzk2ODc1IC0zLjU0Njg3NSAyLjk4NDM3NSAtMy42NDA2MjUgQyAzLjMwNDY4OCAtMy43OTY4NzUgMy40Njg3NSAtNC4wODIwMzEgMy40Njg3NSAtNC41IEMgMy40Njg3NSAtNC44MDA3ODEgMy4zNTkzNzUgLTUuMDM1MTU2IDMuMTQwNjI1IC01LjIwMzEyNSBDIDIuOTIxODc1IC01LjM2NzE4OCAyLjY3MTg3NSAtNS40NTMxMjUgMi4zOTA2MjUgLTUuNDUzMTI1IEMgMS44NjcxODggLTUuNDUzMTI1IDEuNTA3ODEyIC01LjI4MTI1IDEuMzEyNSAtNC45Mzc1IEMgMS4yMDcwMzEgLTQuNzUgMS4xNDQ1MzEgLTQuNDc2NTYyIDEuMTI1IC00LjEyNSBMIDAuMzU5Mzc1IC00LjEyNSBDIDAuMzU5Mzc1IC00LjU4MjAzMSAwLjQ1MzEyNSAtNC45NzI2NTYgMC42NDA2MjUgLTUuMjk2ODc1IEMgMC45NTMxMjUgLTUuODY3MTg4IDEuNTAzOTA2IC02LjE1NjI1IDIuMjk2ODc1IC02LjE1NjI1IEMgMi45Mjk2ODggLTYuMTU2MjUgMy40MjE4NzUgLTYuMDE1NjI1IDMuNzY1NjI1IC01LjczNDM3NSBDIDQuMTA5Mzc1IC01LjQ2MDkzOCA0LjI4MTI1IC01LjA2MjUgNC4yODEyNSAtNC41MzEyNSBDIDQuMjgxMjUgLTQuMTQ0NTMxIDQuMTc1NzgxIC0zLjgzNTkzOCAzLjk2ODc1IC0zLjYwOTM3NSBDIDMuODQzNzUgLTMuNDYwOTM4IDMuNjc5Njg4IC0zLjM0NzY1NiAzLjQ4NDM3NSAtMy4yNjU2MjUgQyAzLjgwNDY4OCAtMy4xNzE4NzUgNC4wNTQ2ODggLTMgNC4yMzQzNzUgLTIuNzUgQyA0LjQyMTg3NSAtMi41IDQuNTE1NjI1IC0yLjE5MTQwNiA0LjUxNTYyNSAtMS44MjgxMjUgQyA0LjUxNTYyNSAtMS4yMzQzNzUgNC4zMTY0MDYgLTAuNzUgMy45MjE4NzUgLTAuMzc1IEMgMy41MzUxNTYgLTAuMDA3ODEyNSAyLjk4ODI4MSAwLjE3MTg3NSAyLjI4MTI1IDAuMTcxODc1IFogTSAyLjI4MTI1IDAuMTcxODc1ICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0wLTEwIj4KPHBhdGggZD0iTSAxLjE3MTg3NSAtMS40ODQzNzUgQyAxLjE5MTQwNiAtMS4wNTQ2ODggMS4zNTE1NjIgLTAuNzU3ODEyIDEuNjU2MjUgLTAuNTkzNzUgQyAxLjgyMDMxMiAtMC41MDc4MTIgMiAtMC40Njg3NSAyLjE4NzUgLTAuNDY4NzUgQyAyLjU2MjUgLTAuNDY4NzUgMi44Nzg5MDYgLTAuNjE3MTg4IDMuMTQwNjI1IC0wLjkyMTg3NSBDIDMuMzk4NDM4IC0xLjIzNDM3NSAzLjU4MjAzMSAtMS44NjMyODEgMy42ODc1IC0yLjgxMjUgQyAzLjUxOTUzMSAtMi41MzkwNjIgMy4zMDQ2ODggLTIuMzQ3NjU2IDMuMDQ2ODc1IC0yLjIzNDM3NSBDIDIuNzk2ODc1IC0yLjEyODkwNiAyLjUyMzQzOCAtMi4wNzgxMjUgMi4yMzQzNzUgLTIuMDc4MTI1IEMgMS42NDA2MjUgLTIuMDc4MTI1IDEuMTcxODc1IC0yLjI1NzgxMiAwLjgyODEyNSAtMi42MjUgQyAwLjQ4NDM3NSAtMi45ODgyODEgMC4zMTI1IC0zLjQ2MDkzOCAwLjMxMjUgLTQuMDQ2ODc1IEMgMC4zMTI1IC00LjYwOTM3NSAwLjQ3NjU2MiAtNS4wOTc2NTYgMC44MTI1IC01LjUxNTYyNSBDIDEuMTU2MjUgLTUuOTQxNDA2IDEuNjYwMTU2IC02LjE1NjI1IDIuMzI4MTI1IC02LjE1NjI1IEMgMy4yMjI2NTYgLTYuMTU2MjUgMy44NDM3NSAtNS43NTM5MDYgNC4xODc1IC00Ljk1MzEyNSBDIDQuMzc1IC00LjUwMzkwNiA0LjQ2ODc1IC0zLjk0NTMxMiA0LjQ2ODc1IC0zLjI4MTI1IEMgNC40Njg3NSAtMi41MzEyNSA0LjM1MTU2MiAtMS44NjMyODEgNC4xMjUgLTEuMjgxMjUgQyAzLjc1IC0wLjMxMjUgMy4xMTMyODEgMC4xNzE4NzUgMi4yMTg3NSAwLjE3MTg3NSBDIDEuNjI1IDAuMTcxODc1IDEuMTcxODc1IDAuMDExNzE4OCAwLjg1OTM3NSAtMC4yOTY4NzUgQyAwLjU0Njg3NSAtMC42MDkzNzUgMC4zOTA2MjUgLTEuMDAzOTA2IDAuMzkwNjI1IC0xLjQ4NDM3NSBaIE0gMi4zNDM3NSAtMi43NSBDIDIuNjQ0NTMxIC0yLjc1IDIuOTIxODc1IC0yLjg0NzY1NiAzLjE3MTg3NSAtMy4wNDY4NzUgQyAzLjQyOTY4OCAtMy4yNTM5MDYgMy41NjI1IC0zLjYwOTM3NSAzLjU2MjUgLTQuMTA5Mzc1IEMgMy41NjI1IC00LjU2NjQwNiAzLjQ0NTMxMiAtNC45MDYyNSAzLjIxODc1IC01LjEyNSBDIDIuOTg4MjgxIC01LjM0Mzc1IDIuNjk1MzEyIC01LjQ1MzEyNSAyLjM0Mzc1IC01LjQ1MzEyNSBDIDEuOTY4NzUgLTUuNDUzMTI1IDEuNjY0MDYyIC01LjMyMDMxMiAxLjQzNzUgLTUuMDYyNSBDIDEuMjE4NzUgLTQuODEyNSAxLjEwOTM3NSAtNC40NzY1NjIgMS4xMDkzNzUgLTQuMDYyNSBDIDEuMTA5Mzc1IC0zLjY1NjI1IDEuMjA3MDMxIC0zLjMzMjAzMSAxLjQwNjI1IC0zLjA5Mzc1IEMgMS42MDE1NjIgLTIuODYzMjgxIDEuOTE0MDYyIC0yLjc1IDIuMzQzNzUgLTIuNzUgWiBNIDIuMzQzNzUgLTIuNzUgIi8+CjwvZz4KPGcgaWQ9ImdseXBoLTEtMCI+CjxwYXRoIGQ9Ik0gMC40MjE4NzUgMCBMIDAuNDIxODc1IC05LjQ2ODc1IEwgNy45Mzc1IC05LjQ2ODc1IEwgNy45Mzc1IDAgWiBNIDYuNzUgLTEuMTg3NSBMIDYuNzUgLTguMjgxMjUgTCAxLjYwOTM3NSAtOC4yODEyNSBMIDEuNjA5Mzc1IC0xLjE4NzUgWiBNIDYuNzUgLTEuMTg3NSAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMS0xIj4KPHBhdGggZD0iTSAxLjEyNSAtOS40Njg3NSBMIDUuMzkwNjI1IC05LjQ2ODc1IEMgNi4yMzQzNzUgLTkuNDY4NzUgNi45MTAxNTYgLTkuMjI2NTYyIDcuNDIxODc1IC04Ljc1IEMgNy45NDE0MDYgLTguMjgxMjUgOC4yMDMxMjUgLTcuNjEzMjgxIDguMjAzMTI1IC02Ljc1IEMgOC4yMDMxMjUgLTYuMDA3ODEyIDcuOTcyNjU2IC01LjM2MzI4MSA3LjUxNTYyNSAtNC44MTI1IEMgNy4wNTQ2ODggLTQuMjY5NTMxIDYuMzQ3NjU2IC00IDUuMzkwNjI1IC00IEwgMi40MDYyNSAtNCBMIDIuNDA2MjUgMCBMIDEuMTI1IDAgWiBNIDYuOTA2MjUgLTYuNzUgQyA2LjkwNjI1IC03LjQ0NTMxMiA2LjY0NDUzMSAtNy45MjE4NzUgNi4xMjUgLTguMTcxODc1IEMgNS44NDM3NSAtOC4zMDQ2ODggNS40NTcwMzEgLTguMzc1IDQuOTY4NzUgLTguMzc1IEwgMi40MDYyNSAtOC4zNzUgTCAyLjQwNjI1IC01LjA5Mzc1IEwgNC45Njg3NSAtNS4wOTM3NSBDIDUuNTM5MDYyIC01LjA5Mzc1IDYuMDAzOTA2IC01LjIxMDkzOCA2LjM1OTM3NSAtNS40NTMxMjUgQyA2LjcyMjY1NiAtNS43MDMxMjUgNi45MDYyNSAtNi4xMzI4MTIgNi45MDYyNSAtNi43NSBaIE0gNi45MDYyNSAtNi43NSAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMS0yIj4KPHBhdGggZD0iTSAwLjg5MDYyNSAtNi45MDYyNSBMIDEuOTg0Mzc1IC02LjkwNjI1IEwgMS45ODQzNzUgLTUuNzE4NzUgQyAyLjA3ODEyNSAtNS45NDUzMTIgMi4yOTY4NzUgLTYuMjI2NTYyIDIuNjQwNjI1IC02LjU2MjUgQyAyLjk5MjE4OCAtNi44OTQ1MzEgMy40MDYyNSAtNy4wNjI1IDMuODc1IC03LjA2MjUgQyAzLjg5NDUzMSAtNy4wNjI1IDMuOTI5Njg4IC03LjA1NDY4OCAzLjk4NDM3NSAtNy4wNDY4NzUgQyA0LjAzNTE1NiAtNy4wNDY4NzUgNC4xMTcxODggLTcuMDM5MDYyIDQuMjM0Mzc1IC03LjAzMTI1IEwgNC4yMzQzNzUgLTUuNzk2ODc1IEMgNC4xNzE4NzUgLTUuODE2NDA2IDQuMTA5Mzc1IC01LjgyODEyNSA0LjA0Njg3NSAtNS44MjgxMjUgQyAzLjk5MjE4OCAtNS44MjgxMjUgMy45Mjk2ODggLTUuODI4MTI1IDMuODU5Mzc1IC01LjgyODEyNSBDIDMuMjczNDM4IC01LjgyODEyNSAyLjgyODEyNSAtNS42NDA2MjUgMi41MTU2MjUgLTUuMjY1NjI1IEMgMi4yMDMxMjUgLTQuODkwNjI1IDIuMDQ2ODc1IC00LjQ1NzAzMSAyLjA0Njg3NSAtMy45Njg3NSBMIDIuMDQ2ODc1IDAgTCAwLjg5MDYyNSAwIFogTSAwLjg5MDYyNSAtNi45MDYyNSAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMS0zIj4KPHBhdGggZD0iTSAzLjU5Mzc1IC0wLjc1IEMgNC4zNjMyODEgLTAuNzUgNC44OTA2MjUgLTEuMDM5MDYyIDUuMTcxODc1IC0xLjYyNSBDIDUuNDYwOTM4IC0yLjIwNzAzMSA1LjYwOTM3NSAtMi44NTE1NjIgNS42MDkzNzUgLTMuNTYyNSBDIDUuNjA5Mzc1IC00LjIwNzAzMSA1LjUwMzkwNiAtNC43MzQzNzUgNS4yOTY4NzUgLTUuMTQwNjI1IEMgNC45NjA5MzggLTUuNzczNDM4IDQuMzk4NDM4IC02LjA5Mzc1IDMuNjA5Mzc1IC02LjA5Mzc1IEMgMi44OTg0MzggLTYuMDkzNzUgMi4zODI4MTIgLTUuODIwMzEyIDIuMDYyNSAtNS4yODEyNSBDIDEuNzM4MjgxIC00LjczODI4MSAxLjU3ODEyNSAtNC4wODIwMzEgMS41NzgxMjUgLTMuMzEyNSBDIDEuNTc4MTI1IC0yLjU4MjAzMSAxLjczODI4MSAtMS45NzI2NTYgMi4wNjI1IC0xLjQ4NDM3NSBDIDIuMzgyODEyIC0wLjk5MjE4OCAyLjg5NDUzMSAtMC43NSAzLjU5Mzc1IC0wLjc1IFogTSAzLjY0MDYyNSAtNy4xMDkzNzUgQyA0LjUyMzQzOCAtNy4xMDkzNzUgNS4yNzM0MzggLTYuODEyNSA1Ljg5MDYyNSAtNi4yMTg3NSBDIDYuNTAzOTA2IC01LjYyNSA2LjgxMjUgLTQuNzUgNi44MTI1IC0zLjU5Mzc1IEMgNi44MTI1IC0yLjQ3NjU2MiA2LjUzOTA2MiAtMS41NTQ2ODggNiAtMC44MjgxMjUgQyA1LjQ1NzAzMSAtMC4xMDkzNzUgNC42MTcxODggMC4yNSAzLjQ4NDM3NSAwLjI1IEMgMi41MzUxNTYgMC4yNSAxLjc4MTI1IC0wLjA2NjQwNjIgMS4yMTg3NSAtMC43MDMxMjUgQyAwLjY1NjI1IC0xLjM0NzY1NiAwLjM3NSAtMi4yMTA5MzggMC4zNzUgLTMuMjk2ODc1IEMgMC4zNzUgLTQuNDYwOTM4IDAuNjY0MDYyIC01LjM5MDYyNSAxLjI1IC02LjA3ODEyNSBDIDEuODQzNzUgLTYuNzY1NjI1IDIuNjQwNjI1IC03LjEwOTM3NSAzLjY0MDYyNSAtNy4xMDkzNzUgWiBNIDMuNTkzNzUgLTcuMDc4MTI1IFogTSAzLjU5Mzc1IC03LjA3ODEyNSAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMS00Ij4KPHBhdGggZD0iTSAyLjAxNTYyNSAtOC4xMjUgTCAwLjg0Mzc1IC04LjEyNSBMIDAuODQzNzUgLTkuNDY4NzUgTCAyLjAxNTYyNSAtOS40Njg3NSBaIE0gLTAuMjUgMS43NSBDIDAuMjY5NTMxIDEuNzI2NTYyIDAuNTgyMDMxIDEuNjc5Njg4IDAuNjg3NSAxLjYwOTM3NSBDIDAuNzg5MDYyIDEuNTM1MTU2IDAuODQzNzUgMS4zMDA3ODEgMC44NDM3NSAwLjkwNjI1IEwgMC44NDM3NSAtNi44NzUgTCAyLjAxNTYyNSAtNi44NzUgTCAyLjAxNTYyNSAxLjAzMTI1IEMgMi4wMTU2MjUgMS41MzEyNSAxLjkyOTY4OCAxLjkwNjI1IDEuNzY1NjI1IDIuMTU2MjUgQyAxLjQ5MjE4OCAyLjU3MDMxMiAwLjk3NjU2MiAyLjc4MTI1IDAuMjE4NzUgMi43ODEyNSBDIDAuMTY0MDYyIDIuNzgxMjUgMC4xMDkzNzUgMi43NzM0MzggMC4wNDY4NzUgMi43NjU2MjUgQyAtMC4wMTE3MTg4IDIuNzY1NjI1IC0wLjExMzI4MSAyLjc1NzgxMiAtMC4yNSAyLjc1IFogTSAtMC4yNSAxLjc1ICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0xLTUiPgo8cGF0aCBkPSJNIDMuNzE4NzUgLTcuMDYyNSBDIDQuMjE4NzUgLTcuMDYyNSA0LjY5NTMxMiAtNi45NDUzMTIgNS4xNTYyNSAtNi43MTg3NSBDIDUuNjEzMjgxIC02LjQ4ODI4MSA1Ljk2MDkzOCAtNi4xOTE0MDYgNi4yMDMxMjUgLTUuODI4MTI1IEMgNi40Mjk2ODggLTUuNDcyNjU2IDYuNTg1OTM4IC01LjA2NjQwNiA2LjY3MTg3NSAtNC42MDkzNzUgQyA2LjczNDM3NSAtNC4yODUxNTYgNi43NjU2MjUgLTMuNzczNDM4IDYuNzY1NjI1IC0zLjA3ODEyNSBMIDEuNzAzMTI1IC0zLjA3ODEyNSBDIDEuNzIyNjU2IC0yLjM3ODkwNiAxLjg5MDYyNSAtMS44MTY0MDYgMi4yMDMxMjUgLTEuMzkwNjI1IEMgMi41MTU2MjUgLTAuOTcyNjU2IDIuOTkyMTg4IC0wLjc2NTYyNSAzLjY0MDYyNSAtMC43NjU2MjUgQyA0LjI0MjE4OCAtMC43NjU2MjUgNC43MjY1NjIgLTAuOTYwOTM4IDUuMDkzNzUgLTEuMzU5Mzc1IEMgNS4zMDA3ODEgLTEuNTg1OTM4IDUuNDQ1MzEyIC0xLjg1OTM3NSA1LjUzMTI1IC0yLjE3MTg3NSBMIDYuNjcxODc1IC0yLjE3MTg3NSBDIDYuNjQwNjI1IC0xLjkxMDE1NiA2LjUzOTA2MiAtMS42MjUgNi4zNzUgLTEuMzEyNSBDIDYuMjA3MDMxIC0xIDYuMDE1NjI1IC0wLjc0MjE4OCA1Ljc5Njg3NSAtMC41NDY4NzUgQyA1LjQ1MzEyNSAtMC4yMDMxMjUgNS4wMTk1MzEgMC4wMjM0Mzc1IDQuNSAwLjE0MDYyNSBDIDQuMjE4NzUgMC4yMTA5MzggMy44OTg0MzggMC4yNSAzLjU0Njg3NSAwLjI1IEMgMi42Nzk2ODggMC4yNSAxLjk1MzEyNSAtMC4wNjI1IDEuMzU5Mzc1IC0wLjY4NzUgQyAwLjc2NTYyNSAtMS4zMTI1IDAuNDY4NzUgLTIuMTg3NSAwLjQ2ODc1IC0zLjMxMjUgQyAwLjQ2ODc1IC00LjQyNTc4MSAwLjc2NTYyNSAtNS4zMjgxMjUgMS4zNTkzNzUgLTYuMDE1NjI1IEMgMS45NjA5MzggLTYuNzEwOTM4IDIuNzUgLTcuMDYyNSAzLjcxODc1IC03LjA2MjUgWiBNIDUuNTc4MTI1IC00IEMgNS41MjM0MzggLTQuNSA1LjQxNDA2MiAtNC44OTg0MzggNS4yNSAtNS4yMDMxMjUgQyA0LjkyNTc4MSAtNS43NjU2MjUgNC4zOTQ1MzEgLTYuMDQ2ODc1IDMuNjU2MjUgLTYuMDQ2ODc1IEMgMy4xMjUgLTYuMDQ2ODc1IDIuNjc1NzgxIC01Ljg1MTU2MiAyLjMxMjUgLTUuNDY4NzUgQyAxLjk0NTMxMiAtNS4wODIwMzEgMS43NTM5MDYgLTQuNTkzNzUgMS43MzQzNzUgLTQgWiBNIDMuNjA5Mzc1IC03LjA3ODEyNSBaIE0gMy42MDkzNzUgLTcuMDc4MTI1ICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0xLTYiPgo8cGF0aCBkPSJNIDMuNTE1NjI1IC03LjEwOTM3NSBDIDQuMjk2ODc1IC03LjEwOTM3NSA0LjkyNTc4MSAtNi45MTQwNjIgNS40MDYyNSAtNi41MzEyNSBDIDUuODk0NTMxIC02LjE1NjI1IDYuMTkxNDA2IC01LjUwMzkwNiA2LjI5Njg3NSAtNC41NzgxMjUgTCA1LjE1NjI1IC00LjU3ODEyNSBDIDUuMDkzNzUgLTUuMDAzOTA2IDQuOTM3NSAtNS4zNTkzNzUgNC42ODc1IC01LjY0MDYyNSBDIDQuNDQ1MzEyIC01LjkyMTg3NSA0LjA1NDY4OCAtNi4wNjI1IDMuNTE1NjI1IC02LjA2MjUgQyAyLjc3MzQzOCAtNi4wNjI1IDIuMjQyMTg4IC01LjcwMzEyNSAxLjkyMTg3NSAtNC45ODQzNzUgQyAxLjcyMjY1NiAtNC41MTU2MjUgMS42MjUgLTMuOTM3NSAxLjYyNSAtMy4yNSBDIDEuNjI1IC0yLjU2MjUgMS43Njk1MzEgLTEuOTc2NTYyIDIuMDYyNSAtMS41IEMgMi4zNTE1NjIgLTEuMDMxMjUgMi44MTI1IC0wLjc5Njg3NSAzLjQzNzUgLTAuNzk2ODc1IEMgMy45MTQwNjIgLTAuNzk2ODc1IDQuMjk2ODc1IC0wLjk0MTQwNiA0LjU3ODEyNSAtMS4yMzQzNzUgQyA0Ljg1OTM3NSAtMS41MjM0MzggNS4wNTA3ODEgLTEuOTI1NzgxIDUuMTU2MjUgLTIuNDM3NSBMIDYuMjk2ODc1IC0yLjQzNzUgQyA2LjE2MDE1NiAtMS41MTk1MzEgNS44MzIwMzEgLTAuODQ3NjU2IDUuMzEyNSAtMC40MjE4NzUgQyA0LjgwMDc4MSAtMC4wMDM5MDYyNSA0LjE0NDUzMSAwLjIwMzEyNSAzLjM0Mzc1IDAuMjAzMTI1IEMgMi40Mzc1IDAuMjAzMTI1IDEuNzEwOTM4IC0wLjEyNSAxLjE3MTg3NSAtMC43ODEyNSBDIDAuNjQwNjI1IC0xLjQ0NTMxMiAwLjM3NSAtMi4yNzM0MzggMC4zNzUgLTMuMjY1NjI1IEMgMC4zNzUgLTQuNDcyNjU2IDAuNjY0MDYyIC01LjQxNDA2MiAxLjI1IC02LjA5Mzc1IEMgMS44NDM3NSAtNi43Njk1MzEgMi41OTc2NTYgLTcuMTA5Mzc1IDMuNTE1NjI1IC03LjEwOTM3NSBaIE0gMy4zMjgxMjUgLTcuMDc4MTI1IFogTSAzLjMyODEyNSAtNy4wNzgxMjUgIi8+CjwvZz4KPGcgaWQ9ImdseXBoLTEtNyI+CjxwYXRoIGQ9Ik0gMS4wNzgxMjUgLTguODI4MTI1IEwgMi4yNSAtOC44MjgxMjUgTCAyLjI1IC02LjkwNjI1IEwgMy4zNTkzNzUgLTYuOTA2MjUgTCAzLjM1OTM3NSAtNS45NTMxMjUgTCAyLjI1IC01Ljk1MzEyNSBMIDIuMjUgLTEuNDUzMTI1IEMgMi4yNSAtMS4yMTA5MzggMi4zMzIwMzEgLTEuMDUwNzgxIDIuNSAtMC45Njg3NSBDIDIuNTkzNzUgLTAuOTE0MDYyIDIuNzQyMTg4IC0wLjg5MDYyNSAyLjk1MzEyNSAtMC44OTA2MjUgQyAzLjAwMzkwNiAtMC44OTA2MjUgMy4wNjI1IC0wLjg5MDYyNSAzLjEyNSAtMC44OTA2MjUgQyAzLjE5NTMxMiAtMC44OTg0MzggMy4yNzM0MzggLTAuOTEwMTU2IDMuMzU5Mzc1IC0wLjkyMTg3NSBMIDMuMzU5Mzc1IDAgQyAzLjIyMjY1NiAwLjAzOTA2MjUgMy4wODIwMzEgMC4wNjY0MDYyIDIuOTM3NSAwLjA3ODEyNSBDIDIuODAwNzgxIDAuMDk3NjU2MiAyLjY0NDUzMSAwLjEwOTM3NSAyLjQ2ODc1IDAuMTA5Mzc1IEMgMS45MjU3ODEgMC4xMDkzNzUgMS41NTQ2ODggLTAuMDIzNDM3NSAxLjM1OTM3NSAtMC4yOTY4NzUgQyAxLjE3MTg3NSAtMC41NzgxMjUgMS4wNzgxMjUgLTAuOTQxNDA2IDEuMDc4MTI1IC0xLjM5MDYyNSBMIDEuMDc4MTI1IC01Ljk1MzEyNSBMIDAuMTQwNjI1IC01Ljk1MzEyNSBMIDAuMTQwNjI1IC02LjkwNjI1IEwgMS4wNzgxMjUgLTYuOTA2MjUgWiBNIDEuMDc4MTI1IC04LjgyODEyNSAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMS04Ij4KPHBhdGggZD0iTSAxLjU0Njg3NSAtMi4xNzE4NzUgQyAxLjU3ODEyNSAtMS43NzM0MzggMS42NzE4NzUgLTEuNDc2NTYyIDEuODI4MTI1IC0xLjI4MTI1IEMgMi4xMTcxODggLTAuOTA2MjUgMi42Mjg5MDYgLTAuNzE4NzUgMy4zNTkzNzUgLTAuNzE4NzUgQyAzLjc4NTE1NiAtMC43MTg3NSA0LjE2MDE1NiAtMC44MTI1IDQuNDg0Mzc1IC0xIEMgNC44MTY0MDYgLTEuMTg3NSA0Ljk4NDM3NSAtMS40NzI2NTYgNC45ODQzNzUgLTEuODU5Mzc1IEMgNC45ODQzNzUgLTIuMTYwMTU2IDQuODQ3NjU2IC0yLjM5MDYyNSA0LjU3ODEyNSAtMi41NDY4NzUgQyA0LjQxMDE1NiAtMi42NDA2MjUgNC4wODIwMzEgLTIuNzUgMy41OTM3NSAtMi44NzUgTCAyLjY3MTg3NSAtMy4wOTM3NSBDIDIuMDc4MTI1IC0zLjIzODI4MSAxLjY0MDYyNSAtMy40MDYyNSAxLjM1OTM3NSAtMy41OTM3NSBDIDAuODY3MTg4IC0zLjkwNjI1IDAuNjI1IC00LjMzNTkzOCAwLjYyNSAtNC44OTA2MjUgQyAwLjYyNSAtNS41NDY4NzUgMC44NTkzNzUgLTYuMDcwMzEyIDEuMzI4MTI1IC02LjQ2ODc1IEMgMS43OTY4NzUgLTYuODc1IDIuNDI1NzgxIC03LjA3ODEyNSAzLjIxODc1IC03LjA3ODEyNSBDIDQuMjU3ODEyIC03LjA3ODEyNSA1LjAwNzgxMiAtNi43NzM0MzggNS40Njg3NSAtNi4xNzE4NzUgQyA1Ljc1NzgxMiAtNS43ODUxNTYgNS44OTg0MzggLTUuMzY3MTg4IDUuODkwNjI1IC00LjkyMTg3NSBMIDQuNzk2ODc1IC00LjkyMTg3NSBDIDQuNzczNDM4IC01LjE3OTY4OCA0LjY3OTY4OCAtNS40MjE4NzUgNC41MTU2MjUgLTUuNjQwNjI1IEMgNC4yNTM5MDYgLTUuOTQxNDA2IDMuNzk2ODc1IC02LjA5Mzc1IDMuMTQwNjI1IC02LjA5Mzc1IEMgMi42OTE0MDYgLTYuMDkzNzUgMi4zNTE1NjIgLTYuMDA3ODEyIDIuMTI1IC01Ljg0Mzc1IEMgMS45MDYyNSAtNS42NzU3ODEgMS43OTY4NzUgLTUuNDUzMTI1IDEuNzk2ODc1IC01LjE3MTg3NSBDIDEuNzk2ODc1IC00Ljg2NzE4OCAxLjk0NTMxMiAtNC42Mjg5MDYgMi4yNSAtNC40NTMxMjUgQyAyLjQxNDA2MiAtNC4zNDc2NTYgMi42NjQwNjIgLTQuMjUzOTA2IDMgLTQuMTcxODc1IEwgMy43NjU2MjUgLTMuOTg0Mzc1IEMgNC41OTc2NTYgLTMuNzg1MTU2IDUuMTYwMTU2IC0zLjU4NTkzOCA1LjQ1MzEyNSAtMy4zOTA2MjUgQyA1Ljg5ODQzOCAtMy4wOTc2NTYgNi4xMjUgLTIuNjMyODEyIDYuMTI1IC0yIEMgNi4xMjUgLTEuMzgyODEyIDUuODkwNjI1IC0wLjg1MTU2MiA1LjQyMTg3NSAtMC40MDYyNSBDIDQuOTUzMTI1IDAuMDM5MDYyNSA0LjI0MjE4OCAwLjI2NTYyNSAzLjI5Njg3NSAwLjI2NTYyNSBDIDIuMjY1NjI1IDAuMjY1NjI1IDEuNTM1MTU2IDAuMDI3MzQzOCAxLjEwOTM3NSAtMC40Mzc1IEMgMC42Nzk2ODggLTAuOTA2MjUgMC40NTMxMjUgLTEuNDg0Mzc1IDAuNDIxODc1IC0yLjE3MTg3NSBaIE0gMy4yNSAtNy4wNzgxMjUgWiBNIDMuMjUgLTcuMDc4MTI1ICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0xLTkiPgo8cGF0aCBkPSJNIDEuNzM0Mzc1IC0xLjg0Mzc1IEMgMS43MzQzNzUgLTEuNSAxLjg1MTU2MiAtMS4yMjY1NjIgMi4wOTM3NSAtMS4wMzEyNSBDIDIuMzQzNzUgLTAuODQzNzUgMi42NDA2MjUgLTAuNzUgMi45ODQzNzUgLTAuNzUgQyAzLjM5MDYyNSAtMC43NSAzLjc4NTE1NiAtMC44NDM3NSA0LjE3MTg3NSAtMS4wMzEyNSBDIDQuODA0Njg4IC0xLjM1MTU2MiA1LjEyNSAtMS44NjcxODggNS4xMjUgLTIuNTc4MTI1IEwgNS4xMjUgLTMuNTE1NjI1IEMgNC45ODgyODEgLTMuNDIxODc1IDQuODA0Njg4IC0zLjM0Mzc1IDQuNTc4MTI1IC0zLjI4MTI1IEMgNC4zNTkzNzUgLTMuMjI2NTYyIDQuMTQwNjI1IC0zLjE4NzUgMy45MjE4NzUgLTMuMTU2MjUgTCAzLjIxODc1IC0zLjA2MjUgQyAyLjgwMDc4MSAtMy4wMDc4MTIgMi40ODgyODEgLTIuOTIxODc1IDIuMjgxMjUgLTIuNzk2ODc1IEMgMS45MTQwNjIgLTIuNTk3NjU2IDEuNzM0Mzc1IC0yLjI4MTI1IDEuNzM0Mzc1IC0xLjg0Mzc1IFogTSA0LjU0Njg3NSAtNC4xODc1IEMgNC44MTY0MDYgLTQuMjE4NzUgNSAtNC4zMjgxMjUgNS4wOTM3NSAtNC41MTU2MjUgQyA1LjEzMjgxMiAtNC42MTcxODggNS4xNTYyNSAtNC43Njk1MzEgNS4xNTYyNSAtNC45Njg3NSBDIDUuMTU2MjUgLTUuMzYzMjgxIDUuMDE1NjI1IC01LjY0ODQzOCA0LjczNDM3NSAtNS44MjgxMjUgQyA0LjQ1MzEyNSAtNi4wMDM5MDYgNC4wNTA3ODEgLTYuMDkzNzUgMy41MzEyNSAtNi4wOTM3NSBDIDIuOTI1NzgxIC02LjA5Mzc1IDIuNSAtNS45Mjk2ODggMi4yNSAtNS42MDkzNzUgQyAyLjEwMTU2MiAtNS40MjE4NzUgMi4wMDc4MTIgLTUuMTQ4NDM4IDEuOTY4NzUgLTQuNzk2ODc1IEwgMC44OTA2MjUgLTQuNzk2ODc1IEMgMC45MTAxNTYgLTUuNjQ4NDM4IDEuMTg3NSAtNi4yNDIxODggMS43MTg3NSAtNi41NzgxMjUgQyAyLjI1IC02LjkxMDE1NiAyLjg2MzI4MSAtNy4wNzgxMjUgMy41NjI1IC03LjA3ODEyNSBDIDQuMzc1IC03LjA3ODEyNSA1LjAzMTI1IC02LjkyMTg3NSA1LjUzMTI1IC02LjYwOTM3NSBDIDYuMDM5MDYyIC02LjI5Njg3NSA2LjI5Njg3NSAtNS44MTI1IDYuMjk2ODc1IC01LjE1NjI1IEwgNi4yOTY4NzUgLTEuMTg3NSBDIDYuMjk2ODc1IC0xLjA2MjUgNi4zMTY0MDYgLTAuOTYwOTM4IDYuMzU5Mzc1IC0wLjg5MDYyNSBDIDYuNDEwMTU2IC0wLjgxNjQwNiA2LjUxNTYyNSAtMC43ODEyNSA2LjY3MTg3NSAtMC43ODEyNSBDIDYuNzIyNjU2IC0wLjc4MTI1IDYuNzgxMjUgLTAuNzg1MTU2IDYuODQzNzUgLTAuNzk2ODc1IEMgNi45MTQwNjIgLTAuODA0Njg4IDYuOTg4MjgxIC0wLjgxNjQwNiA3LjA2MjUgLTAuODI4MTI1IEwgNy4wNjI1IDAuMDMxMjUgQyA2Ljg3NSAwLjA4MjAzMTIgNi43MzQzNzUgMC4xMTMyODEgNi42NDA2MjUgMC4xMjUgQyA2LjU0Njg3NSAwLjEzMjgxMiA2LjQyMTg3NSAwLjE0MDYyNSA2LjI2NTYyNSAwLjE0MDYyNSBDIDUuODU5Mzc1IDAuMTQwNjI1IDUuNTY2NDA2IDAgNS4zOTA2MjUgLTAuMjgxMjUgQyA1LjI5Njg3NSAtMC40MjU3ODEgNS4yMjY1NjIgLTAuNjQwNjI1IDUuMTg3NSAtMC45MjE4NzUgQyA0Ljk0NTMxMiAtMC42MDkzNzUgNC42MDE1NjIgLTAuMzM1OTM4IDQuMTU2MjUgLTAuMTA5Mzc1IEMgMy43MTg3NSAwLjExNzE4OCAzLjIzNDM3NSAwLjIzNDM3NSAyLjcwMzEyNSAwLjIzNDM3NSBDIDIuMDY2NDA2IDAuMjM0Mzc1IDEuNTQ2ODc1IDAuMDM5MDYyNSAxLjE0MDYyNSAtMC4zNDM3NSBDIDAuNzM0Mzc1IC0wLjczODI4MSAwLjUzMTI1IC0xLjIyNjU2MiAwLjUzMTI1IC0xLjgxMjUgQyAwLjUzMTI1IC0yLjQ0NTMxMiAwLjcyNjU2MiAtMi45NDE0MDYgMS4xMjUgLTMuMjk2ODc1IEMgMS41MzEyNSAtMy42NDg0MzggMi4wNTQ2ODggLTMuODY3MTg4IDIuNzAzMTI1IC0zLjk1MzEyNSBaIE0gMy41OTM3NSAtNy4wNzgxMjUgWiBNIDMuNTkzNzUgLTcuMDc4MTI1ICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0xLTEwIj4KPHBhdGggZD0iTSAwLjgyODEyNSAtOS40Njg3NSBMIDEuOTM3NSAtOS40Njg3NSBMIDEuOTM3NSAtMy45Njg3NSBMIDQuOTIxODc1IC02LjkwNjI1IEwgNi40MDYyNSAtNi45MDYyNSBMIDMuNzY1NjI1IC00LjMxMjUgTCA2LjU0Njg3NSAwIEwgNS4wNjI1IDAgTCAyLjkwNjI1IC0zLjQ4NDM3NSBMIDEuOTM3NSAtMi41OTM3NSBMIDEuOTM3NSAwIEwgMC44MjgxMjUgMCBaIE0gMC44MjgxMjUgLTkuNDY4NzUgIi8+CjwvZz4KPGcgaWQ9ImdseXBoLTEtMTEiPgo8cGF0aCBkPSJNIDMuMjgxMjUgLTcuMDMxMjUgQyAzLjgyMDMxMiAtNy4wMzEyNSA0LjI5Njg3NSAtNi44OTQ1MzEgNC43MDMxMjUgLTYuNjI1IEMgNC45MjE4NzUgLTYuNDc2NTYyIDUuMTQ0NTMxIC02LjI1NzgxMiA1LjM3NSAtNS45Njg3NSBMIDUuMzc1IC02Ljg0Mzc1IEwgNi40NTMxMjUgLTYuODQzNzUgTCA2LjQ1MzEyNSAtMC41NjI1IEMgNi40NTMxMjUgMC4zMDg1OTQgNi4zMjAzMTIgMS4wMDM5MDYgNi4wNjI1IDEuNTE1NjI1IEMgNS41ODIwMzEgMi40NTMxMjUgNC42NzE4NzUgMi45MjE4NzUgMy4zMjgxMjUgMi45MjE4NzUgQyAyLjU4NTkzOCAyLjkyMTg3NSAxLjk2MDkzOCAyLjc1MzkwNiAxLjQ1MzEyNSAyLjQyMTg3NSBDIDAuOTUzMTI1IDIuMDg1OTM4IDAuNjcxODc1IDEuNTY2NDA2IDAuNjA5Mzc1IDAuODU5Mzc1IEwgMS43ODEyNSAwLjg1OTM3NSBDIDEuODQzNzUgMS4xNzE4NzUgMS45NTcwMzEgMS40MTAxNTYgMi4xMjUgMS41NzgxMjUgQyAyLjM4MjgxMiAxLjgyODEyNSAyLjc5Njg3NSAxLjk1MzEyNSAzLjM1OTM3NSAxLjk1MzEyNSBDIDQuMjQyMTg4IDEuOTUzMTI1IDQuODI4MTI1IDEuNjQwNjI1IDUuMTA5Mzc1IDEuMDE1NjI1IEMgNS4yNjU2MjUgMC42NDg0MzggNS4zMzU5MzggLTAuMDAzOTA2MjUgNS4zMjgxMjUgLTAuOTUzMTI1IEMgNS4wOTc2NTYgLTAuNjA5Mzc1IDQuODE2NDA2IC0wLjM0NzY1NiA0LjQ4NDM3NSAtMC4xNzE4NzUgQyA0LjE2MDE1NiAtMC4wMDM5MDYyNSAzLjczNDM3NSAwLjA3ODEyNSAzLjIwMzEyNSAwLjA3ODEyNSBDIDIuNDUzMTI1IDAuMDc4MTI1IDEuNzk2ODc1IC0wLjE4NzUgMS4yMzQzNzUgLTAuNzE4NzUgQyAwLjY3MTg3NSAtMS4yNSAwLjM5MDYyNSAtMi4xMjUgMC4zOTA2MjUgLTMuMzQzNzUgQyAwLjM5MDYyNSAtNC41IDAuNjcxODc1IC01LjM5ODQzOCAxLjIzNDM3NSAtNi4wNDY4NzUgQyAxLjgwNDY4OCAtNi43MDMxMjUgMi40ODgyODEgLTcuMDMxMjUgMy4yODEyNSAtNy4wMzEyNSBaIE0gNS4zNzUgLTMuNDg0Mzc1IEMgNS4zNzUgLTQuMzM1OTM4IDUuMTk1MzEyIC00Ljk2ODc1IDQuODQzNzUgLTUuMzc1IEMgNC40ODgyODEgLTUuNzg5MDYyIDQuMDM5MDYyIC02IDMuNSAtNiBDIDIuNjg3NSAtNiAyLjEyODkwNiAtNS42MTcxODggMS44MjgxMjUgLTQuODU5Mzc1IEMgMS42NjAxNTYgLTQuNDQxNDA2IDEuNTc4MTI1IC0zLjkwNjI1IDEuNTc4MTI1IC0zLjI1IEMgMS41NzgxMjUgLTIuNDY4NzUgMS43MzQzNzUgLTEuODc1IDIuMDQ2ODc1IC0xLjQ2ODc1IEMgMi4zNjcxODggLTEuMDYyNSAyLjc5Njg3NSAtMC44NTkzNzUgMy4zMjgxMjUgLTAuODU5Mzc1IEMgNC4xNjAxNTYgLTAuODU5Mzc1IDQuNzUgLTEuMjM0Mzc1IDUuMDkzNzUgLTEuOTg0Mzc1IEMgNS4yODEyNSAtMi40MTAxNTYgNS4zNzUgLTIuOTEwMTU2IDUuMzc1IC0zLjQ4NDM3NSBaIE0gMy40MjE4NzUgLTcuMDc4MTI1IFogTSAzLjQyMTg3NSAtNy4wNzgxMjUgIi8+CjwvZz4KPC9nPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMCI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSA1LjQ4MDQ2OSA1LjQ4MDQ2OSBMIDIxMy41IDUuNDgwNDY5IEwgMjEzLjUgMjYwLjUyMzQzOCBMIDUuNDgwNDY5IDI2MC41MjM0MzggWiBNIDUuNDgwNDY5IDUuNDgwNDY5ICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMSI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSAyMTMuNSA1LjQ4MDQ2OSBMIDQyNi41MTk1MzEgNS40ODA0NjkgTCA0MjYuNTE5NTMxIDI2MC41MjM0MzggTCAyMTMuNSAyNjAuNTIzNDM4IFogTSAyMTMuNSA1LjQ4MDQ2OSAiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwLTIiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gNDQuNjI4OTA2IDE5NyBMIDIwOC4wMTk1MzEgMTk3IEwgMjA4LjAxOTUzMSAxOTggTCA0NC42Mjg5MDYgMTk4IFogTSA0NC42Mjg5MDYgMTk3ICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMyI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSA0NC42Mjg5MDYgMTUyIEwgMjA4LjAxOTUzMSAxNTIgTCAyMDguMDE5NTMxIDE1MyBMIDQ0LjYyODkwNiAxNTMgWiBNIDQ0LjYyODkwNiAxNTIgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC00Ij4KPHBhdGggY2xpcC1ydWxlPSJub256ZXJvIiBkPSJNIDQ0LjYyODkwNiAxMDcgTCAyMDguMDE5NTMxIDEwNyBMIDIwOC4wMTk1MzEgMTA4IEwgNDQuNjI4OTA2IDEwOCBaIE0gNDQuNjI4OTA2IDEwNyAiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwLTUiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gNDQuNjI4OTA2IDYyIEwgMjA4LjAxOTUzMSA2MiBMIDIwOC4wMTk1MzEgNjMgTCA0NC42Mjg5MDYgNjMgWiBNIDQ0LjYyODkwNiA2MiAiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwLTYiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gNjcgMjkuNDM3NSBMIDY5IDI5LjQzNzUgTCA2OSAyMjcuMzY3MTg4IEwgNjcgMjI3LjM2NzE4OCBaIE0gNjcgMjkuNDM3NSAiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwLTciPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMTAxIDI5LjQzNzUgTCAxMDIgMjkuNDM3NSBMIDEwMiAyMjcuMzY3MTg4IEwgMTAxIDIyNy4zNjcxODggWiBNIDEwMSAyOS40Mzc1ICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtOCI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSAxMzQgMjkuNDM3NSBMIDEzNSAyOS40Mzc1IEwgMTM1IDIyNy4zNjcxODggTCAxMzQgMjI3LjM2NzE4OCBaIE0gMTM0IDI5LjQzNzUgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC05Ij4KPHBhdGggY2xpcC1ydWxlPSJub256ZXJvIiBkPSJNIDE2NyAyOS40Mzc1IEwgMTY5IDI5LjQzNzUgTCAxNjkgMjI3LjM2NzE4OCBMIDE2NyAyMjcuMzY3MTg4IFogTSAxNjcgMjkuNDM3NSAiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwLTEwIj4KPHBhdGggY2xpcC1ydWxlPSJub256ZXJvIiBkPSJNIDIwMSAyOS40Mzc1IEwgMjAyIDI5LjQzNzUgTCAyMDIgMjI3LjM2NzE4OCBMIDIwMSAyMjcuMzY3MTg4IFogTSAyMDEgMjkuNDM3NSAiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwLTExIj4KPHBhdGggY2xpcC1ydWxlPSJub256ZXJvIiBkPSJNIDQ0LjYyODkwNiAyMTkgTCAyMDguMDE5NTMxIDIxOSBMIDIwOC4wMTk1MzEgMjIxIEwgNDQuNjI4OTA2IDIyMSBaIE0gNDQuNjI4OTA2IDIxOSAiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwLTEyIj4KPHBhdGggY2xpcC1ydWxlPSJub256ZXJvIiBkPSJNIDQ0LjYyODkwNiAxNzQgTCAyMDguMDE5NTMxIDE3NCBMIDIwOC4wMTk1MzEgMTc2IEwgNDQuNjI4OTA2IDE3NiBaIE0gNDQuNjI4OTA2IDE3NCAiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwLTEzIj4KPHBhdGggY2xpcC1ydWxlPSJub256ZXJvIiBkPSJNIDQ0LjYyODkwNiAxMjkgTCAyMDguMDE5NTMxIDEyOSBMIDIwOC4wMTk1MzEgMTMxIEwgNDQuNjI4OTA2IDEzMSBaIE0gNDQuNjI4OTA2IDEyOSAiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwLTE0Ij4KPHBhdGggY2xpcC1ydWxlPSJub256ZXJvIiBkPSJNIDQ0LjYyODkwNiA4NCBMIDIwOC4wMTk1MzEgODQgTCAyMDguMDE5NTMxIDg2IEwgNDQuNjI4OTA2IDg2IFogTSA0NC42Mjg5MDYgODQgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC0xNSI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSA0NC42Mjg5MDYgMzkgTCAyMDguMDE5NTMxIDM5IEwgMjA4LjAxOTUzMSA0MSBMIDQ0LjYyODkwNiA0MSBaIE0gNDQuNjI4OTA2IDM5ICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMTYiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gNTAgMjkuNDM3NSBMIDUyIDI5LjQzNzUgTCA1MiAyMjcuMzY3MTg4IEwgNTAgMjI3LjM2NzE4OCBaIE0gNTAgMjkuNDM3NSAiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwLTE3Ij4KPHBhdGggY2xpcC1ydWxlPSJub256ZXJvIiBkPSJNIDg0IDI5LjQzNzUgTCA4NiAyOS40Mzc1IEwgODYgMjI3LjM2NzE4OCBMIDg0IDIyNy4zNjcxODggWiBNIDg0IDI5LjQzNzUgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC0xOCI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSAxMTcgMjkuNDM3NSBMIDExOSAyOS40Mzc1IEwgMTE5IDIyNy4zNjcxODggTCAxMTcgMjI3LjM2NzE4OCBaIE0gMTE3IDI5LjQzNzUgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC0xOSI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSAxNTAgMjkuNDM3NSBMIDE1MiAyOS40Mzc1IEwgMTUyIDIyNy4zNjcxODggTCAxNTAgMjI3LjM2NzE4OCBaIE0gMTUwIDI5LjQzNzUgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC0yMCI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSAxODQgMjkuNDM3NSBMIDE4NiAyOS40Mzc1IEwgMTg2IDIyNy4zNjcxODggTCAxODQgMjI3LjM2NzE4OCBaIE0gMTg0IDI5LjQzNzUgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC0yMSI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSAyNTcuNjUyMzQ0IDE5NSBMIDQyMS4wNDI5NjkgMTk1IEwgNDIxLjA0Mjk2OSAxOTYgTCAyNTcuNjUyMzQ0IDE5NiBaIE0gMjU3LjY1MjM0NCAxOTUgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC0yMiI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSAyNTcuNjUyMzQ0IDE0OSBMIDQyMS4wNDI5NjkgMTQ5IEwgNDIxLjA0Mjk2OSAxNTAgTCAyNTcuNjUyMzQ0IDE1MCBaIE0gMjU3LjY1MjM0NCAxNDkgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC0yMyI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSAyNTcuNjUyMzQ0IDEwMiBMIDQyMS4wNDI5NjkgMTAyIEwgNDIxLjA0Mjk2OSAxMDQgTCAyNTcuNjUyMzQ0IDEwNCBaIE0gMjU3LjY1MjM0NCAxMDIgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC0yNCI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSAyNTcuNjUyMzQ0IDU2IEwgNDIxLjA0Mjk2OSA1NiBMIDQyMS4wNDI5NjkgNTggTCAyNTcuNjUyMzQ0IDU4IFogTSAyNTcuNjUyMzQ0IDU2ICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMjUiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMjgwIDI5LjQzNzUgTCAyODIgMjkuNDM3NSBMIDI4MiAyMjcuMzY3MTg4IEwgMjgwIDIyNy4zNjcxODggWiBNIDI4MCAyOS40Mzc1ICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMjYiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMzE0IDI5LjQzNzUgTCAzMTUgMjkuNDM3NSBMIDMxNSAyMjcuMzY3MTg4IEwgMzE0IDIyNy4zNjcxODggWiBNIDMxNCAyOS40Mzc1ICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMjciPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMzQ3IDI5LjQzNzUgTCAzNDkgMjkuNDM3NSBMIDM0OSAyMjcuMzY3MTg4IEwgMzQ3IDIyNy4zNjcxODggWiBNIDM0NyAyOS40Mzc1ICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMjgiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMzgwIDI5LjQzNzUgTCAzODIgMjkuNDM3NSBMIDM4MiAyMjcuMzY3MTg4IEwgMzgwIDIyNy4zNjcxODggWiBNIDM4MCAyOS40Mzc1ICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMjkiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gNDE0IDI5LjQzNzUgTCA0MTUgMjkuNDM3NSBMIDQxNSAyMjcuMzY3MTg4IEwgNDE0IDIyNy4zNjcxODggWiBNIDQxNCAyOS40Mzc1ICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMzAiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMjU3LjY1MjM0NCAyMTggTCA0MjEuMDQyOTY5IDIxOCBMIDQyMS4wNDI5NjkgMjIwIEwgMjU3LjY1MjM0NCAyMjAgWiBNIDI1Ny42NTIzNDQgMjE4ICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMzEiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMjU3LjY1MjM0NCAxNzEgTCA0MjEuMDQyOTY5IDE3MSBMIDQyMS4wNDI5NjkgMTc0IEwgMjU3LjY1MjM0NCAxNzQgWiBNIDI1Ny42NTIzNDQgMTcxICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMzIiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMjU3LjY1MjM0NCAxMjUgTCA0MjEuMDQyOTY5IDEyNSBMIDQyMS4wNDI5NjkgMTI3IEwgMjU3LjY1MjM0NCAxMjcgWiBNIDI1Ny42NTIzNDQgMTI1ICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMzMiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMjU3LjY1MjM0NCA3OSBMIDQyMS4wNDI5NjkgNzkgTCA0MjEuMDQyOTY5IDgxIEwgMjU3LjY1MjM0NCA4MSBaIE0gMjU3LjY1MjM0NCA3OSAiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwLTM0Ij4KPHBhdGggY2xpcC1ydWxlPSJub256ZXJvIiBkPSJNIDI1Ny42NTIzNDQgMzMgTCA0MjEuMDQyOTY5IDMzIEwgNDIxLjA0Mjk2OSAzNSBMIDI1Ny42NTIzNDQgMzUgWiBNIDI1Ny42NTIzNDQgMzMgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC0zNSI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSAyNjMgMjkuNDM3NSBMIDI2NSAyOS40Mzc1IEwgMjY1IDIyNy4zNjcxODggTCAyNjMgMjI3LjM2NzE4OCBaIE0gMjYzIDI5LjQzNzUgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC0zNiI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSAyOTcgMjkuNDM3NSBMIDI5OSAyOS40Mzc1IEwgMjk5IDIyNy4zNjcxODggTCAyOTcgMjI3LjM2NzE4OCBaIE0gMjk3IDI5LjQzNzUgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC0zNyI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSAzMzAgMjkuNDM3NSBMIDMzMiAyOS40Mzc1IEwgMzMyIDIyNy4zNjcxODggTCAzMzAgMjI3LjM2NzE4OCBaIE0gMzMwIDI5LjQzNzUgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC0zOCI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSAzNjMgMjkuNDM3NSBMIDM2NSAyOS40Mzc1IEwgMzY1IDIyNy4zNjcxODggTCAzNjMgMjI3LjM2NzE4OCBaIE0gMzYzIDI5LjQzNzUgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC0zOSI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSAzOTcgMjkuNDM3NSBMIDM5OSAyOS40Mzc1IEwgMzk5IDIyNy4zNjcxODggTCAzOTcgMjI3LjM2NzE4OCBaIE0gMzk3IDI5LjQzNzUgIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPHJlY3QgeD0iLTQzLjIiIHk9Ii0yNi42IiB3aWR0aD0iNTE4LjQiIGhlaWdodD0iMzE5LjIiIGZpbGw9InJnYigxMDAlLCAxMDAlLCAxMDAlKSIgZmlsbC1vcGFjaXR5PSIxIi8+CjxyZWN0IHg9Ii00My4yIiB5PSItMjYuNiIgd2lkdGg9IjUxOC40IiBoZWlnaHQ9IjMxOS4yIiBmaWxsPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIGZpbGwtb3BhY2l0eT0iMSIvPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0wKSI+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBmaWxsLW9wYWNpdHk9IjEiIGQ9Ik0gNS40ODA0NjkgMjYwLjUxOTUzMSBMIDIxMy41IDI2MC41MTk1MzEgTCAyMTMuNSA1LjQ3NjU2MiBMIDUuNDgwNDY5IDUuNDc2NTYyIFogTSA1LjQ4MDQ2OSAyNjAuNTE5NTMxICIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTEpIj4KPHBhdGggZmlsbC1ydWxlPSJub256ZXJvIiBmaWxsPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIGZpbGwtb3BhY2l0eT0iMSIgZD0iTSAyMTMuNSAyNjAuNTE5NTMxIEwgNDI2LjUxOTUzMSAyNjAuNTE5NTMxIEwgNDI2LjUxOTUzMSA1LjQ3NjU2MiBMIDIxMy41IDUuNDc2NTYyIFogTSAyMTMuNSAyNjAuNTE5NTMxICIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTIpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwLjUzMzQ4OSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDQ0LjYyODkwNiAxOTcuNjc5Njg4IEwgMjA4LjAxOTUzMSAxOTcuNjc5Njg4ICIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTMpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwLjUzMzQ4OSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDQ0LjYyODkwNiAxNTIuNjk1MzEyIEwgMjA4LjAxOTUzMSAxNTIuNjk1MzEyICIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTQpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwLjUzMzQ4OSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDQ0LjYyODkwNiAxMDcuNzEwOTM4IEwgMjA4LjAxOTUzMSAxMDcuNzEwOTM4ICIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTUpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwLjUzMzQ4OSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDQ0LjYyODkwNiA2Mi43MjY1NjIgTCAyMDguMDE5NTMxIDYyLjcyNjU2MiAiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC02KSI+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMC41MzM0ODkiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYig5Mi4xNTY4NjMlLCA5Mi4xNTY4NjMlLCA5Mi4xNTY4NjMlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSA2OC4wNzAzMTIgMjI3LjM3MTA5NCBMIDY4LjA3MDMxMiAyOS40Mzc1ICIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTcpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwLjUzMzQ4OSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDEwMS4zOTQ1MzEgMjI3LjM3MTA5NCBMIDEwMS4zOTQ1MzEgMjkuNDM3NSAiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC04KSI+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMC41MzM0ODkiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYig5Mi4xNTY4NjMlLCA5Mi4xNTY4NjMlLCA5Mi4xNTY4NjMlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAxMzQuNzE4NzUgMjI3LjM3MTA5NCBMIDEzNC43MTg3NSAyOS40Mzc1ICIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTkpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwLjUzMzQ4OSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDE2OC4wNDI5NjkgMjI3LjM3MTA5NCBMIDE2OC4wNDI5NjkgMjkuNDM3NSAiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0xMCkiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjAuNTMzNDg5IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoOTIuMTU2ODYzJSwgOTIuMTU2ODYzJSwgOTIuMTU2ODYzJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gMjAxLjM3MTA5NCAyMjcuMzcxMDk0IEwgMjAxLjM3MTA5NCAyOS40Mzc1ICIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTExKSI+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4wNjY5NzgiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYig5Mi4xNTY4NjMlLCA5Mi4xNTY4NjMlLCA5Mi4xNTY4NjMlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSA0NC42Mjg5MDYgMjIwLjE3MTg3NSBMIDIwOC4wMTk1MzEgMjIwLjE3MTg3NSAiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0xMikiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMDY2OTc4IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoOTIuMTU2ODYzJSwgOTIuMTU2ODYzJSwgOTIuMTU2ODYzJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gNDQuNjI4OTA2IDE3NS4xODc1IEwgMjA4LjAxOTUzMSAxNzUuMTg3NSAiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0xMykiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMDY2OTc4IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoOTIuMTU2ODYzJSwgOTIuMTU2ODYzJSwgOTIuMTU2ODYzJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gNDQuNjI4OTA2IDEzMC4yMDMxMjUgTCAyMDguMDE5NTMxIDEzMC4yMDMxMjUgIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMTQpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDQ0LjYyODkwNiA4NS4yMTg3NSBMIDIwOC4wMTk1MzEgODUuMjE4NzUgIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMTUpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDQ0LjYyODkwNiA0MC4yMzQzNzUgTCAyMDguMDE5NTMxIDQwLjIzNDM3NSAiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0xNikiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMDY2OTc4IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoOTIuMTU2ODYzJSwgOTIuMTU2ODYzJSwgOTIuMTU2ODYzJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gNTEuNDE3OTY5IDIyNy4zNzEwOTQgTCA1MS40MTc5NjkgMjkuNDM3NSAiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0xNykiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMDY2OTc4IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoOTIuMTU2ODYzJSwgOTIuMTU2ODYzJSwgOTIuMTU2ODYzJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gODQuNzE4NzUgMjI3LjM3MTA5NCBMIDg0LjcxODc1IDI5LjQzNzUgIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMTgpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDExOC4wNjY0MDYgMjI3LjM3MTA5NCBMIDExOC4wNjY0MDYgMjkuNDM3NSAiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0xOSkiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMDY2OTc4IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoOTIuMTU2ODYzJSwgOTIuMTU2ODYzJSwgOTIuMTU2ODYzJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gMTUxLjM3MTA5NCAyMjcuMzcxMDk0IEwgMTUxLjM3MTA5NCAyOS40Mzc1ICIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTIwKSI+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4wNjY5NzgiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYig5Mi4xNTY4NjMlLCA5Mi4xNTY4NjMlLCA5Mi4xNTY4NjMlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAxODQuNzE4NzUgMjI3LjM3MTA5NCBMIDE4NC43MTg3NSAyOS40Mzc1ICIvPgo8L2c+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4wNjY5NzgiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigwJSwgMCUsIDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSA1Mi4wNTg1OTQgMjE4LjM3MTA5NCBMIDcwLjEyMTA5NCAyMTguMzcxMDk0IEwgNzYuOTY0ODQ0IDIxNC43NzM0MzggTCA3OC4zNzg5MDYgMTk0Ljk4MDQ2OSBMIDc5Ljc5Mjk2OSAxODIuMzg2NzE5IEwgODEuMTYwMTU2IDE5MS4zODI4MTIgTCA4Mi41NzgxMjUgMTk2Ljc4MTI1IEwgODMuOTQ1MzEyIDE4Mi4zODY3MTkgTCA4NS4zNTkzNzUgMTc2Ljk4ODI4MSBMIDg2Ljc3MzQzOCAxODkuNTgyMDMxIEwgODguMDkzNzUgMTczLjM4NjcxOSBMIDg5LjUwNzgxMiAxODcuNzg1MTU2IEwgOTAuODc4OTA2IDE4Ny43ODUxNTYgTCA5Mi4yOTI5NjkgMTc1LjE4NzUgTCA5My42NjAxNTYgMTgwLjU4NTkzOCBMIDk1LjA3NDIxOSAxNzEuNTg5ODQ0IEwgOTYuNDg4MjgxIDE4NC4xODM1OTQgTCA5Ny44NTU0NjkgMTgwLjU4NTkzOCBMIDk5LjI3MzQzOCAxNzguNzg1MTU2IEwgMTAwLjY0MDYyNSAxODkuNTgyMDMxIEwgMTAzLjQ2ODc1IDE5My4xODM1OTQgTCAxMDQuNzQ2MDk0IDE1Ny4xOTUzMTIgTCAxMDYuMTYwMTU2IDE3NS4xODc1IEwgMTA3LjUyNzM0NCAxODUuOTg0Mzc1IEwgMTA4Ljk0MTQwNiAxNjIuNTkzNzUgTCAxMTAuMzEyNSAxNzYuOTg4MjgxIEwgMTExLjcyNjU2MiAxNjkuNzg5MDYyIEwgMTEzLjE0MDYyNSAxNzYuOTg4MjgxIEwgMTE0LjUwNzgxMiAxNjAuNzkyOTY5IEwgMTE1LjkyNTc4MSAxNzguNzg1MTU2IEwgMTE3LjI5Mjk2OSAxNjAuNzkyOTY5IEwgMTE4LjcwNzAzMSAxNzUuMTg3NSBMIDEyMC4xMjEwOTQgMTU4Ljk5MjE4OCBMIDEyMS4zOTg0MzggMTQ2LjM5ODQzOCBMIDEyMi44MTI1IDE1OC45OTIxODggTCAxMjQuMTc5Njg4IDEzOS4xOTkyMTkgTCAxMjUuNTkzNzUgMTY0LjM5MDYyNSBMIDEyNi45NjA5MzggMTQyLjgwMDc4MSBMIDEyOC4zNzUgNzkuODIwMzEyIEwgMTI5Ljc4OTA2MiAxNDYuMzk4NDM4IEwgMTMxLjE2MDE1NiAxNjcuOTkyMTg4IEwgMTMyLjU3NDIxOSAxNjAuNzkyOTY5IEwgMTMzLjk0NTMxMiAxNjkuNzg5MDYyIEwgMTM1LjM1OTM3NSA5OS42MTMyODEgTCAxMzYuNzczNDM4IDE0OS45OTYwOTQgTCAxMzguMDQ2ODc1IDE1OC45OTIxODggTCAxMzkuNDYwOTM4IDE1Ny4xOTUzMTIgTCAxNDAuODMyMDMxIDExNS44MDg1OTQgTCAxNDIuMjQ2MDk0IDE1My41OTM3NSBMIDE0My42MTMyODEgMTUzLjU5Mzc1IEwgMTQ1LjAyNzM0NCAxMjEuMjA3MDMxIEwgMTQ2LjQ0MTQwNiAxNTMuNTkzNzUgTCAxNDcuODA4NTk0IDE0NC41OTc2NTYgTCAxNDkuMjI2NTYyIDE1Ny4xOTUzMTIgTCAxNTAuNTkzNzUgMTUzLjU5Mzc1IEwgMTUyLjAwNzgxMiAxMTUuODA4NTk0IEwgMTUzLjQyMTg3NSAxNDEgTCAxNTQuNzQ2MDk0IDEyMS4yMDcwMzEgTCAxNTYuMTYwMTU2IDk2LjAxNTYyNSBMIDE1Ny41MjczNDQgMTA4LjYwOTM3NSBMIDE1OC45NDE0MDYgMTE1LjgwODU5NCBMIDE2MC4zMDg1OTQgODMuNDE3OTY5IEwgMTYxLjcyMjY1NiAxMDYuODEyNSBMIDE2My4xMzY3MTkgOTAuNjE3MTg4IEwgMTY0LjUwNzgxMiAxMDEuNDE0MDYyIEwgMTY1LjkyMTg3NSAxMDMuMjEwOTM4IEwgMTY3LjI5Mjk2OSAzOC40MzM1OTQgTCAxNjguNzA3MDMxIDkyLjQxNzk2OSBMIDE3MC4xMjEwOTQgOTcuODE2NDA2IEwgMTcxLjM5NDUzMSA4Ny4wMTk1MzEgTCAxNzIuODA4NTk0IDg3LjAxOTUzMSBMIDE3NC4xNzk2ODggMTAxLjQxNDA2MiBMIDE3NS41OTM3NSA1Ni40Mjk2ODggTCAxNzYuOTYwOTM4IDg1LjIxODc1IEwgMTc4LjM3NSA4Ny4wMTk1MzEgTCAxNzkuNzg5MDYyIDY3LjIyNjU2MiBMIDE4MS4xNTYyNSA5OS42MTMyODEgTCAxODIuNTc0MjE5IDQ5LjIzMDQ2OSBMIDE4My45NDE0MDYgNTEuMDMxMjUgTCAxODUuMzU1NDY5IDQ3LjQzMzU5NCBMIDE4Ni43Njk1MzEgNDkuMjMwNDY5IEwgMTg4LjA0Njg3NSA2OS4wMjM0MzggTCAxODkuNDYwOTM4IDkyLjQxNzk2OSBMIDE5MC44MjgxMjUgOTcuODE2NDA2IEwgMTkyLjI0MjE4OCAxMDEuNDE0MDYyIEwgMTkzLjYxMzI4MSA4MS42MjEwOTQgTCAxOTUuMDI3MzQ0IDc0LjQyMTg3NSBMIDE5Ni40NDE0MDYgNzkuODIwMzEyIEwgMTk3LjgwODU5NCA2MC4wMjczNDQgTCAxOTkuMjI2NTYyIDYzLjYyNSBMIDIwMC41OTM3NSAxOTQuOTgwNDY5ICIvPgo8ZyBmaWxsPSJyZ2IoMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMSIgeD0iMzQuNjk5MjE5IiB5PSIyMjMuNDQ4MjQyIi8+CjwvZz4KPGcgZmlsbD0icmdiKDMwLjE5NjA3OCUsIDMwLjE5NjA3OCUsIDMwLjE5NjA3OCUpIiBmaWxsLW9wYWNpdHk9IjEiPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTIiIHg9IjI5LjY5OTIxOSIgeT0iMTc4LjQ2Mzg2NyIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTMiIHg9IjM0LjY5OTIxOSIgeT0iMTc4LjQ2Mzg2NyIvPgo8L2c+CjxnIGZpbGw9InJnYigzMC4xOTYwNzglLCAzMC4xOTYwNzglLCAzMC4xOTYwNzglKSIgZmlsbC1vcGFjaXR5PSIxIj4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0zIiB4PSIyOS42OTkyMTkiIHk9IjEzMy40Nzk0OTIiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0xIiB4PSIzNC42OTkyMTkiIHk9IjEzMy40Nzk0OTIiLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtNCIgeD0iMjkuNjk5MjE5IiB5PSI4OC40OTUxMTciLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0zIiB4PSIzNC42OTkyMTkiIHk9Ijg4LjQ5NTExNyIvPgo8L2c+CjxnIGZpbGw9InJnYigzMC4xOTYwNzglLCAzMC4xOTYwNzglLCAzMC4xOTYwNzglKSIgZmlsbC1vcGFjaXR5PSIxIj4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC01IiB4PSIyNC42OTkyMTkiIHk9IjQzLjUxMDc0MiIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTEiIHg9IjI5LjY5OTIxOSIgeT0iNDMuNTEwNzQyIi8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMSIgeD0iMzQuNjk5MjE5IiB5PSI0My41MTA3NDIiLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMiIgeD0iNDEuNDE3OTY5IiB5PSIyMzkuMDc3MTQ4Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMSIgeD0iNDYuNDE3OTY5IiB5PSIyMzkuMDc3MTQ4Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtNSIgeD0iNTEuNDE3OTY5IiB5PSIyMzkuMDc3MTQ4Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtNiIgeD0iNTYuNDE3OTY5IiB5PSIyMzkuMDc3MTQ4Ii8+CjwvZz4KPGcgZmlsbD0icmdiKDMwLjE5NjA3OCUsIDMwLjE5NjA3OCUsIDMwLjE5NjA3OCUpIiBmaWxsLW9wYWNpdHk9IjEiPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTIiIHg9Ijc0LjcxODc1IiB5PSIyMzkuMDc3MTQ4Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMSIgeD0iNzkuNzE4NzUiIHk9IjIzOS4wNzcxNDgiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC01IiB4PSI4NC43MTg3NSIgeT0iMjM5LjA3NzE0OCIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTciIHg9Ijg5LjcxODc1IiB5PSIyMzkuMDc3MTQ4Ii8+CjwvZz4KPGcgZmlsbD0icmdiKDMwLjE5NjA3OCUsIDMwLjE5NjA3OCUsIDMwLjE5NjA3OCUpIiBmaWxsLW9wYWNpdHk9IjEiPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTIiIHg9IjEwOC4wNjY0MDYiIHk9IjIzOS4wNzcxNDgiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0xIiB4PSIxMTMuMDY2NDA2IiB5PSIyMzkuMDc3MTQ4Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtNSIgeD0iMTE4LjA2NjQwNiIgeT0iMjM5LjA3NzE0OCIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTgiIHg9IjEyMy4wNjY0MDYiIHk9IjIzOS4wNzcxNDgiLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMiIgeD0iMTQxLjM3MTA5NCIgeT0iMjM5LjA3NzE0OCIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTEiIHg9IjE0Ni4zNzEwOTQiIHk9IjIzOS4wNzcxNDgiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0yIiB4PSIxNTEuMzcxMDk0IiB5PSIyMzkuMDc3MTQ4Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMSIgeD0iMTU2LjM3MTA5NCIgeT0iMjM5LjA3NzE0OCIvPgo8L2c+CjxnIGZpbGw9InJnYigzMC4xOTYwNzglLCAzMC4xOTYwNzglLCAzMC4xOTYwNzglKSIgZmlsbC1vcGFjaXR5PSIxIj4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0yIiB4PSIxNzQuNzE4NzUiIHk9IjIzOS4wNzcxNDgiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0xIiB4PSIxNzkuNzE4NzUiIHk9IjIzOS4wNzcxNDgiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0yIiB4PSIxODQuNzE4NzUiIHk9IjIzOS4wNzcxNDgiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0yIiB4PSIxODkuNzE4NzUiIHk9IjIzOS4wNzcxNDgiLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoMCUsIDAlLCAwJSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMSIgeD0iNDQuNjI4OTA2IiB5PSIyMC4xMjEwOTQiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0yIiB4PSI1My42Mjg5MDYiIHk9IjIwLjEyMTA5NCIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTMiIHg9IjU3LjYyODkwNiIgeT0iMjAuMTIxMDk0Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtNCIgeD0iNjQuNjI4OTA2IiB5PSIyMC4xMjEwOTQiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS01IiB4PSI2Ny42Mjg5MDYiIHk9IjIwLjEyMTA5NCIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTYiIHg9Ijc0LjYyODkwNiIgeT0iMjAuMTIxMDk0Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtNyIgeD0iODEuNjI4OTA2IiB5PSIyMC4xMjEwOTQiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS04IiB4PSI4NS42Mjg5MDYiIHk9IjIwLjEyMTA5NCIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTIxKSI+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMC41MzM0ODkiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYig5Mi4xNTY4NjMlLCA5Mi4xNTY4NjMlLCA5Mi4xNTY4NjMlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAyNTcuNjUyMzQ0IDE5NS41OTM3NSBMIDQyMS4wNDI5NjkgMTk1LjU5Mzc1ICIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTIyKSI+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMC41MzM0ODkiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYig5Mi4xNTY4NjMlLCA5Mi4xNTY4NjMlLCA5Mi4xNTY4NjMlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAyNTcuNjUyMzQ0IDE0OS40MTQwNjIgTCA0MjEuMDQyOTY5IDE0OS40MTQwNjIgIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMjMpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwLjUzMzQ4OSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDI1Ny42NTIzNDQgMTAzLjIzODI4MSBMIDQyMS4wNDI5NjkgMTAzLjIzODI4MSAiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0yNCkiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjAuNTMzNDg5IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoOTIuMTU2ODYzJSwgOTIuMTU2ODYzJSwgOTIuMTU2ODYzJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gMjU3LjY1MjM0NCA1Ny4wNTg1OTQgTCA0MjEuMDQyOTY5IDU3LjA1ODU5NCAiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0yNSkiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjAuNTMzNDg5IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoOTIuMTU2ODYzJSwgOTIuMTU2ODYzJSwgOTIuMTU2ODYzJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gMjgxLjA4OTg0NCAyMjcuMzcxMDk0IEwgMjgxLjA4OTg0NCAyOS40Mzc1ICIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTI2KSI+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMC41MzM0ODkiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYig5Mi4xNTY4NjMlLCA5Mi4xNTY4NjMlLCA5Mi4xNTY4NjMlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAzMTQuNDE0MDYyIDIyNy4zNzEwOTQgTCAzMTQuNDE0MDYyIDI5LjQzNzUgIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMjcpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwLjUzMzQ4OSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDM0Ny43MzgyODEgMjI3LjM3MTA5NCBMIDM0Ny43MzgyODEgMjkuNDM3NSAiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0yOCkiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjAuNTMzNDg5IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoOTIuMTU2ODYzJSwgOTIuMTU2ODYzJSwgOTIuMTU2ODYzJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gMzgxLjA2NjQwNiAyMjcuMzcxMDk0IEwgMzgxLjA2NjQwNiAyOS40Mzc1ICIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTI5KSI+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMC41MzM0ODkiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYig5Mi4xNTY4NjMlLCA5Mi4xNTY4NjMlLCA5Mi4xNTY4NjMlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSA0MTQuMzkwNjI1IDIyNy4zNzEwOTQgTCA0MTQuMzkwNjI1IDI5LjQzNzUgIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMzApIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDI1Ny42NTIzNDQgMjE4LjY3OTY4OCBMIDQyMS4wNDI5NjkgMjE4LjY3OTY4OCAiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0zMSkiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMDY2OTc4IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoOTIuMTU2ODYzJSwgOTIuMTU2ODYzJSwgOTIuMTU2ODYzJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gMjU3LjY1MjM0NCAxNzIuNTAzOTA2IEwgNDIxLjA0Mjk2OSAxNzIuNTAzOTA2ICIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTMyKSI+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4wNjY5NzgiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYig5Mi4xNTY4NjMlLCA5Mi4xNTY4NjMlLCA5Mi4xNTY4NjMlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAyNTcuNjUyMzQ0IDEyNi4zMjQyMTkgTCA0MjEuMDQyOTY5IDEyNi4zMjQyMTkgIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMzMpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDI1Ny42NTIzNDQgODAuMTQ4NDM4IEwgNDIxLjA0Mjk2OSA4MC4xNDg0MzggIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMzQpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDI1Ny42NTIzNDQgMzMuOTcyNjU2IEwgNDIxLjA0Mjk2OSAzMy45NzI2NTYgIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMzUpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDI2NC40Mzc1IDIyNy4zNzEwOTQgTCAyNjQuNDM3NSAyOS40Mzc1ICIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTM2KSI+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4wNjY5NzgiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYig5Mi4xNTY4NjMlLCA5Mi4xNTY4NjMlLCA5Mi4xNTY4NjMlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAyOTcuNzQyMTg4IDIyNy4zNzEwOTQgTCAyOTcuNzQyMTg4IDI5LjQzNzUgIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMzcpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDMzMS4wODk4NDQgMjI3LjM3MTA5NCBMIDMzMS4wODk4NDQgMjkuNDM3NSAiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0zOCkiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMDY2OTc4IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoOTIuMTU2ODYzJSwgOTIuMTU2ODYzJSwgOTIuMTU2ODYzJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gMzY0LjM5MDYyNSAyMjcuMzcxMDk0IEwgMzY0LjM5MDYyNSAyOS40Mzc1ICIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTM5KSI+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4wNjY5NzgiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYig5Mi4xNTY4NjMlLCA5Mi4xNTY4NjMlLCA5Mi4xNTY4NjMlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAzOTcuNzM4MjgxIDIyNy4zNzEwOTQgTCAzOTcuNzM4MjgxIDI5LjQzNzUgIi8+CjwvZz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDAlLCAwJSwgMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDI2NS4wNzgxMjUgMjE4LjM3MTA5NCBMIDI3Ny41MzEyNSAyMTcuOTEwMTU2IEwgMjgzLjE0NDUzMSAyMTYuNjc5Njg4IEwgMjg5Ljk4NDM3NSAyMTQuNjc5Njg4IEwgMjkxLjM5ODQzOCAyMDYuNTE5NTMxIEwgMjkyLjgxMjUgMTk4LjIwNzAzMSBMIDI5NC4xNzk2ODggMjAyLjM2MzI4MSBMIDI5NS41OTc2NTYgMjA0LjIxMDkzOCBMIDI5Ni45NjQ4NDQgMTk5Ljc1IEwgMjk4LjM3ODkwNiAyMDIuMDU4NTk0IEwgMjk5Ljc5Mjk2OSAxOTkuMTMyODEyIEwgMzAxLjExMzI4MSAxODcuNzQyMTg4IEwgMzAyLjUyNzM0NCAyMDIuMzYzMjgxIEwgMzAzLjg5ODQzOCAxOTIuNjY3OTY5IEwgMzA1LjMxMjUgMTg0LjgxNjQwNiBMIDMwNi42Nzk2ODggMjAwLjA1NDY4OCBMIDMwOC4wOTM3NSAxODMuNDMzNTk0IEwgMzA5LjUwNzgxMiAxOTIuNjY3OTY5IEwgMzEwLjg3ODkwNiAxOTcuNzQ2MDk0IEwgMzEyLjI5Mjk2OSAxOTQuNTE1NjI1IEwgMzEzLjY2NDA2MiAyMDAuOTgwNDY5IEwgMzE1LjA3ODEyNSAyMDQuMjEwOTM4IEwgMzE2LjQ5MjE4OCAxOTkuNTkzNzUgTCAzMTcuNzY1NjI1IDE4MC44MTY0MDYgTCAzMTkuMTc5Njg4IDE4Ny40MzM1OTQgTCAzMjAuNTQ2ODc1IDE5OC41MTU2MjUgTCAzMjEuOTY0ODQ0IDE4NS43NDIxODggTCAzMjMuMzMyMDMxIDE5Ni44MjQyMTkgTCAzMjQuNzQ2MDk0IDE4OS40MzM1OTQgTCAzMjYuMTYwMTU2IDE5Ni4yMDcwMzEgTCAzMjcuNTI3MzQ0IDE3MC4zNDc2NTYgTCAzMjguOTQ1MzEyIDE5Mi4zNTkzNzUgTCAzMzAuMzEyNSAxNzguNjYwMTU2IEwgMzMxLjcyNjU2MiAxODQuNjY0MDYyIEwgMzMzLjE0MDYyNSAxNzguODEyNSBMIDMzNC40MTc5NjkgMTc1LjI3MzQzOCBMIDMzNS44MzIwMzEgMTcyLjk2NDg0NCBMIDMzNy4xOTkyMTkgMTQ4Ljk1MzEyNSBMIDMzOC42MTMyODEgMTc3LjczODI4MSBMIDMzOS45ODQzNzUgMTYyLjk2MDkzOCBMIDM0MS4zOTg0MzggMTIxLjcwNzAzMSBMIDM0Mi44MTI1IDE3MC45NjQ4NDQgTCAzNDQuMTc5Njg4IDE3Ni44MTI1IEwgMzQ1LjU5NzY1NiAxNjYuODA4NTk0IEwgMzQ2Ljk2NDg0NCAxODIuMzU1NDY5IEwgMzQ4LjM3ODkwNiAxMzQuNDg0Mzc1IEwgMzQ5Ljc5Mjk2OSAxNjUuMjY5NTMxIEwgMzUxLjA2NjQwNiAxNzAuNjU2MjUgTCAzNTIuNDgwNDY5IDE1Ny41NzQyMTkgTCAzNTMuODUxNTYyIDEyNy4yNSBMIDM1NS4yNjU2MjUgMTY0LjUgTCAzNTYuNjMyODEyIDE2Ni41IEwgMzU4LjA0Njg3NSAxMzYuOTQ1MzEyIEwgMzU5LjQ2MDkzOCAxODEuNzM4MjgxIEwgMzYwLjgzMjAzMSAxNDkuNTcwMzEyIEwgMzYyLjI0NjA5NCAxNzUuMjczNDM4IEwgMzYzLjYxNzE4OCAxNjYuMzQ3NjU2IEwgMzY1LjAzMTI1IDEzNS43MTQ4NDQgTCAzNjYuNDQ1MzEyIDEyNS43MTA5MzggTCAzNjcuNzY1NjI1IDE0Ni4wMjczNDQgTCAzNjkuMTc5Njg4IDExMC4zMTY0MDYgTCAzNzAuNTQ2ODc1IDEyNi45NDE0MDYgTCAzNzEuOTYwOTM4IDEzOC45NDkyMTkgTCAzNzMuMzMyMDMxIDExMy4zOTQ1MzEgTCAzNzQuNzQ2MDk0IDExNS44NTkzNzUgTCAzNzYuMTYwMTU2IDEyMS40MDIzNDQgTCAzNzcuNTI3MzQ0IDEyNC42MzI4MTIgTCAzNzguOTQ1MzEyIDEzMS41NTg1OTQgTCAzODAuMzEyNSA1MS4wNTg1OTQgTCAzODEuNzI2NTYyIDExMC40NzI2NTYgTCAzODMuMTQwNjI1IDEyMC4zMjQyMTkgTCAzODQuNDE0MDYyIDkwLjE1MjM0NCBMIDM4NS44MzIwMzEgODQuOTIxODc1IEwgMzg3LjE5OTIxOSAxMTMuMjQyMTg4IEwgMzg4LjYxMzI4MSA2MS4yMTQ4NDQgTCAzODkuOTgwNDY5IDcyLjc2MTcxOSBMIDM5MS4zOTQ1MzEgMTA4LjE2NDA2MiBMIDM5Mi44MDg1OTQgNzEuODM1OTM4IEwgMzk0LjE3OTY4OCA3OC40NTcwMzEgTCAzOTUuNTkzNzUgNTMuMzY3MTg4IEwgMzk2Ljk2NDg0NCA1MS4yMTA5MzggTCAzOTguMzc4OTA2IDM4LjQzMzU5NCBMIDM5OS43OTI5NjkgNTQuOTA2MjUgTCA0MDEuMDY2NDA2IDc5LjM3ODkwNiBMIDQwMi40ODA0NjkgMTA3LjcwMzEyNSBMIDQwMy44NTE1NjIgMTA4LjE2NDA2MiBMIDQwNS4yNjU2MjUgMTAxLjY5OTIxOSBMIDQwNi42MzI4MTIgODUuODQzNzUgTCA0MDguMDQ2ODc1IDY3LjgzNTkzOCBMIDQwOS40NjA5MzggNjYuNDQ5MjE5IEwgNDEwLjgyODEyNSA2OS4wNjY0MDYgTCA0MTIuMjQ2MDk0IDU2Ljc1MzkwNiBMIDQxMy42MTMyODEgMTkyLjgyMDMxMiAiLz4KPGcgZmlsbD0icmdiKDMwLjE5NjA3OCUsIDMwLjE5NjA3OCUsIDMwLjE5NjA3OCUpIiBmaWxsLW9wYWNpdHk9IjEiPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTEiIHg9IjI0Ny43MTg3NSIgeT0iMjIxLjk1NjA1NSIvPgo8L2c+CjxnIGZpbGw9InJnYigzMC4xOTYwNzglLCAzMC4xOTYwNzglLCAzMC4xOTYwNzglKSIgZmlsbC1vcGFjaXR5PSIxIj4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC05IiB4PSIyMzcuNzE4NzUiIHk9IjE3NS43ODAyNzMiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0xIiB4PSIyNDIuNzE4NzUiIHk9IjE3NS43ODAyNzMiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0xIiB4PSIyNDcuNzE4NzUiIHk9IjE3NS43ODAyNzMiLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtNyIgeD0iMjM3LjcxODc1IiB5PSIxMjkuNjAwNTg2Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMSIgeD0iMjQyLjcxODc1IiB5PSIxMjkuNjAwNTg2Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMSIgeD0iMjQ3LjcxODc1IiB5PSIxMjkuNjAwNTg2Ii8+CjwvZz4KPGcgZmlsbD0icmdiKDMwLjE5NjA3OCUsIDMwLjE5NjA3OCUsIDMwLjE5NjA3OCUpIiBmaWxsLW9wYWNpdHk9IjEiPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTEwIiB4PSIyMzcuNzE4NzUiIHk9IjgzLjQyNDgwNSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTEiIHg9IjI0Mi43MTg3NSIgeT0iODMuNDI0ODA1Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMSIgeD0iMjQ3LjcxODc1IiB5PSI4My40MjQ4MDUiLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtNSIgeD0iMjMyLjcxODc1IiB5PSIzNy4yNDkwMjMiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0yIiB4PSIyMzcuNzE4NzUiIHk9IjM3LjI0OTAyMyIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTEiIHg9IjI0Mi43MTg3NSIgeT0iMzcuMjQ5MDIzIi8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMSIgeD0iMjQ3LjcxODc1IiB5PSIzNy4yNDkwMjMiLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMiIgeD0iMjU0LjQzNzUiIHk9IjIzOS4wNzcxNDgiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0xIiB4PSIyNTkuNDM3NSIgeT0iMjM5LjA3NzE0OCIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTUiIHg9IjI2NC40Mzc1IiB5PSIyMzkuMDc3MTQ4Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtNiIgeD0iMjY5LjQzNzUiIHk9IjIzOS4wNzcxNDgiLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMiIgeD0iMjg3Ljc0MjE4OCIgeT0iMjM5LjA3NzE0OCIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTEiIHg9IjI5Mi43NDIxODgiIHk9IjIzOS4wNzcxNDgiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC01IiB4PSIyOTcuNzQyMTg4IiB5PSIyMzkuMDc3MTQ4Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtNyIgeD0iMzAyLjc0MjE4OCIgeT0iMjM5LjA3NzE0OCIvPgo8L2c+CjxnIGZpbGw9InJnYigzMC4xOTYwNzglLCAzMC4xOTYwNzglLCAzMC4xOTYwNzglKSIgZmlsbC1vcGFjaXR5PSIxIj4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0yIiB4PSIzMjEuMDg5ODQ0IiB5PSIyMzkuMDc3MTQ4Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMSIgeD0iMzI2LjA4OTg0NCIgeT0iMjM5LjA3NzE0OCIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTUiIHg9IjMzMS4wODk4NDQiIHk9IjIzOS4wNzcxNDgiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC04IiB4PSIzMzYuMDg5ODQ0IiB5PSIyMzkuMDc3MTQ4Ii8+CjwvZz4KPGcgZmlsbD0icmdiKDMwLjE5NjA3OCUsIDMwLjE5NjA3OCUsIDMwLjE5NjA3OCUpIiBmaWxsLW9wYWNpdHk9IjEiPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTIiIHg9IjM1NC4zOTA2MjUiIHk9IjIzOS4wNzcxNDgiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0xIiB4PSIzNTkuMzkwNjI1IiB5PSIyMzkuMDc3MTQ4Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMiIgeD0iMzY0LjM5MDYyNSIgeT0iMjM5LjA3NzE0OCIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTEiIHg9IjM2OS4zOTA2MjUiIHk9IjIzOS4wNzcxNDgiLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMiIgeD0iMzg3LjczODI4MSIgeT0iMjM5LjA3NzE0OCIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTEiIHg9IjM5Mi43MzgyODEiIHk9IjIzOS4wNzcxNDgiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0yIiB4PSIzOTcuNzM4MjgxIiB5PSIyMzkuMDc3MTQ4Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMiIgeD0iNDAyLjczODI4MSIgeT0iMjM5LjA3NzE0OCIvPgo8L2c+CjxnIGZpbGw9InJnYigwJSwgMCUsIDAlKSIgZmlsbC1vcGFjaXR5PSIxIj4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0xIiB4PSIyNTcuNjUyMzQ0IiB5PSIyMC4xMjEwOTQiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS05IiB4PSIyNjYuNjUyMzQ0IiB5PSIyMC4xMjEwOTQiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS02IiB4PSIyNzMuNjUyMzQ0IiB5PSIyMC4xMjEwOTQiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0xMCIgeD0iMjgwLjY1MjM0NCIgeT0iMjAuMTIxMDk0Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtOSIgeD0iMjg3LjY1MjM0NCIgeT0iMjAuMTIxMDk0Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMTEiIHg9IjI5NC42NTIzNDQiIHk9IjIwLjEyMTA5NCIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTUiIHg9IjMwMS42NTIzNDQiIHk9IjIwLjEyMTA5NCIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTgiIHg9IjMwOC42NTIzNDQiIHk9IjIwLjEyMTA5NCIvPgo8L2c+Cjwvc3ZnPgo=" alt="" style="width:70%;max-width:70%"/><figcaption>Number of projects uploaded to Dataverse and number of packages used in those projects, by month.</figcaption>
+</figure>
+
+<h2 id="usage-statistics-for-packages-loaded-at-least-twice">Usage statistics for <code>R</code> packages loaded at least twice</h2>
+
+
+
+<pre><code class="language-r code"><span class="source r"><span class="comment line number-sign r"><span class="punctuation definition comment r">#</span> count only one use per project
+</span>dat_count <span class="keyword operator assignment r">=</span> dat<span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">, <span class="meta function-call r"><span class="variable function r">.</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">date</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">min</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">date</span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span>, by <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">c</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>dataset_id<span class="punctuation definition string end r">&quot;</span></span><span class="punctuation separator parameters r">,</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>Package<span class="punctuation definition string end r">&quot;</span></span></span><span class="punctuation section parens end r">)</span></span></span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span>
+
+dat_count <span class="keyword operator assignment r">=</span> dat_count<span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">, <span class="meta function-call r"><span class="variable function r">.</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">`Number of times loaded`</span> <span class="keyword operator assignment r">=</span> .N</span><span class="punctuation section parens end r">)</span></span>, by <span class="keyword operator assignment r">=</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>Package<span class="punctuation definition string end r">&quot;</span></span></span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span>
+dat_count <span class="keyword operator assignment r">=</span> dat_count<span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r"><span class="meta function-call r"><span class="support function r">order</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="keyword operator arithmetic r">-</span>`Number of times loaded`</span><span class="punctuation section parens end r">)</span></span></span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span>
+dat_count <span class="keyword operator assignment r">=</span> dat_count<span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">`Number of times loaded` <span class="keyword operator comparison r">&gt;</span> <span class="constant numeric float decimal r">1</span></span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span>
+
+DT<span class="keyword other r">:</span><span class="keyword other r">:</span><span class="meta function-call r"><span class="variable function r">datatable</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">dat_count<span class="punctuation separator parameters r">,</span> <span class="variable parameter r">options</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="storage type r">list</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">pageLength</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">50</span></span><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">rownames</span> <span class="keyword operator assignment r">=</span> <span class="constant language r">FALSE</span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">width</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">300</span></span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+
+<!--html_preserve--><div id="htmlwidget-2583fa66a78ad14ce774" style="width:300px;height:auto;" class="datatables html-widget"></div>
+<script type="application/json" data-for="htmlwidget-2583fa66a78ad14ce774">{"x":{"filter":"none","vertical":false,"data":[["ggplot2","dplyr","foreign","stargazer","tidyverse","xtable","plyr","gridExtra","lmtest","MASS","scales","car","sandwich","reshape2","stringr","haven","data.table","readstata13","tidyr","grid","lme4","Hmisc","texreg","readxl","psych","lubridate","ggpubr","broom","RColorBrewer","arm","plm","readr","lfe","ggthemes","estimatr","cowplot","rgdal","ggrepel","lattice","multiwayvcov","devtools","survey","parallel","AER","maptools","Zelig","magrittr","zoo","reshape","countrycode","margins","sjPlot","survival","knitr","sf","sp","rio","effects","quanteda","stats","nnet","maps","pscl","pacman","igraph","interplot","dotwhisker","boot","rgeos","Matching","extrafont","Amelia","forcats","tm","purrr","mediation","here","foreach","raster","viridis","kableExtra","coefplot","mvtnorm","xlsx","mgcv","MatchIt","stm","doParallel","patchwork","rstudioapi","tibble","Matrix","gtools","coda","ggeffects","stringi","plotrix","corrplot","ggmap","jtools","rms","rdrobust","caret","openxlsx","spdep","gdata","rstan","MCMCpack","mice","memisc","GGally","ggridges","gplots","doBy","janitor","sjmisc","tidytext","apsrtable","randomForest","DataCombine","interflex","modelsummary","glmnet","weights","cjoint","rdd","Rmisc","cregg","matrixStats","lavaan","pastecs","miceadds","fastDummies","ordinal","rjags","wordcloud","hrbrthemes","fixest","sjlabelled","gtable","multcomp","geosphere","clusterSEs","splines","RCurl","ggstance","RItools","cem","ebal","factoextra","base","Rcpp","Cairo","rworldmap","lmerTest","ltm","gmodels","sna","nlme","topicmodels","ri","e1071","pROC","DescTools","emmeans","glue","clubSandwich","SnowballC","latticeExtra","dummies","tmap","mapproj","cobalt","classInt","rgenoud","fields","aod","doMC","list","network","metafor","readtext","labelled","tseries","mapdata","wesanderson","tools","plotly","ZeligChoice","grDevices","statnet","ROCR","cshapes","descr","mlogit","systemfit","interactions","writexl","utils","mfx","FactoMineR","questionr","QCA","colorspace","CBPS","panelView","rlang","XML","directlabels","pwr","rstanarm","rvest","irr","rmarkdown","msm","spatstat","forecast","abind","simcf","optimx","jsonlite","sensemakr","randomizr","SetMethods","survminer","showtext","huxtable","naniar","ivpack","VGAM","sampleSelection","gsynth","vegan","ggcorrplot","brms","rddensity","ggsci","graphics","ergm","MuMIn","DeclareDesign","polycor","R2jags","httr","WDI","rstatix","betareg","srvyr","ggExtra","lemon","egg","latex2exp","coin","reporttools","Formula","broom.mixed","summarytools","gt","vcd","methods","optmatch","FindIt","nFactors","splitstackshape","prediction","tictoc","remotes","bayesplot","performance","psy","SDMTools","bit64","doRNG","rpart","snow","gbm","lsr","VIM","ri2","imputeTS","sjstats","PanelMatch","usmap","rnaturalearth","ggforce","strucchange","wnominate","beepr","xts","stringdist","pander","zeligverse","cluster","visreg","did","glmmADMB","sciplot","pbapply","sqldf","effsize","ineq","runjags","gpclib","merTools","ggbeeswarm","ggraph","tigris","tidycensus","table1","simPH","quantreg","moments","RSQLite","splm","pcse","GPArotation","PRROC","ggfortify","grf","glmmTMB","skimr","arsenal","tikzDevice","pBrackets","manifestoR","pracma","brglm","truncnorm","pglm","digest","wfe","xgboost","TOSTER","expss","tables","TeachingDemos","RcppArmadillo","numDeriv","emIRT","zipcode","commarobust","lm.beta","mitools","olsrr","semTools","statar","meta","spatialreg","flextable","coxme","caTools","Synth","urca","R2WinBUGS","compiler","rbounds","ggtern","xlsxjars","assertthat","rlist","reticulate","ggalluvial","rsample","corrgram","ggsignif","fst","quanteda.textstats","quanteda.textmodels","logr","doSNOW","sem","BayesTree","basicspace","rJava","chron","XLConnect","vars","rmeta","mnormt","mcmcplots","DBI","np","ggalt","DAMisc","shape","loo","lsmeans","rjson","ape","rddtools","ranger","dismo","stopwords","sm","tableone","text2vec","future","conflicted","furrr","gtsummary","effectsize","separationplot","locfit","EnvStats","exactRankTests","RgoogleMaps","hexbin","slam","reldist","MCMCglmm","ncdf4","logistf","poweRlaw","iterators","tile","party","RStata","dtplyr","Rtsne","verification","glmmML","tmaptools","erer","pdftools","pryr","xml2","rdlocrand","fmsb","ipumsr","modelr","rcompanion","glm.predict","ngram","states","viridisLite","tidybayes","ldatuning","starpolishr","BayesFactor","marginaleffects","fracdiff","ggmcmc","sfsmisc","calibrate","btergm","checkpoint","gam","fBasics","vioplot","Lmoments","gmm","rpart.plot","intergraph","png","BBmisc","dbarts","plotROC","quantmod","spacyr","timeDate","sysfonts","bife","lazyeval","htmlTable","ggspatial","renv","oddsratio","vtable","mapview","ggtext","lwgeom","gghighlight","hdm","leaflet","epiR","austin","akima","scatterplot3d","gee","doMPI","combinat","geepack","MatchingFrontier","oc","corpcor","gvlma","AICcmodavg","KRLS","mirt","robust","PBSmapping","bootstrap","shiny","plot3D","ellipse","nortest","ggsn","xergm","mokken","spduration","binom","choroplethr","nloptr","rgl","geometry","phyloseq","picante","corrr","bbmle","twitteR","R.utils","dataverse","dbplyr","rnaturalearthdata","tidyselect","ggplotify","qwraps2","spData","cmdstanr","WeightIt","rtweet","standardize","ZeligMultilevel","rtf","MSBVAR","textclean","ei","leaps","spgwr","quadprog","statmod","RTextTools","proxy","BMA","RecordLinkage","klaR","SuperLearner","mi","sparsereg","robustbase","yaml","semPlot","robustHD","R2OpenBUGS","frailtypack","anytime","fuzzyjoin","rockchalk","colorRamps","dynlm","likert","qdap","shinystan","fs","tinytex","gtrendsR","BRugs","dataMaid","coxed","tidygraph","dmetar","ivreg","anesrake","ATE","progress","VennDiagram","rmapshaper","plspm","missForest","MLmetrics","smacof","feather","cdlTools","crayon","Metrics","ggpmisc","units","tidymodels","parameters","Rfast","tidylog","quanteda.textplots","eha","mosaic","lda","polywog","NPC","wru","blme","qgraph","maxLik","tmvtnorm","WhatIf","neuralnet","FSA","sensitivitymw","venn","openssl","RcppRoll","kernlab","date","ez","tokenizers","multicon","cvTools","PerformanceAnalytics","beanplot","prettyR","preText","RSA","DHARMa","brglm2","diagis","dendextend","multilevel","faux","magick","BMS","speedglm","faraway","rprojroot","rasterVis","fpc","spatialEco","ggmosaic","numform","DT","webshot","urbnmapr","stats4","newsmap","vctrs","officer","circlize","robumeta","bestNormalize","svglite","lsa","DirectEffects","gganimate","changepoint","LSX","gamlss","see","qualtRics","eurostat","NbClust","pdp","vroom","pheatmap","qdapRegex","bcf","fect","ctgt","Design","spam","ggthemr","biglm","geoR","gcookbook","svMisc","tcltk","fitdistrplus","latentnet","pbkrtest","inline","KernSmooth","fossil","dclone","miscTools","goji","RJSONIO","entropy","causalsens","copula","formattable","gender","dichromat","RSiena","shapefiles","Weighted.Desc.Stat","dgo","MplusAutomation","GISTools","ggjoy","datasets","multcompView","gstat","acs","MNP","ecm","repmis","quanteda.dictionaries","BradleyTerry2","QuantPsyc","RSelenium","eeptools","spacetime","MBESS","nleqslv","DiagrammeR","mlr","ResourceSelection","flexmix","gdxrrw","rsq","NetworkInference","rsvd","influence.ME","poliscidata","stminsights","reghelper","geofacet","LiblineaR","fontcm","choroplethrMaps","ggiraphExtra","widyr","poLCA","facetscales","BayesPostEst","itsadug","BAS","partykit","htmltools","ggh4x","textdata","ggstatsplot","epitools","quanteda.corpora","flexsurv","nngeo","lavaan.survey","openintro","wbstats","extraDistr","BART","ade4","alpaca","ggnetwork","vip","mltools","amen","bacondecomp","bayestestR","keras","deldir","hms","segmented","R.matlab","htmlwidgets","DRDID","specr","clipr","ggpattern","collapse","apaTables","CircStats","mrp","mrpdata","arfima","tree","mc2d","permute","fUnitRoots","RWeka","TSA","QMSS","usdm","minqa","languageR","diagram","NLP","ggm","eiPack","epiDisplay","random","HEIfunctions","spBayes","treatSens","mstate","mboost","HH","monomvn","optiscale","circular","rootSolve","bcp","devEMF","simex","koRpus","ggplot","gapminder","packrat","mclogit","albersusa","WRS2","VineCopula","RVAideMemoire","versions","QCAGUI","RArcInfo","snowfall","modeest","ppcor","splines2","rethinking","IRanges","easyGgplot2","compositions","mda","utf8","formula.tools","TraMineR","WeightedCluster","berryFunctions","RPostgreSQL","MCMCvis","sphet","metafolio","gridBase","carData","gsubfn","graphicsQC","itertools","signal","expm","ggnet","Rmpi","StanHeaders","RSpectra","icaeDesign","broman","NetMix","networkD3","forestplot","tensorflow","waffle","censReg","jagsUI","INLA","ANOVAreplication","dfoptim","brant","sessioninfo","pvclust","DesignLibrary","bibliometrix","mvnfast","equivalence","sampling","texteffect","varhandle","scoring","nlWaldTest","githubinstall","velox","bggum","papeR","ggdist","recipes","electionsBR","redist","panelAR","coefplot2","SparseM","LSS","ggiraph","geojsonio","CausalImpact","Publish","vdem","WebPower","qte","frailtyEM","frailtySurv","xfun","insight","wordcloud2","mclust","somebm","tableHTML","base64enc","lawstat","tsibble","HonestDiD","webshot2","lpdensity","usethis","pbmcapply","graphlayouts","irtoys","textstem","semTable","rbow","BiocManager","dfadjust","artyfarty","zaminfluence","LaplacesDemon","EdSurvey","glm2","CircSpatial","timeSeries","sandwhich","R.methodsS3","matlab","ROAuth","anominate","bursts","bda","openNLP","RI2by2","mvnormtest","nonnest2","SemiParBIVProbit","DMwR","translateR","lhs","kknn","RSNNS","QCApro","clue","bayesm","endorse","animation","BenfordTests","attrition","taRifx","McSpatial","oce","games","lmodel2","norm","pamr","emdist","randomForestSRC","frontier","Rglpk","SPARQL","bartMachine","C50","ascii","ca","Gmisc","sensitivitymv","SemiPar","afex","multinomRob","ergm.count","cocor","brm","pbivnorm","superdiag","tis","magic","pwt","rr","ExtremeBounds","bindata","mellonMisc","heatmapFit","sas7bdat","rlecuyer","astsa","psychometric","testthat","jpeg","genderizeR","oglmx","mmpf","Imap","mapDK","MultinomialCI","R2admb","fGarch","ForeCA","xergm.common","modmarg","piecewiseSEM","heavy","pmr","extrafontdb","noncensus","do","Quandl","rbenchmark","hIRT","tnet","DAAG","eiCompare","Exact","EBMAforecast","streg","ifultools","BaylorEdPsych","cmvnorm","fredr","AlgDesign","spatialprobit","QRM","tesseract","sophistication","dotCall64","cleangeo","dyn","irlba","showtextdb","deming","rebus","democracyData","fiftystater","googleLanguageR","nomep","lpSolve","Rvoteview","tsDyn","downloader","markdown","blockTools","ivmodel","syuzhet","Rarity","GWmodel","arabicStemR","rowr","RRreg","reader","lmPerm","clusterSim","clValid","TMB","stmCorrViz","fastmatch","minpack.lm","superheat","wordVectors","yarrr","compute.es","compactr","dynsim","tjbal","BSDA","export","popbio","causalTree","Bullock","FNN","limSolve","rdpower","OpenMx","ancom.R","Benchmarking","DataExplorer","testit","BEST","invgamma","hier.part","psycho","urbnthemes","radiant.model","GADMTools","vegetarian","gdalUtils","gratia","mgcViz","mirtCAT","tnam","textir","shadowtext","santoku","LMERConvenienceFunctions","infer","ragg","shinyjs","overlapping","spDataLarge","oaxaca","countreg","HDtest","RMySQL","causalweight","edstan","benford.analysis","fastLink","formatR","jiebaR","qvcalc","automap","parrot","DiagrammeRsvg","rsvg","ivdesc","fabricatr","experiment","ipw","REdaS","backports","overlap","codebook","timelineS","misreport","KMsurv","vietnamcode","etable","mlbench","quickmatch","rcbalance","ggnewscale","dynpanel","fANCOVA","mgsub","TAM","sirt","biostat3","changepoint.np","socviz","WriteXLS","autumn","nmisc","exact2x2","gsl","jbmisc","swfscMisc","binsreg","robustlmm","tm.plugin.factiva","qpcR","pmdplyr","brew","mFilter","aods3","gmapsdistance","googleway","legislatoR","finalfit","manipulate","randomcoloR","colorBlindness","SDMPlay","proj4","class","dnr","correlation","argo","fpp","prais","RPostgres","ggfittext","designmatch","urltools","starbility","schoolmath","ICC","dtw","TSclust","powerMediation","rspatial","konfound","GLMMadaptive","dynamac","gutenbergr","SortedEffects","geobr","moderndive","zipWRUext2","dagitty","h2o","elastic","Kendall","bookdown","cld2","vdemdata","paletteer","robomit","httpuv","simpleboot","qvalue","future.apply","linkcomm","conjoint","zeallot","shades","TTR","ridge","mixtools","iml","precrec","esc","RobustSE","lmridge","fastglm","htmltab","doStata","tidyquant","ids","DESeq2","roll","ALEPlot","lime","ggtree","fda","USAboundaries","Rwordseg","easypackages","essurvey","gginnards","ggminimal","measurements","abjutils","ROCit","BayesianTools","bizdays","augsynth","tidysynth","ggbiplot","groundhog","cjpowR","colorblindr","psidR","transformr","qqman","arrow","plink","ritest","DIDdesign","readit","GetFREData","keyplayer","geomtextpath","PoissonBinomial","BIFIEsurvey","intsvy","roperators","udpipe","misty","popdictR","hommel","ggeasy","zTree","geodist","KRLS2","terra"],[2092,1583,1361,1243,1136,854,796,721,701,664,631,606,579,579,557,535,480,465,455,451,413,396,389,385,360,359,354,350,330,280,267,257,247,241,238,233,213,204,200,194,189,187,181,172,168,166,166,155,154,152,152,150,149,147,144,143,138,137,136,132,130,127,122,122,121,120,119,117,115,115,115,113,113,112,112,108,107,105,105,105,103,102,100,99,98,98,98,97,96,95,95,93,93,92,90,89,88,88,87,87,85,85,83,79,78,77,75,74,73,73,73,71,70,68,68,67,66,64,62,62,62,61,60,60,59,58,56,55,54,54,53,52,52,51,50,48,47,47,46,44,44,44,43,43,43,43,42,42,42,42,41,41,41,41,41,40,39,39,38,38,38,37,37,37,37,37,36,36,36,36,36,35,35,34,34,34,33,33,33,33,33,33,33,32,32,32,32,32,31,31,31,30,30,30,30,30,30,30,29,29,29,28,28,28,28,28,28,27,27,27,27,27,26,26,26,25,25,25,25,25,25,25,24,24,24,24,24,24,23,23,23,23,23,23,23,23,23,22,22,22,22,21,21,21,21,21,20,20,20,20,20,20,19,19,19,19,19,19,18,18,18,18,18,18,18,18,18,18,18,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,16,16,16,16,16,16,16,16,16,16,16,15,15,15,15,15,15,15,15,15,15,15,15,15,15,14,14,14,14,14,14,14,14,14,14,14,14,14,13,13,13,13,13,13,13,13,13,13,13,13,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Package<\/th>\n      <th>Number of times loaded<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":50,"columnDefs":[{"className":"dt-right","targets":1},{"name":"Package","targets":0},{"name":"Number of times loaded","targets":1}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script><!--/html_preserve-->
+<section class="footnotes" data-footnotes>
+<ol>
+<li id="fn-1">
+<p><code>renv</code> was not able to parse every script. <a href="#fnref-1" class="footnote-backref" data-footnote-backref data-footnote-backref-idx="1" aria-label="Back to reference 1">↩</a></p>
+
+</li>
+
+</ol>
+</section>
+  </div>
+  <div class="split-source" aria-live="polite">
+    <pre><code id="source-code">Loading source...</code></pre>
+  </div>
+</div>
+
+      </article>
+
+      
+
+
+    </main>
+
+  </div>
+
+  <footer class="site-footer">
+  <p>Built with <a href="https://vincentarelbundock.github.io/calepin">
+    
+    Calepin
+    
+  </a></p>
+</footer>
+</body>
+</html>

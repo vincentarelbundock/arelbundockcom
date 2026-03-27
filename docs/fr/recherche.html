@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recherche — Vincent Arel-Bundock</title>
+  
+  
+  
+  <link rel="stylesheet" href="/assets/page.css">
+  <link rel="stylesheet" href="/assets/calepin.css">
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '\\[', right: '\\]', display: true}
+    ],
+    ignoredClasses: ['nodollar']
+  });"></script>
+  
+</head>
+<body>
+  <a href="#main-content" class="visually-hidden focusable">Skip to main content</a>
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="navbar-inner">
+    <button class="navbar-btn navbar-toggle" id="sidebar-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+    </button>
+    
+<ul class="navbar-nav left" id="navbar-left-menu">
+  
+  
+  
+  
+    
+      
+  <li>
+    <a href="/fr/index.html">
+      À propos
+    </a>
+  </li>
+      
+  <li>
+    <a href="/fr/blogue.html">
+      Blogue
+    </a>
+  </li>
+      
+  <li>
+    <a href="/fr/recherche.html">
+      Recherche
+    </a>
+  </li>
+      
+  <li>
+    <a href="/fr/livres.html">
+      Livres
+    </a>
+  </li>
+      
+  <li>
+    <a href="/fr/code.html">
+      Code
+    </a>
+  </li>
+      
+  <li>
+    <a href="/fr/donnees.html">
+      Donnees
+    </a>
+  </li>
+      
+    
+  
+  
+</ul>
+
+    <ul class="navbar-nav right">
+  
+  
+  <li>
+    <a href="mailto:vincent.arel-bundock@umontreal.ca">
+      <span class="nav-icon" style="-webkit-mask-image: url(/assets/fontawesome/solid/envelope.svg); mask-image: url(/assets/fontawesome/solid/envelope.svg); width: 20px; height: 20px;"></span>
+      
+      
+    </a>
+  </li>
+  
+  
+  
+  <li>
+    <a href="https://bsky.app/profile/vincentab.bsky.social">
+      <span class="nav-icon" style="-webkit-mask-image: url(/assets/fontawesome/brands/bluesky.svg); mask-image: url(/assets/fontawesome/brands/bluesky.svg); width: 20px; height: 20px;"></span>
+      
+      
+    </a>
+  </li>
+  
+  
+  
+  <li>
+    <a href="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&hl">
+      <span class="nav-icon" style="-webkit-mask-image: url(/assets/fontawesome/brands/google-scholar.svg); mask-image: url(/assets/fontawesome/brands/google-scholar.svg); width: 20px; height: 20px;"></span>
+      
+      
+    </a>
+  </li>
+  
+  
+  
+  
+  
+  <li><a href="/research.html" hreflang="en" title="English" style="font-size:1.4em;line-height:1">🇬🇧</a></li>
+  
+  
+  
+  
+  
+  <li>
+  <button class="navbar-btn" data-search-toggle aria-label="Search (Ctrl+K)">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+  </button>
+</li>
+<div class="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="search-modal">
+    <div class="search-input-wrap">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input class="search-input" type="text" placeholder="Search..." aria-label="Search" aria-controls="search-results" aria-autocomplete="list" role="combobox" aria-expanded="false">
+      <span class="search-kbd">Esc</span>
+    </div>
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results">
+      <div class="search-hint">Start typing to search... <span class="search-kbd">Ctrl</span>+<span class="search-kbd">K</span></div>
+    </div>
+    <div class="visually-hidden" aria-live="polite" id="search-status"></div>
+  </div>
+</div>
+<script type="module">
+  const overlay = document.querySelector('.search-overlay');
+  const toggle = document.querySelector('[data-search-toggle]');
+  const input = overlay.querySelector('.search-input');
+  const resultsEl = overlay.querySelector('.search-results');
+  let selectedIdx = -1;
+
+  // Preload pagefind immediately
+  const pagefind = await import('/pagefind/pagefind.js');
+
+  function escHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  const statusEl = document.getElementById('search-status');
+
+  async function doSearch(query) {
+    if (!query.trim()) {
+      resultsEl.innerHTML = '<div class="search-hint">Start typing to search... <span class="search-kbd">Ctrl</span>+<span class="search-kbd">K</span></div>';
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+      statusEl.textContent = '';
+      selectedIdx = -1;
+      return;
+    }
+
+    const search = await pagefind.search(query);
+    const results = await Promise.all(search.results.slice(0, 15).map(r => r.data()));
+    selectedIdx = -1;
+    input.removeAttribute('aria-activedescendant');
+
+    if (results.length === 0) {
+      resultsEl.innerHTML = '<div class="search-hint">No results found.</div>';
+      input.setAttribute('aria-expanded', 'false');
+      statusEl.textContent = 'No results found.';
+      return;
+    }
+
+    input.setAttribute('aria-expanded', 'true');
+    statusEl.textContent = results.length + ' result' + (results.length === 1 ? '' : 's') + ' found.';
+    resultsEl.innerHTML = results.map((r, i) =>
+      '<a class="search-result" id="search-result-' + i + '" role="option" href="' + escHtml(r.url) + '">' +
+        '<div class="search-result-title">' + escHtml(r.meta.title || r.url) + '</div>' +
+        '<div class="search-result-text">' + (r.excerpt || '') + '</div>' +
+      '</a>'
+    ).join('');
+  }
+
+  function updateSelected() {
+    const items = resultsEl.querySelectorAll('.search-result');
+    items.forEach((el, i) => {
+      el.classList.toggle('selected', i === selectedIdx);
+      el.setAttribute('aria-selected', i === selectedIdx ? 'true' : 'false');
+    });
+    if (items[selectedIdx]) {
+      items[selectedIdx].scrollIntoView({ block: 'nearest' });
+      input.setAttribute('aria-activedescendant', 'search-result-' + selectedIdx);
+    }
+  }
+
+  function open() {
+    overlay.classList.add('active');
+    input.value = '';
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
+    resultsEl.innerHTML = '<div class="search-hint">Start typing to search... <span class="search-kbd">Ctrl</span>+<span class="search-kbd">K</span></div>';
+    statusEl.textContent = '';
+    selectedIdx = -1;
+    setTimeout(() => input.focus(), 50);
+  }
+  function close() {
+    overlay.classList.remove('active');
+    // Return focus to the toggle button
+    if (toggle) toggle.focus();
+  }
+
+  let debounce = null;
+  input.addEventListener('input', function() {
+    clearTimeout(debounce);
+    debounce = setTimeout(() => doSearch(input.value), 100);
+  });
+
+  input.addEventListener('keydown', function(e) {
+    const items = resultsEl.querySelectorAll('.search-result');
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      selectedIdx = Math.min(selectedIdx + 1, items.length - 1);
+      updateSelected();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      selectedIdx = Math.max(selectedIdx - 1, 0);
+      updateSelected();
+    } else if (e.key === 'Enter' && items[selectedIdx]) {
+      e.preventDefault();
+      items[selectedIdx].click();
+    }
+  });
+
+  if (toggle) toggle.addEventListener('click', open);
+  overlay.addEventListener('click', function(e) {
+    if (e.target === overlay) close();
+  });
+  document.addEventListener('keydown', function(e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); open(); }
+    if (e.key === 'Escape') close();
+  });
+</script>
+  
+  
+  
+  <li>
+  <button class="navbar-btn" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+    <span class="icon-sun" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+    <span class="icon-moon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+  </button>
+</li>
+<script src="/assets/theme.js"></script>
+  
+  
+</ul>
+  </div>
+</nav>
+
+  <div class="site-container no-sidebar">
+
+    <main id="main-content" class="content-main">
+      <article>
+        
+
+<nav class="breadcrumbs" aria-label="Breadcrumbs">
+  
+  
+    <a href="/">Home</a>
+    <span class="separator">/</span>
+  
+  
+  
+    <a href="/fr/">Fr</a>
+    <span class="separator">/</span>
+  
+  
+  
+    <span aria-current="page">Recherche</span>
+  
+  
+</nav>
+
+
+<header class="page-header">
+  <h1>Recherche</h1>
+  
+  
+  
+</header>
+
+<div class="split-wrapper">
+  <div class="split-rendered">
+    <p>Les données et le code utilisés dans mes recherches sont généralement archivés par l’<a href="https://osf.io/w3kf4/">Open Science Foundation.</a></p>
+<h2 id="livres">Livres</h2>
+<ul>
+<li>Arel-Bundock, Vincent. 2026. <em>Model to Meaning: How to Interpret Statistical Models with <code>marginaleffects</code> for R and Python. CRC Press.</em>
+<ul>
+<li><a href="https://marginaleffects.com">Version en ligne gratuite</a>
+</li>
+<li><a href="https://routledge.com/9781032908724">Version papier</a> disponible chez Routledge.
+</li>
+<li><a href="https://doi.org/10.1080/01621459.2026.2626478">Compte rendu</a> du professeur Betancourt dans le <em>Journal of the American Statistical Association.</em>
+</li>
+</ul>
+</li>
+<li>
+<p>Arel-Bundock. 2021. <a href="/research/arel-bundock_2021_analyse_causale_et_methodes_quantitatives.pdf">Analyse Causale et Méthodes Quantitatives.</a> Presses de l’Université de Montréal.</p>
+</li>
+</ul>
+<h2 id="articles">Articles</h2>
+<ul>
+<li>Arel-Bundock, Briggs, Doucouliagos, Avina Mendoza, and Stanley. 2026 <a href="/research/arel-bundock_briggs_doucouliagos_avina_stanley_2025_quantitative_political_science_research_is_greatly_underpowered.pdf">Quantitative political science research is greatly underpowered.</a> <em>Journal of Politics</em>
+</li>
+<li>Arel-Bundock, Pelc. 2026 <a href="/research/arel-bundock_pelc_2025_buy_in_for_buyouts_attitudes_toward_compensation_for_reforms.pdf">Buy-in for buyouts: attitudes toward compensation for reforms.</a> <em>Journal of Politics.</em>
+</li>
+<li>Rohrer, Arel-Bundock. 2026. <a href="/research/rohrer_arel-bundock_2025_models_as_prediction_machines_how_to_convert_confusing_coefficients_into_clear_quantities.pdf">Models as prediction machines: How to convert confusing coefficients into clear quantities</a>. <em>Advances in Methods and Practices in Psychological Science.</em>
+</li>
+<li>Fraccaroli, Arel-Bundock, Blyth. 2026. <a href="https://doi.org/10.1080/13563467.2025.2504392">What do central bankers talk about when they talk about inflation? The rise and fall of inflation narratives.</a> <em>New Political Economy.</em>
+</li>
+<li>Roland, Arel-Bundock, Crasnic, Romgens. 2025. <a href="/research/roland_arel-bundock_crasnic_romgens_2025_what_do_citizens_in_tax_havens_think.pdf">What do citizens in tax havens think? The EU blacklist and public opinion in Switzerland</a>. <em>Journal of European Integration.</em>
+</li>
+<li>Arel-Bundock, Greifer, Heiss. 2024. <a href="/research/arel-bundock_greifer_heiss_2024_how_to_interpret_statistical_models_using_marginaleffects_in_r_and_python.pdf">How to interpret statistical models using marginaleffects in R and Python.</a> <em>Journal of Statistical Software.</em>
+</li>
+<li>Arel-Bundock, McCrain. 2024. <a href="/research/arel-bundock_mccrain_2023_software_citations_in_political_science.pdf">Software citations in political science.</a> <em>PS: Political Science.</em>
+</li>
+<li>Arel-Bundock, Lechner. 2024. <a href="/research/arel-bundock_lechner_2024_the_power_of_boilerplate_bilateralism_plurilateralism_and_the_international_tax_system.pdf">The power of boilerplate: bilateralism, plurilateralism, and the international tax system.</a> <em>International Interactions.</em>
+</li>
+<li>Avina, Arel-Bundock, Blais, De la Feria, Harell. 2023. <a href="/research/avina_arel-bundock_blais_de_la_feria_harell_2023_outgroup_bias_and_the_unacceptability_of_tax_fraud.pdf">Outgroup bias and the unacceptability of tax fraud.</a> <em>Political Studies Review.</em>
+</li>
+<li>Arel-Bundock, Blais. 2023. <a href="/research/arel-bundock_blais_2023_where_should_multinationals_pay_taxes.pdf">Where Should Multinationals Pay Taxes?</a> <em>International Studies Quarterly.</em>
+</li>
+<li>St-Georges, Arel-Bundock, Blais, Avina. 2023. <a href="/research/st_georges_arel-bundock_blais_avina_2023_jobs_and_punishment_public_opinion_on_leniency_for_white_collar_crime.pdf">Jobs and punishment: public opinion on leniency for white-collar crime.</a> <em>Political Research Quarterly.</em>
+</li>
+<li>Arel-Bundock. 2022. <a href="/research/arel-bundock_2022_the_double_bind_of_qualitative_comparative_analysis.pdf">The double bind of qualitative comparative analysis.</a> <em>Sociological Methods and Research.</em>
+</li>
+<li>Arel-Bundock. 2022. <a href="/research/arel-bundock_2022_modelsummary_data_and_model_summaries_in_r.pdf">modelsummary: data and model summaries in R.</a> <em>Journal of Statistical Software.</em>
+</li>
+<li>Blais, Guntermann, Arel-Bundock, Dassonneville, Laslier, Peloquin-Skulski. 2022. <a href="/research/blais_guntermann_arel-bundock_dassonneville_laslier_péloquin_skulski_2022_party_preference_representation.pdf">Party preference representation.</a> <em>Party Politics.</em>
+</li>
+<li>Nadeau, Daoust, Arel-Bundock. 2020. <a href="/research/nadeau_daoust_arel-bundock_2020_the_market_the_state_and_satisfaction_with_democracy.pdf">The market, the state, and satisfaction with democracy.</a> <em>West European Politics.</em>
+</li>
+<li>Arel-Bundock, Peinhardt, Pond. 2020. <a href="/research/arel-bundock_peinhardt_pond_2020_political_risk_insurance_a_new_firm_level_dataset.pdf">Political risk insurance: a new firm-level dataset.</a> <em>Journal of Conflict Resolution.</em>
+</li>
+<li>Sevi, Avina, Peloquin-Skulski, Heisbourg, Vegas, Coulombe, Arel-Bundock, Loewen, Blais. 2020. <a href="/research/sevi_avina_peloquin-skulski_heisbourg_vegas_coulombe_arel-bundock_loewen_blais_2020_logarithmic_vs_linear_visualizations_of_covid_19_cases_do_not_affect_citizens_support_for_confinement.pdf">Logarithmic vs. linear visualizations of COVID-19 cases do not affect citizens’ support for confinement.</a> <em>Canadian Journal of Political Science.</em>
+</li>
+<li>Arel-Bundock, Pelc. 2019. <a href="/research/arel-bundock_pelc_2018_when_can_multiple_imputation_improve_regression_estimates.pdf">When Can Multiple Imputation Improve Regression Estimates?</a> <em>Political Analysis.</em>
+</li>
+<li>Johnson, Arel-Bundock, Portniaguine. 2019. <a href="/research/johnson_arel-bundock_portniaguine_2019_adding_rooms_onto_a_house_we_love_central_banking_after_the_global_financial_crisis.pdf">Adding rooms onto a house we love: central banking after the global financial crisis.</a> <em>Public Administration.</em>
+</li>
+<li>Nadeau, Arel-Bundock, Daoust. 2019. <a href="/research/nadeau_arel-bundock_daoust_2019_satisfaction_with_democracy_and_the_american_dream.pdf">Satisfaction with democracy and the American dream.</a> <em>Journal of Politics.</em>
+</li>
+<li>Arel-Bundock, Blais, Dassonneville. 2019. <a href="/research/arel-bundock_blais_dassonneville_2019_do_voters_benchmark_economic_performance.pdf">Do voters benchmark economic performance?</a> <em>British Journal of Political Science</em>
+</li>
+<li>Sevi, Arel-Bundock, Blais. 2018. <a href="/research/sevi_arel-bundock_blais_2018_do_women_get_fewer_votes_no.pdf">Do women get fewer votes? No.</a> <em>Canadian Journal of Political Science.</em>
+</li>
+<li>Arel-Bundock, Parinandi. 2018. <a href="/research/arel-bundock_parinandi_2018_conditional_tax_competition_in_the_american_states.pdf">Conditional tax competition in the American States.</a> <em>Journal of Public Policy.</em>
+</li>
+<li>Arel-Bundock, Enevoldsen, Yetman. 2018. <a href="/research/arel-bundock_enevoldsen_yetman_2018_countrycode_an_r_package_to_convert_country_names_and_country_codes.pdf">Countrycode: an R package to convert country names and country codes.</a> <em>The Journal of Open Source Software.</em>
+</li>
+<li>Arel-Bundock. 2017. <a href="/research/arel-bundock_2017_the_unintended_consequences_of_bilateralism_treaty_shopping_and_international_tax_policy.pdf">The Unintended Consequences of Bilateralism: Treaty Shopping and International Tax Policy.</a> <em>International Organization.</em>
+</li>
+<li>Arel-Bundock. 2017. <a href="/research/arel-bundock_2017_the_political_determinants_of_foreign_direct_investment_a_firm_level_analysis.pdf">The political determinants of foreign direct investment: a firm-level analysis.</a> <em>International Interactions.</em>
+</li>
+<li>Arel-Bundock, Atkinson, Potter. 2015. <a href="/research/arel-bundock_atkinson_potter_2015_the_limits_of_foreign_aid_diplomacy_how_bureaucratic_design_shapes_aid_distribution.pdf">The limits of foreign aid diplomacy: how bureaucratic design shapes aid distribution.</a> <em>International Studies Quarterly.</em>
+</li>
+<li>Clark, Arel-Bundock. 2013. <a href="/research/clark_arel-bundock_2013_independent_but_not_indifferent_partisan_bias_in_monetary_policy_at_the_fed.pdf">Independent but not indifferent: partisan bias in monetary policy at the Fed.</a> <em>Economics &amp; Politics.</em>
+</li>
+</ul>
+<h2 id="chapitres-et-comptes-rendus">Chapitres et comptes rendus</h2>
+<ul>
+<li>Heitmüller, Hearson, Arel-Bundock. 2023. <a href="/research/heitmuller_hearson_arel-bundock_2023_tax_treaty_norms_among_lower-income_countries_and_the_role_of_the_un_model_past_present_and_potential.pdf">Tax treaty norms among lower-income countries and the role of the UN model: past, present and potential.</a> <em>International Center for Tax &amp; Development.</em>
+</li>
+<li>Arel-Bundock, Worthington. 2020. <a href="/research/arel-bundock_worthington_2020_merging_interests_when_domestic_firms_shapes_FDI_policy.pdf">(Book Review) Merging interests: When domestic firms shape FDI policy.</a> <em>Perspectives on Politics.</em>
+</li>
+</ul>
+
+  </div>
+  <div class="split-source" aria-live="polite">
+    <pre><code id="source-code">Loading source...</code></pre>
+  </div>
+</div>
+
+      </article>
+
+      
+
+<nav class="page-nav" aria-label="Page navigation">
+  
+  <a href="/fr/blogue.html" class="prev">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+    <span>
+      <span class="label">Previous</span><br>
+      Blogue
+    </span>
+  </a>
+  
+  
+  <a href="/fr/livres.html" class="next">
+    <span>
+      <span class="label">Next</span><br>
+      Livres
+    </span>
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 5 7 7-7 7"/><path d="M5 12h14"/></svg>
+  </a>
+  
+</nav>
+
+
+    </main>
+
+  </div>
+
+  <footer class="site-footer">
+  <p>Built with <a href="https://vincentarelbundock.github.io/calepin">
+    
+    Calepin
+    
+  </a></p>
+</footer>
+</body>
+</html>
