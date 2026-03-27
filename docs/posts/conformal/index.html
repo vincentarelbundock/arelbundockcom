@@ -1532,17 +1532,17 @@ $Z$ equal to $1-\alpha$, for a user-specified error rate $\alpha$. To achieve th
 
 <pre><code class="language-r code"><span class="source r"><span class="meta function-call r"><span class="variable function r">conformal</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="meta function-call r"><span class="support function r">rnorm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="constant numeric float decimal r">100</span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">mean</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">0</span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">sd</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">1</span></span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span></span></code></pre>
 
-<pre><code class="output">> [1] -2.369195  2.498355</code></pre>
+<pre><code class="output">> [1] -1.738590  1.658166</code></pre>
 
 
 <pre><code class="language-r code"><span class="source r"><span class="meta function-call r"><span class="variable function r">conformal</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="meta function-call r"><span class="support function r">rnorm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="constant numeric float decimal r">100</span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">mean</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">10</span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">sd</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">1</span></span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span></span></code></pre>
 
-<pre><code class="output">> [1]  7.996163 12.780655</code></pre>
+<pre><code class="output">> [1]  8.050166 12.181008</code></pre>
 
 
 <pre><code class="language-r code"><span class="source r"><span class="meta function-call r"><span class="variable function r">conformal</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="meta function-call r"><span class="support function r">rnorm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="constant numeric float decimal r">100</span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">mean</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">0</span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">sd</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">10</span></span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span></span></code></pre>
 
-<pre><code class="output">> [1] -30.61621  30.78372</code></pre>
+<pre><code class="output">> [1] -22.11873  19.86985</code></pre>
 
 <h5 id="coverage">Coverage</h5>
 <p>We can check the coverage of those bounds by running some simulations. The next function generates two separate samples: $X$ and $Z$. Then, it builds prediction sets using $X$, and checks if the values in $Z$ fall within the bounds of that set. Finally, we report the mean covedrage across 1000 simulations. We repeat the experiment a few times with different parameters of the data generation function, and with :</p>
@@ -1560,26 +1560,26 @@ $Z$ equal to $1-\alpha$, for a user-specified error rate $\alpha$. To achieve th
 <span class="comment line number-sign r"><span class="punctuation definition comment r">#</span> Different DGP parameters
 </span><span class="meta function-call r"><span class="support function r">mean</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="meta function-call r"><span class="support function r">replicate</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="constant numeric float decimal r">1000</span><span class="punctuation separator parameters r">,</span> <span class="meta function-call r"><span class="support function r">simulate</span>(</span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span></span></code></pre>
 
-<pre><code class="output">> [1] 0.950794</code></pre>
+<pre><code class="output">> [1] 0.950325</code></pre>
 
 
 <pre><code class="language-r code"><span class="source r">
 <span class="meta function-call r"><span class="support function r">mean</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="meta function-call r"><span class="support function r">replicate</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="constant numeric float decimal r">1000</span><span class="punctuation separator parameters r">,</span> <span class="meta function-call r"><span class="support function r">simulate</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">mean</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">10</span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">sd</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">1</span></span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span></span></code></pre>
 
-<pre><code class="output">> [1] 0.950047</code></pre>
+<pre><code class="output">> [1] 0.95021</code></pre>
 
 
 <pre><code class="language-r code"><span class="source r">
 <span class="meta function-call r"><span class="support function r">mean</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="meta function-call r"><span class="support function r">replicate</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="constant numeric float decimal r">1000</span><span class="punctuation separator parameters r">,</span> <span class="meta function-call r"><span class="support function r">simulate</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">mean</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">0</span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">sd</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">10</span></span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span></span></code></pre>
 
-<pre><code class="output">> [1] 0.94977</code></pre>
+<pre><code class="output">> [1] 0.950141</code></pre>
 
 
 <pre><code class="language-r code"><span class="source r">
 <span class="comment line number-sign r"><span class="punctuation definition comment r">#</span> Different error rate
 </span><span class="meta function-call r"><span class="support function r">mean</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="meta function-call r"><span class="support function r">replicate</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="constant numeric float decimal r">1000</span><span class="punctuation separator parameters r">,</span> <span class="meta function-call r"><span class="support function r">simulate</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">alpha</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">.1</span></span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span></span></code></pre>
 
-<pre><code class="output">> [1] 0.900273</code></pre>
+<pre><code class="output">> [1] 0.900063</code></pre>
 
 <p>In all cases, the average coverage hovers around $1-\alpha$.</p>
 <h2 id="linear-regression">Linear regression</h2>
