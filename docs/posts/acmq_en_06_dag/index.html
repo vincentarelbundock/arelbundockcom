@@ -1488,7 +1488,7 @@ and (4) parental income increases their children’s income.</p>
 
 
 <pre><code class="error">tectonic failed: warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
-error: calepin_25934_chunk-1-1.tex:24: Missing \endcsname inserted
+error: calepin_44713_chunk-1-1.tex:24: Missing \endcsname inserted
 error: halted on potentially-recoverable error as specified
 </code></pre>
 
@@ -1870,7 +1870,7 @@ Y <span class="keyword operator assignment r">&lt;-</span> <span class="constant
 <span class="meta function-call r"><span class="support function r">coef</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">mod</span><span class="punctuation section parens end r">)</span></span></span></code></pre>
 
 <pre><code class="output">> (Intercept)           X 
-> 0.000200874 1.705031271</code></pre>
+> 0.002816987 1.696865156</code></pre>
 
 <h3 id="simulation-2-chain">Simulation 2: Chain</h3>
 <p>The previous example consisted of a single causal relationship. When we study a chain of causal relationships, where each component of the chain is linear, the causal effect is equal to the product of the individual effects. For example, the true effect of $X$ on $Y$ in this DAG is $3 \cdot 0.5 = 1.5$:</p>
@@ -1893,7 +1893,7 @@ mod <span class="keyword operator assignment r">&lt;-</span> <span class="meta f
 <span class="meta function-call r"><span class="support function r">coef</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">mod</span><span class="punctuation section parens end r">)</span></span></span></code></pre>
 
 <pre><code class="output">>  (Intercept)            X 
-> -0.006001117  1.497390011</code></pre>
+> -0.004453132  1.499899433</code></pre>
 
 <h3 id="simulation-3-collider">Simulation 3: Collider</h3>
 <p>Now, consider a DAG with a collider:</p>
@@ -1920,7 +1920,7 @@ Z <span class="keyword operator assignment r">&lt;-</span> <span class="constant
 <span class="meta function-call r"><span class="support function r">coef</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">mod</span><span class="punctuation section parens end r">)</span></span></span></code></pre>
 
 <pre><code class="output">> (Intercept)           X 
-> 0.002441043 1.701139334</code></pre>
+> -0.00212846  1.70133371</code></pre>
 
 <p>The model with the control variable produces a biased estimate of the causal effect of $X$ on $Y$, which is about 0.45:</p>
 
@@ -1930,7 +1930,7 @@ Z <span class="keyword operator assignment r">&lt;-</span> <span class="constant
 <span class="meta function-call r"><span class="support function r">coef</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">mod</span><span class="punctuation section parens end r">)</span></span></span></code></pre>
 
 <pre><code class="output">> (Intercept)           X           Z 
-> 0.001575437 0.451280803 0.487991975</code></pre>
+> -0.00179721  0.44492069  0.48996110</code></pre>
 
 <h3 id="simulation-4-fork">Simulation 4: Fork</h3>
 <p>This DAG encodes relations between 4 variables:</p>
@@ -1958,7 +1958,7 @@ Y <span class="keyword operator assignment r">&lt;-</span> <span class="constant
 <span class="meta function-call r"><span class="support function r">coef</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">mod</span><span class="punctuation section parens end r">)</span></span></span></code></pre>
 
 <pre><code class="output">>  (Intercept)            X           Z2 
-> -0.004274907  0.502686026  1.001941657</code></pre>
+> 0.0008153507 0.5002537297 1.0036498879</code></pre>
 
 <h3 id="simulation-5-complex-model">Simulation 5: Complex Model</h3>
 <p>The following DAG reproduces the structure studied in panel (G).</p>
@@ -2017,19 +2017,19 @@ M8 <span class="keyword operator assignment r">&lt;-</span> <span class="meta fu
 <td style="text-align: left">-0.0</td>
 <td style="text-align: left">-0.0</td>
 <td style="text-align: left">-0.0</td>
-<td style="text-align: left">0.0</td>
 <td style="text-align: left">-0.0</td>
-<td style="text-align: left">0.0</td>
-<td style="text-align: left">0.0</td>
-<td style="text-align: left">0.0</td>
+<td style="text-align: left">-0.0</td>
+<td style="text-align: left">-0.0</td>
+<td style="text-align: left">-0.0</td>
+<td style="text-align: left">-0.0</td>
 </tr>
 <tr>
 <td style="text-align: left">$X$</td>
 <td style="text-align: left">1.0</td>
 <td style="text-align: left">1.5</td>
 <td style="text-align: left">0.5</td>
-<td style="text-align: left">-0.1</td>
-<td style="text-align: left">0.0</td>
+<td style="text-align: left">-0.2</td>
+<td style="text-align: left">-0.0</td>
 <td style="text-align: left">-0.2</td>
 <td style="text-align: left">0.2</td>
 <td style="text-align: left">0.0</td>

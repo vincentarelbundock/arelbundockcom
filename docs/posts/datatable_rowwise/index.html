@@ -1722,9 +1722,9 @@ params <span class="keyword operator assignment r">&lt;-</span> <span class="met
 <span class="meta function-call r"><span class="variable function r">microbenchmark</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="meta function-call r"><span class="variable function r">f_map</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span> <span class="meta function-call r"><span class="variable function r">f_by</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">times</span><span class="keyword operator assignment r">=</span><span class="constant numeric float decimal r">3</span></span><span class="punctuation section parens end r">)</span></span></span></code></pre>
 
 <pre><code class="output">> Unit: milliseconds
->     expr      min       lq      mean   median       uq      max neval cld
->  f_map() 808.8168 846.7973  937.2744 884.7778 1001.503 1118.229     3   a
->   f_by() 928.4908 935.0008 1016.4856 941.5107 1060.483 1179.455     3   a</code></pre>
+>     expr      min       lq      mean    median        uq       max neval cld
+>  f_map() 875.2561  906.994  928.5785  938.7319  955.2396  971.7474     3   a
+>   f_by() 949.5769 1002.947 1042.0944 1056.3169 1088.3532 1120.3894     3   a</code></pre>
 
 <pre><code class="warning">less accurate nanosecond times to avoid potential integer overflows</code></pre>
   </div>
