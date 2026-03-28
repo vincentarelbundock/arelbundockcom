@@ -9,3 +9,6 @@ en = "blog.qmd"
 contents = "posts/*/index.qmd"
 sort = "date desc"
 ---
+
+::: {.listing contents="posts/*/index.qmd" sort="date desc"}
+:::
