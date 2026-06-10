@@ -1,1753 +1,1313 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rowwise operations with data.table — Vincent Arel-Bundock</title>
-  
-  
-  
-  <link rel="stylesheet" href="/assets/page.css">
-  <link rel="stylesheet" href="/assets/calepin.css">
-  
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/contrib/auto-render.min.js"
-  onload="renderMathInElement(document.body, {
-    delimiters: [
-      {left: '$$', right: '$$', display: true},
-      {left: '$', right: '$', display: false},
-      {left: '\\(', right: '\\)', display: false},
-      {left: '\\[', right: '\\]', display: true}
-    ],
-    ignoredClasses: ['nodollar']
-  });"></script>
-  
-</head>
-<body>
-  <a href="#main-content" class="visually-hidden focusable">Skip to main content</a>
-  <nav class="navbar" role="navigation" aria-label="Main navigation">
-  <div class="navbar-inner">
-    <button class="navbar-btn navbar-toggle" id="sidebar-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
-    </button>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rowwise operations with data.table</title><meta name="authors" content="Vincent Arel-Bundock"><style>/* Alignment */
+mtable.right-align mtd,
+mtable mtd.right-align,
+mtable.left-align mtd.right-align,
+mtable.aligned mtd:nth-child(odd) {
+  justify-items: end;
+  text-align: right;
+}
+mtable.cases mtd,
+mtable.left-align mtd,
+mtable mtd.left-align,
+mtable.aligned mtd:nth-child(even),
+math:is(:not([display])) > mtable.multiline-equation mtd {
+  justify-items: start;
+  text-align: left;
+}
+mtable.cases mtd,
+mtable.aligned mtd,
+mtable mtd.flushed,
+mtable mtd.left-flush {
+  padding-left: 0;
+}
+mtable.cases mtd,
+mtable.aligned mtd,
+mtable mtd.flushed,
+mtable mtd.right-flush {
+  padding-right: 0;
+}
+
+/* Tables */
+mtable {
+  math-style: inherit;
+}
+mtd {
+  math-depth: auto-add;
+  math-style: compact;
+  math-shift: compact;
+}
+
+/* Equations */
+mtable.multiline-equation mtd {
+  math-depth: inherit;
+  math-style: inherit;
+  math-shift: inherit;
+  padding: 0;
+}
+math > mtable.multiline-equation mtr:not(:last-child) mtd {
+  padding-bottom: 0.5em;
+}
+
+/* Fractions */
+mfrac {
+  padding-inline: 0;
+  margin-inline: 0.1em;
+}
+
+/* Accents */
+mover[accent="true" i] > :first-child {
+  font-feature-settings: "dtls";
+}
+mover.dotted[accent="true" i] > :first-child {
+  font-feature-settings: "dtls" 0;
+}
+
+/* Other rules for scriptlevel, displaystyle and math-shift */
+munder > :nth-child(2),
+munderover > :nth-child(2) {
+  math-shift: compact
+}
+munder[accentunder="true" i] > :not(:first-child),
+mover[accent="true" i] > :not(:first-child) {
+  math-depth: inherit;
+  math-style: inherit;
+  math-shift: inherit;
+}</style>
     
-<ul class="navbar-nav left" id="navbar-left-menu">
-  
-  
     
-      
-  <li>
-    <a href="/index.html">
-      About
-    </a>
-  </li>
-      
-  <li>
-    <a href="/blog.html">
-      Blog
-    </a>
-  </li>
-      
-  <li>
-    <a href="/research.html">
-      Research
-    </a>
-  </li>
-      
-  <li>
-    <a href="/books.html">
-      Books
-    </a>
-  </li>
-      
-  <li>
-    <a href="/code.html">
-      Code
-    </a>
-  </li>
-      
-  <li>
-    <a href="/data.html">
-      Data
-    </a>
-  </li>
-      
+    <meta name="description" content="Academic website and blog of Vincent Arel-Bundock.">
+    <meta property="og:description" content="Academic website and blog of Vincent Arel-Bundock.">
     
-  
-  
-  
-  
-</ul>
-
-    <ul class="navbar-nav right">
-  
-  
-  <li>
-    <a href="mailto:vincent.arel-bundock@umontreal.ca">
-      <span class="nav-icon" style="-webkit-mask-image: url(/assets/fontawesome/solid/envelope.svg); mask-image: url(/assets/fontawesome/solid/envelope.svg); width: 20px; height: 20px;"></span>
-      
-      
-    </a>
-  </li>
-  
-  
-  
-  <li>
-    <a href="https://bsky.app/profile/vincentab.bsky.social">
-      <span class="nav-icon" style="-webkit-mask-image: url(/assets/fontawesome/brands/bluesky.svg); mask-image: url(/assets/fontawesome/brands/bluesky.svg); width: 20px; height: 20px;"></span>
-      
-      
-    </a>
-  </li>
-  
-  
-  
-  <li>
-    <a href="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&hl">
-      <span class="nav-icon" style="-webkit-mask-image: url(/assets/fontawesome/brands/google-scholar.svg); mask-image: url(/assets/fontawesome/brands/google-scholar.svg); width: 20px; height: 20px;"></span>
-      
-      
-    </a>
-  </li>
-  
-  
-  
-  
-  
-  
-  
-  <li>
-  <button class="navbar-btn" data-search-toggle aria-label="Search (Ctrl+K)">
-    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-  </button>
-</li>
-<div class="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
-  <div class="search-modal">
-    <div class="search-input-wrap">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input class="search-input" type="text" placeholder="Search..." aria-label="Search" aria-controls="search-results" aria-autocomplete="list" role="combobox" aria-expanded="false">
-      <span class="search-kbd">Esc</span>
-    </div>
-    <div id="search-results" class="search-results" role="listbox" aria-label="Search results">
-      <div class="search-hint">Start typing to search... <span class="search-kbd">Ctrl</span>+<span class="search-kbd">K</span></div>
-    </div>
-    <div class="visually-hidden" aria-live="polite" id="search-status"></div>
-  </div>
-</div>
-<script type="module">
-  const overlay = document.querySelector('.search-overlay');
-  const toggle = document.querySelector('[data-search-toggle]');
-  const input = overlay.querySelector('.search-input');
-  const resultsEl = overlay.querySelector('.search-results');
-  let selectedIdx = -1;
-
-  // Preload pagefind immediately
-  const pagefind = await import('/pagefind/pagefind.js');
-
-  function escHtml(s) {
-    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    
+    <meta property="og:site_name" content="Vincent Arel-Bundock">
+    
+    
+    <meta property="og:title" content="Rowwise operations with data.table | Vincent Arel-Bundock">
+    
+    
+    <link rel="canonical" href="https://arelbundock.com/posts/datatable_rowwise/index.html">
+    <meta property="og:url" content="https://arelbundock.com/posts/datatable_rowwise/index.html">
+    
+    
+    <link rel="alternate" hreflang="en" href="index.html">
+    
+    <meta name="color-scheme" content="light dark">
+    <script>
+(() => {
+  "use strict";
+  let value = "";
+  try {
+    value = localStorage.getItem("calepin-academic-theme") || "";
+  } catch {
+    value = "";
   }
-
-  const statusEl = document.getElementById('search-status');
-
-  async function doSearch(query) {
-    if (!query.trim()) {
-      resultsEl.innerHTML = '<div class="search-hint">Start typing to search... <span class="search-kbd">Ctrl</span>+<span class="search-kbd">K</span></div>';
-      input.setAttribute('aria-expanded', 'false');
-      input.removeAttribute('aria-activedescendant');
-      statusEl.textContent = '';
-      selectedIdx = -1;
-      return;
-    }
-
-    const search = await pagefind.search(query);
-    const results = await Promise.all(search.results.slice(0, 15).map(r => r.data()));
-    selectedIdx = -1;
-    input.removeAttribute('aria-activedescendant');
-
-    if (results.length === 0) {
-      resultsEl.innerHTML = '<div class="search-hint">No results found.</div>';
-      input.setAttribute('aria-expanded', 'false');
-      statusEl.textContent = 'No results found.';
-      return;
-    }
-
-    input.setAttribute('aria-expanded', 'true');
-    statusEl.textContent = results.length + ' result' + (results.length === 1 ? '' : 's') + ' found.';
-    resultsEl.innerHTML = results.map((r, i) =>
-      '<a class="search-result" id="search-result-' + i + '" role="option" href="' + escHtml(r.url) + '">' +
-        '<div class="search-result-title">' + escHtml(r.meta.title || r.url) + '</div>' +
-        '<div class="search-result-text">' + (r.excerpt || '') + '</div>' +
-      '</a>'
-    ).join('');
+  if (value === "light" || value === "dark") {
+    document.documentElement.dataset.theme = value;
+    document.documentElement.style.colorScheme = value;
   }
+})();
+    </script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
 
-  function updateSelected() {
-    const items = resultsEl.querySelectorAll('.search-result');
-    items.forEach((el, i) => {
-      el.classList.toggle('selected', i === selectedIdx);
-      el.setAttribute('aria-selected', i === selectedIdx ? 'true' : 'false');
-    });
-    if (items[selectedIdx]) {
-      items[selectedIdx].scrollIntoView({ block: 'nearest' });
-      input.setAttribute('aria-activedescendant', 'search-result-' + selectedIdx);
-    }
-  }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=GFS+Didot&display=swap');
 
-  function open() {
-    overlay.classList.add('active');
-    input.value = '';
-    input.setAttribute('aria-expanded', 'false');
-    input.removeAttribute('aria-activedescendant');
-    resultsEl.innerHTML = '<div class="search-hint">Start typing to search... <span class="search-kbd">Ctrl</span>+<span class="search-kbd">K</span></div>';
-    statusEl.textContent = '';
-    selectedIdx = -1;
-    setTimeout(() => input.focus(), 50);
-  }
-  function close() {
-    overlay.classList.remove('active');
-    // Return focus to the toggle button
-    if (toggle) toggle.focus();
-  }
+:root {
+  --calepin-accent: #1c9bad;
+  --calepin-accent-hover: #16808f;
+  --calepin-radius-sm: 4px;
+  --calepin-topbar-height: 3.5rem;
 
-  let debounce = null;
-  input.addEventListener('input', function() {
-    clearTimeout(debounce);
-    debounce = setTimeout(() => doSearch(input.value), 100);
-  });
-
-  input.addEventListener('keydown', function(e) {
-    const items = resultsEl.querySelectorAll('.search-result');
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      selectedIdx = Math.min(selectedIdx + 1, items.length - 1);
-      updateSelected();
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      selectedIdx = Math.max(selectedIdx - 1, 0);
-      updateSelected();
-    } else if (e.key === 'Enter' && items[selectedIdx]) {
-      e.preventDefault();
-      items[selectedIdx].click();
-    }
-  });
-
-  if (toggle) toggle.addEventListener('click', open);
-  overlay.addEventListener('click', function(e) {
-    if (e.target === overlay) close();
-  });
-  document.addEventListener('keydown', function(e) {
-    if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); open(); }
-    if (e.key === 'Escape') close();
-  });
-</script>
-  
-  
-  
-  <li>
-  <button class="navbar-btn" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
-    <span class="icon-sun" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
-    <span class="icon-moon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
-  </button>
-</li>
-<script src="/assets/theme.js"></script>
-  
-  
-</ul>
-  </div>
-</nav>
-
-  <div class="site-container no-sidebar">
-
-    <main id="main-content" class="content-main">
-      <article>
-        
-
-<nav class="breadcrumbs" aria-label="Breadcrumbs">
-  
-  
-    <a href="/">Home</a>
-    <span class="separator">/</span>
-  
-  
-  
-    <span>Posts</span>
-    <span class="separator">/</span>
-  
-  
-  
-    <a href="/posts/datatable_rowwise/">Datatable Rowwise</a>
-    <span class="separator">/</span>
-  
-  
-  
-    <span aria-current="page">Rowwise operations with data.table</span>
-  
-  
-</nav>
-
-
-<header class="page-header">
-  <h1>Rowwise operations with data.table</h1>
-  
-  <p class="date">August 23, 2020</p>
-  
-</header>
-
-<div class="split-wrapper">
-  <div class="split-rendered">
-    <style>
-@media (prefers-color-scheme: light) {
-/*
- * theme "GitHub" generated by syntect
- */
-
-.code {
- color: #333333;
- background-color: #ffffff;
+  --calepin-code-border: 1px solid var(--pico-muted-border-color);
+  --calepin-code-border-left: 3px solid var(--pico-primary);
+  --calepin-code-radius: var(--calepin-radius-sm);
+  --calepin-code-padding: 0.65rem 0.8rem;
+  --calepin-code-padding-right: 0.8rem;
+  --calepin-code-margin: 0.9rem 0 0.35rem;
+  --calepin-code-font-family: var(--pico-font-family-monospace);
+  --calepin-code-line-height: 1.45;
+  --calepin-output-background: var(--pico-card-sectioning-background-color);
+  --calepin-output-border: 1px solid var(--pico-muted-border-color);
+  --calepin-output-border-left: 3px solid var(--pico-primary);
+  --calepin-output-padding: 0.5rem 0.7rem;
+  --calepin-output-padding-right: 0.7rem;
+  --calepin-output-margin: 0.25rem 0 0.9rem;
+  --calepin-output-font-family: var(--pico-font-family-monospace);
+  --calepin-output-line-height: 1.4;
+  --calepin-stderr-background: #fff6f2;
+  --calepin-stderr-border-left-color: #b75e43;
+  --calepin-stderr-color: #663021;
 }
 
-.comment {
- color: #969896;
-}
-.keyword.operator, .support.constant {
- color: #a71d5d;
-}
-.constant.language {
- color: #0086b3;
-}
-.keyword, .storage {
- color: #a71d5d;
-}
-.storage.type {
- color: #a71d5d;
-}
-.support.type {
- color: #0086b3;
-}
-.variable {
- color: #0086b3;
-}
-.variable.language {
- color: #df5000;
-}
-.variable.parameter.function {
- color: #030303;
-}
-.entity.name.function, .entity {
- color: #795da3;
-}
-.support.function {
- color: #0086b3;
-}
-.entity.name.type, .entity.other.inherited-class {
- color: #000000;
-}
-.support.class {
- color: #0086b3;
-}
-.entity.name.exception {
- color: #f93232;
-}
-.entity.name.section {
-}
-.constant.numeric, .constant {
- color: #0086b3;
-}
-.constant.character, .string, .string .punctuation {
- color: #183691;
-}
-.string.regexp, .string.regexp .constant.character, .string.regexp .punctuation {
- color: #009926;
-}
-.constant.other.symbol {
- color: #990073;
-}
-.string .source, .text .source {
- color: #333333;
-}
-.variable.other.property {
- color: #030303;
-}
-.entity.name {
- color: #333333;
-}
-.invalid {
- color: #0f0000;
-}
-.entity.name.tag {
- color: #63a35c;
-}
-.punctuation.definition.tag {
- color: #030303;
-}
-.meta.tag .string .punctuation {
- color: #183691;
-}
-.constant.character.entity {
- color: #000000;
-}
-.entity.other.attribute-name {
- color: #795da3;
-}
-.meta.tag .string.quoted, .meta.tag .string.quoted .constant.character.entity {
- color: #183691;
-}
-.meta.selector, .meta.selector .entity, .meta.selector .entity .punctuation, .entity.name.tag.css, .entity.other.attribute-name.class, .keyword.control.html.sass {
- color: #63a35c;
-}
-.entity.other.attribute-name.class, .constant.other.unit {
- color: #795da3;
-}
-.support.type.property-name, .support.constant.property-value {
- color: #0086b3;
-}
-.keyword.other.special-method.ruby.gem {
- color: #0086b3;
-}
-.variable.other.block.ruby {
- color: #000000;
-}
-.support.function.prelude, .variable.other.generic-type.haskell {
- color: #000000;
-}
-.constant.other.haskell, .support.constant.haskell {
- color: #445588;
-}
-.meta.diff, .meta.diff.header {
- color: #75715e;
-}
-.markup.deleted {
- color: #770000;
- background-color: #ffdddd;
-}
-.markup.inserted {
- color: #003300;
- background-color: #ddffdd;
-}
-.markup.changed {
- color: #ececec;
+:root:not([data-theme="dark"]),
+[data-theme="dark"] {
+  --pico-primary: var(--calepin-accent);
+  --pico-primary-background: var(--calepin-accent);
+  --pico-primary-border: var(--calepin-accent);
+  --pico-primary-underline: rgba(28, 155, 173, 0.5);
+  --pico-primary-hover: var(--calepin-accent-hover);
+  --pico-primary-hover-background: var(--calepin-accent-hover);
+  --pico-primary-hover-border: var(--calepin-accent-hover);
+  --pico-primary-hover-underline: var(--calepin-accent-hover);
+  --pico-primary-focus: rgba(28, 155, 173, 0.4);
+  --pico-primary-inverse: #fff;
 }
 
-pre:has(> code.code), pre:has(> code.output), pre:has(> code.warning), pre:has(> code.error), pre:has(> code.message) { background-color: #ffffff; color: #333333; }
+html {
+  scroll-behavior: smooth;
 }
+
+body {
+  font-variant-numeric: oldstyle-nums;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "GFS Didot", Didot, Georgia, "Times New Roman", serif;
+}
+
+h1 {
+  font-size: clamp(1.85rem, 5vw, 2.55rem);
+  line-height: 1.15;
+}
+
+figure {
+  text-align: center;
+}
+
+figure > img {
+  display: block;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+    </style>
+<style>
+:root {
+  --calepin-syntax-foreground: #003b4f;
+  --calepin-syntax-background: #f7f7f5;
+  --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
+  --calepin-syntax-function: #4759ab;
+  --calepin-syntax-number: #ad0000;
+  --calepin-syntax-operator: #5e5e5e;
+  --calepin-syntax-parameter: #667321;
+
+  --calepin-code-border: 1px solid var(--calepin-syntax-border);
+  --calepin-code-border-left: var(--calepin-code-border);
+  --calepin-code-radius: 4px;
+  --calepin-code-padding: 0.35rem 0.5rem;
+  --calepin-code-padding-right: 1.6rem;
+  --calepin-code-margin: 0.55rem 0 0.2rem 0;
+  --calepin-code-font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  --calepin-code-font-size: 0.9rem;
+  --calepin-code-line-height: 1.35;
+  --calepin-output-background: #fbfbfa;
+  --calepin-output-border: 1px solid #ddddda;
+  --calepin-output-border-left: 3px solid #cfcfc8;
+  --calepin-output-color: #333;
+  --calepin-output-padding: 0.3rem 0.5rem;
+  --calepin-output-padding-right: 1.6rem;
+  --calepin-output-margin: 0.2rem 0 0.7rem 0;
+  --calepin-output-font-family: var(--calepin-code-font-family);
+  --calepin-output-font-size: 0.86rem;
+  --calepin-output-line-height: 1.35;
+  --calepin-stderr-background: #fffaf7;
+  --calepin-stderr-border-color: #e2c7ba;
+  --calepin-stderr-border-left-color: #c48672;
+  --calepin-stderr-color: #5f3328;
+}
+
+.sourceCode,
+div.sourceCode,
+pre.sourceCode {
+  position: relative;
+  background: var(--calepin-syntax-background);
+  border: var(--calepin-code-border);
+  border-left: var(--calepin-code-border-left);
+  border-radius: var(--calepin-code-radius);
+  color: var(--calepin-syntax-foreground);
+  font-family: var(--calepin-code-font-family);
+  font-size: var(--calepin-code-font-size);
+  line-height: var(--calepin-code-line-height);
+  margin: var(--calepin-code-margin);
+  padding: var(--calepin-code-padding);
+  padding-right: var(--calepin-code-padding-right);
+  overflow: auto;
+}
+
+.sourceCode .calepin-syntax-foreground {
+  color: var(--calepin-syntax-foreground);
+}
+
+.sourceCode .calepin-syntax-function {
+  color: var(--calepin-syntax-function);
+}
+
+.sourceCode .calepin-syntax-number {
+  color: var(--calepin-syntax-number);
+}
+
+.sourceCode .calepin-syntax-operator {
+  color: var(--calepin-syntax-operator);
+}
+
+.sourceCode .calepin-syntax-parameter {
+  color: var(--calepin-syntax-parameter);
+}
+
+
+
+div.sourceCode pre {
+  background: transparent;
+  border: 0;
+  line-height: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+.sourceCode code {
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  padding: 0;
+}
+
+pre.numberSource code > span > a:first-child::before {
+  color: #aaa;
+  font-size: 0.8rem;
+}
+
+.cell-output,
+.cell-output-stdout,
+.cell-output-stderr {
+  position: relative;
+  background: var(--calepin-output-background);
+  border: var(--calepin-output-border);
+  border-left: var(--calepin-output-border-left);
+  border-radius: var(--calepin-code-radius);
+  color: var(--calepin-output-color);
+  font-family: var(--calepin-output-font-family);
+  font-size: var(--calepin-output-font-size);
+  line-height: var(--calepin-output-line-height);
+  margin: var(--calepin-output-margin);
+  padding: var(--calepin-output-padding);
+  padding-right: var(--calepin-output-padding-right);
+  overflow: auto;
+}
+
+:is(.cell-output, .cell-output-stdout, .cell-output-stderr) pre {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+.cell-output-stderr {
+  background: var(--calepin-stderr-background);
+  border-color: var(--calepin-stderr-border-color);
+  border-left-color: var(--calepin-stderr-border-left-color);
+  color: var(--calepin-stderr-color);
+}
+
+.calepin-copy-code {
+  appearance: none;
+  position: absolute;
+  top: 0.2rem;
+  right: 0.2rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--calepin-code-radius);
+  background: rgba(31, 41, 51, 0.07);
+  color: rgba(31, 41, 51, 0.58);
+  box-shadow: none;
+  opacity: 0.62;
+  cursor: pointer;
+  transition: opacity 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+div.sourceCode:hover .calepin-copy-code,
+.cell-output:hover .calepin-copy-code,
+.cell-output-stdout:hover .calepin-copy-code,
+.cell-output-stderr:hover .calepin-copy-code,
+.calepin-copy-code:focus-visible {
+  background: rgba(31, 41, 51, 0.12);
+  color: rgba(31, 41, 51, 0.82);
+  opacity: 1;
+}
+
+.calepin-copy-code svg {
+  width: 0.78rem;
+  height: 0.78rem;
+}
+
+.calepin-copy-code.copied {
+  background: rgba(31, 122, 77, 0.12);
+  color: #1f7a4d;
+  opacity: 1;
+}
+
+html[data-theme="dark"] {
+  --calepin-syntax-foreground: #d8e7ef;
+  --calepin-syntax-background: #161b22;
+  --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
+  --calepin-syntax-function: #9db8ff;
+  --calepin-syntax-number: #ffb3a7;
+  --calepin-syntax-operator: #b5bdc9;
+  --calepin-syntax-parameter: #c3d86c;
+
+  --calepin-output-background: #11161d;
+  --calepin-output-border: 1px solid #2c3440;
+  --calepin-output-border-left: 3px solid #53606e;
+  --calepin-output-color: #d8dee9;
+  --calepin-stderr-background: #211612;
+  --calepin-stderr-border-color: #5a3428;
+  --calepin-stderr-border-left-color: #c48672;
+  --calepin-stderr-color: #f0d5cb;
+}
+
+html[data-theme="dark"] .calepin-copy-code {
+  background: rgba(216, 222, 233, 0.08);
+  color: rgba(216, 222, 233, 0.68);
+}
+
+html[data-theme="dark"] div.sourceCode:hover .calepin-copy-code,
+html[data-theme="dark"] .cell-output:hover .calepin-copy-code,
+html[data-theme="dark"] .cell-output-stdout:hover .calepin-copy-code,
+html[data-theme="dark"] .cell-output-stderr:hover .calepin-copy-code,
+html[data-theme="dark"] .calepin-copy-code:focus-visible {
+  background: rgba(216, 222, 233, 0.14);
+  color: rgba(216, 222, 233, 0.92);
+}
+
 @media (prefers-color-scheme: dark) {
-/*
- * theme "Nord" generated by syntect
- */
+  html:not([data-theme]) {
+  --calepin-syntax-foreground: #d8e7ef;
+  --calepin-syntax-background: #161b22;
+  --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
+  --calepin-syntax-function: #9db8ff;
+  --calepin-syntax-number: #ffb3a7;
+  --calepin-syntax-operator: #b5bdc9;
+  --calepin-syntax-parameter: #c3d86c;
+
+    --calepin-output-background: #11161d;
+    --calepin-output-border: 1px solid #2c3440;
+    --calepin-output-border-left: 3px solid #53606e;
+    --calepin-output-color: #d8dee9;
+    --calepin-stderr-background: #211612;
+    --calepin-stderr-border-color: #5a3428;
+    --calepin-stderr-border-left-color: #c48672;
+    --calepin-stderr-color: #f0d5cb;
+  }
+
+  html:not([data-theme]) .calepin-copy-code {
+    background: rgba(216, 222, 233, 0.08);
+    color: rgba(216, 222, 233, 0.68);
+  }
+
+  html:not([data-theme]) div.sourceCode:hover .calepin-copy-code,
+  html:not([data-theme]) .cell-output:hover .calepin-copy-code,
+  html:not([data-theme]) .cell-output-stdout:hover .calepin-copy-code,
+  html:not([data-theme]) .cell-output-stderr:hover .calepin-copy-code,
+  html:not([data-theme]) .calepin-copy-code:focus-visible {
+    background: rgba(216, 222, 233, 0.14);
+    color: rgba(216, 222, 233, 0.92);
+  }
+}
+
+    </style>
+<style>
+[data-calepin-theme-toggle] {
+  display: inline-grid;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  line-height: 1;
+}
+
+[data-calepin-theme-toggle] svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: inherit;
+  stroke: currentColor;
+  fill: none;
+}
+
+[data-calepin-theme-toggle] svg path[fill="currentColor"] {
+  fill: currentColor;
+}
+
+.calepin-language-picker {
+  position: relative;
+  display: inline-block;
+}
+
+.calepin-language-picker-button,
+.calepin-language-picker-menu button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.calepin-language-picker-button {
+  min-height: 2.2rem;
+  margin: 0;
+  padding: 0.25rem 0.55rem;
+}
+
+.calepin-language-picker-icon {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+}
+
+.calepin-language-picker-menu {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  right: 0;
+  z-index: 40;
+  display: none;
+  min-width: 100%;
+  padding: 0.25rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: 6px;
+  background: var(--pico-background-color);
+  box-shadow: var(--pico-card-box-shadow);
+}
+
+.calepin-language-picker.is-open .calepin-language-picker-menu {
+  display: grid;
+  gap: 0.15rem;
+}
 
-.code {
- color: #d8dee9;
- background-color: #2e3440;
+.calepin-language-picker-menu button {
+  width: 100%;
+  min-height: 2rem;
+  margin: 0;
+  padding: 0.25rem 0.45rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.calepin-language-picker-menu button:hover,
+.calepin-language-picker-menu button:focus-visible,
+.calepin-language-picker-menu button[aria-current="true"] {
+  background: var(--pico-muted-border-color);
+}
+
+    </style>
+<style>
+:root {
+  --academic-text-width: 48rem;
+  --academic-wide-width: 68rem;
+  --academic-radius: var(--calepin-radius-sm);
+  --academic-topbar-height: var(--calepin-topbar-height);
+}
+
+.academic-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  min-height: var(--academic-topbar-height);
+  border-bottom: 1px solid var(--pico-muted-border-color);
+  background: color-mix(in srgb, var(--pico-background-color) 94%, transparent);
+  backdrop-filter: blur(12px);
 }
 
-.comment, .punctuation.definition.comment {
- color: #616e88;
+.academic-nav {
+  width: min(100% - 2rem, var(--academic-wide-width));
+  min-height: var(--academic-topbar-height);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
-.constant.numeric {
- color: #b48ead;
-}
-.constant.language {
- color: #81a1c1;
-}
-.constant.character.escape {
- color: #ebcb8b;
-}
-.constant.other.placeholder {
- color: #ebcb8b;
-}
-.constant.other {
- color: #d8dee9;
-}
-.entity.name.class {
- color: #8fbcbb;
-}
-.entity.name.struct {
- color: #8fbcbb;
-}
-.entity.name.enum {
- color: #8fbcbb;
-}
-.entity.name.union {
- color: #8fbcbb;
-}
-.entity.name.trait {
- color: #8fbcbb;
-}
-.entity.name.interface {
- color: #8fbcbb;
-font-weight: bold;
-}
-.entity.name.type {
- color: #81a1c1;
-}
-.entity.other.inherited-class {
- color: #8fbcbb;
-}
-.entity.name.function {
- color: #88c0d0;
-}
-.entity.name.function.constructor {
- color: #88c0d0;
-}
-.entity.name.function.destructor {
- color: #88c0d0;
-}
-.entity.name.namespace {
- color: #8fbcbb;
-}
-.entity.name.constant {
- color: #81a1c1;
-}
-.entity.name.label {
- color: #5e81ac;
-}
-.entity.name.section {
- color: #88c0d0;
-}
-.entity.name.tag {
- color: #81a1c1;
-}
-.entity.other.attribute-name {
- color: #8fbcbb;
-}
-.invalid.illegal {
- color: #d8dee9;
- background-color: #bf616a;
-}
-.invalid.deprecated {
- color: #d8dee9;
- background-color: #ebcb8b;
-}
-.keyword.control {
- color: #81a1c1;
-}
-.keyword.control.conditional {
- color: #81a1c1;
-}
-.keyword.control.import {
- color: #81a1c1;
-}
-.punctuation.definition.keyword {
- color: #81a1c1;
-}
-.keyword.other {
- color: #81a1c1;
-}
-.keyword.operator, .keyword.operator.assignment, .keyword.operator.arithmetic, .keyword.operator.bitwise, .keyword.operator.logical, .keyword.operator.word {
- color: #81a1c1;
-}
-.markup.heading {
- color: #88c0d0;
-}
-.markup.list.unnumbered, .markup.list.numbered {
- color: #d8dee9;
-}
-.markup.bold {
-font-weight: bold;
-}
-.markup.italic {
-font-style: italic;
-}
-.markup.inserted {
- color: #a3be8c;
-}
-.markup.deleted {
- color: #bf616a;
-}
-.markup.changed {
- color: #ebcb8b;
-}
-.markup.quote {
- color: #616e88;
-}
-.markup.raw.inline, .markup.raw.block {
- color: #8fbcbb;
-}
-.markup.other {
- background-color: #eceff4;
-}
-.punctuation.separator, .punctuation.terminator {
- color: #eceff4;
-}
-.punctuation.separator.continuation, .punctuation.accessor {
- color: #81a1c1;
-}
-.punctuation.definition.tag {
- color: #81a1c1;
-}
-.storage.type, .storage.modifier {
- color: #81a1c1;
-}
-.string.quoted.single, .string.quoted.double, .string.quoted.triple, .string.quoted.other, .string.unquoted {
- color: #a3be8c;
-}
-.punctuation.definition.string.begin, .punctuation.definition.string.end {
- color: #a3be8c;
-}
-.string.regexp {
- color: #ebcb8b;
-}
-.support.constant {
- color: #8fbcbb;
-}
-.support.function {
- color: #88c0d0;
-}
-.support.module {
- color: #8fbcbb;
-}
-.support.type {
- color: #8fbcbb;
-}
-.support.class {
- color: #8fbcbb;
-}
-.text.html.basic, .text.xml {
- color: #eceff4;
-}
-.variable.other, .variable.other.readwrite {
- color: #d8dee9;
-}
-.punctuation.definition.variable {
- color: #81a1c1;
-}
-.variable.other.constant {
- color: #81a1c1;
-}
-.variable.language {
- color: #81a1c1;
-}
-.variable.parameter {
- color: #d8dee9;
-}
-.variable.other.member {
- color: #d8dee9;
-}
-.variable.function {
- color: #88c0d0;
-}
-.constant.numeric.line-number.find-in-files {
- color: #d8dee9;
-}
-.constant.numeric.line-number.match.find-in-files {
- color: #88c0d0;
-}
-.entity.name.filename.find-in-files {
- color: #8fbcbb;
-}
-.text.find-in-files {
- color: #d8dee9;
-}
-.source.c .keyword.control.import.include.c, .source.c .meta.preprocessor.c .keyword.control.import.c, .source.c\2b \2b  .keyword.control.import.include.c\2b \2b , .source.c\2b \2b  .meta.preprocessor.c\2b \2b  .keyword.control.import.c\2b \2b  {
- color: #5e81ac;
-}
-.source.c .keyword.operator.word.c, .source.c\2b \2b  .keyword.operator.word.c\2b \2b  {
- color: #88c0d0;
-font-style: italic;
-}
-.source.css .support.type.property-name.css, .source.sass .support.type.property-name.sass, .source.css .support.type.vendor-prefix.css {
- color: #d8dee9;
-}
-.source.css .constant.other.color.rgb-value.css, .source.sass .constant.other.rgb-value.sass {
- color: #b48ead;
-}
-.source.css .support.constant.color.w3c-special-color-keyword.css, .source.css .support.constant.property-value.css, .source.sass .support.constant.property-value.sass {
- color: #81a1c1;
-}
-.source.css .entity.other.pseudo-class.css {
- color: #8fbcbb;
-}
-.source.css .keyword.control.at-rule.media.css, .source.css .punctuation.definition.keyword.css, .source.sass .keyword.control.at-rule.sass {
- color: #d08770;
-}
-.source.css .support.constant.color.w3c-standard-color-name.css {
- color: #81a1c1;
-font-style: italic;
-}
-.source.css .entity.other.attribute-name.id.css, .source.sass .entity.other.attribute-name.id.sass {
-font-weight: bold;
-}
-.source.diff .meta.diff.range.context {
- color: #8fbcbb;
-}
-.source.diff .meta.diff.header.from-file {
- color: #8fbcbb;
-}
-.source.diff .punctuation.definition.from-file {
- color: #8fbcbb;
-}
-.source.diff .punctuation.definition.separator {
- color: #81a1c1;
-}
-.source.go .support.function.builtin.go {
-font-style: italic;
-}
-.text.html.basic .constant.character.entity.html {
- color: #ebcb8b;
-}
-.variable.annotation.java, .punctuation.definition.annotation.java {
- color: #d08770;
-}
-.punctuation.accessor.dot.java {
- color: #eceff4;
-}
-.support.other.package.java {
- color: #8fbcbb;
-}
-.source.java .comment.block.documentation.javadoc .punctuation.definition.entity.html {
- color: #81a1c1;
-}
-.source.java .entity.name.constant {
- color: #d8dee9;
-}
-.source.java .keyword.other.documentation, .source.java .comment.block.documentation.javadoc .punctuation.definition.keyword.javadoc {
- color: #8fbcbb;
-}
-.source.java .variable.parameter.type.java {
- color: #8fbcbb;
-}
-.source.java .entity.other.inherited-class.java {
- color: #8fbcbb;
-font-weight: bold;
-}
-.source.java .keyword.declaration.implements.java {
- color: #81a1c1;
-}
-.source.json .meta.structure.dictionary.json .meta.structure.dictionary.key.json .string.quoted.double.json, .source.json.sublime .meta.structure.dictionary.json .meta.structure.dictionary.key.json .string.quoted.double.json {
- color: #8fbcbb;
-}
-.source.json .meta.structure.dictionary.json .punctuation.definition.string.begin.json, .source.json .meta.structure.dictionary.json .punctuation.definition.string.end.json, .source.json.sublime .meta.structure.dictionary.json .punctuation.definition.string.begin.json, .source.json.sublime .meta.structure.dictionary.json .punctuation.definition.string.end.json {
- color: #eceff4;
-}
-.text.html.markdown .punctuation.definition.raw.code-fence.begin.markdown, .text.html.markdown .punctuation.definition.raw.code-fence.end.markdown, .text.html.markdown .markup.raw.code-fence.markdown .constant.other.language-name.markdown {
- color: #8fbcbb;
-}
-.text.html.markdown .punctuation.definition.list_item.markdown, .text.html.markdown .markup.list.numbered.bullet.markdown {
- color: #81a1c1;
-}
-.text.html.markdown .markup.quote.markdown .punctuation.definition.blockquote.markdown {
- color: #8fbcbb;
-}
-.text.html.markdown .meta.link.inline.description.markdown, .text.html.markdown .meta.image.inline.description.markdown, .text.html.markdown .meta.link.reference.description.markdown, .text.html.markdown .constant.other.reference.link.markdown, .text.html.markdown .entity.name.reference.link.markdown {
- color: #88c0d0;
-}
-.text.html.markdown .punctuation.definition.link.begin.markdown, .text.html.markdown .punctuation.definition.link.end.markdown, .text.html.markdown .punctuation.definition.image.begin.markdown, .text.html.markdown .punctuation.definition.image.end.markdown, .text.html.markdown .punctuation.definition.constant.begin.markdown, .text.html.markdown .punctuation.definition.constant.end.markdown {
- color: #81a1c1;
-}
-.text.html.markdown .punctuation.separator.table-cell.markdown, .text.html.markdown .punctuation.section.table-header.markdown {
- color: #81a1c1;
-}
-.text.html.markdown .meta.table.header.markdown {
- color: #88c0d0;
-}
-.text.html.markdown .punctuation.definition.thematic-break.markdown {
- color: #81a1c1;
-font-weight: bold;
-}
-.embedding.php .text.html.basic .punctuation.section.embedded.begin.php, .embedding.php .text.html.basic .punctuation.section.embedded.end.php {
- color: #5e81ac;
-}
-.embedding.php .text.html.basic .comment.block.documentation.phpdoc.php .keyword.other.phpdoc.php {
- color: #8fbcbb;
-}
-.embedding.php .text.html.basic .support.other.namespace.php {
- color: #8fbcbb;
-}
-.source.python .meta.annotation.python .meta.qualified-name.python .support.function.builtin.python, .source.python .punctuation.definition.annotation.python {
- color: #d08770;
-}
-.support.function.builtin.python {
-font-style: italic;
-}
-.source.python .support.type.exception.python {
- color: #8fbcbb;
-}
-.source.python .support.type.python {
- color: #81a1c1;
-}
-.source.sass .variable.parameter.sass {
- color: #d8dee9;
-font-weight: bold;
-}
-.source.ruby .support.function.builtin.ruby {
-font-style: italic;
-}
-.source.shell .support.function.builtin.shell {
-font-style: italic;
-}
-.text.xml .entity.name.tag.namespace {
- color: #8fbcbb;
-}
-.text.xml .meta.tag.sgml.doctype.xml, .text.xml .meta.tag.preprocessor .entity.name.tag, .text.xml .meta.tag.preprocessor.xml .punctuation.definition.tag.begin.xml, .text.xml .meta.tag.preprocessor.xml .punctuation.definition.tag.end.xml, .text.xml .meta.tag.sgml.doctype.xml .punctuation.definition.tag.begin.xml, .text.xml .meta.tag.sgml.doctype.xml .punctuation.definition.tag.end.xml {
- color: #5e81ac;
-}
-.text.xml .string.unquoted.cdata.xml .punctuation.definition.string.begin.xml, .text.xml .string.unquoted.cdata.xml .punctuation.definition.string.end.xml {
- color: #d08770;
-font-style: italic;
-}
-.source.yaml .entity.name.tag {
- color: #8fbcbb;
-}
-.sublimelinter.mark.warning {
- color: #ebcb8b;
-}
-.sublimelinter.mark.error {
- color: #bf616a;
-}
-.markup.ignored.git_gutter {
- color: #616e88;
-}
-.markup.untracked.git_gutter {
- color: #88c0d0;
-}
-.markup.inserted.git_gutter {
- color: #a3be8c;
-}
-.markup.changed.git_gutter {
- color: #ebcb8b;
-}
-.markup.deleted.git_gutter {
- color: #bf616a;
-}
-.source.js .tag.decorator.js .entity.name.tag.js, .source.js .tag.decorator.js .punctuation.definition.tag.js {
- color: #d08770;
-}
-.source.js .string.quoted.js, .source.js .string.quoted.jsx, .source.js .meta.class.js .meta.class.property.js .string.interpolated.js, .source.js .string.interpolated.js, .source.js .string.template.js {
- color: #a3be8c;
-}
-.source.js .variable.other.constant.js {
- color: #d8dee9;
-font-weight: bold;
-}
-.source.js .constant.other.object.key.js .string.unquoted.label.js, .source.js .variable.other.readwrite.js {
- color: #d8dee9;
-}
-.source.js .meta.class.js .meta.class.property.js .variable.other.property.js {
- color: #88c0d0;
-}
-.source.js .variable.other.property.static.js {
-font-style: italic;
-}
-.source.js .variable.other.class.js {
- color: #8fbcbb;
-}
-.source.js .string.interpolated.js .keyword.other.substitution.begin.js, .source.js .string.interpolated.js .keyword.other.substitution.end.js, .source.js .punctuation.definition.template-expression.begin.js, .source.js .punctuation.definition.template-expression.end.js {
- color: #5e81ac;
-}
-.source.js .keyword.operator.spread.js {
- color: #81a1c1;
-}
-.source.js .meta.export.js .variable.other.readwrite.js {
- color: #8fbcbb;
-}
-.source.ts .meta.class.ts .entity.other.inherited-class.ts {
- color: #8fbcbb;
-font-weight: bold;
-}
-.source.ts .entity.name.type.class.ts, .source.ts .entity.name.type.enum.ts {
- color: #8fbcbb;
-}
-.source.ts .entity.name.type.ts {
- color: #8fbcbb;
-}
-.source.ts .support.type.primitive.ts {
- color: #81a1c1;
-}
-.source.ts .meta.class.ts .meta.method.declaration.ts .meta.parameters.ts .meta.decorator.ts .variable.other.readwrite.ts, .source.ts .meta.class.ts .meta.method.declaration.ts .meta.parameters.ts .meta.decorator.ts .punctuation.decorator.ts {
- color: #d08770;
-}
-.source.ts .punctuation.definition.template-expression.begin.ts, .source.ts .punctuation.definition.template-expression.end.ts {
- color: #5e81ac;
-}
-.source.ts .string.template.ts {
- color: #a3be8c;
-}
-.source.ts .support.function.math.ts {
-font-style: italic;
-}
-.source.ts .variable.other.constant.property.ts, .source.ts .variable.other.enummember.ts, .source.ts .variable.other.constant.ts {
- color: #d8dee9;
-font-weight: bold;
-}
-.source.ts .comment.block.documentation.ts .storage.type.class.jsdoc {
- color: #8fbcbb;
-}
 
-pre:has(> code.code), pre:has(> code.output), pre:has(> code.warning), pre:has(> code.error), pre:has(> code.message) { background-color: #2e3440; color: #d8dee9; }
+.academic-brand {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
 }
-[data-theme='light'] {
-/*
- * theme "GitHub" generated by syntect
- */
 
-.code {
- color: #333333;
- background-color: #ffffff;
+.academic-logo {
+  display: block;
+  max-height: 1.7rem;
+  width: auto;
 }
 
-.comment {
- color: #969896;
-}
-.keyword.operator, .support.constant {
- color: #a71d5d;
-}
-.constant.language {
- color: #0086b3;
-}
-.keyword, .storage {
- color: #a71d5d;
-}
-.storage.type {
- color: #a71d5d;
-}
-.support.type {
- color: #0086b3;
-}
-.variable {
- color: #0086b3;
+.academic-menu {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.9rem;
+  margin-left: auto;
 }
-.variable.language {
- color: #df5000;
-}
-.variable.parameter.function {
- color: #030303;
-}
-.entity.name.function, .entity {
- color: #795da3;
-}
-.support.function {
- color: #0086b3;
-}
-.entity.name.type, .entity.other.inherited-class {
- color: #000000;
-}
-.support.class {
- color: #0086b3;
-}
-.entity.name.exception {
- color: #f93232;
-}
-.entity.name.section {
-}
-.constant.numeric, .constant {
- color: #0086b3;
-}
-.constant.character, .string, .string .punctuation {
- color: #183691;
-}
-.string.regexp, .string.regexp .constant.character, .string.regexp .punctuation {
- color: #009926;
-}
-.constant.other.symbol {
- color: #990073;
-}
-.string .source, .text .source {
- color: #333333;
-}
-.variable.other.property {
- color: #030303;
-}
-.entity.name {
- color: #333333;
-}
-.invalid {
- color: #0f0000;
-}
-.entity.name.tag {
- color: #63a35c;
-}
-.punctuation.definition.tag {
- color: #030303;
-}
-.meta.tag .string .punctuation {
- color: #183691;
-}
-.constant.character.entity {
- color: #000000;
-}
-.entity.other.attribute-name {
- color: #795da3;
-}
-.meta.tag .string.quoted, .meta.tag .string.quoted .constant.character.entity {
- color: #183691;
-}
-.meta.selector, .meta.selector .entity, .meta.selector .entity .punctuation, .entity.name.tag.css, .entity.other.attribute-name.class, .keyword.control.html.sass {
- color: #63a35c;
-}
-.entity.other.attribute-name.class, .constant.other.unit {
- color: #795da3;
-}
-.support.type.property-name, .support.constant.property-value {
- color: #0086b3;
-}
-.keyword.other.special-method.ruby.gem {
- color: #0086b3;
-}
-.variable.other.block.ruby {
- color: #000000;
-}
-.support.function.prelude, .variable.other.generic-type.haskell {
- color: #000000;
-}
-.constant.other.haskell, .support.constant.haskell {
- color: #445588;
-}
-.meta.diff, .meta.diff.header {
- color: #75715e;
-}
-.markup.deleted {
- color: #770000;
- background-color: #ffdddd;
-}
-.markup.inserted {
- color: #003300;
- background-color: #ddffdd;
-}
-.markup.changed {
- color: #ececec;
-}
 
-pre:has(> code.code), pre:has(> code.output), pre:has(> code.warning), pre:has(> code.error), pre:has(> code.message) { background-color: #ffffff; color: #333333; }
+.academic-language-picker {
+  width: auto;
+  min-width: 7rem;
+  margin: 0;
+  padding: 0.3rem 1.8rem 0.3rem 0.6rem;
+  font-size: 0.85rem;
 }
-[data-theme='dark'] {
-/*
- * theme "Nord" generated by syntect
- */
 
-.code {
- color: #d8dee9;
- background-color: #2e3440;
+.academic-menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.2rem;
+  padding: 0.15rem 0;
+  border-bottom: 2px solid transparent;
+  color: inherit;
+  font-size: 0.92rem;
+  text-decoration: none;
 }
 
-.comment, .punctuation.definition.comment {
- color: #616e88;
-}
-.constant.numeric {
- color: #b48ead;
-}
-.constant.language {
- color: #81a1c1;
-}
-.constant.character.escape {
- color: #ebcb8b;
-}
-.constant.other.placeholder {
- color: #ebcb8b;
-}
-.constant.other {
- color: #d8dee9;
-}
-.entity.name.class {
- color: #8fbcbb;
-}
-.entity.name.struct {
- color: #8fbcbb;
-}
-.entity.name.enum {
- color: #8fbcbb;
-}
-.entity.name.union {
- color: #8fbcbb;
-}
-.entity.name.trait {
- color: #8fbcbb;
-}
-.entity.name.interface {
- color: #8fbcbb;
-font-weight: bold;
-}
-.entity.name.type {
- color: #81a1c1;
-}
-.entity.other.inherited-class {
- color: #8fbcbb;
-}
-.entity.name.function {
- color: #88c0d0;
-}
-.entity.name.function.constructor {
- color: #88c0d0;
-}
-.entity.name.function.destructor {
- color: #88c0d0;
+.academic-menu a:hover,
+.academic-menu a:focus-visible,
+.academic-menu a.active,
+.academic-menu a[aria-current] {
+  border-bottom-color: var(--pico-primary);
+  color: var(--pico-primary);
 }
-.entity.name.namespace {
- color: #8fbcbb;
-}
-.entity.name.constant {
- color: #81a1c1;
-}
-.entity.name.label {
- color: #5e81ac;
-}
-.entity.name.section {
- color: #88c0d0;
-}
-.entity.name.tag {
- color: #81a1c1;
-}
-.entity.other.attribute-name {
- color: #8fbcbb;
-}
-.invalid.illegal {
- color: #d8dee9;
- background-color: #bf616a;
-}
-.invalid.deprecated {
- color: #d8dee9;
- background-color: #ebcb8b;
-}
-.keyword.control {
- color: #81a1c1;
-}
-.keyword.control.conditional {
- color: #81a1c1;
-}
-.keyword.control.import {
- color: #81a1c1;
-}
-.punctuation.definition.keyword {
- color: #81a1c1;
-}
-.keyword.other {
- color: #81a1c1;
-}
-.keyword.operator, .keyword.operator.assignment, .keyword.operator.arithmetic, .keyword.operator.bitwise, .keyword.operator.logical, .keyword.operator.word {
- color: #81a1c1;
-}
-.markup.heading {
- color: #88c0d0;
-}
-.markup.list.unnumbered, .markup.list.numbered {
- color: #d8dee9;
-}
-.markup.bold {
-font-weight: bold;
-}
-.markup.italic {
-font-style: italic;
-}
-.markup.inserted {
- color: #a3be8c;
-}
-.markup.deleted {
- color: #bf616a;
-}
-.markup.changed {
- color: #ebcb8b;
-}
-.markup.quote {
- color: #616e88;
-}
-.markup.raw.inline, .markup.raw.block {
- color: #8fbcbb;
-}
-.markup.other {
- background-color: #eceff4;
-}
-.punctuation.separator, .punctuation.terminator {
- color: #eceff4;
-}
-.punctuation.separator.continuation, .punctuation.accessor {
- color: #81a1c1;
-}
-.punctuation.definition.tag {
- color: #81a1c1;
-}
-.storage.type, .storage.modifier {
- color: #81a1c1;
-}
-.string.quoted.single, .string.quoted.double, .string.quoted.triple, .string.quoted.other, .string.unquoted {
- color: #a3be8c;
-}
-.punctuation.definition.string.begin, .punctuation.definition.string.end {
- color: #a3be8c;
-}
-.string.regexp {
- color: #ebcb8b;
-}
-.support.constant {
- color: #8fbcbb;
-}
-.support.function {
- color: #88c0d0;
-}
-.support.module {
- color: #8fbcbb;
-}
-.support.type {
- color: #8fbcbb;
-}
-.support.class {
- color: #8fbcbb;
-}
-.text.html.basic, .text.xml {
- color: #eceff4;
-}
-.variable.other, .variable.other.readwrite {
- color: #d8dee9;
-}
-.punctuation.definition.variable {
- color: #81a1c1;
-}
-.variable.other.constant {
- color: #81a1c1;
-}
-.variable.language {
- color: #81a1c1;
-}
-.variable.parameter {
- color: #d8dee9;
-}
-.variable.other.member {
- color: #d8dee9;
-}
-.variable.function {
- color: #88c0d0;
-}
-.constant.numeric.line-number.find-in-files {
- color: #d8dee9;
-}
-.constant.numeric.line-number.match.find-in-files {
- color: #88c0d0;
-}
-.entity.name.filename.find-in-files {
- color: #8fbcbb;
-}
-.text.find-in-files {
- color: #d8dee9;
-}
-.source.c .keyword.control.import.include.c, .source.c .meta.preprocessor.c .keyword.control.import.c, .source.c\2b \2b  .keyword.control.import.include.c\2b \2b , .source.c\2b \2b  .meta.preprocessor.c\2b \2b  .keyword.control.import.c\2b \2b  {
- color: #5e81ac;
-}
-.source.c .keyword.operator.word.c, .source.c\2b \2b  .keyword.operator.word.c\2b \2b  {
- color: #88c0d0;
-font-style: italic;
-}
-.source.css .support.type.property-name.css, .source.sass .support.type.property-name.sass, .source.css .support.type.vendor-prefix.css {
- color: #d8dee9;
-}
-.source.css .constant.other.color.rgb-value.css, .source.sass .constant.other.rgb-value.sass {
- color: #b48ead;
-}
-.source.css .support.constant.color.w3c-special-color-keyword.css, .source.css .support.constant.property-value.css, .source.sass .support.constant.property-value.sass {
- color: #81a1c1;
-}
-.source.css .entity.other.pseudo-class.css {
- color: #8fbcbb;
-}
-.source.css .keyword.control.at-rule.media.css, .source.css .punctuation.definition.keyword.css, .source.sass .keyword.control.at-rule.sass {
- color: #d08770;
-}
-.source.css .support.constant.color.w3c-standard-color-name.css {
- color: #81a1c1;
-font-style: italic;
-}
-.source.css .entity.other.attribute-name.id.css, .source.sass .entity.other.attribute-name.id.sass {
-font-weight: bold;
-}
-.source.diff .meta.diff.range.context {
- color: #8fbcbb;
-}
-.source.diff .meta.diff.header.from-file {
- color: #8fbcbb;
-}
-.source.diff .punctuation.definition.from-file {
- color: #8fbcbb;
-}
-.source.diff .punctuation.definition.separator {
- color: #81a1c1;
-}
-.source.go .support.function.builtin.go {
-font-style: italic;
-}
-.text.html.basic .constant.character.entity.html {
- color: #ebcb8b;
-}
-.variable.annotation.java, .punctuation.definition.annotation.java {
- color: #d08770;
-}
-.punctuation.accessor.dot.java {
- color: #eceff4;
-}
-.support.other.package.java {
- color: #8fbcbb;
-}
-.source.java .comment.block.documentation.javadoc .punctuation.definition.entity.html {
- color: #81a1c1;
-}
-.source.java .entity.name.constant {
- color: #d8dee9;
-}
-.source.java .keyword.other.documentation, .source.java .comment.block.documentation.javadoc .punctuation.definition.keyword.javadoc {
- color: #8fbcbb;
-}
-.source.java .variable.parameter.type.java {
- color: #8fbcbb;
-}
-.source.java .entity.other.inherited-class.java {
- color: #8fbcbb;
-font-weight: bold;
-}
-.source.java .keyword.declaration.implements.java {
- color: #81a1c1;
-}
-.source.json .meta.structure.dictionary.json .meta.structure.dictionary.key.json .string.quoted.double.json, .source.json.sublime .meta.structure.dictionary.json .meta.structure.dictionary.key.json .string.quoted.double.json {
- color: #8fbcbb;
-}
-.source.json .meta.structure.dictionary.json .punctuation.definition.string.begin.json, .source.json .meta.structure.dictionary.json .punctuation.definition.string.end.json, .source.json.sublime .meta.structure.dictionary.json .punctuation.definition.string.begin.json, .source.json.sublime .meta.structure.dictionary.json .punctuation.definition.string.end.json {
- color: #eceff4;
-}
-.text.html.markdown .punctuation.definition.raw.code-fence.begin.markdown, .text.html.markdown .punctuation.definition.raw.code-fence.end.markdown, .text.html.markdown .markup.raw.code-fence.markdown .constant.other.language-name.markdown {
- color: #8fbcbb;
-}
-.text.html.markdown .punctuation.definition.list_item.markdown, .text.html.markdown .markup.list.numbered.bullet.markdown {
- color: #81a1c1;
-}
-.text.html.markdown .markup.quote.markdown .punctuation.definition.blockquote.markdown {
- color: #8fbcbb;
-}
-.text.html.markdown .meta.link.inline.description.markdown, .text.html.markdown .meta.image.inline.description.markdown, .text.html.markdown .meta.link.reference.description.markdown, .text.html.markdown .constant.other.reference.link.markdown, .text.html.markdown .entity.name.reference.link.markdown {
- color: #88c0d0;
-}
-.text.html.markdown .punctuation.definition.link.begin.markdown, .text.html.markdown .punctuation.definition.link.end.markdown, .text.html.markdown .punctuation.definition.image.begin.markdown, .text.html.markdown .punctuation.definition.image.end.markdown, .text.html.markdown .punctuation.definition.constant.begin.markdown, .text.html.markdown .punctuation.definition.constant.end.markdown {
- color: #81a1c1;
-}
-.text.html.markdown .punctuation.separator.table-cell.markdown, .text.html.markdown .punctuation.section.table-header.markdown {
- color: #81a1c1;
-}
-.text.html.markdown .meta.table.header.markdown {
- color: #88c0d0;
-}
-.text.html.markdown .punctuation.definition.thematic-break.markdown {
- color: #81a1c1;
-font-weight: bold;
-}
-.embedding.php .text.html.basic .punctuation.section.embedded.begin.php, .embedding.php .text.html.basic .punctuation.section.embedded.end.php {
- color: #5e81ac;
-}
-.embedding.php .text.html.basic .comment.block.documentation.phpdoc.php .keyword.other.phpdoc.php {
- color: #8fbcbb;
-}
-.embedding.php .text.html.basic .support.other.namespace.php {
- color: #8fbcbb;
-}
-.source.python .meta.annotation.python .meta.qualified-name.python .support.function.builtin.python, .source.python .punctuation.definition.annotation.python {
- color: #d08770;
-}
-.support.function.builtin.python {
-font-style: italic;
-}
-.source.python .support.type.exception.python {
- color: #8fbcbb;
-}
-.source.python .support.type.python {
- color: #81a1c1;
-}
-.source.sass .variable.parameter.sass {
- color: #d8dee9;
-font-weight: bold;
-}
-.source.ruby .support.function.builtin.ruby {
-font-style: italic;
-}
-.source.shell .support.function.builtin.shell {
-font-style: italic;
-}
-.text.xml .entity.name.tag.namespace {
- color: #8fbcbb;
-}
-.text.xml .meta.tag.sgml.doctype.xml, .text.xml .meta.tag.preprocessor .entity.name.tag, .text.xml .meta.tag.preprocessor.xml .punctuation.definition.tag.begin.xml, .text.xml .meta.tag.preprocessor.xml .punctuation.definition.tag.end.xml, .text.xml .meta.tag.sgml.doctype.xml .punctuation.definition.tag.begin.xml, .text.xml .meta.tag.sgml.doctype.xml .punctuation.definition.tag.end.xml {
- color: #5e81ac;
-}
-.text.xml .string.unquoted.cdata.xml .punctuation.definition.string.begin.xml, .text.xml .string.unquoted.cdata.xml .punctuation.definition.string.end.xml {
- color: #d08770;
-font-style: italic;
-}
-.source.yaml .entity.name.tag {
- color: #8fbcbb;
-}
-.sublimelinter.mark.warning {
- color: #ebcb8b;
-}
-.sublimelinter.mark.error {
- color: #bf616a;
-}
-.markup.ignored.git_gutter {
- color: #616e88;
-}
-.markup.untracked.git_gutter {
- color: #88c0d0;
-}
-.markup.inserted.git_gutter {
- color: #a3be8c;
-}
-.markup.changed.git_gutter {
- color: #ebcb8b;
-}
-.markup.deleted.git_gutter {
- color: #bf616a;
-}
-.source.js .tag.decorator.js .entity.name.tag.js, .source.js .tag.decorator.js .punctuation.definition.tag.js {
- color: #d08770;
-}
-.source.js .string.quoted.js, .source.js .string.quoted.jsx, .source.js .meta.class.js .meta.class.property.js .string.interpolated.js, .source.js .string.interpolated.js, .source.js .string.template.js {
- color: #a3be8c;
-}
-.source.js .variable.other.constant.js {
- color: #d8dee9;
-font-weight: bold;
-}
-.source.js .constant.other.object.key.js .string.unquoted.label.js, .source.js .variable.other.readwrite.js {
- color: #d8dee9;
-}
-.source.js .meta.class.js .meta.class.property.js .variable.other.property.js {
- color: #88c0d0;
-}
-.source.js .variable.other.property.static.js {
-font-style: italic;
-}
-.source.js .variable.other.class.js {
- color: #8fbcbb;
-}
-.source.js .string.interpolated.js .keyword.other.substitution.begin.js, .source.js .string.interpolated.js .keyword.other.substitution.end.js, .source.js .punctuation.definition.template-expression.begin.js, .source.js .punctuation.definition.template-expression.end.js {
- color: #5e81ac;
-}
-.source.js .keyword.operator.spread.js {
- color: #81a1c1;
-}
-.source.js .meta.export.js .variable.other.readwrite.js {
- color: #8fbcbb;
-}
-.source.ts .meta.class.ts .entity.other.inherited-class.ts {
- color: #8fbcbb;
-font-weight: bold;
-}
-.source.ts .entity.name.type.class.ts, .source.ts .entity.name.type.enum.ts {
- color: #8fbcbb;
-}
-.source.ts .entity.name.type.ts {
- color: #8fbcbb;
-}
-.source.ts .support.type.primitive.ts {
- color: #81a1c1;
-}
-.source.ts .meta.class.ts .meta.method.declaration.ts .meta.parameters.ts .meta.decorator.ts .variable.other.readwrite.ts, .source.ts .meta.class.ts .meta.method.declaration.ts .meta.parameters.ts .meta.decorator.ts .punctuation.decorator.ts {
- color: #d08770;
-}
-.source.ts .punctuation.definition.template-expression.begin.ts, .source.ts .punctuation.definition.template-expression.end.ts {
- color: #5e81ac;
-}
-.source.ts .string.template.ts {
- color: #a3be8c;
-}
-.source.ts .support.function.math.ts {
-font-style: italic;
-}
-.source.ts .variable.other.constant.property.ts, .source.ts .variable.other.enummember.ts, .source.ts .variable.other.constant.ts {
- color: #d8dee9;
-font-weight: bold;
-}
-.source.ts .comment.block.documentation.ts .storage.type.class.jsdoc {
- color: #8fbcbb;
-}
 
-pre:has(> code.code), pre:has(> code.output), pre:has(> code.warning), pre:has(> code.error), pre:has(> code.message) { background-color: #2e3440; color: #d8dee9; }
+.academic-theme-toggle,
+.academic-nav-toggle {
+  min-width: 0;
+  margin: 0;
+  border-radius: var(--academic-radius);
+  font-size: 0.82rem;
 }
-</style>
-<p>This notebook illustrates how one can apply a function to every <em>row</em> of a dataset using the <code>data.table</code> package. I begin with a trivial example, and continue with a slightly less trivial one.</p>
-<h2 id="trivial-example">Trivial example</h2>
-<p>Say you want to apply this function:</p>
-
-
-
-<pre><code class="language-r code"><span class="source r"><span class="meta function r"><span class="entity name function r">f</span> <span class="keyword operator assignment r">&lt;-</span> </span><span class="meta function r"><span class="keyword control r">function</span><span class="punctuation section parens begin r">(</span></span><span class="meta function r"><span class="meta function parameters r"><span class="variable parameter r">x</span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">y</span></span><span class="punctuation section parens end r">)</span></span> <span class="punctuation section braces begin r">{</span>
-  <span class="keyword control r">if</span> <span class="punctuation section parens begin r">(</span>x <span class="keyword operator comparison r">&gt;</span> y<span class="punctuation section parens end r">)</span> <span class="punctuation section braces begin r">{</span>
-    <span class="keyword control r">return</span><span class="punctuation section parens begin r">(</span>x<span class="punctuation section parens end r">)</span>
-  <span class="punctuation section braces end r">}</span> <span class="keyword control r">else</span> <span class="punctuation section braces begin r">{</span>
-    <span class="keyword control r">return</span><span class="punctuation section parens begin r">(</span>y<span class="punctuation section parens end r">)</span>
-  <span class="punctuation section braces end r">}</span>
-<span class="punctuation section braces end r">}</span></span></code></pre>
-
-<p>to every row of this dataset:</p>
-
-
-
-<pre><code class="language-r code"><span class="source r"><span class="meta function-call r"><span class="support function r">library</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">data.table</span><span class="punctuation section parens end r">)</span></span>
-<span class="meta function-call r"><span class="support function r">set.seed</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="constant numeric float decimal r">6913</span></span><span class="punctuation section parens end r">)</span></span>
-
-dat <span class="keyword operator assignment r">&lt;-</span> <span class="meta function-call r"><span class="variable function r">data.table</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">x</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">sample</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="constant numeric float decimal r">1</span><span class="keyword other r">:</span><span class="constant numeric float decimal r">10</span><span class="punctuation separator parameters r">,</span> <span class="constant numeric float decimal r">4</span></span><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span> 
-                  <span class="variable parameter r">y</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="support function r">sample</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="constant numeric float decimal r">1</span><span class="keyword other r">:</span><span class="constant numeric float decimal r">10</span><span class="punctuation separator parameters r">,</span> <span class="constant numeric float decimal r">4</span></span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span>
-dat</span></code></pre>
-
-<pre><code class="output">>        x     y
->    <int> <int>
-> 1:     9     1
-> 2:     2     4
-> 3:     3     9
-> 4:     1     6</code></pre>
-
-<pre><code class="warning">package ‘data.table’ was built under R version 4.5.2</code></pre>
-
-<p>Since <code>f()</code> is not <em>vectorized</em>, you can’t simply pass the <code>x</code> and <code>y</code> vectors to <code>f()</code>. This would produce a warning and the <em>wrong</em> answer:</p>
-
-
-
-<pre><code class="language-r code"><span class="source r"><span class="comment line number-sign r"><span class="punctuation definition comment r">#</span>dat[, z := f(x, y)][]</span></span></code></pre>
-
-<p>Instead, we will explore 2 alternatives for <em>rowwise</em> operations in <em>data.table</em>, using the <code>by</code> argument or <code>Map</code> function. In the end, our code will look like this:</p>
-
-
-
-<pre><code class="language-r code"><span class="source r">dat<span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">, z1 <span class="keyword operator other r">:=</span> <span class="meta function-call r"><span class="variable function r">f</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">x<span class="punctuation separator parameters r">,</span> y</span><span class="punctuation section parens end r">)</span></span>, by<span class="keyword operator assignment r">=</span><span class="constant numeric float decimal r">1</span><span class="keyword other r">:</span><span class="meta function-call r"><span class="support function r">nrow</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">dat</span><span class="punctuation section parens end r">)</span></span></span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span></span></code></pre>
-
-<pre><code class="output">>        x     y    z1
->    <int> <int> <int>
-> 1:     9     1     9
-> 2:     2     4     4
-> 3:     3     9     9
-> 4:     1     6     6</code></pre>
-
-
-<pre><code class="language-r code"><span class="source r">dat<span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">, z2 <span class="keyword operator other r">:=</span> <span class="meta function-call r"><span class="support function r">Map</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">f<span class="punctuation separator parameters r">,</span> x<span class="punctuation separator parameters r">,</span> y</span><span class="punctuation section parens end r">)</span></span></span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span></span></code></pre>
-
-<pre><code class="output">>        x     y    z1     z2
->    <int> <int> <int> <list>
-> 1:     9     1     9      9
-> 2:     2     4     4      4
-> 3:     3     9     9      9
-> 4:     1     6     6      6</code></pre>
-
 
-<pre><code class="language-r code"><span class="source r">dat</span></code></pre>
-
-<pre><code class="output">>        x     y    z1     z2
->    <int> <int> <int> <list>
-> 1:     9     1     9      9
-> 2:     2     4     4      4
-> 3:     3     9     9      9
-> 4:     1     6     6      6</code></pre>
-
-<p>In the code above, <code>by=1:nrow(dat)</code> tells <em>data.table</em> that it should treat every row as a distinct group, and that it should apply the <code>f</code> function to each of those groups separately. The <code>Map</code> function (from base <code>R</code>) applies an element-wise operation to the “x” and “y” vectors, and returns a list.</p>
-<p>To understand how these two strategies work, we will now consider a slightly more complicated (but still rather trivial) example.</p>
-<h2 id="task-description">Task description</h2>
-<p>Consider this data generating process:</p>
-<p>$$y = 1 \cdot x + \varepsilon$$
-$$z = \beta_{xz}\cdot x + \beta_{yz}\cdot y + \nu,$$</p>
-<p>where $\varepsilon, \nu, x \sim \mbox{Normal}(0, 1)$. To assess the effect of $x$ on $y$, we can estimate a linear regression model with $y$ as dependent variable and $x$ as regressor. In <code>R</code>, we could type <code>lm(y~x)</code>. However, if we estimate a more complex model with <em>z</em> as control variable, <code>lm(y ~ x + z)</code>, our estimates are likely to be biased, because <em>z</em> is “post-treatment” with respect to <em>x</em>. In DAG-world, they call this “collider bias”.</p>
-
-
-
-<figure id="chunk-5" style="text-align:center">
-<img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMzA4IiBoZWlnaHQ9IjE5MCIgdmlld0JveD0iMCAwIDMwOCAxOTAiPgo8ZGVmcz4KPGc+CjxnIGlkPSJnbHlwaC0wLTAiPgo8cGF0aCBkPSJNIDAuODI4MTI1IC03Ljk1MzEyNSBMIDcuMjM0Mzc1IC03Ljk1MzEyNSBMIDcuMjM0Mzc1IDAgTCAwLjgyODEyNSAwIFogTSA2LjIzNDM3NSAtMSBMIDYuMjM0Mzc1IC02Ljk1MzEyNSBMIDEuODI4MTI1IC02Ljk1MzEyNSBMIDEuODI4MTI1IC0xIFogTSA2LjIzNDM3NSAtMSAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMC0xIj4KPHBhdGggZD0iTSA1Ljk1MzEyNSAwIEwgNC4wNDY4NzUgMCBMIDMuMDMxMjUgLTEuNzY1NjI1IEwgMiAwIEwgMC4xNDA2MjUgMCBMIDIuMTQwNjI1IC0yLjk4NDM3NSBMIDAuMjE4NzUgLTUuODc1IEwgMi4xMDkzNzUgLTUuODc1IEwgMy4wOTM3NSAtNC4xNzE4NzUgTCA0LjA0Njg3NSAtNS44NzUgTCA1Ljg3NSAtNS44NzUgTCAzLjk1MzEyNSAtMyBaIE0gNS45NTMxMjUgMCAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMC0yIj4KPHBhdGggZD0iTSAzLjEwOTM3NSAtMS41NDY4NzUgTCA0LjMyODEyNSAtNS44NzUgTCA1Ljk1MzEyNSAtNS44NzUgTCAzLjkzNzUgLTAuMDkzNzUgQyAzLjU1MDc4MSAxLjAxOTUzMSAzLjI0MjE4OCAxLjcwNzAzMSAzLjAxNTYyNSAxLjk2ODc1IEMgMi43ODUxNTYgMi4yMzgyODEgMi4zMzIwMzEgMi4zNzUgMS42NTYyNSAyLjM3NSBDIDEuNTE5NTMxIDIuMzc1IDEuNDEwMTU2IDIuMzc1IDEuMzI4MTI1IDIuMzc1IEMgMS4yNDIxODggMi4zNzUgMS4xMTcxODggMi4zNjcxODggMC45NTMxMjUgMi4zNTkzNzUgTCAwLjk1MzEyNSAxLjEyNSBMIDEuMTU2MjUgMS4xNDA2MjUgQyAxLjMwMDc4MSAxLjE0ODQzOCAxLjQ0MTQwNiAxLjE0NDUzMSAxLjU3ODEyNSAxLjEyNSBDIDEuNzEwOTM4IDEuMTAxNTYyIDEuODI4MTI1IDEuMDYyNSAxLjkyMTg3NSAxIEMgMi4wMTU2MjUgMC45Mzc1IDIuMDk3NjU2IDAuODA0Njg4IDIuMTcxODc1IDAuNjA5Mzc1IEMgMi4yNTM5MDYgMC40MjE4NzUgMi4yODUxNTYgMC4zMDQ2ODggMi4yNjU2MjUgMC4yNjU2MjUgTCAwLjEwOTM3NSAtNS44NzUgTCAxLjgyODEyNSAtNS44NzUgWiBNIDMuMTA5Mzc1IC0xLjU0Njg3NSAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMC0zIj4KPHBhdGggZD0iTSA1LjI1IDAgTCAwLjE3MTg3NSAwIEwgMC4xNzE4NzUgLTEuMjAzMTI1IEwgMy4xODc1IC00LjYyNSBMIDAuMzkwNjI1IC00LjYyNSBMIDAuMzkwNjI1IC01Ljg3NSBMIDUuMTU2MjUgLTUuODc1IEwgNS4xNTYyNSAtNC41OTM3NSBMIDIuMTcxODc1IC0xLjI2NTYyNSBMIDUuMjUgLTEuMjY1NjI1IFogTSA1LjI1IDAgIi8+CjwvZz4KPC9nPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMCI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSAyNTkgMTUxIEwgMjk1IDE1MSBMIDI5NSAxODQuMDE5NTMxIEwgMjU5IDE4NC4wMTk1MzEgWiBNIDI1OSAxNTEgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC0xIj4KPHBhdGggY2xpcC1ydWxlPSJub256ZXJvIiBkPSJNIDI1OSAxNTEgTCAyOTYgMTUxIEwgMjk2IDE4NC4wMTk1MzEgTCAyNTkgMTg0LjAxOTUzMSBaIE0gMjU5IDE1MSAiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwLTIiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMTMgMTUxIEwgNDkgMTUxIEwgNDkgMTg0LjAxOTUzMSBMIDEzIDE4NC4wMTk1MzEgWiBNIDEzIDE1MSAiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwLTMiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMTIgMTUxIEwgNDkgMTUxIEwgNDkgMTg0LjAxOTUzMSBMIDEyIDE4NC4wMTk1MzEgWiBNIDEyIDE1MSAiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwLTQiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMTM2IDUuOTc2NTYyIEwgMTcyIDUuOTc2NTYyIEwgMTcyIDM5IEwgMTM2IDM5IFogTSAxMzYgNS45NzY1NjIgIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPHJlY3QgeD0iLTMwLjgiIHk9Ii0xOSIgd2lkdGg9IjM2OS42IiBoZWlnaHQ9IjIyOCIgZmlsbD0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBmaWxsLW9wYWNpdHk9IjEiLz4KPHJlY3QgeD0iLTMwLjgiIHk9Ii0xOSIgd2lkdGg9IjM2OS42IiBoZWlnaHQ9IjIyOCIgZmlsbD0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBmaWxsLW9wYWNpdHk9IjEiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjI4MDM3NCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDAlLCAwJSwgMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEiIGQ9Ik0gMjU0LjY3NTc4MSAxNjkuMTgzNTk0IEwgNTMuMzI0MjE5IDE2OS4xODM1OTQgIi8+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDAlLCAwJSwgMCUpIiBmaWxsLW9wYWNpdHk9IjEiIHN0cm9rZS13aWR0aD0iMS4yODAzNzQiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigwJSwgMCUsIDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxIiBkPSJNIDU3LjY0MDYyNSAxNjYuNjk1MzEyIEwgNTMuMzI0MjE5IDE2OS4xODM1OTQgTCA1Ny42NDA2MjUgMTcxLjY3NTc4MSBaIE0gNTcuNjQwNjI1IDE2Ni42OTUzMTIgIi8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4yODAzNzQiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigwJSwgMCUsIDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxIiBkPSJNIDI2Mi44NTU0NjkgMTUxLjc0NjA5NCBMIDI2Mi4zOTg0MzggMTUxLjE5OTIxOSBMIDI2MS4xNTIzNDQgMTQ5LjcwMzEyNSBMIDI1OS45MTAxNTYgMTQ4LjIwMzEyNSBMIDI1OC42NjQwNjIgMTQ2LjcwMzEyNSBMIDI1Ny40MTc5NjkgMTQ1LjIwNzAzMSBMIDI1NC45MjU3ODEgMTQyLjIwNzAzMSBMIDI1My42Nzk2ODggMTQwLjcxMDkzOCBMIDI1MS4xODc1IDEzNy43MTA5MzggTCAyNDkuOTQxNDA2IDEzNi4yMTQ4NDQgTCAyNDcuNDQ5MjE5IDEzMy4yMTQ4NDQgTCAyNDYuMjAzMTI1IDEzMS43MTg3NSBMIDI0My43MTA5MzggMTI4LjcxODc1IEwgMjQyLjQ2NDg0NCAxMjcuMjIyNjU2IEwgMjM5Ljk3MjY1NiAxMjQuMjIyNjU2IEwgMjM4LjcyNjU2MiAxMjIuNzI2NTYyIEwgMjM2LjIzNDM3NSAxMTkuNzI2NTYyIEwgMjM0Ljk4ODI4MSAxMTguMjMwNDY5IEwgMjMyLjQ5NjA5NCAxMTUuMjMwNDY5IEwgMjMxLjI1IDExMy43MzQzNzUgTCAyMjguNzU3ODEyIDExMC43MzQzNzUgTCAyMjcuNTExNzE5IDEwOS4yMzgyODEgTCAyMjUuMDE5NTMxIDEwNi4yMzgyODEgTCAyMjMuNzczNDM4IDEwNC43NDIxODggTCAyMjEuMjgxMjUgMTAxLjc0MjE4OCBMIDIyMC4wMzUxNTYgMTAwLjI0NjA5NCBMIDIxOC43ODkwNjIgOTguNzQ2MDk0IEwgMjE3LjU0Njg3NSA5Ny4yNDYwOTQgTCAyMTYuMzAwNzgxIDk1Ljc1IEwgMjE1LjA1NDY4OCA5NC4yNSBMIDIxMy44MDg1OTQgOTIuNzUzOTA2IEwgMjExLjMxNjQwNiA4OS43NTM5MDYgTCAyMTAuMDcwMzEyIDg4LjI1NzgxMiBMIDIwNy41NzgxMjUgODUuMjU3ODEyIEwgMjA2LjMzMjAzMSA4My43NjE3MTkgTCAyMDMuODM5ODQ0IDgwLjc2MTcxOSBMIDIwMi41OTM3NSA3OS4yNjU2MjUgTCAyMDAuMTAxNTYyIDc2LjI2NTYyNSBMIDE5OC44NTU0NjkgNzQuNzY5NTMxIEwgMTk2LjM2MzI4MSA3MS43Njk1MzEgTCAxOTUuMTE3MTg4IDcwLjI3MzQzOCBMIDE5Mi42MjUgNjcuMjczNDM4IEwgMTkxLjM3ODkwNiA2NS43NzczNDQgTCAxODguODg2NzE5IDYyLjc3NzM0NCBMIDE4Ny42NDA2MjUgNjEuMjgxMjUgTCAxODUuMTQ4NDM4IDU4LjI4MTI1IEwgMTgzLjkwMjM0NCA1Ni43ODUxNTYgTCAxODEuNDEwMTU2IDUzLjc4NTE1NiBMIDE4MC4xNjQwNjIgNTIuMjg5MDYyIEwgMTc3LjY3MTg3NSA0OS4yODkwNjIgTCAxNzYuNDI1NzgxIDQ3Ljc5Mjk2OSBMIDE3NS4xODM1OTQgNDYuMjkyOTY5IEwgMTczLjkzNzUgNDQuNzkyOTY5IEwgMTcyLjY5MTQwNiA0My4yOTY4NzUgTCAxNzAuMTk5MjE5IDQwLjI5Njg3NSBMIDE2OC45NTMxMjUgMzguODAwNzgxIEwgMTY4LjQ5NjA5NCAzOC4yNTM5MDYgIi8+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDAlLCAwJSwgMCUpIiBmaWxsLW9wYWNpdHk9IjEiIHN0cm9rZS13aWR0aD0iMS4yODAzNzQiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigwJSwgMCUsIDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxIiBkPSJNIDE3My4xNzE4NzUgMzkuOTc2NTYyIEwgMTY4LjQ5NjA5NCAzOC4yNTM5MDYgTCAxNjkuMzM5ODQ0IDQzLjE2MDE1NiBaIE0gMTczLjE3MTg3NSAzOS45NzY1NjIgIi8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4yODAzNzQiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigwJSwgMCUsIDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxIiBkPSJNIDQ1LjE0NDUzMSAxNTEuNzQ2MDk0IEwgNDUuNjAxNTYyIDE1MS4xOTkyMTkgTCA0Ni44NDc2NTYgMTQ5LjcwMzEyNSBMIDQ4LjA4OTg0NCAxNDguMjAzMTI1IEwgNDkuMzM1OTM4IDE0Ni43MDMxMjUgTCA1MC41ODIwMzEgMTQ1LjIwNzAzMSBMIDUzLjA3NDIxOSAxNDIuMjA3MDMxIEwgNTQuMzIwMzEyIDE0MC43MTA5MzggTCA1Ni44MTI1IDEzNy43MTA5MzggTCA1OC4wNTg1OTQgMTM2LjIxNDg0NCBMIDYwLjU1MDc4MSAxMzMuMjE0ODQ0IEwgNjEuNzk2ODc1IDEzMS43MTg3NSBMIDY0LjI4OTA2MiAxMjguNzE4NzUgTCA2NS41MzUxNTYgMTI3LjIyMjY1NiBMIDY4LjAyNzM0NCAxMjQuMjIyNjU2IEwgNjkuMjczNDM4IDEyMi43MjY1NjIgTCA3MS43NjU2MjUgMTE5LjcyNjU2MiBMIDczLjAxMTcxOSAxMTguMjMwNDY5IEwgNzUuNTAzOTA2IDExNS4yMzA0NjkgTCA3Ni43NSAxMTMuNzM0Mzc1IEwgNzkuMjQyMTg4IDExMC43MzQzNzUgTCA4MC40ODgyODEgMTA5LjIzODI4MSBMIDgyLjk4MDQ2OSAxMDYuMjM4MjgxIEwgODQuMjI2NTYyIDEwNC43NDIxODggTCA4Ni43MTg3NSAxMDEuNzQyMTg4IEwgODcuOTY0ODQ0IDEwMC4yNDYwOTQgTCA4OS4yMTA5MzggOTguNzQ2MDk0IEwgOTAuNDUzMTI1IDk3LjI0NjA5NCBMIDkxLjY5OTIxOSA5NS43NSBMIDkyLjk0NTMxMiA5NC4yNSBMIDk0LjE5MTQwNiA5Mi43NTM5MDYgTCA5Ni42ODM1OTQgODkuNzUzOTA2IEwgOTcuOTI5Njg4IDg4LjI1NzgxMiBMIDEwMC40MjE4NzUgODUuMjU3ODEyIEwgMTAxLjY2Nzk2OSA4My43NjE3MTkgTCAxMDQuMTYwMTU2IDgwLjc2MTcxOSBMIDEwNS40MDYyNSA3OS4yNjU2MjUgTCAxMDcuODk4NDM4IDc2LjI2NTYyNSBMIDEwOS4xNDQ1MzEgNzQuNzY5NTMxIEwgMTExLjYzNjcxOSA3MS43Njk1MzEgTCAxMTIuODgyODEyIDcwLjI3MzQzOCBMIDExNS4zNzUgNjcuMjczNDM4IEwgMTE2LjYyMTA5NCA2NS43NzczNDQgTCAxMTkuMTEzMjgxIDYyLjc3NzM0NCBMIDEyMC4zNTkzNzUgNjEuMjgxMjUgTCAxMjIuODUxNTYyIDU4LjI4MTI1IEwgMTI0LjA5NzY1NiA1Ni43ODUxNTYgTCAxMjYuNTg5ODQ0IDUzLjc4NTE1NiBMIDEyNy44MzU5MzggNTIuMjg5MDYyIEwgMTMwLjMyODEyNSA0OS4yODkwNjIgTCAxMzEuNTc0MjE5IDQ3Ljc5Mjk2OSBMIDEzMi44MTY0MDYgNDYuMjkyOTY5IEwgMTM0LjA2MjUgNDQuNzkyOTY5IEwgMTM1LjMwODU5NCA0My4yOTY4NzUgTCAxMzcuODAwNzgxIDQwLjI5Njg3NSBMIDEzOS4wNDY4NzUgMzguODAwNzgxIEwgMTM5LjUwMzkwNiAzOC4yNTM5MDYgIi8+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDAlLCAwJSwgMCUpIiBmaWxsLW9wYWNpdHk9IjEiIHN0cm9rZS13aWR0aD0iMS4yODAzNzQiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigwJSwgMCUsIDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxIiBkPSJNIDEzOC42NjAxNTYgNDMuMTYwMTU2IEwgMTM5LjUwMzkwNiAzOC4yNTM5MDYgTCAxMzQuODI4MTI1IDM5Ljk3NjU2MiBaIE0gMTM4LjY2MDE1NiA0My4xNjAxNTYgIi8+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTApIj4KPHBhdGggZmlsbC1ydWxlPSJub256ZXJvIiBmaWxsPSJyZ2IoMCUsIDAlLCAwJSkiIGZpbGwtb3BhY2l0eT0iMSIgZD0iTSAyOTQuNzc3MzQ0IDE2OS4xODM1OTQgQyAyOTQuNzc3MzQ0IDE3OC44MDg1OTQgMjg2Ljk3NjU2MiAxODYuNjEzMjgxIDI3Ny4zNTE1NjIgMTg2LjYxMzI4MSBDIDI2Ny43MjY1NjIgMTg2LjYxMzI4MSAyNTkuOTI1NzgxIDE3OC44MDg1OTQgMjU5LjkyNTc4MSAxNjkuMTgzNTk0IEMgMjU5LjkyNTc4MSAxNTkuNTYyNSAyNjcuNzI2NTYyIDE1MS43NTc4MTIgMjc3LjM1MTU2MiAxNTEuNzU3ODEyIEMgMjg2Ljk3NjU2MiAxNTEuNzU3ODEyIDI5NC43NzczNDQgMTU5LjU2MjUgMjk0Ljc3NzM0NCAxNjkuMTgzNTk0ICIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTEpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwLjcwODY2MSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigwJSwgMCUsIDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAyOTQuNzc3MzQ0IDE2OS4xODM1OTQgQyAyOTQuNzc3MzQ0IDE3OC44MDg1OTQgMjg2Ljk3NjU2MiAxODYuNjEzMjgxIDI3Ny4zNTE1NjIgMTg2LjYxMzI4MSBDIDI2Ny43MjY1NjIgMTg2LjYxMzI4MSAyNTkuOTI1NzgxIDE3OC44MDg1OTQgMjU5LjkyNTc4MSAxNjkuMTgzNTk0IEMgMjU5LjkyNTc4MSAxNTkuNTYyNSAyNjcuNzI2NTYyIDE1MS43NTc4MTIgMjc3LjM1MTU2MiAxNTEuNzU3ODEyIEMgMjg2Ljk3NjU2MiAxNTEuNzU3ODEyIDI5NC43NzczNDQgMTU5LjU2MjUgMjk0Ljc3NzM0NCAxNjkuMTgzNTk0ICIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTIpIj4KPHBhdGggZmlsbC1ydWxlPSJub256ZXJvIiBmaWxsPSJyZ2IoMCUsIDAlLCAwJSkiIGZpbGwtb3BhY2l0eT0iMSIgZD0iTSA0OC4wNzQyMTkgMTY5LjE4MzU5NCBDIDQ4LjA3NDIxOSAxNzguODA4NTk0IDQwLjI3MzQzOCAxODYuNjEzMjgxIDMwLjY0ODQzOCAxODYuNjEzMjgxIEMgMjEuMDIzNDM4IDE4Ni42MTMyODEgMTMuMjIyNjU2IDE3OC44MDg1OTQgMTMuMjIyNjU2IDE2OS4xODM1OTQgQyAxMy4yMjI2NTYgMTU5LjU2MjUgMjEuMDIzNDM4IDE1MS43NTc4MTIgMzAuNjQ4NDM4IDE1MS43NTc4MTIgQyA0MC4yNzM0MzggMTUxLjc1NzgxMiA0OC4wNzQyMTkgMTU5LjU2MjUgNDguMDc0MjE5IDE2OS4xODM1OTQgIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMykiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjAuNzA4NjYxIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDAlLCAwJSwgMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDQ4LjA3NDIxOSAxNjkuMTgzNTk0IEMgNDguMDc0MjE5IDE3OC44MDg1OTQgNDAuMjczNDM4IDE4Ni42MTMyODEgMzAuNjQ4NDM4IDE4Ni42MTMyODEgQyAyMS4wMjM0MzggMTg2LjYxMzI4MSAxMy4yMjI2NTYgMTc4LjgwODU5NCAxMy4yMjI2NTYgMTY5LjE4MzU5NCBDIDEzLjIyMjY1NiAxNTkuNTYyNSAyMS4wMjM0MzggMTUxLjc1NzgxMiAzMC42NDg0MzggMTUxLjc1NzgxMiBDIDQwLjI3MzQzOCAxNTEuNzU3ODEyIDQ4LjA3NDIxOSAxNTkuNTYyNSA0OC4wNzQyMTkgMTY5LjE4MzU5NCAiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC00KSI+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDAlLCAwJSwgMCUpIiBmaWxsLW9wYWNpdHk9IjEiIHN0cm9rZS13aWR0aD0iMC43MDg2NjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMCUsIDAlLCAwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gMTcxLjQyNTc4MSAyMC44MTY0MDYgQyAxNzEuNDI1NzgxIDMwLjQzNzUgMTYzLjYyNSAzOC4yNDIxODggMTU0IDM4LjI0MjE4OCBDIDE0NC4zNzUgMzguMjQyMTg4IDEzNi41NzQyMTkgMzAuNDM3NSAxMzYuNTc0MjE5IDIwLjgxNjQwNiBDIDEzNi41NzQyMTkgMTEuMTkxNDA2IDE0NC4zNzUgMy4zODY3MTkgMTU0IDMuMzg2NzE5IEMgMTYzLjYyNSAzLjM4NjcxOSAxNzEuNDI1NzgxIDExLjE5MTQwNiAxNzEuNDI1NzgxIDIwLjgxNjQwNiAiLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMSIgeD0iMjc0LjM1MTU2MiIgeT0iMTcyLjY4MzU5NCIvPgo8L2c+CjxnIGZpbGw9InJnYigxMDAlLCAxMDAlLCAxMDAlKSIgZmlsbC1vcGFjaXR5PSIxIj4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0yIiB4PSIyNy42NDg0MzgiIHk9IjE3Mi42ODM1OTQiLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMyIgeD0iMTUxIiB5PSIyNC4zMTY0MDYiLz4KPC9nPgo8L3N2Zz4K" alt="" style="width:50%;max-width:50%"/>
-</figure>
-
-<p>Our task will be to estimate the magnitude of this collider bias for different values of $\beta_{yz}$ and $\beta_{xz}$ using rowwise operations in <code>data.table</code>.</p>
-<h2 id="a-partial-solution">A partial solution</h2>
-<p>First, we define a function to simulate datasets which conform to the data generating process described above:</p>
-
-
-
-<pre><code class="language-r code"><span class="source r"><span class="meta function r"><span class="entity name function r">simulation</span> <span class="keyword operator assignment r">&lt;-</span> </span><span class="meta function r"><span class="keyword control r">function</span><span class="punctuation section parens begin r">(</span></span><span class="meta function r"><span class="meta function parameters r"><span class="variable parameter r">b_zx</span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">b_zy</span></span><span class="punctuation section parens end r">)</span></span> <span class="punctuation section braces begin r">{</span>
-  N <span class="keyword operator assignment r">&lt;-</span> <span class="constant numeric float decimal r">100</span>                                   <span class="comment line number-sign r"><span class="punctuation definition comment r">#</span> 100 observations
-</span>  x <span class="keyword operator assignment r">&lt;-</span> <span class="meta function-call r"><span class="support function r">rnorm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">N</span><span class="punctuation section parens end r">)</span></span>                              <span class="comment line number-sign r"><span class="punctuation definition comment r">#</span> x has no ancestors
-</span>  y <span class="keyword operator assignment r">&lt;-</span> <span class="constant numeric float decimal r">1</span> <span class="keyword operator arithmetic r">*</span> x <span class="keyword operator arithmetic r">+</span> <span class="meta function-call r"><span class="support function r">rnorm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">N</span><span class="punctuation section parens end r">)</span></span>                      <span class="comment line number-sign r"><span class="punctuation definition comment r">#</span> x causes y
-</span>  z <span class="keyword operator assignment r">&lt;-</span> b_zx <span class="keyword operator arithmetic r">*</span> x <span class="keyword operator arithmetic r">+</span> b_zy <span class="keyword operator arithmetic r">*</span> y <span class="keyword operator arithmetic r">+</span> <span class="meta function-call r"><span class="support function r">rnorm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">N</span><span class="punctuation section parens end r">)</span></span>        <span class="comment line number-sign r"><span class="punctuation definition comment r">#</span> x and y cause z
-</span>  out <span class="keyword operator assignment r">&lt;-</span> <span class="meta function-call r"><span class="storage type r">list</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>Biased<span class="punctuation definition string end r">&quot;</span></span><span class="keyword operator assignment r">=</span><span class="meta function-call r"><span class="support function r">coef</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="meta function-call r"><span class="support function r">lm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">y<span class="keyword other r">~</span>x<span class="keyword operator arithmetic r">+</span>z</span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span><span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r"><span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>x<span class="punctuation definition string end r">&quot;</span></span></span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span><span class="punctuation separator parameters r">,</span> <span class="comment line number-sign r"><span class="punctuation definition comment r">#</span> collider bias
-</span>              <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>Unbiased<span class="punctuation definition string end r">&quot;</span></span><span class="keyword operator assignment r">=</span><span class="meta function-call r"><span class="support function r">coef</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="meta function-call r"><span class="support function r">lm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">y<span class="keyword other r">~</span>x</span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span><span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r"><span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>x<span class="punctuation definition string end r">&quot;</span></span></span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span></span><span class="punctuation section parens end r">)</span></span> <span class="comment line number-sign r"><span class="punctuation definition comment r">#</span> unbiased model
-</span>  out
-<span class="punctuation section braces end r">}</span></span></code></pre>
-
-<p>Note that this function returns two “x” coefficients in a <em>list</em>. This is important because <code>data.table</code> treats elements of lists as distinct <em>columns</em>. This ensures that our final output will a dataset with a column called “Biased” and a column called “Unbiased”.</p>
-<p>We want to assess the performance of both models for every combination of <code>b_xz</code> and <code>b_yz</code> in {-1, 0, 1}, and we want to replicate our experiment 100 times. To achieve this, we use the <code>CJ</code> function to create a dataset with every combination of <code>b_xz</code>, <code>b_yz</code>, and a <code>replication</code> index:</p>
-
-
-
-<pre><code class="language-r code"><span class="source r">params <span class="keyword operator assignment r">&lt;-</span> <span class="meta function-call r"><span class="variable function r">CJ</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">replication</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">1</span><span class="keyword other r">:</span><span class="constant numeric float decimal r">100</span><span class="punctuation separator parameters r">,</span>
-             <span class="variable parameter r">b_xz</span> <span class="keyword operator assignment r">=</span> <span class="keyword operator arithmetic r">-</span><span class="constant numeric float decimal r">1</span><span class="keyword other r">:</span><span class="constant numeric float decimal r">1</span><span class="punctuation separator parameters r">,</span>
-             <span class="variable parameter r">b_yz</span> <span class="keyword operator assignment r">=</span> <span class="keyword operator arithmetic r">-</span><span class="constant numeric float decimal r">1</span><span class="keyword other r">:</span><span class="constant numeric float decimal r">1</span></span><span class="punctuation section parens end r">)</span></span>
-<span class="meta function-call r"><span class="support function r">dim</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">params</span><span class="punctuation section parens end r">)</span></span></span></code></pre>
-
-<pre><code class="output">> [1] 900   3</code></pre>
-
-
-<pre><code class="language-r code"><span class="source r"><span class="meta function-call r"><span class="support function r">tail</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">params</span><span class="punctuation section parens end r">)</span></span></span></code></pre>
-
-<pre><code class="output">> Key: <replication, b_xz, b_yz>
->    replication  b_xz  b_yz
->          <int> <int> <int>
-> 1:         100     0    -1
-> 2:         100     0     0
-> 3:         100     0     1
-> 4:         100     1    -1
-> 5:         100     1     0
-> 6:         100     1     1</code></pre>
+.academic-nav-toggle {
+  display: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  place-items: center;
+  gap: 0.22rem;
+}
 
-<p>The <code>simulation</code> function is not <em>vectorized</em>, which means that it only accepts 2 numerical values as arguments; we can’t simply give it the full vectors of parameters in <code>params</code>. We need to apply the <code>simulation</code> function <em>rowwise</em>, that is, to every row of the dataset. To achieve this, we use <code>data.table</code>’s <code>by</code> argument. Typically, <code>by</code> is used to apply an operation to a “group” or “subset” of the data. Here, we assign each row to its own group:</p>
+.academic-nav-toggle span {
+  display: block;
+  width: 1.05rem;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+}
 
+.academic-main {
+  width: min(100% - 2rem, var(--academic-text-width));
+  margin: 0 auto;
+  padding: 2.6rem 0 4rem;
+}
 
+.academic-main > :first-child {
+  margin-top: 0;
+}
 
-<pre><code class="language-r code"><span class="source r">results <span class="keyword operator assignment r">&lt;-</span> params<span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">, <span class="meta function-call r"><span class="variable function r">simulation</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">b_xz<span class="punctuation separator parameters r">,</span> b_yz</span><span class="punctuation section parens end r">)</span></span>, by<span class="keyword operator assignment r">=</span><span class="constant numeric float decimal r">1</span><span class="keyword other r">:</span><span class="meta function-call r"><span class="support function r">nrow</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">params</span><span class="punctuation section parens end r">)</span></span></span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span>
-<span class="meta function-call r"><span class="support function r">head</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">results</span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+.academic-main h1 {
+  margin-bottom: 1.1rem;
+}
 
-<pre><code class="output">>     nrow      Biased  Unbiased
->    <int>       <num>     <num>
-> 1:     1 -0.01723128 0.9884276
-> 2:     2  0.92631128 1.0146390
-> 3:     3  1.03765059 1.0041715
-> 4:     4  0.28818854 0.9350003
-> 5:     5  0.91518233 0.9129573
-> 6:     6  0.61884030 1.2013585</code></pre>
+.academic-main h2 {
+  margin-top: 2.3rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--pico-muted-border-color);
+  font-size: 1.45rem;
+}
 
-<p>Great! Now we know that the unbiased estimate for row 1 is equal to <code>r results$Biased[1]</code>, and that the unbiased estimate for row 1 is equal to <code>r results$Unbiased[1]</code>. The problem, of course, is that “row 1” is not very informative. We lost relevant information about the values of <code>b_yz</code> and <code>b_xz</code> on every row.</p>
-<h2 id="a-better-solution">A better solution</h2>
-<p>A better way to leverage the <code>by</code> argument would be:</p>
+.academic-main > h2:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
 
+.academic-main h3 {
+  font-size: 1.13rem;
+}
 
+.academic-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 10rem;
+  gap: 1.5rem;
+  align-items: start;
+  margin-bottom: 2.2rem;
+}
 
-<pre><code class="language-r code"><span class="source r">results <span class="keyword operator assignment r">&lt;-</span> params<span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">, <span class="meta function-call r"><span class="variable function r">simulation</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">b_xz<span class="punctuation separator parameters r">,</span> b_yz</span><span class="punctuation section parens end r">)</span></span>, by<span class="keyword operator assignment r">=</span><span class="meta function-call r"><span class="storage type r">list</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">replication<span class="punctuation separator parameters r">,</span> b_xz<span class="punctuation separator parameters r">,</span> b_yz</span><span class="punctuation section parens end r">)</span></span></span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span>
-<span class="meta function-call r"><span class="support function r">head</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">results</span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+.academic-profile h1 {
+  margin: 0;
+}
 
-<pre><code class="output">> Key: <replication, b_xz, b_yz>
->    replication  b_xz  b_yz     Biased  Unbiased
->          <int> <int> <int>      <num>     <num>
-> 1:           1    -1    -1 0.01247715 1.0371168
-> 2:           1    -1     0 1.03431370 0.9687347
-> 3:           1    -1     1 1.07899244 0.9738551
-> 4:           1     0    -1 0.72669444 1.1135464
-> 5:           1     0     0 0.97200903 0.9751390
-> 6:           1     0     1 0.70268068 1.1879717</code></pre>
+.academic-profile-title {
+  margin: 0.35rem 0 0.2rem;
+  color: var(--pico-muted-color);
+  font-size: 1.05rem;
+}
 
-<p>Now we can find the mean biased and unbiased estimates using normal <em>data.table</em> operations:</p>
+.academic-profile-affiliation {
+  margin: 0;
+  color: var(--pico-muted-color);
+}
 
+.academic-profile-photo {
+  width: 10rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--pico-muted-border-color);
+}
 
+.academic-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1rem 0 0;
+}
 
-<pre><code class="language-r code"><span class="source r">results<span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">, <span class="meta function-call r"><span class="storage type r">list</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">Biased</span><span class="keyword operator assignment r">=</span><span class="meta function-call r"><span class="support function r">mean</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">Biased</span><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">Unbiased</span><span class="keyword operator assignment r">=</span><span class="meta function-call r"><span class="support function r">mean</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">Unbiased</span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span>, by<span class="keyword operator assignment r">=</span><span class="meta function-call r"><span class="storage type r">list</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">b_xz<span class="punctuation separator parameters r">,</span> b_yz</span><span class="punctuation section parens end r">)</span></span></span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span><span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span></span></code></pre>
+.academic-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.18rem 0.55rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--academic-radius);
+  color: inherit;
+  font-size: 0.86rem;
+  text-decoration: none;
+}
 
-<pre><code class="output">>     b_xz  b_yz      Biased  Unbiased
->    <int> <int>       <num>     <num>
-> 1:    -1    -1 0.005753066 1.0060821
-> 2:    -1     0 1.032445223 1.0195756
-> 3:    -1     1 0.998845382 0.9945345
-> 4:     0    -1 0.510010117 0.9965415
-> 5:     0     0 0.990174328 0.9907054
-> 6:     0     1 0.497241640 0.9976653
-> 7:     1    -1 1.006002068 1.0077494
-> 8:     1     0 1.003550065 0.9986808
-> 9:     1     1 0.004560044 0.9867779</code></pre>
+.academic-button:hover,
+.academic-button:focus-visible {
+  border-color: var(--pico-primary);
+  color: var(--pico-primary);
+}
 
-<p>Recall that the true value of the coefficient is 1. There appears to be no collider bias (a) x does not cause z, (b) y does not cause z, or (b) the effects of x and y on z exactly offset each other (-1 and 1).</p>
-<p>(These are weird edge cases. Don’t condition on colliders!)</p>
-<h2 id="a-useful-alternative">A useful alternative</h2>
-<p>An alternative approach is to use the <code>Map</code> function from base <code>R</code>. The <code>Map(simulate, x, y)</code> call produces a list where element 1 is <code>simulate(x[1], y[1])</code>, element 2 is <code>simulate(x[2], y[2])</code>, etc. This list can be used as <a href="http://arelbundock.com/blog/2020-08-17-nesting-datatable.html">a list-column in a “nesting” / “unnesting” programming pattern</a>:</p>
+.academic-widget {
+  margin: 2rem 0;
+}
 
+.academic-widget-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+}
 
+.academic-widget-header h2 {
+  margin: 0;
+  padding: 0 0 0.4rem;
+  border: 0;
+}
 
-<pre><code class="language-r code"><span class="source r">params<span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">, coefs <span class="keyword operator other r">:=</span> <span class="meta function-call r"><span class="support function r">Map</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">simulation<span class="punctuation separator parameters r">,</span> b_xz<span class="punctuation separator parameters r">,</span> b_yz</span><span class="punctuation section parens end r">)</span></span></span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span></span></code></pre>
+.academic-widget-header a {
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
 
-<pre><code class="output">> Key: <replication, b_xz, b_yz>
->      replication  b_xz  b_yz     coefs
->            <int> <int> <int>    <list>
->   1:           1    -1    -1 <list[2]>
->   2:           1    -1     0 <list[2]>
->   3:           1    -1     1 <list[2]>
->   4:           1     0    -1 <list[2]>
->   5:           1     0     0 <list[2]>
->  ---                                  
-> 896:         100     0     0 <list[2]>
-> 897:         100     0     1 <list[2]>
-> 898:         100     1    -1 <list[2]>
-> 899:         100     1     0 <list[2]>
-> 900:         100     1     1 <list[2]></code></pre>
+.academic-list {
+  display: grid;
+  gap: 0.85rem;
+}
 
+.academic-entry {
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+}
 
-<pre><code class="language-r code"><span class="source r"><span class="meta function-call r"><span class="support function r">head</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">params</span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+.academic-entry:last-child {
+  border-bottom: 0;
+}
 
-<pre><code class="output">> Key: <replication, b_xz, b_yz>
->    replication  b_xz  b_yz     coefs
->          <int> <int> <int>    <list>
-> 1:           1    -1    -1 <list[2]>
-> 2:           1    -1     0 <list[2]>
-> 3:           1    -1     1 <list[2]>
-> 4:           1     0    -1 <list[2]>
-> 5:           1     0     0 <list[2]>
-> 6:           1     0     1 <list[2]></code></pre>
+.academic-entry-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
 
-<p>Notice that each entry in the <code>coefs</code> column is itself a list of coefficients. We can “unnest” that list:</p>
+.academic-entry-title a {
+  color: inherit;
+  text-decoration: none;
+}
 
+.academic-entry-title a:hover,
+.academic-entry-title a:focus-visible {
+  color: var(--pico-primary);
+}
 
+.academic-entry-meta,
+.academic-entry-summary {
+  margin: 0.2rem 0 0;
+  color: var(--pico-muted-color);
+  font-size: 0.92rem;
+}
 
-<pre><code class="language-r code"><span class="source r">params<span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">, coefs<span class="meta item-access r"><span class="punctuation section brackets double begin r">[[</span></span><span class="meta item-access r"><span class="meta item-access arguments r"><span class="constant numeric float decimal r">1</span></span></span><span class="meta item-access r"><span class="punctuation section brackets double end r">]]</span></span>, by<span class="keyword operator assignment r">=</span><span class="meta function-call r"><span class="storage type r">list</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">replication<span class="punctuation separator parameters r">,</span> b_xz<span class="punctuation separator parameters r">,</span> b_yz</span><span class="punctuation section parens end r">)</span></span></span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span></span></code></pre>
+.academic-entry-actions {
+  margin-top: 0.45rem;
+}
 
-<pre><code class="output">> Key: <replication, b_xz, b_yz>
->      replication  b_xz  b_yz     Biased  Unbiased
->            <int> <int> <int>      <num>     <num>
->   1:           1    -1    -1 -0.1548834 0.9964310
->   2:           1    -1     0  1.1573618 1.0512472
->   3:           1    -1     1  1.0874509 1.1651031
->   4:           1     0    -1  0.4060620 0.9381167
->   5:           1     0     0  1.0408373 1.0438923
->  ---                                             
-> 896:         100     0     0  0.9937826 0.9890470
-> 897:         100     0     1  0.5487397 1.1051524
-> 898:         100     1    -1  0.9404295 1.0078137
-> 899:         100     1     0  1.0258530 1.0156454
-> 900:         100     1     1 -0.2287936 0.9910195</code></pre>
+.academic-two-column {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
 
-<h2 id="benchmarking">Benchmarking</h2>
-<p>To optimize efficiency, the first thing to consider is whether you <em>actually</em> need to apply a function to every row. In general, this is a very expensive operation, and you are better off using a vectorized approach.</p>
-<p>In most rowwise applications, the computational difference between the two approaches outlined above is likely to dwarfed by the cost of computation <em>inside</em> the function you apply rowwise. My advice is to just use the approach you think is easier to read and understand.</p>
+.academic-panel {
+  padding: 0.9rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--academic-radius);
+}
 
+.academic-panel h3 {
+  margin: 0 0 0.45rem;
+}
 
+.academic-panel ul {
+  margin-bottom: 0;
+}
 
-<pre><code class="language-r code"><span class="source r"><span class="meta function-call r"><span class="support function r">library</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">microbenchmark</span><span class="punctuation section parens end r">)</span></span>
+@media (max-width: 48rem) {
+  .academic-nav {
+    position: relative;
+  }
 
-params <span class="keyword operator assignment r">&lt;-</span> <span class="meta function-call r"><span class="variable function r">CJ</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">replication</span> <span class="keyword operator assignment r">=</span> <span class="constant numeric float decimal r">1</span><span class="keyword other r">:</span><span class="constant numeric float decimal r">100</span><span class="punctuation separator parameters r">,</span>
-						 <span class="variable parameter r">b_xz</span> <span class="keyword operator assignment r">=</span> <span class="keyword operator arithmetic r">-</span><span class="constant numeric float decimal r">1</span><span class="keyword other r">:</span><span class="constant numeric float decimal r">1</span><span class="punctuation separator parameters r">,</span>
-						 <span class="variable parameter r">b_yz</span> <span class="keyword operator assignment r">=</span> <span class="keyword operator arithmetic r">-</span><span class="constant numeric float decimal r">1</span><span class="keyword other r">:</span><span class="constant numeric float decimal r">1</span></span><span class="punctuation section parens end r">)</span></span>
+  .academic-nav-toggle {
+    display: inline-grid;
+  }
 
-<span class="meta function r"><span class="entity name function r">f_map</span> <span class="keyword operator assignment r">&lt;-</span> </span><span class="meta function r"><span class="keyword control r">function</span><span class="punctuation section parens begin r">(</span></span><span class="meta function r"><span class="punctuation section parens end r">)</span></span> <span class="punctuation section braces begin r">{</span>
-  out <span class="keyword operator assignment r">&lt;-</span> params<span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">, coefs <span class="keyword operator other r">:=</span> <span class="meta function-call r"><span class="support function r">Map</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">simulation<span class="punctuation separator parameters r">,</span> b_xz<span class="punctuation separator parameters r">,</span> b_yz</span><span class="punctuation section parens end r">)</span></span></span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span>
-  out <span class="keyword operator assignment r">&lt;-</span> out<span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">, coefs<span class="meta item-access r"><span class="punctuation section brackets double begin r">[[</span></span><span class="meta item-access r"><span class="meta item-access arguments r"><span class="constant numeric float decimal r">1</span></span></span><span class="meta item-access r"><span class="punctuation section brackets double end r">]]</span></span>, by<span class="keyword operator assignment r">=</span><span class="meta function-call r"><span class="storage type r">list</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">b_xz<span class="punctuation separator parameters r">,</span> b_yz</span><span class="punctuation section parens end r">)</span></span></span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span>
+  .academic-menu {
+    position: absolute;
+    inset: calc(var(--academic-topbar-height) - 0.35rem) 0 auto auto;
+    display: none;
+    width: min(18rem, calc(100vw - 2rem));
+    padding: 0.7rem;
+    border: 1px solid var(--pico-muted-border-color);
+    border-radius: var(--academic-radius);
+    background: var(--pico-background-color);
+    box-shadow: var(--pico-card-box-shadow);
+  }
+
+  .academic-menu.is-open {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .academic-menu a {
+    display: flex;
+    min-height: 2.4rem;
+    padding: 0.25rem 0.2rem;
+    border-bottom: 0;
+  }
+
+  .academic-profile,
+  .academic-two-column {
+    grid-template-columns: 1fr;
+  }
+
+  .academic-profile-photo {
+    grid-row: 1;
+    width: 7rem;
+  }
+}
+
+    </style>
+
+
+<script id="calepin-website-source-data" type="application/json">"#import \"@preview/calepin:0.0.1\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Rowwise operations with data.table], author: \"Vincent Arel-Bundock\")\n#metadata((title: \"Rowwise operations with data.table\", author: \"Vincent Arel-Bundock\", date: \"2020-08-23\", kind: \"post\", hidden: true)) <website-metadata>\n\n= Rowwise operations with data.table\nThis notebook illustrates how one can apply a function to every\n#emph[row] of a dataset using the `data.table` package. I begin with a\ntrivial example, and continue with a slightly less trivial one.\n\n= Trivial example\n<trivial-example>\nSay you want to apply this function:\n\n```r\nf <- function(x, y) {\n  if (x > y) {\n    return(x)\n  } else {\n    return(y)\n  }\n}\n```\n\nto every row of this dataset:\n\n```r\nlibrary(data.table)\nset.seed(6913)\n\ndat <- data.table(x = sample(1:10, 4), \n                  y = sample(1:10, 4))\ndat\n```\n\nSince `f()` is not #emph[vectorized], you can't simply pass the `x` and\n`y` vectors to `f()`. This would produce a warning and the #emph[wrong]\nanswer:\n\n```r\n#dat[, z := f(x, y)][]\n```\n\nInstead, we will explore 2 alternatives for #emph[rowwise] operations in\n#emph[data.table], using the `by` argument or `Map` function. In the\nend, our code will look like this:\n\n```r\ndat[, z1 := f(x, y), by=1:nrow(dat)]\ndat[, z2 := Map(f, x, y)]\ndat\n```\n\nIn the code above, `by=1:nrow(dat)` tells #emph[data.table] that it\nshould treat every row as a distinct group, and that it should apply the\n`f` function to each of those groups separately. The `Map` function\n(from base `R`) applies an element-wise operation to the \"x\" and \"y\"\nvectors, and returns a list.\n\nTo understand how these two strategies work, we will now consider a\nslightly more complicated (but still rather trivial) example.\n\n= Task description\n<task-description>\nConsider this data generating process:\n\n$ y = 1 dot.op x + epsilon $\n$ z = beta_(x z) dot.op x + beta_(y z) dot.op y + nu\\, $\n\nwhere $epsilon\\,nu\\,x tilde.op upright(\"Normal\")\\(0\\,1\\)$. To assess the\neffect of $x$ on $y$, we can estimate a linear regression model with $y$\nas dependent variable and $x$ as regressor. In `R`, we could type\n`lm(y~x)`. However, if we estimate a more complex model with #emph[z] as\ncontrol variable, `lm(y ~ x + z)`, our estimates are likely to be\nbiased, because #emph[z] is \"post-treatment\" with respect to #emph[x].\nIn DAG-world, they call this \"collider bias\".\n\n```r\n#| echo: false\n#| message: false\n#| warning: false\n#| fig-width: 50%\nlibrary(ggdag)\ndag<- dagify(y ~ x,\n             z ~ x + y,\n             exposure = \"x\",\n             outcome = \"y\")\nggdag(dag)+theme_dag()\n```\n\nOur task will be to estimate the magnitude of this collider bias for\ndifferent values of $beta_(y z)$ and $beta_(x z)$ using rowwise\noperations in `data.table`.\n\n= A partial solution\n<a-partial-solution>\nFirst, we define a function to simulate datasets which conform to the\ndata generating process described above:\n\n```r\nsimulation <- function(b_zx, b_zy) {\n  N <- 100                                   # 100 observations\n  x <- rnorm(N)                              # x has no ancestors\n  y <- 1 * x + rnorm(N)                      # x causes y\n  z <- b_zx * x + b_zy * y + rnorm(N)        # x and y cause z\n  out <- list(\"Biased\"=coef(lm(y~x+z))[\"x\"], # collider bias\n              \"Unbiased\"=coef(lm(y~x))[\"x\"]) # unbiased model\n  out\n}\n```\n\nNote that this function returns two \"x\" coefficients in a #emph[list].\nThis is important because `data.table` treats elements of lists as\ndistinct #emph[columns]. This ensures that our final output will a\ndataset with a column called \"Biased\" and a column called \"Unbiased\".\n\nWe want to assess the performance of both models for every combination\nof `b_xz` and `b_yz` in {-1, 0, 1}, and we want to replicate our\nexperiment 100 times. To achieve this, we use the `CJ` function to\ncreate a dataset with every combination of `b_xz`, `b_yz`, and a\n`replication` index:\n\n```r\nparams <- CJ(replication = 1:100,\n             b_xz = -1:1,\n             b_yz = -1:1)\ndim(params)\ntail(params)\n```\n\nThe `simulation` function is not #emph[vectorized], which means that it\nonly accepts 2 numerical values as arguments; we can't simply give it\nthe full vectors of parameters in `params`. We need to apply the\n`simulation` function #emph[rowwise], that is, to every row of the\ndataset. To achieve this, we use `data.table`'s `by` argument.\nTypically, `by` is used to apply an operation to a \"group\" or \"subset\"\nof the data. Here, we assign each row to its own group:\n\n```r\nresults <- params[, simulation(b_xz, b_yz), by=1:nrow(params)]\nhead(results)\n```\n\nGreat! Now we know that the unbiased estimate for row 1 is equal to\n`r results$Biased[1]`, and that the unbiased estimate for row 1 is equal\nto `r results$Unbiased[1]`. The problem, of course, is that \"row 1\" is\nnot very informative. We lost relevant information about the values of\n`b_yz` and `b_xz` on every row.\n\n= A better solution\n<a-better-solution>\nA better way to leverage the `by` argument would be:\n\n```r\nresults <- params[, simulation(b_xz, b_yz), by=list(replication, b_xz, b_yz)]\nhead(results)\n```\n\nNow we can find the mean biased and unbiased estimates using normal\n#emph[data.table] operations:\n\n```r\nresults[, list(Biased=mean(Biased), Unbiased=mean(Unbiased)), by=list(b_xz, b_yz)][]\n```\n\nRecall that the true value of the coefficient is 1. There appears to be\nno collider bias (a) x does not cause z, (b) y does not cause z, or (b)\nthe effects of x and y on z exactly offset each other (-1 and 1).\n\n\\(These are weird edge cases. Don't condition on colliders!)\n\n= A useful alternative\n<a-useful-alternative>\nAn alternative approach is to use the `Map` function from base `R`. The\n`Map(simulate, x, y)` call produces a list where element 1 is\n`simulate(x[1], y[1])`, element 2 is `simulate(x[2], y[2])`, etc. This\nlist can be used as\n#link(\"http://arelbundock.com/blog/2020-08-17-nesting-datatable.html\")[a list-column in a \"nesting\" / \"unnesting\" programming pattern]:\n\n```r\nparams[, coefs := Map(simulation, b_xz, b_yz)]\nhead(params)\n```\n\nNotice that each entry in the `coefs` column is itself a list of\ncoefficients. We can \"unnest\" that list:\n\n```r\nparams[, coefs[[1]], by=list(replication, b_xz, b_yz)]\n```\n\n= Benchmarking\n<benchmarking>\nTo optimize efficiency, the first thing to consider is whether you\n#emph[actually] need to apply a function to every row. In general, this\nis a very expensive operation, and you are better off using a vectorized\napproach.\n\nIn most rowwise applications, the computational difference between the\ntwo approaches outlined above is likely to dwarfed by the cost of\ncomputation #emph[inside] the function you apply rowwise. My advice is\nto just use the approach you think is easier to read and understand.\n\n```r\nlibrary(microbenchmark)\n\nparams <- CJ(replication = 1:100,\n                         b_xz = -1:1,\n                         b_yz = -1:1)\n\nf_map <- function() {\n  out <- params[, coefs := Map(simulation, b_xz, b_yz)]\n  out <- out[, coefs[[1]], by=list(b_xz, b_yz)]\n  out\n}\n\nf_by <- function() {\n  out <- params[, simulation(b_xz, b_yz), by=list(replication, b_xz, b_yz)]\n  out\n}\n\nmicrobenchmark(f_map(), f_by(), times=3)\n```\n"</script>
+</head><body>
+    <header class="academic-topbar">
+        <nav class="academic-nav" aria-label="Site">
+            <a class="academic-brand contrast" href="../../index.html">
+                
+                <span>Vincent Arel-Bundock</span>
+                
+            </a>
+            <button class="academic-nav-toggle outline secondary" type="button" aria-controls="academic-menu" aria-expanded="false" aria-label="Toggle navigation">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </button>
+            <div id="academic-menu" class="academic-menu">
+                
+                <a href="../../research.html">Research</a>
+                
+                <a href="/files/arel-bundock_cv.pdf">CV</a>
+                
+                <a href="../../books.html">Books</a>
+                
+                <a href="../../code.html">Code</a>
+                
+                <a href="../../data.html">Data</a>
+                
+                <a href="../../blog.html">Blog</a>
+                
+                
+                
+                
+                <select class="academic-language-picker" aria-label="Language" data-calepin-language-picker>
+                    
+                    <option value="index.html" data-calepin-language-code="en" selected>English</option>
+                    
+                    <option value="../../fr/index.html" data-calepin-language-code="fr">Français</option>
+                    
+                </select>
+                
+                
+                <button id="academic-theme-toggle" class="academic-theme-toggle outline secondary" type="button" aria-label="Theme: Auto" title="Theme: Auto" data-calepin-theme-toggle data-calepin-theme-storage-key="calepin-academic-theme">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18" fill="currentColor" opacity="0.32" stroke="none"></path></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+    <main class="academic-main">
+        <h2 id="rowwise-operations-with-data-table">Rowwise operations with data.table</h2><p>This notebook illustrates how one can apply a function to every <em>row</em> of a dataset using the <code>data.table</code> package. I begin with a trivial example, and continue with a slightly less trivial one.</p><h2 id="trivial-example">Trivial example</h2><p>Say you want to apply this function:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">f</span> &lt;- function(<span class="calepin-syntax-parameter">x</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">y</span>) {
+  if (x <span class="calepin-syntax-operator">></span> y) {
+    return(x)
+  } else {
+    return(y)
+  }
+}</code></pre></div><p>to every row of this dataset:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">library</span>(data.table)
+<span class="calepin-syntax-function">set.seed</span>(<span class="calepin-syntax-number">6913</span>)
+
+dat &lt;- <span class="calepin-syntax-function">data.table</span>(<span class="calepin-syntax-parameter">x</span> = <span class="calepin-syntax-function">sample</span>(<span class="calepin-syntax-number">1</span>:<span class="calepin-syntax-number">10</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">4</span>)<span class="calepin-syntax-operator">,</span> 
+                  <span class="calepin-syntax-parameter">y</span> = <span class="calepin-syntax-function">sample</span>(<span class="calepin-syntax-number">1</span>:<span class="calepin-syntax-number">10</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">4</span>))
+dat</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>       x     y
+   &lt;int> &lt;int>
+1:     9     1
+2:     2     4
+3:     3     9
+4:     1     6</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>package ‘data.table’ was built under R version 4.5.2</code></pre></div><p>Since <code>f()</code> is not <em>vectorized</em>, you can’t simply pass the <code>x</code> and <code>y</code> vectors to <code>f()</code>. This would produce a warning and the <em>wrong</em> answer:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-operator">#</span>dat[, z := f(x, y)][]</code></pre></div><p>Instead, we will explore 2 alternatives for <em>rowwise</em> operations in <em>data.table</em>, using the <code>by</code> argument or <code>Map</code> function. In the end, our code will look like this:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat[<span class="calepin-syntax-operator">,</span> z1 <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-function">f</span>(x<span class="calepin-syntax-operator">,</span> y)<span class="calepin-syntax-operator">,</span> by=<span class="calepin-syntax-number">1</span>:<span class="calepin-syntax-function">nrow</span>(dat)]
+dat[<span class="calepin-syntax-operator">,</span> z2 <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-function">Map</span>(f<span class="calepin-syntax-operator">,</span> x<span class="calepin-syntax-operator">,</span> y)]
+dat</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>       x     y    z1
+   &lt;int> &lt;int> &lt;int>
+1:     9     1     9
+2:     2     4     4
+3:     3     9     9
+4:     1     6     6</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>       x     y    z1     z2
+   &lt;int> &lt;int> &lt;int> &lt;list>
+1:     9     1     9      9
+2:     2     4     4      4
+3:     3     9     9      9
+4:     1     6     6      6</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>       x     y    z1     z2
+   &lt;int> &lt;int> &lt;int> &lt;list>
+1:     9     1     9      9
+2:     2     4     4      4
+3:     3     9     9      9
+4:     1     6     6      6</code></pre></div><p>In the code above, <code>by=1:nrow(dat)</code> tells <em>data.table</em> that it should treat every row as a distinct group, and that it should apply the <code>f</code> function to each of those groups separately. The <code>Map</code> function (from base <code>R</code>) applies an element-wise operation to the “x” and “y” vectors, and returns a list.</p><p>To understand how these two strategies work, we will now consider a slightly more complicated (but still rather trivial) example.</p><h2 id="task-description">Task description</h2><p>Consider this data generating process:</p><math display="block"><mi>𝑦</mi><mo>=</mo><mn>1</mn><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mi>𝑥</mi><mo>+</mo><mi>𝜀</mi></math><math display="block"><mi>𝑧</mi><mo>=</mo><msub><mi>𝛽</mi><mrow><mi>𝑥</mi><mi>𝑧</mi></mrow></msub><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mi>𝑥</mi><mo>+</mo><msub><mi>𝛽</mi><mrow><mi>𝑦</mi><mi>𝑧</mi></mrow></msub><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mi>𝑦</mi><mo>+</mo><mi>𝜈</mi><mo rspace="0em">,</mo></math><p>where <math><mi>𝜀</mi><mo>,</mo><mi>𝜈</mi><mo>,</mo><mi>𝑥</mi><mo>∼</mo><mtext>Normal</mtext><mo form="prefix" stretchy="false">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></math>. To assess the effect of <math><mi>𝑥</mi></math> on <math><mi>𝑦</mi></math>, we can estimate a linear regression model with <math><mi>𝑦</mi></math> as dependent variable and <math><mi>𝑥</mi></math> as regressor. In <code>R</code>, we could type <code>lm(y~x)</code>. However, if we estimate a more complex model with <em>z</em> as control variable, <code>lm(y ~ x + z)</code>, our estimates are likely to be biased, because <em>z</em> is “post-treatment” with respect to <em>x</em>. In DAG-world, they call this “collider bias”.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">library</span>(ggdag)
+dag&lt;- <span class="calepin-syntax-function">dagify</span>(y ~ x<span class="calepin-syntax-operator">,</span>
+             z ~ x <span class="calepin-syntax-operator">+</span> y<span class="calepin-syntax-operator">,</span>
+             <span class="calepin-syntax-parameter">exposure</span> = <span class="calepin-syntax-operator">"</span>x<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span>
+             <span class="calepin-syntax-parameter">outcome</span> = <span class="calepin-syntax-operator">"</span>y<span class="calepin-syntax-operator">"</span>)
+<span class="calepin-syntax-function">ggdag</span>(dag)<span class="calepin-syntax-operator">+</span><span class="calepin-syntax-function">theme_dag</span>()</code></pre></div><p>Our task will be to estimate the magnitude of this collider bias for different values of <math><msub><mi>𝛽</mi><mrow><mi>𝑦</mi><mi>𝑧</mi></mrow></msub></math> and <math><msub><mi>𝛽</mi><mrow><mi>𝑥</mi><mi>𝑧</mi></mrow></msub></math> using rowwise operations in <code>data.table</code>.</p><h2 id="a-partial-solution">A partial solution</h2><p>First, we define a function to simulate datasets which conform to the data generating process described above:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">simulation</span> &lt;- function(<span class="calepin-syntax-parameter">b_zx</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">b_zy</span>) {
+  N &lt;- <span class="calepin-syntax-number">100</span>                                   <span class="calepin-syntax-operator">#</span> 100 observations
+  x &lt;- <span class="calepin-syntax-function">rnorm</span>(N)                              <span class="calepin-syntax-operator">#</span> x has no ancestors
+  y &lt;- <span class="calepin-syntax-number">1</span> <span class="calepin-syntax-operator">*</span> x <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">rnorm</span>(N)                      <span class="calepin-syntax-operator">#</span> x causes y
+  z &lt;- b_zx <span class="calepin-syntax-operator">*</span> x <span class="calepin-syntax-operator">+</span> b_zy <span class="calepin-syntax-operator">*</span> y <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">rnorm</span>(N)        <span class="calepin-syntax-operator">#</span> x and y cause z
+  out &lt;- list(<span class="calepin-syntax-operator">"</span>Biased<span class="calepin-syntax-operator">"</span>=<span class="calepin-syntax-function">coef</span>(<span class="calepin-syntax-function">lm</span>(y~x<span class="calepin-syntax-operator">+</span>z))[<span class="calepin-syntax-operator">"</span>x<span class="calepin-syntax-operator">"</span>]<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">#</span> collider bias
+              <span class="calepin-syntax-operator">"</span>Unbiased<span class="calepin-syntax-operator">"</span>=<span class="calepin-syntax-function">coef</span>(<span class="calepin-syntax-function">lm</span>(y~x))[<span class="calepin-syntax-operator">"</span>x<span class="calepin-syntax-operator">"</span>]) <span class="calepin-syntax-operator">#</span> unbiased model
   out
-<span class="punctuation section braces end r">}</span>
+}</code></pre></div><p>Note that this function returns two “x” coefficients in a <em>list</em>. This is important because <code>data.table</code> treats elements of lists as distinct <em>columns</em>. This ensures that our final output will a dataset with a column called “Biased” and a column called “Unbiased”.</p><p>We want to assess the performance of both models for every combination of <code>b_xz</code> and <code>b_yz</code> in {-1, 0, 1}, and we want to replicate our experiment 100 times. To achieve this, we use the <code>CJ</code> function to create a dataset with every combination of <code>b_xz</code>, <code>b_yz</code>, and a <code>replication</code> index:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">params &lt;- <span class="calepin-syntax-function">CJ</span>(<span class="calepin-syntax-parameter">replication</span> = <span class="calepin-syntax-number">1</span>:<span class="calepin-syntax-number">100</span><span class="calepin-syntax-operator">,</span>
+             <span class="calepin-syntax-parameter">b_xz</span> = <span class="calepin-syntax-operator">-</span><span class="calepin-syntax-number">1</span>:<span class="calepin-syntax-number">1</span><span class="calepin-syntax-operator">,</span>
+             <span class="calepin-syntax-parameter">b_yz</span> = <span class="calepin-syntax-operator">-</span><span class="calepin-syntax-number">1</span>:<span class="calepin-syntax-number">1</span>)
+<span class="calepin-syntax-function">dim</span>(params)
+<span class="calepin-syntax-function">tail</span>(params)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 900   3</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Key: &lt;replication, b_xz, b_yz>
+   replication  b_xz  b_yz
+         &lt;int> &lt;int> &lt;int>
+1:         100     0    -1
+2:         100     0     0
+3:         100     0     1
+4:         100     1    -1
+5:         100     1     0
+6:         100     1     1</code></pre></div><p>The <code>simulation</code> function is not <em>vectorized</em>, which means that it only accepts 2 numerical values as arguments; we can’t simply give it the full vectors of parameters in <code>params</code>. We need to apply the <code>simulation</code> function <em>rowwise</em>, that is, to every row of the dataset. To achieve this, we use <code>data.table</code>’s <code>by</code> argument. Typically, <code>by</code> is used to apply an operation to a “group” or “subset” of the data. Here, we assign each row to its own group:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">results &lt;- params[<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">simulation</span>(b_xz<span class="calepin-syntax-operator">,</span> b_yz)<span class="calepin-syntax-operator">,</span> by=<span class="calepin-syntax-number">1</span>:<span class="calepin-syntax-function">nrow</span>(params)]
+<span class="calepin-syntax-function">head</span>(results)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>    nrow      Biased  Unbiased
+   &lt;int>       &lt;num>     &lt;num>
+1:     1 -0.01723128 0.9884276
+2:     2  0.92631128 1.0146390
+3:     3  1.03765059 1.0041715
+4:     4  0.28818854 0.9350003
+5:     5  0.91518233 0.9129573
+6:     6  0.61884030 1.2013585</code></pre></div><p>Great! Now we know that the unbiased estimate for row 1 is equal to <code>r results$Biased[1]</code>, and that the unbiased estimate for row 1 is equal to <code>r results$Unbiased[1]</code>. The problem, of course, is that “row 1” is not very informative. We lost relevant information about the values of <code>b_yz</code> and <code>b_xz</code> on every row.</p><h2 id="a-better-solution">A better solution</h2><p>A better way to leverage the <code>by</code> argument would be:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">results &lt;- params[<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">simulation</span>(b_xz<span class="calepin-syntax-operator">,</span> b_yz)<span class="calepin-syntax-operator">,</span> by=list(replication<span class="calepin-syntax-operator">,</span> b_xz<span class="calepin-syntax-operator">,</span> b_yz)]
+<span class="calepin-syntax-function">head</span>(results)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Key: &lt;replication, b_xz, b_yz>
+   replication  b_xz  b_yz     Biased  Unbiased
+         &lt;int> &lt;int> &lt;int>      &lt;num>     &lt;num>
+1:           1    -1    -1 0.01247715 1.0371168
+2:           1    -1     0 1.03431370 0.9687347
+3:           1    -1     1 1.07899244 0.9738551
+4:           1     0    -1 0.72669444 1.1135464
+5:           1     0     0 0.97200903 0.9751390
+6:           1     0     1 0.70268068 1.1879717</code></pre></div><p>Now we can find the mean biased and unbiased estimates using normal <em>data.table</em> operations:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">results[<span class="calepin-syntax-operator">,</span> list(<span class="calepin-syntax-parameter">Biased</span>=<span class="calepin-syntax-function">mean</span>(Biased)<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">Unbiased</span>=<span class="calepin-syntax-function">mean</span>(Unbiased))<span class="calepin-syntax-operator">,</span> by=list(b_xz<span class="calepin-syntax-operator">,</span> b_yz)][]</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>    b_xz  b_yz      Biased  Unbiased
+   &lt;int> &lt;int>       &lt;num>     &lt;num>
+1:    -1    -1 0.005753066 1.0060821
+2:    -1     0 1.032445223 1.0195756
+3:    -1     1 0.998845382 0.9945345
+4:     0    -1 0.510010117 0.9965415
+5:     0     0 0.990174328 0.9907054
+6:     0     1 0.497241640 0.9976653
+7:     1    -1 1.006002068 1.0077494
+8:     1     0 1.003550065 0.9986808
+9:     1     1 0.004560044 0.9867779</code></pre></div><p>Recall that the true value of the coefficient is 1. There appears to be no collider bias (a) x does not cause z, (b) y does not cause z, or (b) the effects of x and y on z exactly offset each other (-1 and 1).</p><p>(These are weird edge cases. Don’t condition on colliders!)</p><h2 id="a-useful-alternative">A useful alternative</h2><p>An alternative approach is to use the <code>Map</code> function from base <code>R</code>. The <code>Map(simulate, x, y)</code> call produces a list where element 1 is <code>simulate(x[1], y[1])</code>, element 2 is <code>simulate(x[2], y[2])</code>, etc. This list can be used as <a href="http://arelbundock.com/blog/2020-08-17-nesting-datatable.html">a list-column in a “nesting” / “unnesting” programming pattern</a>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">params[<span class="calepin-syntax-operator">,</span> coefs <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-function">Map</span>(simulation<span class="calepin-syntax-operator">,</span> b_xz<span class="calepin-syntax-operator">,</span> b_yz)]
+<span class="calepin-syntax-function">head</span>(params)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Key: &lt;replication, b_xz, b_yz>
+     replication  b_xz  b_yz     coefs
+           &lt;int> &lt;int> &lt;int>    &lt;list>
+  1:           1    -1    -1 &lt;list[2]>
+  2:           1    -1     0 &lt;list[2]>
+  3:           1    -1     1 &lt;list[2]>
+  4:           1     0    -1 &lt;list[2]>
+  5:           1     0     0 &lt;list[2]>
+ ---                                  
+896:         100     0     0 &lt;list[2]>
+897:         100     0     1 &lt;list[2]>
+898:         100     1    -1 &lt;list[2]>
+899:         100     1     0 &lt;list[2]>
+900:         100     1     1 &lt;list[2]></code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Key: &lt;replication, b_xz, b_yz>
+   replication  b_xz  b_yz     coefs
+         &lt;int> &lt;int> &lt;int>    &lt;list>
+1:           1    -1    -1 &lt;list[2]>
+2:           1    -1     0 &lt;list[2]>
+3:           1    -1     1 &lt;list[2]>
+4:           1     0    -1 &lt;list[2]>
+5:           1     0     0 &lt;list[2]>
+6:           1     0     1 &lt;list[2]></code></pre></div><p>Notice that each entry in the <code>coefs</code> column is itself a list of coefficients. We can “unnest” that list:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">params[<span class="calepin-syntax-operator">,</span> coefs[[<span class="calepin-syntax-number">1</span>]]<span class="calepin-syntax-operator">,</span> by=list(replication<span class="calepin-syntax-operator">,</span> b_xz<span class="calepin-syntax-operator">,</span> b_yz)]</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Key: &lt;replication, b_xz, b_yz>
+     replication  b_xz  b_yz     Biased  Unbiased
+           &lt;int> &lt;int> &lt;int>      &lt;num>     &lt;num>
+  1:           1    -1    -1 -0.1548834 0.9964310
+  2:           1    -1     0  1.1573618 1.0512472
+  3:           1    -1     1  1.0874509 1.1651031
+  4:           1     0    -1  0.4060620 0.9381167
+  5:           1     0     0  1.0408373 1.0438923
+ ---                                             
+896:         100     0     0  0.9937826 0.9890470
+897:         100     0     1  0.5487397 1.1051524
+898:         100     1    -1  0.9404295 1.0078137
+899:         100     1     0  1.0258530 1.0156454
+900:         100     1     1 -0.2287936 0.9910195</code></pre></div><h2 id="benchmarking">Benchmarking</h2><p>To optimize efficiency, the first thing to consider is whether you <em>actually</em> need to apply a function to every row. In general, this is a very expensive operation, and you are better off using a vectorized approach.</p><p>In most rowwise applications, the computational difference between the two approaches outlined above is likely to dwarfed by the cost of computation <em>inside</em> the function you apply rowwise. My advice is to just use the approach you think is easier to read and understand.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">library</span>(microbenchmark)
 
-<span class="meta function r"><span class="entity name function r">f_by</span> <span class="keyword operator assignment r">&lt;-</span> </span><span class="meta function r"><span class="keyword control r">function</span><span class="punctuation section parens begin r">(</span></span><span class="meta function r"><span class="punctuation section parens end r">)</span></span> <span class="punctuation section braces begin r">{</span>
-  out <span class="keyword operator assignment r">&lt;-</span> params<span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">, <span class="meta function-call r"><span class="variable function r">simulation</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">b_xz<span class="punctuation separator parameters r">,</span> b_yz</span><span class="punctuation section parens end r">)</span></span>, by<span class="keyword operator assignment r">=</span><span class="meta function-call r"><span class="storage type r">list</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">replication<span class="punctuation separator parameters r">,</span> b_xz<span class="punctuation separator parameters r">,</span> b_yz</span><span class="punctuation section parens end r">)</span></span></span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span>
+params &lt;- <span class="calepin-syntax-function">CJ</span>(<span class="calepin-syntax-parameter">replication</span> = <span class="calepin-syntax-number">1</span>:<span class="calepin-syntax-number">100</span><span class="calepin-syntax-operator">,</span>
+                         <span class="calepin-syntax-parameter">b_xz</span> = <span class="calepin-syntax-operator">-</span><span class="calepin-syntax-number">1</span>:<span class="calepin-syntax-number">1</span><span class="calepin-syntax-operator">,</span>
+                         <span class="calepin-syntax-parameter">b_yz</span> = <span class="calepin-syntax-operator">-</span><span class="calepin-syntax-number">1</span>:<span class="calepin-syntax-number">1</span>)
+
+<span class="calepin-syntax-function">f_map</span> &lt;- function() {
+  out &lt;- params[<span class="calepin-syntax-operator">,</span> coefs <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-function">Map</span>(simulation<span class="calepin-syntax-operator">,</span> b_xz<span class="calepin-syntax-operator">,</span> b_yz)]
+  out &lt;- out[<span class="calepin-syntax-operator">,</span> coefs[[<span class="calepin-syntax-number">1</span>]]<span class="calepin-syntax-operator">,</span> by=list(b_xz<span class="calepin-syntax-operator">,</span> b_yz)]
   out
-<span class="punctuation section braces end r">}</span>
+}
 
-<span class="meta function-call r"><span class="variable function r">microbenchmark</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="meta function-call r"><span class="variable function r">f_map</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span> <span class="meta function-call r"><span class="variable function r">f_by</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">times</span><span class="keyword operator assignment r">=</span><span class="constant numeric float decimal r">3</span></span><span class="punctuation section parens end r">)</span></span></span></code></pre>
+<span class="calepin-syntax-function">f_by</span> &lt;- function() {
+  out &lt;- params[<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">simulation</span>(b_xz<span class="calepin-syntax-operator">,</span> b_yz)<span class="calepin-syntax-operator">,</span> by=list(replication<span class="calepin-syntax-operator">,</span> b_xz<span class="calepin-syntax-operator">,</span> b_yz)]
+  out
+}
 
-<pre><code class="output">> Unit: milliseconds
->     expr       min        lq      mean   median        uq      max neval cld
->  f_map()  729.9997  797.9679  869.5278  865.936  939.2919 1012.648     3   a
->   f_by() 1008.2642 1019.2288 1055.9283 1030.193 1079.7604 1129.327     3   a</code></pre>
-
-<pre><code class="warning">less accurate nanosecond times to avoid potential integer overflows</code></pre>
-  </div>
-  <div class="split-source" aria-live="polite">
-    <pre><code id="source-code">Loading source...</code></pre>
-  </div>
-</div>
-
-      </article>
-
-      
-
-
+<span class="calepin-syntax-function">microbenchmark</span>(<span class="calepin-syntax-function">f_map</span>()<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">f_by</span>()<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">times</span>=<span class="calepin-syntax-number">3</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Unit: seconds
+    expr      min       lq     mean   median       uq      max neval cld
+ f_map() 1.004515 1.077911 1.122575 1.151307 1.181605 1.211903     3   a
+  f_by() 1.137583 1.189325 1.243630 1.241068 1.296654 1.352240     3   a</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>less accurate nanosecond times to avoid potential integer overflows</code></pre></div>
     </main>
+<script>
+(() => {
+  "use strict";
 
-  </div>
+  const buttons = document.querySelectorAll("[data-calepin-theme-toggle], #calepin-theme-button");
+  if (!buttons.length) return;
 
-  <footer class="site-footer">
-  <p>Built with <a href="https://vincentarelbundock.github.io/calepin">
-    
-    Calepin
-    
-  </a></p>
-</footer>
-</body>
-</html>
+  const order = ["", "light", "dark"];
+  const labels = { "": "Theme: Auto", light: "Theme: Light", dark: "Theme: Dark" };
+  const icons = {
+    "": `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18" fill="currentColor" opacity="0.32" stroke="none"></path></svg>`,
+    light: `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>`,
+    dark: `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.99 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 20.99 12.79z"></path></svg>`,
+  };
+
+  const normalize = (value) => value === "light" || value === "dark" ? value : "";
+  const storageKey = (button) => button.dataset.calepinThemeStorageKey || "calepin-theme";
+  const urlParam = (button) => button.dataset.calepinThemeParam || "";
+
+  function readUrl(button) {
+    const param = urlParam(button);
+    if (!param) return "";
+    try {
+      return normalize(new URL(window.location.href).searchParams.get(param) || "");
+    } catch {
+      return "";
+    }
+  }
+
+  function clearUrl(button) {
+    const param = urlParam(button);
+    if (!param) return;
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.delete(param);
+      window.history.replaceState({}, "", url.toString());
+    } catch {
+      /* ignore URL errors */
+    }
+  }
+
+  function readStored(button) {
+    try {
+      return normalize(localStorage.getItem(storageKey(button)) || "");
+    } catch {
+      return "";
+    }
+  }
+
+  function writeStored(button, value) {
+    try {
+      if (value) localStorage.setItem(storageKey(button), value);
+      else localStorage.removeItem(storageKey(button));
+    } catch {
+      /* ignore storage errors */
+    }
+  }
+
+  function readTheme(button) {
+    const fromUrl = readUrl(button);
+    if (fromUrl) {
+      writeStored(button, fromUrl);
+      clearUrl(button);
+      return fromUrl;
+    }
+    return readStored(button);
+  }
+
+  function applyTheme(value) {
+    const theme = normalize(value);
+    if (theme) {
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
+    } else {
+      delete document.documentElement.dataset.theme;
+      document.documentElement.style.colorScheme = "";
+    }
+    buttons.forEach((button) => {
+      const label = labels[theme] || labels[""];
+      button.innerHTML = icons[theme] || icons[""];
+      button.setAttribute("aria-label", label);
+      button.setAttribute("title", label);
+    });
+  }
+
+  applyTheme(readTheme(buttons[0]));
+
+  buttons.forEach((button) => {
+    if (button.dataset.calepinThemeBound === "true") return;
+    button.dataset.calepinThemeBound = "true";
+    button.addEventListener("click", () => {
+      const current = normalize(document.documentElement.dataset.theme || "");
+      const next = order[(order.indexOf(current) + 1) % order.length];
+      applyTheme(next);
+      writeStored(button, next);
+    });
+  });
+
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) applyTheme(readTheme(buttons[0]));
+  });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === storageKey(buttons[0])) applyTheme(readStored(buttons[0]));
+  });
+})();
+
+    </script>
+<script>
+(() => {
+  "use strict";
+
+  const selects = document.querySelectorAll("select[data-calepin-language-picker]");
+  if (!selects.length) return;
+
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function languageIcon() {
+    return `<svg class="calepin-language-picker-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a13.5 13.5 0 0 1 0 18"></path><path d="M12 3a13.5 13.5 0 0 0 0 18"></path></svg>`;
+  }
+
+  function closeAll(except) {
+    document.querySelectorAll(".calepin-language-picker.is-open").forEach((picker) => {
+      if (picker === except) return;
+      picker.classList.remove("is-open");
+      const button = picker.querySelector("button");
+      if (button) button.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  function enhance(select) {
+    if (select.dataset.calepinLanguageBound === "true") return;
+    select.dataset.calepinLanguageBound = "true";
+
+    const options = Array.from(select.options).filter((option) => option.value);
+    if (options.length <= 1) return;
+
+    const selected = options.find((option) => option.selected) || options[0];
+    const picker = document.createElement("div");
+    picker.className = "calepin-language-picker";
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "calepin-language-picker-button outline secondary";
+    button.setAttribute("aria-haspopup", "menu");
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-label", select.getAttribute("aria-label") || "Language");
+    button.innerHTML = `${languageIcon()}<span>${escapeHtml(selected.textContent)}</span>`;
+
+    const menu = document.createElement("div");
+    menu.className = "calepin-language-picker-menu";
+    menu.setAttribute("role", "menu");
+
+    options.forEach((option) => {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.setAttribute("role", "menuitem");
+      item.dataset.href = option.value;
+      item.innerHTML = `${languageIcon()}<span>${escapeHtml(option.textContent)}</span>`;
+      if (option.selected) item.setAttribute("aria-current", "true");
+      item.addEventListener("click", () => {
+        window.location.href = option.value;
+      });
+      menu.appendChild(item);
+    });
+
+    button.addEventListener("click", () => {
+      const open = !picker.classList.contains("is-open");
+      closeAll(open ? picker : null);
+      picker.classList.toggle("is-open", open);
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
+    picker.append(button, menu);
+    select.hidden = true;
+    select.insertAdjacentElement("afterend", picker);
+  }
+
+  selects.forEach(enhance);
+
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".calepin-language-picker")) closeAll();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeAll();
+  });
+})();
+
+    </script>
+<script>
+(() => {
+  "use strict";
+
+  const selector = window.CalepinCopyCode?.selector ||
+    "div.sourceCode, pre.sourceCode, .cell-output, .cell-output-stdout, .cell-output-stderr";
+  const buttonClass = window.CalepinCopyCode?.buttonClass || "calepin-copy-code";
+  const copiedClass = window.CalepinCopyCode?.copiedClass || "copied";
+  const icon = window.CalepinCopyCode?.icon ||
+    `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
+
+  function copyText(text) {
+    if (navigator.clipboard?.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+      document.execCommand("copy");
+    } finally {
+      textarea.remove();
+    }
+    return Promise.resolve();
+  }
+
+  function codeText(node) {
+    if (!node) return "";
+    if (node.nodeType === Node.TEXT_NODE) return node.nodeValue || "";
+    if (node.nodeType !== Node.ELEMENT_NODE) return "";
+    if (node.tagName === "BR") return "\n";
+    return Array.from(node.childNodes).map(codeText).join("");
+  }
+
+  document.querySelectorAll(selector).forEach((block) => {
+    if (block.dataset.calepinCopyBound === "true" || block.querySelector(`:scope > .${buttonClass}`)) {
+      return;
+    }
+    block.dataset.calepinCopyBound = "true";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = buttonClass;
+    button.setAttribute("aria-label", "Copy code");
+    button.setAttribute("title", "Copy code");
+    button.innerHTML = icon;
+    button.addEventListener("click", async () => {
+      const code = block.querySelector("pre code, code, pre");
+      const text = codeText(code);
+      try {
+        await copyText(text);
+        button.classList.add(copiedClass);
+        window.setTimeout(() => button.classList.remove(copiedClass), 900);
+      } catch {
+        button.classList.remove(copiedClass);
+      }
+    });
+    block.prepend(button);
+  });
+})();
+
+    </script>
+<script>
+(() => {
+  "use strict";
+
+  function initMenu() {
+    const button = document.querySelector(".academic-nav-toggle");
+    const menu = document.getElementById("academic-menu");
+    if (!button || !menu) return;
+
+    function setOpen(open) {
+      menu.classList.toggle("is-open", open);
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    button.addEventListener("click", () => setOpen(!menu.classList.contains("is-open")));
+    menu.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setOpen(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setOpen(false);
+    });
+  }
+
+  initMenu();
+})();
+
+    </script>
+</body></html>

@@ -1,0 +1,1168 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>What to do with age? Linear, Discrete, Both, or Spline</title><meta name="authors" content="Vincent Arel-Bundock">
+    
+    
+    <meta name="description" content="Academic website and blog of Vincent Arel-Bundock.">
+    <meta property="og:description" content="Academic website and blog of Vincent Arel-Bundock.">
+    
+    
+    <meta property="og:site_name" content="Vincent Arel-Bundock">
+    
+    
+    <meta property="og:title" content="What to do with age? Linear, Discrete, Both, or Spline | Vincent Arel-Bundock">
+    
+    
+    <link rel="canonical" href="https://arelbundock.com/posts/age_linear_discrete/index.html">
+    <meta property="og:url" content="https://arelbundock.com/posts/age_linear_discrete/index.html">
+    
+    
+    <link rel="alternate" hreflang="en" href="index.html">
+    
+    <meta name="color-scheme" content="light dark">
+    <script>
+(() => {
+  "use strict";
+  let value = "";
+  try {
+    value = localStorage.getItem("calepin-academic-theme") || "";
+  } catch {
+    value = "";
+  }
+  if (value === "light" || value === "dark") {
+    document.documentElement.dataset.theme = value;
+    document.documentElement.style.colorScheme = value;
+  }
+})();
+    </script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=GFS+Didot&display=swap');
+
+:root {
+  --calepin-accent: #1c9bad;
+  --calepin-accent-hover: #16808f;
+  --calepin-radius-sm: 4px;
+  --calepin-topbar-height: 3.5rem;
+
+  --calepin-code-border: 1px solid var(--pico-muted-border-color);
+  --calepin-code-border-left: 3px solid var(--pico-primary);
+  --calepin-code-radius: var(--calepin-radius-sm);
+  --calepin-code-padding: 0.65rem 0.8rem;
+  --calepin-code-padding-right: 0.8rem;
+  --calepin-code-margin: 0.9rem 0 0.35rem;
+  --calepin-code-font-family: var(--pico-font-family-monospace);
+  --calepin-code-line-height: 1.45;
+  --calepin-output-background: var(--pico-card-sectioning-background-color);
+  --calepin-output-border: 1px solid var(--pico-muted-border-color);
+  --calepin-output-border-left: 3px solid var(--pico-primary);
+  --calepin-output-padding: 0.5rem 0.7rem;
+  --calepin-output-padding-right: 0.7rem;
+  --calepin-output-margin: 0.25rem 0 0.9rem;
+  --calepin-output-font-family: var(--pico-font-family-monospace);
+  --calepin-output-line-height: 1.4;
+  --calepin-stderr-background: #fff6f2;
+  --calepin-stderr-border-left-color: #b75e43;
+  --calepin-stderr-color: #663021;
+}
+
+:root:not([data-theme="dark"]),
+[data-theme="dark"] {
+  --pico-primary: var(--calepin-accent);
+  --pico-primary-background: var(--calepin-accent);
+  --pico-primary-border: var(--calepin-accent);
+  --pico-primary-underline: rgba(28, 155, 173, 0.5);
+  --pico-primary-hover: var(--calepin-accent-hover);
+  --pico-primary-hover-background: var(--calepin-accent-hover);
+  --pico-primary-hover-border: var(--calepin-accent-hover);
+  --pico-primary-hover-underline: var(--calepin-accent-hover);
+  --pico-primary-focus: rgba(28, 155, 173, 0.4);
+  --pico-primary-inverse: #fff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-variant-numeric: oldstyle-nums;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "GFS Didot", Didot, Georgia, "Times New Roman", serif;
+}
+
+h1 {
+  font-size: clamp(1.85rem, 5vw, 2.55rem);
+  line-height: 1.15;
+}
+
+figure {
+  text-align: center;
+}
+
+figure > img {
+  display: block;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+    </style>
+<style>
+:root {
+  --calepin-syntax-foreground: #003b4f;
+  --calepin-syntax-background: #f7f7f5;
+  --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
+  --calepin-syntax-function: #4759ab;
+  --calepin-syntax-number: #ad0000;
+  --calepin-syntax-operator: #5e5e5e;
+  --calepin-syntax-parameter: #667321;
+
+  --calepin-code-border: 1px solid var(--calepin-syntax-border);
+  --calepin-code-border-left: var(--calepin-code-border);
+  --calepin-code-radius: 4px;
+  --calepin-code-padding: 0.35rem 0.5rem;
+  --calepin-code-padding-right: 1.6rem;
+  --calepin-code-margin: 0.55rem 0 0.2rem 0;
+  --calepin-code-font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  --calepin-code-font-size: 0.9rem;
+  --calepin-code-line-height: 1.35;
+  --calepin-output-background: #fbfbfa;
+  --calepin-output-border: 1px solid #ddddda;
+  --calepin-output-border-left: 3px solid #cfcfc8;
+  --calepin-output-color: #333;
+  --calepin-output-padding: 0.3rem 0.5rem;
+  --calepin-output-padding-right: 1.6rem;
+  --calepin-output-margin: 0.2rem 0 0.7rem 0;
+  --calepin-output-font-family: var(--calepin-code-font-family);
+  --calepin-output-font-size: 0.86rem;
+  --calepin-output-line-height: 1.35;
+  --calepin-stderr-background: #fffaf7;
+  --calepin-stderr-border-color: #e2c7ba;
+  --calepin-stderr-border-left-color: #c48672;
+  --calepin-stderr-color: #5f3328;
+}
+
+.sourceCode,
+div.sourceCode,
+pre.sourceCode {
+  position: relative;
+  background: var(--calepin-syntax-background);
+  border: var(--calepin-code-border);
+  border-left: var(--calepin-code-border-left);
+  border-radius: var(--calepin-code-radius);
+  color: var(--calepin-syntax-foreground);
+  font-family: var(--calepin-code-font-family);
+  font-size: var(--calepin-code-font-size);
+  line-height: var(--calepin-code-line-height);
+  margin: var(--calepin-code-margin);
+  padding: var(--calepin-code-padding);
+  padding-right: var(--calepin-code-padding-right);
+  overflow: auto;
+}
+
+.sourceCode .calepin-syntax-foreground {
+  color: var(--calepin-syntax-foreground);
+}
+
+.sourceCode .calepin-syntax-function {
+  color: var(--calepin-syntax-function);
+}
+
+.sourceCode .calepin-syntax-number {
+  color: var(--calepin-syntax-number);
+}
+
+.sourceCode .calepin-syntax-operator {
+  color: var(--calepin-syntax-operator);
+}
+
+.sourceCode .calepin-syntax-parameter {
+  color: var(--calepin-syntax-parameter);
+}
+
+
+
+div.sourceCode pre {
+  background: transparent;
+  border: 0;
+  line-height: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+.sourceCode code {
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  padding: 0;
+}
+
+pre.numberSource code > span > a:first-child::before {
+  color: #aaa;
+  font-size: 0.8rem;
+}
+
+.cell-output,
+.cell-output-stdout,
+.cell-output-stderr {
+  position: relative;
+  background: var(--calepin-output-background);
+  border: var(--calepin-output-border);
+  border-left: var(--calepin-output-border-left);
+  border-radius: var(--calepin-code-radius);
+  color: var(--calepin-output-color);
+  font-family: var(--calepin-output-font-family);
+  font-size: var(--calepin-output-font-size);
+  line-height: var(--calepin-output-line-height);
+  margin: var(--calepin-output-margin);
+  padding: var(--calepin-output-padding);
+  padding-right: var(--calepin-output-padding-right);
+  overflow: auto;
+}
+
+:is(.cell-output, .cell-output-stdout, .cell-output-stderr) pre {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+.cell-output-stderr {
+  background: var(--calepin-stderr-background);
+  border-color: var(--calepin-stderr-border-color);
+  border-left-color: var(--calepin-stderr-border-left-color);
+  color: var(--calepin-stderr-color);
+}
+
+.calepin-copy-code {
+  appearance: none;
+  position: absolute;
+  top: 0.2rem;
+  right: 0.2rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--calepin-code-radius);
+  background: rgba(31, 41, 51, 0.07);
+  color: rgba(31, 41, 51, 0.58);
+  box-shadow: none;
+  opacity: 0.62;
+  cursor: pointer;
+  transition: opacity 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+div.sourceCode:hover .calepin-copy-code,
+.cell-output:hover .calepin-copy-code,
+.cell-output-stdout:hover .calepin-copy-code,
+.cell-output-stderr:hover .calepin-copy-code,
+.calepin-copy-code:focus-visible {
+  background: rgba(31, 41, 51, 0.12);
+  color: rgba(31, 41, 51, 0.82);
+  opacity: 1;
+}
+
+.calepin-copy-code svg {
+  width: 0.78rem;
+  height: 0.78rem;
+}
+
+.calepin-copy-code.copied {
+  background: rgba(31, 122, 77, 0.12);
+  color: #1f7a4d;
+  opacity: 1;
+}
+
+html[data-theme="dark"] {
+  --calepin-syntax-foreground: #d8e7ef;
+  --calepin-syntax-background: #161b22;
+  --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
+  --calepin-syntax-function: #9db8ff;
+  --calepin-syntax-number: #ffb3a7;
+  --calepin-syntax-operator: #b5bdc9;
+  --calepin-syntax-parameter: #c3d86c;
+
+  --calepin-output-background: #11161d;
+  --calepin-output-border: 1px solid #2c3440;
+  --calepin-output-border-left: 3px solid #53606e;
+  --calepin-output-color: #d8dee9;
+  --calepin-stderr-background: #211612;
+  --calepin-stderr-border-color: #5a3428;
+  --calepin-stderr-border-left-color: #c48672;
+  --calepin-stderr-color: #f0d5cb;
+}
+
+html[data-theme="dark"] .calepin-copy-code {
+  background: rgba(216, 222, 233, 0.08);
+  color: rgba(216, 222, 233, 0.68);
+}
+
+html[data-theme="dark"] div.sourceCode:hover .calepin-copy-code,
+html[data-theme="dark"] .cell-output:hover .calepin-copy-code,
+html[data-theme="dark"] .cell-output-stdout:hover .calepin-copy-code,
+html[data-theme="dark"] .cell-output-stderr:hover .calepin-copy-code,
+html[data-theme="dark"] .calepin-copy-code:focus-visible {
+  background: rgba(216, 222, 233, 0.14);
+  color: rgba(216, 222, 233, 0.92);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+  --calepin-syntax-foreground: #d8e7ef;
+  --calepin-syntax-background: #161b22;
+  --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
+  --calepin-syntax-function: #9db8ff;
+  --calepin-syntax-number: #ffb3a7;
+  --calepin-syntax-operator: #b5bdc9;
+  --calepin-syntax-parameter: #c3d86c;
+
+    --calepin-output-background: #11161d;
+    --calepin-output-border: 1px solid #2c3440;
+    --calepin-output-border-left: 3px solid #53606e;
+    --calepin-output-color: #d8dee9;
+    --calepin-stderr-background: #211612;
+    --calepin-stderr-border-color: #5a3428;
+    --calepin-stderr-border-left-color: #c48672;
+    --calepin-stderr-color: #f0d5cb;
+  }
+
+  html:not([data-theme]) .calepin-copy-code {
+    background: rgba(216, 222, 233, 0.08);
+    color: rgba(216, 222, 233, 0.68);
+  }
+
+  html:not([data-theme]) div.sourceCode:hover .calepin-copy-code,
+  html:not([data-theme]) .cell-output:hover .calepin-copy-code,
+  html:not([data-theme]) .cell-output-stdout:hover .calepin-copy-code,
+  html:not([data-theme]) .cell-output-stderr:hover .calepin-copy-code,
+  html:not([data-theme]) .calepin-copy-code:focus-visible {
+    background: rgba(216, 222, 233, 0.14);
+    color: rgba(216, 222, 233, 0.92);
+  }
+}
+
+    </style>
+<style>
+[data-calepin-theme-toggle] {
+  display: inline-grid;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  line-height: 1;
+}
+
+[data-calepin-theme-toggle] svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: inherit;
+  stroke: currentColor;
+  fill: none;
+}
+
+[data-calepin-theme-toggle] svg path[fill="currentColor"] {
+  fill: currentColor;
+}
+
+.calepin-language-picker {
+  position: relative;
+  display: inline-block;
+}
+
+.calepin-language-picker-button,
+.calepin-language-picker-menu button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.calepin-language-picker-button {
+  min-height: 2.2rem;
+  margin: 0;
+  padding: 0.25rem 0.55rem;
+}
+
+.calepin-language-picker-icon {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+}
+
+.calepin-language-picker-menu {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  right: 0;
+  z-index: 40;
+  display: none;
+  min-width: 100%;
+  padding: 0.25rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: 6px;
+  background: var(--pico-background-color);
+  box-shadow: var(--pico-card-box-shadow);
+}
+
+.calepin-language-picker.is-open .calepin-language-picker-menu {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.calepin-language-picker-menu button {
+  width: 100%;
+  min-height: 2rem;
+  margin: 0;
+  padding: 0.25rem 0.45rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.calepin-language-picker-menu button:hover,
+.calepin-language-picker-menu button:focus-visible,
+.calepin-language-picker-menu button[aria-current="true"] {
+  background: var(--pico-muted-border-color);
+}
+
+    </style>
+<style>
+:root {
+  --academic-text-width: 48rem;
+  --academic-wide-width: 68rem;
+  --academic-radius: var(--calepin-radius-sm);
+  --academic-topbar-height: var(--calepin-topbar-height);
+}
+
+.academic-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  min-height: var(--academic-topbar-height);
+  border-bottom: 1px solid var(--pico-muted-border-color);
+  background: color-mix(in srgb, var(--pico-background-color) 94%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.academic-nav {
+  width: min(100% - 2rem, var(--academic-wide-width));
+  min-height: var(--academic-topbar-height);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.academic-brand {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.academic-logo {
+  display: block;
+  max-height: 1.7rem;
+  width: auto;
+}
+
+.academic-menu {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.9rem;
+  margin-left: auto;
+}
+
+.academic-language-picker {
+  width: auto;
+  min-width: 7rem;
+  margin: 0;
+  padding: 0.3rem 1.8rem 0.3rem 0.6rem;
+  font-size: 0.85rem;
+}
+
+.academic-menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.2rem;
+  padding: 0.15rem 0;
+  border-bottom: 2px solid transparent;
+  color: inherit;
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+.academic-menu a:hover,
+.academic-menu a:focus-visible,
+.academic-menu a.active,
+.academic-menu a[aria-current] {
+  border-bottom-color: var(--pico-primary);
+  color: var(--pico-primary);
+}
+
+.academic-theme-toggle,
+.academic-nav-toggle {
+  min-width: 0;
+  margin: 0;
+  border-radius: var(--academic-radius);
+  font-size: 0.82rem;
+}
+
+.academic-nav-toggle {
+  display: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  place-items: center;
+  gap: 0.22rem;
+}
+
+.academic-nav-toggle span {
+  display: block;
+  width: 1.05rem;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.academic-main {
+  width: min(100% - 2rem, var(--academic-text-width));
+  margin: 0 auto;
+  padding: 2.6rem 0 4rem;
+}
+
+.academic-main > :first-child {
+  margin-top: 0;
+}
+
+.academic-main h1 {
+  margin-bottom: 1.1rem;
+}
+
+.academic-main h2 {
+  margin-top: 2.3rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--pico-muted-border-color);
+  font-size: 1.45rem;
+}
+
+.academic-main > h2:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.academic-main h3 {
+  font-size: 1.13rem;
+}
+
+.academic-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 10rem;
+  gap: 1.5rem;
+  align-items: start;
+  margin-bottom: 2.2rem;
+}
+
+.academic-profile h1 {
+  margin: 0;
+}
+
+.academic-profile-title {
+  margin: 0.35rem 0 0.2rem;
+  color: var(--pico-muted-color);
+  font-size: 1.05rem;
+}
+
+.academic-profile-affiliation {
+  margin: 0;
+  color: var(--pico-muted-color);
+}
+
+.academic-profile-photo {
+  width: 10rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--pico-muted-border-color);
+}
+
+.academic-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1rem 0 0;
+}
+
+.academic-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.18rem 0.55rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--academic-radius);
+  color: inherit;
+  font-size: 0.86rem;
+  text-decoration: none;
+}
+
+.academic-button:hover,
+.academic-button:focus-visible {
+  border-color: var(--pico-primary);
+  color: var(--pico-primary);
+}
+
+.academic-widget {
+  margin: 2rem 0;
+}
+
+.academic-widget-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+}
+
+.academic-widget-header h2 {
+  margin: 0;
+  padding: 0 0 0.4rem;
+  border: 0;
+}
+
+.academic-widget-header a {
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+
+.academic-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.academic-entry {
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+}
+
+.academic-entry:last-child {
+  border-bottom: 0;
+}
+
+.academic-entry-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.academic-entry-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.academic-entry-title a:hover,
+.academic-entry-title a:focus-visible {
+  color: var(--pico-primary);
+}
+
+.academic-entry-meta,
+.academic-entry-summary {
+  margin: 0.2rem 0 0;
+  color: var(--pico-muted-color);
+  font-size: 0.92rem;
+}
+
+.academic-entry-actions {
+  margin-top: 0.45rem;
+}
+
+.academic-two-column {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.academic-panel {
+  padding: 0.9rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--academic-radius);
+}
+
+.academic-panel h3 {
+  margin: 0 0 0.45rem;
+}
+
+.academic-panel ul {
+  margin-bottom: 0;
+}
+
+@media (max-width: 48rem) {
+  .academic-nav {
+    position: relative;
+  }
+
+  .academic-nav-toggle {
+    display: inline-grid;
+  }
+
+  .academic-menu {
+    position: absolute;
+    inset: calc(var(--academic-topbar-height) - 0.35rem) 0 auto auto;
+    display: none;
+    width: min(18rem, calc(100vw - 2rem));
+    padding: 0.7rem;
+    border: 1px solid var(--pico-muted-border-color);
+    border-radius: var(--academic-radius);
+    background: var(--pico-background-color);
+    box-shadow: var(--pico-card-box-shadow);
+  }
+
+  .academic-menu.is-open {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .academic-menu a {
+    display: flex;
+    min-height: 2.4rem;
+    padding: 0.25rem 0.2rem;
+    border-bottom: 0;
+  }
+
+  .academic-profile,
+  .academic-two-column {
+    grid-template-columns: 1fr;
+  }
+
+  .academic-profile-photo {
+    grid-row: 1;
+    width: 7rem;
+  }
+}
+
+    </style>
+
+
+<script id="calepin-website-source-data" type="application/json">"#import \"@preview/calepin:0.0.1\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [What to do with age? Linear, Discrete, Both, or Spline], author: \"Vincent Arel-Bundock\")\n#metadata((title: \"What to do with age? Linear, Discrete, Both, or Spline\", author: \"Vincent Arel-Bundock\", date: \"2024-06-19\", kind: \"post\", hidden: true)) <website-metadata>\n\n= What to do with age? Linear, Discrete, Both, or Spline\nIn\n#link(\"https://statmodeling.stat.columbia.edu/2024/06/19/what/\")[a blog post],\nAndrew \\@gelman\\_what\\_2024 relays this question:\n\n#quote(block: true)[\n\"The subgroups they examine are 65-74 years old, 75-84, and \\>85. I've\nseen these types of binning common in medical studies. But why? The\nactual ages are certainly known, so why not treat age as a continuous\nvariable?\"\n]\n\nGelman's answer is:\n\n#quote(block: true)[\n\"Discrete binning isn't perfect, but it's transparent and can be better\nthan a simple linear model.\"\n]\n\nThe idea is that fitting a model with multiple coefficients associated\nwith bin-specific binary variables allows more flexibility than a model\nwhere age is entered purely linearly, with a single coefficient. The\ndownsides of this strategy are that binning \"wastes\" information by\ncoarsening a fine-grained measure and that the cutpoints of the age bins\ncan sometimes feel arbitrary.\n\nAs Gelman notes, however, analysts can get the best of both worlds by\nincluding age as #emph[both] a set of bins and as a single continuous\nvariable.\n\nHere, I use the `marginaleffects` package to illustrate four different\napproaches to modeling age:\n\n+ Linear\n+ Discrete\n+ Linear and discrete\n+ Spline (via a Generalized Additive Model)\n\nFirst, we load libraries and the Titanic data from\n#link(\"https://vincentarelbundock.github.io/Rdatasets/\")[the Rdatasets archive:]\n\n```r\n#| echo: false\n#| results: hide\n#| warning: false\n#| message: false\nlibrary(marginaleffects)\nlibrary(patchwork)\nlibrary(ggplot2)\nlibrary(mgcv)\ntheme_set(theme_bw())\n```\n\n```r\nlibrary(marginaleffects)\nlibrary(patchwork)\nlibrary(ggplot2)\nlibrary(mgcv)\ntheme_set(theme_bw())\n\ndat <- \"https://vincentarelbundock.github.io/Rdatasets/csv/Stat2Data/Titanic.csv\"\ndat <- read.csv(dat)\n```\n\nThen, we fit 4 different logistic regression models.\n\nTo create bins, we manually enter the cutpoints in the model-fitting\nformula, using the `I()` syntax. This will allow us to work with\n`marginaleffects` functions later for plotting and interpretation. For\nsomewhat arbitrary reasons, we use quartiles as cutpoints for our bins:\n\n```r\nsummary(dat$Age)\n```\n\nFor the model with a spline, we use the `gam()` function from the `mgcv`\npackage:\n\n```r\n# Linear\nm1 <- glm(\n    Survived ~ Age,\n    family = binomial,\n    data = dat)\n\n# Discrete\nm2 <- glm(\n    Survived ~ I(Age <= 21) + I(Age > 21 & Age <= 30) + I(Age > 30 & Age <= 39),\n    family = binomial,\n    data = dat)\n\n# Linear & Discrete\nm3 <- glm(\n    Survived ~ Age + I(Age <= 21) + I(Age > 21 & Age <= 30) + I(Age > 30 & Age <= 39),\n    family = binomial,\n    data = dat)\n\n# Spline\nm4 <- gam(\n    Survived ~ s(Age),\n    family = binomial,\n    data = dat)\n```\n\nAfter fitting the models, we can plot the predicted probability of\nsurvival for different ages using the `plot_predictions()` function. As\nGelman notes, the\n\n#quote(block: true)[\n\"fitted model looks kind of goofy: it's a step function with a slope, so\nit has a bit of a sawtooth appearance\"\n]\n\n```r\np1 <- plot_predictions(m1, condition = \"Age\") + ggtitle(\"Linear\")\np2 <- plot_predictions(m2, condition = \"Age\") + ggtitle(\"Discrete\")\np3 <- plot_predictions(m3, condition = \"Age\") + ggtitle(\"Linear + Discrete\")\np4 <- plot_predictions(m4, condition = \"Age\") + ggtitle(\"Spline\")\n\np1 + p2 + p3 + p4\n```\n\nWe can also use the `avg_comparisons()` function to compute the average\neffect of increasing the `Age` variable by 1 unit on the predicted\nprobability of survival. As you can see, there appear to be meaningful\ndifferences in the estimates:\n\n```r\navg_comparisons(m1)\n\navg_comparisons(m2)\n\navg_comparisons(m3)\n\navg_comparisons(m4)\n```\n"</script>
+</head><body>
+    <header class="academic-topbar">
+        <nav class="academic-nav" aria-label="Site">
+            <a class="academic-brand contrast" href="../../index.html">
+                
+                <span>Vincent Arel-Bundock</span>
+                
+            </a>
+            <button class="academic-nav-toggle outline secondary" type="button" aria-controls="academic-menu" aria-expanded="false" aria-label="Toggle navigation">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </button>
+            <div id="academic-menu" class="academic-menu">
+                
+                <a href="../../research.html">Research</a>
+                
+                <a href="/files/arel-bundock_cv.pdf">CV</a>
+                
+                <a href="../../books.html">Books</a>
+                
+                <a href="../../code.html">Code</a>
+                
+                <a href="../../data.html">Data</a>
+                
+                <a href="../../blog.html">Blog</a>
+                
+                
+                
+                
+                <select class="academic-language-picker" aria-label="Language" data-calepin-language-picker>
+                    
+                    <option value="index.html" data-calepin-language-code="en" selected>English</option>
+                    
+                    <option value="../../fr/index.html" data-calepin-language-code="fr">Français</option>
+                    
+                </select>
+                
+                
+                <button id="academic-theme-toggle" class="academic-theme-toggle outline secondary" type="button" aria-label="Theme: Auto" title="Theme: Auto" data-calepin-theme-toggle data-calepin-theme-storage-key="calepin-academic-theme">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18" fill="currentColor" opacity="0.32" stroke="none"></path></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+    <main class="academic-main">
+        <h2 id="what-to-do-with-age-linear-discrete-both-or-spline">What to do with age? Linear, Discrete, Both, or Spline</h2><p>In <a href="https://statmodeling.stat.columbia.edu/2024/06/19/what/">a blog post</a>, Andrew @gelman_what_2024 relays this question:</p><blockquote>“The subgroups they examine are 65-74 years old, 75-84, and >85. I’ve seen these types of binning common in medical studies. But why? The actual ages are certainly known, so why not treat age as a continuous variable?”</blockquote><p>Gelman’s answer is:</p><blockquote>“Discrete binning isn’t perfect, but it’s transparent and can be better than a simple linear model.”</blockquote><p>The idea is that fitting a model with multiple coefficients associated with bin-specific binary variables allows more flexibility than a model where age is entered purely linearly, with a single coefficient. The downsides of this strategy are that binning “wastes” information by coarsening a fine-grained measure and that the cutpoints of the age bins can sometimes feel arbitrary.</p><p>As Gelman notes, however, analysts can get the best of both worlds by including age as <em>both</em> a set of bins and as a single continuous variable.</p><p>Here, I use the <code>marginaleffects</code> package to illustrate four different approaches to modeling age:</p><ol><li>Linear</li><li>Discrete</li><li>Linear and discrete</li><li>Spline (via a Generalized Additive Model)</li></ol><p>First, we load libraries and the Titanic data from <a href="https://vincentarelbundock.github.io/Rdatasets/">the Rdatasets archive:</a></p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">library</span>(marginaleffects)
+<span class="calepin-syntax-function">library</span>(patchwork)
+<span class="calepin-syntax-function">library</span>(ggplot2)
+<span class="calepin-syntax-function">library</span>(mgcv)
+<span class="calepin-syntax-function">theme_set</span>(<span class="calepin-syntax-function">theme_bw</span>())</code></pre></div><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">library</span>(marginaleffects)
+<span class="calepin-syntax-function">library</span>(patchwork)
+<span class="calepin-syntax-function">library</span>(ggplot2)
+<span class="calepin-syntax-function">library</span>(mgcv)
+<span class="calepin-syntax-function">theme_set</span>(<span class="calepin-syntax-function">theme_bw</span>())
+
+dat &lt;- <span class="calepin-syntax-operator">"</span>https://vincentarelbundock.github.io/Rdatasets/csv/Stat2Data/Titanic.csv<span class="calepin-syntax-operator">"</span>
+dat &lt;- <span class="calepin-syntax-function">read.csv</span>(dat)</code></pre></div><p>Then, we fit 4 different logistic regression models.</p><p>To create bins, we manually enter the cutpoints in the model-fitting formula, using the <code>I()</code> syntax. This will allow us to work with <code>marginaleffects</code> functions later for plotting and interpretation. For somewhat arbitrary reasons, we use quartiles as cutpoints for our bins:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">summary</span>(dat$Age)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
+   0.17   21.00   28.00   30.40   39.00   71.00     557</code></pre></div><p>For the model with a spline, we use the <code>gam()</code> function from the <code>mgcv</code> package:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-operator">#</span> Linear
+m1 &lt;- <span class="calepin-syntax-function">glm</span>(
+    Survived ~ Age<span class="calepin-syntax-operator">,</span>
+    <span class="calepin-syntax-parameter">family</span> = binomial<span class="calepin-syntax-operator">,</span>
+    <span class="calepin-syntax-parameter">data</span> = dat)
+
+<span class="calepin-syntax-operator">#</span> Discrete
+m2 &lt;- <span class="calepin-syntax-function">glm</span>(
+    Survived ~ <span class="calepin-syntax-function">I</span>(Age <span class="calepin-syntax-operator">&lt;=</span> <span class="calepin-syntax-number">21</span>) <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">I</span>(Age <span class="calepin-syntax-operator">></span> <span class="calepin-syntax-number">21</span> <span class="calepin-syntax-operator">&amp;</span> Age <span class="calepin-syntax-operator">&lt;=</span> <span class="calepin-syntax-number">30</span>) <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">I</span>(Age <span class="calepin-syntax-operator">></span> <span class="calepin-syntax-number">30</span> <span class="calepin-syntax-operator">&amp;</span> Age <span class="calepin-syntax-operator">&lt;=</span> <span class="calepin-syntax-number">39</span>)<span class="calepin-syntax-operator">,</span>
+    <span class="calepin-syntax-parameter">family</span> = binomial<span class="calepin-syntax-operator">,</span>
+    <span class="calepin-syntax-parameter">data</span> = dat)
+
+<span class="calepin-syntax-operator">#</span> Linear &amp; Discrete
+m3 &lt;- <span class="calepin-syntax-function">glm</span>(
+    Survived ~ Age <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">I</span>(Age <span class="calepin-syntax-operator">&lt;=</span> <span class="calepin-syntax-number">21</span>) <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">I</span>(Age <span class="calepin-syntax-operator">></span> <span class="calepin-syntax-number">21</span> <span class="calepin-syntax-operator">&amp;</span> Age <span class="calepin-syntax-operator">&lt;=</span> <span class="calepin-syntax-number">30</span>) <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">I</span>(Age <span class="calepin-syntax-operator">></span> <span class="calepin-syntax-number">30</span> <span class="calepin-syntax-operator">&amp;</span> Age <span class="calepin-syntax-operator">&lt;=</span> <span class="calepin-syntax-number">39</span>)<span class="calepin-syntax-operator">,</span>
+    <span class="calepin-syntax-parameter">family</span> = binomial<span class="calepin-syntax-operator">,</span>
+    <span class="calepin-syntax-parameter">data</span> = dat)
+
+<span class="calepin-syntax-operator">#</span> Spline
+m4 &lt;- <span class="calepin-syntax-function">gam</span>(
+    Survived ~ <span class="calepin-syntax-function">s</span>(Age)<span class="calepin-syntax-operator">,</span>
+    <span class="calepin-syntax-parameter">family</span> = binomial<span class="calepin-syntax-operator">,</span>
+    <span class="calepin-syntax-parameter">data</span> = dat)</code></pre></div><p>After fitting the models, we can plot the predicted probability of survival for different ages using the <code>plot_predictions()</code> function. As Gelman notes, the</p><blockquote>“fitted model looks kind of goofy: it’s a step function with a slope, so it has a bit of a sawtooth appearance”</blockquote><div class="sourceCode" data-lang="R"><pre><code data-lang="r">p1 &lt;- <span class="calepin-syntax-function">plot_predictions</span>(m1<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">condition</span> = <span class="calepin-syntax-operator">"</span>Age<span class="calepin-syntax-operator">"</span>) <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">ggtitle</span>(<span class="calepin-syntax-operator">"</span>Linear<span class="calepin-syntax-operator">"</span>)
+p2 &lt;- <span class="calepin-syntax-function">plot_predictions</span>(m2<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">condition</span> = <span class="calepin-syntax-operator">"</span>Age<span class="calepin-syntax-operator">"</span>) <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">ggtitle</span>(<span class="calepin-syntax-operator">"</span>Discrete<span class="calepin-syntax-operator">"</span>)
+p3 &lt;- <span class="calepin-syntax-function">plot_predictions</span>(m3<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">condition</span> = <span class="calepin-syntax-operator">"</span>Age<span class="calepin-syntax-operator">"</span>) <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">ggtitle</span>(<span class="calepin-syntax-operator">"</span>Linear + Discrete<span class="calepin-syntax-operator">"</span>)
+p4 &lt;- <span class="calepin-syntax-function">plot_predictions</span>(m4<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">condition</span> = <span class="calepin-syntax-operator">"</span>Age<span class="calepin-syntax-operator">"</span>) <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">ggtitle</span>(<span class="calepin-syntax-operator">"</span>Spline<span class="calepin-syntax-operator">"</span>)
+
+p1 <span class="calepin-syntax-operator">+</span> p2 <span class="calepin-syntax-operator">+</span> p3 <span class="calepin-syntax-operator">+</span> p4</code></pre></div><p>We can also use the <code>avg_comparisons()</code> function to compute the average effect of increasing the <code>Age</code> variable by 1 unit on the predicted probability of survival. As you can see, there appear to be meaningful differences in the estimates:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">avg_comparisons</span>(m1)
+
+<span class="calepin-syntax-function">avg_comparisons</span>(m2)
+
+<span class="calepin-syntax-function">avg_comparisons</span>(m3)
+
+<span class="calepin-syntax-function">avg_comparisons</span>(m4)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>
+ Estimate Std. Error     z Pr(>|z|)   S    2.5 %   97.5 %
+ -0.00212    0.00125 -1.69   0.0902 3.5 -0.00458 0.000333
+
+Term: Age
+Type: response
+Comparison: +1</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>
+ Estimate Std. Error      z Pr(>|z|)   S    2.5 %  97.5 %
+ -0.00169    0.00185 -0.914     0.36 1.5 -0.00532 0.00194
+
+Term: Age
+Type: response
+Comparison: +1</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>
+  Estimate Std. Error      z Pr(>|z|)   S    2.5 %  97.5 %
+ -0.000438    0.00187 -0.234    0.815 0.3 -0.00411 0.00324
+
+Term: Age
+Type: response
+Comparison: +1</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>
+ Estimate Std. Error    z Pr(>|z|)   S    2.5 %    97.5 %
+ -0.00322     0.0014 -2.3   0.0215 5.5 -0.00596 -0.000474
+
+Term: Age
+Type: response
+Comparison: +1</code></pre></div>
+    </main>
+<script>
+(() => {
+  "use strict";
+
+  const buttons = document.querySelectorAll("[data-calepin-theme-toggle], #calepin-theme-button");
+  if (!buttons.length) return;
+
+  const order = ["", "light", "dark"];
+  const labels = { "": "Theme: Auto", light: "Theme: Light", dark: "Theme: Dark" };
+  const icons = {
+    "": `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18" fill="currentColor" opacity="0.32" stroke="none"></path></svg>`,
+    light: `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>`,
+    dark: `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.99 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 20.99 12.79z"></path></svg>`,
+  };
+
+  const normalize = (value) => value === "light" || value === "dark" ? value : "";
+  const storageKey = (button) => button.dataset.calepinThemeStorageKey || "calepin-theme";
+  const urlParam = (button) => button.dataset.calepinThemeParam || "";
+
+  function readUrl(button) {
+    const param = urlParam(button);
+    if (!param) return "";
+    try {
+      return normalize(new URL(window.location.href).searchParams.get(param) || "");
+    } catch {
+      return "";
+    }
+  }
+
+  function clearUrl(button) {
+    const param = urlParam(button);
+    if (!param) return;
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.delete(param);
+      window.history.replaceState({}, "", url.toString());
+    } catch {
+      /* ignore URL errors */
+    }
+  }
+
+  function readStored(button) {
+    try {
+      return normalize(localStorage.getItem(storageKey(button)) || "");
+    } catch {
+      return "";
+    }
+  }
+
+  function writeStored(button, value) {
+    try {
+      if (value) localStorage.setItem(storageKey(button), value);
+      else localStorage.removeItem(storageKey(button));
+    } catch {
+      /* ignore storage errors */
+    }
+  }
+
+  function readTheme(button) {
+    const fromUrl = readUrl(button);
+    if (fromUrl) {
+      writeStored(button, fromUrl);
+      clearUrl(button);
+      return fromUrl;
+    }
+    return readStored(button);
+  }
+
+  function applyTheme(value) {
+    const theme = normalize(value);
+    if (theme) {
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
+    } else {
+      delete document.documentElement.dataset.theme;
+      document.documentElement.style.colorScheme = "";
+    }
+    buttons.forEach((button) => {
+      const label = labels[theme] || labels[""];
+      button.innerHTML = icons[theme] || icons[""];
+      button.setAttribute("aria-label", label);
+      button.setAttribute("title", label);
+    });
+  }
+
+  applyTheme(readTheme(buttons[0]));
+
+  buttons.forEach((button) => {
+    if (button.dataset.calepinThemeBound === "true") return;
+    button.dataset.calepinThemeBound = "true";
+    button.addEventListener("click", () => {
+      const current = normalize(document.documentElement.dataset.theme || "");
+      const next = order[(order.indexOf(current) + 1) % order.length];
+      applyTheme(next);
+      writeStored(button, next);
+    });
+  });
+
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) applyTheme(readTheme(buttons[0]));
+  });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === storageKey(buttons[0])) applyTheme(readStored(buttons[0]));
+  });
+})();
+
+    </script>
+<script>
+(() => {
+  "use strict";
+
+  const selects = document.querySelectorAll("select[data-calepin-language-picker]");
+  if (!selects.length) return;
+
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function languageIcon() {
+    return `<svg class="calepin-language-picker-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a13.5 13.5 0 0 1 0 18"></path><path d="M12 3a13.5 13.5 0 0 0 0 18"></path></svg>`;
+  }
+
+  function closeAll(except) {
+    document.querySelectorAll(".calepin-language-picker.is-open").forEach((picker) => {
+      if (picker === except) return;
+      picker.classList.remove("is-open");
+      const button = picker.querySelector("button");
+      if (button) button.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  function enhance(select) {
+    if (select.dataset.calepinLanguageBound === "true") return;
+    select.dataset.calepinLanguageBound = "true";
+
+    const options = Array.from(select.options).filter((option) => option.value);
+    if (options.length <= 1) return;
+
+    const selected = options.find((option) => option.selected) || options[0];
+    const picker = document.createElement("div");
+    picker.className = "calepin-language-picker";
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "calepin-language-picker-button outline secondary";
+    button.setAttribute("aria-haspopup", "menu");
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-label", select.getAttribute("aria-label") || "Language");
+    button.innerHTML = `${languageIcon()}<span>${escapeHtml(selected.textContent)}</span>`;
+
+    const menu = document.createElement("div");
+    menu.className = "calepin-language-picker-menu";
+    menu.setAttribute("role", "menu");
+
+    options.forEach((option) => {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.setAttribute("role", "menuitem");
+      item.dataset.href = option.value;
+      item.innerHTML = `${languageIcon()}<span>${escapeHtml(option.textContent)}</span>`;
+      if (option.selected) item.setAttribute("aria-current", "true");
+      item.addEventListener("click", () => {
+        window.location.href = option.value;
+      });
+      menu.appendChild(item);
+    });
+
+    button.addEventListener("click", () => {
+      const open = !picker.classList.contains("is-open");
+      closeAll(open ? picker : null);
+      picker.classList.toggle("is-open", open);
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
+    picker.append(button, menu);
+    select.hidden = true;
+    select.insertAdjacentElement("afterend", picker);
+  }
+
+  selects.forEach(enhance);
+
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".calepin-language-picker")) closeAll();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeAll();
+  });
+})();
+
+    </script>
+<script>
+(() => {
+  "use strict";
+
+  const selector = window.CalepinCopyCode?.selector ||
+    "div.sourceCode, pre.sourceCode, .cell-output, .cell-output-stdout, .cell-output-stderr";
+  const buttonClass = window.CalepinCopyCode?.buttonClass || "calepin-copy-code";
+  const copiedClass = window.CalepinCopyCode?.copiedClass || "copied";
+  const icon = window.CalepinCopyCode?.icon ||
+    `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
+
+  function copyText(text) {
+    if (navigator.clipboard?.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+      document.execCommand("copy");
+    } finally {
+      textarea.remove();
+    }
+    return Promise.resolve();
+  }
+
+  function codeText(node) {
+    if (!node) return "";
+    if (node.nodeType === Node.TEXT_NODE) return node.nodeValue || "";
+    if (node.nodeType !== Node.ELEMENT_NODE) return "";
+    if (node.tagName === "BR") return "\n";
+    return Array.from(node.childNodes).map(codeText).join("");
+  }
+
+  document.querySelectorAll(selector).forEach((block) => {
+    if (block.dataset.calepinCopyBound === "true" || block.querySelector(`:scope > .${buttonClass}`)) {
+      return;
+    }
+    block.dataset.calepinCopyBound = "true";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = buttonClass;
+    button.setAttribute("aria-label", "Copy code");
+    button.setAttribute("title", "Copy code");
+    button.innerHTML = icon;
+    button.addEventListener("click", async () => {
+      const code = block.querySelector("pre code, code, pre");
+      const text = codeText(code);
+      try {
+        await copyText(text);
+        button.classList.add(copiedClass);
+        window.setTimeout(() => button.classList.remove(copiedClass), 900);
+      } catch {
+        button.classList.remove(copiedClass);
+      }
+    });
+    block.prepend(button);
+  });
+})();
+
+    </script>
+<script>
+(() => {
+  "use strict";
+
+  function initMenu() {
+    const button = document.querySelector(".academic-nav-toggle");
+    const menu = document.getElementById("academic-menu");
+    if (!button || !menu) return;
+
+    function setOpen(open) {
+      menu.classList.toggle("is-open", open);
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    button.addEventListener("click", () => setOpen(!menu.classList.contains("is-open")));
+    menu.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setOpen(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setOpen(false);
+    });
+  }
+
+  initMenu();
+})();
+
+    </script>
+</body></html>

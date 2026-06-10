@@ -1,348 +1,1101 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vincent Arel-Bundock — Vincent Arel-Bundock</title>
-  
-  
-  
-  <link rel="stylesheet" href="/assets/page.css">
-  <link rel="stylesheet" href="/assets/calepin.css">
-  
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/contrib/auto-render.min.js"
-  onload="renderMathInElement(document.body, {
-    delimiters: [
-      {left: '$$', right: '$$', display: true},
-      {left: '$', right: '$', display: false},
-      {left: '\\(', right: '\\)', display: false},
-      {left: '\\[', right: '\\]', display: true}
-    ],
-    ignoredClasses: ['nodollar']
-  });"></script>
-  
-</head>
-<body>
-  <a href="#main-content" class="visually-hidden focusable">Skip to main content</a>
-  <nav class="navbar" role="navigation" aria-label="Main navigation">
-  <div class="navbar-inner">
-    <button class="navbar-btn navbar-toggle" id="sidebar-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
-    </button>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Vincent Arel-Bundock</title>
     
-<ul class="navbar-nav left" id="navbar-left-menu">
-  
-  
     
-      
-  <li>
-    <a href="/index.html">
-      About
-    </a>
-  </li>
-      
-  <li>
-    <a href="/blog.html">
-      Blog
-    </a>
-  </li>
-      
-  <li>
-    <a href="/research.html">
-      Research
-    </a>
-  </li>
-      
-  <li>
-    <a href="/books.html">
-      Books
-    </a>
-  </li>
-      
-  <li>
-    <a href="/code.html">
-      Code
-    </a>
-  </li>
-      
-  <li>
-    <a href="/data.html">
-      Data
-    </a>
-  </li>
-      
+    <meta name="description" content="Academic website and blog of Vincent Arel-Bundock.">
+    <meta property="og:description" content="Academic website and blog of Vincent Arel-Bundock.">
     
-  
-  
-  
-  
-</ul>
+    
+    <meta property="og:site_name" content="Vincent Arel-Bundock">
+    
+    
+    <meta property="og:title" content="Vincent Arel-Bundock | Vincent Arel-Bundock">
+    
+    
+    <link rel="canonical" href="https://arelbundock.com/index.html">
+    <meta property="og:url" content="https://arelbundock.com/index.html">
+    
+    
+    <link rel="alternate" hreflang="en" href="index.html">
+    
+    <link rel="alternate" hreflang="fr" href="fr/index.html">
+    
+    <meta name="color-scheme" content="light dark">
+    <script>
+(() => {
+  "use strict";
+  let value = "";
+  try {
+    value = localStorage.getItem("calepin-academic-theme") || "";
+  } catch {
+    value = "";
+  }
+  if (value === "light" || value === "dark") {
+    document.documentElement.dataset.theme = value;
+    document.documentElement.style.colorScheme = value;
+  }
+})();
+    </script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
 
-    <ul class="navbar-nav right">
-  
-  
-  <li>
-    <a href="mailto:vincent.arel-bundock@umontreal.ca">
-      <span class="nav-icon" style="-webkit-mask-image: url(/assets/fontawesome/solid/envelope.svg); mask-image: url(/assets/fontawesome/solid/envelope.svg); width: 20px; height: 20px;"></span>
-      
-      
-    </a>
-  </li>
-  
-  
-  
-  <li>
-    <a href="https://bsky.app/profile/vincentab.bsky.social">
-      <span class="nav-icon" style="-webkit-mask-image: url(/assets/fontawesome/brands/bluesky.svg); mask-image: url(/assets/fontawesome/brands/bluesky.svg); width: 20px; height: 20px;"></span>
-      
-      
-    </a>
-  </li>
-  
-  
-  
-  <li>
-    <a href="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&hl">
-      <span class="nav-icon" style="-webkit-mask-image: url(/assets/fontawesome/brands/google-scholar.svg); mask-image: url(/assets/fontawesome/brands/google-scholar.svg); width: 20px; height: 20px;"></span>
-      
-      
-    </a>
-  </li>
-  
-  
-  
-  
-  
-  <li><a href="/fr/index.html" hreflang="fr" title="Francais" style="font-size:1.4em;line-height:1">🇫🇷</a></li>
-  
-  
-  
-  
-  
-  <li>
-  <button class="navbar-btn" data-search-toggle aria-label="Search (Ctrl+K)">
-    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-  </button>
-</li>
-<div class="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
-  <div class="search-modal">
-    <div class="search-input-wrap">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input class="search-input" type="text" placeholder="Search..." aria-label="Search" aria-controls="search-results" aria-autocomplete="list" role="combobox" aria-expanded="false">
-      <span class="search-kbd">Esc</span>
-    </div>
-    <div id="search-results" class="search-results" role="listbox" aria-label="Search results">
-      <div class="search-hint">Start typing to search... <span class="search-kbd">Ctrl</span>+<span class="search-kbd">K</span></div>
-    </div>
-    <div class="visually-hidden" aria-live="polite" id="search-status"></div>
-  </div>
-</div>
-<script type="module">
-  const overlay = document.querySelector('.search-overlay');
-  const toggle = document.querySelector('[data-search-toggle]');
-  const input = overlay.querySelector('.search-input');
-  const resultsEl = overlay.querySelector('.search-results');
-  let selectedIdx = -1;
+<style>
+@import url('https://fonts.googleapis.com/css2?family=GFS+Didot&display=swap');
 
-  // Preload pagefind immediately
-  const pagefind = await import('/pagefind/pagefind.js');
+:root {
+  --calepin-accent: #1c9bad;
+  --calepin-accent-hover: #16808f;
+  --calepin-radius-sm: 4px;
+  --calepin-topbar-height: 3.5rem;
 
-  function escHtml(s) {
-    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  --calepin-code-border: 1px solid var(--pico-muted-border-color);
+  --calepin-code-border-left: 3px solid var(--pico-primary);
+  --calepin-code-radius: var(--calepin-radius-sm);
+  --calepin-code-padding: 0.65rem 0.8rem;
+  --calepin-code-padding-right: 0.8rem;
+  --calepin-code-margin: 0.9rem 0 0.35rem;
+  --calepin-code-font-family: var(--pico-font-family-monospace);
+  --calepin-code-line-height: 1.45;
+  --calepin-output-background: var(--pico-card-sectioning-background-color);
+  --calepin-output-border: 1px solid var(--pico-muted-border-color);
+  --calepin-output-border-left: 3px solid var(--pico-primary);
+  --calepin-output-padding: 0.5rem 0.7rem;
+  --calepin-output-padding-right: 0.7rem;
+  --calepin-output-margin: 0.25rem 0 0.9rem;
+  --calepin-output-font-family: var(--pico-font-family-monospace);
+  --calepin-output-line-height: 1.4;
+  --calepin-stderr-background: #fff6f2;
+  --calepin-stderr-border-left-color: #b75e43;
+  --calepin-stderr-color: #663021;
+}
+
+:root:not([data-theme="dark"]),
+[data-theme="dark"] {
+  --pico-primary: var(--calepin-accent);
+  --pico-primary-background: var(--calepin-accent);
+  --pico-primary-border: var(--calepin-accent);
+  --pico-primary-underline: rgba(28, 155, 173, 0.5);
+  --pico-primary-hover: var(--calepin-accent-hover);
+  --pico-primary-hover-background: var(--calepin-accent-hover);
+  --pico-primary-hover-border: var(--calepin-accent-hover);
+  --pico-primary-hover-underline: var(--calepin-accent-hover);
+  --pico-primary-focus: rgba(28, 155, 173, 0.4);
+  --pico-primary-inverse: #fff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-variant-numeric: oldstyle-nums;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "GFS Didot", Didot, Georgia, "Times New Roman", serif;
+}
+
+h1 {
+  font-size: clamp(1.85rem, 5vw, 2.55rem);
+  line-height: 1.15;
+}
+
+figure {
+  text-align: center;
+}
+
+figure > img {
+  display: block;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+    </style>
+<style>
+:root {
+  --calepin-syntax-foreground: #003b4f;
+  --calepin-syntax-background: #f7f7f5;
+  --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
+  --calepin-syntax-function: #4759ab;
+  --calepin-syntax-number: #ad0000;
+  --calepin-syntax-operator: #5e5e5e;
+  --calepin-syntax-parameter: #667321;
+
+  --calepin-code-border: 1px solid var(--calepin-syntax-border);
+  --calepin-code-border-left: var(--calepin-code-border);
+  --calepin-code-radius: 4px;
+  --calepin-code-padding: 0.35rem 0.5rem;
+  --calepin-code-padding-right: 1.6rem;
+  --calepin-code-margin: 0.55rem 0 0.2rem 0;
+  --calepin-code-font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  --calepin-code-font-size: 0.9rem;
+  --calepin-code-line-height: 1.35;
+  --calepin-output-background: #fbfbfa;
+  --calepin-output-border: 1px solid #ddddda;
+  --calepin-output-border-left: 3px solid #cfcfc8;
+  --calepin-output-color: #333;
+  --calepin-output-padding: 0.3rem 0.5rem;
+  --calepin-output-padding-right: 1.6rem;
+  --calepin-output-margin: 0.2rem 0 0.7rem 0;
+  --calepin-output-font-family: var(--calepin-code-font-family);
+  --calepin-output-font-size: 0.86rem;
+  --calepin-output-line-height: 1.35;
+  --calepin-stderr-background: #fffaf7;
+  --calepin-stderr-border-color: #e2c7ba;
+  --calepin-stderr-border-left-color: #c48672;
+  --calepin-stderr-color: #5f3328;
+}
+
+.sourceCode,
+div.sourceCode,
+pre.sourceCode {
+  position: relative;
+  background: var(--calepin-syntax-background);
+  border: var(--calepin-code-border);
+  border-left: var(--calepin-code-border-left);
+  border-radius: var(--calepin-code-radius);
+  color: var(--calepin-syntax-foreground);
+  font-family: var(--calepin-code-font-family);
+  font-size: var(--calepin-code-font-size);
+  line-height: var(--calepin-code-line-height);
+  margin: var(--calepin-code-margin);
+  padding: var(--calepin-code-padding);
+  padding-right: var(--calepin-code-padding-right);
+  overflow: auto;
+}
+
+.sourceCode .calepin-syntax-foreground {
+  color: var(--calepin-syntax-foreground);
+}
+
+.sourceCode .calepin-syntax-function {
+  color: var(--calepin-syntax-function);
+}
+
+.sourceCode .calepin-syntax-number {
+  color: var(--calepin-syntax-number);
+}
+
+.sourceCode .calepin-syntax-operator {
+  color: var(--calepin-syntax-operator);
+}
+
+.sourceCode .calepin-syntax-parameter {
+  color: var(--calepin-syntax-parameter);
+}
+
+
+
+div.sourceCode pre {
+  background: transparent;
+  border: 0;
+  line-height: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+.sourceCode code {
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  padding: 0;
+}
+
+pre.numberSource code > span > a:first-child::before {
+  color: #aaa;
+  font-size: 0.8rem;
+}
+
+.cell-output,
+.cell-output-stdout,
+.cell-output-stderr {
+  position: relative;
+  background: var(--calepin-output-background);
+  border: var(--calepin-output-border);
+  border-left: var(--calepin-output-border-left);
+  border-radius: var(--calepin-code-radius);
+  color: var(--calepin-output-color);
+  font-family: var(--calepin-output-font-family);
+  font-size: var(--calepin-output-font-size);
+  line-height: var(--calepin-output-line-height);
+  margin: var(--calepin-output-margin);
+  padding: var(--calepin-output-padding);
+  padding-right: var(--calepin-output-padding-right);
+  overflow: auto;
+}
+
+:is(.cell-output, .cell-output-stdout, .cell-output-stderr) pre {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+.cell-output-stderr {
+  background: var(--calepin-stderr-background);
+  border-color: var(--calepin-stderr-border-color);
+  border-left-color: var(--calepin-stderr-border-left-color);
+  color: var(--calepin-stderr-color);
+}
+
+.calepin-copy-code {
+  appearance: none;
+  position: absolute;
+  top: 0.2rem;
+  right: 0.2rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--calepin-code-radius);
+  background: rgba(31, 41, 51, 0.07);
+  color: rgba(31, 41, 51, 0.58);
+  box-shadow: none;
+  opacity: 0.62;
+  cursor: pointer;
+  transition: opacity 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+div.sourceCode:hover .calepin-copy-code,
+.cell-output:hover .calepin-copy-code,
+.cell-output-stdout:hover .calepin-copy-code,
+.cell-output-stderr:hover .calepin-copy-code,
+.calepin-copy-code:focus-visible {
+  background: rgba(31, 41, 51, 0.12);
+  color: rgba(31, 41, 51, 0.82);
+  opacity: 1;
+}
+
+.calepin-copy-code svg {
+  width: 0.78rem;
+  height: 0.78rem;
+}
+
+.calepin-copy-code.copied {
+  background: rgba(31, 122, 77, 0.12);
+  color: #1f7a4d;
+  opacity: 1;
+}
+
+html[data-theme="dark"] {
+  --calepin-syntax-foreground: #d8e7ef;
+  --calepin-syntax-background: #161b22;
+  --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
+  --calepin-syntax-function: #9db8ff;
+  --calepin-syntax-number: #ffb3a7;
+  --calepin-syntax-operator: #b5bdc9;
+  --calepin-syntax-parameter: #c3d86c;
+
+  --calepin-output-background: #11161d;
+  --calepin-output-border: 1px solid #2c3440;
+  --calepin-output-border-left: 3px solid #53606e;
+  --calepin-output-color: #d8dee9;
+  --calepin-stderr-background: #211612;
+  --calepin-stderr-border-color: #5a3428;
+  --calepin-stderr-border-left-color: #c48672;
+  --calepin-stderr-color: #f0d5cb;
+}
+
+html[data-theme="dark"] .calepin-copy-code {
+  background: rgba(216, 222, 233, 0.08);
+  color: rgba(216, 222, 233, 0.68);
+}
+
+html[data-theme="dark"] div.sourceCode:hover .calepin-copy-code,
+html[data-theme="dark"] .cell-output:hover .calepin-copy-code,
+html[data-theme="dark"] .cell-output-stdout:hover .calepin-copy-code,
+html[data-theme="dark"] .cell-output-stderr:hover .calepin-copy-code,
+html[data-theme="dark"] .calepin-copy-code:focus-visible {
+  background: rgba(216, 222, 233, 0.14);
+  color: rgba(216, 222, 233, 0.92);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+  --calepin-syntax-foreground: #d8e7ef;
+  --calepin-syntax-background: #161b22;
+  --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
+  --calepin-syntax-function: #9db8ff;
+  --calepin-syntax-number: #ffb3a7;
+  --calepin-syntax-operator: #b5bdc9;
+  --calepin-syntax-parameter: #c3d86c;
+
+    --calepin-output-background: #11161d;
+    --calepin-output-border: 1px solid #2c3440;
+    --calepin-output-border-left: 3px solid #53606e;
+    --calepin-output-color: #d8dee9;
+    --calepin-stderr-background: #211612;
+    --calepin-stderr-border-color: #5a3428;
+    --calepin-stderr-border-left-color: #c48672;
+    --calepin-stderr-color: #f0d5cb;
   }
 
-  const statusEl = document.getElementById('search-status');
-
-  async function doSearch(query) {
-    if (!query.trim()) {
-      resultsEl.innerHTML = '<div class="search-hint">Start typing to search... <span class="search-kbd">Ctrl</span>+<span class="search-kbd">K</span></div>';
-      input.setAttribute('aria-expanded', 'false');
-      input.removeAttribute('aria-activedescendant');
-      statusEl.textContent = '';
-      selectedIdx = -1;
-      return;
-    }
-
-    const search = await pagefind.search(query);
-    const results = await Promise.all(search.results.slice(0, 15).map(r => r.data()));
-    selectedIdx = -1;
-    input.removeAttribute('aria-activedescendant');
-
-    if (results.length === 0) {
-      resultsEl.innerHTML = '<div class="search-hint">No results found.</div>';
-      input.setAttribute('aria-expanded', 'false');
-      statusEl.textContent = 'No results found.';
-      return;
-    }
-
-    input.setAttribute('aria-expanded', 'true');
-    statusEl.textContent = results.length + ' result' + (results.length === 1 ? '' : 's') + ' found.';
-    resultsEl.innerHTML = results.map((r, i) =>
-      '<a class="search-result" id="search-result-' + i + '" role="option" href="' + escHtml(r.url) + '">' +
-        '<div class="search-result-title">' + escHtml(r.meta.title || r.url) + '</div>' +
-        '<div class="search-result-text">' + (r.excerpt || '') + '</div>' +
-      '</a>'
-    ).join('');
+  html:not([data-theme]) .calepin-copy-code {
+    background: rgba(216, 222, 233, 0.08);
+    color: rgba(216, 222, 233, 0.68);
   }
 
-  function updateSelected() {
-    const items = resultsEl.querySelectorAll('.search-result');
-    items.forEach((el, i) => {
-      el.classList.toggle('selected', i === selectedIdx);
-      el.setAttribute('aria-selected', i === selectedIdx ? 'true' : 'false');
-    });
-    if (items[selectedIdx]) {
-      items[selectedIdx].scrollIntoView({ block: 'nearest' });
-      input.setAttribute('aria-activedescendant', 'search-result-' + selectedIdx);
-    }
+  html:not([data-theme]) div.sourceCode:hover .calepin-copy-code,
+  html:not([data-theme]) .cell-output:hover .calepin-copy-code,
+  html:not([data-theme]) .cell-output-stdout:hover .calepin-copy-code,
+  html:not([data-theme]) .cell-output-stderr:hover .calepin-copy-code,
+  html:not([data-theme]) .calepin-copy-code:focus-visible {
+    background: rgba(216, 222, 233, 0.14);
+    color: rgba(216, 222, 233, 0.92);
+  }
+}
+
+    </style>
+<style>
+[data-calepin-theme-toggle] {
+  display: inline-grid;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  line-height: 1;
+}
+
+[data-calepin-theme-toggle] svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: inherit;
+  stroke: currentColor;
+  fill: none;
+}
+
+[data-calepin-theme-toggle] svg path[fill="currentColor"] {
+  fill: currentColor;
+}
+
+.calepin-language-picker {
+  position: relative;
+  display: inline-block;
+}
+
+.calepin-language-picker-button,
+.calepin-language-picker-menu button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.calepin-language-picker-button {
+  min-height: 2.2rem;
+  margin: 0;
+  padding: 0.25rem 0.55rem;
+}
+
+.calepin-language-picker-icon {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+}
+
+.calepin-language-picker-menu {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  right: 0;
+  z-index: 40;
+  display: none;
+  min-width: 100%;
+  padding: 0.25rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: 6px;
+  background: var(--pico-background-color);
+  box-shadow: var(--pico-card-box-shadow);
+}
+
+.calepin-language-picker.is-open .calepin-language-picker-menu {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.calepin-language-picker-menu button {
+  width: 100%;
+  min-height: 2rem;
+  margin: 0;
+  padding: 0.25rem 0.45rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.calepin-language-picker-menu button:hover,
+.calepin-language-picker-menu button:focus-visible,
+.calepin-language-picker-menu button[aria-current="true"] {
+  background: var(--pico-muted-border-color);
+}
+
+    </style>
+<style>
+:root {
+  --academic-text-width: 48rem;
+  --academic-wide-width: 68rem;
+  --academic-radius: var(--calepin-radius-sm);
+  --academic-topbar-height: var(--calepin-topbar-height);
+}
+
+.academic-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  min-height: var(--academic-topbar-height);
+  border-bottom: 1px solid var(--pico-muted-border-color);
+  background: color-mix(in srgb, var(--pico-background-color) 94%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.academic-nav {
+  width: min(100% - 2rem, var(--academic-wide-width));
+  min-height: var(--academic-topbar-height);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.academic-brand {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.academic-logo {
+  display: block;
+  max-height: 1.7rem;
+  width: auto;
+}
+
+.academic-menu {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.9rem;
+  margin-left: auto;
+}
+
+.academic-language-picker {
+  width: auto;
+  min-width: 7rem;
+  margin: 0;
+  padding: 0.3rem 1.8rem 0.3rem 0.6rem;
+  font-size: 0.85rem;
+}
+
+.academic-menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.2rem;
+  padding: 0.15rem 0;
+  border-bottom: 2px solid transparent;
+  color: inherit;
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+.academic-menu a:hover,
+.academic-menu a:focus-visible,
+.academic-menu a.active,
+.academic-menu a[aria-current] {
+  border-bottom-color: var(--pico-primary);
+  color: var(--pico-primary);
+}
+
+.academic-theme-toggle,
+.academic-nav-toggle {
+  min-width: 0;
+  margin: 0;
+  border-radius: var(--academic-radius);
+  font-size: 0.82rem;
+}
+
+.academic-nav-toggle {
+  display: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  place-items: center;
+  gap: 0.22rem;
+}
+
+.academic-nav-toggle span {
+  display: block;
+  width: 1.05rem;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.academic-main {
+  width: min(100% - 2rem, var(--academic-text-width));
+  margin: 0 auto;
+  padding: 2.6rem 0 4rem;
+}
+
+.academic-main > :first-child {
+  margin-top: 0;
+}
+
+.academic-main h1 {
+  margin-bottom: 1.1rem;
+}
+
+.academic-main h2 {
+  margin-top: 2.3rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--pico-muted-border-color);
+  font-size: 1.45rem;
+}
+
+.academic-main > h2:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.academic-main h3 {
+  font-size: 1.13rem;
+}
+
+.academic-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 10rem;
+  gap: 1.5rem;
+  align-items: start;
+  margin-bottom: 2.2rem;
+}
+
+.academic-profile h1 {
+  margin: 0;
+}
+
+.academic-profile-title {
+  margin: 0.35rem 0 0.2rem;
+  color: var(--pico-muted-color);
+  font-size: 1.05rem;
+}
+
+.academic-profile-affiliation {
+  margin: 0;
+  color: var(--pico-muted-color);
+}
+
+.academic-profile-photo {
+  width: 10rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--pico-muted-border-color);
+}
+
+.academic-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1rem 0 0;
+}
+
+.academic-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.18rem 0.55rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--academic-radius);
+  color: inherit;
+  font-size: 0.86rem;
+  text-decoration: none;
+}
+
+.academic-button:hover,
+.academic-button:focus-visible {
+  border-color: var(--pico-primary);
+  color: var(--pico-primary);
+}
+
+.academic-widget {
+  margin: 2rem 0;
+}
+
+.academic-widget-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+}
+
+.academic-widget-header h2 {
+  margin: 0;
+  padding: 0 0 0.4rem;
+  border: 0;
+}
+
+.academic-widget-header a {
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+
+.academic-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.academic-entry {
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+}
+
+.academic-entry:last-child {
+  border-bottom: 0;
+}
+
+.academic-entry-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.academic-entry-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.academic-entry-title a:hover,
+.academic-entry-title a:focus-visible {
+  color: var(--pico-primary);
+}
+
+.academic-entry-meta,
+.academic-entry-summary {
+  margin: 0.2rem 0 0;
+  color: var(--pico-muted-color);
+  font-size: 0.92rem;
+}
+
+.academic-entry-actions {
+  margin-top: 0.45rem;
+}
+
+.academic-two-column {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.academic-panel {
+  padding: 0.9rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--academic-radius);
+}
+
+.academic-panel h3 {
+  margin: 0 0 0.45rem;
+}
+
+.academic-panel ul {
+  margin-bottom: 0;
+}
+
+@media (max-width: 48rem) {
+  .academic-nav {
+    position: relative;
   }
 
-  function open() {
-    overlay.classList.add('active');
-    input.value = '';
-    input.setAttribute('aria-expanded', 'false');
-    input.removeAttribute('aria-activedescendant');
-    resultsEl.innerHTML = '<div class="search-hint">Start typing to search... <span class="search-kbd">Ctrl</span>+<span class="search-kbd">K</span></div>';
-    statusEl.textContent = '';
-    selectedIdx = -1;
-    setTimeout(() => input.focus(), 50);
-  }
-  function close() {
-    overlay.classList.remove('active');
-    // Return focus to the toggle button
-    if (toggle) toggle.focus();
+  .academic-nav-toggle {
+    display: inline-grid;
   }
 
-  let debounce = null;
-  input.addEventListener('input', function() {
-    clearTimeout(debounce);
-    debounce = setTimeout(() => doSearch(input.value), 100);
-  });
+  .academic-menu {
+    position: absolute;
+    inset: calc(var(--academic-topbar-height) - 0.35rem) 0 auto auto;
+    display: none;
+    width: min(18rem, calc(100vw - 2rem));
+    padding: 0.7rem;
+    border: 1px solid var(--pico-muted-border-color);
+    border-radius: var(--academic-radius);
+    background: var(--pico-background-color);
+    box-shadow: var(--pico-card-box-shadow);
+  }
 
-  input.addEventListener('keydown', function(e) {
-    const items = resultsEl.querySelectorAll('.search-result');
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      selectedIdx = Math.min(selectedIdx + 1, items.length - 1);
-      updateSelected();
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      selectedIdx = Math.max(selectedIdx - 1, 0);
-      updateSelected();
-    } else if (e.key === 'Enter' && items[selectedIdx]) {
-      e.preventDefault();
-      items[selectedIdx].click();
-    }
-  });
+  .academic-menu.is-open {
+    display: grid;
+    gap: 0.25rem;
+  }
 
-  if (toggle) toggle.addEventListener('click', open);
-  overlay.addEventListener('click', function(e) {
-    if (e.target === overlay) close();
-  });
-  document.addEventListener('keydown', function(e) {
-    if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); open(); }
-    if (e.key === 'Escape') close();
-  });
-</script>
-  
-  
-  
-  <li>
-  <button class="navbar-btn" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
-    <span class="icon-sun" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
-    <span class="icon-moon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
-  </button>
-</li>
-<script src="/assets/theme.js"></script>
-  
-  
-</ul>
-  </div>
-</nav>
+  .academic-menu a {
+    display: flex;
+    min-height: 2.4rem;
+    padding: 0.25rem 0.2rem;
+    border-bottom: 0;
+  }
 
-  <div class="site-container no-sidebar">
+  .academic-profile,
+  .academic-two-column {
+    grid-template-columns: 1fr;
+  }
 
-    <main id="main-content" class="content-main">
-      <article>
-        
+  .academic-profile-photo {
+    grid-row: 1;
+    width: 7rem;
+  }
+}
+
+    </style>
 
 
-<header class="page-header">
-  <h1>Vincent Arel-Bundock</h1>
-  
-  
-  
-</header>
-
-<div class="split-wrapper">
-  <div class="split-rendered">
-    <p>I am a Professor at the Universite de Montreal, where I read on comparative and international political economy. I am particularly interested in the politics of international taxation and foreign direct investment, but I have also worked on monetary policy, foreign aid, economic voting, and research methods.</p>
-<p>Here’s an official university-approved headshot in case you need to spot me in the hotel lobby at some conference: <a href="/files/vincent.jpg">vincent.jpg</a>. And here’s how I pronounce my weird hyphenated last name: <a href="/files/arel-bundock.mp3">arel-bundock.mp3</a> (“Arel” as in “barrel”; “Bundock” as in “bun” + “duck”).</p>
-<h2 id="code">Code</h2>
-<p>I write <a href="code.html">a lot of code,</a> am a fan of Open Source Software, and believe that researchers should <a href="https://doi.org/10.1017/S1049096523000239">cite the software they use.</a></p>
-<h2 id="podcasts">Podcasts</h2>
-<p>Ryan and I recently appeared on a podcast to <a href="https://www.youtube.com/watch?v=ayjjiGXkpCo">talk about statistical power</a>, and I also spoke with Ellie and Lucy <a href="https://casualinfer.libsyn.com/from-model-to-meaning-with-vincent-arel-bundock-season-6-episode-4">about the interpretation of statistical models with <code>marginaleffects</code></a></p>
-<h2 id="research-highlights">Research highlights</h2>
-<p>My academic articles and books can be downloaded from <a href="research.html">the research page</a> and are listed on <a href="/files/arel-bundock_cv.pdf">my CV.</a> Recent highlights include:</p>
-<ul>
-<li>Arel-Bundock, Briggs, Doucouliagos, Avina Mendoza, and Stanley. 2026. <a href="/research/arel-bundock_briggs_doucouliagos_avina_stanley_2025_quantitative_political_science_research_is_greatly_underpowered.pdf">Quantitative political science research is greatly underpowered.</a> <em>Journal of Politics</em>
-</li>
-<li>Arel-Bundock, Pelc. 2026. <a href="/research/arel-bundock_pelc_2025_buy_in_for_buyouts_attitudes_toward_compensation_for_reforms.pdf">Buy-in for buyouts: attitudes toward compensation for reforms.</a> <em>Journal of Politics.</em>
-</li>
-<li>Arel-Bundock, Blais. 2023. <a href="/research/arel-bundock_blais_2023_where_should_multinationals_pay_taxes.pdf">Where Should Multinationals Pay Taxes?</a> <em>International Studies Quarterly.</em>
-</li>
-<li>Arel-Bundock, Greifer, Heiss. 2024. <a href="/research/arel-bundock_greifer_heiss_2024_how_to_interpret_statistical_models_using_marginaleffects_in_r_and_python.pdf">How to interpret statistical models using marginal effects in R and Python.</a> <em>Journal of Statistical Software.</em>
-</li>
-</ul>
-<p>Some older papers I still find useful:</p>
-<ul>
-<li>Arel-Bundock. 2017. <a href="/research/arel-bundock_2017_the_unintended_consequences_of_bilateralism_treaty_shopping_and_international_tax_policy.pdf">The Unintended Consequences of Bilateralism: Treaty Shopping and International Tax Policy.</a> <em>International Organization.</em>
-</li>
-<li>Arel-Bundock, Pelc. 2019. <a href="/research/arel-bundock_pelc_2018_when_can_multiple_imputation_improve_regression_estimates.pdf">When Can Multiple Imputation Improve Regression Estimates?</a> <em>Political Analysis.</em>
-</li>
-</ul>
-<ul>
-<li>Arel-Bundock, Peinhardt, Pond. 2020. <a href="/research/arel-bundock_peinhardt_pond_2020_political_risk_insurance_a_new_firm_level_dataset.pdf">Political risk insurance: a new firm-level dataset.</a> <em>Journal of Conflict Resolution.</em>
-</li>
-</ul>
-<p>Go blue!</p>
-
-  </div>
-  <div class="split-source" aria-live="polite">
-    <pre><code id="source-code">Loading source...</code></pre>
-  </div>
-</div>
-
-      </article>
-
-      
-
-<nav class="page-nav" aria-label="Page navigation">
-  
-  
-  <a href="/blog.html" class="next">
-    <span>
-      <span class="label">Next</span><br>
-      Blog
-    </span>
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 5 7 7-7 7"/><path d="M5 12h14"/></svg>
-  </a>
-  
-</nav>
-
-
+<script id="calepin-website-source-data" type="application/json">"#import \"@preview/calepin:0.0.1\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Vincent Arel-Bundock])\n#metadata((title: \"Vincent Arel-Bundock\", lang: \"en\", translation_key: \"home\")) <website-metadata>\n\n#title()\n\nI am a Professor of Political Science at the Universite de Montreal,\nwhere I read on comparative and international political economy. I am\nparticularly interested in the politics of international taxation and\nforeign direct investment, but I have also worked on monetary policy,\nforeign aid, economic voting, and research methods.\n\nHere's an official university-approved headshot in case you need to spot\nme in the hotel lobby at some conference:\n#link(\"/files/vincent.jpg\")[vincent.jpg]. And here's how I pronounce my\nweird hyphenated last name:\n#link(\"/files/arel-bundock.mp3\")[arel-bundock.mp3] (\"Arel\" as in\n\"barrel\"\\; \"Bundock\" as in \"bun\" + \"duck\").\n\n= Code\n<code>\nI write #link(\"code.html\")[a lot of code,] am a fan of Open Source\nSoftware, and believe that researchers should\n#link(\"https://doi.org/10.1017/S1049096523000239\")[cite the software they use.]\n\n= Podcasts\n<podcasts>\nRyan and I recently appeared on a podcast to\n#link(\"https://www.youtube.com/watch?v=ayjjiGXkpCo\")[talk about statistical power],\nand the same project was discussed on\n#link(\"https://open.spotify.com/episode/7frDpbqwOpbpl4CYd5lKwE\")[Not Another Political Podcast].\nI also spoke with Ellie and Lucy\n#link(\"https://casualinfer.libsyn.com/from-model-to-meaning-with-vincent-arel-bundock-season-6-episode-4\")[about the interpretation of statistical models with `marginaleffects`]\n\n= Research highlights\n<research-highlights>\nMy academic articles and books can be downloaded from\n#link(\"research.html\")[the research page] and are listed on\n#link(\"/files/arel-bundock_cv.pdf\")[my CV.] Recent highlights include:\n\n- Arel-Bundock, Briggs, Doucouliagos, Avina Mendoza, and Stanley. 2026.\n  #link(\"/research/arel-bundock_briggs_doucouliagos_avina_stanley_2025_quantitative_political_science_research_is_greatly_underpowered.pdf\")[Quantitative political science research is greatly underpowered.]\n  #emph[Journal of Politics]\n- Arel-Bundock, Pelc. 2026.\n  #link(\"/research/arel-bundock_pelc_2025_buy_in_for_buyouts_attitudes_toward_compensation_for_reforms.pdf\")[Buy-in for buyouts: attitudes toward compensation for reforms.]\n  #emph[Journal of Politics.]\n- Arel-Bundock, Blais. 2023.\n  #link(\"/research/arel-bundock_blais_2023_where_should_multinationals_pay_taxes.pdf\")[Where Should Multinationals Pay Taxes?]\n  #emph[International Studies Quarterly.]\n- Arel-Bundock, Greifer, Heiss. 2024.\n  #link(\"/research/arel-bundock_greifer_heiss_2024_how_to_interpret_statistical_models_using_marginaleffects_in_r_and_python.pdf\")[How to interpret statistical models using marginal effects in R and Python.]\n  #emph[Journal of Statistical Software.]\n\nSome older papers I still find useful:\n\n- Arel-Bundock. 2017.\n  #link(\"/research/arel-bundock_2017_the_unintended_consequences_of_bilateralism_treaty_shopping_and_international_tax_policy.pdf\")[The Unintended Consequences of Bilateralism: Treaty Shopping and International Tax Policy.]\n  #emph[International Organization.]\n- Arel-Bundock, Pelc. 2019.\n  #link(\"/research/arel-bundock_pelc_2018_when_can_multiple_imputation_improve_regression_estimates.pdf\")[When Can Multiple Imputation Improve Regression Estimates?]\n  #emph[Political Analysis.]\n- Arel-Bundock, Peinhardt, Pond. 2020.\n  #link(\"/research/arel-bundock_peinhardt_pond_2020_political_risk_insurance_a_new_firm_level_dataset.pdf\")[Political risk insurance: a new firm-level dataset.]\n  #emph[Journal of Conflict Resolution.]\n\nGo blue!\n"</script>
+</head><body>
+    <header class="academic-topbar">
+        <nav class="academic-nav" aria-label="Site">
+            <a class="academic-brand contrast" href="index.html">
+                
+                <span>Vincent Arel-Bundock</span>
+                
+            </a>
+            <button class="academic-nav-toggle outline secondary" type="button" aria-controls="academic-menu" aria-expanded="false" aria-label="Toggle navigation">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </button>
+            <div id="academic-menu" class="academic-menu">
+                
+                <a href="research.html">Research</a>
+                
+                <a href="/files/arel-bundock_cv.pdf">CV</a>
+                
+                <a href="books.html">Books</a>
+                
+                <a href="code.html">Code</a>
+                
+                <a href="data.html">Data</a>
+                
+                <a href="blog.html">Blog</a>
+                
+                
+                
+                
+                <select class="academic-language-picker" aria-label="Language" data-calepin-language-picker>
+                    
+                    <option value="index.html" data-calepin-language-code="en" selected>English</option>
+                    
+                    <option value="fr/index.html" data-calepin-language-code="fr">Français</option>
+                    
+                </select>
+                
+                
+                <button id="academic-theme-toggle" class="academic-theme-toggle outline secondary" type="button" aria-label="Theme: Auto" title="Theme: Auto" data-calepin-theme-toggle data-calepin-theme-storage-key="calepin-academic-theme">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18" fill="currentColor" opacity="0.32" stroke="none"></path></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+    <main class="academic-main">
+        <h1 id="vincent-arel-bundock">Vincent Arel-Bundock</h1><p>I am a Professor of Political Science at the Universite de Montreal, where I read on comparative and international political economy. I am particularly interested in the politics of international taxation and foreign direct investment, but I have also worked on monetary policy, foreign aid, economic voting, and research methods.</p><p>Here’s an official university-approved headshot in case you need to spot me in the hotel lobby at some conference: <a href="/files/vincent.jpg">vincent.jpg</a>. And here’s how I pronounce my weird hyphenated last name: <a href="/files/arel-bundock.mp3">arel-bundock.mp3</a> (“Arel” as in “barrel”; “Bundock” as in “bun” + “duck”).</p><h2 id="code">Code</h2><p>I write <a href="code.html">a lot of code,</a> am a fan of Open Source Software, and believe that researchers should <a href="https://doi.org/10.1017/S1049096523000239">cite the software they use.</a></p><h2 id="podcasts">Podcasts</h2><p>Ryan and I recently appeared on a podcast to <a href="https://www.youtube.com/watch?v=ayjjiGXkpCo">talk about statistical power</a>, and the same project was discussed on <a href="https://open.spotify.com/episode/7frDpbqwOpbpl4CYd5lKwE">Not Another Political Podcast</a>. I also spoke with Ellie and Lucy <a href="https://casualinfer.libsyn.com/from-model-to-meaning-with-vincent-arel-bundock-season-6-episode-4">about the interpretation of statistical models with <code>marginaleffects</code></a></p><h2 id="research-highlights">Research highlights</h2><p>My academic articles and books can be downloaded from <a href="research.html">the research page</a> and are listed on <a href="/files/arel-bundock_cv.pdf">my CV.</a> Recent highlights include:</p><ul><li>Arel-Bundock, Briggs, Doucouliagos, Avina Mendoza, and Stanley. 2026. <a href="/research/arel-bundock_briggs_doucouliagos_avina_stanley_2025_quantitative_political_science_research_is_greatly_underpowered.pdf">Quantitative political science research is greatly underpowered.</a> <em>Journal of Politics</em></li><li>Arel-Bundock, Pelc. 2026. <a href="/research/arel-bundock_pelc_2025_buy_in_for_buyouts_attitudes_toward_compensation_for_reforms.pdf">Buy-in for buyouts: attitudes toward compensation for reforms.</a> <em>Journal of Politics.</em></li><li>Arel-Bundock, Blais. 2023. <a href="/research/arel-bundock_blais_2023_where_should_multinationals_pay_taxes.pdf">Where Should Multinationals Pay Taxes?</a> <em>International Studies Quarterly.</em></li><li>Arel-Bundock, Greifer, Heiss. 2024. <a href="/research/arel-bundock_greifer_heiss_2024_how_to_interpret_statistical_models_using_marginaleffects_in_r_and_python.pdf">How to interpret statistical models using marginal effects in R and Python.</a> <em>Journal of Statistical Software.</em></li></ul><p>Some older papers I still find useful:</p><ul><li>Arel-Bundock. 2017. <a href="/research/arel-bundock_2017_the_unintended_consequences_of_bilateralism_treaty_shopping_and_international_tax_policy.pdf">The Unintended Consequences of Bilateralism: Treaty Shopping and International Tax Policy.</a> <em>International Organization.</em></li><li>Arel-Bundock, Pelc. 2019. <a href="/research/arel-bundock_pelc_2018_when_can_multiple_imputation_improve_regression_estimates.pdf">When Can Multiple Imputation Improve Regression Estimates?</a> <em>Political Analysis.</em></li><li>Arel-Bundock, Peinhardt, Pond. 2020. <a href="/research/arel-bundock_peinhardt_pond_2020_political_risk_insurance_a_new_firm_level_dataset.pdf">Political risk insurance: a new firm-level dataset.</a> <em>Journal of Conflict Resolution.</em></li></ul><p>Go blue!</p>
     </main>
+<script>
+(() => {
+  "use strict";
 
-  </div>
+  const buttons = document.querySelectorAll("[data-calepin-theme-toggle], #calepin-theme-button");
+  if (!buttons.length) return;
 
-  <footer class="site-footer">
-  <p>Built with <a href="https://vincentarelbundock.github.io/calepin">
-    
-    Calepin
-    
-  </a></p>
-</footer>
-</body>
-</html>
+  const order = ["", "light", "dark"];
+  const labels = { "": "Theme: Auto", light: "Theme: Light", dark: "Theme: Dark" };
+  const icons = {
+    "": `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18" fill="currentColor" opacity="0.32" stroke="none"></path></svg>`,
+    light: `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>`,
+    dark: `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.99 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 20.99 12.79z"></path></svg>`,
+  };
+
+  const normalize = (value) => value === "light" || value === "dark" ? value : "";
+  const storageKey = (button) => button.dataset.calepinThemeStorageKey || "calepin-theme";
+  const urlParam = (button) => button.dataset.calepinThemeParam || "";
+
+  function readUrl(button) {
+    const param = urlParam(button);
+    if (!param) return "";
+    try {
+      return normalize(new URL(window.location.href).searchParams.get(param) || "");
+    } catch {
+      return "";
+    }
+  }
+
+  function clearUrl(button) {
+    const param = urlParam(button);
+    if (!param) return;
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.delete(param);
+      window.history.replaceState({}, "", url.toString());
+    } catch {
+      /* ignore URL errors */
+    }
+  }
+
+  function readStored(button) {
+    try {
+      return normalize(localStorage.getItem(storageKey(button)) || "");
+    } catch {
+      return "";
+    }
+  }
+
+  function writeStored(button, value) {
+    try {
+      if (value) localStorage.setItem(storageKey(button), value);
+      else localStorage.removeItem(storageKey(button));
+    } catch {
+      /* ignore storage errors */
+    }
+  }
+
+  function readTheme(button) {
+    const fromUrl = readUrl(button);
+    if (fromUrl) {
+      writeStored(button, fromUrl);
+      clearUrl(button);
+      return fromUrl;
+    }
+    return readStored(button);
+  }
+
+  function applyTheme(value) {
+    const theme = normalize(value);
+    if (theme) {
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
+    } else {
+      delete document.documentElement.dataset.theme;
+      document.documentElement.style.colorScheme = "";
+    }
+    buttons.forEach((button) => {
+      const label = labels[theme] || labels[""];
+      button.innerHTML = icons[theme] || icons[""];
+      button.setAttribute("aria-label", label);
+      button.setAttribute("title", label);
+    });
+  }
+
+  applyTheme(readTheme(buttons[0]));
+
+  buttons.forEach((button) => {
+    if (button.dataset.calepinThemeBound === "true") return;
+    button.dataset.calepinThemeBound = "true";
+    button.addEventListener("click", () => {
+      const current = normalize(document.documentElement.dataset.theme || "");
+      const next = order[(order.indexOf(current) + 1) % order.length];
+      applyTheme(next);
+      writeStored(button, next);
+    });
+  });
+
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) applyTheme(readTheme(buttons[0]));
+  });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === storageKey(buttons[0])) applyTheme(readStored(buttons[0]));
+  });
+})();
+
+    </script>
+<script>
+(() => {
+  "use strict";
+
+  const selects = document.querySelectorAll("select[data-calepin-language-picker]");
+  if (!selects.length) return;
+
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function languageIcon() {
+    return `<svg class="calepin-language-picker-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a13.5 13.5 0 0 1 0 18"></path><path d="M12 3a13.5 13.5 0 0 0 0 18"></path></svg>`;
+  }
+
+  function closeAll(except) {
+    document.querySelectorAll(".calepin-language-picker.is-open").forEach((picker) => {
+      if (picker === except) return;
+      picker.classList.remove("is-open");
+      const button = picker.querySelector("button");
+      if (button) button.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  function enhance(select) {
+    if (select.dataset.calepinLanguageBound === "true") return;
+    select.dataset.calepinLanguageBound = "true";
+
+    const options = Array.from(select.options).filter((option) => option.value);
+    if (options.length <= 1) return;
+
+    const selected = options.find((option) => option.selected) || options[0];
+    const picker = document.createElement("div");
+    picker.className = "calepin-language-picker";
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "calepin-language-picker-button outline secondary";
+    button.setAttribute("aria-haspopup", "menu");
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-label", select.getAttribute("aria-label") || "Language");
+    button.innerHTML = `${languageIcon()}<span>${escapeHtml(selected.textContent)}</span>`;
+
+    const menu = document.createElement("div");
+    menu.className = "calepin-language-picker-menu";
+    menu.setAttribute("role", "menu");
+
+    options.forEach((option) => {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.setAttribute("role", "menuitem");
+      item.dataset.href = option.value;
+      item.innerHTML = `${languageIcon()}<span>${escapeHtml(option.textContent)}</span>`;
+      if (option.selected) item.setAttribute("aria-current", "true");
+      item.addEventListener("click", () => {
+        window.location.href = option.value;
+      });
+      menu.appendChild(item);
+    });
+
+    button.addEventListener("click", () => {
+      const open = !picker.classList.contains("is-open");
+      closeAll(open ? picker : null);
+      picker.classList.toggle("is-open", open);
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
+    picker.append(button, menu);
+    select.hidden = true;
+    select.insertAdjacentElement("afterend", picker);
+  }
+
+  selects.forEach(enhance);
+
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".calepin-language-picker")) closeAll();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeAll();
+  });
+})();
+
+    </script>
+<script>
+(() => {
+  "use strict";
+
+  const selector = window.CalepinCopyCode?.selector ||
+    "div.sourceCode, pre.sourceCode, .cell-output, .cell-output-stdout, .cell-output-stderr";
+  const buttonClass = window.CalepinCopyCode?.buttonClass || "calepin-copy-code";
+  const copiedClass = window.CalepinCopyCode?.copiedClass || "copied";
+  const icon = window.CalepinCopyCode?.icon ||
+    `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
+
+  function copyText(text) {
+    if (navigator.clipboard?.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+      document.execCommand("copy");
+    } finally {
+      textarea.remove();
+    }
+    return Promise.resolve();
+  }
+
+  function codeText(node) {
+    if (!node) return "";
+    if (node.nodeType === Node.TEXT_NODE) return node.nodeValue || "";
+    if (node.nodeType !== Node.ELEMENT_NODE) return "";
+    if (node.tagName === "BR") return "\n";
+    return Array.from(node.childNodes).map(codeText).join("");
+  }
+
+  document.querySelectorAll(selector).forEach((block) => {
+    if (block.dataset.calepinCopyBound === "true" || block.querySelector(`:scope > .${buttonClass}`)) {
+      return;
+    }
+    block.dataset.calepinCopyBound = "true";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = buttonClass;
+    button.setAttribute("aria-label", "Copy code");
+    button.setAttribute("title", "Copy code");
+    button.innerHTML = icon;
+    button.addEventListener("click", async () => {
+      const code = block.querySelector("pre code, code, pre");
+      const text = codeText(code);
+      try {
+        await copyText(text);
+        button.classList.add(copiedClass);
+        window.setTimeout(() => button.classList.remove(copiedClass), 900);
+      } catch {
+        button.classList.remove(copiedClass);
+      }
+    });
+    block.prepend(button);
+  });
+})();
+
+    </script>
+<script>
+(() => {
+  "use strict";
+
+  function initMenu() {
+    const button = document.querySelector(".academic-nav-toggle");
+    const menu = document.getElementById("academic-menu");
+    if (!button || !menu) return;
+
+    function setOpen(open) {
+      menu.classList.toggle("is-open", open);
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    button.addEventListener("click", () => setOpen(!menu.classList.contains("is-open")));
+    menu.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setOpen(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setOpen(false);
+    });
+  }
+
+  initMenu();
+})();
+
+    </script>
+</body></html>

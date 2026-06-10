@@ -1,1480 +1,821 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nesting with data.table and tidyverse — Vincent Arel-Bundock</title>
-  
-  
-  
-  <link rel="stylesheet" href="/assets/page.css">
-  <link rel="stylesheet" href="/assets/calepin.css">
-  
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/contrib/auto-render.min.js"
-  onload="renderMathInElement(document.body, {
-    delimiters: [
-      {left: '$$', right: '$$', display: true},
-      {left: '$', right: '$', display: false},
-      {left: '\\(', right: '\\)', display: false},
-      {left: '\\[', right: '\\]', display: true}
-    ],
-    ignoredClasses: ['nodollar']
-  });"></script>
-  
-</head>
-<body>
-  <a href="#main-content" class="visually-hidden focusable">Skip to main content</a>
-  <nav class="navbar" role="navigation" aria-label="Main navigation">
-  <div class="navbar-inner">
-    <button class="navbar-btn navbar-toggle" id="sidebar-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
-    </button>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nesting with data.table and tidyverse</title><meta name="authors" content="Vincent Arel-Bundock">
     
-<ul class="navbar-nav left" id="navbar-left-menu">
-  
-  
     
-      
-  <li>
-    <a href="/index.html">
-      About
-    </a>
-  </li>
-      
-  <li>
-    <a href="/blog.html">
-      Blog
-    </a>
-  </li>
-      
-  <li>
-    <a href="/research.html">
-      Research
-    </a>
-  </li>
-      
-  <li>
-    <a href="/books.html">
-      Books
-    </a>
-  </li>
-      
-  <li>
-    <a href="/code.html">
-      Code
-    </a>
-  </li>
-      
-  <li>
-    <a href="/data.html">
-      Data
-    </a>
-  </li>
-      
+    <meta name="description" content="Academic website and blog of Vincent Arel-Bundock.">
+    <meta property="og:description" content="Academic website and blog of Vincent Arel-Bundock.">
     
-  
-  
-  
-  
-</ul>
-
-    <ul class="navbar-nav right">
-  
-  
-  <li>
-    <a href="mailto:vincent.arel-bundock@umontreal.ca">
-      <span class="nav-icon" style="-webkit-mask-image: url(/assets/fontawesome/solid/envelope.svg); mask-image: url(/assets/fontawesome/solid/envelope.svg); width: 20px; height: 20px;"></span>
-      
-      
-    </a>
-  </li>
-  
-  
-  
-  <li>
-    <a href="https://bsky.app/profile/vincentab.bsky.social">
-      <span class="nav-icon" style="-webkit-mask-image: url(/assets/fontawesome/brands/bluesky.svg); mask-image: url(/assets/fontawesome/brands/bluesky.svg); width: 20px; height: 20px;"></span>
-      
-      
-    </a>
-  </li>
-  
-  
-  
-  <li>
-    <a href="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&hl">
-      <span class="nav-icon" style="-webkit-mask-image: url(/assets/fontawesome/brands/google-scholar.svg); mask-image: url(/assets/fontawesome/brands/google-scholar.svg); width: 20px; height: 20px;"></span>
-      
-      
-    </a>
-  </li>
-  
-  
-  
-  
-  
-  
-  
-  <li>
-  <button class="navbar-btn" data-search-toggle aria-label="Search (Ctrl+K)">
-    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-  </button>
-</li>
-<div class="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
-  <div class="search-modal">
-    <div class="search-input-wrap">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input class="search-input" type="text" placeholder="Search..." aria-label="Search" aria-controls="search-results" aria-autocomplete="list" role="combobox" aria-expanded="false">
-      <span class="search-kbd">Esc</span>
-    </div>
-    <div id="search-results" class="search-results" role="listbox" aria-label="Search results">
-      <div class="search-hint">Start typing to search... <span class="search-kbd">Ctrl</span>+<span class="search-kbd">K</span></div>
-    </div>
-    <div class="visually-hidden" aria-live="polite" id="search-status"></div>
-  </div>
-</div>
-<script type="module">
-  const overlay = document.querySelector('.search-overlay');
-  const toggle = document.querySelector('[data-search-toggle]');
-  const input = overlay.querySelector('.search-input');
-  const resultsEl = overlay.querySelector('.search-results');
-  let selectedIdx = -1;
-
-  // Preload pagefind immediately
-  const pagefind = await import('/pagefind/pagefind.js');
-
-  function escHtml(s) {
-    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    
+    <meta property="og:site_name" content="Vincent Arel-Bundock">
+    
+    
+    <meta property="og:title" content="Nesting with data.table and tidyverse | Vincent Arel-Bundock">
+    
+    
+    <link rel="canonical" href="https://arelbundock.com/posts/datatable_nesting/index.html">
+    <meta property="og:url" content="https://arelbundock.com/posts/datatable_nesting/index.html">
+    
+    
+    <link rel="alternate" hreflang="en" href="index.html">
+    
+    <meta name="color-scheme" content="light dark">
+    <script>
+(() => {
+  "use strict";
+  let value = "";
+  try {
+    value = localStorage.getItem("calepin-academic-theme") || "";
+  } catch {
+    value = "";
   }
-
-  const statusEl = document.getElementById('search-status');
-
-  async function doSearch(query) {
-    if (!query.trim()) {
-      resultsEl.innerHTML = '<div class="search-hint">Start typing to search... <span class="search-kbd">Ctrl</span>+<span class="search-kbd">K</span></div>';
-      input.setAttribute('aria-expanded', 'false');
-      input.removeAttribute('aria-activedescendant');
-      statusEl.textContent = '';
-      selectedIdx = -1;
-      return;
-    }
-
-    const search = await pagefind.search(query);
-    const results = await Promise.all(search.results.slice(0, 15).map(r => r.data()));
-    selectedIdx = -1;
-    input.removeAttribute('aria-activedescendant');
-
-    if (results.length === 0) {
-      resultsEl.innerHTML = '<div class="search-hint">No results found.</div>';
-      input.setAttribute('aria-expanded', 'false');
-      statusEl.textContent = 'No results found.';
-      return;
-    }
-
-    input.setAttribute('aria-expanded', 'true');
-    statusEl.textContent = results.length + ' result' + (results.length === 1 ? '' : 's') + ' found.';
-    resultsEl.innerHTML = results.map((r, i) =>
-      '<a class="search-result" id="search-result-' + i + '" role="option" href="' + escHtml(r.url) + '">' +
-        '<div class="search-result-title">' + escHtml(r.meta.title || r.url) + '</div>' +
-        '<div class="search-result-text">' + (r.excerpt || '') + '</div>' +
-      '</a>'
-    ).join('');
+  if (value === "light" || value === "dark") {
+    document.documentElement.dataset.theme = value;
+    document.documentElement.style.colorScheme = value;
   }
+})();
+    </script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
 
-  function updateSelected() {
-    const items = resultsEl.querySelectorAll('.search-result');
-    items.forEach((el, i) => {
-      el.classList.toggle('selected', i === selectedIdx);
-      el.setAttribute('aria-selected', i === selectedIdx ? 'true' : 'false');
-    });
-    if (items[selectedIdx]) {
-      items[selectedIdx].scrollIntoView({ block: 'nearest' });
-      input.setAttribute('aria-activedescendant', 'search-result-' + selectedIdx);
-    }
-  }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=GFS+Didot&display=swap');
 
-  function open() {
-    overlay.classList.add('active');
-    input.value = '';
-    input.setAttribute('aria-expanded', 'false');
-    input.removeAttribute('aria-activedescendant');
-    resultsEl.innerHTML = '<div class="search-hint">Start typing to search... <span class="search-kbd">Ctrl</span>+<span class="search-kbd">K</span></div>';
-    statusEl.textContent = '';
-    selectedIdx = -1;
-    setTimeout(() => input.focus(), 50);
-  }
-  function close() {
-    overlay.classList.remove('active');
-    // Return focus to the toggle button
-    if (toggle) toggle.focus();
-  }
+:root {
+  --calepin-accent: #1c9bad;
+  --calepin-accent-hover: #16808f;
+  --calepin-radius-sm: 4px;
+  --calepin-topbar-height: 3.5rem;
 
-  let debounce = null;
-  input.addEventListener('input', function() {
-    clearTimeout(debounce);
-    debounce = setTimeout(() => doSearch(input.value), 100);
-  });
-
-  input.addEventListener('keydown', function(e) {
-    const items = resultsEl.querySelectorAll('.search-result');
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      selectedIdx = Math.min(selectedIdx + 1, items.length - 1);
-      updateSelected();
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      selectedIdx = Math.max(selectedIdx - 1, 0);
-      updateSelected();
-    } else if (e.key === 'Enter' && items[selectedIdx]) {
-      e.preventDefault();
-      items[selectedIdx].click();
-    }
-  });
-
-  if (toggle) toggle.addEventListener('click', open);
-  overlay.addEventListener('click', function(e) {
-    if (e.target === overlay) close();
-  });
-  document.addEventListener('keydown', function(e) {
-    if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); open(); }
-    if (e.key === 'Escape') close();
-  });
-</script>
-  
-  
-  
-  <li>
-  <button class="navbar-btn" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
-    <span class="icon-sun" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
-    <span class="icon-moon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
-  </button>
-</li>
-<script src="/assets/theme.js"></script>
-  
-  
-</ul>
-  </div>
-</nav>
-
-  <div class="site-container no-sidebar">
-
-    <main id="main-content" class="content-main">
-      <article>
-        
-
-<nav class="breadcrumbs" aria-label="Breadcrumbs">
-  
-  
-    <a href="/">Home</a>
-    <span class="separator">/</span>
-  
-  
-  
-    <span>Posts</span>
-    <span class="separator">/</span>
-  
-  
-  
-    <a href="/posts/datatable_nesting/">Datatable Nesting</a>
-    <span class="separator">/</span>
-  
-  
-  
-    <span aria-current="page">Nesting with data.table and tidyverse</span>
-  
-  
-</nav>
-
-
-<header class="page-header">
-  <h1>Nesting with data.table and tidyverse</h1>
-  
-  <p class="date">August 17, 2020</p>
-  
-</header>
-
-<div class="split-wrapper">
-  <div class="split-rendered">
-    <style>
-@media (prefers-color-scheme: light) {
-/*
- * theme "GitHub" generated by syntect
- */
-
-.code {
- color: #333333;
- background-color: #ffffff;
+  --calepin-code-border: 1px solid var(--pico-muted-border-color);
+  --calepin-code-border-left: 3px solid var(--pico-primary);
+  --calepin-code-radius: var(--calepin-radius-sm);
+  --calepin-code-padding: 0.65rem 0.8rem;
+  --calepin-code-padding-right: 0.8rem;
+  --calepin-code-margin: 0.9rem 0 0.35rem;
+  --calepin-code-font-family: var(--pico-font-family-monospace);
+  --calepin-code-line-height: 1.45;
+  --calepin-output-background: var(--pico-card-sectioning-background-color);
+  --calepin-output-border: 1px solid var(--pico-muted-border-color);
+  --calepin-output-border-left: 3px solid var(--pico-primary);
+  --calepin-output-padding: 0.5rem 0.7rem;
+  --calepin-output-padding-right: 0.7rem;
+  --calepin-output-margin: 0.25rem 0 0.9rem;
+  --calepin-output-font-family: var(--pico-font-family-monospace);
+  --calepin-output-line-height: 1.4;
+  --calepin-stderr-background: #fff6f2;
+  --calepin-stderr-border-left-color: #b75e43;
+  --calepin-stderr-color: #663021;
 }
 
-.comment {
- color: #969896;
-}
-.keyword.operator, .support.constant {
- color: #a71d5d;
-}
-.constant.language {
- color: #0086b3;
-}
-.keyword, .storage {
- color: #a71d5d;
-}
-.storage.type {
- color: #a71d5d;
-}
-.support.type {
- color: #0086b3;
-}
-.variable {
- color: #0086b3;
-}
-.variable.language {
- color: #df5000;
-}
-.variable.parameter.function {
- color: #030303;
-}
-.entity.name.function, .entity {
- color: #795da3;
-}
-.support.function {
- color: #0086b3;
-}
-.entity.name.type, .entity.other.inherited-class {
- color: #000000;
-}
-.support.class {
- color: #0086b3;
-}
-.entity.name.exception {
- color: #f93232;
-}
-.entity.name.section {
-}
-.constant.numeric, .constant {
- color: #0086b3;
-}
-.constant.character, .string, .string .punctuation {
- color: #183691;
-}
-.string.regexp, .string.regexp .constant.character, .string.regexp .punctuation {
- color: #009926;
-}
-.constant.other.symbol {
- color: #990073;
-}
-.string .source, .text .source {
- color: #333333;
-}
-.variable.other.property {
- color: #030303;
-}
-.entity.name {
- color: #333333;
-}
-.invalid {
- color: #0f0000;
-}
-.entity.name.tag {
- color: #63a35c;
-}
-.punctuation.definition.tag {
- color: #030303;
-}
-.meta.tag .string .punctuation {
- color: #183691;
-}
-.constant.character.entity {
- color: #000000;
-}
-.entity.other.attribute-name {
- color: #795da3;
-}
-.meta.tag .string.quoted, .meta.tag .string.quoted .constant.character.entity {
- color: #183691;
-}
-.meta.selector, .meta.selector .entity, .meta.selector .entity .punctuation, .entity.name.tag.css, .entity.other.attribute-name.class, .keyword.control.html.sass {
- color: #63a35c;
-}
-.entity.other.attribute-name.class, .constant.other.unit {
- color: #795da3;
-}
-.support.type.property-name, .support.constant.property-value {
- color: #0086b3;
-}
-.keyword.other.special-method.ruby.gem {
- color: #0086b3;
-}
-.variable.other.block.ruby {
- color: #000000;
-}
-.support.function.prelude, .variable.other.generic-type.haskell {
- color: #000000;
-}
-.constant.other.haskell, .support.constant.haskell {
- color: #445588;
-}
-.meta.diff, .meta.diff.header {
- color: #75715e;
-}
-.markup.deleted {
- color: #770000;
- background-color: #ffdddd;
-}
-.markup.inserted {
- color: #003300;
- background-color: #ddffdd;
-}
-.markup.changed {
- color: #ececec;
+:root:not([data-theme="dark"]),
+[data-theme="dark"] {
+  --pico-primary: var(--calepin-accent);
+  --pico-primary-background: var(--calepin-accent);
+  --pico-primary-border: var(--calepin-accent);
+  --pico-primary-underline: rgba(28, 155, 173, 0.5);
+  --pico-primary-hover: var(--calepin-accent-hover);
+  --pico-primary-hover-background: var(--calepin-accent-hover);
+  --pico-primary-hover-border: var(--calepin-accent-hover);
+  --pico-primary-hover-underline: var(--calepin-accent-hover);
+  --pico-primary-focus: rgba(28, 155, 173, 0.4);
+  --pico-primary-inverse: #fff;
 }
 
-pre:has(> code.code), pre:has(> code.output), pre:has(> code.warning), pre:has(> code.error), pre:has(> code.message) { background-color: #ffffff; color: #333333; }
+html {
+  scroll-behavior: smooth;
 }
+
+body {
+  font-variant-numeric: oldstyle-nums;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "GFS Didot", Didot, Georgia, "Times New Roman", serif;
+}
+
+h1 {
+  font-size: clamp(1.85rem, 5vw, 2.55rem);
+  line-height: 1.15;
+}
+
+figure {
+  text-align: center;
+}
+
+figure > img {
+  display: block;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+    </style>
+<style>
+:root {
+  --calepin-syntax-foreground: #003b4f;
+  --calepin-syntax-background: #f7f7f5;
+  --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
+  --calepin-syntax-function: #4759ab;
+  --calepin-syntax-number: #ad0000;
+  --calepin-syntax-operator: #5e5e5e;
+  --calepin-syntax-parameter: #667321;
+
+  --calepin-code-border: 1px solid var(--calepin-syntax-border);
+  --calepin-code-border-left: var(--calepin-code-border);
+  --calepin-code-radius: 4px;
+  --calepin-code-padding: 0.35rem 0.5rem;
+  --calepin-code-padding-right: 1.6rem;
+  --calepin-code-margin: 0.55rem 0 0.2rem 0;
+  --calepin-code-font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  --calepin-code-font-size: 0.9rem;
+  --calepin-code-line-height: 1.35;
+  --calepin-output-background: #fbfbfa;
+  --calepin-output-border: 1px solid #ddddda;
+  --calepin-output-border-left: 3px solid #cfcfc8;
+  --calepin-output-color: #333;
+  --calepin-output-padding: 0.3rem 0.5rem;
+  --calepin-output-padding-right: 1.6rem;
+  --calepin-output-margin: 0.2rem 0 0.7rem 0;
+  --calepin-output-font-family: var(--calepin-code-font-family);
+  --calepin-output-font-size: 0.86rem;
+  --calepin-output-line-height: 1.35;
+  --calepin-stderr-background: #fffaf7;
+  --calepin-stderr-border-color: #e2c7ba;
+  --calepin-stderr-border-left-color: #c48672;
+  --calepin-stderr-color: #5f3328;
+}
+
+.sourceCode,
+div.sourceCode,
+pre.sourceCode {
+  position: relative;
+  background: var(--calepin-syntax-background);
+  border: var(--calepin-code-border);
+  border-left: var(--calepin-code-border-left);
+  border-radius: var(--calepin-code-radius);
+  color: var(--calepin-syntax-foreground);
+  font-family: var(--calepin-code-font-family);
+  font-size: var(--calepin-code-font-size);
+  line-height: var(--calepin-code-line-height);
+  margin: var(--calepin-code-margin);
+  padding: var(--calepin-code-padding);
+  padding-right: var(--calepin-code-padding-right);
+  overflow: auto;
+}
+
+.sourceCode .calepin-syntax-foreground {
+  color: var(--calepin-syntax-foreground);
+}
+
+.sourceCode .calepin-syntax-function {
+  color: var(--calepin-syntax-function);
+}
+
+.sourceCode .calepin-syntax-number {
+  color: var(--calepin-syntax-number);
+}
+
+.sourceCode .calepin-syntax-operator {
+  color: var(--calepin-syntax-operator);
+}
+
+.sourceCode .calepin-syntax-parameter {
+  color: var(--calepin-syntax-parameter);
+}
+
+
+
+div.sourceCode pre {
+  background: transparent;
+  border: 0;
+  line-height: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+.sourceCode code {
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  padding: 0;
+}
+
+pre.numberSource code > span > a:first-child::before {
+  color: #aaa;
+  font-size: 0.8rem;
+}
+
+.cell-output,
+.cell-output-stdout,
+.cell-output-stderr {
+  position: relative;
+  background: var(--calepin-output-background);
+  border: var(--calepin-output-border);
+  border-left: var(--calepin-output-border-left);
+  border-radius: var(--calepin-code-radius);
+  color: var(--calepin-output-color);
+  font-family: var(--calepin-output-font-family);
+  font-size: var(--calepin-output-font-size);
+  line-height: var(--calepin-output-line-height);
+  margin: var(--calepin-output-margin);
+  padding: var(--calepin-output-padding);
+  padding-right: var(--calepin-output-padding-right);
+  overflow: auto;
+}
+
+:is(.cell-output, .cell-output-stdout, .cell-output-stderr) pre {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+.cell-output-stderr {
+  background: var(--calepin-stderr-background);
+  border-color: var(--calepin-stderr-border-color);
+  border-left-color: var(--calepin-stderr-border-left-color);
+  color: var(--calepin-stderr-color);
+}
+
+.calepin-copy-code {
+  appearance: none;
+  position: absolute;
+  top: 0.2rem;
+  right: 0.2rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--calepin-code-radius);
+  background: rgba(31, 41, 51, 0.07);
+  color: rgba(31, 41, 51, 0.58);
+  box-shadow: none;
+  opacity: 0.62;
+  cursor: pointer;
+  transition: opacity 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+div.sourceCode:hover .calepin-copy-code,
+.cell-output:hover .calepin-copy-code,
+.cell-output-stdout:hover .calepin-copy-code,
+.cell-output-stderr:hover .calepin-copy-code,
+.calepin-copy-code:focus-visible {
+  background: rgba(31, 41, 51, 0.12);
+  color: rgba(31, 41, 51, 0.82);
+  opacity: 1;
+}
+
+.calepin-copy-code svg {
+  width: 0.78rem;
+  height: 0.78rem;
+}
+
+.calepin-copy-code.copied {
+  background: rgba(31, 122, 77, 0.12);
+  color: #1f7a4d;
+  opacity: 1;
+}
+
+html[data-theme="dark"] {
+  --calepin-syntax-foreground: #d8e7ef;
+  --calepin-syntax-background: #161b22;
+  --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
+  --calepin-syntax-function: #9db8ff;
+  --calepin-syntax-number: #ffb3a7;
+  --calepin-syntax-operator: #b5bdc9;
+  --calepin-syntax-parameter: #c3d86c;
+
+  --calepin-output-background: #11161d;
+  --calepin-output-border: 1px solid #2c3440;
+  --calepin-output-border-left: 3px solid #53606e;
+  --calepin-output-color: #d8dee9;
+  --calepin-stderr-background: #211612;
+  --calepin-stderr-border-color: #5a3428;
+  --calepin-stderr-border-left-color: #c48672;
+  --calepin-stderr-color: #f0d5cb;
+}
+
+html[data-theme="dark"] .calepin-copy-code {
+  background: rgba(216, 222, 233, 0.08);
+  color: rgba(216, 222, 233, 0.68);
+}
+
+html[data-theme="dark"] div.sourceCode:hover .calepin-copy-code,
+html[data-theme="dark"] .cell-output:hover .calepin-copy-code,
+html[data-theme="dark"] .cell-output-stdout:hover .calepin-copy-code,
+html[data-theme="dark"] .cell-output-stderr:hover .calepin-copy-code,
+html[data-theme="dark"] .calepin-copy-code:focus-visible {
+  background: rgba(216, 222, 233, 0.14);
+  color: rgba(216, 222, 233, 0.92);
+}
+
 @media (prefers-color-scheme: dark) {
-/*
- * theme "Nord" generated by syntect
- */
+  html:not([data-theme]) {
+  --calepin-syntax-foreground: #d8e7ef;
+  --calepin-syntax-background: #161b22;
+  --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
+  --calepin-syntax-function: #9db8ff;
+  --calepin-syntax-number: #ffb3a7;
+  --calepin-syntax-operator: #b5bdc9;
+  --calepin-syntax-parameter: #c3d86c;
 
-.code {
- color: #d8dee9;
- background-color: #2e3440;
-}
+    --calepin-output-background: #11161d;
+    --calepin-output-border: 1px solid #2c3440;
+    --calepin-output-border-left: 3px solid #53606e;
+    --calepin-output-color: #d8dee9;
+    --calepin-stderr-background: #211612;
+    --calepin-stderr-border-color: #5a3428;
+    --calepin-stderr-border-left-color: #c48672;
+    --calepin-stderr-color: #f0d5cb;
+  }
 
-.comment, .punctuation.definition.comment {
- color: #616e88;
-}
-.constant.numeric {
- color: #b48ead;
-}
-.constant.language {
- color: #81a1c1;
-}
-.constant.character.escape {
- color: #ebcb8b;
-}
-.constant.other.placeholder {
- color: #ebcb8b;
-}
-.constant.other {
- color: #d8dee9;
-}
-.entity.name.class {
- color: #8fbcbb;
-}
-.entity.name.struct {
- color: #8fbcbb;
-}
-.entity.name.enum {
- color: #8fbcbb;
-}
-.entity.name.union {
- color: #8fbcbb;
-}
-.entity.name.trait {
- color: #8fbcbb;
-}
-.entity.name.interface {
- color: #8fbcbb;
-font-weight: bold;
-}
-.entity.name.type {
- color: #81a1c1;
-}
-.entity.other.inherited-class {
- color: #8fbcbb;
-}
-.entity.name.function {
- color: #88c0d0;
-}
-.entity.name.function.constructor {
- color: #88c0d0;
-}
-.entity.name.function.destructor {
- color: #88c0d0;
-}
-.entity.name.namespace {
- color: #8fbcbb;
-}
-.entity.name.constant {
- color: #81a1c1;
-}
-.entity.name.label {
- color: #5e81ac;
-}
-.entity.name.section {
- color: #88c0d0;
-}
-.entity.name.tag {
- color: #81a1c1;
-}
-.entity.other.attribute-name {
- color: #8fbcbb;
-}
-.invalid.illegal {
- color: #d8dee9;
- background-color: #bf616a;
-}
-.invalid.deprecated {
- color: #d8dee9;
- background-color: #ebcb8b;
-}
-.keyword.control {
- color: #81a1c1;
-}
-.keyword.control.conditional {
- color: #81a1c1;
-}
-.keyword.control.import {
- color: #81a1c1;
-}
-.punctuation.definition.keyword {
- color: #81a1c1;
-}
-.keyword.other {
- color: #81a1c1;
-}
-.keyword.operator, .keyword.operator.assignment, .keyword.operator.arithmetic, .keyword.operator.bitwise, .keyword.operator.logical, .keyword.operator.word {
- color: #81a1c1;
-}
-.markup.heading {
- color: #88c0d0;
-}
-.markup.list.unnumbered, .markup.list.numbered {
- color: #d8dee9;
-}
-.markup.bold {
-font-weight: bold;
-}
-.markup.italic {
-font-style: italic;
-}
-.markup.inserted {
- color: #a3be8c;
-}
-.markup.deleted {
- color: #bf616a;
-}
-.markup.changed {
- color: #ebcb8b;
-}
-.markup.quote {
- color: #616e88;
-}
-.markup.raw.inline, .markup.raw.block {
- color: #8fbcbb;
-}
-.markup.other {
- background-color: #eceff4;
-}
-.punctuation.separator, .punctuation.terminator {
- color: #eceff4;
-}
-.punctuation.separator.continuation, .punctuation.accessor {
- color: #81a1c1;
-}
-.punctuation.definition.tag {
- color: #81a1c1;
-}
-.storage.type, .storage.modifier {
- color: #81a1c1;
-}
-.string.quoted.single, .string.quoted.double, .string.quoted.triple, .string.quoted.other, .string.unquoted {
- color: #a3be8c;
-}
-.punctuation.definition.string.begin, .punctuation.definition.string.end {
- color: #a3be8c;
-}
-.string.regexp {
- color: #ebcb8b;
-}
-.support.constant {
- color: #8fbcbb;
-}
-.support.function {
- color: #88c0d0;
-}
-.support.module {
- color: #8fbcbb;
-}
-.support.type {
- color: #8fbcbb;
-}
-.support.class {
- color: #8fbcbb;
-}
-.text.html.basic, .text.xml {
- color: #eceff4;
-}
-.variable.other, .variable.other.readwrite {
- color: #d8dee9;
-}
-.punctuation.definition.variable {
- color: #81a1c1;
-}
-.variable.other.constant {
- color: #81a1c1;
-}
-.variable.language {
- color: #81a1c1;
-}
-.variable.parameter {
- color: #d8dee9;
-}
-.variable.other.member {
- color: #d8dee9;
-}
-.variable.function {
- color: #88c0d0;
-}
-.constant.numeric.line-number.find-in-files {
- color: #d8dee9;
-}
-.constant.numeric.line-number.match.find-in-files {
- color: #88c0d0;
-}
-.entity.name.filename.find-in-files {
- color: #8fbcbb;
-}
-.text.find-in-files {
- color: #d8dee9;
-}
-.source.c .keyword.control.import.include.c, .source.c .meta.preprocessor.c .keyword.control.import.c, .source.c\2b \2b  .keyword.control.import.include.c\2b \2b , .source.c\2b \2b  .meta.preprocessor.c\2b \2b  .keyword.control.import.c\2b \2b  {
- color: #5e81ac;
-}
-.source.c .keyword.operator.word.c, .source.c\2b \2b  .keyword.operator.word.c\2b \2b  {
- color: #88c0d0;
-font-style: italic;
-}
-.source.css .support.type.property-name.css, .source.sass .support.type.property-name.sass, .source.css .support.type.vendor-prefix.css {
- color: #d8dee9;
-}
-.source.css .constant.other.color.rgb-value.css, .source.sass .constant.other.rgb-value.sass {
- color: #b48ead;
-}
-.source.css .support.constant.color.w3c-special-color-keyword.css, .source.css .support.constant.property-value.css, .source.sass .support.constant.property-value.sass {
- color: #81a1c1;
-}
-.source.css .entity.other.pseudo-class.css {
- color: #8fbcbb;
-}
-.source.css .keyword.control.at-rule.media.css, .source.css .punctuation.definition.keyword.css, .source.sass .keyword.control.at-rule.sass {
- color: #d08770;
-}
-.source.css .support.constant.color.w3c-standard-color-name.css {
- color: #81a1c1;
-font-style: italic;
-}
-.source.css .entity.other.attribute-name.id.css, .source.sass .entity.other.attribute-name.id.sass {
-font-weight: bold;
-}
-.source.diff .meta.diff.range.context {
- color: #8fbcbb;
-}
-.source.diff .meta.diff.header.from-file {
- color: #8fbcbb;
-}
-.source.diff .punctuation.definition.from-file {
- color: #8fbcbb;
-}
-.source.diff .punctuation.definition.separator {
- color: #81a1c1;
-}
-.source.go .support.function.builtin.go {
-font-style: italic;
-}
-.text.html.basic .constant.character.entity.html {
- color: #ebcb8b;
-}
-.variable.annotation.java, .punctuation.definition.annotation.java {
- color: #d08770;
-}
-.punctuation.accessor.dot.java {
- color: #eceff4;
-}
-.support.other.package.java {
- color: #8fbcbb;
-}
-.source.java .comment.block.documentation.javadoc .punctuation.definition.entity.html {
- color: #81a1c1;
-}
-.source.java .entity.name.constant {
- color: #d8dee9;
-}
-.source.java .keyword.other.documentation, .source.java .comment.block.documentation.javadoc .punctuation.definition.keyword.javadoc {
- color: #8fbcbb;
-}
-.source.java .variable.parameter.type.java {
- color: #8fbcbb;
-}
-.source.java .entity.other.inherited-class.java {
- color: #8fbcbb;
-font-weight: bold;
-}
-.source.java .keyword.declaration.implements.java {
- color: #81a1c1;
-}
-.source.json .meta.structure.dictionary.json .meta.structure.dictionary.key.json .string.quoted.double.json, .source.json.sublime .meta.structure.dictionary.json .meta.structure.dictionary.key.json .string.quoted.double.json {
- color: #8fbcbb;
-}
-.source.json .meta.structure.dictionary.json .punctuation.definition.string.begin.json, .source.json .meta.structure.dictionary.json .punctuation.definition.string.end.json, .source.json.sublime .meta.structure.dictionary.json .punctuation.definition.string.begin.json, .source.json.sublime .meta.structure.dictionary.json .punctuation.definition.string.end.json {
- color: #eceff4;
-}
-.text.html.markdown .punctuation.definition.raw.code-fence.begin.markdown, .text.html.markdown .punctuation.definition.raw.code-fence.end.markdown, .text.html.markdown .markup.raw.code-fence.markdown .constant.other.language-name.markdown {
- color: #8fbcbb;
-}
-.text.html.markdown .punctuation.definition.list_item.markdown, .text.html.markdown .markup.list.numbered.bullet.markdown {
- color: #81a1c1;
-}
-.text.html.markdown .markup.quote.markdown .punctuation.definition.blockquote.markdown {
- color: #8fbcbb;
-}
-.text.html.markdown .meta.link.inline.description.markdown, .text.html.markdown .meta.image.inline.description.markdown, .text.html.markdown .meta.link.reference.description.markdown, .text.html.markdown .constant.other.reference.link.markdown, .text.html.markdown .entity.name.reference.link.markdown {
- color: #88c0d0;
-}
-.text.html.markdown .punctuation.definition.link.begin.markdown, .text.html.markdown .punctuation.definition.link.end.markdown, .text.html.markdown .punctuation.definition.image.begin.markdown, .text.html.markdown .punctuation.definition.image.end.markdown, .text.html.markdown .punctuation.definition.constant.begin.markdown, .text.html.markdown .punctuation.definition.constant.end.markdown {
- color: #81a1c1;
-}
-.text.html.markdown .punctuation.separator.table-cell.markdown, .text.html.markdown .punctuation.section.table-header.markdown {
- color: #81a1c1;
-}
-.text.html.markdown .meta.table.header.markdown {
- color: #88c0d0;
-}
-.text.html.markdown .punctuation.definition.thematic-break.markdown {
- color: #81a1c1;
-font-weight: bold;
-}
-.embedding.php .text.html.basic .punctuation.section.embedded.begin.php, .embedding.php .text.html.basic .punctuation.section.embedded.end.php {
- color: #5e81ac;
-}
-.embedding.php .text.html.basic .comment.block.documentation.phpdoc.php .keyword.other.phpdoc.php {
- color: #8fbcbb;
-}
-.embedding.php .text.html.basic .support.other.namespace.php {
- color: #8fbcbb;
-}
-.source.python .meta.annotation.python .meta.qualified-name.python .support.function.builtin.python, .source.python .punctuation.definition.annotation.python {
- color: #d08770;
-}
-.support.function.builtin.python {
-font-style: italic;
-}
-.source.python .support.type.exception.python {
- color: #8fbcbb;
-}
-.source.python .support.type.python {
- color: #81a1c1;
-}
-.source.sass .variable.parameter.sass {
- color: #d8dee9;
-font-weight: bold;
-}
-.source.ruby .support.function.builtin.ruby {
-font-style: italic;
-}
-.source.shell .support.function.builtin.shell {
-font-style: italic;
-}
-.text.xml .entity.name.tag.namespace {
- color: #8fbcbb;
-}
-.text.xml .meta.tag.sgml.doctype.xml, .text.xml .meta.tag.preprocessor .entity.name.tag, .text.xml .meta.tag.preprocessor.xml .punctuation.definition.tag.begin.xml, .text.xml .meta.tag.preprocessor.xml .punctuation.definition.tag.end.xml, .text.xml .meta.tag.sgml.doctype.xml .punctuation.definition.tag.begin.xml, .text.xml .meta.tag.sgml.doctype.xml .punctuation.definition.tag.end.xml {
- color: #5e81ac;
-}
-.text.xml .string.unquoted.cdata.xml .punctuation.definition.string.begin.xml, .text.xml .string.unquoted.cdata.xml .punctuation.definition.string.end.xml {
- color: #d08770;
-font-style: italic;
-}
-.source.yaml .entity.name.tag {
- color: #8fbcbb;
-}
-.sublimelinter.mark.warning {
- color: #ebcb8b;
-}
-.sublimelinter.mark.error {
- color: #bf616a;
-}
-.markup.ignored.git_gutter {
- color: #616e88;
-}
-.markup.untracked.git_gutter {
- color: #88c0d0;
-}
-.markup.inserted.git_gutter {
- color: #a3be8c;
-}
-.markup.changed.git_gutter {
- color: #ebcb8b;
-}
-.markup.deleted.git_gutter {
- color: #bf616a;
-}
-.source.js .tag.decorator.js .entity.name.tag.js, .source.js .tag.decorator.js .punctuation.definition.tag.js {
- color: #d08770;
-}
-.source.js .string.quoted.js, .source.js .string.quoted.jsx, .source.js .meta.class.js .meta.class.property.js .string.interpolated.js, .source.js .string.interpolated.js, .source.js .string.template.js {
- color: #a3be8c;
-}
-.source.js .variable.other.constant.js {
- color: #d8dee9;
-font-weight: bold;
-}
-.source.js .constant.other.object.key.js .string.unquoted.label.js, .source.js .variable.other.readwrite.js {
- color: #d8dee9;
-}
-.source.js .meta.class.js .meta.class.property.js .variable.other.property.js {
- color: #88c0d0;
-}
-.source.js .variable.other.property.static.js {
-font-style: italic;
-}
-.source.js .variable.other.class.js {
- color: #8fbcbb;
-}
-.source.js .string.interpolated.js .keyword.other.substitution.begin.js, .source.js .string.interpolated.js .keyword.other.substitution.end.js, .source.js .punctuation.definition.template-expression.begin.js, .source.js .punctuation.definition.template-expression.end.js {
- color: #5e81ac;
-}
-.source.js .keyword.operator.spread.js {
- color: #81a1c1;
-}
-.source.js .meta.export.js .variable.other.readwrite.js {
- color: #8fbcbb;
-}
-.source.ts .meta.class.ts .entity.other.inherited-class.ts {
- color: #8fbcbb;
-font-weight: bold;
-}
-.source.ts .entity.name.type.class.ts, .source.ts .entity.name.type.enum.ts {
- color: #8fbcbb;
-}
-.source.ts .entity.name.type.ts {
- color: #8fbcbb;
-}
-.source.ts .support.type.primitive.ts {
- color: #81a1c1;
-}
-.source.ts .meta.class.ts .meta.method.declaration.ts .meta.parameters.ts .meta.decorator.ts .variable.other.readwrite.ts, .source.ts .meta.class.ts .meta.method.declaration.ts .meta.parameters.ts .meta.decorator.ts .punctuation.decorator.ts {
- color: #d08770;
-}
-.source.ts .punctuation.definition.template-expression.begin.ts, .source.ts .punctuation.definition.template-expression.end.ts {
- color: #5e81ac;
-}
-.source.ts .string.template.ts {
- color: #a3be8c;
-}
-.source.ts .support.function.math.ts {
-font-style: italic;
-}
-.source.ts .variable.other.constant.property.ts, .source.ts .variable.other.enummember.ts, .source.ts .variable.other.constant.ts {
- color: #d8dee9;
-font-weight: bold;
-}
-.source.ts .comment.block.documentation.ts .storage.type.class.jsdoc {
- color: #8fbcbb;
+  html:not([data-theme]) .calepin-copy-code {
+    background: rgba(216, 222, 233, 0.08);
+    color: rgba(216, 222, 233, 0.68);
+  }
+
+  html:not([data-theme]) div.sourceCode:hover .calepin-copy-code,
+  html:not([data-theme]) .cell-output:hover .calepin-copy-code,
+  html:not([data-theme]) .cell-output-stdout:hover .calepin-copy-code,
+  html:not([data-theme]) .cell-output-stderr:hover .calepin-copy-code,
+  html:not([data-theme]) .calepin-copy-code:focus-visible {
+    background: rgba(216, 222, 233, 0.14);
+    color: rgba(216, 222, 233, 0.92);
+  }
 }
 
-pre:has(> code.code), pre:has(> code.output), pre:has(> code.warning), pre:has(> code.error), pre:has(> code.message) { background-color: #2e3440; color: #d8dee9; }
-}
-[data-theme='light'] {
-/*
- * theme "GitHub" generated by syntect
- */
-
-.code {
- color: #333333;
- background-color: #ffffff;
-}
-
-.comment {
- color: #969896;
-}
-.keyword.operator, .support.constant {
- color: #a71d5d;
-}
-.constant.language {
- color: #0086b3;
-}
-.keyword, .storage {
- color: #a71d5d;
-}
-.storage.type {
- color: #a71d5d;
-}
-.support.type {
- color: #0086b3;
-}
-.variable {
- color: #0086b3;
-}
-.variable.language {
- color: #df5000;
-}
-.variable.parameter.function {
- color: #030303;
-}
-.entity.name.function, .entity {
- color: #795da3;
-}
-.support.function {
- color: #0086b3;
-}
-.entity.name.type, .entity.other.inherited-class {
- color: #000000;
-}
-.support.class {
- color: #0086b3;
-}
-.entity.name.exception {
- color: #f93232;
-}
-.entity.name.section {
-}
-.constant.numeric, .constant {
- color: #0086b3;
-}
-.constant.character, .string, .string .punctuation {
- color: #183691;
-}
-.string.regexp, .string.regexp .constant.character, .string.regexp .punctuation {
- color: #009926;
-}
-.constant.other.symbol {
- color: #990073;
-}
-.string .source, .text .source {
- color: #333333;
-}
-.variable.other.property {
- color: #030303;
-}
-.entity.name {
- color: #333333;
-}
-.invalid {
- color: #0f0000;
-}
-.entity.name.tag {
- color: #63a35c;
-}
-.punctuation.definition.tag {
- color: #030303;
-}
-.meta.tag .string .punctuation {
- color: #183691;
-}
-.constant.character.entity {
- color: #000000;
-}
-.entity.other.attribute-name {
- color: #795da3;
-}
-.meta.tag .string.quoted, .meta.tag .string.quoted .constant.character.entity {
- color: #183691;
-}
-.meta.selector, .meta.selector .entity, .meta.selector .entity .punctuation, .entity.name.tag.css, .entity.other.attribute-name.class, .keyword.control.html.sass {
- color: #63a35c;
-}
-.entity.other.attribute-name.class, .constant.other.unit {
- color: #795da3;
-}
-.support.type.property-name, .support.constant.property-value {
- color: #0086b3;
-}
-.keyword.other.special-method.ruby.gem {
- color: #0086b3;
-}
-.variable.other.block.ruby {
- color: #000000;
-}
-.support.function.prelude, .variable.other.generic-type.haskell {
- color: #000000;
-}
-.constant.other.haskell, .support.constant.haskell {
- color: #445588;
-}
-.meta.diff, .meta.diff.header {
- color: #75715e;
-}
-.markup.deleted {
- color: #770000;
- background-color: #ffdddd;
-}
-.markup.inserted {
- color: #003300;
- background-color: #ddffdd;
-}
-.markup.changed {
- color: #ececec;
+    </style>
+<style>
+[data-calepin-theme-toggle] {
+  display: inline-grid;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  line-height: 1;
 }
 
-pre:has(> code.code), pre:has(> code.output), pre:has(> code.warning), pre:has(> code.error), pre:has(> code.message) { background-color: #ffffff; color: #333333; }
-}
-[data-theme='dark'] {
-/*
- * theme "Nord" generated by syntect
- */
-
-.code {
- color: #d8dee9;
- background-color: #2e3440;
+[data-calepin-theme-toggle] svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: inherit;
+  stroke: currentColor;
+  fill: none;
 }
 
-.comment, .punctuation.definition.comment {
- color: #616e88;
-}
-.constant.numeric {
- color: #b48ead;
-}
-.constant.language {
- color: #81a1c1;
-}
-.constant.character.escape {
- color: #ebcb8b;
-}
-.constant.other.placeholder {
- color: #ebcb8b;
-}
-.constant.other {
- color: #d8dee9;
-}
-.entity.name.class {
- color: #8fbcbb;
-}
-.entity.name.struct {
- color: #8fbcbb;
-}
-.entity.name.enum {
- color: #8fbcbb;
-}
-.entity.name.union {
- color: #8fbcbb;
-}
-.entity.name.trait {
- color: #8fbcbb;
-}
-.entity.name.interface {
- color: #8fbcbb;
-font-weight: bold;
-}
-.entity.name.type {
- color: #81a1c1;
-}
-.entity.other.inherited-class {
- color: #8fbcbb;
-}
-.entity.name.function {
- color: #88c0d0;
-}
-.entity.name.function.constructor {
- color: #88c0d0;
-}
-.entity.name.function.destructor {
- color: #88c0d0;
-}
-.entity.name.namespace {
- color: #8fbcbb;
-}
-.entity.name.constant {
- color: #81a1c1;
-}
-.entity.name.label {
- color: #5e81ac;
-}
-.entity.name.section {
- color: #88c0d0;
-}
-.entity.name.tag {
- color: #81a1c1;
-}
-.entity.other.attribute-name {
- color: #8fbcbb;
-}
-.invalid.illegal {
- color: #d8dee9;
- background-color: #bf616a;
-}
-.invalid.deprecated {
- color: #d8dee9;
- background-color: #ebcb8b;
-}
-.keyword.control {
- color: #81a1c1;
-}
-.keyword.control.conditional {
- color: #81a1c1;
-}
-.keyword.control.import {
- color: #81a1c1;
-}
-.punctuation.definition.keyword {
- color: #81a1c1;
-}
-.keyword.other {
- color: #81a1c1;
-}
-.keyword.operator, .keyword.operator.assignment, .keyword.operator.arithmetic, .keyword.operator.bitwise, .keyword.operator.logical, .keyword.operator.word {
- color: #81a1c1;
-}
-.markup.heading {
- color: #88c0d0;
-}
-.markup.list.unnumbered, .markup.list.numbered {
- color: #d8dee9;
-}
-.markup.bold {
-font-weight: bold;
-}
-.markup.italic {
-font-style: italic;
-}
-.markup.inserted {
- color: #a3be8c;
-}
-.markup.deleted {
- color: #bf616a;
-}
-.markup.changed {
- color: #ebcb8b;
-}
-.markup.quote {
- color: #616e88;
-}
-.markup.raw.inline, .markup.raw.block {
- color: #8fbcbb;
-}
-.markup.other {
- background-color: #eceff4;
-}
-.punctuation.separator, .punctuation.terminator {
- color: #eceff4;
-}
-.punctuation.separator.continuation, .punctuation.accessor {
- color: #81a1c1;
-}
-.punctuation.definition.tag {
- color: #81a1c1;
-}
-.storage.type, .storage.modifier {
- color: #81a1c1;
-}
-.string.quoted.single, .string.quoted.double, .string.quoted.triple, .string.quoted.other, .string.unquoted {
- color: #a3be8c;
-}
-.punctuation.definition.string.begin, .punctuation.definition.string.end {
- color: #a3be8c;
-}
-.string.regexp {
- color: #ebcb8b;
-}
-.support.constant {
- color: #8fbcbb;
-}
-.support.function {
- color: #88c0d0;
-}
-.support.module {
- color: #8fbcbb;
-}
-.support.type {
- color: #8fbcbb;
-}
-.support.class {
- color: #8fbcbb;
-}
-.text.html.basic, .text.xml {
- color: #eceff4;
-}
-.variable.other, .variable.other.readwrite {
- color: #d8dee9;
-}
-.punctuation.definition.variable {
- color: #81a1c1;
-}
-.variable.other.constant {
- color: #81a1c1;
-}
-.variable.language {
- color: #81a1c1;
-}
-.variable.parameter {
- color: #d8dee9;
-}
-.variable.other.member {
- color: #d8dee9;
-}
-.variable.function {
- color: #88c0d0;
-}
-.constant.numeric.line-number.find-in-files {
- color: #d8dee9;
-}
-.constant.numeric.line-number.match.find-in-files {
- color: #88c0d0;
-}
-.entity.name.filename.find-in-files {
- color: #8fbcbb;
-}
-.text.find-in-files {
- color: #d8dee9;
-}
-.source.c .keyword.control.import.include.c, .source.c .meta.preprocessor.c .keyword.control.import.c, .source.c\2b \2b  .keyword.control.import.include.c\2b \2b , .source.c\2b \2b  .meta.preprocessor.c\2b \2b  .keyword.control.import.c\2b \2b  {
- color: #5e81ac;
-}
-.source.c .keyword.operator.word.c, .source.c\2b \2b  .keyword.operator.word.c\2b \2b  {
- color: #88c0d0;
-font-style: italic;
-}
-.source.css .support.type.property-name.css, .source.sass .support.type.property-name.sass, .source.css .support.type.vendor-prefix.css {
- color: #d8dee9;
-}
-.source.css .constant.other.color.rgb-value.css, .source.sass .constant.other.rgb-value.sass {
- color: #b48ead;
-}
-.source.css .support.constant.color.w3c-special-color-keyword.css, .source.css .support.constant.property-value.css, .source.sass .support.constant.property-value.sass {
- color: #81a1c1;
-}
-.source.css .entity.other.pseudo-class.css {
- color: #8fbcbb;
-}
-.source.css .keyword.control.at-rule.media.css, .source.css .punctuation.definition.keyword.css, .source.sass .keyword.control.at-rule.sass {
- color: #d08770;
-}
-.source.css .support.constant.color.w3c-standard-color-name.css {
- color: #81a1c1;
-font-style: italic;
-}
-.source.css .entity.other.attribute-name.id.css, .source.sass .entity.other.attribute-name.id.sass {
-font-weight: bold;
-}
-.source.diff .meta.diff.range.context {
- color: #8fbcbb;
-}
-.source.diff .meta.diff.header.from-file {
- color: #8fbcbb;
-}
-.source.diff .punctuation.definition.from-file {
- color: #8fbcbb;
-}
-.source.diff .punctuation.definition.separator {
- color: #81a1c1;
-}
-.source.go .support.function.builtin.go {
-font-style: italic;
-}
-.text.html.basic .constant.character.entity.html {
- color: #ebcb8b;
-}
-.variable.annotation.java, .punctuation.definition.annotation.java {
- color: #d08770;
-}
-.punctuation.accessor.dot.java {
- color: #eceff4;
-}
-.support.other.package.java {
- color: #8fbcbb;
-}
-.source.java .comment.block.documentation.javadoc .punctuation.definition.entity.html {
- color: #81a1c1;
-}
-.source.java .entity.name.constant {
- color: #d8dee9;
-}
-.source.java .keyword.other.documentation, .source.java .comment.block.documentation.javadoc .punctuation.definition.keyword.javadoc {
- color: #8fbcbb;
-}
-.source.java .variable.parameter.type.java {
- color: #8fbcbb;
-}
-.source.java .entity.other.inherited-class.java {
- color: #8fbcbb;
-font-weight: bold;
-}
-.source.java .keyword.declaration.implements.java {
- color: #81a1c1;
-}
-.source.json .meta.structure.dictionary.json .meta.structure.dictionary.key.json .string.quoted.double.json, .source.json.sublime .meta.structure.dictionary.json .meta.structure.dictionary.key.json .string.quoted.double.json {
- color: #8fbcbb;
-}
-.source.json .meta.structure.dictionary.json .punctuation.definition.string.begin.json, .source.json .meta.structure.dictionary.json .punctuation.definition.string.end.json, .source.json.sublime .meta.structure.dictionary.json .punctuation.definition.string.begin.json, .source.json.sublime .meta.structure.dictionary.json .punctuation.definition.string.end.json {
- color: #eceff4;
-}
-.text.html.markdown .punctuation.definition.raw.code-fence.begin.markdown, .text.html.markdown .punctuation.definition.raw.code-fence.end.markdown, .text.html.markdown .markup.raw.code-fence.markdown .constant.other.language-name.markdown {
- color: #8fbcbb;
-}
-.text.html.markdown .punctuation.definition.list_item.markdown, .text.html.markdown .markup.list.numbered.bullet.markdown {
- color: #81a1c1;
-}
-.text.html.markdown .markup.quote.markdown .punctuation.definition.blockquote.markdown {
- color: #8fbcbb;
-}
-.text.html.markdown .meta.link.inline.description.markdown, .text.html.markdown .meta.image.inline.description.markdown, .text.html.markdown .meta.link.reference.description.markdown, .text.html.markdown .constant.other.reference.link.markdown, .text.html.markdown .entity.name.reference.link.markdown {
- color: #88c0d0;
-}
-.text.html.markdown .punctuation.definition.link.begin.markdown, .text.html.markdown .punctuation.definition.link.end.markdown, .text.html.markdown .punctuation.definition.image.begin.markdown, .text.html.markdown .punctuation.definition.image.end.markdown, .text.html.markdown .punctuation.definition.constant.begin.markdown, .text.html.markdown .punctuation.definition.constant.end.markdown {
- color: #81a1c1;
-}
-.text.html.markdown .punctuation.separator.table-cell.markdown, .text.html.markdown .punctuation.section.table-header.markdown {
- color: #81a1c1;
-}
-.text.html.markdown .meta.table.header.markdown {
- color: #88c0d0;
-}
-.text.html.markdown .punctuation.definition.thematic-break.markdown {
- color: #81a1c1;
-font-weight: bold;
-}
-.embedding.php .text.html.basic .punctuation.section.embedded.begin.php, .embedding.php .text.html.basic .punctuation.section.embedded.end.php {
- color: #5e81ac;
-}
-.embedding.php .text.html.basic .comment.block.documentation.phpdoc.php .keyword.other.phpdoc.php {
- color: #8fbcbb;
-}
-.embedding.php .text.html.basic .support.other.namespace.php {
- color: #8fbcbb;
-}
-.source.python .meta.annotation.python .meta.qualified-name.python .support.function.builtin.python, .source.python .punctuation.definition.annotation.python {
- color: #d08770;
-}
-.support.function.builtin.python {
-font-style: italic;
-}
-.source.python .support.type.exception.python {
- color: #8fbcbb;
-}
-.source.python .support.type.python {
- color: #81a1c1;
-}
-.source.sass .variable.parameter.sass {
- color: #d8dee9;
-font-weight: bold;
-}
-.source.ruby .support.function.builtin.ruby {
-font-style: italic;
-}
-.source.shell .support.function.builtin.shell {
-font-style: italic;
-}
-.text.xml .entity.name.tag.namespace {
- color: #8fbcbb;
-}
-.text.xml .meta.tag.sgml.doctype.xml, .text.xml .meta.tag.preprocessor .entity.name.tag, .text.xml .meta.tag.preprocessor.xml .punctuation.definition.tag.begin.xml, .text.xml .meta.tag.preprocessor.xml .punctuation.definition.tag.end.xml, .text.xml .meta.tag.sgml.doctype.xml .punctuation.definition.tag.begin.xml, .text.xml .meta.tag.sgml.doctype.xml .punctuation.definition.tag.end.xml {
- color: #5e81ac;
-}
-.text.xml .string.unquoted.cdata.xml .punctuation.definition.string.begin.xml, .text.xml .string.unquoted.cdata.xml .punctuation.definition.string.end.xml {
- color: #d08770;
-font-style: italic;
-}
-.source.yaml .entity.name.tag {
- color: #8fbcbb;
-}
-.sublimelinter.mark.warning {
- color: #ebcb8b;
-}
-.sublimelinter.mark.error {
- color: #bf616a;
-}
-.markup.ignored.git_gutter {
- color: #616e88;
-}
-.markup.untracked.git_gutter {
- color: #88c0d0;
-}
-.markup.inserted.git_gutter {
- color: #a3be8c;
-}
-.markup.changed.git_gutter {
- color: #ebcb8b;
-}
-.markup.deleted.git_gutter {
- color: #bf616a;
-}
-.source.js .tag.decorator.js .entity.name.tag.js, .source.js .tag.decorator.js .punctuation.definition.tag.js {
- color: #d08770;
-}
-.source.js .string.quoted.js, .source.js .string.quoted.jsx, .source.js .meta.class.js .meta.class.property.js .string.interpolated.js, .source.js .string.interpolated.js, .source.js .string.template.js {
- color: #a3be8c;
-}
-.source.js .variable.other.constant.js {
- color: #d8dee9;
-font-weight: bold;
-}
-.source.js .constant.other.object.key.js .string.unquoted.label.js, .source.js .variable.other.readwrite.js {
- color: #d8dee9;
-}
-.source.js .meta.class.js .meta.class.property.js .variable.other.property.js {
- color: #88c0d0;
-}
-.source.js .variable.other.property.static.js {
-font-style: italic;
-}
-.source.js .variable.other.class.js {
- color: #8fbcbb;
-}
-.source.js .string.interpolated.js .keyword.other.substitution.begin.js, .source.js .string.interpolated.js .keyword.other.substitution.end.js, .source.js .punctuation.definition.template-expression.begin.js, .source.js .punctuation.definition.template-expression.end.js {
- color: #5e81ac;
-}
-.source.js .keyword.operator.spread.js {
- color: #81a1c1;
-}
-.source.js .meta.export.js .variable.other.readwrite.js {
- color: #8fbcbb;
-}
-.source.ts .meta.class.ts .entity.other.inherited-class.ts {
- color: #8fbcbb;
-font-weight: bold;
-}
-.source.ts .entity.name.type.class.ts, .source.ts .entity.name.type.enum.ts {
- color: #8fbcbb;
-}
-.source.ts .entity.name.type.ts {
- color: #8fbcbb;
-}
-.source.ts .support.type.primitive.ts {
- color: #81a1c1;
-}
-.source.ts .meta.class.ts .meta.method.declaration.ts .meta.parameters.ts .meta.decorator.ts .variable.other.readwrite.ts, .source.ts .meta.class.ts .meta.method.declaration.ts .meta.parameters.ts .meta.decorator.ts .punctuation.decorator.ts {
- color: #d08770;
-}
-.source.ts .punctuation.definition.template-expression.begin.ts, .source.ts .punctuation.definition.template-expression.end.ts {
- color: #5e81ac;
-}
-.source.ts .string.template.ts {
- color: #a3be8c;
-}
-.source.ts .support.function.math.ts {
-font-style: italic;
-}
-.source.ts .variable.other.constant.property.ts, .source.ts .variable.other.enummember.ts, .source.ts .variable.other.constant.ts {
- color: #d8dee9;
-font-weight: bold;
-}
-.source.ts .comment.block.documentation.ts .storage.type.class.jsdoc {
- color: #8fbcbb;
+[data-calepin-theme-toggle] svg path[fill="currentColor"] {
+  fill: currentColor;
 }
 
-pre:has(> code.code), pre:has(> code.output), pre:has(> code.warning), pre:has(> code.error), pre:has(> code.message) { background-color: #2e3440; color: #d8dee9; }
+.calepin-language-picker {
+  position: relative;
+  display: inline-block;
 }
-</style>
-<p>The <code>nest</code>/<code>unnest</code> programming pattern can be a useful way to organize your data analyses in <code>R</code>. The idea is to store a series of objects (e.g., datasets, models, summaries) in a “list-column.” A list-column is simply a column in your data frame where each entry is a list. Each of the lists in your list-column can itself contain any object you want, including other datasets or statistical model objects. The benefit of a list columns is that analysts can operate on them using standard tools such as <code>lapply</code> or <code>purrr::map</code>.</p>
-<p>One common use-case is to split a dataset into subgroups, and to “nest” those subgroups of the data into a list-column. Then, we can estimate models and summarize the data easily by operating on that list column.</p>
-<p>I could not find an easy introductory tutorial for nesting list-columns in <code>data.table</code>, so I decided to write this notebook. In it, I compare how list-columns can be created in both <code>data.table</code> and <code>tidyverse</code>.</p>
-<p>To begin, we load libraries and download the Guerry data from <a href="vincentarelbundock.github.io/Rdatasets/">Rdatasets</a>:</p>
+
+.calepin-language-picker-button,
+.calepin-language-picker-menu button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.calepin-language-picker-button {
+  min-height: 2.2rem;
+  margin: 0;
+  padding: 0.25rem 0.55rem;
+}
+
+.calepin-language-picker-icon {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+}
+
+.calepin-language-picker-menu {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  right: 0;
+  z-index: 40;
+  display: none;
+  min-width: 100%;
+  padding: 0.25rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: 6px;
+  background: var(--pico-background-color);
+  box-shadow: var(--pico-card-box-shadow);
+}
+
+.calepin-language-picker.is-open .calepin-language-picker-menu {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.calepin-language-picker-menu button {
+  width: 100%;
+  min-height: 2rem;
+  margin: 0;
+  padding: 0.25rem 0.45rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.calepin-language-picker-menu button:hover,
+.calepin-language-picker-menu button:focus-visible,
+.calepin-language-picker-menu button[aria-current="true"] {
+  background: var(--pico-muted-border-color);
+}
+
+    </style>
+<style>
+:root {
+  --academic-text-width: 48rem;
+  --academic-wide-width: 68rem;
+  --academic-radius: var(--calepin-radius-sm);
+  --academic-topbar-height: var(--calepin-topbar-height);
+}
+
+.academic-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  min-height: var(--academic-topbar-height);
+  border-bottom: 1px solid var(--pico-muted-border-color);
+  background: color-mix(in srgb, var(--pico-background-color) 94%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.academic-nav {
+  width: min(100% - 2rem, var(--academic-wide-width));
+  min-height: var(--academic-topbar-height);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.academic-brand {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.academic-logo {
+  display: block;
+  max-height: 1.7rem;
+  width: auto;
+}
+
+.academic-menu {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.9rem;
+  margin-left: auto;
+}
+
+.academic-language-picker {
+  width: auto;
+  min-width: 7rem;
+  margin: 0;
+  padding: 0.3rem 1.8rem 0.3rem 0.6rem;
+  font-size: 0.85rem;
+}
+
+.academic-menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.2rem;
+  padding: 0.15rem 0;
+  border-bottom: 2px solid transparent;
+  color: inherit;
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+.academic-menu a:hover,
+.academic-menu a:focus-visible,
+.academic-menu a.active,
+.academic-menu a[aria-current] {
+  border-bottom-color: var(--pico-primary);
+  color: var(--pico-primary);
+}
+
+.academic-theme-toggle,
+.academic-nav-toggle {
+  min-width: 0;
+  margin: 0;
+  border-radius: var(--academic-radius);
+  font-size: 0.82rem;
+}
+
+.academic-nav-toggle {
+  display: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  place-items: center;
+  gap: 0.22rem;
+}
+
+.academic-nav-toggle span {
+  display: block;
+  width: 1.05rem;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.academic-main {
+  width: min(100% - 2rem, var(--academic-text-width));
+  margin: 0 auto;
+  padding: 2.6rem 0 4rem;
+}
+
+.academic-main > :first-child {
+  margin-top: 0;
+}
+
+.academic-main h1 {
+  margin-bottom: 1.1rem;
+}
+
+.academic-main h2 {
+  margin-top: 2.3rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--pico-muted-border-color);
+  font-size: 1.45rem;
+}
+
+.academic-main > h2:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.academic-main h3 {
+  font-size: 1.13rem;
+}
+
+.academic-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 10rem;
+  gap: 1.5rem;
+  align-items: start;
+  margin-bottom: 2.2rem;
+}
+
+.academic-profile h1 {
+  margin: 0;
+}
+
+.academic-profile-title {
+  margin: 0.35rem 0 0.2rem;
+  color: var(--pico-muted-color);
+  font-size: 1.05rem;
+}
+
+.academic-profile-affiliation {
+  margin: 0;
+  color: var(--pico-muted-color);
+}
+
+.academic-profile-photo {
+  width: 10rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--pico-muted-border-color);
+}
+
+.academic-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1rem 0 0;
+}
+
+.academic-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.18rem 0.55rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--academic-radius);
+  color: inherit;
+  font-size: 0.86rem;
+  text-decoration: none;
+}
+
+.academic-button:hover,
+.academic-button:focus-visible {
+  border-color: var(--pico-primary);
+  color: var(--pico-primary);
+}
+
+.academic-widget {
+  margin: 2rem 0;
+}
+
+.academic-widget-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+}
+
+.academic-widget-header h2 {
+  margin: 0;
+  padding: 0 0 0.4rem;
+  border: 0;
+}
+
+.academic-widget-header a {
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+
+.academic-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.academic-entry {
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+}
+
+.academic-entry:last-child {
+  border-bottom: 0;
+}
+
+.academic-entry-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.academic-entry-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.academic-entry-title a:hover,
+.academic-entry-title a:focus-visible {
+  color: var(--pico-primary);
+}
+
+.academic-entry-meta,
+.academic-entry-summary {
+  margin: 0.2rem 0 0;
+  color: var(--pico-muted-color);
+  font-size: 0.92rem;
+}
+
+.academic-entry-actions {
+  margin-top: 0.45rem;
+}
+
+.academic-two-column {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.academic-panel {
+  padding: 0.9rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--academic-radius);
+}
+
+.academic-panel h3 {
+  margin: 0 0 0.45rem;
+}
+
+.academic-panel ul {
+  margin-bottom: 0;
+}
+
+@media (max-width: 48rem) {
+  .academic-nav {
+    position: relative;
+  }
+
+  .academic-nav-toggle {
+    display: inline-grid;
+  }
+
+  .academic-menu {
+    position: absolute;
+    inset: calc(var(--academic-topbar-height) - 0.35rem) 0 auto auto;
+    display: none;
+    width: min(18rem, calc(100vw - 2rem));
+    padding: 0.7rem;
+    border: 1px solid var(--pico-muted-border-color);
+    border-radius: var(--academic-radius);
+    background: var(--pico-background-color);
+    box-shadow: var(--pico-card-box-shadow);
+  }
+
+  .academic-menu.is-open {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .academic-menu a {
+    display: flex;
+    min-height: 2.4rem;
+    padding: 0.25rem 0.2rem;
+    border-bottom: 0;
+  }
+
+  .academic-profile,
+  .academic-two-column {
+    grid-template-columns: 1fr;
+  }
+
+  .academic-profile-photo {
+    grid-row: 1;
+    width: 7rem;
+  }
+}
+
+    </style>
 
 
+<script id="calepin-website-source-data" type="application/json">"#import \"@preview/calepin:0.0.1\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Nesting with data.table and tidyverse], author: \"Vincent Arel-Bundock\")\n#metadata((title: \"Nesting with data.table and tidyverse\", author: \"Vincent Arel-Bundock\", date: \"2020-08-17\", kind: \"post\", hidden: true)) <website-metadata>\n\n= Nesting with data.table and tidyverse\nThe `nest`/`unnest` programming pattern can be a useful way to organize\nyour data analyses in `R`. The idea is to store a series of objects\n(e.g., datasets, models, summaries) in a \"list-column.\" A list-column is\nsimply a column in your data frame where each entry is a list. Each of\nthe lists in your list-column can itself contain any object you want,\nincluding other datasets or statistical model objects. The benefit of a\nlist columns is that analysts can operate on them using standard tools\nsuch as `lapply` or `purrr::map`.\n\nOne common use-case is to split a dataset into subgroups, and to \"nest\"\nthose subgroups of the data into a list-column. Then, we can estimate\nmodels and summarize the data easily by operating on that list column.\n\nI could not find an easy introductory tutorial for nesting list-columns\nin `data.table`, so I decided to write this notebook. In it, I compare\nhow list-columns can be created in both `data.table` and `tidyverse`.\n\nTo begin, we load libraries and download the Guerry data from\n#link(\"vincentarelbundock.github.io/Rdatasets/\")[Rdatasets]:\n\n```r\n#| message: false\nlibrary(data.table)\nlibrary(tidyverse)\nlibrary(broom)\nlibrary(modelsummary)\nlibrary(microbenchmark)\n\nurl <- \"https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv\"\ndat <- fread(url)\ndat <- na.omit(dat)\n```\n\n== `data.table`\n<data.table>\nIn `data.table`, we can split our dataset using the `by` argument, and\nreturn any summary of the data we want inside a list object. For\ninstance, we calculate the standard deviation of the \"Clergy\" variable\nfor each region by typing:\n\n```r\ndat[, list(clergy_sd=sd(Clergy)), by=Region]\n```\n\nTo create a list-column, we use the same syntax, but instead of\nreturning a single numeric value (`sd(Clergy)`), we return a list with\nthe\n#link(\"https://cran.r-project.org/web/packages/data.table/vignettes/datatable-sd-usage.html\")[\"Subset of Data\"]\nspecial object (`.SD`) inside:\n\n```r\ndat = dat[, list(data=list(.SD)), by=Region]\n```\n\nThe result is a data table with a new list-column called `data`. Each\nelement of the `data` column is now a list, with a data table inside,\nand each of those data tables has 17 rows and 23 columns:\n\n```r\ndat\n```\n\nThis is a convenient data structure, because it allows us to operate on\nthe data subsets with standard commands like `lapply` or `purrr::map`.\nFor instance, this estimates a separate linear regression model in each\nsubset of the data:\n\n```r\ndat[, model := lapply(data, function(x) lm(Donations ~ Clergy, x))]\ndat\n```\n\nAbove, we see that the dataset now includes a new list-column called\n\"model\". Each element of that column is a list, with a `lm` object\ninside. We can do cool things with this list-column. For example, we can\npass it directly to `modelsummary`:\n\n```r\nmodelsummary(dat$model)\n```\n\nWe could also use the `broom::tidy` function to extract model estimates\nin a tidy format:\n\n```r\ndat[, result := lapply(model, tidy)]\ndat\n```\n\nIn this new \"result\" list-column, each entry is a list with a data\nframe-like object inside (a `tibble`). This data frame includes\ninformation about coefficient estimates, standard errors, etc. To\nextract that information from the list-column we move to the final step\nof today's demonstration: unnesting.\n\nSince each element of the `result` column is a list with a single data\nframe inside, we simply extract that single element with brackets\n`[[1]]`:\n\n```r\ndat[, result[[1]], by=Region]\n```\n\nPutting everything together, we have:\n\n```r\n#| eval: false\n# Nest\ndat = dat[, list(data=list(.SD)), by=Region]\n\n# Operations\ndat[, model := lapply(data, function(x) lm(Donations ~ Clergy, x))]\ndat[, result := lapply(model, tidy)]\n\n# Unnest\ndat[, result[[1]], by=Region]\n```\n\n== `tidyverse`\n<tidyverse>\nThe same result can be achieved in a `tidyverse` style:\n\n```r\n#| message: false\n#| warning: false\ndat <- \"https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv\" %>%\n       read_csv %>%\n       drop_na %>%\n       nest_by(Region) %>%\n       mutate(model = list(lm(Donations ~ Clergy, data)),\n              result = list(tidy(model))) %>%\n       unnest(result)\ndat\n```\n\n== Benchmarking\n<benchmarking>\nAdmittedly, benchmarks are pretty useless in this context, because\nunnesting is unlikely to be your major bottleneck unless you are dealing\nwith a ton of subgroups. Still, it is interesting to note that unnesting\n`data.table` is about 8x faster than `tidyverse` in my naive tests:\n\n```r\nfit = function(k) lm(y ~ x, k)\ndat_dt = data.table(group=sample(1:5000, 1e4, replace=TRUE),\n                    y=rnorm(1e4), \n                    x=rnorm(1e4))\ndat_dt = dat_dt[, .(data=.(.SD)), by=group][\n                , model := lapply(data, fit)][\n                , result := lapply(model, tidy)]\ndat_tb = tibble(dat_dt)\n\nunnest_dt = function() {\n  dat_dt[, result[[1L]], by=group][dat_dt, on='group']\n}\nunnest_tb = function() {\n  dat_dt %>% unnest(result)\n}\n\nmicrobenchmark(unnest_dt(), unnest_tb(), times=5)\n```\n\nNote that in the code above, I merged the original dataset back into\ndata.table for a fairer comparison (`tidyr::unnest` returns all the\noriginal data).\n"</script>
+</head><body>
+    <header class="academic-topbar">
+        <nav class="academic-nav" aria-label="Site">
+            <a class="academic-brand contrast" href="../../index.html">
+                
+                <span>Vincent Arel-Bundock</span>
+                
+            </a>
+            <button class="academic-nav-toggle outline secondary" type="button" aria-controls="academic-menu" aria-expanded="false" aria-label="Toggle navigation">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </button>
+            <div id="academic-menu" class="academic-menu">
+                
+                <a href="../../research.html">Research</a>
+                
+                <a href="/files/arel-bundock_cv.pdf">CV</a>
+                
+                <a href="../../books.html">Books</a>
+                
+                <a href="../../code.html">Code</a>
+                
+                <a href="../../data.html">Data</a>
+                
+                <a href="../../blog.html">Blog</a>
+                
+                
+                
+                
+                <select class="academic-language-picker" aria-label="Language" data-calepin-language-picker>
+                    
+                    <option value="index.html" data-calepin-language-code="en" selected>English</option>
+                    
+                    <option value="../../fr/index.html" data-calepin-language-code="fr">Français</option>
+                    
+                </select>
+                
+                
+                <button id="academic-theme-toggle" class="academic-theme-toggle outline secondary" type="button" aria-label="Theme: Auto" title="Theme: Auto" data-calepin-theme-toggle data-calepin-theme-storage-key="calepin-academic-theme">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18" fill="currentColor" opacity="0.32" stroke="none"></path></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+    <main class="academic-main">
+        <h2 id="nesting-with-data-table-and-tidyverse">Nesting with data.table and tidyverse</h2><p>The <code>nest</code>/<code>unnest</code> programming pattern can be a useful way to organize your data analyses in <code>R</code>. The idea is to store a series of objects (e.g., datasets, models, summaries) in a “list-column.” A list-column is simply a column in your data frame where each entry is a list. Each of the lists in your list-column can itself contain any object you want, including other datasets or statistical model objects. The benefit of a list columns is that analysts can operate on them using standard tools such as <code>lapply</code> or <code>purrr::map</code>.</p><p>One common use-case is to split a dataset into subgroups, and to “nest” those subgroups of the data into a list-column. Then, we can estimate models and summarize the data easily by operating on that list column.</p><p>I could not find an easy introductory tutorial for nesting list-columns in <code>data.table</code>, so I decided to write this notebook. In it, I compare how list-columns can be created in both <code>data.table</code> and <code>tidyverse</code>.</p><p>To begin, we load libraries and download the Guerry data from <a href="vincentarelbundock.github.io/Rdatasets/">Rdatasets</a>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">library</span>(data.table)
+<span class="calepin-syntax-function">library</span>(tidyverse)
+<span class="calepin-syntax-function">library</span>(broom)
+<span class="calepin-syntax-function">library</span>(modelsummary)
+<span class="calepin-syntax-function">library</span>(microbenchmark)
 
-<pre><code class="language-r code"><span class="source r"><span class="meta function-call r"><span class="support function r">library</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">data.table</span><span class="punctuation section parens end r">)</span></span>
-<span class="meta function-call r"><span class="support function r">library</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">tidyverse</span><span class="punctuation section parens end r">)</span></span>
-<span class="meta function-call r"><span class="support function r">library</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">broom</span><span class="punctuation section parens end r">)</span></span>
-<span class="meta function-call r"><span class="support function r">library</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">modelsummary</span><span class="punctuation section parens end r">)</span></span>
-<span class="meta function-call r"><span class="support function r">library</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">microbenchmark</span><span class="punctuation section parens end r">)</span></span>
-
-url <span class="keyword operator assignment r">&lt;-</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv<span class="punctuation definition string end r">&quot;</span></span>
-dat <span class="keyword operator assignment r">&lt;-</span> <span class="meta function-call r"><span class="variable function r">fread</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">url</span><span class="punctuation section parens end r">)</span></span>
-dat <span class="keyword operator assignment r">&lt;-</span> <span class="meta function-call r"><span class="support function r">na.omit</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">dat</span><span class="punctuation section parens end r">)</span></span></span></code></pre>
-
-<pre><code class="warning">package ‘data.table’ was built under R version 4.5.2
+url &lt;- <span class="calepin-syntax-operator">"</span>https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv<span class="calepin-syntax-operator">"</span>
+dat &lt;- <span class="calepin-syntax-function">fread</span>(url)
+dat &lt;- <span class="calepin-syntax-function">na.omit</span>(dat)</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>package ‘data.table’ was built under R version 4.5.2
 package ‘ggplot2’ was built under R version 4.5.2
 package ‘tibble’ was built under R version 4.5.2
 package ‘tidyr’ was built under R version 4.5.2
@@ -1482,391 +823,491 @@ package ‘readr’ was built under R version 4.5.2
 package ‘purrr’ was built under R version 4.5.2
 package ‘dplyr’ was built under R version 4.5.2
 package ‘lubridate’ was built under R version 4.5.2
-package ‘broom’ was built under R version 4.5.2
-package ‘modelsummary’ was built under R version 4.5.2</code></pre>
-
-<h2 id=""><code>data.table</code></h2>
-<p>In <code>data.table</code>, we can split our dataset using the <code>by</code> argument, and return any summary of the data we want inside a list object. For instance, we calculate the standard deviation of the “Clergy” variable for each region by typing:</p>
-
-
-
-<pre><code class="language-r code"><span class="source r">dat<span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">, <span class="meta function-call r"><span class="storage type r">list</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">clergy_sd</span><span class="keyword operator assignment r">=</span><span class="meta function-call r"><span class="support function r">sd</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">Clergy</span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span>, by<span class="keyword operator assignment r">=</span>Region</span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span></span></code></pre>
-
-<pre><code class="output">>    Region clergy_sd
->    <char>     <num>
-> 1:      E  19.04754
-> 2:      N  24.09845
-> 3:      C  25.03527
-> 4:      S  25.76706
-> 5:      W  20.29181
-> 6:               NA</code></pre>
-
-<p>To create a list-column, we use the same syntax, but instead of returning a single numeric value (<code>sd(Clergy)</code>), we return a list with the <a href="https://cran.r-project.org/web/packages/data.table/vignettes/datatable-sd-usage.html">“Subset of Data”</a> special object (<code>.SD</code>) inside:</p>
-
-
-
-<pre><code class="language-r code"><span class="source r">dat <span class="keyword operator assignment r">=</span> dat<span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">, <span class="meta function-call r"><span class="storage type r">list</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">data</span><span class="keyword operator assignment r">=</span><span class="meta function-call r"><span class="storage type r">list</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">.SD</span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span>, by<span class="keyword operator assignment r">=</span>Region</span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span></span></code></pre>
-
-<p>The result is a data table with a new list-column called <code>data</code>.  Each element of the <code>data</code> column is now a list, with a data table inside, and each of those data tables has 17 rows and 23 columns:</p>
-
-
-
-<pre><code class="language-r code"><span class="source r">dat</span></code></pre>
-
-<pre><code class="output">>    Region                data
->    <char>              <list>
-> 1:      E <data.table[17x23]>
-> 2:      N <data.table[17x23]>
-> 3:      C <data.table[17x23]>
-> 4:      S <data.table[17x23]>
-> 5:      W <data.table[17x23]>
-> 6:         <data.table[1x23]></code></pre>
-
-<p>This is a convenient data structure, because it allows us to operate on the data subsets with standard commands like <code>lapply</code> or <code>purrr::map</code>. For instance, this estimates a separate linear regression model in each subset of the data:</p>
-
-
-
-<pre><code class="language-r code"><span class="source r">dat<span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">, model <span class="keyword operator other r">:=</span> <span class="meta function-call r"><span class="support function r">lapply</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">data<span class="punctuation separator parameters r">,</span> <span class="meta function r"><span class="keyword control r">function</span><span class="punctuation section parens begin r">(</span></span><span class="meta function r"><span class="meta function parameters r"><span class="variable parameter r">x</span></span><span class="punctuation section parens end r">)</span></span> <span class="meta function-call r"><span class="support function r">lm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">Donations <span class="keyword other r">~</span> Clergy<span class="punctuation separator parameters r">,</span> x</span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span></span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span></span></code></pre>
-
-<pre><code class="output">>    Region                data    model
->    <char>              <list>   <list>
-> 1:      E <data.table[17x23]> <lm[12]>
-> 2:      N <data.table[17x23]> <lm[12]>
-> 3:      C <data.table[17x23]> <lm[12]>
-> 4:      S <data.table[17x23]> <lm[12]>
-> 5:      W <data.table[17x23]> <lm[12]>
-> 6:         <data.table[1x23]> <lm[12]></code></pre>
-
-
-<pre><code class="language-r code"><span class="source r">dat</span></code></pre>
-
-<pre><code class="output">>    Region                data    model
->    <char>              <list>   <list>
-> 1:      E <data.table[17x23]> <lm[12]>
-> 2:      N <data.table[17x23]> <lm[12]>
-> 3:      C <data.table[17x23]> <lm[12]>
-> 4:      S <data.table[17x23]> <lm[12]>
-> 5:      W <data.table[17x23]> <lm[12]>
-> 6:         <data.table[1x23]> <lm[12]></code></pre>
-
-<p>Above, we see that the dataset now includes a new list-column called “model”. Each element of that column is a list, with a <code>lm</code> object inside.  We can do cool things with this list-column. For example, we can pass it directly to <code>modelsummary</code>:</p>
-
-
-
-<pre><code class="language-r code"><span class="source r"><span class="meta function-call r"><span class="variable function r">modelsummary</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">dat<span class="keyword other r">$</span>model</span><span class="punctuation section parens end r">)</span></span></span></code></pre>
-
-<!-- preamble start -->
-
-    <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
-
-    <script>
-      // Create table-specific functions using external factory
-      const tableFns_i351a1mv3uc6bvhdmk57 = TinyTable.createTableFunctions("tinytable_i351a1mv3uc6bvhdmk57");
-      // tinytable span after
-      window.addEventListener('load', function () {
-          var cellsToStyle = [
-            // tinytable style arrays after
-          { positions: [ { i: '11', j: 2 }, { i: '11', j: 3 }, { i: '11', j: 4 }, { i: '11', j: 5 }, { i: '11', j: 6 }, { i: '11', j: 7 } ], css_id: 'tinytable_css_73b3jp9c7ship4bpv5es',}, 
-          { positions: [ { i: '4', j: 2 }, { i: '4', j: 3 }, { i: '4', j: 4 }, { i: '4', j: 5 }, { i: '4', j: 6 }, { i: '4', j: 7 } ], css_id: 'tinytable_css_qegvchtz5a8snez5l0gj',}, 
-          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 }, { i: '9', j: 2 }, { i: '10', j: 2 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '7', j: 3 }, { i: '8', j: 3 }, { i: '9', j: 3 }, { i: '10', j: 3 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 }, { i: '7', j: 4 }, { i: '8', j: 4 }, { i: '9', j: 4 }, { i: '10', j: 4 }, { i: '1', j: 5 }, { i: '2', j: 5 }, { i: '3', j: 5 }, { i: '5', j: 5 }, { i: '6', j: 5 }, { i: '7', j: 5 }, { i: '8', j: 5 }, { i: '9', j: 5 }, { i: '10', j: 5 }, { i: '1', j: 6 }, { i: '2', j: 6 }, { i: '3', j: 6 }, { i: '5', j: 6 }, { i: '6', j: 6 }, { i: '7', j: 6 }, { i: '8', j: 6 }, { i: '9', j: 6 }, { i: '10', j: 6 }, { i: '1', j: 7 }, { i: '2', j: 7 }, { i: '3', j: 7 }, { i: '5', j: 7 }, { i: '6', j: 7 }, { i: '7', j: 7 }, { i: '8', j: 7 }, { i: '9', j: 7 }, { i: '10', j: 7 } ], css_id: 'tinytable_css_obkhhqgu2n80l2c47l9m',}, 
-          { positions: [ { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 }, { i: '0', j: 6 }, { i: '0', j: 7 } ], css_id: 'tinytable_css_sabiikpcr7hcr2inc6ix',}, 
-          { positions: [ { i: '11', j: 1 } ], css_id: 'tinytable_css_4jjifawn8c7jvw2pa3fo',}, 
-          { positions: [ { i: '4', j: 1 } ], css_id: 'tinytable_css_wctoo4tayo1vm3cc2amt',}, 
-          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 }, { i: '9', j: 1 }, { i: '10', j: 1 } ], css_id: 'tinytable_css_2shel3sj0yk6vf7ty86t',}, 
-          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_cla27gz3wp33o92puyr9',}, 
-          ];
-
-          // Loop over the arrays to style the cells
-          cellsToStyle.forEach(function (group) {
-              group.positions.forEach(function (cell) {
-                  tableFns_i351a1mv3uc6bvhdmk57.styleCell(cell.i, cell.j, group.css_id);
-              });
-          });
-      });
-    </script>
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
-    <style>
-    /* tinytable css entries after */
-    #tinytable_i351a1mv3uc6bvhdmk57 td.tinytable_css_73b3jp9c7ship4bpv5es, #tinytable_i351a1mv3uc6bvhdmk57 th.tinytable_css_73b3jp9c7ship4bpv5es {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-    #tinytable_i351a1mv3uc6bvhdmk57 td.tinytable_css_qegvchtz5a8snez5l0gj, #tinytable_i351a1mv3uc6bvhdmk57 th.tinytable_css_qegvchtz5a8snez5l0gj {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-    #tinytable_i351a1mv3uc6bvhdmk57 td.tinytable_css_obkhhqgu2n80l2c47l9m, #tinytable_i351a1mv3uc6bvhdmk57 th.tinytable_css_obkhhqgu2n80l2c47l9m { text-align: center }
-    #tinytable_i351a1mv3uc6bvhdmk57 td.tinytable_css_sabiikpcr7hcr2inc6ix, #tinytable_i351a1mv3uc6bvhdmk57 th.tinytable_css_sabiikpcr7hcr2inc6ix {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-    #tinytable_i351a1mv3uc6bvhdmk57 td.tinytable_css_4jjifawn8c7jvw2pa3fo, #tinytable_i351a1mv3uc6bvhdmk57 th.tinytable_css_4jjifawn8c7jvw2pa3fo {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_i351a1mv3uc6bvhdmk57 td.tinytable_css_wctoo4tayo1vm3cc2amt, #tinytable_i351a1mv3uc6bvhdmk57 th.tinytable_css_wctoo4tayo1vm3cc2amt {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_i351a1mv3uc6bvhdmk57 td.tinytable_css_2shel3sj0yk6vf7ty86t, #tinytable_i351a1mv3uc6bvhdmk57 th.tinytable_css_2shel3sj0yk6vf7ty86t { text-align: left }
-    #tinytable_i351a1mv3uc6bvhdmk57 td.tinytable_css_cla27gz3wp33o92puyr9, #tinytable_i351a1mv3uc6bvhdmk57 th.tinytable_css_cla27gz3wp33o92puyr9 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    </style>
-    <div class="container">
-      <table class="tinytable" id="tinytable_i351a1mv3uc6bvhdmk57" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing='true'>
-        
-        <thead>
-              <tr>
-                <th scope="col" data-row="0" data-col="1"> </th>
-                <th scope="col" data-row="0" data-col="2">(1)</th>
-                <th scope="col" data-row="0" data-col="3">(2)</th>
-                <th scope="col" data-row="0" data-col="4">(3)</th>
-                <th scope="col" data-row="0" data-col="5">(4)</th>
-                <th scope="col" data-row="0" data-col="6">(5)</th>
-                <th scope="col" data-row="0" data-col="7">(6)</th>
-              </tr>
-        </thead>
-        
-        <tbody>
-                <tr>
-                  <td data-row="1" data-col="1">(Intercept)</td>
-                  <td data-row="1" data-col="2">3459.206</td>
-                  <td data-row="1" data-col="3">12616.594</td>
-                  <td data-row="1" data-col="4">1906.380</td>
-                  <td data-row="1" data-col="5">4792.878</td>
-                  <td data-row="1" data-col="6">4646.248</td>
-                  <td data-row="1" data-col="7">37015.000</td>
-                </tr>
-                <tr>
-                  <td data-row="2" data-col="1"></td>
-                  <td data-row="2" data-col="2">(1698.357)</td>
-                  <td data-row="2" data-col="3">(2708.688)</td>
-                  <td data-row="2" data-col="4">(1719.969)</td>
-                  <td data-row="2" data-col="5">(869.711)</td>
-                  <td data-row="2" data-col="6">(4255.843)</td>
-                  <td data-row="2" data-col="7"></td>
-                </tr>
-                <tr>
-                  <td data-row="3" data-col="1">Clergy</td>
-                  <td data-row="3" data-col="2">43.731</td>
-                  <td data-row="3" data-col="3">-110.731</td>
-                  <td data-row="3" data-col="4">107.241</td>
-                  <td data-row="3" data-col="5">-38.621</td>
-                  <td data-row="3" data-col="6">91.106</td>
-                  <td data-row="3" data-col="7"></td>
-                </tr>
-                <tr>
-                  <td data-row="4" data-col="1"></td>
-                  <td data-row="4" data-col="2">(43.830)</td>
-                  <td data-row="4" data-col="3">(53.525)</td>
-                  <td data-row="4" data-col="4">(29.720)</td>
-                  <td data-row="4" data-col="5">(21.940)</td>
-                  <td data-row="4" data-col="6">(70.121)</td>
-                  <td data-row="4" data-col="7"></td>
-                </tr>
-                <tr>
-                  <td data-row="5" data-col="1">Num.Obs.</td>
-                  <td data-row="5" data-col="2">17</td>
-                  <td data-row="5" data-col="3">17</td>
-                  <td data-row="5" data-col="4">17</td>
-                  <td data-row="5" data-col="5">17</td>
-                  <td data-row="5" data-col="6">17</td>
-                  <td data-row="5" data-col="7">1</td>
-                </tr>
-                <tr>
-                  <td data-row="6" data-col="1">R2</td>
-                  <td data-row="6" data-col="2">0.062</td>
-                  <td data-row="6" data-col="3">0.222</td>
-                  <td data-row="6" data-col="4">0.465</td>
-                  <td data-row="6" data-col="5">0.171</td>
-                  <td data-row="6" data-col="6">0.101</td>
-                  <td data-row="6" data-col="7">0.000</td>
-                </tr>
-                <tr>
-                  <td data-row="7" data-col="1">R2 Adj.</td>
-                  <td data-row="7" data-col="2">-0.000</td>
-                  <td data-row="7" data-col="3">0.170</td>
-                  <td data-row="7" data-col="4">0.429</td>
-                  <td data-row="7" data-col="5">0.116</td>
-                  <td data-row="7" data-col="6">0.041</td>
-                  <td data-row="7" data-col="7">0.000</td>
-                </tr>
-                <tr>
-                  <td data-row="8" data-col="1">AIC</td>
-                  <td data-row="8" data-col="2">328.0</td>
-                  <td data-row="8" data-col="3">342.8</td>
-                  <td data-row="8" data-col="4">324.1</td>
-                  <td data-row="8" data-col="5">314.7</td>
-                  <td data-row="8" data-col="6">346.1</td>
-                  <td data-row="8" data-col="7"></td>
-                </tr>
-                <tr>
-                  <td data-row="9" data-col="1">BIC</td>
-                  <td data-row="9" data-col="2">330.5</td>
-                  <td data-row="9" data-col="3">345.3</td>
-                  <td data-row="9" data-col="4">326.6</td>
-                  <td data-row="9" data-col="5">317.2</td>
-                  <td data-row="9" data-col="6">348.6</td>
-                  <td data-row="9" data-col="7"></td>
-                </tr>
-                <tr>
-                  <td data-row="10" data-col="1">Log.Lik.</td>
-                  <td data-row="10" data-col="2">-160.988</td>
-                  <td data-row="10" data-col="3">-168.384</td>
-                  <td data-row="10" data-col="4">-159.031</td>
-                  <td data-row="10" data-col="5">-154.361</td>
-                  <td data-row="10" data-col="6">-170.052</td>
-                  <td data-row="10" data-col="7"></td>
-                </tr>
-                <tr>
-                  <td data-row="11" data-col="1">RMSE</td>
-                  <td data-row="11" data-col="2">3136.83</td>
-                  <td data-row="11" data-col="3">4846.46</td>
-                  <td data-row="11" data-col="4">2795.64</td>
-                  <td data-row="11" data-col="5">2124.14</td>
-                  <td data-row="11" data-col="6">5346.24</td>
-                  <td data-row="11" data-col="7">0.00</td>
-                </tr>
-        </tbody>
-      </table>
-    </div>
-<!-- hack to avoid NA insertion in last line -->
-
-<pre><code class="warning">Model has zero degrees of freedom!
-Model has zero degrees of freedom!</code></pre>
-
-<pre><code class="message">Model matrix is rank deficient. Parameters `Clergy` were not estimable.</code></pre>
-
-<p>We could also use the <code>broom::tidy</code> function to extract model estimates in a tidy format:</p>
-
-
-
-<pre><code class="language-r code"><span class="source r">dat<span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">, result <span class="keyword operator other r">:=</span> <span class="meta function-call r"><span class="support function r">lapply</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">model<span class="punctuation separator parameters r">,</span> tidy</span><span class="punctuation section parens end r">)</span></span></span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span></span></code></pre>
-
-<pre><code class="output">>    Region                data    model        result
->    <char>              <list>   <list>        <list>
-> 1:      E <data.table[17x23]> <lm[12]> <tbl_df[2x5]>
-> 2:      N <data.table[17x23]> <lm[12]> <tbl_df[2x5]>
-> 3:      C <data.table[17x23]> <lm[12]> <tbl_df[2x5]>
-> 4:      S <data.table[17x23]> <lm[12]> <tbl_df[2x5]>
-> 5:      W <data.table[17x23]> <lm[12]> <tbl_df[2x5]>
-> 6:         <data.table[1x23]> <lm[12]> <tbl_df[2x5]></code></pre>
-
-
-<pre><code class="language-r code"><span class="source r">dat</span></code></pre>
-
-<pre><code class="output">>    Region                data    model        result
->    <char>              <list>   <list>        <list>
-> 1:      E <data.table[17x23]> <lm[12]> <tbl_df[2x5]>
-> 2:      N <data.table[17x23]> <lm[12]> <tbl_df[2x5]>
-> 3:      C <data.table[17x23]> <lm[12]> <tbl_df[2x5]>
-> 4:      S <data.table[17x23]> <lm[12]> <tbl_df[2x5]>
-> 5:      W <data.table[17x23]> <lm[12]> <tbl_df[2x5]>
-> 6:         <data.table[1x23]> <lm[12]> <tbl_df[2x5]></code></pre>
-
-<p>In this new “result” list-column, each entry is a list with a data frame-like object inside (a <code>tibble</code>). This data frame includes information about coefficient estimates, standard errors, etc. To extract that information from the list-column we move to the final step of today’s demonstration: unnesting.</p>
-<p>Since each element of the <code>result</code> column is a list with a single data frame inside, we simply extract that single element with brackets <code>[[1]]</code>:</p>
-
-
-
-<pre><code class="language-r code"><span class="source r">dat<span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">, result<span class="meta item-access r"><span class="punctuation section brackets double begin r">[[</span></span><span class="meta item-access r"><span class="meta item-access arguments r"><span class="constant numeric float decimal r">1</span></span></span><span class="meta item-access r"><span class="punctuation section brackets double end r">]]</span></span>, by<span class="keyword operator assignment r">=</span>Region</span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span></span></code></pre>
-
-<pre><code class="output">>     Region        term    estimate  std.error  statistic      p.value
->     <char>      <char>       <num>      <num>      <num>        <num>
->  1:      E (Intercept)  3459.20615 1698.35697  2.0367957 5.972055e-02
->  2:      E      Clergy    43.73143   43.82991  0.9977531 3.342234e-01
->  3:      N (Intercept) 12616.59395 2708.68810  4.6578246 3.094474e-04
->  4:      N      Clergy  -110.73145   53.52470 -2.0687918 5.625602e-02
->  5:      C (Intercept)  1906.38003 1719.96865  1.1083807 2.851535e-01
->  6:      C      Clergy   107.24137   29.71992  3.6083997 2.580823e-03
->  7:      S (Intercept)  4792.87834  869.71107  5.5108857 5.982135e-05
->  8:      S      Clergy   -38.62128   21.94008 -1.7603077 9.872506e-02
->  9:      W (Intercept)  4646.24822 4255.84350  1.0917338 2.921758e-01
-> 10:      W      Clergy    91.10633   70.12076  1.2992775 2.134648e-01
-> 11:        (Intercept) 37015.00000        NaN        NaN          NaN
-> 12:             Clergy          NA         NA         NA           NA</code></pre>
-
-<p>Putting everything together, we have:</p>
-
-
-
-<pre><code class="language-r code"><span class="source r"><span class="comment line number-sign r"><span class="punctuation definition comment r">#</span> Nest
-</span>dat <span class="keyword operator assignment r">=</span> dat<span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">, <span class="meta function-call r"><span class="storage type r">list</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">data</span><span class="keyword operator assignment r">=</span><span class="meta function-call r"><span class="storage type r">list</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">.SD</span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span>, by<span class="keyword operator assignment r">=</span>Region</span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span>
-
-<span class="comment line number-sign r"><span class="punctuation definition comment r">#</span> Operations
-</span>dat<span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">, model <span class="keyword operator other r">:=</span> <span class="meta function-call r"><span class="support function r">lapply</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">data<span class="punctuation separator parameters r">,</span> <span class="meta function r"><span class="keyword control r">function</span><span class="punctuation section parens begin r">(</span></span><span class="meta function r"><span class="meta function parameters r"><span class="variable parameter r">x</span></span><span class="punctuation section parens end r">)</span></span> <span class="meta function-call r"><span class="support function r">lm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">Donations <span class="keyword other r">~</span> Clergy<span class="punctuation separator parameters r">,</span> x</span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span></span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span>
-dat<span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">, result <span class="keyword operator other r">:=</span> <span class="meta function-call r"><span class="support function r">lapply</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">model<span class="punctuation separator parameters r">,</span> tidy</span><span class="punctuation section parens end r">)</span></span></span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span>
-
-<span class="comment line number-sign r"><span class="punctuation definition comment r">#</span> Unnest
-</span>dat<span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">, result<span class="meta item-access r"><span class="punctuation section brackets double begin r">[[</span></span><span class="meta item-access r"><span class="meta item-access arguments r"><span class="constant numeric float decimal r">1</span></span></span><span class="meta item-access r"><span class="punctuation section brackets double end r">]]</span></span>, by<span class="keyword operator assignment r">=</span>Region</span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span></span></code></pre>
-
-<h2 id=""><code>tidyverse</code></h2>
-<p>The same result can be achieved in a <code>tidyverse</code> style:</p>
-
-
-
-<pre><code class="language-r code"><span class="source r">dat <span class="keyword operator assignment r">&lt;-</span> <span class="string quoted double r"><span class="punctuation definition string begin r">&quot;</span>https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv<span class="punctuation definition string end r">&quot;</span></span> <span class="keyword operator other r">%&gt;%</span>
-       read_csv <span class="keyword operator other r">%&gt;%</span>
-       drop_na <span class="keyword operator other r">%&gt;%</span>
-       <span class="meta function-call r"><span class="variable function r">nest_by</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">Region</span><span class="punctuation section parens end r">)</span></span> <span class="keyword operator other r">%&gt;%</span>
-       <span class="meta function-call r"><span class="variable function r">mutate</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">model</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="storage type r">list</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="meta function-call r"><span class="support function r">lm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">Donations <span class="keyword other r">~</span> Clergy<span class="punctuation separator parameters r">,</span> data</span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span>
-              <span class="variable parameter r">result</span> <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="storage type r">list</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="meta function-call r"><span class="variable function r">tidy</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">model</span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span> <span class="keyword operator other r">%&gt;%</span>
-       <span class="meta function-call r"><span class="variable function r">unnest</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">result</span><span class="punctuation section parens end r">)</span></span>
-dat</span></code></pre>
-
-<pre><code class="output">> # A tibble: 10 × 8
-> # Groups:   Region [5]
->    Region                data model  term   estimate std.error statistic p.value
->    <chr>  <list<tibble[,23]>> <list> <chr>     <dbl>     <dbl>     <dbl>   <dbl>
->  1 C                [17 × 23] <lm>   (Inte…   1906.     1720.      1.11  2.85e-1
->  2 C                [17 × 23] <lm>   Clergy    107.       29.7     3.61  2.58e-3
->  3 E                [17 × 23] <lm>   (Inte…   3459.     1698.      2.04  5.97e-2
->  4 E                [17 × 23] <lm>   Clergy     43.7      43.8     0.998 3.34e-1
->  5 N                [17 × 23] <lm>   (Inte…  12617.     2709.      4.66  3.09e-4
->  6 N                [17 × 23] <lm>   Clergy   -111.       53.5    -2.07  5.63e-2
->  7 S                [17 × 23] <lm>   (Inte…   4793.      870.      5.51  5.98e-5
->  8 S                [17 × 23] <lm>   Clergy    -38.6      21.9    -1.76  9.87e-2
->  9 W                [17 × 23] <lm>   (Inte…   4646.     4256.      1.09  2.92e-1
-> 10 W                [17 × 23] <lm>   Clergy     91.1      70.1     1.30  2.13e-1</code></pre>
-
-<h2 id="benchmarking">Benchmarking</h2>
-<p>Admittedly, benchmarks are pretty useless in this context, because unnesting is unlikely to be your major bottleneck unless you are dealing with a ton of subgroups. Still, it is interesting to note that unnesting <code>data.table</code> is about 8x faster than <code>tidyverse</code> in my naive tests:</p>
-
-
-
-<pre><code class="language-r code"><span class="source r"><span class="meta function r"><span class="entity name function r">fit</span> <span class="keyword operator assignment r">=</span> </span><span class="meta function r"><span class="keyword control r">function</span><span class="punctuation section parens begin r">(</span></span><span class="meta function r"><span class="meta function parameters r"><span class="variable parameter r">k</span></span><span class="punctuation section parens end r">)</span></span> <span class="meta function-call r"><span class="support function r">lm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">y <span class="keyword other r">~</span> x<span class="punctuation separator parameters r">,</span> k</span><span class="punctuation section parens end r">)</span></span>
-dat_dt <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">data.table</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">group</span><span class="keyword operator assignment r">=</span><span class="meta function-call r"><span class="support function r">sample</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="constant numeric float decimal r">1</span><span class="keyword other r">:</span><span class="constant numeric float decimal r">5000</span><span class="punctuation separator parameters r">,</span> <span class="constant numeric float decimal r">1e4</span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">replace</span><span class="keyword operator assignment r">=</span><span class="constant language r">TRUE</span></span><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span>
-                    <span class="variable parameter r">y</span><span class="keyword operator assignment r">=</span><span class="meta function-call r"><span class="support function r">rnorm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="constant numeric float decimal r">1e4</span></span><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span> 
-                    <span class="variable parameter r">x</span><span class="keyword operator assignment r">=</span><span class="meta function-call r"><span class="support function r">rnorm</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="constant numeric float decimal r">1e4</span></span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span>
-dat_dt <span class="keyword operator assignment r">=</span> dat_dt<span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">, <span class="meta function-call r"><span class="variable function r">.</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="variable parameter r">data</span><span class="keyword operator assignment r">=</span><span class="meta function-call r"><span class="variable function r">.</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">.SD</span><span class="punctuation section parens end r">)</span></span></span><span class="punctuation section parens end r">)</span></span>, by<span class="keyword operator assignment r">=</span>group</span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span><span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">
-                , model <span class="keyword operator other r">:=</span> <span class="meta function-call r"><span class="support function r">lapply</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">data<span class="punctuation separator parameters r">,</span> fit</span><span class="punctuation section parens end r">)</span></span></span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span><span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">
-                , result <span class="keyword operator other r">:=</span> <span class="meta function-call r"><span class="support function r">lapply</span>(</span><span class="meta function-call r"><span class="meta function-call parameters r">model<span class="punctuation separator parameters r">,</span> tidy</span><span class="punctuation section parens end r">)</span></span></span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span>
-dat_tb <span class="keyword operator assignment r">=</span> <span class="meta function-call r"><span class="variable function r">tibble</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">dat_dt</span><span class="punctuation section parens end r">)</span></span>
-
-<span class="meta function r"><span class="entity name function r">unnest_dt</span> <span class="keyword operator assignment r">=</span> </span><span class="meta function r"><span class="keyword control r">function</span><span class="punctuation section parens begin r">(</span></span><span class="meta function r"><span class="punctuation section parens end r">)</span></span> <span class="punctuation section braces begin r">{</span>
-  dat_dt<span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">, result<span class="meta item-access r"><span class="punctuation section brackets double begin r">[[</span></span><span class="meta item-access r"><span class="meta item-access arguments r"><span class="constant numeric integer decimal r">1L</span></span></span><span class="meta item-access r"><span class="punctuation section brackets double end r">]]</span></span>, by<span class="keyword operator assignment r">=</span>group</span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span><span class="meta item-access r"><span class="punctuation section brackets single begin r">[</span></span><span class="meta item-access r"><span class="meta item-access arguments r">dat_dt, on<span class="keyword operator assignment r">=</span><span class="string quoted single r"><span class="punctuation definition string begin r">&#39;</span>group<span class="punctuation definition string end r">&#39;</span></span></span></span><span class="meta item-access r"><span class="punctuation section brackets single end r">]</span></span>
-<span class="punctuation section braces end r">}</span>
-<span class="meta function r"><span class="entity name function r">unnest_tb</span> <span class="keyword operator assignment r">=</span> </span><span class="meta function r"><span class="keyword control r">function</span><span class="punctuation section parens begin r">(</span></span><span class="meta function r"><span class="punctuation section parens end r">)</span></span> <span class="punctuation section braces begin r">{</span>
-  dat_dt <span class="keyword operator other r">%&gt;%</span> <span class="meta function-call r"><span class="variable function r">unnest</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r">result</span><span class="punctuation section parens end r">)</span></span>
-<span class="punctuation section braces end r">}</span>
-
-<span class="meta function-call r"><span class="variable function r">microbenchmark</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="meta function-call parameters r"><span class="meta function-call r"><span class="variable function r">unnest_dt</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span> <span class="meta function-call r"><span class="variable function r">unnest_tb</span><span class="punctuation section parens begin r">(</span></span><span class="meta function-call r"><span class="punctuation section parens end r">)</span></span><span class="punctuation separator parameters r">,</span> <span class="variable parameter r">times</span><span class="keyword operator assignment r">=</span><span class="constant numeric float decimal r">5</span></span><span class="punctuation section parens end r">)</span></span></span></code></pre>
-
-<pre><code class="output">> Unit: milliseconds
->         expr       min        lq     mean   median       uq      max neval cld
->  unnest_dt()  8.088398  8.752147 10.01684 10.42368 11.25532 11.56466     5  a 
->  unnest_tb() 26.872958 27.715098 30.99372 29.95653 31.78115 38.64287     5   b</code></pre>
-
-<pre><code class="warning">less accurate nanosecond times to avoid potential integer overflows</code></pre>
-
-<p>Note that in the code above, I merged the original dataset back into data.table for a fairer comparison (<code>tidyr::unnest</code> returns all the original data).</p>
-
-  </div>
-  <div class="split-source" aria-live="polite">
-    <pre><code id="source-code">Loading source...</code></pre>
-  </div>
-</div>
-
-      </article>
-
-      
-
-
+package ‘broom’ was built under R version 4.5.2</code></pre></div><h3 id="data-table"><code>data.table</code></h3><p>In <code>data.table</code>, we can split our dataset using the <code>by</code> argument, and return any summary of the data we want inside a list object. For instance, we calculate the standard deviation of the “Clergy” variable for each region by typing:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat[<span class="calepin-syntax-operator">,</span> list(<span class="calepin-syntax-parameter">clergy_sd</span>=<span class="calepin-syntax-function">sd</span>(Clergy))<span class="calepin-syntax-operator">,</span> by=Region]</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   Region clergy_sd
+   &lt;char>     &lt;num>
+1:      E  19.04754
+2:      N  24.09845
+3:      C  25.03527
+4:      S  25.76706
+5:      W  20.29181
+6:               NA</code></pre></div><p>To create a list-column, we use the same syntax, but instead of returning a single numeric value (<code>sd(Clergy)</code>), we return a list with the <a href="https://cran.r-project.org/web/packages/data.table/vignettes/datatable-sd-usage.html">“Subset of Data”</a> special object (<code>.SD</code>) inside:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat = dat[<span class="calepin-syntax-operator">,</span> list(<span class="calepin-syntax-parameter">data</span>=list(.SD))<span class="calepin-syntax-operator">,</span> by=Region]</code></pre></div><p>The result is a data table with a new list-column called <code>data</code>. Each element of the <code>data</code> column is now a list, with a data table inside, and each of those data tables has 17 rows and 23 columns:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   Region                data
+   &lt;char>              &lt;list>
+1:      E &lt;data.table[17x23]>
+2:      N &lt;data.table[17x23]>
+3:      C &lt;data.table[17x23]>
+4:      S &lt;data.table[17x23]>
+5:      W &lt;data.table[17x23]>
+6:         &lt;data.table[1x23]></code></pre></div><p>This is a convenient data structure, because it allows us to operate on the data subsets with standard commands like <code>lapply</code> or <code>purrr::map</code>. For instance, this estimates a separate linear regression model in each subset of the data:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat[<span class="calepin-syntax-operator">,</span> model <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-function">lapply</span>(data<span class="calepin-syntax-operator">,</span> function(<span class="calepin-syntax-parameter">x</span>) <span class="calepin-syntax-function">lm</span>(Donations ~ Clergy<span class="calepin-syntax-operator">,</span> x))]
+dat</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   Region                data    model
+   &lt;char>              &lt;list>   &lt;list>
+1:      E &lt;data.table[17x23]> &lt;lm[12]>
+2:      N &lt;data.table[17x23]> &lt;lm[12]>
+3:      C &lt;data.table[17x23]> &lt;lm[12]>
+4:      S &lt;data.table[17x23]> &lt;lm[12]>
+5:      W &lt;data.table[17x23]> &lt;lm[12]>
+6:         &lt;data.table[1x23]> &lt;lm[12]></code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   Region                data    model
+   &lt;char>              &lt;list>   &lt;list>
+1:      E &lt;data.table[17x23]> &lt;lm[12]>
+2:      N &lt;data.table[17x23]> &lt;lm[12]>
+3:      C &lt;data.table[17x23]> &lt;lm[12]>
+4:      S &lt;data.table[17x23]> &lt;lm[12]>
+5:      W &lt;data.table[17x23]> &lt;lm[12]>
+6:         &lt;data.table[1x23]> &lt;lm[12]></code></pre></div><p>Above, we see that the dataset now includes a new list-column called “model”. Each element of that column is a list, with a <code>lm</code> object inside. We can do cool things with this list-column. For example, we can pass it directly to <code>modelsummary</code>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">modelsummary</span>(dat$model)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>#show figure: set block(breakable: false)
+#figure( // start preamble figure
+  
+  kind: "tinytable",
+  supplement: "Table", // end preamble figure
+
+block[ // start block
+
+  #let style-dict = (
+    // tinytable style-dict after
+    "0_1": 0, "1_1": 0, "2_1": 0, "3_1": 0, "4_1": 0, "5_1": 0, "6_1": 0, "7_1": 0, "8_1": 0, "9_1": 0, "10_1": 0, "11_1": 0, "0_2": 0, "1_2": 0, "2_2": 0, "3_2": 0, "4_2": 0, "5_2": 0, "6_2": 0, "7_2": 0, "8_2": 0, "9_2": 0, "10_2": 0, "11_2": 0, "0_3": 0, "1_3": 0, "2_3": 0, "3_3": 0, "4_3": 0, "5_3": 0, "6_3": 0, "7_3": 0, "8_3": 0, "9_3": 0, "10_3": 0, "11_3": 0, "0_4": 0, "1_4": 0, "2_4": 0, "3_4": 0, "4_4": 0, "5_4": 0, "6_4": 0, "7_4": 0, "8_4": 0, "9_4": 0, "10_4": 0, "11_4": 0, "0_5": 0, "1_5": 0, "2_5": 0, "3_5": 0, "4_5": 0, "5_5": 0, "6_5": 0, "7_5": 0, "8_5": 0, "9_5": 0, "10_5": 0, "11_5": 0, "0_6": 0, "1_6": 0, "2_6": 0, "3_6": 0, "4_6": 0, "5_6": 0, "6_6": 0, "7_6": 0, "8_6": 0, "9_6": 0, "10_6": 0, "11_6": 0, "0_0": 1, "1_0": 1, "2_0": 1, "3_0": 1, "4_0": 1, "5_0": 1, "6_0": 1, "7_0": 1, "8_0": 1, "9_0": 1, "10_0": 1, "11_0": 1
+  )
+
+  #let style-array = ( 
+    // tinytable cell style after
+    (align: center,),
+    (align: left,),
+  )
+
+  // Helper function to get cell style
+  #let get-style(x, y) = {
+    let key = str(y) + "_" + str(x)
+    if key in style-dict { style-array.at(style-dict.at(key)) } else { none }
+  }
+
+  // tinytable align-default-array before
+  #let align-default-array = ( left, left, left, left, left, left, left, ) // tinytable align-default-array here
+  #show table.cell: it => {
+    if style-array.len() == 0 { return it }
+    
+    let style = get-style(it.x, it.y)
+    if style == none { return it }
+    
+    let tmp = it
+    if ("fontsize" in style) { tmp = text(size: style.fontsize, tmp) }
+    if ("color" in style) { tmp = text(fill: style.color, tmp) }
+    if ("indent" in style) { tmp = pad(left: style.indent, tmp) }
+    if ("underline" in style) { tmp = underline(tmp) }
+    if ("italic" in style) { tmp = emph(tmp) }
+    if ("bold" in style) { tmp = strong(tmp) }
+    if ("mono" in style) { tmp = math.mono(tmp) }
+    if ("strikeout" in style) { tmp = strike(tmp) }
+    if ("smallcaps" in style) { tmp = smallcaps(tmp) }
+    tmp
+  }
+
+  #align(center, [
+
+  #table( // tinytable table start
+    columns: (auto, auto, auto, auto, auto, auto, auto),
+    stroke: none,
+    rows: auto,
+    align: (x, y) => {
+      let style = get-style(x, y)
+      if style != none and "align" in style { style.align } else { left }
+    },
+    fill: (x, y) => {
+      let style = get-style(x, y)
+      if style != none and "background" in style { style.background }
+    },
+ table.hline(y: 1, start: 0, end: 7, stroke: 0.05em + black),
+ table.hline(y: 5, start: 0, end: 7, stroke: 0.05em + black),
+ table.hline(y: 12, start: 0, end: 7, stroke: 0.08em + black),
+ table.hline(y: 0, start: 0, end: 7, stroke: 0.08em + black),
+    // tinytable lines before
+
+    // tinytable header start
+    table.header(
+      repeat: true,
+[ ], [(1)], [(2)], [(3)], [(4)], [(5)], [(6)],
+    ),
+    // tinytable header end
+
+    // tinytable cell content after
+[(Intercept)], [3459.206], [12616.594], [1906.380], [4792.878], [4646.248], [37015.000],
+[], [(1698.357)], [(2708.688)], [(1719.969)], [(869.711)], [(4255.843)], [],
+[Clergy], [43.731], [-110.731], [107.241], [-38.621], [91.106], [],
+[], [(43.830)], [(53.525)], [(29.720)], [(21.940)], [(70.121)], [],
+[Num.Obs.], [17], [17], [17], [17], [17], [1],
+[R2], [0.062], [0.222], [0.465], [0.171], [0.101], [0.000],
+[R2 Adj.], [-0.000], [0.170], [0.429], [0.116], [0.041], [0.000],
+[AIC], [328.0], [342.8], [324.1], [314.7], [346.1], [],
+[BIC], [330.5], [345.3], [326.6], [317.2], [348.6], [],
+[Log.Lik.], [-160.988], [-168.384], [-159.031], [-154.361], [-170.052], [],
+[RMSE], [3136.83], [4846.46], [2795.64], [2124.14], [5346.24], [0.00],
+
+    // tinytable footer after
+
+  ) // end table
+
+  ]) // end align
+
+] // end block
+) // end figure</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>Model has zero degrees of freedom!
+Model has zero degrees of freedom!</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Model matrix is rank deficient. Parameters `Clergy` were not estimable.</code></pre></div><p>We could also use the <code>broom::tidy</code> function to extract model estimates in a tidy format:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat[<span class="calepin-syntax-operator">,</span> result <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-function">lapply</span>(model<span class="calepin-syntax-operator">,</span> tidy)]
+dat</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   Region                data    model        result
+   &lt;char>              &lt;list>   &lt;list>        &lt;list>
+1:      E &lt;data.table[17x23]> &lt;lm[12]> &lt;tbl_df[2x5]>
+2:      N &lt;data.table[17x23]> &lt;lm[12]> &lt;tbl_df[2x5]>
+3:      C &lt;data.table[17x23]> &lt;lm[12]> &lt;tbl_df[2x5]>
+4:      S &lt;data.table[17x23]> &lt;lm[12]> &lt;tbl_df[2x5]>
+5:      W &lt;data.table[17x23]> &lt;lm[12]> &lt;tbl_df[2x5]>
+6:         &lt;data.table[1x23]> &lt;lm[12]> &lt;tbl_df[2x5]></code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   Region                data    model        result
+   &lt;char>              &lt;list>   &lt;list>        &lt;list>
+1:      E &lt;data.table[17x23]> &lt;lm[12]> &lt;tbl_df[2x5]>
+2:      N &lt;data.table[17x23]> &lt;lm[12]> &lt;tbl_df[2x5]>
+3:      C &lt;data.table[17x23]> &lt;lm[12]> &lt;tbl_df[2x5]>
+4:      S &lt;data.table[17x23]> &lt;lm[12]> &lt;tbl_df[2x5]>
+5:      W &lt;data.table[17x23]> &lt;lm[12]> &lt;tbl_df[2x5]>
+6:         &lt;data.table[1x23]> &lt;lm[12]> &lt;tbl_df[2x5]></code></pre></div><p>In this new “result” list-column, each entry is a list with a data frame-like object inside (a <code>tibble</code>). This data frame includes information about coefficient estimates, standard errors, etc. To extract that information from the list-column we move to the final step of today’s demonstration: unnesting.</p><p>Since each element of the <code>result</code> column is a list with a single data frame inside, we simply extract that single element with brackets <code>[[1]]</code>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat[<span class="calepin-syntax-operator">,</span> result[[<span class="calepin-syntax-number">1</span>]]<span class="calepin-syntax-operator">,</span> by=Region]</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>    Region        term    estimate  std.error  statistic      p.value
+    &lt;char>      &lt;char>       &lt;num>      &lt;num>      &lt;num>        &lt;num>
+ 1:      E (Intercept)  3459.20615 1698.35697  2.0367957 5.972055e-02
+ 2:      E      Clergy    43.73143   43.82991  0.9977531 3.342234e-01
+ 3:      N (Intercept) 12616.59395 2708.68810  4.6578246 3.094474e-04
+ 4:      N      Clergy  -110.73145   53.52470 -2.0687918 5.625602e-02
+ 5:      C (Intercept)  1906.38003 1719.96865  1.1083807 2.851535e-01
+ 6:      C      Clergy   107.24137   29.71992  3.6083997 2.580823e-03
+ 7:      S (Intercept)  4792.87834  869.71107  5.5108857 5.982135e-05
+ 8:      S      Clergy   -38.62128   21.94008 -1.7603077 9.872506e-02
+ 9:      W (Intercept)  4646.24822 4255.84350  1.0917338 2.921758e-01
+10:      W      Clergy    91.10633   70.12076  1.2992775 2.134648e-01
+11:        (Intercept) 37015.00000        NaN        NaN          NaN
+12:             Clergy          NA         NA         NA           NA</code></pre></div><p>Putting everything together, we have:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-operator">#</span> Nest
+dat = dat[<span class="calepin-syntax-operator">,</span> list(<span class="calepin-syntax-parameter">data</span>=list(.SD))<span class="calepin-syntax-operator">,</span> by=Region]
+
+<span class="calepin-syntax-operator">#</span> Operations
+dat[<span class="calepin-syntax-operator">,</span> model <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-function">lapply</span>(data<span class="calepin-syntax-operator">,</span> function(<span class="calepin-syntax-parameter">x</span>) <span class="calepin-syntax-function">lm</span>(Donations ~ Clergy<span class="calepin-syntax-operator">,</span> x))]
+dat[<span class="calepin-syntax-operator">,</span> result <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-function">lapply</span>(model<span class="calepin-syntax-operator">,</span> tidy)]
+
+<span class="calepin-syntax-operator">#</span> Unnest
+dat[<span class="calepin-syntax-operator">,</span> result[[<span class="calepin-syntax-number">1</span>]]<span class="calepin-syntax-operator">,</span> by=Region]</code></pre></div><h3 id="tidyverse"><code>tidyverse</code></h3><p>The same result can be achieved in a <code>tidyverse</code> style:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat &lt;- <span class="calepin-syntax-operator">"</span>https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv<span class="calepin-syntax-operator">"</span> <span class="calepin-syntax-operator">%>%</span>
+       read_csv <span class="calepin-syntax-operator">%>%</span>
+       drop_na <span class="calepin-syntax-operator">%>%</span>
+       <span class="calepin-syntax-function">nest_by</span>(Region) <span class="calepin-syntax-operator">%>%</span>
+       <span class="calepin-syntax-function">mutate</span>(<span class="calepin-syntax-parameter">model</span> = list(<span class="calepin-syntax-function">lm</span>(Donations ~ Clergy<span class="calepin-syntax-operator">,</span> data))<span class="calepin-syntax-operator">,</span>
+              <span class="calepin-syntax-parameter">result</span> = list(<span class="calepin-syntax-function">tidy</span>(model))) <span class="calepin-syntax-operator">%>%</span>
+       <span class="calepin-syntax-function">unnest</span>(result)
+dat</code></pre></div><div class="cell-output cell-output-stdout"><pre><code># A tibble: 10 × 8
+# Groups:   Region [5]
+   Region                data model  term   estimate std.error statistic p.value
+   &lt;chr>  &lt;list&lt;tibble[,23]>> &lt;list> &lt;chr>     &lt;dbl>     &lt;dbl>     &lt;dbl>   &lt;dbl>
+ 1 C                [17 × 23] &lt;lm>   (Inte…   1906.     1720.      1.11  2.85e-1
+ 2 C                [17 × 23] &lt;lm>   Clergy    107.       29.7     3.61  2.58e-3
+ 3 E                [17 × 23] &lt;lm>   (Inte…   3459.     1698.      2.04  5.97e-2
+ 4 E                [17 × 23] &lt;lm>   Clergy     43.7      43.8     0.998 3.34e-1
+ 5 N                [17 × 23] &lt;lm>   (Inte…  12617.     2709.      4.66  3.09e-4
+ 6 N                [17 × 23] &lt;lm>   Clergy   -111.       53.5    -2.07  5.63e-2
+ 7 S                [17 × 23] &lt;lm>   (Inte…   4793.      870.      5.51  5.98e-5
+ 8 S                [17 × 23] &lt;lm>   Clergy    -38.6      21.9    -1.76  9.87e-2
+ 9 W                [17 × 23] &lt;lm>   (Inte…   4646.     4256.      1.09  2.92e-1
+10 W                [17 × 23] &lt;lm>   Clergy     91.1      70.1     1.30  2.13e-1</code></pre></div><h3 id="benchmarking">Benchmarking</h3><p>Admittedly, benchmarks are pretty useless in this context, because unnesting is unlikely to be your major bottleneck unless you are dealing with a ton of subgroups. Still, it is interesting to note that unnesting <code>data.table</code> is about 8x faster than <code>tidyverse</code> in my naive tests:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">fit</span> = function(<span class="calepin-syntax-parameter">k</span>) <span class="calepin-syntax-function">lm</span>(y ~ x<span class="calepin-syntax-operator">,</span> k)
+dat_dt = <span class="calepin-syntax-function">data.table</span>(<span class="calepin-syntax-parameter">group</span>=<span class="calepin-syntax-function">sample</span>(<span class="calepin-syntax-number">1</span>:<span class="calepin-syntax-number">5000</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">1e4</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">replace</span>=TRUE)<span class="calepin-syntax-operator">,</span>
+                    <span class="calepin-syntax-parameter">y</span>=<span class="calepin-syntax-function">rnorm</span>(<span class="calepin-syntax-number">1e4</span>)<span class="calepin-syntax-operator">,</span> 
+                    <span class="calepin-syntax-parameter">x</span>=<span class="calepin-syntax-function">rnorm</span>(<span class="calepin-syntax-number">1e4</span>))
+dat_dt = dat_dt[<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">.</span>(<span class="calepin-syntax-parameter">data</span>=<span class="calepin-syntax-function">.</span>(.SD))<span class="calepin-syntax-operator">,</span> by=group][
+                <span class="calepin-syntax-operator">,</span> model <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-function">lapply</span>(data<span class="calepin-syntax-operator">,</span> fit)][
+                <span class="calepin-syntax-operator">,</span> result <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-function">lapply</span>(model<span class="calepin-syntax-operator">,</span> tidy)]
+dat_tb = <span class="calepin-syntax-function">tibble</span>(dat_dt)
+
+<span class="calepin-syntax-function">unnest_dt</span> = function() {
+  dat_dt[<span class="calepin-syntax-operator">,</span> result[[<span class="calepin-syntax-number">1</span><span class="calepin-syntax-number">L</span>]]<span class="calepin-syntax-operator">,</span> by=group][dat_dt<span class="calepin-syntax-operator">,</span> on=<span class="calepin-syntax-operator">'</span>group<span class="calepin-syntax-operator">'</span>]
+}
+<span class="calepin-syntax-function">unnest_tb</span> = function() {
+  dat_dt <span class="calepin-syntax-operator">%>%</span> <span class="calepin-syntax-function">unnest</span>(result)
+}
+
+<span class="calepin-syntax-function">microbenchmark</span>(<span class="calepin-syntax-function">unnest_dt</span>()<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">unnest_tb</span>()<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">times</span>=<span class="calepin-syntax-number">5</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Unit: milliseconds
+        expr       min       lq     mean   median       uq      max neval cld
+ unnest_dt()  8.338129 17.63578 26.58476 25.84242 31.74364 49.36384     5   a
+ unnest_tb() 21.855706 27.90936 33.16643 29.24477 34.79514 52.02720     5   a</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>less accurate nanosecond times to avoid potential integer overflows</code></pre></div><p>Note that in the code above, I merged the original dataset back into data.table for a fairer comparison (<code>tidyr::unnest</code> returns all the original data).</p>
     </main>
+<script>
+(() => {
+  "use strict";
 
-  </div>
+  const buttons = document.querySelectorAll("[data-calepin-theme-toggle], #calepin-theme-button");
+  if (!buttons.length) return;
 
-  <footer class="site-footer">
-  <p>Built with <a href="https://vincentarelbundock.github.io/calepin">
-    
-    Calepin
-    
-  </a></p>
-</footer>
-</body>
-</html>
+  const order = ["", "light", "dark"];
+  const labels = { "": "Theme: Auto", light: "Theme: Light", dark: "Theme: Dark" };
+  const icons = {
+    "": `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18" fill="currentColor" opacity="0.32" stroke="none"></path></svg>`,
+    light: `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>`,
+    dark: `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.99 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 20.99 12.79z"></path></svg>`,
+  };
+
+  const normalize = (value) => value === "light" || value === "dark" ? value : "";
+  const storageKey = (button) => button.dataset.calepinThemeStorageKey || "calepin-theme";
+  const urlParam = (button) => button.dataset.calepinThemeParam || "";
+
+  function readUrl(button) {
+    const param = urlParam(button);
+    if (!param) return "";
+    try {
+      return normalize(new URL(window.location.href).searchParams.get(param) || "");
+    } catch {
+      return "";
+    }
+  }
+
+  function clearUrl(button) {
+    const param = urlParam(button);
+    if (!param) return;
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.delete(param);
+      window.history.replaceState({}, "", url.toString());
+    } catch {
+      /* ignore URL errors */
+    }
+  }
+
+  function readStored(button) {
+    try {
+      return normalize(localStorage.getItem(storageKey(button)) || "");
+    } catch {
+      return "";
+    }
+  }
+
+  function writeStored(button, value) {
+    try {
+      if (value) localStorage.setItem(storageKey(button), value);
+      else localStorage.removeItem(storageKey(button));
+    } catch {
+      /* ignore storage errors */
+    }
+  }
+
+  function readTheme(button) {
+    const fromUrl = readUrl(button);
+    if (fromUrl) {
+      writeStored(button, fromUrl);
+      clearUrl(button);
+      return fromUrl;
+    }
+    return readStored(button);
+  }
+
+  function applyTheme(value) {
+    const theme = normalize(value);
+    if (theme) {
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
+    } else {
+      delete document.documentElement.dataset.theme;
+      document.documentElement.style.colorScheme = "";
+    }
+    buttons.forEach((button) => {
+      const label = labels[theme] || labels[""];
+      button.innerHTML = icons[theme] || icons[""];
+      button.setAttribute("aria-label", label);
+      button.setAttribute("title", label);
+    });
+  }
+
+  applyTheme(readTheme(buttons[0]));
+
+  buttons.forEach((button) => {
+    if (button.dataset.calepinThemeBound === "true") return;
+    button.dataset.calepinThemeBound = "true";
+    button.addEventListener("click", () => {
+      const current = normalize(document.documentElement.dataset.theme || "");
+      const next = order[(order.indexOf(current) + 1) % order.length];
+      applyTheme(next);
+      writeStored(button, next);
+    });
+  });
+
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) applyTheme(readTheme(buttons[0]));
+  });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === storageKey(buttons[0])) applyTheme(readStored(buttons[0]));
+  });
+})();
+
+    </script>
+<script>
+(() => {
+  "use strict";
+
+  const selects = document.querySelectorAll("select[data-calepin-language-picker]");
+  if (!selects.length) return;
+
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function languageIcon() {
+    return `<svg class="calepin-language-picker-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a13.5 13.5 0 0 1 0 18"></path><path d="M12 3a13.5 13.5 0 0 0 0 18"></path></svg>`;
+  }
+
+  function closeAll(except) {
+    document.querySelectorAll(".calepin-language-picker.is-open").forEach((picker) => {
+      if (picker === except) return;
+      picker.classList.remove("is-open");
+      const button = picker.querySelector("button");
+      if (button) button.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  function enhance(select) {
+    if (select.dataset.calepinLanguageBound === "true") return;
+    select.dataset.calepinLanguageBound = "true";
+
+    const options = Array.from(select.options).filter((option) => option.value);
+    if (options.length <= 1) return;
+
+    const selected = options.find((option) => option.selected) || options[0];
+    const picker = document.createElement("div");
+    picker.className = "calepin-language-picker";
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "calepin-language-picker-button outline secondary";
+    button.setAttribute("aria-haspopup", "menu");
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-label", select.getAttribute("aria-label") || "Language");
+    button.innerHTML = `${languageIcon()}<span>${escapeHtml(selected.textContent)}</span>`;
+
+    const menu = document.createElement("div");
+    menu.className = "calepin-language-picker-menu";
+    menu.setAttribute("role", "menu");
+
+    options.forEach((option) => {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.setAttribute("role", "menuitem");
+      item.dataset.href = option.value;
+      item.innerHTML = `${languageIcon()}<span>${escapeHtml(option.textContent)}</span>`;
+      if (option.selected) item.setAttribute("aria-current", "true");
+      item.addEventListener("click", () => {
+        window.location.href = option.value;
+      });
+      menu.appendChild(item);
+    });
+
+    button.addEventListener("click", () => {
+      const open = !picker.classList.contains("is-open");
+      closeAll(open ? picker : null);
+      picker.classList.toggle("is-open", open);
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
+    picker.append(button, menu);
+    select.hidden = true;
+    select.insertAdjacentElement("afterend", picker);
+  }
+
+  selects.forEach(enhance);
+
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".calepin-language-picker")) closeAll();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeAll();
+  });
+})();
+
+    </script>
+<script>
+(() => {
+  "use strict";
+
+  const selector = window.CalepinCopyCode?.selector ||
+    "div.sourceCode, pre.sourceCode, .cell-output, .cell-output-stdout, .cell-output-stderr";
+  const buttonClass = window.CalepinCopyCode?.buttonClass || "calepin-copy-code";
+  const copiedClass = window.CalepinCopyCode?.copiedClass || "copied";
+  const icon = window.CalepinCopyCode?.icon ||
+    `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
+
+  function copyText(text) {
+    if (navigator.clipboard?.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+      document.execCommand("copy");
+    } finally {
+      textarea.remove();
+    }
+    return Promise.resolve();
+  }
+
+  function codeText(node) {
+    if (!node) return "";
+    if (node.nodeType === Node.TEXT_NODE) return node.nodeValue || "";
+    if (node.nodeType !== Node.ELEMENT_NODE) return "";
+    if (node.tagName === "BR") return "\n";
+    return Array.from(node.childNodes).map(codeText).join("");
+  }
+
+  document.querySelectorAll(selector).forEach((block) => {
+    if (block.dataset.calepinCopyBound === "true" || block.querySelector(`:scope > .${buttonClass}`)) {
+      return;
+    }
+    block.dataset.calepinCopyBound = "true";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = buttonClass;
+    button.setAttribute("aria-label", "Copy code");
+    button.setAttribute("title", "Copy code");
+    button.innerHTML = icon;
+    button.addEventListener("click", async () => {
+      const code = block.querySelector("pre code, code, pre");
+      const text = codeText(code);
+      try {
+        await copyText(text);
+        button.classList.add(copiedClass);
+        window.setTimeout(() => button.classList.remove(copiedClass), 900);
+      } catch {
+        button.classList.remove(copiedClass);
+      }
+    });
+    block.prepend(button);
+  });
+})();
+
+    </script>
+<script>
+(() => {
+  "use strict";
+
+  function initMenu() {
+    const button = document.querySelector(".academic-nav-toggle");
+    const menu = document.getElementById("academic-menu");
+    if (!button || !menu) return;
+
+    function setOpen(open) {
+      menu.classList.toggle("is-open", open);
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    button.addEventListener("click", () => setOpen(!menu.classList.contains("is-open")));
+    menu.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setOpen(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setOpen(false);
+    });
+  }
+
+  initMenu();
+})();
+
+    </script>
+</body></html>

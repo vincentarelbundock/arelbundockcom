@@ -3,10 +3,9 @@ _site
 .quarto
 desktop.ini
 /.quarto/
-docs/
 *_cache
 
 
 **/*.quarto_ipynb
 cache/
-website/_calepin
+**/.calepin/

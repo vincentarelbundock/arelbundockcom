@@ -1,0 +1,47 @@
+html_theme = "academic"
+title = "Vincent Arel-Bundock"
+description = "Academic website and blog of Vincent Arel-Bundock."
+base_url = "https://arelbundock.com"
+home = "index.html"
+pdf = false
+default_language = "en"
+
+[languages.en]
+label = "English"
+content_dir = "."
+
+[languages.fr]
+label = "Français"
+content_dir = "fr"
+
+[navbar]
+
+[[navbar.item]]
+position = "left"
+path = "research.typ"
+
+[[navbar.item]]
+position = "left"
+url = "/files/arel-bundock_cv.pdf"
+label = "CV"
+
+[[navbar.item]]
+position = "left"
+path = "books.typ"
+
+[[navbar.item]]
+position = "left"
+path = "code.typ"
+
+[[navbar.item]]
+position = "left"
+path = "data.typ"
+
+[[navbar.item]]
+position = "left"
+path = "blog.typ"
+
+[pages]
+include = ["posts/**/index.typ"]
+
+[sidebar]
