@@ -8,6 +8,32 @@
       "engine": "r",
       "status": "ok",
       "options": {
+        "echo": false,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": []
+    },
+    "chunk-2": {
+      "label": "chunk-2",
+      "engine": "r",
+      "status": "ok",
+      "options": {
         "echo": true,
         "output": true,
         "results": "verbatim",
@@ -35,32 +61,6 @@
         }
       ]
     },
-    "chunk-2": {
-      "label": "chunk-2",
-      "engine": "r",
-      "status": "ok",
-      "options": {
-        "echo": true,
-        "output": true,
-        "results": "verbatim",
-        "warning": true,
-        "message": true,
-        "placeholder": true,
-        "fig-width": "70%",
-        "fig-height": null,
-        "fig-align": "center",
-        "fig-responsive": true,
-        "fig-link": null,
-        "fig-caption": null,
-        "fig-cap-location": null,
-        "fig-alt-text": null,
-        "fig-subcaptions": null,
-        "fig-layout-columns": null,
-        "fig-layout-rows": null,
-        "kind": null
-      },
-      "items": []
-    },
     "chunk-3": {
       "label": "chunk-3",
       "engine": "r",
@@ -85,32 +85,7 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/dind/index/figures/chunk-3.svg"
-            }
-          }
-        },
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/dind/index/figures/chunk-3-2.svg"
-            }
-          }
-        },
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/dind/index/figures/chunk-3-3.svg"
-            }
-          }
-        }
-      ]
+      "items": []
     },
     "chunk-4": {
       "label": "chunk-4",
@@ -138,19 +113,28 @@
       },
       "items": [
         {
-          "type": "stream",
-          "name": "stdout",
-          "text": "Key: <unit, year>\n       state  year  unit   unit_fe         mu    year_fe cohort_year\n       <int> <int> <int>     <num>      <num>      <num>       <num>\n    1:    37  1980     1 -1.137244 0.06037338  1.4042655        2004\n    2:    37  1981     1 -1.137244 0.06037338 -0.6621625        2004\n    3:    37  1982     1 -1.137244 0.06037338 -0.3741097        2004\n    4:    37  1983     1 -1.137244 0.06037338  0.5285933        2004\n    5:    37  1984     1 -1.137244 0.06037338  0.1073831        2004\n   ---                                                              \n23996:    30  1999  1000  2.367474 0.47444289  1.4675145        1992\n23997:    30  2000  1000  2.367474 0.47444289  0.3289581        1992\n23998:    30  2001  1000  2.367474 0.47444289 -0.9065594        1992\n23999:    30  2002  1000  2.367474 0.47444289  0.9621432        1992\n24000:    30  2003  1000  2.367474 0.47444289 -0.8566246        1992\n             error treat       tau  tau_cum     dep_var rel_year\n             <num> <num>     <num>    <num>       <num>    <num>\n    1: -0.30724996     0 0.0000000 0.000000 -0.04022888      -24\n    2: -0.07213855     0 0.0000000 0.000000 -1.87154546      -23\n    3: -0.06326004     0 0.0000000 0.000000 -1.57461417      -22\n    4: -0.10976101     0 0.0000000 0.000000 -0.71841216      -21\n    5: -0.23869522     0 0.0000000 0.000000 -1.26855658      -20\n   ---                                                          \n23996:  0.33351945     1 0.4744429 3.795543  7.96405101        7\n23997: -0.03723642     1 0.4744429 4.269986  6.92918165        8\n23998:  0.40918384     1 0.4744429 4.744429  6.61452735        9\n23999:  0.10832908     1 0.4744429 5.218872  8.65681807       10\n24000: -0.12357566     1 0.4744429 5.693315  7.08058843       11"
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/dind/index/figures/chunk-4.svg"
+            }
+          }
         },
         {
-          "type": "stream",
-          "name": "stdout",
-          "text": "Key: <unit, year>\nIndex: <cohort_year>\n       state  year  unit   unit_fe         mu    year_fe cohort_year\n       <int> <int> <int>     <num>      <num>      <num>       <num>\n    1:    37  1980     1 -1.137244 0.06037338  1.4042655        2004\n    2:    37  1981     1 -1.137244 0.06037338 -0.6621625        2004\n    3:    37  1982     1 -1.137244 0.06037338 -0.3741097        2004\n    4:    37  1983     1 -1.137244 0.06037338  0.5285933        2004\n    5:    37  1984     1 -1.137244 0.06037338  0.1073831        2004\n   ---                                                              \n23996:    30  1999  1000  2.367474 0.47444289  1.4675145        1992\n23997:    30  2000  1000  2.367474 0.47444289  0.3289581        1992\n23998:    30  2001  1000  2.367474 0.47444289 -0.9065594        1992\n23999:    30  2002  1000  2.367474 0.47444289  0.9621432        1992\n24000:    30  2003  1000  2.367474 0.47444289 -0.8566246        1992\n             error treat       tau  tau_cum     dep_var rel_year\n             <num> <num>     <num>    <num>       <num>   <fctr>\n    1: -0.30724996     0 0.0000000 0.000000 -0.04022888      -24\n    2: -0.07213855     0 0.0000000 0.000000 -1.87154546      -23\n    3: -0.06326004     0 0.0000000 0.000000 -1.57461417      -22\n    4: -0.10976101     0 0.0000000 0.000000 -0.71841216      -21\n    5: -0.23869522     0 0.0000000 0.000000 -1.26855658      -20\n   ---                                                          \n23996:  0.33351945     1 0.4744429 3.795543  7.96405101        7\n23997: -0.03723642     1 0.4744429 4.269986  6.92918165        8\n23998:  0.40918384     1 0.4744429 4.744429  6.61452735        9\n23999:  0.10832908     1 0.4744429 5.218872  8.65681807       10\n24000: -0.12357566     1 0.4744429 5.693315  7.08058843       11"
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/dind/index/figures/chunk-4-2.svg"
+            }
+          }
         },
         {
-          "type": "diagnostic",
-          "text": "The variables 'rel_year12', 'rel_year13', 'rel_year14', 'rel_year15',\n'rel_year16' and 'rel_year17' have been removed because of collinearity (see\n$collin.var).",
-          "level": "message"
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/dind/index/figures/chunk-4-3.svg"
+            }
+          }
         }
       ]
     },
@@ -180,10 +164,52 @@
       },
       "items": [
         {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Key: <unit, year>\n       state  year  unit    unit_fe        mu     year_fe cohort_year\n       <int> <int> <int>      <num>     <num>       <num>       <num>\n    1:    10  1980     1 -1.3501770 0.5119659  0.96948201        1986\n    2:    10  1981     1 -1.3501770 0.5119659 -0.54153906        1986\n    3:    10  1982     1 -1.3501770 0.5119659  2.41358183        1986\n    4:    10  1983     1 -1.3501770 0.5119659 -1.27261946        1986\n    5:    10  1984     1 -1.3501770 0.5119659 -0.56674471        1986\n   ---                                                               \n23996:    11  1999  1000  0.8193909 0.2379476 -0.17129098        2004\n23997:    11  2000  1000  0.8193909 0.2379476 -2.04669219        2004\n23998:    11  2001  1000  0.8193909 0.2379476  0.03897099        2004\n23999:    11  2002  1000  0.8193909 0.2379476 -0.51422437        2004\n24000:    11  2003  1000  0.8193909 0.2379476  1.77997749        2004\n             error treat   tau tau_cum    dep_var rel_year\n             <num> <num> <num>   <num>      <num>    <num>\n    1: -0.81785663     0     0       0 -1.1985517       -6\n    2: -0.18693056     0     0       0 -2.0786467       -5\n    3: -0.89572831     0     0       0  0.1676765       -4\n    4: -0.24003381     0     0       0 -2.8628303       -3\n    5:  0.56185433     0     0       0 -1.3550674       -2\n   ---                                                    \n23996:  0.02316430     0     0       0  0.6712642       -5\n23997:  0.68500934     0     0       0 -0.5422920       -4\n23998:  0.07155696     0     0       0  0.9299188       -3\n23999: -0.04203869     0     0       0  0.2631278       -2\n24000:  0.01581848     0     0       0  2.6151868       -1"
+        },
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Key: <unit, year>\nIndex: <cohort_year>\n       state  year  unit    unit_fe        mu     year_fe cohort_year\n       <int> <int> <int>      <num>     <num>       <num>       <num>\n    1:    10  1980     1 -1.3501770 0.5119659  0.96948201        1986\n    2:    10  1981     1 -1.3501770 0.5119659 -0.54153906        1986\n    3:    10  1982     1 -1.3501770 0.5119659  2.41358183        1986\n    4:    10  1983     1 -1.3501770 0.5119659 -1.27261946        1986\n    5:    10  1984     1 -1.3501770 0.5119659 -0.56674471        1986\n   ---                                                               \n23996:    11  1999  1000  0.8193909 0.2379476 -0.17129098        2004\n23997:    11  2000  1000  0.8193909 0.2379476 -2.04669219        2004\n23998:    11  2001  1000  0.8193909 0.2379476  0.03897099        2004\n23999:    11  2002  1000  0.8193909 0.2379476 -0.51422437        2004\n24000:    11  2003  1000  0.8193909 0.2379476  1.77997749        2004\n             error treat   tau tau_cum    dep_var rel_year\n             <num> <num> <num>   <num>      <num>   <fctr>\n    1: -0.81785663     0     0       0 -1.1985517       -6\n    2: -0.18693056     0     0       0 -2.0786467       -5\n    3: -0.89572831     0     0       0  0.1676765       -4\n    4: -0.24003381     0     0       0 -2.8628303       -3\n    5:  0.56185433     0     0       0 -1.3550674       -2\n   ---                                                    \n23996:  0.02316430     0     0       0  0.6712642       -5\n23997:  0.68500934     0     0       0 -0.5422920       -4\n23998:  0.07155696     0     0       0  0.9299188       -3\n23999: -0.04203869     0     0       0  0.2631278       -2\n24000:  0.01581848     0     0       0  2.6151868       -1"
+        },
+        {
+          "type": "diagnostic",
+          "text": "The variables 'rel_year12', 'rel_year13', 'rel_year14', 'rel_year15',\n'rel_year16' and 'rel_year17' have been removed because of collinearity (see\n$collin.var).",
+          "level": "message"
+        }
+      ]
+    },
+    "chunk-6": {
+      "label": "chunk-6",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
           "type": "display",
           "data": {
             "image/svg+xml": {
-              "path": "/.calepin/posts/dind/index/figures/chunk-5.svg"
+              "path": "/.calepin/posts/dind/index/figures/chunk-6.svg"
             }
           }
         },
@@ -196,7 +222,7 @@
           "type": "display",
           "data": {
             "image/svg+xml": {
-              "path": "/.calepin/posts/dind/index/figures/chunk-5-2.svg"
+              "path": "/.calepin/posts/dind/index/figures/chunk-6-2.svg"
             }
           }
         }

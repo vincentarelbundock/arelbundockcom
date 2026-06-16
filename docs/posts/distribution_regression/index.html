@@ -1026,7 +1026,7 @@ a:has(.calepin-nav-icon) {
 
 
 
-<script id="calepin-website-source-data" type="application/json">"#import \"@preview/calepin:0.0.1\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Distribution regression in R], author: \"Vincent Arel-Bundock\")\n#metadata((title: \"Distribution regression in R\", author: \"Vincent Arel-Bundock\", date: \"2023-03-04\", kind: \"post\", hidden: true)) <website-metadata>\n\n= Distribution regression in R\n```r\n#| echo: false\n#| results: hide\n#| warning: false\n#| message: false\nokabeito <- c('#E69F00', '#56B4E9', '#009E73', '#F0E442', '#0072B2', '#D55E00', '#CC79A7', '#999999', '#000000')\noptions(ggplot2.discrete.fill = okabeito)\noptions(ggplot2.discrete.colour = okabeito)\n# hrbrthemes::import_roboto_condensed()\nlibrary(ggplot2)\nggplot2::theme_set(ggplot2::theme_bw())\n```\n\nThis notebook introduces \"Distribution Regression\", an alternative to\nquantile regression which can be used to explore treatment effect\nheterogeneity.\n\nWarning: This notebook is #emph[not] authoritative. These are\nessentially reading/coding notes, written as I was trying to figure this\nstuff out for myself. Please report mistakes and send me your comments.\n\n= Case study: restaurant inspections\n<case-study-restaurant-inspections>\nTo illustrate, we will use the restaurant inspections data used in\n\\@Hun2022. These data are available in the `causaldata` package for `R`,\nor in the\n#link(\"https://vincentarelbundock.github.io/Rdatasets/\")[`Rdatasets` archive].\n\n```r\n#| message: false\nlibrary(ggplot2)\nlibrary(marginaleffects)\nlibrary(modelsummary)\n\ndat <- read.csv(\"https://vincentarelbundock.github.io/Rdatasets/csv/causaldata/restaurant_inspections.csv\")\nhead(dat)\n```\n\nOur goal is to check if there is a difference in the inspection scores\nwhen the inspection is conducted on a weekday or during the weekend,\ncontrolling for the year of inspection and the number of locations in\nthe restaurant chain.\n\nA first step can be to plot the empirical cumulative distribution\nfunction for those two groups:\n\n```r\nggplot(dat, aes(inspection_score, color = Weekend)) + stat_ecdf()\n```\n\nThe graph above suggests that restaurants inspected during the weekend\ntend to obtain higher scores than restaurants inspected during the week.\n\nTo see if this holds after controlling for observables we estimate a\nlinear regression model with an interaction term to allow the\ncoefficients on year and number of locations to vary between weekdays\nand weekends:\n\n```r\nmod <- lm(inspection_score ~ Weekend * (Year + NumberofLocations), data = dat)\nmodelsummary(mod)\n```\n\n= Average predictions and contrasts\n<average-predictions-and-contrasts>\nThe interactions make this model a bit difficult to interpret. Using the\n`marginaleffects` package, we can easily compute more meaningful\nquantities.\n\nTo begin, we estimate average predicted scores for restaurants\ninspected, by subgroups of our variable of interest:\n\n```r\navg_predictions(mod, by = \"Weekend\")\n```\n\nUnder the hood, `avg_predictions()` computed the predicted value for\neach of the observations in the original dataset, and took the average\nby subgroup. The difference between the predictions in the two rows\nabove represents the combination of two phenomena: the conditional\nassociation between `Weekend` and `inspection_score`, but also the fact\nthat the distribution of covariates is different for restaurants\ninspected during weekdays or weekends. This is analogous to what\n\\@Che2013 call the \"structural\" and the \"compositional\" effects.\n\nAn alternative approach is to compute average #emph[counterfactual]\npredictions. We proceed in 3 steps:\n\n+ Replicate the full dataset twice, setting `Weekend=0` in the first\n  dataset and `Weekend=1` in the second, while holding all other\n  covariates at their original values.\n+ Estimate predicted outcomes in both datasets.\n+ Report the means in each dataset.\n\nTo do this, we can simply add a `variables` argument to the previous\ncall:\n\n```r\navg_predictions(mod, variables = \"Weekend\", by = \"Weekend\")\n```\n\nNotice that the average counterfactual predictions are slightly\ndifferent from our initial estimates. This is because we have now\nmarginalized over exactly the same distribution of covariates in the\nweekday and weekend counterfactual groups.\n\nWe can compute these average predictions:\n\n```r\navg_predictions(mod,\n  variables = \"Weekend\",\n  by = \"Weekend\",\n  hypothesis = ~revpairwise)\n```\n\nEquivalently,\n\n```r\navg_comparisons(mod, variables = \"Weekend\")\n```\n\n= Regression on a quantile of the outcome\n<regression-on-a-quantile-of-the-outcome>\nAbove, we provided one-number summaries with a single focus on the mean.\nBut instead of modelling the outcome on its natural scale, we could\nmodel the probability that the outcome for a given observation lies\nbelow some quantile threshold. For example, the 30th percentile of\n`inspection_score` is:\n\n```r\nqtile <- quantile(dat$inspection_score, prob = .30)\nqtile\n```\n\nWe can predict the probability that any given observation will fall\nbelow that threshold using a logit model:\n\n```r\nmod <- glm(inspection_score < qtile ~ Weekend * (Year + NumberofLocations), data = dat, family = binomial)\nmodelsummary(mod)\n\npredictions(mod)\n```\n\nAnd we can estimate the average probability that inspection scores fall\nbelow `r qtile`:\n\n```r\navg_predictions(mod, by = \"Weekend\", type = \"response\")\n```\n\nThe average effect of `Weekend` on the probability that\n`inspection_score` falls below its 30th percentile value is:\n\n```r\navg_comparisons(mod, variables = \"Weekend\")\n```\n\nNotice that this is very different from the contrast that we computed in\nthe previous section.\n\n= Distribution regression\n<distribution-regression>\nThe \"distribution regression\" approach is just a repeated application of\nthe strategy in the previous section. It allows us to measure the\nassociation between the predictor of interest and the outcome at\ndifferent quantiles of the outcome. This approach is a simple and\nconvenient alternative to quantile regression.\n\nWhat makes distribution regression especially attractive is that since\nwe can apply it by repeated application of simple regression models, it\nis easy to customize for specific quantities of interest or\nidentification assumptions.\n\nFor example, we could define 4 distinct quantities of interest using\n`marginaleffects` function:\n\n```r\n# Average predictions for Weekend=TRUE and Weekend=FALSE\n# Covariates held at their subgroup-specific observed values\nFUN_pred_observed <- function(x) avg_predictions(x, by = \"Weekend\")\n\n# Average predictions for Weekend=TRUE and Weekend=FALSE\n# Covariates held at counterfactual values, identical in both subgroups\nFUN_pred_counterfactual <- function(x) avg_predictions(x, variables = \"Weekend\", by = \"Weekend\")\n\n# Average predictions for Weekend=TRUE and Weekend=FALSE\n# Covariates held at Year=2010 and NumberofLocations=30\nFUN_pred_fixed <- function(x) avg_predictions(x,\n  by = \"Weekend\",\n  newdata = datagrid(Weekend = c(TRUE, FALSE), NumberofLocations = 30, Year = 2010))\n\n# Average contrast between Weekend=TRUE and Weekend=FALSE\nFUN_comp <- function(x) avg_comparisons(x, variables = \"Weekend\")\n```\n\nNow we can apply these functions to a series of regression models with\nquantiles of `inspection_score` and plot the results:\n\n```r\n#| warning: false\ndistreg <- function(FUN) {\n  out <- NULL\n  for (qtile in 1:9 / 10) {\n    # find quantile value\n    threshold <- quantile(dat$inspection_score, prob = qtile, na.rm = TRUE)\n    # model with binary dependent variable\n    f <- inspection_score < threshold ~ Weekend * (Year + NumberofLocations)\n    model <- glm(f, data = dat, family = binomial)\n    # quantity of interest\n    tmp <- FUN(model) \n    # save quantile for plotting\n    tmp$quantiles <- qtile\n    out <- rbind(out, tmp)\n  }\n  if (!\"Weekend\" %in% colnames(out)) out[[\"Weekend\"]] <- \"Difference\"\n  ggplot(out, aes(x = quantiles, y = estimate, ymin = conf.low, ymax = conf.high, fill = Weekend)) +\n    geom_ribbon(alpha = .3) +\n    geom_line()\n}\n```\n\n```r\n#| warning: false\ndistreg(FUN_pred_observed)\n```\n\nThe curves above can be interpreted as CDFs. They suggest that when we\nhold covariates at subgroup-specific observed values, the probability of\nobtaining higher scores are greater on a weekend than on a weekday. This\nobservation holds at all nearly all quantiles of the outcome variable,\nexcept at the very top of the evaluation scale, where the day of\ninspection does not appear to make a difference.\n\nNote that the CDFs do vary quite a bit depending on the quantity of\ninterest:\n\n```r\n#| warning: false\ndistreg(FUN_pred_counterfactual)\n\ndistreg(FUN_pred_fixed)\n\ndistreg(FUN_comp)\n```\n\n= Going further\n<going-further>\n\\@Che2013 discuss inference for distribution regression, describe a\nbootstrap strategy, and explain how to construct simultaneous confidence\nsets.\n\n\\@Che2007 explain how one can rearrange estimates to ensure that the CDF\nis weakly increasing. (h/t Apoorva Lal.)\n"</script>
+<script id="calepin-website-source-data" type="application/json">"#import \"@preview/calepin:0.0.1\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Distribution regression in R], author: \"Vincent Arel-Bundock\")\n#metadata((title: \"Distribution regression in R\", author: \"Vincent Arel-Bundock\", date: \"2023-03-04\", kind: \"post\", hidden: true)) <website-metadata>\n```r\n#| echo: false\nnoalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n```\n\n= Distribution regression in R\n```r\n#| echo: false\n#| results: hide\n#| warning: false\n#| message: false\nokabeito <- c('#E69F00', '#56B4E9', '#009E73', '#F0E442', '#0072B2', '#D55E00', '#CC79A7', '#999999', '#000000')\noptions(ggplot2.discrete.fill = okabeito)\noptions(ggplot2.discrete.colour = okabeito)\n# hrbrthemes::import_roboto_condensed()\nlibrary(ggplot2)\nggplot2::theme_set(ggplot2::theme_bw())\n```\n\nThis notebook introduces \"Distribution Regression\", an alternative to\nquantile regression which can be used to explore treatment effect\nheterogeneity.\n\nWarning: This notebook is #emph[not] authoritative. These are\nessentially reading/coding notes, written as I was trying to figure this\nstuff out for myself. Please report mistakes and send me your comments.\n\n= Case study: restaurant inspections\n<case-study-restaurant-inspections>\nTo illustrate, we will use the restaurant inspections data used in\n\\@Hun2022. These data are available in the `causaldata` package for `R`,\nor in the\n#link(\"https://vincentarelbundock.github.io/Rdatasets/\")[`Rdatasets` archive].\n\n```r\n#| message: false\nlibrary(ggplot2)\nlibrary(marginaleffects)\nlibrary(modelsummary)\n\ndat <- read.csv(\"https://vincentarelbundock.github.io/Rdatasets/csv/causaldata/restaurant_inspections.csv\")\nhead(dat)\n```\n\nOur goal is to check if there is a difference in the inspection scores\nwhen the inspection is conducted on a weekday or during the weekend,\ncontrolling for the year of inspection and the number of locations in\nthe restaurant chain.\n\nA first step can be to plot the empirical cumulative distribution\nfunction for those two groups:\n\n```r\nggplot(dat, aes(inspection_score, color = Weekend)) + stat_ecdf()\n```\n\nThe graph above suggests that restaurants inspected during the weekend\ntend to obtain higher scores than restaurants inspected during the week.\n\nTo see if this holds after controlling for observables we estimate a\nlinear regression model with an interaction term to allow the\ncoefficients on year and number of locations to vary between weekdays\nand weekends:\n\n```r\n#| results: \"typst\"\nmod <- lm(inspection_score ~ Weekend * (Year + NumberofLocations), data = dat)\nmodelsummary(mod)\n```\n\n= Average predictions and contrasts\n<average-predictions-and-contrasts>\nThe interactions make this model a bit difficult to interpret. Using the\n`marginaleffects` package, we can easily compute more meaningful\nquantities.\n\nTo begin, we estimate average predicted scores for restaurants\ninspected, by subgroups of our variable of interest:\n\n```r\navg_predictions(mod, by = \"Weekend\")\n```\n\nUnder the hood, `avg_predictions()` computed the predicted value for\neach of the observations in the original dataset, and took the average\nby subgroup. The difference between the predictions in the two rows\nabove represents the combination of two phenomena: the conditional\nassociation between `Weekend` and `inspection_score`, but also the fact\nthat the distribution of covariates is different for restaurants\ninspected during weekdays or weekends. This is analogous to what\n\\@Che2013 call the \"structural\" and the \"compositional\" effects.\n\nAn alternative approach is to compute average #emph[counterfactual]\npredictions. We proceed in 3 steps:\n\n+ Replicate the full dataset twice, setting `Weekend=0` in the first\n  dataset and `Weekend=1` in the second, while holding all other\n  covariates at their original values.\n+ Estimate predicted outcomes in both datasets.\n+ Report the means in each dataset.\n\nTo do this, we can simply add a `variables` argument to the previous\ncall:\n\n```r\navg_predictions(mod, variables = \"Weekend\", by = \"Weekend\")\n```\n\nNotice that the average counterfactual predictions are slightly\ndifferent from our initial estimates. This is because we have now\nmarginalized over exactly the same distribution of covariates in the\nweekday and weekend counterfactual groups.\n\nWe can compute these average predictions:\n\n```r\navg_predictions(mod,\n  variables = \"Weekend\",\n  by = \"Weekend\",\n  hypothesis = ~revpairwise)\n```\n\nEquivalently,\n\n```r\navg_comparisons(mod, variables = \"Weekend\")\n```\n\n= Regression on a quantile of the outcome\n<regression-on-a-quantile-of-the-outcome>\nAbove, we provided one-number summaries with a single focus on the mean.\nBut instead of modelling the outcome on its natural scale, we could\nmodel the probability that the outcome for a given observation lies\nbelow some quantile threshold. For example, the 30th percentile of\n`inspection_score` is:\n\n```r\nqtile <- quantile(dat$inspection_score, prob = .30)\nqtile\n```\n\nWe can predict the probability that any given observation will fall\nbelow that threshold using a logit model:\n\n```r\nmod <- glm(inspection_score < qtile ~ Weekend * (Year + NumberofLocations), data = dat, family = binomial)\n```\n\n```r\n#| results: \"typst\"\nmodelsummary(mod)\n```\n\n```r\npredictions(mod)\n```\n\nAnd we can estimate the average probability that inspection scores fall\nbelow `r qtile`:\n\n```r\navg_predictions(mod, by = \"Weekend\", type = \"response\")\n```\n\nThe average effect of `Weekend` on the probability that\n`inspection_score` falls below its 30th percentile value is:\n\n```r\navg_comparisons(mod, variables = \"Weekend\")\n```\n\nNotice that this is very different from the contrast that we computed in\nthe previous section.\n\n= Distribution regression\n<distribution-regression>\nThe \"distribution regression\" approach is just a repeated application of\nthe strategy in the previous section. It allows us to measure the\nassociation between the predictor of interest and the outcome at\ndifferent quantiles of the outcome. This approach is a simple and\nconvenient alternative to quantile regression.\n\nWhat makes distribution regression especially attractive is that since\nwe can apply it by repeated application of simple regression models, it\nis easy to customize for specific quantities of interest or\nidentification assumptions.\n\nFor example, we could define 4 distinct quantities of interest using\n`marginaleffects` function:\n\n```r\n# Average predictions for Weekend=TRUE and Weekend=FALSE\n# Covariates held at their subgroup-specific observed values\nFUN_pred_observed <- function(x) avg_predictions(x, by = \"Weekend\")\n\n# Average predictions for Weekend=TRUE and Weekend=FALSE\n# Covariates held at counterfactual values, identical in both subgroups\nFUN_pred_counterfactual <- function(x) avg_predictions(x, variables = \"Weekend\", by = \"Weekend\")\n\n# Average predictions for Weekend=TRUE and Weekend=FALSE\n# Covariates held at Year=2010 and NumberofLocations=30\nFUN_pred_fixed <- function(x) avg_predictions(x,\n  by = \"Weekend\",\n  newdata = datagrid(Weekend = c(TRUE, FALSE), NumberofLocations = 30, Year = 2010))\n\n# Average contrast between Weekend=TRUE and Weekend=FALSE\nFUN_comp <- function(x) avg_comparisons(x, variables = \"Weekend\")\n```\n\nNow we can apply these functions to a series of regression models with\nquantiles of `inspection_score` and plot the results:\n\n```r\n#| warning: false\ndistreg <- function(FUN) {\n  out <- NULL\n  for (qtile in 1:9 / 10) {\n    # find quantile value\n    threshold <- quantile(dat$inspection_score, prob = qtile, na.rm = TRUE)\n    # model with binary dependent variable\n    f <- inspection_score < threshold ~ Weekend * (Year + NumberofLocations)\n    model <- glm(f, data = dat, family = binomial)\n    # quantity of interest\n    tmp <- FUN(model) \n    # save quantile for plotting\n    tmp$quantiles <- qtile\n    out <- rbind(out, tmp)\n  }\n  if (!\"Weekend\" %in% colnames(out)) out[[\"Weekend\"]] <- \"Difference\"\n  ggplot(out, aes(x = quantiles, y = estimate, ymin = conf.low, ymax = conf.high, fill = Weekend)) +\n    geom_ribbon(alpha = .3) +\n    geom_line()\n}\n```\n\n```r\n#| warning: false\ndistreg(FUN_pred_observed)\n```\n\nThe curves above can be interpreted as CDFs. They suggest that when we\nhold covariates at subgroup-specific observed values, the probability of\nobtaining higher scores are greater on a weekend than on a weekday. This\nobservation holds at all nearly all quantiles of the outcome variable,\nexcept at the very top of the evaluation scale, where the day of\ninspection does not appear to make a difference.\n\nNote that the CDFs do vary quite a bit depending on the quantity of\ninterest:\n\n```r\n#| warning: false\ndistreg(FUN_pred_counterfactual)\n\ndistreg(FUN_pred_fixed)\n\ndistreg(FUN_comp)\n```\n\n= Going further\n<going-further>\n\\@Che2013 discuss inference for distribution regression, describe a\nbootstrap strategy, and explain how to construct simultaneous confidence\nsets.\n\n\\@Che2007 explain how one can rearrange estimates to ensure that the CDF\nis weakly increasing. (h/t Apoorva Lal.)\n"</script>
 </head><body>
     <header class="academic-topbar calepin-site-topbar">
         <nav class="academic-nav calepin-site-nav" aria-label="Site">
@@ -1080,7 +1080,21 @@ a:has(.calepin-nav-icon) {
     </header>
     <div class="academic-page calepin-reading-page">
         <main class="academic-main calepin-content" data-pagefind-body>
-            <h2 id="distribution-regression-in-r">Distribution regression in R</h2><div class="sourceCode" data-lang="R"><pre><code data-lang="r">okabeito <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">c</span>(<span class="calepin-syntax-t3">'</span>#E69F00<span class="calepin-syntax-t3">'</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">'</span>#56B4E9<span class="calepin-syntax-t3">'</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">'</span>#009E73<span class="calepin-syntax-t3">'</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">'</span>#F0E442<span class="calepin-syntax-t3">'</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">'</span>#0072B2<span class="calepin-syntax-t3">'</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">'</span>#D55E00<span class="calepin-syntax-t3">'</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">'</span>#CC79A7<span class="calepin-syntax-t3">'</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">'</span>#999999<span class="calepin-syntax-t3">'</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">'</span>#000000<span class="calepin-syntax-t3">'</span>)
+            <div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">noalign</span> <span class="calepin-syntax-t4">&lt;-</span> function(<span class="calepin-syntax-t5">x</span>) {
+    x <span class="calepin-syntax-t4">&lt;-</span> tinytable::<span class="calepin-syntax-t1">theme_tinytable</span>(x)
+    <span class="calepin-syntax-t1">fn</span> <span class="calepin-syntax-t4">&lt;-</span> function(<span class="calepin-syntax-t5">table</span>) {
+        if (table@output <span class="calepin-syntax-t3">!=</span> <span class="calepin-syntax-t3">"</span>typst<span class="calepin-syntax-t3">"</span>) {
+            return(table)
+        }
+        tab <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">unlist</span>(<span class="calepin-syntax-t1">strsplit</span>(table@table_string<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">"</span>\\n<span class="calepin-syntax-t3">"</span>))
+        idx <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">grepl</span>(<span class="calepin-syntax-t3">"</span>^\\s*#align\\(center, \\[\\s*$|^\\s*\\]\\) // end align\\s*$<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> tab)
+        table@table_string <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">paste</span>(tab[<span class="calepin-syntax-t3">!</span>idx]<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">collapse</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>\n<span class="calepin-syntax-t3">"</span>)
+        return(table)
+    }
+    x <span class="calepin-syntax-t4">&lt;-</span> tinytable::<span class="calepin-syntax-t1">style_tt</span>(x<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">finalize</span> <span class="calepin-syntax-t4">=</span> fn)
+    return(x)
+}
+<span class="calepin-syntax-t1">options</span>(<span class="calepin-syntax-t5">tinytable_tt_theme</span> <span class="calepin-syntax-t4">=</span> noalign)</code></pre></div><h2 id="distribution-regression-in-r">Distribution regression in R</h2><div class="sourceCode" data-lang="R"><pre><code data-lang="r">okabeito <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">c</span>(<span class="calepin-syntax-t3">'</span>#E69F00<span class="calepin-syntax-t3">'</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">'</span>#56B4E9<span class="calepin-syntax-t3">'</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">'</span>#009E73<span class="calepin-syntax-t3">'</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">'</span>#F0E442<span class="calepin-syntax-t3">'</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">'</span>#0072B2<span class="calepin-syntax-t3">'</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">'</span>#D55E00<span class="calepin-syntax-t3">'</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">'</span>#CC79A7<span class="calepin-syntax-t3">'</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">'</span>#999999<span class="calepin-syntax-t3">'</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">'</span>#000000<span class="calepin-syntax-t3">'</span>)
 <span class="calepin-syntax-t1">options</span>(<span class="calepin-syntax-t5">ggplot2.discrete.fill</span> <span class="calepin-syntax-t4">=</span> okabeito)
 <span class="calepin-syntax-t1">options</span>(<span class="calepin-syntax-t5">ggplot2.discrete.colour</span> <span class="calepin-syntax-t4">=</span> okabeito)
 <span class="calepin-syntax-t3">#</span> hrbrthemes::import_roboto_condensed()
@@ -1104,109 +1118,7 @@ dat <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1"
 4   FALSE
 5   FALSE
 6   FALSE</code></pre></div><p>Our goal is to check if there is a difference in the inspection scores when the inspection is conducted on a weekday or during the weekend, controlling for the year of inspection and the number of locations in the restaurant chain.</p><p>A first step can be to plot the empirical cumulative distribution function for those two groups:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">ggplot</span>(dat<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">aes</span>(inspection_score<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">color</span> <span class="calepin-syntax-t4">=</span> Weekend)) <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">stat_ecdf</span>()</code></pre></div><p>The graph above suggests that restaurants inspected during the weekend tend to obtain higher scores than restaurants inspected during the week.</p><p>To see if this holds after controlling for observables we estimate a linear regression model with an interaction term to allow the coefficients on year and number of locations to vary between weekdays and weekends:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">mod <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">lm</span>(inspection_score ~ Weekend <span class="calepin-syntax-t3">*</span> (Year <span class="calepin-syntax-t3">+</span> NumberofLocations)<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">data</span> <span class="calepin-syntax-t4">=</span> dat)
-<span class="calepin-syntax-t1">modelsummary</span>(mod)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>#show figure: set block(breakable: false)
-#figure( // start preamble figure
-  
-  kind: "tinytable",
-  supplement: "Table", // end preamble figure
-
-block[ // start block
-
-  #let style-dict = (
-    // tinytable style-dict after
-    "0_1": 0, "1_1": 0, "2_1": 0, "3_1": 0, "4_1": 0, "5_1": 0, "6_1": 0, "7_1": 0, "8_1": 0, "9_1": 0, "10_1": 0, "11_1": 0, "12_1": 0, "13_1": 0, "14_1": 0, "15_1": 0, "16_1": 0, "17_1": 0, "18_1": 0, "19_1": 0, "20_1": 0, "0_0": 1, "1_0": 1, "2_0": 1, "3_0": 1, "4_0": 1, "5_0": 1, "6_0": 1, "7_0": 1, "8_0": 1, "9_0": 1, "10_0": 1, "11_0": 1, "12_0": 1, "13_0": 1, "14_0": 1, "15_0": 1, "16_0": 1, "17_0": 1, "18_0": 1, "19_0": 1, "20_0": 1
-  )
-
-  #let style-array = ( 
-    // tinytable cell style after
-    (align: center,),
-    (align: left,),
-  )
-
-  // Helper function to get cell style
-  #let get-style(x, y) = {
-    let key = str(y) + "_" + str(x)
-    if key in style-dict { style-array.at(style-dict.at(key)) } else { none }
-  }
-
-  // tinytable align-default-array before
-  #let align-default-array = ( left, left, ) // tinytable align-default-array here
-  #show table.cell: it => {
-    if style-array.len() == 0 { return it }
-    
-    let style = get-style(it.x, it.y)
-    if style == none { return it }
-    
-    let tmp = it
-    if ("fontsize" in style) { tmp = text(size: style.fontsize, tmp) }
-    if ("color" in style) { tmp = text(fill: style.color, tmp) }
-    if ("indent" in style) { tmp = pad(left: style.indent, tmp) }
-    if ("underline" in style) { tmp = underline(tmp) }
-    if ("italic" in style) { tmp = emph(tmp) }
-    if ("bold" in style) { tmp = strong(tmp) }
-    if ("mono" in style) { tmp = math.mono(tmp) }
-    if ("strikeout" in style) { tmp = strike(tmp) }
-    if ("smallcaps" in style) { tmp = smallcaps(tmp) }
-    tmp
-  }
-
-  #align(center, [
-
-  #table( // tinytable table start
-    columns: (auto, auto),
-    stroke: none,
-    rows: auto,
-    align: (x, y) => {
-      let style = get-style(x, y)
-      if style != none and "align" in style { style.align } else { left }
-    },
-    fill: (x, y) => {
-      let style = get-style(x, y)
-      if style != none and "background" in style { style.background }
-    },
- table.hline(y: 1, start: 0, end: 2, stroke: 0.05em + black),
- table.hline(y: 13, start: 0, end: 2, stroke: 0.05em + black),
- table.hline(y: 21, start: 0, end: 2, stroke: 0.08em + black),
- table.hline(y: 0, start: 0, end: 2, stroke: 0.08em + black),
-    // tinytable lines before
-
-    // tinytable header start
-    table.header(
-      repeat: true,
-[ ], [(1)],
-    ),
-    // tinytable header end
-
-    // tinytable cell content after
-[(Intercept)], [225.651],
-[], [(12.472)],
-[WeekendTRUE], [-55.462],
-[], [(130.256)],
-[Year], [-0.065],
-[], [(0.006)],
-[NumberofLocations], [-0.019],
-[], [(0.000)],
-[WeekendTRUE × Year], [0.028],
-[], [(0.065)],
-[WeekendTRUE × NumberofLocations], [-0.009],
-[], [(0.008)],
-[Num.Obs.], [27178],
-[R2], [0.069],
-[R2 Adj.], [0.069],
-[AIC], [174873.7],
-[BIC], [174931.2],
-[Log.Lik.], [-87429.866],
-[F], [401.830],
-[RMSE], [6.04],
-
-    // tinytable footer after
-
-  ) // end table
-
-  ]) // end align
-
-] // end block
-) // end figure</code></pre></div><h2 id="average-predictions-and-contrasts">Average predictions and contrasts</h2><p>The interactions make this model a bit difficult to interpret. Using the <code>marginaleffects</code> package, we can easily compute more meaningful quantities.</p><p>To begin, we estimate average predicted scores for restaurants inspected, by subgroups of our variable of interest:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">avg_predictions</span>(mod<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">by</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>Weekend<span class="calepin-syntax-t3">"</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>
+<span class="calepin-syntax-t1">modelsummary</span>(mod)</code></pre></div><figure><table><thead><tr><th></th><th>(1)</th></tr></thead><tbody><tr><td>(Intercept)</td><td>225.651</td></tr><tr><td></td><td>(12.472)</td></tr><tr><td>WeekendTRUE</td><td>−55.462</td></tr><tr><td></td><td>(130.256)</td></tr><tr><td>Year</td><td>−0.065</td></tr><tr><td></td><td>(0.006)</td></tr><tr><td>NumberofLocations</td><td>−0.019</td></tr><tr><td></td><td>(0.000)</td></tr><tr><td>WeekendTRUE × Year</td><td>0.028</td></tr><tr><td></td><td>(0.065)</td></tr><tr><td>WeekendTRUE × NumberofLocations</td><td>−0.009</td></tr><tr><td></td><td>(0.008)</td></tr><tr><td>Num.Obs.</td><td>27178</td></tr><tr><td>R2</td><td>0.069</td></tr><tr><td>R2 Adj.</td><td>0.069</td></tr><tr><td>AIC</td><td>174873.7</td></tr><tr><td>BIC</td><td>174931.2</td></tr><tr><td>Log.Lik.</td><td>−87429.866</td></tr><tr><td>F</td><td>401.830</td></tr><tr><td>RMSE</td><td>6.04</td></tr></tbody></table></figure><h2 id="average-predictions-and-contrasts">Average predictions and contrasts</h2><p>The interactions make this model a bit difficult to interpret. Using the <code>marginaleffects</code> package, we can easily compute more meaningful quantities.</p><p>To begin, we estimate average predicted scores for restaurants inspected, by subgroups of our variable of interest:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">avg_predictions</span>(mod<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">by</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>Weekend<span class="calepin-syntax-t3">"</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>
  Weekend Estimate Std. Error    z Pr(>|z|)   S 2.5 % 97.5 %
    FALSE     93.6     0.0368 2546   &lt;0.001 Inf  93.6   93.7
     TRUE     95.7     0.4167  230   &lt;0.001 Inf  94.9   96.5
@@ -1231,109 +1143,8 @@ Term: Weekend
 Type: response
 Comparison: TRUE - FALSE</code></pre></div><h2 id="regression-on-a-quantile-of-the-outcome">Regression on a quantile of the outcome</h2><p>Above, we provided one-number summaries with a single focus on the mean. But instead of modelling the outcome on its natural scale, we could model the probability that the outcome for a given observation lies below some quantile threshold. For example, the 30th percentile of <code>inspection_score</code> is:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">qtile <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">quantile</span>(dat$inspection_score<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">prob</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">30</span>)
 qtile</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>30% 
- 91</code></pre></div><p>We can predict the probability that any given observation will fall below that threshold using a logit model:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">mod <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">glm</span>(inspection_score <span class="calepin-syntax-t3">&lt;</span> qtile ~ Weekend <span class="calepin-syntax-t3">*</span> (Year <span class="calepin-syntax-t3">+</span> NumberofLocations)<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">data</span> <span class="calepin-syntax-t4">=</span> dat<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">family</span> <span class="calepin-syntax-t4">=</span> binomial)
-<span class="calepin-syntax-t1">modelsummary</span>(mod)
-
-<span class="calepin-syntax-t1">predictions</span>(mod)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>#show figure: set block(breakable: false)
-#figure( // start preamble figure
-  
-  kind: "tinytable",
-  supplement: "Table", // end preamble figure
-
-block[ // start block
-
-  #let style-dict = (
-    // tinytable style-dict after
-    "0_1": 0, "1_1": 0, "2_1": 0, "3_1": 0, "4_1": 0, "5_1": 0, "6_1": 0, "7_1": 0, "8_1": 0, "9_1": 0, "10_1": 0, "11_1": 0, "12_1": 0, "13_1": 0, "14_1": 0, "15_1": 0, "16_1": 0, "17_1": 0, "0_0": 1, "1_0": 1, "2_0": 1, "3_0": 1, "4_0": 1, "5_0": 1, "6_0": 1, "7_0": 1, "8_0": 1, "9_0": 1, "10_0": 1, "11_0": 1, "12_0": 1, "13_0": 1, "14_0": 1, "15_0": 1, "16_0": 1, "17_0": 1
-  )
-
-  #let style-array = ( 
-    // tinytable cell style after
-    (align: center,),
-    (align: left,),
-  )
-
-  // Helper function to get cell style
-  #let get-style(x, y) = {
-    let key = str(y) + "_" + str(x)
-    if key in style-dict { style-array.at(style-dict.at(key)) } else { none }
-  }
-
-  // tinytable align-default-array before
-  #let align-default-array = ( left, left, ) // tinytable align-default-array here
-  #show table.cell: it => {
-    if style-array.len() == 0 { return it }
-    
-    let style = get-style(it.x, it.y)
-    if style == none { return it }
-    
-    let tmp = it
-    if ("fontsize" in style) { tmp = text(size: style.fontsize, tmp) }
-    if ("color" in style) { tmp = text(fill: style.color, tmp) }
-    if ("indent" in style) { tmp = pad(left: style.indent, tmp) }
-    if ("underline" in style) { tmp = underline(tmp) }
-    if ("italic" in style) { tmp = emph(tmp) }
-    if ("bold" in style) { tmp = strong(tmp) }
-    if ("mono" in style) { tmp = math.mono(tmp) }
-    if ("strikeout" in style) { tmp = strike(tmp) }
-    if ("smallcaps" in style) { tmp = smallcaps(tmp) }
-    tmp
-  }
-
-  #align(center, [
-
-  #table( // tinytable table start
-    columns: (auto, auto),
-    stroke: none,
-    rows: auto,
-    align: (x, y) => {
-      let style = get-style(x, y)
-      if style != none and "align" in style { style.align } else { left }
-    },
-    fill: (x, y) => {
-      let style = get-style(x, y)
-      if style != none and "background" in style { style.background }
-    },
- table.hline(y: 1, start: 0, end: 2, stroke: 0.05em + black),
- table.hline(y: 13, start: 0, end: 2, stroke: 0.05em + black),
- table.hline(y: 18, start: 0, end: 2, stroke: 0.08em + black),
- table.hline(y: 0, start: 0, end: 2, stroke: 0.08em + black),
-    // tinytable lines before
-
-    // tinytable header start
-    table.header(
-      repeat: true,
-[ ], [(1)],
-    ),
-    // tinytable header end
-
-    // tinytable cell content after
-[(Intercept)], [-35.138],
-[], [(4.806)],
-[WeekendTRUE], [-41.335],
-[], [(72.576)],
-[Year], [0.017],
-[], [(0.002)],
-[NumberofLocations], [0.006],
-[], [(0.000)],
-[WeekendTRUE × Year], [0.020],
-[], [(0.036)],
-[WeekendTRUE × NumberofLocations], [0.017],
-[], [(0.007)],
-[Num.Obs.], [27178],
-[AIC], [30590.4],
-[BIC], [30639.7],
-[F], [174.844],
-[RMSE], [0.43],
-
-    // tinytable footer after
-
-  ) // end table
-
-  ]) // end align
-
-] // end block
-) // end figure</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>
+ 91</code></pre></div><p>We can predict the probability that any given observation will fall below that threshold using a logit model:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">mod <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">glm</span>(inspection_score <span class="calepin-syntax-t3">&lt;</span> qtile ~ Weekend <span class="calepin-syntax-t3">*</span> (Year <span class="calepin-syntax-t3">+</span> NumberofLocations)<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">data</span> <span class="calepin-syntax-t4">=</span> dat<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">family</span> <span class="calepin-syntax-t4">=</span> binomial)</code></pre></div><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">modelsummary</span>(mod)</code></pre></div><figure><table><thead><tr><th></th><th>(1)</th></tr></thead><tbody><tr><td>(Intercept)</td><td>−35.138</td></tr><tr><td></td><td>(4.806)</td></tr><tr><td>WeekendTRUE</td><td>−41.335</td></tr><tr><td></td><td>(72.576)</td></tr><tr><td>Year</td><td>0.017</td></tr><tr><td></td><td>(0.002)</td></tr><tr><td>NumberofLocations</td><td>0.006</td></tr><tr><td></td><td>(0.000)</td></tr><tr><td>WeekendTRUE × Year</td><td>0.020</td></tr><tr><td></td><td>(0.036)</td></tr><tr><td>WeekendTRUE × NumberofLocations</td><td>0.017</td></tr><tr><td></td><td>(0.007)</td></tr><tr><td>Num.Obs.</td><td>27178</td></tr><tr><td>AIC</td><td>30590.4</td></tr><tr><td>BIC</td><td>30639.7</td></tr><tr><td>F</td><td>174.844</td></tr><tr><td>RMSE</td><td>0.43</td></tr></tbody></table></figure><div class="cell-output cell-output-stdout"><pre><code>Profiled confidence intervals may take longer time to compute.
+  Use `ci_method="wald"` for faster computation of CIs.</code></pre></div><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">predictions</span>(mod)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>
  Estimate Pr(>|z|)     S 2.5 % 97.5 %
     0.231   &lt;0.001   Inf 0.223  0.239
     0.286   &lt;0.001   Inf 0.279  0.293
@@ -1346,8 +1157,7 @@ block[ // start block
     0.374   &lt;0.001 272.5 0.362  0.386
     0.374   &lt;0.001 272.5 0.362  0.386
     0.374   &lt;0.001 272.5 0.362  0.386
-Type: invlink(link)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Profiled confidence intervals may take longer time to compute.
-  Use `ci_method="wald"` for faster computation of CIs.</code></pre></div><p>And we can estimate the average probability that inspection scores fall below <code>r qtile</code>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">avg_predictions</span>(mod<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">by</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>Weekend<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">type</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>response<span class="calepin-syntax-t3">"</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>
+Type: invlink(link)</code></pre></div><p>And we can estimate the average probability that inspection scores fall below <code>r qtile</code>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">avg_predictions</span>(mod<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">by</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>Weekend<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">type</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>response<span class="calepin-syntax-t3">"</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>
  Weekend Estimate Std. Error      z Pr(>|z|)    S  2.5 % 97.5 %
    FALSE    0.273    0.00265 103.10   &lt;0.001  Inf 0.2677  0.278
     TRUE    0.138    0.02208   6.25   &lt;0.001 31.2 0.0948  0.181

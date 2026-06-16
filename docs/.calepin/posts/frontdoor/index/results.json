@@ -12,6 +12,32 @@
         "output": true,
         "results": "verbatim",
         "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": []
+    },
+    "chunk-2": {
+      "label": "chunk-2",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": false,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
         "message": false,
         "placeholder": true,
         "fig-width": "80%",
@@ -35,8 +61,8 @@
         }
       ]
     },
-    "chunk-2": {
-      "label": "chunk-2",
+    "chunk-3": {
+      "label": "chunk-3",
       "engine": "r",
       "status": "ok",
       "options": {
@@ -66,32 +92,6 @@
           "level": "warning"
         }
       ]
-    },
-    "chunk-3": {
-      "label": "chunk-3",
-      "engine": "r",
-      "status": "ok",
-      "options": {
-        "echo": true,
-        "output": true,
-        "results": "verbatim",
-        "warning": true,
-        "message": true,
-        "placeholder": true,
-        "fig-width": "70%",
-        "fig-height": null,
-        "fig-align": "center",
-        "fig-responsive": true,
-        "fig-link": null,
-        "fig-caption": null,
-        "fig-cap-location": null,
-        "fig-alt-text": null,
-        "fig-subcaptions": null,
-        "fig-layout-columns": null,
-        "fig-layout-rows": null,
-        "kind": null
-      },
-      "items": []
     },
     "chunk-4": {
       "label": "chunk-4",
@@ -143,6 +143,32 @@
         "fig-layout-rows": null,
         "kind": null
       },
+      "items": []
+    },
+    "chunk-6": {
+      "label": "chunk-6",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
       "items": [
         {
           "type": "stream",
@@ -151,8 +177,8 @@
         }
       ]
     },
-    "chunk-6": {
-      "label": "chunk-6",
+    "chunk-7": {
+      "label": "chunk-7",
       "engine": "r",
       "status": "ok",
       "options": {
@@ -180,14 +206,14 @@
           "type": "display",
           "data": {
             "text/x-typst": {
-              "path": "/.calepin/posts/frontdoor/index/figures/chunk-6.typ"
+              "path": "/.calepin/posts/frontdoor/index/figures/chunk-7.typ"
             }
           }
         }
       ]
     },
-    "chunk-7": {
-      "label": "chunk-7",
+    "chunk-8": {
+      "label": "chunk-8",
       "engine": "r",
       "status": "ok",
       "options": {
@@ -228,8 +254,8 @@
         }
       ]
     },
-    "chunk-8": {
-      "label": "chunk-8",
+    "chunk-9": {
+      "label": "chunk-9",
       "engine": "r",
       "status": "ok",
       "options": {
@@ -260,8 +286,8 @@
         }
       ]
     },
-    "chunk-9": {
-      "label": "chunk-9",
+    "chunk-10": {
+      "label": "chunk-10",
       "engine": "r",
       "status": "ok",
       "options": {

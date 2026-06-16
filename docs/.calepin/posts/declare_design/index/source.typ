@@ -9,6 +9,24 @@
 
 #set document(title: [Simulation-based power calculations and model assessment with R and DeclareDesign], author: "Vincent Arel-Bundock")
 #metadata((title: "Simulation-based power calculations and model assessment with R and DeclareDesign", author: "Vincent Arel-Bundock", date: "2021-02-04", kind: "post", hidden: true)) <website-metadata>
+```r
+#| echo: false
+noalign <- function(x) {
+    x <- tinytable::theme_tinytable(x)
+    fn <- function(table) {
+        if (table@output != "typst") {
+            return(table)
+        }
+        tab <- unlist(strsplit(table@table_string, "\\n"))
+        idx <- grepl("^\\s*#align\\(center, \\[\\s*$|^\\s*\\]\\) // end align\\s*$", tab)
+        table@table_string <- paste(tab[!idx], collapse = "\n")
+        return(table)
+    }
+    x <- tinytable::style_tt(x, finalize = fn)
+    return(x)
+}
+options(tinytable_tt_theme = noalign)
+```
 
 = Simulation-based power calculations and model assessment with R and DeclareDesign
 ```r

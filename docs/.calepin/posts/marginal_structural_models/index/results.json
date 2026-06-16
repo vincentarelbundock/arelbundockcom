@@ -14,6 +14,32 @@
         "warning": true,
         "message": true,
         "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": []
+    },
+    "chunk-2": {
+      "label": "chunk-2",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": false,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
         "fig-width": "85%",
         "fig-height": null,
         "fig-align": "center",
@@ -35,8 +61,8 @@
         }
       ]
     },
-    "chunk-2": {
-      "label": "chunk-2",
+    "chunk-3": {
+      "label": "chunk-3",
       "engine": "r",
       "status": "ok",
       "options": {
@@ -67,8 +93,8 @@
         }
       ]
     },
-    "chunk-3": {
-      "label": "chunk-3",
+    "chunk-4": {
+      "label": "chunk-4",
       "engine": "r",
       "status": "ok",
       "options": {
@@ -99,32 +125,6 @@
         }
       ]
     },
-    "chunk-4": {
-      "label": "chunk-4",
-      "engine": "r",
-      "status": "ok",
-      "options": {
-        "echo": true,
-        "output": true,
-        "results": "verbatim",
-        "warning": true,
-        "message": true,
-        "placeholder": true,
-        "fig-width": "100%",
-        "fig-height": null,
-        "fig-align": "center",
-        "fig-responsive": true,
-        "fig-link": null,
-        "fig-caption": null,
-        "fig-cap-location": null,
-        "fig-alt-text": null,
-        "fig-subcaptions": null,
-        "fig-layout-columns": null,
-        "fig-layout-rows": null,
-        "kind": null
-      },
-      "items": []
-    },
     "chunk-5": {
       "label": "chunk-5",
       "engine": "r",
@@ -136,7 +136,7 @@
         "warning": true,
         "message": true,
         "placeholder": true,
-        "fig-width": "70%",
+        "fig-width": "100%",
         "fig-height": null,
         "fig-align": "center",
         "fig-responsive": true,
@@ -175,13 +175,7 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "stream",
-          "name": "stdout",
-          "text": "  ID  N  T gamma\n1  1 20 20     0\n2  2 20 20     0\n3  3 20 20     0\n4  4 20 20     0\n5  5 20 20     0\n6  6 20 20     0"
-        }
-      ]
+      "items": []
     },
     "chunk-7": {
       "label": "chunk-7",
@@ -207,7 +201,13 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "  ID  N  T gamma\n1  1 20 20     0\n2  2 20 20     0\n3  3 20 20     0\n4  4 20 20     0\n5  5 20 20     0\n6  6 20 20     0"
+        }
+      ]
     },
     "chunk-8": {
       "label": "chunk-8",
@@ -251,7 +251,7 @@
         "fig-align": "center",
         "fig-responsive": true,
         "fig-link": null,
-        "fig-caption": "New simulation results.",
+        "fig-caption": null,
         "fig-cap-location": null,
         "fig-alt-text": null,
         "fig-subcaptions": null,
@@ -263,6 +263,32 @@
     },
     "chunk-10": {
       "label": "chunk-10",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": "New simulation results.",
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": []
+    },
+    "chunk-11": {
+      "label": "chunk-11",
       "engine": "r",
       "status": "ok",
       "options": {

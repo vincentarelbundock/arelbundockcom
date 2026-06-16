@@ -11,6 +11,24 @@
 
 #set document(title: [Making Sense of Sensitivity: Extending Omitted Variable Bias], author: "Vincent Arel-Bundock")
 #metadata((title: "Making Sense of Sensitivity: Extending Omitted Variable Bias", author: "Vincent Arel-Bundock", date: "2021-01-22", kind: "post", hidden: true)) <website-metadata>
+```r
+#| echo: false
+noalign <- function(x) {
+    x <- tinytable::theme_tinytable(x)
+    fn <- function(table) {
+        if (table@output != "typst") {
+            return(table)
+        }
+        tab <- unlist(strsplit(table@table_string, "\\n"))
+        idx <- grepl("^\\s*#align\\(center, \\[\\s*$|^\\s*\\]\\) // end align\\s*$", tab)
+        table@table_string <- paste(tab[!idx], collapse = "\n")
+        return(table)
+    }
+    x <- tinytable::style_tt(x, finalize = fn)
+    return(x)
+}
+options(tinytable_tt_theme = noalign)
+```
 
 = Making Sense of Sensitivity: Extending Omitted Variable Bias
 \@CinHaz2020 ask: How strong do omitted confounders have to be in order
@@ -49,7 +67,10 @@ mod = list(
 coef(mod$Confounded)["D"] 
 
 coef(mod$Correct)["D"] + coef(mod$Correct)["Z"] * coef(mod$Auxiliary)["D"]
+```
 
+```r
+#| results: "typst"
 modelsummary(mod, gof_omit = ".*")
 ```
 

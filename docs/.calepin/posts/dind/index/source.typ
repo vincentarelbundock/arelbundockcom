@@ -9,6 +9,24 @@
 
 #set document(title: [Event-study DiD with staggered treatment design], author: "Vincent Arel-Bundock")
 #metadata((title: "Event-study DiD with staggered treatment design", author: "Vincent Arel-Bundock", date: "2020-08-02", kind: "post", hidden: true)) <website-metadata>
+```r
+#| echo: false
+noalign <- function(x) {
+    x <- tinytable::theme_tinytable(x)
+    fn <- function(table) {
+        if (table@output != "typst") {
+            return(table)
+        }
+        tab <- unlist(strsplit(table@table_string, "\\n"))
+        idx <- grepl("^\\s*#align\\(center, \\[\\s*$|^\\s*\\]\\) // end align\\s*$", tab)
+        table@table_string <- paste(tab[!idx], collapse = "\n")
+        return(table)
+    }
+    x <- tinytable::style_tt(x, finalize = fn)
+    return(x)
+}
+options(tinytable_tt_theme = noalign)
+```
 
 = Event-study DiD with staggered treatment design
 This is another post in my series of attempts to learn the `data.table`

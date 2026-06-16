@@ -11,6 +11,24 @@
 
 #set document(title: [Nesting with data.table and tidyverse], author: "Vincent Arel-Bundock")
 #metadata((title: "Nesting with data.table and tidyverse", author: "Vincent Arel-Bundock", date: "2020-08-17", kind: "post", hidden: true)) <website-metadata>
+```r
+#| echo: false
+noalign <- function(x) {
+    x <- tinytable::theme_tinytable(x)
+    fn <- function(table) {
+        if (table@output != "typst") {
+            return(table)
+        }
+        tab <- unlist(strsplit(table@table_string, "\\n"))
+        idx <- grepl("^\\s*#align\\(center, \\[\\s*$|^\\s*\\]\\) // end align\\s*$", tab)
+        table@table_string <- paste(tab[!idx], collapse = "\n")
+        return(table)
+    }
+    x <- tinytable::style_tt(x, finalize = fn)
+    return(x)
+}
+options(tinytable_tt_theme = noalign)
+```
 
 = Nesting with data.table and tidyverse
 The `nest`/`unnest` programming pattern can be a useful way to organize
@@ -91,6 +109,7 @@ inside. We can do cool things with this list-column. For example, we can
 pass it directly to `modelsummary`:
 
 ```r
+#| results: "typst"
 modelsummary(dat$model)
 ```
 

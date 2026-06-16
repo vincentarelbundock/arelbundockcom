@@ -10,6 +10,32 @@
       "options": {
         "echo": false,
         "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": []
+    },
+    "chunk-2": {
+      "label": "chunk-2",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": false,
+        "output": true,
         "results": "hide",
         "warning": false,
         "message": false,
@@ -45,8 +71,8 @@
         }
       ]
     },
-    "chunk-2": {
-      "label": "chunk-2",
+    "chunk-3": {
+      "label": "chunk-3",
       "engine": "r",
       "status": "ok",
       "options": {
@@ -82,8 +108,8 @@
         }
       ]
     },
-    "chunk-3": {
-      "label": "chunk-3",
+    "chunk-4": {
+      "label": "chunk-4",
       "engine": "r",
       "status": "ok",
       "options": {

@@ -9,6 +9,24 @@
 
 #set document(title: [Distribution-Free Prediction Intervals with Conformal Inference using `R`], author: "Vincent Arel-Bundock")
 #metadata((title: "Distribution-Free Prediction Intervals with Conformal Inference using `R`", author: "Vincent Arel-Bundock", date: "2022-09-09", kind: "post", hidden: true)) <website-metadata>
+```r
+#| echo: false
+noalign <- function(x) {
+    x <- tinytable::theme_tinytable(x)
+    fn <- function(table) {
+        if (table@output != "typst") {
+            return(table)
+        }
+        tab <- unlist(strsplit(table@table_string, "\\n"))
+        idx <- grepl("^\\s*#align\\(center, \\[\\s*$|^\\s*\\]\\) // end align\\s*$", tab)
+        table@table_string <- paste(tab[!idx], collapse = "\n")
+        return(table)
+    }
+    x <- tinytable::style_tt(x, finalize = fn)
+    return(x)
+}
+options(tinytable_tt_theme = noalign)
+```
 
 = Distribution-Free Prediction Intervals with Conformal Inference using `R`
 Warning: This notebook is #emph[not] authoritative. I am very new to

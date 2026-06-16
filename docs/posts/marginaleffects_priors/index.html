@@ -1026,7 +1026,7 @@ a:has(.calepin-nav-icon) {
 
 
 
-<script id="calepin-website-source-data" type="application/json">"#import \"@preview/calepin:0.0.1\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Prior Predictive Checks with `marginaleffects` and `brms`], author: \"Vincent Arel-Bundock\")\n#metadata((title: \"Prior Predictive Checks with `marginaleffects` and `brms`\", author: \"Vincent Arel-Bundock\", date: \"2023-05-01\", kind: \"post\", hidden: true)) <website-metadata>\n\n= Prior Predictive Checks with `marginaleffects` and `brms`\n\n"</script>
+<script id="calepin-website-source-data" type="application/json">"#import \"@preview/calepin:0.0.1\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Prior Predictive Checks with `marginaleffects` and `brms`], author: \"Vincent Arel-Bundock\")\n#metadata((title: \"Prior Predictive Checks with `marginaleffects` and `brms`\", author: \"Vincent Arel-Bundock\", date: \"2023-05-01\", kind: \"post\", hidden: true)) <website-metadata>\n```r\n#| echo: false\nnoalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n```\n\n= Prior Predictive Checks with `marginaleffects` and `brms`\n\n"</script>
 </head><body>
     <header class="academic-topbar calepin-site-topbar">
         <nav class="academic-nav calepin-site-nav" aria-label="Site">
@@ -1080,7 +1080,21 @@ a:has(.calepin-nav-icon) {
     </header>
     <div class="academic-page calepin-reading-page">
         <main class="academic-main calepin-content" data-pagefind-body>
-            <h2 id="prior-predictive-checks-with-marginaleffects-and-brms">Prior Predictive Checks with <code>marginaleffects</code> and <code>brms</code></h2>
+            <div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">noalign</span> <span class="calepin-syntax-t4">&lt;-</span> function(<span class="calepin-syntax-t5">x</span>) {
+    x <span class="calepin-syntax-t4">&lt;-</span> tinytable::<span class="calepin-syntax-t1">theme_tinytable</span>(x)
+    <span class="calepin-syntax-t1">fn</span> <span class="calepin-syntax-t4">&lt;-</span> function(<span class="calepin-syntax-t5">table</span>) {
+        if (table@output <span class="calepin-syntax-t3">!=</span> <span class="calepin-syntax-t3">"</span>typst<span class="calepin-syntax-t3">"</span>) {
+            return(table)
+        }
+        tab <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">unlist</span>(<span class="calepin-syntax-t1">strsplit</span>(table@table_string<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">"</span>\\n<span class="calepin-syntax-t3">"</span>))
+        idx <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">grepl</span>(<span class="calepin-syntax-t3">"</span>^\\s*#align\\(center, \\[\\s*$|^\\s*\\]\\) // end align\\s*$<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> tab)
+        table@table_string <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">paste</span>(tab[<span class="calepin-syntax-t3">!</span>idx]<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">collapse</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>\n<span class="calepin-syntax-t3">"</span>)
+        return(table)
+    }
+    x <span class="calepin-syntax-t4">&lt;-</span> tinytable::<span class="calepin-syntax-t1">style_tt</span>(x<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">finalize</span> <span class="calepin-syntax-t4">=</span> fn)
+    return(x)
+}
+<span class="calepin-syntax-t1">options</span>(<span class="calepin-syntax-t5">tinytable_tt_theme</span> <span class="calepin-syntax-t4">=</span> noalign)</code></pre></div><h2 id="prior-predictive-checks-with-marginaleffects-and-brms">Prior Predictive Checks with <code>marginaleffects</code> and <code>brms</code></h2>
         </main>
     </div>
     

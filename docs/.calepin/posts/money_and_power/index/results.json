@@ -10,6 +10,32 @@
       "options": {
         "echo": false,
         "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": []
+    },
+    "chunk-2": {
+      "label": "chunk-2",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": false,
+        "output": true,
         "results": "hide",
         "warning": false,
         "message": false,
@@ -40,8 +66,8 @@
         }
       ]
     },
-    "chunk-2": {
-      "label": "chunk-2",
+    "chunk-3": {
+      "label": "chunk-3",
       "engine": "r",
       "status": "ok",
       "options": {
@@ -72,32 +98,6 @@
         }
       ]
     },
-    "chunk-3": {
-      "label": "chunk-3",
-      "engine": "r",
-      "status": "ok",
-      "options": {
-        "echo": true,
-        "output": true,
-        "results": "verbatim",
-        "warning": true,
-        "message": true,
-        "placeholder": true,
-        "fig-width": "70%",
-        "fig-height": null,
-        "fig-align": "center",
-        "fig-responsive": true,
-        "fig-link": null,
-        "fig-caption": null,
-        "fig-cap-location": null,
-        "fig-alt-text": null,
-        "fig-subcaptions": null,
-        "fig-layout-columns": null,
-        "fig-layout-rows": null,
-        "kind": null
-      },
-      "items": []
-    },
     "chunk-4": {
       "label": "chunk-4",
       "engine": "r",
@@ -122,13 +122,7 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "stream",
-          "name": "stdout",
-          "text": "   ID          e D b0          Y\n1 001 -0.3184780 0  0 -0.3184780\n2 002 -0.4445514 0  0 -0.4445514\n3 003  0.9546635 1  0  1.1546635"
-        }
-      ]
+      "items": []
     },
     "chunk-5": {
       "label": "chunk-5",
@@ -158,7 +152,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "   ID          e D b0          Y\n1 001 -1.3002125 1  0 -1.1002125\n2 002 -0.4202155 0  0 -0.4202155\n3 003 -0.6700966 0  0 -0.6700966"
+          "text": "   ID         e D b0         Y\n1 001  1.202600 0  0  1.202600\n2 002  1.028647 0  0  1.028647\n3 003 -1.710507 0  0 -1.710507"
         }
       ]
     },
@@ -190,7 +184,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "  term   estimate\nD  OLS -0.2861626"
+          "text": "   ID          e D b0          Y\n1 001 -0.1921864 0  0 -0.1921864\n2 002 -1.1191944 0  0 -1.1191944\n3 003  0.1316057 0  0  0.1316057"
         }
       ]
     },
@@ -222,7 +216,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "  term contrast   estimate std.error statistic  p.value  s.value   conf.low conf.high\n1    D    1 - 0 -0.2861626 0.2225631  -1.28576 0.198527 2.332593 -0.7223782  0.150053"
+          "text": "  term   estimate\nD  OLS -0.1040933"
         }
       ]
     },
@@ -254,7 +248,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 7 secs.\n\n Design Inquiry Term Mean Estimand Mean Estimate Bias SD Estimate RMSE Power Coverage N Sims\n design     ATE    D          0.20          0.21 0.01        0.21 0.21  0.19     0.94    500"
+          "text": "  term contrast   estimate std.error  statistic   p.value   s.value   conf.low conf.high\n1    D    1 - 0 -0.1040933 0.2022518 -0.5146716 0.6067825 0.7207485 -0.5004996 0.2923131"
         }
       ]
     },
@@ -286,7 +280,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 9 secs.\n\n   Design sample_size treatment_effect Inquiry Term Mean Estimand Mean Estimate  Bias SD Estimate RMSE Power Coverage N Sims\n design_1         100              0.2     ATE    D          0.20          0.20  0.00        0.20 0.20  0.15     0.96    500\n design_2         500              0.2     ATE    D          0.20          0.19 -0.01        0.09 0.09  0.59     0.95    500\n design_3         100              0.5     ATE    D          0.50          0.51  0.01        0.20 0.20  0.72     0.94    500\n design_4         500              0.5     ATE    D          0.50          0.50  0.00        0.09 0.09  1.00     0.95    500"
+          "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 6 secs.\n\n Design Inquiry Term Mean Estimand Mean Estimate Bias SD Estimate RMSE Power Coverage N Sims\n design     ATE    D          0.20          0.22 0.02        0.20 0.20  0.19     0.94    500"
         }
       ]
     },
@@ -314,7 +308,13 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 10 secs.\n\n   Design sample_size treatment_effect Inquiry Term Mean Estimand Mean Estimate  Bias SD Estimate RMSE Power Coverage N Sims\n design_1         100              0.2     ATE    D          0.20          0.22  0.02        0.18 0.18  0.19     0.96    500\n design_2         500              0.2     ATE    D          0.20          0.20 -0.00        0.09 0.09  0.60     0.96    500\n design_3         100              0.5     ATE    D          0.50          0.50  0.00        0.20 0.20  0.69     0.95    500\n design_4         500              0.5     ATE    D          0.50          0.50 -0.00        0.09 0.09  1.00     0.94    500"
+        }
+      ]
     },
     "chunk-11": {
       "label": "chunk-11",
@@ -366,13 +366,7 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "stream",
-          "name": "stdout",
-          "text": "        term contrast   estimate std.error  statistic    p.value    s.value     conf.low conf.high\n1   Adjusted    1 - 0 0.42814815 0.2139328 2.00132050 0.04535786 4.46250355  0.008847516 0.8474488\n2 Unadjusted    1 - 0 0.02138755 0.4661023 0.04588597 0.96340114 0.05379147 -0.892156122 0.9349312"
-        }
-      ]
+      "items": []
     },
     "chunk-13": {
       "label": "chunk-13",
@@ -402,7 +396,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 5 secs.\n\n Design Inquiry       Term Mean Estimand Mean Estimate Bias SD Estimate RMSE Power Coverage N Sims\n design     ATE   Adjusted          0.20          0.21 0.01        0.21 0.21  0.18     0.94    500\n design     ATE Unadjusted          0.20          0.21 0.01        0.41 0.41  0.09     0.94    500"
+          "text": "        term contrast    estimate std.error   statistic   p.value    s.value   conf.low conf.high\n1   Adjusted    1 - 0 -0.17557671 0.2263665 -0.77563035 0.4379673 1.19110501 -0.6192468 0.2680934\n2 Unadjusted    1 - 0 -0.02706423 0.3948177 -0.06854868 0.9453489 0.08108126 -0.8008927 0.7467643"
         }
       ]
     },
@@ -430,7 +424,13 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 5 secs.\n\n Design Inquiry       Term Mean Estimand Mean Estimate  Bias SD Estimate RMSE Power Coverage N Sims\n design     ATE   Adjusted          0.20          0.19 -0.01        0.22 0.22  0.17     0.94    500\n design     ATE Unadjusted          0.20          0.19 -0.01        0.40 0.40  0.08     0.95    500"
+        }
+      ]
     },
     "chunk-15": {
       "label": "chunk-15",
@@ -508,12 +508,38 @@
         "fig-layout-rows": null,
         "kind": null
       },
+      "items": []
+    },
+    "chunk-18": {
+      "label": "chunk-18",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
       "items": [
         {
           "type": "display",
           "data": {
             "image/svg+xml": {
-              "path": "/.calepin/posts/money_and_power/index/figures/chunk-17.svg"
+              "path": "/.calepin/posts/money_and_power/index/figures/chunk-18.svg"
             }
           }
         },
@@ -521,7 +547,7 @@
           "type": "display",
           "data": {
             "image/svg+xml": {
-              "path": "/.calepin/posts/money_and_power/index/figures/chunk-17-2.svg"
+              "path": "/.calepin/posts/money_and_power/index/figures/chunk-18-2.svg"
             }
           }
         }

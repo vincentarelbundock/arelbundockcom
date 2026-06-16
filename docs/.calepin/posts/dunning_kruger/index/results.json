@@ -14,6 +14,32 @@
         "warning": true,
         "message": true,
         "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": []
+    },
+    "chunk-2": {
+      "label": "chunk-2",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": false,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
         "fig-width": "50%",
         "fig-height": null,
         "fig-align": "center",
@@ -35,8 +61,8 @@
         }
       ]
     },
-    "chunk-2": {
-      "label": "chunk-2",
+    "chunk-3": {
+      "label": "chunk-3",
       "engine": "r",
       "status": "ok",
       "options": {
@@ -67,8 +93,8 @@
         }
       ]
     },
-    "chunk-3": {
-      "label": "chunk-3",
+    "chunk-4": {
+      "label": "chunk-4",
       "engine": "r",
       "status": "ok",
       "options": {
@@ -96,37 +122,11 @@
           "type": "display",
           "data": {
             "image/svg+xml": {
-              "path": "/.calepin/posts/dunning_kruger/index/figures/chunk-3.svg"
+              "path": "/.calepin/posts/dunning_kruger/index/figures/chunk-4.svg"
             }
           }
         }
       ]
-    },
-    "chunk-4": {
-      "label": "chunk-4",
-      "engine": "r",
-      "status": "ok",
-      "options": {
-        "echo": true,
-        "output": true,
-        "results": "verbatim",
-        "warning": true,
-        "message": true,
-        "placeholder": true,
-        "fig-width": "70%",
-        "fig-height": null,
-        "fig-align": "center",
-        "fig-responsive": true,
-        "fig-link": null,
-        "fig-caption": null,
-        "fig-cap-location": null,
-        "fig-alt-text": null,
-        "fig-subcaptions": null,
-        "fig-layout-columns": null,
-        "fig-layout-rows": null,
-        "kind": null
-      },
-      "items": []
     },
     "chunk-5": {
       "label": "chunk-5",
@@ -152,12 +152,38 @@
         "fig-layout-rows": null,
         "kind": null
       },
+      "items": []
+    },
+    "chunk-6": {
+      "label": "chunk-6",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
       "items": [
         {
           "type": "display",
           "data": {
             "image/svg+xml": {
-              "path": "/.calepin/posts/dunning_kruger/index/figures/chunk-5.svg"
+              "path": "/.calepin/posts/dunning_kruger/index/figures/chunk-6.svg"
             }
           }
         },
@@ -165,7 +191,7 @@
           "type": "display",
           "data": {
             "image/svg+xml": {
-              "path": "/.calepin/posts/dunning_kruger/index/figures/chunk-5-2.svg"
+              "path": "/.calepin/posts/dunning_kruger/index/figures/chunk-6-2.svg"
             }
           }
         },
@@ -173,7 +199,7 @@
           "type": "display",
           "data": {
             "image/svg+xml": {
-              "path": "/.calepin/posts/dunning_kruger/index/figures/chunk-5-3.svg"
+              "path": "/.calepin/posts/dunning_kruger/index/figures/chunk-6-3.svg"
             }
           }
         },
@@ -181,7 +207,7 @@
           "type": "display",
           "data": {
             "image/svg+xml": {
-              "path": "/.calepin/posts/dunning_kruger/index/figures/chunk-5-4.svg"
+              "path": "/.calepin/posts/dunning_kruger/index/figures/chunk-6-4.svg"
             }
           }
         },
@@ -189,7 +215,7 @@
           "type": "display",
           "data": {
             "image/svg+xml": {
-              "path": "/.calepin/posts/dunning_kruger/index/figures/chunk-5-5.svg"
+              "path": "/.calepin/posts/dunning_kruger/index/figures/chunk-6-5.svg"
             }
           }
         }

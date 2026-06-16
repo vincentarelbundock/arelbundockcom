@@ -10,6 +10,32 @@
       "options": {
         "echo": false,
         "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": []
+    },
+    "chunk-2": {
+      "label": "chunk-2",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": false,
+        "output": true,
         "results": "hide",
         "warning": false,
         "message": false,
@@ -40,8 +66,8 @@
         }
       ]
     },
-    "chunk-2": {
-      "label": "chunk-2",
+    "chunk-3": {
+      "label": "chunk-3",
       "engine": "r",
       "status": "ok",
       "options": {
@@ -77,8 +103,8 @@
         }
       ]
     },
-    "chunk-3": {
-      "label": "chunk-3",
+    "chunk-4": {
+      "label": "chunk-4",
       "engine": "r",
       "status": "ok",
       "options": {
@@ -109,32 +135,6 @@
         }
       ]
     },
-    "chunk-4": {
-      "label": "chunk-4",
-      "engine": "r",
-      "status": "ok",
-      "options": {
-        "echo": true,
-        "output": true,
-        "results": "verbatim",
-        "warning": true,
-        "message": true,
-        "placeholder": true,
-        "fig-width": "70%",
-        "fig-height": null,
-        "fig-align": "center",
-        "fig-responsive": true,
-        "fig-link": null,
-        "fig-caption": null,
-        "fig-cap-location": null,
-        "fig-alt-text": null,
-        "fig-subcaptions": null,
-        "fig-layout-columns": null,
-        "fig-layout-rows": null,
-        "kind": null
-      },
-      "items": []
-    },
     "chunk-5": {
       "label": "chunk-5",
       "engine": "r",
@@ -159,13 +159,7 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "stream",
-          "name": "stdout",
-          "text": "   ID           e          W Z\n1 001 -0.90802590  1.3979111 1\n2 002  1.87353318  0.3681868 0\n3 003  0.25383880  1.0398030 0\n4 004  1.18620026 -0.6756406 1\n5 005  0.04633063  0.9697663 0\n6 006  0.02695792 -0.4390266 0"
-        }
-      ]
+      "items": []
     },
     "chunk-6": {
       "label": "chunk-6",
@@ -195,7 +189,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "   ID          e         W Z     Y_Z_0     Y_Z_1\n1 001 -0.0301615 0.6814670 0 0.6513055 0.9654655\n2 002  0.6005652 0.3532419 1 0.9538071 1.2679671\n3 003  0.4977127 1.4589256 1 1.9566383 2.2707983\n4 004  0.8799200 1.1666211 1 2.0465411 2.3607011\n5 005  0.7868867 0.1957344 0 0.9826211 1.2967811\n6 006  1.5831428 2.0717843 0 3.6549272 3.9690872"
+          "text": "   ID           e          W Z\n1 001 -0.90802590  1.3979111 1\n2 002  1.87353318  0.3681868 0\n3 003  0.25383880  1.0398030 0\n4 004  1.18620026 -0.6756406 1\n5 005  0.04633063  0.9697663 0\n6 006  0.02695792 -0.4390266 0"
         }
       ]
     },
@@ -227,7 +221,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "  inquiry estimand\n1 inquiry  0.31416"
+          "text": "   ID          e         W Z     Y_Z_0     Y_Z_1\n1 001 -0.0301615 0.6814670 0 0.6513055 0.9654655\n2 002  0.6005652 0.3532419 1 0.9538071 1.2679671\n3 003  0.4977127 1.4589256 1 1.9566383 2.2707983\n4 004  0.8799200 1.1666211 1 2.0465411 2.3607011\n5 005  0.7868867 0.1957344 0 0.9826211 1.2967811\n6 006  1.5831428 2.0717843 0 3.6549272 3.9690872"
         }
       ]
     },
@@ -255,10 +249,42 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "  inquiry estimand\n1 inquiry  0.31416"
+        }
+      ]
     },
     "chunk-9": {
       "label": "chunk-9",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": []
+    },
+    "chunk-10": {
+      "label": "chunk-10",
       "engine": "r",
       "status": "ok",
       "options": {
@@ -289,8 +315,8 @@
         }
       ]
     },
-    "chunk-10": {
-      "label": "chunk-10",
+    "chunk-11": {
+      "label": "chunk-11",
       "engine": "r",
       "status": "skipped",
       "options": {
@@ -315,8 +341,8 @@
       },
       "items": []
     },
-    "chunk-11": {
-      "label": "chunk-11",
+    "chunk-12": {
+      "label": "chunk-12",
       "engine": "r",
       "status": "ok",
       "options": {
@@ -346,32 +372,6 @@
           "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 1 secs. Diagnosand estimates with bootstrapped standard errors in parentheses (100 replicates).\n\n Design Inquiry Estimator Term N Sims Mean Estimand Mean Estimate   Bias\n design inquiry        LM    Z    500          0.31          0.32   0.01\n                                             (0.00)        (0.01) (0.01)\n design inquiry   LM w/ W    Z    500          0.31          0.32   0.01\n                                             (0.00)        (0.01) (0.01)\n SD Estimate   RMSE  Power Coverage\n        0.28   0.28   0.20     0.96\n      (0.01) (0.01) (0.02)   (0.01)\n        0.20   0.20   0.33     0.94\n      (0.01) (0.01) (0.02)   (0.01)"
         }
       ]
-    },
-    "chunk-12": {
-      "label": "chunk-12",
-      "engine": "r",
-      "status": "ok",
-      "options": {
-        "echo": true,
-        "output": true,
-        "results": "verbatim",
-        "warning": true,
-        "message": true,
-        "placeholder": true,
-        "fig-width": "70%",
-        "fig-height": null,
-        "fig-align": "center",
-        "fig-responsive": true,
-        "fig-link": null,
-        "fig-caption": null,
-        "fig-cap-location": null,
-        "fig-alt-text": null,
-        "fig-subcaptions": null,
-        "fig-layout-columns": null,
-        "fig-layout-rows": null,
-        "kind": null
-      },
-      "items": []
     },
     "chunk-13": {
       "label": "chunk-13",
@@ -460,6 +460,32 @@
         "output": true,
         "results": "verbatim",
         "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": []
+    },
+    "chunk-17": {
+      "label": "chunk-17",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
         "message": false,
         "placeholder": true,
         "fig-width": "100%",
@@ -483,8 +509,8 @@
         }
       ]
     },
-    "chunk-17": {
-      "label": "chunk-17",
+    "chunk-18": {
+      "label": "chunk-18",
       "engine": "r",
       "status": "ok",
       "options": {
@@ -520,8 +546,8 @@
         }
       ]
     },
-    "chunk-18": {
-      "label": "chunk-18",
+    "chunk-19": {
+      "label": "chunk-19",
       "engine": "r",
       "status": "ok",
       "options": {
@@ -546,8 +572,8 @@
       },
       "items": []
     },
-    "chunk-19": {
-      "label": "chunk-19",
+    "chunk-20": {
+      "label": "chunk-20",
       "engine": "r",
       "status": "ok",
       "options": {
@@ -578,8 +604,8 @@
         }
       ]
     },
-    "chunk-20": {
-      "label": "chunk-20",
+    "chunk-21": {
+      "label": "chunk-21",
       "engine": "r",
       "status": "ok",
       "options": {
@@ -604,8 +630,8 @@
       },
       "items": []
     },
-    "chunk-21": {
-      "label": "chunk-21",
+    "chunk-22": {
+      "label": "chunk-22",
       "engine": "r",
       "status": "ok",
       "options": {
@@ -630,8 +656,8 @@
       },
       "items": []
     },
-    "chunk-22": {
-      "label": "chunk-22",
+    "chunk-23": {
+      "label": "chunk-23",
       "engine": "r",
       "status": "skipped",
       "options": {
@@ -656,8 +682,8 @@
       },
       "items": []
     },
-    "chunk-23": {
-      "label": "chunk-23",
+    "chunk-24": {
+      "label": "chunk-24",
       "engine": "r",
       "status": "skipped",
       "options": {

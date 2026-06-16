@@ -9,6 +9,24 @@
 
 #set document(title: [Is Dunning-Kruger a statistical artefact?], author: "Vincent Arel-Bundock")
 #metadata((title: "Is Dunning-Kruger a statistical artefact?", author: "Vincent Arel-Bundock", date: "2020-12-27", kind: "post", hidden: true)) <website-metadata>
+```r
+#| echo: false
+noalign <- function(x) {
+    x <- tinytable::theme_tinytable(x)
+    fn <- function(table) {
+        if (table@output != "typst") {
+            return(table)
+        }
+        tab <- unlist(strsplit(table@table_string, "\\n"))
+        idx <- grepl("^\\s*#align\\(center, \\[\\s*$|^\\s*\\]\\) // end align\\s*$", tab)
+        table@table_string <- paste(tab[!idx], collapse = "\n")
+        return(table)
+    }
+    x <- tinytable::style_tt(x, finalize = fn)
+    return(x)
+}
+options(tinytable_tt_theme = noalign)
+```
 
 = Is Dunning-Kruger a statistical artefact?
 In a seminal study, \@Kruger\_Dunning\_1999 found that:

@@ -1026,7 +1026,7 @@ a:has(.calepin-nav-icon) {
 
 
 
-<script id="calepin-website-source-data" type="application/json">"#import \"@preview/calepin:0.0.1\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Nesting with data.table and tidyverse], author: \"Vincent Arel-Bundock\")\n#metadata((title: \"Nesting with data.table and tidyverse\", author: \"Vincent Arel-Bundock\", date: \"2020-08-17\", kind: \"post\", hidden: true)) <website-metadata>\n\n= Nesting with data.table and tidyverse\nThe `nest`/`unnest` programming pattern can be a useful way to organize\nyour data analyses in `R`. The idea is to store a series of objects\n(e.g., datasets, models, summaries) in a \"list-column.\" A list-column is\nsimply a column in your data frame where each entry is a list. Each of\nthe lists in your list-column can itself contain any object you want,\nincluding other datasets or statistical model objects. The benefit of a\nlist columns is that analysts can operate on them using standard tools\nsuch as `lapply` or `purrr::map`.\n\nOne common use-case is to split a dataset into subgroups, and to \"nest\"\nthose subgroups of the data into a list-column. Then, we can estimate\nmodels and summarize the data easily by operating on that list column.\n\nI could not find an easy introductory tutorial for nesting list-columns\nin `data.table`, so I decided to write this notebook. In it, I compare\nhow list-columns can be created in both `data.table` and `tidyverse`.\n\nTo begin, we load libraries and download the Guerry data from\n#link(\"vincentarelbundock.github.io/Rdatasets/\")[Rdatasets]:\n\n```r\n#| message: false\nlibrary(data.table)\nlibrary(tidyverse)\nlibrary(broom)\nlibrary(modelsummary)\nlibrary(microbenchmark)\n\nurl <- \"https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv\"\ndat <- fread(url)\ndat <- na.omit(dat)\n```\n\n== `data.table`\n<data.table>\nIn `data.table`, we can split our dataset using the `by` argument, and\nreturn any summary of the data we want inside a list object. For\ninstance, we calculate the standard deviation of the \"Clergy\" variable\nfor each region by typing:\n\n```r\ndat[, list(clergy_sd=sd(Clergy)), by=Region]\n```\n\nTo create a list-column, we use the same syntax, but instead of\nreturning a single numeric value (`sd(Clergy)`), we return a list with\nthe\n#link(\"https://cran.r-project.org/web/packages/data.table/vignettes/datatable-sd-usage.html\")[\"Subset of Data\"]\nspecial object (`.SD`) inside:\n\n```r\ndat = dat[, list(data=list(.SD)), by=Region]\n```\n\nThe result is a data table with a new list-column called `data`. Each\nelement of the `data` column is now a list, with a data table inside,\nand each of those data tables has 17 rows and 23 columns:\n\n```r\ndat\n```\n\nThis is a convenient data structure, because it allows us to operate on\nthe data subsets with standard commands like `lapply` or `purrr::map`.\nFor instance, this estimates a separate linear regression model in each\nsubset of the data:\n\n```r\ndat[, model := lapply(data, function(x) lm(Donations ~ Clergy, x))]\ndat\n```\n\nAbove, we see that the dataset now includes a new list-column called\n\"model\". Each element of that column is a list, with a `lm` object\ninside. We can do cool things with this list-column. For example, we can\npass it directly to `modelsummary`:\n\n```r\nmodelsummary(dat$model)\n```\n\nWe could also use the `broom::tidy` function to extract model estimates\nin a tidy format:\n\n```r\ndat[, result := lapply(model, tidy)]\ndat\n```\n\nIn this new \"result\" list-column, each entry is a list with a data\nframe-like object inside (a `tibble`). This data frame includes\ninformation about coefficient estimates, standard errors, etc. To\nextract that information from the list-column we move to the final step\nof today's demonstration: unnesting.\n\nSince each element of the `result` column is a list with a single data\nframe inside, we simply extract that single element with brackets\n`[[1]]`:\n\n```r\ndat[, result[[1]], by=Region]\n```\n\nPutting everything together, we have:\n\n```r\n#| eval: false\n# Nest\ndat = dat[, list(data=list(.SD)), by=Region]\n\n# Operations\ndat[, model := lapply(data, function(x) lm(Donations ~ Clergy, x))]\ndat[, result := lapply(model, tidy)]\n\n# Unnest\ndat[, result[[1]], by=Region]\n```\n\n== `tidyverse`\n<tidyverse>\nThe same result can be achieved in a `tidyverse` style:\n\n```r\n#| message: false\n#| warning: false\ndat <- \"https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv\" %>%\n       read_csv %>%\n       drop_na %>%\n       nest_by(Region) %>%\n       mutate(model = list(lm(Donations ~ Clergy, data)),\n              result = list(tidy(model))) %>%\n       unnest(result)\ndat\n```\n\n== Benchmarking\n<benchmarking>\nAdmittedly, benchmarks are pretty useless in this context, because\nunnesting is unlikely to be your major bottleneck unless you are dealing\nwith a ton of subgroups. Still, it is interesting to note that unnesting\n`data.table` is about 8x faster than `tidyverse` in my naive tests:\n\n```r\nfit = function(k) lm(y ~ x, k)\ndat_dt = data.table(group=sample(1:5000, 1e4, replace=TRUE),\n                    y=rnorm(1e4), \n                    x=rnorm(1e4))\ndat_dt = dat_dt[, .(data=.(.SD)), by=group][\n                , model := lapply(data, fit)][\n                , result := lapply(model, tidy)]\ndat_tb = tibble(dat_dt)\n\nunnest_dt = function() {\n  dat_dt[, result[[1L]], by=group][dat_dt, on='group']\n}\nunnest_tb = function() {\n  dat_dt %>% unnest(result)\n}\n\nmicrobenchmark(unnest_dt(), unnest_tb(), times=5)\n```\n\nNote that in the code above, I merged the original dataset back into\ndata.table for a fairer comparison (`tidyr::unnest` returns all the\noriginal data).\n"</script>
+<script id="calepin-website-source-data" type="application/json">"#import \"@preview/calepin:0.0.1\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Nesting with data.table and tidyverse], author: \"Vincent Arel-Bundock\")\n#metadata((title: \"Nesting with data.table and tidyverse\", author: \"Vincent Arel-Bundock\", date: \"2020-08-17\", kind: \"post\", hidden: true)) <website-metadata>\n```r\n#| echo: false\nnoalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n```\n\n= Nesting with data.table and tidyverse\nThe `nest`/`unnest` programming pattern can be a useful way to organize\nyour data analyses in `R`. The idea is to store a series of objects\n(e.g., datasets, models, summaries) in a \"list-column.\" A list-column is\nsimply a column in your data frame where each entry is a list. Each of\nthe lists in your list-column can itself contain any object you want,\nincluding other datasets or statistical model objects. The benefit of a\nlist columns is that analysts can operate on them using standard tools\nsuch as `lapply` or `purrr::map`.\n\nOne common use-case is to split a dataset into subgroups, and to \"nest\"\nthose subgroups of the data into a list-column. Then, we can estimate\nmodels and summarize the data easily by operating on that list column.\n\nI could not find an easy introductory tutorial for nesting list-columns\nin `data.table`, so I decided to write this notebook. In it, I compare\nhow list-columns can be created in both `data.table` and `tidyverse`.\n\nTo begin, we load libraries and download the Guerry data from\n#link(\"vincentarelbundock.github.io/Rdatasets/\")[Rdatasets]:\n\n```r\n#| message: false\nlibrary(data.table)\nlibrary(tidyverse)\nlibrary(broom)\nlibrary(modelsummary)\nlibrary(microbenchmark)\n\nurl <- \"https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv\"\ndat <- fread(url)\ndat <- na.omit(dat)\n```\n\n== `data.table`\n<data.table>\nIn `data.table`, we can split our dataset using the `by` argument, and\nreturn any summary of the data we want inside a list object. For\ninstance, we calculate the standard deviation of the \"Clergy\" variable\nfor each region by typing:\n\n```r\ndat[, list(clergy_sd=sd(Clergy)), by=Region]\n```\n\nTo create a list-column, we use the same syntax, but instead of\nreturning a single numeric value (`sd(Clergy)`), we return a list with\nthe\n#link(\"https://cran.r-project.org/web/packages/data.table/vignettes/datatable-sd-usage.html\")[\"Subset of Data\"]\nspecial object (`.SD`) inside:\n\n```r\ndat = dat[, list(data=list(.SD)), by=Region]\n```\n\nThe result is a data table with a new list-column called `data`. Each\nelement of the `data` column is now a list, with a data table inside,\nand each of those data tables has 17 rows and 23 columns:\n\n```r\ndat\n```\n\nThis is a convenient data structure, because it allows us to operate on\nthe data subsets with standard commands like `lapply` or `purrr::map`.\nFor instance, this estimates a separate linear regression model in each\nsubset of the data:\n\n```r\ndat[, model := lapply(data, function(x) lm(Donations ~ Clergy, x))]\ndat\n```\n\nAbove, we see that the dataset now includes a new list-column called\n\"model\". Each element of that column is a list, with a `lm` object\ninside. We can do cool things with this list-column. For example, we can\npass it directly to `modelsummary`:\n\n```r\n#| results: \"typst\"\nmodelsummary(dat$model)\n```\n\nWe could also use the `broom::tidy` function to extract model estimates\nin a tidy format:\n\n```r\ndat[, result := lapply(model, tidy)]\ndat\n```\n\nIn this new \"result\" list-column, each entry is a list with a data\nframe-like object inside (a `tibble`). This data frame includes\ninformation about coefficient estimates, standard errors, etc. To\nextract that information from the list-column we move to the final step\nof today's demonstration: unnesting.\n\nSince each element of the `result` column is a list with a single data\nframe inside, we simply extract that single element with brackets\n`[[1]]`:\n\n```r\ndat[, result[[1]], by=Region]\n```\n\nPutting everything together, we have:\n\n```r\n#| eval: false\n# Nest\ndat = dat[, list(data=list(.SD)), by=Region]\n\n# Operations\ndat[, model := lapply(data, function(x) lm(Donations ~ Clergy, x))]\ndat[, result := lapply(model, tidy)]\n\n# Unnest\ndat[, result[[1]], by=Region]\n```\n\n== `tidyverse`\n<tidyverse>\nThe same result can be achieved in a `tidyverse` style:\n\n```r\n#| message: false\n#| warning: false\ndat <- \"https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv\" %>%\n       read_csv %>%\n       drop_na %>%\n       nest_by(Region) %>%\n       mutate(model = list(lm(Donations ~ Clergy, data)),\n              result = list(tidy(model))) %>%\n       unnest(result)\ndat\n```\n\n== Benchmarking\n<benchmarking>\nAdmittedly, benchmarks are pretty useless in this context, because\nunnesting is unlikely to be your major bottleneck unless you are dealing\nwith a ton of subgroups. Still, it is interesting to note that unnesting\n`data.table` is about 8x faster than `tidyverse` in my naive tests:\n\n```r\nfit = function(k) lm(y ~ x, k)\ndat_dt = data.table(group=sample(1:5000, 1e4, replace=TRUE),\n                    y=rnorm(1e4), \n                    x=rnorm(1e4))\ndat_dt = dat_dt[, .(data=.(.SD)), by=group][\n                , model := lapply(data, fit)][\n                , result := lapply(model, tidy)]\ndat_tb = tibble(dat_dt)\n\nunnest_dt = function() {\n  dat_dt[, result[[1L]], by=group][dat_dt, on='group']\n}\nunnest_tb = function() {\n  dat_dt %>% unnest(result)\n}\n\nmicrobenchmark(unnest_dt(), unnest_tb(), times=5)\n```\n\nNote that in the code above, I merged the original dataset back into\ndata.table for a fairer comparison (`tidyr::unnest` returns all the\noriginal data).\n"</script>
 </head><body>
     <header class="academic-topbar calepin-site-topbar">
         <nav class="academic-nav calepin-site-nav" aria-label="Site">
@@ -1080,7 +1080,21 @@ a:has(.calepin-nav-icon) {
     </header>
     <div class="academic-page calepin-reading-page">
         <main class="academic-main calepin-content" data-pagefind-body>
-            <h2 id="nesting-with-data-table-and-tidyverse">Nesting with data.table and tidyverse</h2><p>The <code>nest</code>/<code>unnest</code> programming pattern can be a useful way to organize your data analyses in <code>R</code>. The idea is to store a series of objects (e.g., datasets, models, summaries) in a “list-column.” A list-column is simply a column in your data frame where each entry is a list. Each of the lists in your list-column can itself contain any object you want, including other datasets or statistical model objects. The benefit of a list columns is that analysts can operate on them using standard tools such as <code>lapply</code> or <code>purrr::map</code>.</p><p>One common use-case is to split a dataset into subgroups, and to “nest” those subgroups of the data into a list-column. Then, we can estimate models and summarize the data easily by operating on that list column.</p><p>I could not find an easy introductory tutorial for nesting list-columns in <code>data.table</code>, so I decided to write this notebook. In it, I compare how list-columns can be created in both <code>data.table</code> and <code>tidyverse</code>.</p><p>To begin, we load libraries and download the Guerry data from <a href="vincentarelbundock.github.io/Rdatasets/">Rdatasets</a>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">library</span>(data.table)
+            <div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">noalign</span> <span class="calepin-syntax-t4">&lt;-</span> function(<span class="calepin-syntax-t5">x</span>) {
+    x <span class="calepin-syntax-t4">&lt;-</span> tinytable::<span class="calepin-syntax-t1">theme_tinytable</span>(x)
+    <span class="calepin-syntax-t1">fn</span> <span class="calepin-syntax-t4">&lt;-</span> function(<span class="calepin-syntax-t5">table</span>) {
+        if (table@output <span class="calepin-syntax-t3">!=</span> <span class="calepin-syntax-t3">"</span>typst<span class="calepin-syntax-t3">"</span>) {
+            return(table)
+        }
+        tab <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">unlist</span>(<span class="calepin-syntax-t1">strsplit</span>(table@table_string<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">"</span>\\n<span class="calepin-syntax-t3">"</span>))
+        idx <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">grepl</span>(<span class="calepin-syntax-t3">"</span>^\\s*#align\\(center, \\[\\s*$|^\\s*\\]\\) // end align\\s*$<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> tab)
+        table@table_string <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">paste</span>(tab[<span class="calepin-syntax-t3">!</span>idx]<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">collapse</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>\n<span class="calepin-syntax-t3">"</span>)
+        return(table)
+    }
+    x <span class="calepin-syntax-t4">&lt;-</span> tinytable::<span class="calepin-syntax-t1">style_tt</span>(x<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">finalize</span> <span class="calepin-syntax-t4">=</span> fn)
+    return(x)
+}
+<span class="calepin-syntax-t1">options</span>(<span class="calepin-syntax-t5">tinytable_tt_theme</span> <span class="calepin-syntax-t4">=</span> noalign)</code></pre></div><h2 id="nesting-with-data-table-and-tidyverse">Nesting with data.table and tidyverse</h2><p>The <code>nest</code>/<code>unnest</code> programming pattern can be a useful way to organize your data analyses in <code>R</code>. The idea is to store a series of objects (e.g., datasets, models, summaries) in a “list-column.” A list-column is simply a column in your data frame where each entry is a list. Each of the lists in your list-column can itself contain any object you want, including other datasets or statistical model objects. The benefit of a list columns is that analysts can operate on them using standard tools such as <code>lapply</code> or <code>purrr::map</code>.</p><p>One common use-case is to split a dataset into subgroups, and to “nest” those subgroups of the data into a list-column. Then, we can estimate models and summarize the data easily by operating on that list column.</p><p>I could not find an easy introductory tutorial for nesting list-columns in <code>data.table</code>, so I decided to write this notebook. In it, I compare how list-columns can be created in both <code>data.table</code> and <code>tidyverse</code>.</p><p>To begin, we load libraries and download the Guerry data from <a href="vincentarelbundock.github.io/Rdatasets/">Rdatasets</a>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">library</span>(data.table)
 <span class="calepin-syntax-t1">library</span>(tidyverse)
 <span class="calepin-syntax-t1">library</span>(broom)
 <span class="calepin-syntax-t1">library</span>(modelsummary)
@@ -1125,100 +1139,7 @@ dat</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   
 3:      C &lt;data.table[17x23]> &lt;lm[12]>
 4:      S &lt;data.table[17x23]> &lt;lm[12]>
 5:      W &lt;data.table[17x23]> &lt;lm[12]>
-6:         &lt;data.table[1x23]> &lt;lm[12]></code></pre></div><p>Above, we see that the dataset now includes a new list-column called “model”. Each element of that column is a list, with a <code>lm</code> object inside. We can do cool things with this list-column. For example, we can pass it directly to <code>modelsummary</code>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">modelsummary</span>(dat$model)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>#show figure: set block(breakable: false)
-#figure( // start preamble figure
-  
-  kind: "tinytable",
-  supplement: "Table", // end preamble figure
-
-block[ // start block
-
-  #let style-dict = (
-    // tinytable style-dict after
-    "0_1": 0, "1_1": 0, "2_1": 0, "3_1": 0, "4_1": 0, "5_1": 0, "6_1": 0, "7_1": 0, "8_1": 0, "9_1": 0, "10_1": 0, "11_1": 0, "0_2": 0, "1_2": 0, "2_2": 0, "3_2": 0, "4_2": 0, "5_2": 0, "6_2": 0, "7_2": 0, "8_2": 0, "9_2": 0, "10_2": 0, "11_2": 0, "0_3": 0, "1_3": 0, "2_3": 0, "3_3": 0, "4_3": 0, "5_3": 0, "6_3": 0, "7_3": 0, "8_3": 0, "9_3": 0, "10_3": 0, "11_3": 0, "0_4": 0, "1_4": 0, "2_4": 0, "3_4": 0, "4_4": 0, "5_4": 0, "6_4": 0, "7_4": 0, "8_4": 0, "9_4": 0, "10_4": 0, "11_4": 0, "0_5": 0, "1_5": 0, "2_5": 0, "3_5": 0, "4_5": 0, "5_5": 0, "6_5": 0, "7_5": 0, "8_5": 0, "9_5": 0, "10_5": 0, "11_5": 0, "0_6": 0, "1_6": 0, "2_6": 0, "3_6": 0, "4_6": 0, "5_6": 0, "6_6": 0, "7_6": 0, "8_6": 0, "9_6": 0, "10_6": 0, "11_6": 0, "0_0": 1, "1_0": 1, "2_0": 1, "3_0": 1, "4_0": 1, "5_0": 1, "6_0": 1, "7_0": 1, "8_0": 1, "9_0": 1, "10_0": 1, "11_0": 1
-  )
-
-  #let style-array = ( 
-    // tinytable cell style after
-    (align: center,),
-    (align: left,),
-  )
-
-  // Helper function to get cell style
-  #let get-style(x, y) = {
-    let key = str(y) + "_" + str(x)
-    if key in style-dict { style-array.at(style-dict.at(key)) } else { none }
-  }
-
-  // tinytable align-default-array before
-  #let align-default-array = ( left, left, left, left, left, left, left, ) // tinytable align-default-array here
-  #show table.cell: it => {
-    if style-array.len() == 0 { return it }
-    
-    let style = get-style(it.x, it.y)
-    if style == none { return it }
-    
-    let tmp = it
-    if ("fontsize" in style) { tmp = text(size: style.fontsize, tmp) }
-    if ("color" in style) { tmp = text(fill: style.color, tmp) }
-    if ("indent" in style) { tmp = pad(left: style.indent, tmp) }
-    if ("underline" in style) { tmp = underline(tmp) }
-    if ("italic" in style) { tmp = emph(tmp) }
-    if ("bold" in style) { tmp = strong(tmp) }
-    if ("mono" in style) { tmp = math.mono(tmp) }
-    if ("strikeout" in style) { tmp = strike(tmp) }
-    if ("smallcaps" in style) { tmp = smallcaps(tmp) }
-    tmp
-  }
-
-  #align(center, [
-
-  #table( // tinytable table start
-    columns: (auto, auto, auto, auto, auto, auto, auto),
-    stroke: none,
-    rows: auto,
-    align: (x, y) => {
-      let style = get-style(x, y)
-      if style != none and "align" in style { style.align } else { left }
-    },
-    fill: (x, y) => {
-      let style = get-style(x, y)
-      if style != none and "background" in style { style.background }
-    },
- table.hline(y: 1, start: 0, end: 7, stroke: 0.05em + black),
- table.hline(y: 5, start: 0, end: 7, stroke: 0.05em + black),
- table.hline(y: 12, start: 0, end: 7, stroke: 0.08em + black),
- table.hline(y: 0, start: 0, end: 7, stroke: 0.08em + black),
-    // tinytable lines before
-
-    // tinytable header start
-    table.header(
-      repeat: true,
-[ ], [(1)], [(2)], [(3)], [(4)], [(5)], [(6)],
-    ),
-    // tinytable header end
-
-    // tinytable cell content after
-[(Intercept)], [3459.206], [12616.594], [1906.380], [4792.878], [4646.248], [37015.000],
-[], [(1698.357)], [(2708.688)], [(1719.969)], [(869.711)], [(4255.843)], [],
-[Clergy], [43.731], [-110.731], [107.241], [-38.621], [91.106], [],
-[], [(43.830)], [(53.525)], [(29.720)], [(21.940)], [(70.121)], [],
-[Num.Obs.], [17], [17], [17], [17], [17], [1],
-[R2], [0.062], [0.222], [0.465], [0.171], [0.101], [0.000],
-[R2 Adj.], [-0.000], [0.170], [0.429], [0.116], [0.041], [0.000],
-[AIC], [328.0], [342.8], [324.1], [314.7], [346.1], [],
-[BIC], [330.5], [345.3], [326.6], [317.2], [348.6], [],
-[Log.Lik.], [-160.988], [-168.384], [-159.031], [-154.361], [-170.052], [],
-[RMSE], [3136.83], [4846.46], [2795.64], [2124.14], [5346.24], [0.00],
-
-    // tinytable footer after
-
-  ) // end table
-
-  ]) // end align
-
-] // end block
-) // end figure</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>Model has zero degrees of freedom!
+6:         &lt;data.table[1x23]> &lt;lm[12]></code></pre></div><p>Above, we see that the dataset now includes a new list-column called “model”. Each element of that column is a list, with a <code>lm</code> object inside. We can do cool things with this list-column. For example, we can pass it directly to <code>modelsummary</code>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">modelsummary</span>(dat$model)</code></pre></div><figure><table><thead><tr><th></th><th>(1)</th><th>(2)</th><th>(3)</th><th>(4)</th><th>(5)</th><th>(6)</th></tr></thead><tbody><tr><td>(Intercept)</td><td>3459.206</td><td>12616.594</td><td>1906.380</td><td>4792.878</td><td>4646.248</td><td>37015.000</td></tr><tr><td></td><td>(1698.357)</td><td>(2708.688)</td><td>(1719.969)</td><td>(869.711)</td><td>(4255.843)</td><td></td></tr><tr><td>Clergy</td><td>43.731</td><td>−110.731</td><td>107.241</td><td>−38.621</td><td>91.106</td><td></td></tr><tr><td></td><td>(43.830)</td><td>(53.525)</td><td>(29.720)</td><td>(21.940)</td><td>(70.121)</td><td></td></tr><tr><td>Num.Obs.</td><td>17</td><td>17</td><td>17</td><td>17</td><td>17</td><td>1</td></tr><tr><td>R2</td><td>0.062</td><td>0.222</td><td>0.465</td><td>0.171</td><td>0.101</td><td>0.000</td></tr><tr><td>R2 Adj.</td><td>−0.000</td><td>0.170</td><td>0.429</td><td>0.116</td><td>0.041</td><td>0.000</td></tr><tr><td>AIC</td><td>328.0</td><td>342.8</td><td>324.1</td><td>314.7</td><td>346.1</td><td></td></tr><tr><td>BIC</td><td>330.5</td><td>345.3</td><td>326.6</td><td>317.2</td><td>348.6</td><td></td></tr><tr><td>Log.Lik.</td><td>−160.988</td><td>−168.384</td><td>−159.031</td><td>−154.361</td><td>−170.052</td><td></td></tr><tr><td>RMSE</td><td>3136.83</td><td>4846.46</td><td>2795.64</td><td>2124.14</td><td>5346.24</td><td>0.00</td></tr></tbody></table></figure><div class="cell-output cell-output-stderr"><pre><code>Model has zero degrees of freedom!
 Model has zero degrees of freedom!</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Model matrix is rank deficient. Parameters `Clergy` were not estimable.</code></pre></div><p>We could also use the <code>broom::tidy</code> function to extract model estimates in a tidy format:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat[<span class="calepin-syntax-t3">,</span> result <span class="calepin-syntax-t3">:=</span> <span class="calepin-syntax-t1">lapply</span>(model<span class="calepin-syntax-t3">,</span> tidy)]
 dat</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   Region                data    model        result
    &lt;char>              &lt;list>   &lt;list>        &lt;list>
@@ -1292,9 +1213,9 @@ dat_tb <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">
 }
 
 <span class="calepin-syntax-t1">microbenchmark</span>(<span class="calepin-syntax-t1">unnest_dt</span>()<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">unnest_tb</span>()<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">times</span><span class="calepin-syntax-t4">=</span><span class="calepin-syntax-t2">5</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Unit: milliseconds
-        expr      min       lq     mean   median       uq      max neval cld
- unnest_dt() 11.23818 12.07921 19.02689 13.90540 23.54884 34.36284     5  a 
- unnest_tb() 20.18664 47.53233 46.82489 52.64031 56.15524 57.60992     5   b</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>less accurate nanosecond times to avoid potential integer overflows</code></pre></div><p>Note that in the code above, I merged the original dataset back into data.table for a fairer comparison (<code>tidyr::unnest</code> returns all the original data).</p>
+        expr      min        lq     mean    median       uq       max neval cld
+ unnest_dt()  4.82283  5.498305 29.60581  5.928354 11.97643 119.80315     5   a
+ unnest_tb() 15.14622 15.384922 16.76398 16.464165 16.61488  20.20972     5   a</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>less accurate nanosecond times to avoid potential integer overflows</code></pre></div><p>Note that in the code above, I merged the original dataset back into data.table for a fairer comparison (<code>tidyr::unnest</code> returns all the original data).</p>
         </main>
     </div>
     
