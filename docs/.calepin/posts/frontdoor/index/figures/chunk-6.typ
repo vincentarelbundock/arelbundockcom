@@ -1,0 +1,1 @@
+$$ \sum_{Z}\left(p(Z|X)\sum_{X}\left(p(X)p(Y|X,Z)\right)\right) $$

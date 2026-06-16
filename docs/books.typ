@@ -13,7 +13,7 @@
 = Books
 == Model to Meaning
 <model-to-meaning>
-#figure(image("../../files/model_to_meaning_cover.png", width: 14em, alt: "Model to Meaning cover"),
+#figure(image("/files/model_to_meaning_cover.png", width: 14em, alt: "Model to Meaning cover"),
   caption: [
     Model to Meaning cover
   ]
@@ -52,7 +52,7 @@ the
 
 == Analyse Causale et Methodes Quantitatives
 <analyse-causale-et-methodes-quantitatives>
-#figure(image("../../files/acmq_couverture.png", width: 14em, alt: "ACMQ cover"),
+#figure(image("/files/acmq_couverture.png", width: 14em, alt: "ACMQ cover"),
   caption: [
     ACMQ cover
   ]

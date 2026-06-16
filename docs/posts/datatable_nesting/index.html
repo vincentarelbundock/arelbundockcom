@@ -15,22 +15,45 @@
     <meta property="og:url" content="https://arelbundock.com/posts/datatable_nesting/index.html">
     
     
+    <link rel="icon" href="../../.calepin/favicon.svg">
+    
+    
     <link rel="alternate" hreflang="en" href="index.html">
     
+
+
     <meta name="color-scheme" content="light dark">
     <script>
 (() => {
   "use strict";
-  let value = "";
-  try {
-    value = localStorage.getItem("calepin-academic-theme") || "";
-  } catch {
-    value = "";
+  const storageKey = "calepin-academic-theme";
+  const param = "";
+  const normalize = (value) => (value === "light" || value === "dark" ? value : "");
+  const root = document.documentElement;
+  const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const systemTheme = () => media && media.matches ? "dark" : "light";
+
+  let mode = "";
+  if (param) {
+    try {
+      mode = normalize(new URL(window.location.href).searchParams.get(param) || "");
+    } catch {
+      mode = "";
+    }
   }
-  if (value === "light" || value === "dark") {
-    document.documentElement.dataset.theme = value;
-    document.documentElement.style.colorScheme = value;
+
+  if (!mode) {
+    try {
+      mode = normalize(localStorage.getItem(storageKey) || "");
+    } catch {
+      mode = "";
+    }
   }
+
+  const theme = mode || systemTheme();
+  root.dataset.calepinThemeMode = mode;
+  root.dataset.theme = theme;
+  root.style.colorScheme = theme;
 })();
     </script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
@@ -43,26 +66,6 @@
   --calepin-accent-hover: #16808f;
   --calepin-radius-sm: 4px;
   --calepin-topbar-height: 3.5rem;
-
-  --calepin-code-border: 1px solid var(--pico-muted-border-color);
-  --calepin-code-border-left: 3px solid var(--pico-primary);
-  --calepin-code-radius: var(--calepin-radius-sm);
-  --calepin-code-padding: 0.65rem 0.8rem;
-  --calepin-code-padding-right: 0.8rem;
-  --calepin-code-margin: 0.9rem 0 0.35rem;
-  --calepin-code-font-family: var(--pico-font-family-monospace);
-  --calepin-code-line-height: 1.45;
-  --calepin-output-background: var(--pico-card-sectioning-background-color);
-  --calepin-output-border: 1px solid var(--pico-muted-border-color);
-  --calepin-output-border-left: 3px solid var(--pico-primary);
-  --calepin-output-padding: 0.5rem 0.7rem;
-  --calepin-output-padding-right: 0.7rem;
-  --calepin-output-margin: 0.25rem 0 0.9rem;
-  --calepin-output-font-family: var(--pico-font-family-monospace);
-  --calepin-output-line-height: 1.4;
-  --calepin-stderr-background: #fff6f2;
-  --calepin-stderr-border-left-color: #b75e43;
-  --calepin-stderr-color: #663021;
 }
 
 :root:not([data-theme="dark"]),
@@ -97,8 +100,9 @@ h6 {
 }
 
 h1 {
-  font-size: clamp(1.85rem, 5vw, 2.55rem);
-  line-height: 1.15;
+  font-size: 1.9rem;
+  line-height: 1.2;
+  margin-bottom: 1rem;
 }
 
 figure {
@@ -117,128 +121,115 @@ figure > img {
   --calepin-syntax-foreground: #003b4f;
   --calepin-syntax-background: #f7f7f5;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --calepin-syntax-function: #4759ab;
-  --calepin-syntax-number: #ad0000;
-  --calepin-syntax-operator: #5e5e5e;
-  --calepin-syntax-parameter: #667321;
+  --calepin-syntax-t1-foreground: #4759ab;
+  --calepin-syntax-t2-foreground: #ad0000;
+  --calepin-syntax-t3-foreground: #5e5e5e;
+  --calepin-syntax-t4-foreground: #5e5e5e;
+  --calepin-syntax-t5-foreground: #667321;
+  --calepin-syntax-t6-foreground: #003b4f;
+  --calepin-syntax-t6-font-weight: 700;
+  --calepin-syntax-f7-foreground: #003b4f;
+  --calepin-syntax-f8-foreground: #003b4f;
+  --calepin-syntax-f9-foreground: #ad0000;
+  --calepin-syntax-f10-foreground: #003b4f;
+  --calepin-syntax-f11-foreground: #5e5e5e;
+  --calepin-syntax-f12-foreground: #667321;
 
-  --calepin-code-border: 1px solid var(--calepin-syntax-border);
-  --calepin-code-border-left: var(--calepin-code-border);
-  --calepin-code-radius: 4px;
-  --calepin-code-padding: 0.35rem 0.5rem;
-  --calepin-code-padding-right: 1.6rem;
-  --calepin-code-margin: 0.55rem 0 0.2rem 0;
-  --calepin-code-font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
-  --calepin-code-font-size: 0.9rem;
-  --calepin-code-line-height: 1.35;
-  --calepin-output-background: #fbfbfa;
-  --calepin-output-border: 1px solid #ddddda;
-  --calepin-output-border-left: 3px solid #cfcfc8;
-  --calepin-output-color: #333;
-  --calepin-output-padding: 0.3rem 0.5rem;
-  --calepin-output-padding-right: 1.6rem;
-  --calepin-output-margin: 0.2rem 0 0.7rem 0;
-  --calepin-output-font-family: var(--calepin-code-font-family);
-  --calepin-output-font-size: 0.86rem;
-  --calepin-output-line-height: 1.35;
-  --calepin-stderr-background: #fffaf7;
-  --calepin-stderr-border-color: #e2c7ba;
-  --calepin-stderr-border-left-color: #c48672;
-  --calepin-stderr-color: #5f3328;
 }
 
-.sourceCode,
 div.sourceCode,
-pre.sourceCode {
+pre.sourceCode,
+.cell-output,
+.cell-output-stdout,
+.cell-output-stderr {
   position: relative;
-  background: var(--calepin-syntax-background);
-  border: var(--calepin-code-border);
-  border-left: var(--calepin-code-border-left);
-  border-radius: var(--calepin-code-radius);
-  color: var(--calepin-syntax-foreground);
-  font-family: var(--calepin-code-font-family);
-  font-size: var(--calepin-code-font-size);
-  line-height: var(--calepin-code-line-height);
-  margin: var(--calepin-code-margin);
-  padding: var(--calepin-code-padding);
-  padding-right: var(--calepin-code-padding-right);
+  display: flow-root;
+}
+
+pre {
+  background: var(--pico-code-background-color, var(--pico-card-sectioning-background-color));
+  border-radius: var(--pico-border-radius);
+  color: var(--pico-code-color, var(--pico-color));
   overflow: auto;
+  padding: var(--pico-spacing);
 }
 
-.sourceCode .calepin-syntax-foreground {
-  color: var(--calepin-syntax-foreground);
-}
-
-.sourceCode .calepin-syntax-function {
-  color: var(--calepin-syntax-function);
-}
-
-.sourceCode .calepin-syntax-number {
-  color: var(--calepin-syntax-number);
-}
-
-.sourceCode .calepin-syntax-operator {
-  color: var(--calepin-syntax-operator);
-}
-
-.sourceCode .calepin-syntax-parameter {
-  color: var(--calepin-syntax-parameter);
-}
-
-
-
-div.sourceCode pre {
+pre > code {
   background: transparent;
-  border: 0;
-  line-height: inherit;
-  margin: 0;
+  color: inherit;
   padding: 0;
 }
 
-.sourceCode code {
-  background: none;
-  color: inherit;
-  font-size: inherit;
-  padding: 0;
+.sourceCode .calepin-syntax-t1,
+pre code .calepin-syntax-t1 {
+  color: var(--calepin-syntax-t1-foreground);
 }
+
+.sourceCode .calepin-syntax-t2,
+pre code .calepin-syntax-t2 {
+  color: var(--calepin-syntax-t2-foreground);
+}
+
+.sourceCode .calepin-syntax-t3,
+pre code .calepin-syntax-t3 {
+  color: var(--calepin-syntax-t3-foreground);
+}
+
+.sourceCode .calepin-syntax-t4,
+pre code .calepin-syntax-t4 {
+  color: var(--calepin-syntax-t4-foreground);
+}
+
+.sourceCode .calepin-syntax-t5,
+pre code .calepin-syntax-t5 {
+  color: var(--calepin-syntax-t5-foreground);
+}
+
+.sourceCode .calepin-syntax-t6,
+pre code .calepin-syntax-t6 {
+  color: var(--calepin-syntax-t6-foreground);
+  font-weight: var(--calepin-syntax-t6-font-weight);
+}
+
+.sourceCode .calepin-syntax-f7,
+pre code .calepin-syntax-f7 {
+  color: var(--calepin-syntax-f7-foreground);
+}
+
+.sourceCode .calepin-syntax-f8,
+pre code .calepin-syntax-f8 {
+  color: var(--calepin-syntax-f8-foreground);
+}
+
+.sourceCode .calepin-syntax-f9,
+pre code .calepin-syntax-f9 {
+  color: var(--calepin-syntax-f9-foreground);
+}
+
+.sourceCode .calepin-syntax-f10,
+pre code .calepin-syntax-f10 {
+  color: var(--calepin-syntax-f10-foreground);
+}
+
+.sourceCode .calepin-syntax-f11,
+pre code .calepin-syntax-f11 {
+  color: var(--calepin-syntax-f11-foreground);
+}
+
+.sourceCode .calepin-syntax-f12,
+pre code .calepin-syntax-f12 {
+  color: var(--calepin-syntax-f12-foreground);
+}
+
+
 
 pre.numberSource code > span > a:first-child::before {
   color: #aaa;
   font-size: 0.8rem;
 }
 
-.cell-output,
-.cell-output-stdout,
-.cell-output-stderr {
-  position: relative;
-  background: var(--calepin-output-background);
-  border: var(--calepin-output-border);
-  border-left: var(--calepin-output-border-left);
-  border-radius: var(--calepin-code-radius);
-  color: var(--calepin-output-color);
-  font-family: var(--calepin-output-font-family);
-  font-size: var(--calepin-output-font-size);
-  line-height: var(--calepin-output-line-height);
-  margin: var(--calepin-output-margin);
-  padding: var(--calepin-output-padding);
-  padding-right: var(--calepin-output-padding-right);
-  overflow: auto;
-}
-
 :is(.cell-output, .cell-output-stdout, .cell-output-stderr) pre {
-  background: transparent;
-  border: 0;
-  color: inherit;
-  font: inherit;
-  margin: 0;
-  padding: 0;
-}
-
-.cell-output-stderr {
-  background: var(--calepin-stderr-background);
-  border-color: var(--calepin-stderr-border-color);
-  border-left-color: var(--calepin-stderr-border-left-color);
-  color: var(--calepin-stderr-color);
+  border-left: 1px solid var(--pico-muted-border-color);
 }
 
 .calepin-copy-code {
@@ -254,7 +245,7 @@ pre.numberSource code > span > a:first-child::before {
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--calepin-code-radius);
+  border-radius: var(--pico-border-radius);
   background: rgba(31, 41, 51, 0.07);
   color: rgba(31, 41, 51, 0.58);
   box-shadow: none;
@@ -288,19 +279,20 @@ html[data-theme="dark"] {
   --calepin-syntax-foreground: #d8e7ef;
   --calepin-syntax-background: #161b22;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --calepin-syntax-function: #9db8ff;
-  --calepin-syntax-number: #ffb3a7;
-  --calepin-syntax-operator: #b5bdc9;
-  --calepin-syntax-parameter: #c3d86c;
+  --calepin-syntax-t1-foreground: #9db8ff;
+  --calepin-syntax-t2-foreground: #ffb3a7;
+  --calepin-syntax-t3-foreground: #b5bdc9;
+  --calepin-syntax-t4-foreground: #b5bdc9;
+  --calepin-syntax-t5-foreground: #c3d86c;
+  --calepin-syntax-t6-foreground: #d8e7ef;
+  --calepin-syntax-t6-font-weight: 700;
+  --calepin-syntax-f7-foreground: #d8e7ef;
+  --calepin-syntax-f8-foreground: #d8e7ef;
+  --calepin-syntax-f9-foreground: #ffb3a7;
+  --calepin-syntax-f10-foreground: #d8e7ef;
+  --calepin-syntax-f11-foreground: #b5bdc9;
+  --calepin-syntax-f12-foreground: #c3d86c;
 
-  --calepin-output-background: #11161d;
-  --calepin-output-border: 1px solid #2c3440;
-  --calepin-output-border-left: 3px solid #53606e;
-  --calepin-output-color: #d8dee9;
-  --calepin-stderr-background: #211612;
-  --calepin-stderr-border-color: #5a3428;
-  --calepin-stderr-border-left-color: #c48672;
-  --calepin-stderr-color: #f0d5cb;
 }
 
 html[data-theme="dark"] .calepin-copy-code {
@@ -322,19 +314,20 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   --calepin-syntax-foreground: #d8e7ef;
   --calepin-syntax-background: #161b22;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --calepin-syntax-function: #9db8ff;
-  --calepin-syntax-number: #ffb3a7;
-  --calepin-syntax-operator: #b5bdc9;
-  --calepin-syntax-parameter: #c3d86c;
+  --calepin-syntax-t1-foreground: #9db8ff;
+  --calepin-syntax-t2-foreground: #ffb3a7;
+  --calepin-syntax-t3-foreground: #b5bdc9;
+  --calepin-syntax-t4-foreground: #b5bdc9;
+  --calepin-syntax-t5-foreground: #c3d86c;
+  --calepin-syntax-t6-foreground: #d8e7ef;
+  --calepin-syntax-t6-font-weight: 700;
+  --calepin-syntax-f7-foreground: #d8e7ef;
+  --calepin-syntax-f8-foreground: #d8e7ef;
+  --calepin-syntax-f9-foreground: #ffb3a7;
+  --calepin-syntax-f10-foreground: #d8e7ef;
+  --calepin-syntax-f11-foreground: #b5bdc9;
+  --calepin-syntax-f12-foreground: #c3d86c;
 
-    --calepin-output-background: #11161d;
-    --calepin-output-border: 1px solid #2c3440;
-    --calepin-output-border-left: 3px solid #53606e;
-    --calepin-output-color: #d8dee9;
-    --calepin-stderr-background: #211612;
-    --calepin-stderr-border-color: #5a3428;
-    --calepin-stderr-border-left-color: #c48672;
-    --calepin-stderr-color: #f0d5cb;
   }
 
   html:not([data-theme]) .calepin-copy-code {
@@ -376,23 +369,35 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   fill: currentColor;
 }
 
-.calepin-language-picker {
-  position: relative;
-  display: inline-block;
+.calepin-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  width: 1.05em;
+  height: 1.05em;
+  flex: 0 0 auto;
 }
 
-.calepin-language-picker-button,
-.calepin-language-picker-menu button {
+.calepin-nav-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+a:has(.calepin-nav-icon) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.calepin-language-picker.dropdown {
+  margin: 0;
+}
+
+.calepin-language-picker-button {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   white-space: nowrap;
-}
-
-.calepin-language-picker-button {
-  min-height: 2.2rem;
-  margin: 0;
-  padding: 0.25rem 0.55rem;
 }
 
 .calepin-language-picker-icon {
@@ -401,39 +406,16 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   flex: 0 0 auto;
 }
 
-.calepin-language-picker-menu {
-  position: absolute;
-  top: calc(100% + 0.25rem);
-  right: 0;
-  z-index: 40;
-  display: none;
-  min-width: 100%;
-  padding: 0.25rem;
-  border: 1px solid var(--pico-muted-border-color);
-  border-radius: 6px;
-  background: var(--pico-background-color);
-  box-shadow: var(--pico-card-box-shadow);
-}
-
-.calepin-language-picker.is-open .calepin-language-picker-menu {
-  display: grid;
-  gap: 0.15rem;
-}
-
-.calepin-language-picker-menu button {
+.calepin-language-picker-menu a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   width: 100%;
-  min-height: 2rem;
-  margin: 0;
-  padding: 0.25rem 0.45rem;
-  border: 0;
-  background: transparent;
   color: inherit;
-  text-align: left;
+  white-space: nowrap;
 }
 
-.calepin-language-picker-menu button:hover,
-.calepin-language-picker-menu button:focus-visible,
-.calepin-language-picker-menu button[aria-current="true"] {
+.calepin-language-picker-menu a[aria-current="true"] {
   background: var(--pico-muted-border-color);
 }
 
@@ -490,7 +472,8 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   margin-left: auto;
 }
 
-.academic-language-picker {
+.academic-language-picker,
+.academic-view-mode {
   width: auto;
   min-width: 7rem;
   margin: 0;
@@ -514,15 +497,37 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 .academic-menu a.active,
 .academic-menu a[aria-current] {
   border-bottom-color: var(--pico-primary);
-  color: var(--pico-primary);
+  color: inherit;
 }
 
 .academic-theme-toggle,
 .academic-nav-toggle {
   min-width: 0;
   margin: 0;
+  border: 0;
   border-radius: var(--academic-radius);
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
   font-size: 0.82rem;
+}
+
+.academic-theme-toggle:hover,
+.academic-theme-toggle:focus,
+.academic-theme-toggle:active,
+.academic-nav-toggle:hover,
+.academic-nav-toggle:focus,
+.academic-nav-toggle:active {
+  border: 0;
+  background: color-mix(in srgb, var(--pico-primary) 10%, transparent);
+  box-shadow: none;
+  color: inherit;
+}
+
+.academic-theme-toggle:focus-visible,
+.academic-nav-toggle:focus-visible {
+  outline: 2px solid var(--pico-primary-focus);
+  outline-offset: 2px;
 }
 
 .academic-nav-toggle {
@@ -611,28 +616,18 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 }
 
 .academic-button {
-  display: inline-flex;
-  align-items: center;
   min-height: 2rem;
-  padding: 0.18rem 0.55rem;
-  border: 1px solid var(--pico-muted-border-color);
-  border-radius: var(--academic-radius);
-  color: inherit;
+  margin: 0;
+  padding-block: 0.18rem;
+  padding-inline: 0.55rem;
   font-size: 0.86rem;
-  text-decoration: none;
 }
 
-.academic-button:hover,
-.academic-button:focus-visible {
-  border-color: var(--pico-primary);
-  color: var(--pico-primary);
-}
-
-.academic-widget {
+.academic-section {
   margin: 2rem 0;
 }
 
-.academic-widget-header {
+.academic-section-header {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -641,13 +636,13 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   border-bottom: 1px solid var(--pico-muted-border-color);
 }
 
-.academic-widget-header h2 {
+.academic-section-header h2 {
   margin: 0;
   padding: 0 0 0.4rem;
   border: 0;
 }
 
-.academic-widget-header a {
+.academic-section-header a {
   white-space: nowrap;
   font-size: 0.9rem;
 }
@@ -700,9 +695,7 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 }
 
 .academic-panel {
-  padding: 0.9rem;
-  border: 1px solid var(--pico-muted-border-color);
-  border-radius: var(--academic-radius);
+  margin: 0;
 }
 
 .academic-panel h3 {
@@ -726,7 +719,8 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
     position: absolute;
     inset: calc(var(--academic-topbar-height) - 0.35rem) 0 auto auto;
     display: none;
-    width: min(18rem, calc(100vw - 2rem));
+    width: max-content;
+    max-width: calc(100vw - 2rem);
     padding: 0.7rem;
     border: 1px solid var(--pico-muted-border-color);
     border-radius: var(--academic-radius);
@@ -737,6 +731,7 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   .academic-menu.is-open {
     display: grid;
     gap: 0.25rem;
+    justify-items: stretch;
   }
 
   .academic-menu a {
@@ -760,6 +755,7 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
     </style>
 
 
+
 <script id="calepin-website-source-data" type="application/json">"#import \"@preview/calepin:0.0.1\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Nesting with data.table and tidyverse], author: \"Vincent Arel-Bundock\")\n#metadata((title: \"Nesting with data.table and tidyverse\", author: \"Vincent Arel-Bundock\", date: \"2020-08-17\", kind: \"post\", hidden: true)) <website-metadata>\n\n= Nesting with data.table and tidyverse\nThe `nest`/`unnest` programming pattern can be a useful way to organize\nyour data analyses in `R`. The idea is to store a series of objects\n(e.g., datasets, models, summaries) in a \"list-column.\" A list-column is\nsimply a column in your data frame where each entry is a list. Each of\nthe lists in your list-column can itself contain any object you want,\nincluding other datasets or statistical model objects. The benefit of a\nlist columns is that analysts can operate on them using standard tools\nsuch as `lapply` or `purrr::map`.\n\nOne common use-case is to split a dataset into subgroups, and to \"nest\"\nthose subgroups of the data into a list-column. Then, we can estimate\nmodels and summarize the data easily by operating on that list column.\n\nI could not find an easy introductory tutorial for nesting list-columns\nin `data.table`, so I decided to write this notebook. In it, I compare\nhow list-columns can be created in both `data.table` and `tidyverse`.\n\nTo begin, we load libraries and download the Guerry data from\n#link(\"vincentarelbundock.github.io/Rdatasets/\")[Rdatasets]:\n\n```r\n#| message: false\nlibrary(data.table)\nlibrary(tidyverse)\nlibrary(broom)\nlibrary(modelsummary)\nlibrary(microbenchmark)\n\nurl <- \"https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv\"\ndat <- fread(url)\ndat <- na.omit(dat)\n```\n\n== `data.table`\n<data.table>\nIn `data.table`, we can split our dataset using the `by` argument, and\nreturn any summary of the data we want inside a list object. For\ninstance, we calculate the standard deviation of the \"Clergy\" variable\nfor each region by typing:\n\n```r\ndat[, list(clergy_sd=sd(Clergy)), by=Region]\n```\n\nTo create a list-column, we use the same syntax, but instead of\nreturning a single numeric value (`sd(Clergy)`), we return a list with\nthe\n#link(\"https://cran.r-project.org/web/packages/data.table/vignettes/datatable-sd-usage.html\")[\"Subset of Data\"]\nspecial object (`.SD`) inside:\n\n```r\ndat = dat[, list(data=list(.SD)), by=Region]\n```\n\nThe result is a data table with a new list-column called `data`. Each\nelement of the `data` column is now a list, with a data table inside,\nand each of those data tables has 17 rows and 23 columns:\n\n```r\ndat\n```\n\nThis is a convenient data structure, because it allows us to operate on\nthe data subsets with standard commands like `lapply` or `purrr::map`.\nFor instance, this estimates a separate linear regression model in each\nsubset of the data:\n\n```r\ndat[, model := lapply(data, function(x) lm(Donations ~ Clergy, x))]\ndat\n```\n\nAbove, we see that the dataset now includes a new list-column called\n\"model\". Each element of that column is a list, with a `lm` object\ninside. We can do cool things with this list-column. For example, we can\npass it directly to `modelsummary`:\n\n```r\nmodelsummary(dat$model)\n```\n\nWe could also use the `broom::tidy` function to extract model estimates\nin a tidy format:\n\n```r\ndat[, result := lapply(model, tidy)]\ndat\n```\n\nIn this new \"result\" list-column, each entry is a list with a data\nframe-like object inside (a `tibble`). This data frame includes\ninformation about coefficient estimates, standard errors, etc. To\nextract that information from the list-column we move to the final step\nof today's demonstration: unnesting.\n\nSince each element of the `result` column is a list with a single data\nframe inside, we simply extract that single element with brackets\n`[[1]]`:\n\n```r\ndat[, result[[1]], by=Region]\n```\n\nPutting everything together, we have:\n\n```r\n#| eval: false\n# Nest\ndat = dat[, list(data=list(.SD)), by=Region]\n\n# Operations\ndat[, model := lapply(data, function(x) lm(Donations ~ Clergy, x))]\ndat[, result := lapply(model, tidy)]\n\n# Unnest\ndat[, result[[1]], by=Region]\n```\n\n== `tidyverse`\n<tidyverse>\nThe same result can be achieved in a `tidyverse` style:\n\n```r\n#| message: false\n#| warning: false\ndat <- \"https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv\" %>%\n       read_csv %>%\n       drop_na %>%\n       nest_by(Region) %>%\n       mutate(model = list(lm(Donations ~ Clergy, data)),\n              result = list(tidy(model))) %>%\n       unnest(result)\ndat\n```\n\n== Benchmarking\n<benchmarking>\nAdmittedly, benchmarks are pretty useless in this context, because\nunnesting is unlikely to be your major bottleneck unless you are dealing\nwith a ton of subgroups. Still, it is interesting to note that unnesting\n`data.table` is about 8x faster than `tidyverse` in my naive tests:\n\n```r\nfit = function(k) lm(y ~ x, k)\ndat_dt = data.table(group=sample(1:5000, 1e4, replace=TRUE),\n                    y=rnorm(1e4), \n                    x=rnorm(1e4))\ndat_dt = dat_dt[, .(data=.(.SD)), by=group][\n                , model := lapply(data, fit)][\n                , result := lapply(model, tidy)]\ndat_tb = tibble(dat_dt)\n\nunnest_dt = function() {\n  dat_dt[, result[[1L]], by=group][dat_dt, on='group']\n}\nunnest_tb = function() {\n  dat_dt %>% unnest(result)\n}\n\nmicrobenchmark(unnest_dt(), unnest_tb(), times=5)\n```\n\nNote that in the code above, I merged the original dataset back into\ndata.table for a fairer comparison (`tidyr::unnest` returns all the\noriginal data).\n"</script>
 </head><body>
     <header class="academic-topbar">
@@ -769,27 +765,35 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
                 <span>Vincent Arel-Bundock</span>
                 
             </a>
-            <button class="academic-nav-toggle outline secondary" type="button" aria-controls="academic-menu" aria-expanded="false" aria-label="Toggle navigation">
+            <a class="academic-nav-toggle outline secondary" href="#academic-menu" aria-controls="academic-menu" aria-expanded="false" aria-label="Toggle navigation">
                 <span aria-hidden="true"></span>
                 <span aria-hidden="true"></span>
                 <span aria-hidden="true"></span>
-            </button>
+            </a>
             <div id="academic-menu" class="academic-menu">
                 
-                <a href="../../research.html">Research</a>
+                                <a href="../../research.html" aria-label="Research">Research</a>
                 
-                <a href="/files/arel-bundock_cv.pdf">CV</a>
+                                <a href="/files/arel-bundock_cv.pdf" aria-label="CV">CV</a>
                 
-                <a href="../../books.html">Books</a>
+                                <a href="../../books.html" aria-label="Books">Books</a>
                 
-                <a href="../../code.html">Code</a>
+                                <a href="../../code.html" aria-label="Code">Code</a>
                 
-                <a href="../../data.html">Data</a>
+                                <a href="../../data.html" aria-label="Data">Data</a>
                 
-                <a href="../../blog.html">Blog</a>
+                                <a href="../../blog.html" aria-label="Blog">Blog</a>
                 
                 
                 
+                                <a href="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en" aria-label="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M5.242 13.769L0 9.5L12 0l12 9.5l-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269M12 10a7 7 0 1 0 0 14a7 7 0 0 0 0-14"/></svg></span></a>
+                
+                                <a href="https://www.github.com/vincentarelbundock" aria-label="https://www.github.com/vincentarelbundock"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span></a>
+                
+                                <a href="mailto:vincent.arel-bundock@umontreal.ca" aria-label="mailto:vincent.arel-bundock@umontreal.ca"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></svg></span></a>
+                
+                
+                <button class="academic-theme-toggle outline secondary" type="button" aria-label="Theme" title="Theme" data-calepin-theme-toggle data-calepin-theme-storage-key="calepin-academic-theme">Theme</button>
                 
                 <select class="academic-language-picker" aria-label="Language" data-calepin-language-picker>
                     
@@ -800,22 +804,19 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
                 </select>
                 
                 
-                <button id="academic-theme-toggle" class="academic-theme-toggle outline secondary" type="button" aria-label="Theme: Auto" title="Theme: Auto" data-calepin-theme-toggle data-calepin-theme-storage-key="calepin-academic-theme">
-                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18" fill="currentColor" opacity="0.32" stroke="none"></path></svg>
-                </button>
             </div>
         </nav>
     </header>
-    <main class="academic-main">
-        <h2 id="nesting-with-data-table-and-tidyverse">Nesting with data.table and tidyverse</h2><p>The <code>nest</code>/<code>unnest</code> programming pattern can be a useful way to organize your data analyses in <code>R</code>. The idea is to store a series of objects (e.g., datasets, models, summaries) in a “list-column.” A list-column is simply a column in your data frame where each entry is a list. Each of the lists in your list-column can itself contain any object you want, including other datasets or statistical model objects. The benefit of a list columns is that analysts can operate on them using standard tools such as <code>lapply</code> or <code>purrr::map</code>.</p><p>One common use-case is to split a dataset into subgroups, and to “nest” those subgroups of the data into a list-column. Then, we can estimate models and summarize the data easily by operating on that list column.</p><p>I could not find an easy introductory tutorial for nesting list-columns in <code>data.table</code>, so I decided to write this notebook. In it, I compare how list-columns can be created in both <code>data.table</code> and <code>tidyverse</code>.</p><p>To begin, we load libraries and download the Guerry data from <a href="vincentarelbundock.github.io/Rdatasets/">Rdatasets</a>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">library</span>(data.table)
-<span class="calepin-syntax-function">library</span>(tidyverse)
-<span class="calepin-syntax-function">library</span>(broom)
-<span class="calepin-syntax-function">library</span>(modelsummary)
-<span class="calepin-syntax-function">library</span>(microbenchmark)
+    <main class="academic-main" data-pagefind-body>
+        <h2 id="nesting-with-data-table-and-tidyverse">Nesting with data.table and tidyverse</h2><p>The <code>nest</code>/<code>unnest</code> programming pattern can be a useful way to organize your data analyses in <code>R</code>. The idea is to store a series of objects (e.g., datasets, models, summaries) in a “list-column.” A list-column is simply a column in your data frame where each entry is a list. Each of the lists in your list-column can itself contain any object you want, including other datasets or statistical model objects. The benefit of a list columns is that analysts can operate on them using standard tools such as <code>lapply</code> or <code>purrr::map</code>.</p><p>One common use-case is to split a dataset into subgroups, and to “nest” those subgroups of the data into a list-column. Then, we can estimate models and summarize the data easily by operating on that list column.</p><p>I could not find an easy introductory tutorial for nesting list-columns in <code>data.table</code>, so I decided to write this notebook. In it, I compare how list-columns can be created in both <code>data.table</code> and <code>tidyverse</code>.</p><p>To begin, we load libraries and download the Guerry data from <a href="vincentarelbundock.github.io/Rdatasets/">Rdatasets</a>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">library</span>(data.table)
+<span class="calepin-syntax-t1">library</span>(tidyverse)
+<span class="calepin-syntax-t1">library</span>(broom)
+<span class="calepin-syntax-t1">library</span>(modelsummary)
+<span class="calepin-syntax-t1">library</span>(microbenchmark)
 
-url &lt;- <span class="calepin-syntax-operator">"</span>https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv<span class="calepin-syntax-operator">"</span>
-dat &lt;- <span class="calepin-syntax-function">fread</span>(url)
-dat &lt;- <span class="calepin-syntax-function">na.omit</span>(dat)</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>package ‘data.table’ was built under R version 4.5.2
+url <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t3">"</span>https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv<span class="calepin-syntax-t3">"</span>
+dat <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">fread</span>(url)
+dat <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">na.omit</span>(dat)</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>package ‘data.table’ was built under R version 4.5.2
 package ‘ggplot2’ was built under R version 4.5.2
 package ‘tibble’ was built under R version 4.5.2
 package ‘tidyr’ was built under R version 4.5.2
@@ -823,21 +824,21 @@ package ‘readr’ was built under R version 4.5.2
 package ‘purrr’ was built under R version 4.5.2
 package ‘dplyr’ was built under R version 4.5.2
 package ‘lubridate’ was built under R version 4.5.2
-package ‘broom’ was built under R version 4.5.2</code></pre></div><h3 id="data-table"><code>data.table</code></h3><p>In <code>data.table</code>, we can split our dataset using the <code>by</code> argument, and return any summary of the data we want inside a list object. For instance, we calculate the standard deviation of the “Clergy” variable for each region by typing:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat[<span class="calepin-syntax-operator">,</span> list(<span class="calepin-syntax-parameter">clergy_sd</span>=<span class="calepin-syntax-function">sd</span>(Clergy))<span class="calepin-syntax-operator">,</span> by=Region]</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   Region clergy_sd
+package ‘broom’ was built under R version 4.5.2</code></pre></div><h3 id="data-table"><code>data.table</code></h3><p>In <code>data.table</code>, we can split our dataset using the <code>by</code> argument, and return any summary of the data we want inside a list object. For instance, we calculate the standard deviation of the “Clergy” variable for each region by typing:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat[<span class="calepin-syntax-t3">,</span> list(<span class="calepin-syntax-t5">clergy_sd</span><span class="calepin-syntax-t4">=</span><span class="calepin-syntax-t1">sd</span>(Clergy))<span class="calepin-syntax-t3">,</span> by<span class="calepin-syntax-t4">=</span>Region]</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   Region clergy_sd
    &lt;char>     &lt;num>
 1:      E  19.04754
 2:      N  24.09845
 3:      C  25.03527
 4:      S  25.76706
 5:      W  20.29181
-6:               NA</code></pre></div><p>To create a list-column, we use the same syntax, but instead of returning a single numeric value (<code>sd(Clergy)</code>), we return a list with the <a href="https://cran.r-project.org/web/packages/data.table/vignettes/datatable-sd-usage.html">“Subset of Data”</a> special object (<code>.SD</code>) inside:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat = dat[<span class="calepin-syntax-operator">,</span> list(<span class="calepin-syntax-parameter">data</span>=list(.SD))<span class="calepin-syntax-operator">,</span> by=Region]</code></pre></div><p>The result is a data table with a new list-column called <code>data</code>. Each element of the <code>data</code> column is now a list, with a data table inside, and each of those data tables has 17 rows and 23 columns:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   Region                data
+6:               NA</code></pre></div><p>To create a list-column, we use the same syntax, but instead of returning a single numeric value (<code>sd(Clergy)</code>), we return a list with the <a href="https://cran.r-project.org/web/packages/data.table/vignettes/datatable-sd-usage.html">“Subset of Data”</a> special object (<code>.SD</code>) inside:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat <span class="calepin-syntax-t4">=</span> dat[<span class="calepin-syntax-t3">,</span> list(<span class="calepin-syntax-t5">data</span><span class="calepin-syntax-t4">=</span>list(.SD))<span class="calepin-syntax-t3">,</span> by<span class="calepin-syntax-t4">=</span>Region]</code></pre></div><p>The result is a data table with a new list-column called <code>data</code>. Each element of the <code>data</code> column is now a list, with a data table inside, and each of those data tables has 17 rows and 23 columns:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   Region                data
    &lt;char>              &lt;list>
 1:      E &lt;data.table[17x23]>
 2:      N &lt;data.table[17x23]>
 3:      C &lt;data.table[17x23]>
 4:      S &lt;data.table[17x23]>
 5:      W &lt;data.table[17x23]>
-6:         &lt;data.table[1x23]></code></pre></div><p>This is a convenient data structure, because it allows us to operate on the data subsets with standard commands like <code>lapply</code> or <code>purrr::map</code>. For instance, this estimates a separate linear regression model in each subset of the data:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat[<span class="calepin-syntax-operator">,</span> model <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-function">lapply</span>(data<span class="calepin-syntax-operator">,</span> function(<span class="calepin-syntax-parameter">x</span>) <span class="calepin-syntax-function">lm</span>(Donations ~ Clergy<span class="calepin-syntax-operator">,</span> x))]
+6:         &lt;data.table[1x23]></code></pre></div><p>This is a convenient data structure, because it allows us to operate on the data subsets with standard commands like <code>lapply</code> or <code>purrr::map</code>. For instance, this estimates a separate linear regression model in each subset of the data:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat[<span class="calepin-syntax-t3">,</span> model <span class="calepin-syntax-t3">:=</span> <span class="calepin-syntax-t1">lapply</span>(data<span class="calepin-syntax-t3">,</span> function(<span class="calepin-syntax-t5">x</span>) <span class="calepin-syntax-t1">lm</span>(Donations ~ Clergy<span class="calepin-syntax-t3">,</span> x))]
 dat</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   Region                data    model
    &lt;char>              &lt;list>   &lt;list>
 1:      E &lt;data.table[17x23]> &lt;lm[12]>
@@ -852,7 +853,7 @@ dat</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   
 3:      C &lt;data.table[17x23]> &lt;lm[12]>
 4:      S &lt;data.table[17x23]> &lt;lm[12]>
 5:      W &lt;data.table[17x23]> &lt;lm[12]>
-6:         &lt;data.table[1x23]> &lt;lm[12]></code></pre></div><p>Above, we see that the dataset now includes a new list-column called “model”. Each element of that column is a list, with a <code>lm</code> object inside. We can do cool things with this list-column. For example, we can pass it directly to <code>modelsummary</code>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">modelsummary</span>(dat$model)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>#show figure: set block(breakable: false)
+6:         &lt;data.table[1x23]> &lt;lm[12]></code></pre></div><p>Above, we see that the dataset now includes a new list-column called “model”. Each element of that column is a list, with a <code>lm</code> object inside. We can do cool things with this list-column. For example, we can pass it directly to <code>modelsummary</code>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">modelsummary</span>(dat$model)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>#show figure: set block(breakable: false)
 #figure( // start preamble figure
   
   kind: "tinytable",
@@ -946,7 +947,7 @@ block[ // start block
 
 ] // end block
 ) // end figure</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>Model has zero degrees of freedom!
-Model has zero degrees of freedom!</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Model matrix is rank deficient. Parameters `Clergy` were not estimable.</code></pre></div><p>We could also use the <code>broom::tidy</code> function to extract model estimates in a tidy format:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat[<span class="calepin-syntax-operator">,</span> result <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-function">lapply</span>(model<span class="calepin-syntax-operator">,</span> tidy)]
+Model has zero degrees of freedom!</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Model matrix is rank deficient. Parameters `Clergy` were not estimable.</code></pre></div><p>We could also use the <code>broom::tidy</code> function to extract model estimates in a tidy format:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat[<span class="calepin-syntax-t3">,</span> result <span class="calepin-syntax-t3">:=</span> <span class="calepin-syntax-t1">lapply</span>(model<span class="calepin-syntax-t3">,</span> tidy)]
 dat</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   Region                data    model        result
    &lt;char>              &lt;list>   &lt;list>        &lt;list>
 1:      E &lt;data.table[17x23]> &lt;lm[12]> &lt;tbl_df[2x5]>
@@ -961,7 +962,7 @@ dat</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   
 3:      C &lt;data.table[17x23]> &lt;lm[12]> &lt;tbl_df[2x5]>
 4:      S &lt;data.table[17x23]> &lt;lm[12]> &lt;tbl_df[2x5]>
 5:      W &lt;data.table[17x23]> &lt;lm[12]> &lt;tbl_df[2x5]>
-6:         &lt;data.table[1x23]> &lt;lm[12]> &lt;tbl_df[2x5]></code></pre></div><p>In this new “result” list-column, each entry is a list with a data frame-like object inside (a <code>tibble</code>). This data frame includes information about coefficient estimates, standard errors, etc. To extract that information from the list-column we move to the final step of today’s demonstration: unnesting.</p><p>Since each element of the <code>result</code> column is a list with a single data frame inside, we simply extract that single element with brackets <code>[[1]]</code>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat[<span class="calepin-syntax-operator">,</span> result[[<span class="calepin-syntax-number">1</span>]]<span class="calepin-syntax-operator">,</span> by=Region]</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>    Region        term    estimate  std.error  statistic      p.value
+6:         &lt;data.table[1x23]> &lt;lm[12]> &lt;tbl_df[2x5]></code></pre></div><p>In this new “result” list-column, each entry is a list with a data frame-like object inside (a <code>tibble</code>). This data frame includes information about coefficient estimates, standard errors, etc. To extract that information from the list-column we move to the final step of today’s demonstration: unnesting.</p><p>Since each element of the <code>result</code> column is a list with a single data frame inside, we simply extract that single element with brackets <code>[[1]]</code>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat[<span class="calepin-syntax-t3">,</span> result[[<span class="calepin-syntax-t2">1</span>]]<span class="calepin-syntax-t3">,</span> by<span class="calepin-syntax-t4">=</span>Region]</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>    Region        term    estimate  std.error  statistic      p.value
     &lt;char>      &lt;char>       &lt;num>      &lt;num>      &lt;num>        &lt;num>
  1:      E (Intercept)  3459.20615 1698.35697  2.0367957 5.972055e-02
  2:      E      Clergy    43.73143   43.82991  0.9977531 3.342234e-01
@@ -974,21 +975,21 @@ dat</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   
  9:      W (Intercept)  4646.24822 4255.84350  1.0917338 2.921758e-01
 10:      W      Clergy    91.10633   70.12076  1.2992775 2.134648e-01
 11:        (Intercept) 37015.00000        NaN        NaN          NaN
-12:             Clergy          NA         NA         NA           NA</code></pre></div><p>Putting everything together, we have:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-operator">#</span> Nest
-dat = dat[<span class="calepin-syntax-operator">,</span> list(<span class="calepin-syntax-parameter">data</span>=list(.SD))<span class="calepin-syntax-operator">,</span> by=Region]
+12:             Clergy          NA         NA         NA           NA</code></pre></div><p>Putting everything together, we have:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t3">#</span> Nest
+dat <span class="calepin-syntax-t4">=</span> dat[<span class="calepin-syntax-t3">,</span> list(<span class="calepin-syntax-t5">data</span><span class="calepin-syntax-t4">=</span>list(.SD))<span class="calepin-syntax-t3">,</span> by<span class="calepin-syntax-t4">=</span>Region]
 
-<span class="calepin-syntax-operator">#</span> Operations
-dat[<span class="calepin-syntax-operator">,</span> model <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-function">lapply</span>(data<span class="calepin-syntax-operator">,</span> function(<span class="calepin-syntax-parameter">x</span>) <span class="calepin-syntax-function">lm</span>(Donations ~ Clergy<span class="calepin-syntax-operator">,</span> x))]
-dat[<span class="calepin-syntax-operator">,</span> result <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-function">lapply</span>(model<span class="calepin-syntax-operator">,</span> tidy)]
+<span class="calepin-syntax-t3">#</span> Operations
+dat[<span class="calepin-syntax-t3">,</span> model <span class="calepin-syntax-t3">:=</span> <span class="calepin-syntax-t1">lapply</span>(data<span class="calepin-syntax-t3">,</span> function(<span class="calepin-syntax-t5">x</span>) <span class="calepin-syntax-t1">lm</span>(Donations ~ Clergy<span class="calepin-syntax-t3">,</span> x))]
+dat[<span class="calepin-syntax-t3">,</span> result <span class="calepin-syntax-t3">:=</span> <span class="calepin-syntax-t1">lapply</span>(model<span class="calepin-syntax-t3">,</span> tidy)]
 
-<span class="calepin-syntax-operator">#</span> Unnest
-dat[<span class="calepin-syntax-operator">,</span> result[[<span class="calepin-syntax-number">1</span>]]<span class="calepin-syntax-operator">,</span> by=Region]</code></pre></div><h3 id="tidyverse"><code>tidyverse</code></h3><p>The same result can be achieved in a <code>tidyverse</code> style:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat &lt;- <span class="calepin-syntax-operator">"</span>https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv<span class="calepin-syntax-operator">"</span> <span class="calepin-syntax-operator">%>%</span>
-       read_csv <span class="calepin-syntax-operator">%>%</span>
-       drop_na <span class="calepin-syntax-operator">%>%</span>
-       <span class="calepin-syntax-function">nest_by</span>(Region) <span class="calepin-syntax-operator">%>%</span>
-       <span class="calepin-syntax-function">mutate</span>(<span class="calepin-syntax-parameter">model</span> = list(<span class="calepin-syntax-function">lm</span>(Donations ~ Clergy<span class="calepin-syntax-operator">,</span> data))<span class="calepin-syntax-operator">,</span>
-              <span class="calepin-syntax-parameter">result</span> = list(<span class="calepin-syntax-function">tidy</span>(model))) <span class="calepin-syntax-operator">%>%</span>
-       <span class="calepin-syntax-function">unnest</span>(result)
+<span class="calepin-syntax-t3">#</span> Unnest
+dat[<span class="calepin-syntax-t3">,</span> result[[<span class="calepin-syntax-t2">1</span>]]<span class="calepin-syntax-t3">,</span> by<span class="calepin-syntax-t4">=</span>Region]</code></pre></div><h3 id="tidyverse"><code>tidyverse</code></h3><p>The same result can be achieved in a <code>tidyverse</code> style:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t3">"</span>https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv<span class="calepin-syntax-t3">"</span> <span class="calepin-syntax-t3">%>%</span>
+       read_csv <span class="calepin-syntax-t3">%>%</span>
+       drop_na <span class="calepin-syntax-t3">%>%</span>
+       <span class="calepin-syntax-t1">nest_by</span>(Region) <span class="calepin-syntax-t3">%>%</span>
+       <span class="calepin-syntax-t1">mutate</span>(<span class="calepin-syntax-t5">model</span> <span class="calepin-syntax-t4">=</span> list(<span class="calepin-syntax-t1">lm</span>(Donations ~ Clergy<span class="calepin-syntax-t3">,</span> data))<span class="calepin-syntax-t3">,</span>
+              <span class="calepin-syntax-t5">result</span> <span class="calepin-syntax-t4">=</span> list(<span class="calepin-syntax-t1">tidy</span>(model))) <span class="calepin-syntax-t3">%>%</span>
+       <span class="calepin-syntax-t1">unnest</span>(result)
 dat</code></pre></div><div class="cell-output cell-output-stdout"><pre><code># A tibble: 10 × 8
 # Groups:   Region [5]
    Region                data model  term   estimate std.error statistic p.value
@@ -1002,27 +1003,29 @@ dat</code></pre></div><div class="cell-output cell-output-stdout"><pre><code># A
  7 S                [17 × 23] &lt;lm>   (Inte…   4793.      870.      5.51  5.98e-5
  8 S                [17 × 23] &lt;lm>   Clergy    -38.6      21.9    -1.76  9.87e-2
  9 W                [17 × 23] &lt;lm>   (Inte…   4646.     4256.      1.09  2.92e-1
-10 W                [17 × 23] &lt;lm>   Clergy     91.1      70.1     1.30  2.13e-1</code></pre></div><h3 id="benchmarking">Benchmarking</h3><p>Admittedly, benchmarks are pretty useless in this context, because unnesting is unlikely to be your major bottleneck unless you are dealing with a ton of subgroups. Still, it is interesting to note that unnesting <code>data.table</code> is about 8x faster than <code>tidyverse</code> in my naive tests:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">fit</span> = function(<span class="calepin-syntax-parameter">k</span>) <span class="calepin-syntax-function">lm</span>(y ~ x<span class="calepin-syntax-operator">,</span> k)
-dat_dt = <span class="calepin-syntax-function">data.table</span>(<span class="calepin-syntax-parameter">group</span>=<span class="calepin-syntax-function">sample</span>(<span class="calepin-syntax-number">1</span>:<span class="calepin-syntax-number">5000</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">1e4</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">replace</span>=TRUE)<span class="calepin-syntax-operator">,</span>
-                    <span class="calepin-syntax-parameter">y</span>=<span class="calepin-syntax-function">rnorm</span>(<span class="calepin-syntax-number">1e4</span>)<span class="calepin-syntax-operator">,</span> 
-                    <span class="calepin-syntax-parameter">x</span>=<span class="calepin-syntax-function">rnorm</span>(<span class="calepin-syntax-number">1e4</span>))
-dat_dt = dat_dt[<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">.</span>(<span class="calepin-syntax-parameter">data</span>=<span class="calepin-syntax-function">.</span>(.SD))<span class="calepin-syntax-operator">,</span> by=group][
-                <span class="calepin-syntax-operator">,</span> model <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-function">lapply</span>(data<span class="calepin-syntax-operator">,</span> fit)][
-                <span class="calepin-syntax-operator">,</span> result <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-function">lapply</span>(model<span class="calepin-syntax-operator">,</span> tidy)]
-dat_tb = <span class="calepin-syntax-function">tibble</span>(dat_dt)
+10 W                [17 × 23] &lt;lm>   Clergy     91.1      70.1     1.30  2.13e-1</code></pre></div><h3 id="benchmarking">Benchmarking</h3><p>Admittedly, benchmarks are pretty useless in this context, because unnesting is unlikely to be your major bottleneck unless you are dealing with a ton of subgroups. Still, it is interesting to note that unnesting <code>data.table</code> is about 8x faster than <code>tidyverse</code> in my naive tests:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">fit</span> <span class="calepin-syntax-t4">=</span> function(<span class="calepin-syntax-t5">k</span>) <span class="calepin-syntax-t1">lm</span>(y ~ x<span class="calepin-syntax-t3">,</span> k)
+dat_dt <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">data.table</span>(<span class="calepin-syntax-t5">group</span><span class="calepin-syntax-t4">=</span><span class="calepin-syntax-t1">sample</span>(<span class="calepin-syntax-t2">1</span>:<span class="calepin-syntax-t2">5000</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">1e4</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">replace</span><span class="calepin-syntax-t4">=</span>TRUE)<span class="calepin-syntax-t3">,</span>
+                    <span class="calepin-syntax-t5">y</span><span class="calepin-syntax-t4">=</span><span class="calepin-syntax-t1">rnorm</span>(<span class="calepin-syntax-t2">1e4</span>)<span class="calepin-syntax-t3">,</span> 
+                    <span class="calepin-syntax-t5">x</span><span class="calepin-syntax-t4">=</span><span class="calepin-syntax-t1">rnorm</span>(<span class="calepin-syntax-t2">1e4</span>))
+dat_dt <span class="calepin-syntax-t4">=</span> dat_dt[<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">.</span>(<span class="calepin-syntax-t5">data</span><span class="calepin-syntax-t4">=</span><span class="calepin-syntax-t1">.</span>(.SD))<span class="calepin-syntax-t3">,</span> by<span class="calepin-syntax-t4">=</span>group][
+                <span class="calepin-syntax-t3">,</span> model <span class="calepin-syntax-t3">:=</span> <span class="calepin-syntax-t1">lapply</span>(data<span class="calepin-syntax-t3">,</span> fit)][
+                <span class="calepin-syntax-t3">,</span> result <span class="calepin-syntax-t3">:=</span> <span class="calepin-syntax-t1">lapply</span>(model<span class="calepin-syntax-t3">,</span> tidy)]
+dat_tb <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">tibble</span>(dat_dt)
 
-<span class="calepin-syntax-function">unnest_dt</span> = function() {
-  dat_dt[<span class="calepin-syntax-operator">,</span> result[[<span class="calepin-syntax-number">1</span><span class="calepin-syntax-number">L</span>]]<span class="calepin-syntax-operator">,</span> by=group][dat_dt<span class="calepin-syntax-operator">,</span> on=<span class="calepin-syntax-operator">'</span>group<span class="calepin-syntax-operator">'</span>]
+<span class="calepin-syntax-t1">unnest_dt</span> <span class="calepin-syntax-t4">=</span> function() {
+  dat_dt[<span class="calepin-syntax-t3">,</span> result[[<span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t2">L</span>]]<span class="calepin-syntax-t3">,</span> by<span class="calepin-syntax-t4">=</span>group][dat_dt<span class="calepin-syntax-t3">,</span> on<span class="calepin-syntax-t4">=</span><span class="calepin-syntax-t3">'</span>group<span class="calepin-syntax-t3">'</span>]
 }
-<span class="calepin-syntax-function">unnest_tb</span> = function() {
-  dat_dt <span class="calepin-syntax-operator">%>%</span> <span class="calepin-syntax-function">unnest</span>(result)
+<span class="calepin-syntax-t1">unnest_tb</span> <span class="calepin-syntax-t4">=</span> function() {
+  dat_dt <span class="calepin-syntax-t3">%>%</span> <span class="calepin-syntax-t1">unnest</span>(result)
 }
 
-<span class="calepin-syntax-function">microbenchmark</span>(<span class="calepin-syntax-function">unnest_dt</span>()<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">unnest_tb</span>()<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">times</span>=<span class="calepin-syntax-number">5</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Unit: milliseconds
-        expr       min       lq     mean   median       uq      max neval cld
- unnest_dt()  8.338129 17.63578 26.58476 25.84242 31.74364 49.36384     5   a
- unnest_tb() 21.855706 27.90936 33.16643 29.24477 34.79514 52.02720     5   a</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>less accurate nanosecond times to avoid potential integer overflows</code></pre></div><p>Note that in the code above, I merged the original dataset back into data.table for a fairer comparison (<code>tidyr::unnest</code> returns all the original data).</p>
+<span class="calepin-syntax-t1">microbenchmark</span>(<span class="calepin-syntax-t1">unnest_dt</span>()<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">unnest_tb</span>()<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">times</span><span class="calepin-syntax-t4">=</span><span class="calepin-syntax-t2">5</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Unit: milliseconds
+        expr      min       lq     mean   median       uq      max neval cld
+ unnest_dt() 10.95581 27.42773 39.26501 40.00173 47.42310 70.51668     5   a
+ unnest_tb() 20.95936 26.70752 35.35709 27.72223 49.49651 51.89981     5   a</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>less accurate nanosecond times to avoid potential integer overflows</code></pre></div><p>Note that in the code above, I merged the original dataset back into data.table for a fairer comparison (<code>tidyr::unnest</code> returns all the original data).</p>
     </main>
+
+
 <script>
 (() => {
   "use strict";
@@ -1039,8 +1042,11 @@ dat_tb = <span class="calepin-syntax-function">tibble</span>(dat_dt)
   };
 
   const normalize = (value) => value === "light" || value === "dark" ? value : "";
+  const root = document.documentElement;
+  const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   const storageKey = (button) => button.dataset.calepinThemeStorageKey || "calepin-theme";
   const urlParam = (button) => button.dataset.calepinThemeParam || "";
+  const systemTheme = () => media && media.matches ? "dark" : "light";
 
   function readUrl(button) {
     const param = urlParam(button);
@@ -1092,17 +1098,14 @@ dat_tb = <span class="calepin-syntax-function">tibble</span>(dat_dt)
   }
 
   function applyTheme(value) {
-    const theme = normalize(value);
-    if (theme) {
-      document.documentElement.dataset.theme = theme;
-      document.documentElement.style.colorScheme = theme;
-    } else {
-      delete document.documentElement.dataset.theme;
-      document.documentElement.style.colorScheme = "";
-    }
+    const mode = normalize(value);
+    const theme = mode || systemTheme();
+    root.dataset.calepinThemeMode = mode;
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme;
     buttons.forEach((button) => {
-      const label = labels[theme] || labels[""];
-      button.innerHTML = icons[theme] || icons[""];
+      const label = labels[mode] || labels[""];
+      button.innerHTML = icons[mode] || icons[""];
       button.setAttribute("aria-label", label);
       button.setAttribute("title", label);
     });
@@ -1114,7 +1117,7 @@ dat_tb = <span class="calepin-syntax-function">tibble</span>(dat_dt)
     if (button.dataset.calepinThemeBound === "true") return;
     button.dataset.calepinThemeBound = "true";
     button.addEventListener("click", () => {
-      const current = normalize(document.documentElement.dataset.theme || "");
+      const current = normalize(root.dataset.calepinThemeMode || "");
       const next = order[(order.indexOf(current) + 1) % order.length];
       applyTheme(next);
       writeStored(button, next);
@@ -1128,6 +1131,14 @@ dat_tb = <span class="calepin-syntax-function">tibble</span>(dat_dt)
   window.addEventListener("storage", (event) => {
     if (event.key === storageKey(buttons[0])) applyTheme(readStored(buttons[0]));
   });
+
+  if (media) {
+    const updateSystemTheme = () => {
+      if (!normalize(root.dataset.calepinThemeMode || "")) applyTheme("");
+    };
+    if (media.addEventListener) media.addEventListener("change", updateSystemTheme);
+    else if (media.addListener) media.addListener(updateSystemTheme);
+  }
 })();
 
     </script>
@@ -1154,8 +1165,9 @@ dat_tb = <span class="calepin-syntax-function">tibble</span>(dat_dt)
     document.querySelectorAll(".calepin-language-picker.is-open").forEach((picker) => {
       if (picker === except) return;
       picker.classList.remove("is-open");
-      const button = picker.querySelector("button");
-      if (button) button.setAttribute("aria-expanded", "false");
+      picker.open = false;
+      const summary = picker.querySelector("summary");
+      if (summary) summary.setAttribute("aria-expanded", "false");
     });
   }
 
@@ -1167,42 +1179,45 @@ dat_tb = <span class="calepin-syntax-function">tibble</span>(dat_dt)
     if (options.length <= 1) return;
 
     const selected = options.find((option) => option.selected) || options[0];
-    const picker = document.createElement("div");
-    picker.className = "calepin-language-picker";
+    const picker = document.createElement("details");
+    picker.className = "calepin-language-picker dropdown";
 
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "calepin-language-picker-button outline secondary";
-    button.setAttribute("aria-haspopup", "menu");
-    button.setAttribute("aria-expanded", "false");
-    button.setAttribute("aria-label", select.getAttribute("aria-label") || "Language");
-    button.innerHTML = `${languageIcon()}<span>${escapeHtml(selected.textContent)}</span>`;
+    const summary = document.createElement("summary");
+    summary.className = "calepin-language-picker-button outline secondary";
+    summary.setAttribute("role", "button");
+    summary.setAttribute("aria-haspopup", "menu");
+    summary.setAttribute("aria-expanded", "false");
+    summary.setAttribute("aria-label", select.getAttribute("aria-label") || "Language");
+    summary.innerHTML = `${languageIcon()}<span>${escapeHtml(selected.textContent)}</span>`;
 
-    const menu = document.createElement("div");
+    const menu = document.createElement("ul");
     menu.className = "calepin-language-picker-menu";
     menu.setAttribute("role", "menu");
 
     options.forEach((option) => {
-      const item = document.createElement("button");
-      item.type = "button";
+      const li = document.createElement("li");
+      const item = document.createElement("a");
+      item.href = option.value;
       item.setAttribute("role", "menuitem");
-      item.dataset.href = option.value;
       item.innerHTML = `${languageIcon()}<span>${escapeHtml(option.textContent)}</span>`;
       if (option.selected) item.setAttribute("aria-current", "true");
-      item.addEventListener("click", () => {
-        window.location.href = option.value;
-      });
-      menu.appendChild(item);
+      li.appendChild(item);
+      menu.appendChild(li);
     });
 
-    button.addEventListener("click", () => {
-      const open = !picker.classList.contains("is-open");
+    summary.addEventListener("click", () => {
+      const open = !picker.open;
       closeAll(open ? picker : null);
       picker.classList.toggle("is-open", open);
-      button.setAttribute("aria-expanded", open ? "true" : "false");
+      summary.setAttribute("aria-expanded", open ? "true" : "false");
     });
 
-    picker.append(button, menu);
+    picker.addEventListener("toggle", () => {
+      picker.classList.toggle("is-open", picker.open);
+      summary.setAttribute("aria-expanded", picker.open ? "true" : "false");
+    });
+
+    picker.append(summary, menu);
     select.hidden = true;
     select.insertAdjacentElement("afterend", picker);
   }
@@ -1287,6 +1302,364 @@ dat_tb = <span class="calepin-syntax-function">tibble</span>(dat_dt)
 (() => {
   "use strict";
 
+  const pagefindModal = () => document.querySelector("pagefind-modal");
+
+  function modalSearchInput(modal) {
+    if (!modal) return null;
+    return modal.querySelector("pagefind-input input, input[type='search'], input");
+  }
+
+  function setModalSearchQuery(modal, query) {
+    if (!query) return false;
+    const input = modalSearchInput(modal);
+    if (!input) return false;
+    input.value = query;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    return true;
+  }
+
+  function focusModalSearch(modal) {
+    const input = modalSearchInput(modal);
+    if (!input) return false;
+    input.focus();
+    return true;
+  }
+
+  async function openPagefindSearch(query) {
+    const modal = pagefindModal();
+    if (!modal) return false;
+
+    if (typeof modal.open !== "function" && window.customElements?.whenDefined) {
+      try {
+        await window.customElements.whenDefined("pagefind-modal");
+      } catch {
+        /* ignore custom element registration errors */
+      }
+    }
+
+    if (typeof modal.open !== "function") return false;
+    modal.open();
+
+    const sync = () => {
+      const hasQuery = setModalSearchQuery(modal, query);
+      const hasFocus = focusModalSearch(modal);
+      return hasQuery || hasFocus;
+    };
+
+    if (!sync()) {
+      requestAnimationFrame(() => {
+        if (!sync()) window.setTimeout(sync, 50);
+      });
+    }
+
+    return true;
+  }
+
+  function isTextEntryElement(element) {
+    if (!element) return false;
+    return (
+      element.isContentEditable ||
+      element.tagName === "INPUT" ||
+      element.tagName === "SELECT" ||
+      element.tagName === "TEXTAREA"
+    );
+  }
+
+  const SEARCH_SUGGESTION_LIMIT = 20;
+  const SEARCH_SUBRESULT_LIMIT = 3;
+  const SEARCH_SUGGESTION_MIN_LENGTH = 2;
+  const SEARCH_SUGGESTION_DELAY = 160;
+  let pagefindModulePromise = null;
+
+  function pagefindBundlePath() {
+    const script = document.querySelector(
+      'script[src$="pagefind-component-ui.js"], script[src$="pagefind-ui.js"]',
+    );
+    if (script?.src) return new URL("./", script.src).toString();
+    return new URL("pagefind/", window.location.href).toString();
+  }
+
+  function loadPagefindModule() {
+    if (!pagefindModulePromise) {
+      pagefindModulePromise = import(`${pagefindBundlePath()}pagefind.js`);
+    }
+    return pagefindModulePromise;
+  }
+
+  function plainTextFromHtml(html) {
+    const element = document.createElement("div");
+    element.innerHTML = html || "";
+    return element.textContent?.trim() || "";
+  }
+
+  function setSearchResultsOpen(input, results, isOpen) {
+    results.hidden = !isOpen;
+    input.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  function clearSearchResults(input, results) {
+    results.innerHTML = "";
+    setSearchResultsOpen(input, results, false);
+  }
+
+  function renderSearchMessage(input, results, message) {
+    results.innerHTML = "";
+    const item = document.createElement("p");
+    item.className = "calepin-website-search-empty";
+    item.textContent = message;
+    results.appendChild(item);
+    setSearchResultsOpen(input, results, true);
+  }
+
+  function renderSearchResults(input, results, items) {
+    results.innerHTML = "";
+    if (!items.length) {
+      renderSearchMessage(input, results, "No results");
+      return;
+    }
+
+    const basePathPrefix = localCanonicalBasePathPrefix();
+    const addSearchLink = (item, className, titleClassName, excerptClassName) => {
+      const href = hrefWithoutLocalBasePath(item.meta?.url || item.url || "", basePathPrefix);
+      if (!href) return null;
+
+      const link = document.createElement("a");
+      link.className = className;
+      link.href = href;
+      link.setAttribute("role", "option");
+
+      const title = document.createElement("span");
+      title.className = titleClassName;
+      title.textContent = item.meta?.title || item.title || href;
+      link.appendChild(title);
+
+      const excerptText = plainTextFromHtml(item.excerpt || item.content || "");
+      if (excerptText) {
+        const excerpt = document.createElement("span");
+        excerpt.className = excerptClassName;
+        excerpt.textContent = excerptText;
+        link.appendChild(excerpt);
+      }
+
+      return link;
+    };
+
+    for (const item of items) {
+      const link = addSearchLink(
+        item,
+        "calepin-website-search-result",
+        "calepin-website-search-result-title",
+        "calepin-website-search-result-excerpt",
+      );
+      if (!link) continue;
+      results.appendChild(link);
+
+      const subResults = Array.isArray(item.sub_results)
+        ? item.sub_results.slice(0, SEARCH_SUBRESULT_LIMIT)
+        : [];
+      if (!subResults.length) continue;
+
+      const nested = document.createElement("div");
+      nested.className = "calepin-website-search-subresults";
+      for (const subResult of subResults) {
+        const subLink = addSearchLink(
+          subResult,
+          "calepin-website-search-subresult",
+          "calepin-website-search-subresult-title",
+          "calepin-website-search-subresult-excerpt",
+        );
+        if (subLink) nested.appendChild(subLink);
+      }
+      if (nested.children.length) results.appendChild(nested);
+    }
+
+    setSearchResultsOpen(input, results, Boolean(results.children.length));
+  }
+
+  function initNavbarSearch() {
+    const input = document.querySelector("[data-calepin-search-input]");
+    if (!input) return;
+    const form = input.closest("[data-calepin-search-form]");
+    const results = document.querySelector("[data-calepin-search-results]");
+
+    let opening = false;
+    let searchTimer = 0;
+    let searchToken = 0;
+    const openFromInput = async () => {
+      if (opening) return;
+      opening = true;
+      try {
+        const opened = await openPagefindSearch(input.value.trim());
+        if (opened) input.value = "";
+        if (opened && results) clearSearchResults(input, results);
+      } finally {
+        opening = false;
+      }
+    };
+
+    const scheduleSuggestions = () => {
+      if (!results) return;
+      window.clearTimeout(searchTimer);
+      const query = input.value.trim();
+      const token = ++searchToken;
+      if (query.length < SEARCH_SUGGESTION_MIN_LENGTH) {
+        clearSearchResults(input, results);
+        return;
+      }
+
+      searchTimer = window.setTimeout(async () => {
+        try {
+          const pagefind = await loadPagefindModule();
+          const search = await pagefind.search(query);
+          if (token !== searchToken || input.value.trim() !== query) return;
+          const items = await Promise.all(
+            search.results.slice(0, SEARCH_SUGGESTION_LIMIT).map((result) => result.data()),
+          );
+          if (token !== searchToken || input.value.trim() !== query) return;
+          renderSearchResults(input, results, items);
+        } catch {
+          if (token === searchToken) renderSearchMessage(input, results, "Search unavailable");
+        }
+      }, SEARCH_SUGGESTION_DELAY);
+    };
+
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      openFromInput();
+    });
+
+    input.addEventListener("input", scheduleSuggestions);
+    input.addEventListener("focus", scheduleSuggestions);
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        openFromInput();
+      } else if (event.key === "Escape") {
+        if (results) clearSearchResults(input, results);
+        input.blur();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!results || form?.contains(event.target)) return;
+      clearSearchResults(input, results);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      const modifier = /Mac|iPhone|iPad|iPod/.test(window.navigator.platform)
+        ? event.metaKey
+        : event.ctrlKey;
+      if (
+        !modifier ||
+        event.altKey ||
+        event.shiftKey ||
+        event.key.toLowerCase() !== "k" ||
+        isTextEntryElement(document.activeElement)
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      input.focus();
+    });
+  }
+
+  function isLoopbackHost(hostname) {
+    return (
+      hostname === "localhost" ||
+      hostname === "127.0.0.1" ||
+      hostname === "0.0.0.0" ||
+      hostname === "::1" ||
+      hostname === "[::1]"
+    );
+  }
+
+  function localCanonicalBasePathPrefix() {
+    if (!isLoopbackHost(window.location.hostname)) return "";
+    const canonical = document.querySelector('link[rel="canonical"]')?.href;
+    if (!canonical) return "";
+
+    try {
+      const canonicalPath = new URL(canonical).pathname;
+      const currentPath = window.location.pathname || "/";
+      if (canonicalPath === currentPath) return "";
+      if (canonicalPath.endsWith(currentPath)) {
+        return canonicalPath.slice(0, -currentPath.length).replace(/\/$/, "");
+      }
+      if (canonicalPath.endsWith("/index.html")) {
+        const indexPath = currentPath.endsWith("/") ? `${currentPath}index.html` : currentPath;
+        if (canonicalPath.endsWith(indexPath)) {
+          return canonicalPath.slice(0, -indexPath.length).replace(/\/$/, "");
+        }
+      }
+    } catch {
+      return "";
+    }
+    return "";
+  }
+
+  function hrefWithoutLocalBasePath(href, basePathPrefix) {
+    if (!href || !basePathPrefix) return href;
+    try {
+      const url = new URL(href, window.location.href);
+      if (url.origin !== window.location.origin) return href;
+      if (url.pathname !== basePathPrefix && !url.pathname.startsWith(`${basePathPrefix}/`)) {
+        return href;
+      }
+      url.pathname = url.pathname.slice(basePathPrefix.length) || "/";
+      return url.toString();
+    } catch {
+      return href;
+    }
+  }
+
+  function initPagefindLocalLinks() {
+    const basePathPrefix = localCanonicalBasePathPrefix();
+    if (!basePathPrefix) return;
+
+    const selector =
+      "pagefind-modal a[href], pagefind-searchbox a[href], .calepin-website-search-results a[href]";
+    const normalizeLinks = () => {
+      document.querySelectorAll(selector).forEach((link) => {
+        const next = hrefWithoutLocalBasePath(link.getAttribute("href"), basePathPrefix);
+        if (next && next !== link.getAttribute("href")) link.setAttribute("href", next);
+      });
+    };
+
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest(selector);
+      if (!link) return;
+      const next = hrefWithoutLocalBasePath(link.getAttribute("href"), basePathPrefix);
+      if (!next || next === link.getAttribute("href")) return;
+      event.preventDefault();
+      window.location.href = next;
+    });
+
+    normalizeLinks();
+    new MutationObserver(normalizeLinks).observe(document.body, {
+      childList: true,
+      subtree: true,
+    });
+  }
+
+  const hasSearch = !!(
+    document.querySelector("pagefind-modal") ||
+    document.querySelector("pagefind-searchbox") ||
+    document.querySelector("[data-calepin-search-input]") ||
+    document.querySelector("[data-calepin-search-results]") ||
+    document.querySelector(".calepin-website-search-results")
+  );
+  if (!hasSearch) return;
+
+  initNavbarSearch();
+  initPagefindLocalLinks();
+})();
+
+    </script>
+<script>
+(() => {
+  "use strict";
+
   function initMenu() {
     const button = document.querySelector(".academic-nav-toggle");
     const menu = document.getElementById("academic-menu");
@@ -1297,7 +1670,10 @@ dat_tb = <span class="calepin-syntax-function">tibble</span>(dat_dt)
       button.setAttribute("aria-expanded", open ? "true" : "false");
     }
 
-    button.addEventListener("click", () => setOpen(!menu.classList.contains("is-open")));
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      setOpen(!menu.classList.contains("is-open"));
+    });
     menu.addEventListener("click", (event) => {
       if (event.target.closest("a")) setOpen(false);
     });
@@ -1310,4 +1686,5 @@ dat_tb = <span class="calepin-syntax-function">tibble</span>(dat_dt)
 })();
 
     </script>
+
 </body></html>

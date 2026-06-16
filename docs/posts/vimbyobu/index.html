@@ -15,22 +15,45 @@
     <meta property="og:url" content="https://arelbundock.com/posts/vimbyobu/index.html">
     
     
+    <link rel="icon" href="../../.calepin/favicon.svg">
+    
+    
     <link rel="alternate" hreflang="en" href="index.html">
     
+
+
     <meta name="color-scheme" content="light dark">
     <script>
 (() => {
   "use strict";
-  let value = "";
-  try {
-    value = localStorage.getItem("calepin-academic-theme") || "";
-  } catch {
-    value = "";
+  const storageKey = "calepin-academic-theme";
+  const param = "";
+  const normalize = (value) => (value === "light" || value === "dark" ? value : "");
+  const root = document.documentElement;
+  const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const systemTheme = () => media && media.matches ? "dark" : "light";
+
+  let mode = "";
+  if (param) {
+    try {
+      mode = normalize(new URL(window.location.href).searchParams.get(param) || "");
+    } catch {
+      mode = "";
+    }
   }
-  if (value === "light" || value === "dark") {
-    document.documentElement.dataset.theme = value;
-    document.documentElement.style.colorScheme = value;
+
+  if (!mode) {
+    try {
+      mode = normalize(localStorage.getItem(storageKey) || "");
+    } catch {
+      mode = "";
+    }
   }
+
+  const theme = mode || systemTheme();
+  root.dataset.calepinThemeMode = mode;
+  root.dataset.theme = theme;
+  root.style.colorScheme = theme;
 })();
     </script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
@@ -43,26 +66,6 @@
   --calepin-accent-hover: #16808f;
   --calepin-radius-sm: 4px;
   --calepin-topbar-height: 3.5rem;
-
-  --calepin-code-border: 1px solid var(--pico-muted-border-color);
-  --calepin-code-border-left: 3px solid var(--pico-primary);
-  --calepin-code-radius: var(--calepin-radius-sm);
-  --calepin-code-padding: 0.65rem 0.8rem;
-  --calepin-code-padding-right: 0.8rem;
-  --calepin-code-margin: 0.9rem 0 0.35rem;
-  --calepin-code-font-family: var(--pico-font-family-monospace);
-  --calepin-code-line-height: 1.45;
-  --calepin-output-background: var(--pico-card-sectioning-background-color);
-  --calepin-output-border: 1px solid var(--pico-muted-border-color);
-  --calepin-output-border-left: 3px solid var(--pico-primary);
-  --calepin-output-padding: 0.5rem 0.7rem;
-  --calepin-output-padding-right: 0.7rem;
-  --calepin-output-margin: 0.25rem 0 0.9rem;
-  --calepin-output-font-family: var(--pico-font-family-monospace);
-  --calepin-output-line-height: 1.4;
-  --calepin-stderr-background: #fff6f2;
-  --calepin-stderr-border-left-color: #b75e43;
-  --calepin-stderr-color: #663021;
 }
 
 :root:not([data-theme="dark"]),
@@ -97,8 +100,9 @@ h6 {
 }
 
 h1 {
-  font-size: clamp(1.85rem, 5vw, 2.55rem);
-  line-height: 1.15;
+  font-size: 1.9rem;
+  line-height: 1.2;
+  margin-bottom: 1rem;
 }
 
 figure {
@@ -117,128 +121,115 @@ figure > img {
   --calepin-syntax-foreground: #003b4f;
   --calepin-syntax-background: #f7f7f5;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --calepin-syntax-function: #4759ab;
-  --calepin-syntax-number: #ad0000;
-  --calepin-syntax-operator: #5e5e5e;
-  --calepin-syntax-parameter: #667321;
+  --calepin-syntax-t1-foreground: #4759ab;
+  --calepin-syntax-t2-foreground: #ad0000;
+  --calepin-syntax-t3-foreground: #5e5e5e;
+  --calepin-syntax-t4-foreground: #5e5e5e;
+  --calepin-syntax-t5-foreground: #667321;
+  --calepin-syntax-t6-foreground: #003b4f;
+  --calepin-syntax-t6-font-weight: 700;
+  --calepin-syntax-f7-foreground: #003b4f;
+  --calepin-syntax-f8-foreground: #003b4f;
+  --calepin-syntax-f9-foreground: #ad0000;
+  --calepin-syntax-f10-foreground: #003b4f;
+  --calepin-syntax-f11-foreground: #5e5e5e;
+  --calepin-syntax-f12-foreground: #667321;
 
-  --calepin-code-border: 1px solid var(--calepin-syntax-border);
-  --calepin-code-border-left: var(--calepin-code-border);
-  --calepin-code-radius: 4px;
-  --calepin-code-padding: 0.35rem 0.5rem;
-  --calepin-code-padding-right: 1.6rem;
-  --calepin-code-margin: 0.55rem 0 0.2rem 0;
-  --calepin-code-font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
-  --calepin-code-font-size: 0.9rem;
-  --calepin-code-line-height: 1.35;
-  --calepin-output-background: #fbfbfa;
-  --calepin-output-border: 1px solid #ddddda;
-  --calepin-output-border-left: 3px solid #cfcfc8;
-  --calepin-output-color: #333;
-  --calepin-output-padding: 0.3rem 0.5rem;
-  --calepin-output-padding-right: 1.6rem;
-  --calepin-output-margin: 0.2rem 0 0.7rem 0;
-  --calepin-output-font-family: var(--calepin-code-font-family);
-  --calepin-output-font-size: 0.86rem;
-  --calepin-output-line-height: 1.35;
-  --calepin-stderr-background: #fffaf7;
-  --calepin-stderr-border-color: #e2c7ba;
-  --calepin-stderr-border-left-color: #c48672;
-  --calepin-stderr-color: #5f3328;
 }
 
-.sourceCode,
 div.sourceCode,
-pre.sourceCode {
+pre.sourceCode,
+.cell-output,
+.cell-output-stdout,
+.cell-output-stderr {
   position: relative;
-  background: var(--calepin-syntax-background);
-  border: var(--calepin-code-border);
-  border-left: var(--calepin-code-border-left);
-  border-radius: var(--calepin-code-radius);
-  color: var(--calepin-syntax-foreground);
-  font-family: var(--calepin-code-font-family);
-  font-size: var(--calepin-code-font-size);
-  line-height: var(--calepin-code-line-height);
-  margin: var(--calepin-code-margin);
-  padding: var(--calepin-code-padding);
-  padding-right: var(--calepin-code-padding-right);
+  display: flow-root;
+}
+
+pre {
+  background: var(--pico-code-background-color, var(--pico-card-sectioning-background-color));
+  border-radius: var(--pico-border-radius);
+  color: var(--pico-code-color, var(--pico-color));
   overflow: auto;
+  padding: var(--pico-spacing);
 }
 
-.sourceCode .calepin-syntax-foreground {
-  color: var(--calepin-syntax-foreground);
-}
-
-.sourceCode .calepin-syntax-function {
-  color: var(--calepin-syntax-function);
-}
-
-.sourceCode .calepin-syntax-number {
-  color: var(--calepin-syntax-number);
-}
-
-.sourceCode .calepin-syntax-operator {
-  color: var(--calepin-syntax-operator);
-}
-
-.sourceCode .calepin-syntax-parameter {
-  color: var(--calepin-syntax-parameter);
-}
-
-
-
-div.sourceCode pre {
+pre > code {
   background: transparent;
-  border: 0;
-  line-height: inherit;
-  margin: 0;
+  color: inherit;
   padding: 0;
 }
 
-.sourceCode code {
-  background: none;
-  color: inherit;
-  font-size: inherit;
-  padding: 0;
+.sourceCode .calepin-syntax-t1,
+pre code .calepin-syntax-t1 {
+  color: var(--calepin-syntax-t1-foreground);
 }
+
+.sourceCode .calepin-syntax-t2,
+pre code .calepin-syntax-t2 {
+  color: var(--calepin-syntax-t2-foreground);
+}
+
+.sourceCode .calepin-syntax-t3,
+pre code .calepin-syntax-t3 {
+  color: var(--calepin-syntax-t3-foreground);
+}
+
+.sourceCode .calepin-syntax-t4,
+pre code .calepin-syntax-t4 {
+  color: var(--calepin-syntax-t4-foreground);
+}
+
+.sourceCode .calepin-syntax-t5,
+pre code .calepin-syntax-t5 {
+  color: var(--calepin-syntax-t5-foreground);
+}
+
+.sourceCode .calepin-syntax-t6,
+pre code .calepin-syntax-t6 {
+  color: var(--calepin-syntax-t6-foreground);
+  font-weight: var(--calepin-syntax-t6-font-weight);
+}
+
+.sourceCode .calepin-syntax-f7,
+pre code .calepin-syntax-f7 {
+  color: var(--calepin-syntax-f7-foreground);
+}
+
+.sourceCode .calepin-syntax-f8,
+pre code .calepin-syntax-f8 {
+  color: var(--calepin-syntax-f8-foreground);
+}
+
+.sourceCode .calepin-syntax-f9,
+pre code .calepin-syntax-f9 {
+  color: var(--calepin-syntax-f9-foreground);
+}
+
+.sourceCode .calepin-syntax-f10,
+pre code .calepin-syntax-f10 {
+  color: var(--calepin-syntax-f10-foreground);
+}
+
+.sourceCode .calepin-syntax-f11,
+pre code .calepin-syntax-f11 {
+  color: var(--calepin-syntax-f11-foreground);
+}
+
+.sourceCode .calepin-syntax-f12,
+pre code .calepin-syntax-f12 {
+  color: var(--calepin-syntax-f12-foreground);
+}
+
+
 
 pre.numberSource code > span > a:first-child::before {
   color: #aaa;
   font-size: 0.8rem;
 }
 
-.cell-output,
-.cell-output-stdout,
-.cell-output-stderr {
-  position: relative;
-  background: var(--calepin-output-background);
-  border: var(--calepin-output-border);
-  border-left: var(--calepin-output-border-left);
-  border-radius: var(--calepin-code-radius);
-  color: var(--calepin-output-color);
-  font-family: var(--calepin-output-font-family);
-  font-size: var(--calepin-output-font-size);
-  line-height: var(--calepin-output-line-height);
-  margin: var(--calepin-output-margin);
-  padding: var(--calepin-output-padding);
-  padding-right: var(--calepin-output-padding-right);
-  overflow: auto;
-}
-
 :is(.cell-output, .cell-output-stdout, .cell-output-stderr) pre {
-  background: transparent;
-  border: 0;
-  color: inherit;
-  font: inherit;
-  margin: 0;
-  padding: 0;
-}
-
-.cell-output-stderr {
-  background: var(--calepin-stderr-background);
-  border-color: var(--calepin-stderr-border-color);
-  border-left-color: var(--calepin-stderr-border-left-color);
-  color: var(--calepin-stderr-color);
+  border-left: 1px solid var(--pico-muted-border-color);
 }
 
 .calepin-copy-code {
@@ -254,7 +245,7 @@ pre.numberSource code > span > a:first-child::before {
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--calepin-code-radius);
+  border-radius: var(--pico-border-radius);
   background: rgba(31, 41, 51, 0.07);
   color: rgba(31, 41, 51, 0.58);
   box-shadow: none;
@@ -288,19 +279,20 @@ html[data-theme="dark"] {
   --calepin-syntax-foreground: #d8e7ef;
   --calepin-syntax-background: #161b22;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --calepin-syntax-function: #9db8ff;
-  --calepin-syntax-number: #ffb3a7;
-  --calepin-syntax-operator: #b5bdc9;
-  --calepin-syntax-parameter: #c3d86c;
+  --calepin-syntax-t1-foreground: #9db8ff;
+  --calepin-syntax-t2-foreground: #ffb3a7;
+  --calepin-syntax-t3-foreground: #b5bdc9;
+  --calepin-syntax-t4-foreground: #b5bdc9;
+  --calepin-syntax-t5-foreground: #c3d86c;
+  --calepin-syntax-t6-foreground: #d8e7ef;
+  --calepin-syntax-t6-font-weight: 700;
+  --calepin-syntax-f7-foreground: #d8e7ef;
+  --calepin-syntax-f8-foreground: #d8e7ef;
+  --calepin-syntax-f9-foreground: #ffb3a7;
+  --calepin-syntax-f10-foreground: #d8e7ef;
+  --calepin-syntax-f11-foreground: #b5bdc9;
+  --calepin-syntax-f12-foreground: #c3d86c;
 
-  --calepin-output-background: #11161d;
-  --calepin-output-border: 1px solid #2c3440;
-  --calepin-output-border-left: 3px solid #53606e;
-  --calepin-output-color: #d8dee9;
-  --calepin-stderr-background: #211612;
-  --calepin-stderr-border-color: #5a3428;
-  --calepin-stderr-border-left-color: #c48672;
-  --calepin-stderr-color: #f0d5cb;
 }
 
 html[data-theme="dark"] .calepin-copy-code {
@@ -322,19 +314,20 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   --calepin-syntax-foreground: #d8e7ef;
   --calepin-syntax-background: #161b22;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --calepin-syntax-function: #9db8ff;
-  --calepin-syntax-number: #ffb3a7;
-  --calepin-syntax-operator: #b5bdc9;
-  --calepin-syntax-parameter: #c3d86c;
+  --calepin-syntax-t1-foreground: #9db8ff;
+  --calepin-syntax-t2-foreground: #ffb3a7;
+  --calepin-syntax-t3-foreground: #b5bdc9;
+  --calepin-syntax-t4-foreground: #b5bdc9;
+  --calepin-syntax-t5-foreground: #c3d86c;
+  --calepin-syntax-t6-foreground: #d8e7ef;
+  --calepin-syntax-t6-font-weight: 700;
+  --calepin-syntax-f7-foreground: #d8e7ef;
+  --calepin-syntax-f8-foreground: #d8e7ef;
+  --calepin-syntax-f9-foreground: #ffb3a7;
+  --calepin-syntax-f10-foreground: #d8e7ef;
+  --calepin-syntax-f11-foreground: #b5bdc9;
+  --calepin-syntax-f12-foreground: #c3d86c;
 
-    --calepin-output-background: #11161d;
-    --calepin-output-border: 1px solid #2c3440;
-    --calepin-output-border-left: 3px solid #53606e;
-    --calepin-output-color: #d8dee9;
-    --calepin-stderr-background: #211612;
-    --calepin-stderr-border-color: #5a3428;
-    --calepin-stderr-border-left-color: #c48672;
-    --calepin-stderr-color: #f0d5cb;
   }
 
   html:not([data-theme]) .calepin-copy-code {
@@ -376,23 +369,35 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   fill: currentColor;
 }
 
-.calepin-language-picker {
-  position: relative;
-  display: inline-block;
+.calepin-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  width: 1.05em;
+  height: 1.05em;
+  flex: 0 0 auto;
 }
 
-.calepin-language-picker-button,
-.calepin-language-picker-menu button {
+.calepin-nav-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+a:has(.calepin-nav-icon) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.calepin-language-picker.dropdown {
+  margin: 0;
+}
+
+.calepin-language-picker-button {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   white-space: nowrap;
-}
-
-.calepin-language-picker-button {
-  min-height: 2.2rem;
-  margin: 0;
-  padding: 0.25rem 0.55rem;
 }
 
 .calepin-language-picker-icon {
@@ -401,39 +406,16 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   flex: 0 0 auto;
 }
 
-.calepin-language-picker-menu {
-  position: absolute;
-  top: calc(100% + 0.25rem);
-  right: 0;
-  z-index: 40;
-  display: none;
-  min-width: 100%;
-  padding: 0.25rem;
-  border: 1px solid var(--pico-muted-border-color);
-  border-radius: 6px;
-  background: var(--pico-background-color);
-  box-shadow: var(--pico-card-box-shadow);
-}
-
-.calepin-language-picker.is-open .calepin-language-picker-menu {
-  display: grid;
-  gap: 0.15rem;
-}
-
-.calepin-language-picker-menu button {
+.calepin-language-picker-menu a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   width: 100%;
-  min-height: 2rem;
-  margin: 0;
-  padding: 0.25rem 0.45rem;
-  border: 0;
-  background: transparent;
   color: inherit;
-  text-align: left;
+  white-space: nowrap;
 }
 
-.calepin-language-picker-menu button:hover,
-.calepin-language-picker-menu button:focus-visible,
-.calepin-language-picker-menu button[aria-current="true"] {
+.calepin-language-picker-menu a[aria-current="true"] {
   background: var(--pico-muted-border-color);
 }
 
@@ -490,7 +472,8 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   margin-left: auto;
 }
 
-.academic-language-picker {
+.academic-language-picker,
+.academic-view-mode {
   width: auto;
   min-width: 7rem;
   margin: 0;
@@ -514,15 +497,37 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 .academic-menu a.active,
 .academic-menu a[aria-current] {
   border-bottom-color: var(--pico-primary);
-  color: var(--pico-primary);
+  color: inherit;
 }
 
 .academic-theme-toggle,
 .academic-nav-toggle {
   min-width: 0;
   margin: 0;
+  border: 0;
   border-radius: var(--academic-radius);
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
   font-size: 0.82rem;
+}
+
+.academic-theme-toggle:hover,
+.academic-theme-toggle:focus,
+.academic-theme-toggle:active,
+.academic-nav-toggle:hover,
+.academic-nav-toggle:focus,
+.academic-nav-toggle:active {
+  border: 0;
+  background: color-mix(in srgb, var(--pico-primary) 10%, transparent);
+  box-shadow: none;
+  color: inherit;
+}
+
+.academic-theme-toggle:focus-visible,
+.academic-nav-toggle:focus-visible {
+  outline: 2px solid var(--pico-primary-focus);
+  outline-offset: 2px;
 }
 
 .academic-nav-toggle {
@@ -611,28 +616,18 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 }
 
 .academic-button {
-  display: inline-flex;
-  align-items: center;
   min-height: 2rem;
-  padding: 0.18rem 0.55rem;
-  border: 1px solid var(--pico-muted-border-color);
-  border-radius: var(--academic-radius);
-  color: inherit;
+  margin: 0;
+  padding-block: 0.18rem;
+  padding-inline: 0.55rem;
   font-size: 0.86rem;
-  text-decoration: none;
 }
 
-.academic-button:hover,
-.academic-button:focus-visible {
-  border-color: var(--pico-primary);
-  color: var(--pico-primary);
-}
-
-.academic-widget {
+.academic-section {
   margin: 2rem 0;
 }
 
-.academic-widget-header {
+.academic-section-header {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -641,13 +636,13 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   border-bottom: 1px solid var(--pico-muted-border-color);
 }
 
-.academic-widget-header h2 {
+.academic-section-header h2 {
   margin: 0;
   padding: 0 0 0.4rem;
   border: 0;
 }
 
-.academic-widget-header a {
+.academic-section-header a {
   white-space: nowrap;
   font-size: 0.9rem;
 }
@@ -700,9 +695,7 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 }
 
 .academic-panel {
-  padding: 0.9rem;
-  border: 1px solid var(--pico-muted-border-color);
-  border-radius: var(--academic-radius);
+  margin: 0;
 }
 
 .academic-panel h3 {
@@ -726,7 +719,8 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
     position: absolute;
     inset: calc(var(--academic-topbar-height) - 0.35rem) 0 auto auto;
     display: none;
-    width: min(18rem, calc(100vw - 2rem));
+    width: max-content;
+    max-width: calc(100vw - 2rem);
     padding: 0.7rem;
     border: 1px solid var(--pico-muted-border-color);
     border-radius: var(--academic-radius);
@@ -737,6 +731,7 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   .academic-menu.is-open {
     display: grid;
     gap: 0.25rem;
+    justify-items: stretch;
   }
 
   .academic-menu a {
@@ -760,6 +755,7 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
     </style>
 
 
+
 <script id="calepin-website-source-data" type="application/json">"#import \"@preview/calepin:0.0.1\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Analyzing data in the terminal with vim and byobu], author: \"Vincent Arel-Bundock\")\n#metadata((title: \"Analyzing data in the terminal with vim and byobu\", author: \"Vincent Arel-Bundock\", date: \"2021-09-05\", kind: \"post\", hidden: true)) <website-metadata>\n\n= Analyzing data in the terminal with vim and byobu\nThis post describes how I conduct interactive data analysis from the\nterminal using `vim` and `byobu`. Check out this YouTube video to see\nthe setup in action:\n\n#link(\"https://www.youtube.com/embed/sfaEdAT_6Gw\")[Embedded video]\n\nMy setup was designed to meet 5 objectives. First, I want to use the\n`vim` editor with all my usual plugins, shortcuts, snippets, etc.\nSecond, I need access to standard IDE features like code completion,\ninline documentation, auto-indentation, etc. Third, I'd like the ability\nto split my terminal in side-by-side \"panes,\" where I can display code\nand/or run programs like `R`, `Stata`, `python` or `Julia`. Fourth, I\nneed to quickly send code from pane to pane, in order to conduct\ninteractive statistical analyses. Fifth, I want my setup to work on all\n(modern) operating systems and with any statistical language that allows\ninteractive analysis (e.g., `R`, `python`, `Stata`, `Julia`).\n\nI use two principal tools to achieve these objvectives:\n\n+ #link(\"https://neovim.io/\")[`neovim`] (but the same setup would work\n  with standard `vim`).\n+ #link(\"https://www.byobu.org/\")[`byobu`]: A terminal multiplexer which\n  allows me to split a single terminal into several \"panes\" where I can\n  run different programs side-by-side. `byobu` is a simple but\n  convenient configuration layer built around\n  #link(\"https://github.com/tmux/tmux/wiki\")[`tmux`.]\n\nAfter 15+ years of Linux and OSX, I (half-willingly) switched to a\nWindows 10 machine. For all of my \"serious\" work on this new computer, I\nuse the\n#link(\"https://en.wikipedia.org/wiki/Windows_Subsystem_for_Linux\")[Windows Subsystem Linux]\nto run a full linux distribution (Ubuntu) inside my Windows OS. There\nare a ton of tutorials on the web on setting up WSL2. Here, I assume\nthat Windows users have installed a WSL2 distribution, opened a terminal\nemulator like\n#link(\"https://github.com/microsoft/terminal\")[Windows Terminal] or\n#link(\"https://github.com/alacritty/alacritty\")[`alacritty`], and\nexecuted `wsl.exe`.\n\nTo begin configuration, let's install the programs we need:\n\n```sh\n#| eval: false\nsudo apt install nvim byobu\n```\n\nThen, we install a few `vim` plugins. To do this, I use\n#link(\"https://github.com/junegunn/vim-plug\")[`vim-plug`], which\nrequires me to call `:PlugInstall` from inside `vim`, after placing the\nfollowing instructions in my configuration file:\n\n```sh\n#| eval: false\ncall plug#begin('$HOME/.config/nvim/plugged')\nPlug 'neovim/nvim-lspconfig'     \" neovim-specific\nPlug 'nvim-lua/completion-nvim'\nPlug 'tpope/vim-tbone'           \" tmux interaction\nPlug 'jpalardy/vim-slime'\ncall plug#end()\n```\n\nThe `nvim-lspconfig` and `completion-nvim` plugins are optional, and\nonly needed if you want code completition, linting, and other IDE\nfeatures. These plugins only work for `neovim`, but strong alternatives\nlike `coc` are available for `vim`. To activate code completition, I\ninsert this code in my `vim` configuration file:\n\n```sh\n#| eval: false\nlua << EOF\nrequire'lspconfig'.r_language_server.setup{\n  on_attach=require'completion'.on_attach\n}\nEOF\n```\n\nI also need to install the `lspserver` package for `R`. In an `R`\nsession, type:\n\n```r\n#| eval: false\ninstall.packages(\"languageserver\")\n```\n\nThe #link(\"https://github.com/tpope/vim-tbone\")[`vim-tbone`] plugin\nallows us to send commands to `byobu` (via `tmux`), such as split a\nwindow into several panes, open an `R` session, close panes, etc. This\nplugin also allows us to send text to different panes, but as far as I\ncan tell, it can only do so line-by-line, and not based on a visual\nselection. For this reason, I use\n#link(\"https://github.com/jpalardy/vim-slime\")[`vim-slime`] to send code\nfrom my `R` script to the `R` instance which runs the code.\n\nSince `byobu` is a thin configuration wrapper around `tmux`, we need to\ntell `vim-slime` that it will interact with a `tmux` multiplexer. The\nsecond line of the code below saves me a few keystrokes the first time I\nexecute a command with `vim-slime`:\n\n```sh\n#| eval: false\nlet g:slime_target = \"tmux\"\nlet g:slime_default_config = {\"socket_name\": \"default\", \"target_pane\": \":.1\"}\n```\n\nThen, I define \"comma\" as my `vim` mapleader, I disable the default\n`vim-slime` keybindings, and I set my own. Typing `C-k` will send the\nparagraph under the cursor or the visual selection to the other pane.\n`Space` will send the current line to the other pane. Key sequences like\n`,t2` tell `vim-slime` which of the window panes my code should be sent\nto. The sequence `,tr` will create ask `byobu` (via `tmux`) to open new\nterminal in a vertical split, and to launch a new instance of `R` in\nthat terminal.\n\n```sh\n#| eval: false\nlet mapleader = \",\"     \n\n\" vim-slime\nlet g:slime_no_mappings = 1\nxmap <C-k> <Plug>SlimeRegionSend\nnmap <C-k> <Plug>SlimeParagraphSend\nnmap <Space> <Plug>SlimeLineSend<CR>\nnmap ,t1 :let b:slime_config[\"target_pane\"] = \":.1\"<CR>\nnmap ,t2 :let b:slime_config[\"target_pane\"] = \":.2\"<CR>\nnmap ,t3 :let b:slime_config[\"target_pane\"] = \":.3\"<CR>\nnmap ,t4 :let b:slime_config[\"target_pane\"] = \":.4\"<CR>\nnmap ,t5 :let b:slime_config[\"target_pane\"] = \":.5\"<CR>\n\n\" vim-tbone\nnmap ,tr :Tmux split-window -dh 'R'<CR>\n```\n\nFinally, to start the actual data analysis I launch `byobu`, open an\n`.R` script, and launch an `R` instance in a split window:\n\n```sh\n#| eval: false\nbyobu\nvim tmp.R\n,tr\n```\n\nTo take a line of `R` code from my script and execute it in the `R`\ninstance, I press space bar (in `vim` normal mode). To send a paragraph\nor a selected region, I type `Ctrl-k`.\n\nThe first time I try to send `R` code from my script to the terminal,\n`byobu` will ask me to confirm which pane I want to use. The default is\nusually \"correct\", so I just type `Enter`.\n\nThat's it, we're done!\n"</script>
 </head><body>
     <header class="academic-topbar">
@@ -769,27 +765,35 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
                 <span>Vincent Arel-Bundock</span>
                 
             </a>
-            <button class="academic-nav-toggle outline secondary" type="button" aria-controls="academic-menu" aria-expanded="false" aria-label="Toggle navigation">
+            <a class="academic-nav-toggle outline secondary" href="#academic-menu" aria-controls="academic-menu" aria-expanded="false" aria-label="Toggle navigation">
                 <span aria-hidden="true"></span>
                 <span aria-hidden="true"></span>
                 <span aria-hidden="true"></span>
-            </button>
+            </a>
             <div id="academic-menu" class="academic-menu">
                 
-                <a href="../../research.html">Research</a>
+                                <a href="../../research.html" aria-label="Research">Research</a>
                 
-                <a href="/files/arel-bundock_cv.pdf">CV</a>
+                                <a href="/files/arel-bundock_cv.pdf" aria-label="CV">CV</a>
                 
-                <a href="../../books.html">Books</a>
+                                <a href="../../books.html" aria-label="Books">Books</a>
                 
-                <a href="../../code.html">Code</a>
+                                <a href="../../code.html" aria-label="Code">Code</a>
                 
-                <a href="../../data.html">Data</a>
+                                <a href="../../data.html" aria-label="Data">Data</a>
                 
-                <a href="../../blog.html">Blog</a>
+                                <a href="../../blog.html" aria-label="Blog">Blog</a>
                 
                 
                 
+                                <a href="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en" aria-label="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M5.242 13.769L0 9.5L12 0l12 9.5l-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269M12 10a7 7 0 1 0 0 14a7 7 0 0 0 0-14"/></svg></span></a>
+                
+                                <a href="https://www.github.com/vincentarelbundock" aria-label="https://www.github.com/vincentarelbundock"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span></a>
+                
+                                <a href="mailto:vincent.arel-bundock@umontreal.ca" aria-label="mailto:vincent.arel-bundock@umontreal.ca"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></svg></span></a>
+                
+                
+                <button class="academic-theme-toggle outline secondary" type="button" aria-label="Theme" title="Theme" data-calepin-theme-toggle data-calepin-theme-storage-key="calepin-academic-theme">Theme</button>
                 
                 <select class="academic-language-picker" aria-label="Language" data-calepin-language-picker>
                     
@@ -800,47 +804,46 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
                 </select>
                 
                 
-                <button id="academic-theme-toggle" class="academic-theme-toggle outline secondary" type="button" aria-label="Theme: Auto" title="Theme: Auto" data-calepin-theme-toggle data-calepin-theme-storage-key="calepin-academic-theme">
-                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18" fill="currentColor" opacity="0.32" stroke="none"></path></svg>
-                </button>
             </div>
         </nav>
     </header>
-    <main class="academic-main">
-        <h2 id="analyzing-data-in-the-terminal-with-vim-and-byobu">Analyzing data in the terminal with vim and byobu</h2><p>This post describes how I conduct interactive data analysis from the terminal using <code>vim</code> and <code>byobu</code>. Check out this YouTube video to see the setup in action:</p><p><a href="https://www.youtube.com/embed/sfaEdAT_6Gw">Embedded video</a></p><p>My setup was designed to meet 5 objectives. First, I want to use the <code>vim</code> editor with all my usual plugins, shortcuts, snippets, etc. Second, I need access to standard IDE features like code completion, inline documentation, auto-indentation, etc. Third, I’d like the ability to split my terminal in side-by-side “panes,” where I can display code and/or run programs like <code>R</code>, <code>Stata</code>, <code>python</code> or <code>Julia</code>. Fourth, I need to quickly send code from pane to pane, in order to conduct interactive statistical analyses. Fifth, I want my setup to work on all (modern) operating systems and with any statistical language that allows interactive analysis (e.g., <code>R</code>, <code>python</code>, <code>Stata</code>, <code>Julia</code>).</p><p>I use two principal tools to achieve these objvectives:</p><ol><li><a href="https://neovim.io/"><code>neovim</code></a> (but the same setup would work with standard <code>vim</code>).</li><li><a href="https://www.byobu.org/"><code>byobu</code></a>: A terminal multiplexer which allows me to split a single terminal into several “panes” where I can run different programs side-by-side. <code>byobu</code> is a simple but convenient configuration layer built around <a href="https://github.com/tmux/tmux/wiki"><code>tmux</code>.</a></li></ol><p>After 15+ years of Linux and OSX, I (half-willingly) switched to a Windows 10 machine. For all of my “serious” work on this new computer, I use the <a href="https://en.wikipedia.org/wiki/Windows_Subsystem_for_Linux">Windows Subsystem Linux</a> to run a full linux distribution (Ubuntu) inside my Windows OS. There are a ton of tutorials on the web on setting up WSL2. Here, I assume that Windows users have installed a WSL2 distribution, opened a terminal emulator like <a href="https://github.com/microsoft/terminal">Windows Terminal</a> or <a href="https://github.com/alacritty/alacritty"><code>alacritty</code></a>, and executed <code>wsl.exe</code>.</p><p>To begin configuration, let’s install the programs we need:</p><pre><code data-lang="sh"><span style="color: #74747c">#</span><span style="color: #74747c">| eval: false</span>
-<span style="color: #4b69c6">sudo</span> apt install nvim byobu</code></pre><p>Then, we install a few <code>vim</code> plugins. To do this, I use <a href="https://github.com/junegunn/vim-plug"><code>vim-plug</code></a>, which requires me to call <code>:PlugInstall</code> from inside <code>vim</code>, after placing the following instructions in my configuration file:</p><pre><code data-lang="sh"><span style="color: #74747c">#</span><span style="color: #74747c">| eval: false</span>
-<span style="color: #4b69c6">call</span> plug#begin(<span style="color: #198810">'</span><span style="color: #198810">$HOME/.config/nvim/plugged</span><span style="color: #198810">'</span>)
-<span style="color: #4b69c6">Plug</span> <span style="color: #198810">'</span><span style="color: #198810">neovim/nvim-lspconfig</span><span style="color: #198810">'</span>     <span style="color: #198810">"</span><span style="color: #198810"> neovim-specific</span>
-<span style="color: #198810">Plug 'nvim-lua/completion-nvim'</span>
-<span style="color: #198810">Plug 'tpope/vim-tbone'           </span><span style="color: #198810">"</span> tmux interaction
-<span style="color: #4b69c6">Plug</span> <span style="color: #198810">'</span><span style="color: #198810">jpalardy/vim-slime</span><span style="color: #198810">'</span>
-<span style="color: #4b69c6">call</span> plug#end()</code></pre><p>The <code>nvim-lspconfig</code> and <code>completion-nvim</code> plugins are optional, and only needed if you want code completition, linting, and other IDE features. These plugins only work for <code>neovim</code>, but strong alternatives like <code>coc</code> are available for <code>vim</code>. To activate code completition, I insert this code in my <code>vim</code> configuration file:</p><pre><code data-lang="sh"><span style="color: #74747c">#</span><span style="color: #74747c">| eval: false</span>
-<span style="color: #4b69c6">lua</span> <span style="color: #d73948">&lt;&lt;</span><span style="color: #198810"> </span><span style="color: #d73948">EOF</span>
-<span style="color: #198810">require'lspconfig'.r_language_server.setup{</span>
-<span style="color: #198810">  on_attach=require'completion'.on_attach</span>
-<span style="color: #198810">}</span>
-<span style="color: #d73948">EOF</span></code></pre><p>I also need to install the <code>lspserver</code> package for <code>R</code>. In an <code>R</code> session, type:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">install.packages</span>(<span class="calepin-syntax-operator">"</span>languageserver<span class="calepin-syntax-operator">"</span>)</code></pre></div><p>The <a href="https://github.com/tpope/vim-tbone"><code>vim-tbone</code></a> plugin allows us to send commands to <code>byobu</code> (via <code>tmux</code>), such as split a window into several panes, open an <code>R</code> session, close panes, etc. This plugin also allows us to send text to different panes, but as far as I can tell, it can only do so line-by-line, and not based on a visual selection. For this reason, I use <a href="https://github.com/jpalardy/vim-slime"><code>vim-slime</code></a> to send code from my <code>R</code> script to the <code>R</code> instance which runs the code.</p><p>Since <code>byobu</code> is a thin configuration wrapper around <code>tmux</code>, we need to tell <code>vim-slime</code> that it will interact with a <code>tmux</code> multiplexer. The second line of the code below saves me a few keystrokes the first time I execute a command with <code>vim-slime</code>:</p><pre><code data-lang="sh"><span style="color: #74747c">#</span><span style="color: #74747c">| eval: false</span>
-<span style="color: #4b69c6">let</span> g<span style="color: #d73948">:</span>slime_target <span style="color: #d73948">=</span> <span style="color: #198810">"</span><span style="color: #198810">tmux</span><span style="color: #198810">"</span>
-<span style="color: #4b69c6">let</span> g<span style="color: #d73948">:</span>slime_default_config <span style="color: #d73948">=</span> {<span style="color: #198810">"</span><span style="color: #198810">socket_name</span><span style="color: #198810">"</span><span style="color: #d73948">:</span> <span style="color: #198810">"</span><span style="color: #198810">default</span><span style="color: #198810">"</span>, <span style="color: #198810">"</span><span style="color: #198810">target_pane</span><span style="color: #198810">"</span><span style="color: #d73948">:</span> <span style="color: #198810">"</span><span style="color: #198810">:.1</span><span style="color: #198810">"</span>}</code></pre><p>Then, I define “comma” as my <code>vim</code> mapleader, I disable the default <code>vim-slime</code> keybindings, and I set my own. Typing <code>C-k</code> will send the paragraph under the cursor or the visual selection to the other pane. <code>Space</code> will send the current line to the other pane. Key sequences like <code>,t2</code> tell <code>vim-slime</code> which of the window panes my code should be sent to. The sequence <code>,tr</code> will create ask <code>byobu</code> (via <code>tmux</code>) to open new terminal in a vertical split, and to launch a new instance of <code>R</code> in that terminal.</p><pre><code data-lang="sh"><span style="color: #74747c">#</span><span style="color: #74747c">| eval: false</span>
-<span style="color: #4b69c6">let</span> mapleader <span style="color: #d73948">=</span> <span style="color: #198810">"</span><span style="color: #198810">,</span><span style="color: #198810">"</span>     
+    <main class="academic-main" data-pagefind-body>
+        <h2 id="analyzing-data-in-the-terminal-with-vim-and-byobu">Analyzing data in the terminal with vim and byobu</h2><p>This post describes how I conduct interactive data analysis from the terminal using <code>vim</code> and <code>byobu</code>. Check out this YouTube video to see the setup in action:</p><p><a href="https://www.youtube.com/embed/sfaEdAT_6Gw">Embedded video</a></p><p>My setup was designed to meet 5 objectives. First, I want to use the <code>vim</code> editor with all my usual plugins, shortcuts, snippets, etc. Second, I need access to standard IDE features like code completion, inline documentation, auto-indentation, etc. Third, I’d like the ability to split my terminal in side-by-side “panes,” where I can display code and/or run programs like <code>R</code>, <code>Stata</code>, <code>python</code> or <code>Julia</code>. Fourth, I need to quickly send code from pane to pane, in order to conduct interactive statistical analyses. Fifth, I want my setup to work on all (modern) operating systems and with any statistical language that allows interactive analysis (e.g., <code>R</code>, <code>python</code>, <code>Stata</code>, <code>Julia</code>).</p><p>I use two principal tools to achieve these objvectives:</p><ol><li><a href="https://neovim.io/"><code>neovim</code></a> (but the same setup would work with standard <code>vim</code>).</li><li><a href="https://www.byobu.org/"><code>byobu</code></a>: A terminal multiplexer which allows me to split a single terminal into several “panes” where I can run different programs side-by-side. <code>byobu</code> is a simple but convenient configuration layer built around <a href="https://github.com/tmux/tmux/wiki"><code>tmux</code>.</a></li></ol><p>After 15+ years of Linux and OSX, I (half-willingly) switched to a Windows 10 machine. For all of my “serious” work on this new computer, I use the <a href="https://en.wikipedia.org/wiki/Windows_Subsystem_for_Linux">Windows Subsystem Linux</a> to run a full linux distribution (Ubuntu) inside my Windows OS. There are a ton of tutorials on the web on setting up WSL2. Here, I assume that Windows users have installed a WSL2 distribution, opened a terminal emulator like <a href="https://github.com/microsoft/terminal">Windows Terminal</a> or <a href="https://github.com/alacritty/alacritty"><code>alacritty</code></a>, and executed <code>wsl.exe</code>.</p><p>To begin configuration, let’s install the programs we need:</p><pre><code data-lang="sh"><span class="calepin-syntax-f7">#</span><span class="calepin-syntax-f7">| eval: false</span>
+<span class="calepin-syntax-f10">sudo</span> apt install nvim byobu</code></pre><p>Then, we install a few <code>vim</code> plugins. To do this, I use <a href="https://github.com/junegunn/vim-plug"><code>vim-plug</code></a>, which requires me to call <code>:PlugInstall</code> from inside <code>vim</code>, after placing the following instructions in my configuration file:</p><pre><code data-lang="sh"><span class="calepin-syntax-f7">#</span><span class="calepin-syntax-f7">| eval: false</span>
+<span class="calepin-syntax-f10">call</span> plug#begin(<span class="calepin-syntax-f8">'</span><span class="calepin-syntax-f8">$HOME/.config/nvim/plugged</span><span class="calepin-syntax-f8">'</span>)
+<span class="calepin-syntax-f10">Plug</span> <span class="calepin-syntax-f8">'</span><span class="calepin-syntax-f8">neovim/nvim-lspconfig</span><span class="calepin-syntax-f8">'</span>     <span class="calepin-syntax-f8">"</span><span class="calepin-syntax-f8"> neovim-specific</span>
+<span class="calepin-syntax-f8">Plug 'nvim-lua/completion-nvim'</span>
+<span class="calepin-syntax-f8">Plug 'tpope/vim-tbone'           </span><span class="calepin-syntax-f8">"</span> tmux interaction
+<span class="calepin-syntax-f10">Plug</span> <span class="calepin-syntax-f8">'</span><span class="calepin-syntax-f8">jpalardy/vim-slime</span><span class="calepin-syntax-f8">'</span>
+<span class="calepin-syntax-f10">call</span> plug#end()</code></pre><p>The <code>nvim-lspconfig</code> and <code>completion-nvim</code> plugins are optional, and only needed if you want code completition, linting, and other IDE features. These plugins only work for <code>neovim</code>, but strong alternatives like <code>coc</code> are available for <code>vim</code>. To activate code completition, I insert this code in my <code>vim</code> configuration file:</p><pre><code data-lang="sh"><span class="calepin-syntax-f7">#</span><span class="calepin-syntax-f7">| eval: false</span>
+<span class="calepin-syntax-f10">lua</span> <span class="calepin-syntax-f9">&lt;&lt;</span><span class="calepin-syntax-f8"> </span><span class="calepin-syntax-f9">EOF</span>
+<span class="calepin-syntax-f8">require'lspconfig'.r_language_server.setup{</span>
+<span class="calepin-syntax-f8">  on_attach=require'completion'.on_attach</span>
+<span class="calepin-syntax-f8">}</span>
+<span class="calepin-syntax-f9">EOF</span></code></pre><p>I also need to install the <code>lspserver</code> package for <code>R</code>. In an <code>R</code> session, type:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">install.packages</span>(<span class="calepin-syntax-t3">"</span>languageserver<span class="calepin-syntax-t3">"</span>)</code></pre></div><p>The <a href="https://github.com/tpope/vim-tbone"><code>vim-tbone</code></a> plugin allows us to send commands to <code>byobu</code> (via <code>tmux</code>), such as split a window into several panes, open an <code>R</code> session, close panes, etc. This plugin also allows us to send text to different panes, but as far as I can tell, it can only do so line-by-line, and not based on a visual selection. For this reason, I use <a href="https://github.com/jpalardy/vim-slime"><code>vim-slime</code></a> to send code from my <code>R</code> script to the <code>R</code> instance which runs the code.</p><p>Since <code>byobu</code> is a thin configuration wrapper around <code>tmux</code>, we need to tell <code>vim-slime</code> that it will interact with a <code>tmux</code> multiplexer. The second line of the code below saves me a few keystrokes the first time I execute a command with <code>vim-slime</code>:</p><pre><code data-lang="sh"><span class="calepin-syntax-f7">#</span><span class="calepin-syntax-f7">| eval: false</span>
+<span class="calepin-syntax-f10">let</span> g<span class="calepin-syntax-f9">:</span>slime_target <span class="calepin-syntax-f9">=</span> <span class="calepin-syntax-f8">"</span><span class="calepin-syntax-f8">tmux</span><span class="calepin-syntax-f8">"</span>
+<span class="calepin-syntax-f10">let</span> g<span class="calepin-syntax-f9">:</span>slime_default_config <span class="calepin-syntax-f9">=</span> {<span class="calepin-syntax-f8">"</span><span class="calepin-syntax-f8">socket_name</span><span class="calepin-syntax-f8">"</span><span class="calepin-syntax-f9">:</span> <span class="calepin-syntax-f8">"</span><span class="calepin-syntax-f8">default</span><span class="calepin-syntax-f8">"</span>, <span class="calepin-syntax-f8">"</span><span class="calepin-syntax-f8">target_pane</span><span class="calepin-syntax-f8">"</span><span class="calepin-syntax-f9">:</span> <span class="calepin-syntax-f8">"</span><span class="calepin-syntax-f8">:.1</span><span class="calepin-syntax-f8">"</span>}</code></pre><p>Then, I define “comma” as my <code>vim</code> mapleader, I disable the default <code>vim-slime</code> keybindings, and I set my own. Typing <code>C-k</code> will send the paragraph under the cursor or the visual selection to the other pane. <code>Space</code> will send the current line to the other pane. Key sequences like <code>,t2</code> tell <code>vim-slime</code> which of the window panes my code should be sent to. The sequence <code>,tr</code> will create ask <code>byobu</code> (via <code>tmux</code>) to open new terminal in a vertical split, and to launch a new instance of <code>R</code> in that terminal.</p><pre><code data-lang="sh"><span class="calepin-syntax-f7">#</span><span class="calepin-syntax-f7">| eval: false</span>
+<span class="calepin-syntax-f10">let</span> mapleader <span class="calepin-syntax-f9">=</span> <span class="calepin-syntax-f8">"</span><span class="calepin-syntax-f8">,</span><span class="calepin-syntax-f8">"</span>     
 
-<span style="color: #198810">"</span><span style="color: #198810"> vim-slime</span>
-<span style="color: #198810">let g:slime_no_mappings = 1</span>
-<span style="color: #198810">xmap &lt;C-k> &lt;Plug>SlimeRegionSend</span>
-<span style="color: #198810">nmap &lt;C-k> &lt;Plug>SlimeParagraphSend</span>
-<span style="color: #198810">nmap &lt;Space> &lt;Plug>SlimeLineSend&lt;CR></span>
-<span style="color: #198810">nmap ,t1 :let b:slime_config[</span><span style="color: #198810">"</span><span style="color: #4b69c6">target_pane</span><span style="color: #198810">"</span><span style="color: #198810">] = </span><span style="color: #198810">"</span><span style="color: #4b69c6">:.1</span><span style="color: #198810">"</span><span style="color: #198810">&lt;CR></span>
-<span style="color: #198810">nmap ,t2 :let b:slime_config[</span><span style="color: #198810">"</span><span style="color: #4b69c6">target_pane</span><span style="color: #198810">"</span><span style="color: #198810">] = </span><span style="color: #198810">"</span><span style="color: #4b69c6">:.2</span><span style="color: #198810">"</span><span style="color: #198810">&lt;CR></span>
-<span style="color: #198810">nmap ,t3 :let b:slime_config[</span><span style="color: #198810">"</span><span style="color: #4b69c6">target_pane</span><span style="color: #198810">"</span><span style="color: #198810">] = </span><span style="color: #198810">"</span><span style="color: #4b69c6">:.3</span><span style="color: #198810">"</span><span style="color: #198810">&lt;CR></span>
-<span style="color: #198810">nmap ,t4 :let b:slime_config[</span><span style="color: #198810">"</span><span style="color: #4b69c6">target_pane</span><span style="color: #198810">"</span><span style="color: #198810">] = </span><span style="color: #198810">"</span><span style="color: #4b69c6">:.4</span><span style="color: #198810">"</span><span style="color: #198810">&lt;CR></span>
-<span style="color: #198810">nmap ,t5 :let b:slime_config[</span><span style="color: #198810">"</span><span style="color: #4b69c6">target_pane</span><span style="color: #198810">"</span><span style="color: #198810">] = </span><span style="color: #198810">"</span><span style="color: #4b69c6">:.5</span><span style="color: #198810">"</span><span style="color: #198810">&lt;CR></span>
+<span class="calepin-syntax-f8">"</span><span class="calepin-syntax-f8"> vim-slime</span>
+<span class="calepin-syntax-f8">let g:slime_no_mappings = 1</span>
+<span class="calepin-syntax-f8">xmap &lt;C-k> &lt;Plug>SlimeRegionSend</span>
+<span class="calepin-syntax-f8">nmap &lt;C-k> &lt;Plug>SlimeParagraphSend</span>
+<span class="calepin-syntax-f8">nmap &lt;Space> &lt;Plug>SlimeLineSend&lt;CR></span>
+<span class="calepin-syntax-f8">nmap ,t1 :let b:slime_config[</span><span class="calepin-syntax-f8">"</span><span class="calepin-syntax-f10">target_pane</span><span class="calepin-syntax-f8">"</span><span class="calepin-syntax-f8">] = </span><span class="calepin-syntax-f8">"</span><span class="calepin-syntax-f10">:.1</span><span class="calepin-syntax-f8">"</span><span class="calepin-syntax-f8">&lt;CR></span>
+<span class="calepin-syntax-f8">nmap ,t2 :let b:slime_config[</span><span class="calepin-syntax-f8">"</span><span class="calepin-syntax-f10">target_pane</span><span class="calepin-syntax-f8">"</span><span class="calepin-syntax-f8">] = </span><span class="calepin-syntax-f8">"</span><span class="calepin-syntax-f10">:.2</span><span class="calepin-syntax-f8">"</span><span class="calepin-syntax-f8">&lt;CR></span>
+<span class="calepin-syntax-f8">nmap ,t3 :let b:slime_config[</span><span class="calepin-syntax-f8">"</span><span class="calepin-syntax-f10">target_pane</span><span class="calepin-syntax-f8">"</span><span class="calepin-syntax-f8">] = </span><span class="calepin-syntax-f8">"</span><span class="calepin-syntax-f10">:.3</span><span class="calepin-syntax-f8">"</span><span class="calepin-syntax-f8">&lt;CR></span>
+<span class="calepin-syntax-f8">nmap ,t4 :let b:slime_config[</span><span class="calepin-syntax-f8">"</span><span class="calepin-syntax-f10">target_pane</span><span class="calepin-syntax-f8">"</span><span class="calepin-syntax-f8">] = </span><span class="calepin-syntax-f8">"</span><span class="calepin-syntax-f10">:.4</span><span class="calepin-syntax-f8">"</span><span class="calepin-syntax-f8">&lt;CR></span>
+<span class="calepin-syntax-f8">nmap ,t5 :let b:slime_config[</span><span class="calepin-syntax-f8">"</span><span class="calepin-syntax-f10">target_pane</span><span class="calepin-syntax-f8">"</span><span class="calepin-syntax-f8">] = </span><span class="calepin-syntax-f8">"</span><span class="calepin-syntax-f10">:.5</span><span class="calepin-syntax-f8">"</span><span class="calepin-syntax-f8">&lt;CR></span>
 
-<span style="color: #198810">"</span> vim-tbone
-<span style="color: #4b69c6">nmap</span> ,tr :Tmux split-window -dh <span style="color: #198810">'</span><span style="color: #198810">R</span><span style="color: #198810">'</span><span style="color: #d73948">&lt;</span>CR<span style="color: #d73948">></span></code></pre><p>Finally, to start the actual data analysis I launch <code>byobu</code>, open an <code>.R</code> script, and launch an <code>R</code> instance in a split window:</p><pre><code data-lang="sh"><span style="color: #74747c">#</span><span style="color: #74747c">| eval: false</span>
-<span style="color: #4b69c6">byobu</span>
-<span style="color: #4b69c6">vim</span> tmp.R
-<span style="color: #4b69c6">,tr</span></code></pre><p>To take a line of <code>R</code> code from my script and execute it in the <code>R</code> instance, I press space bar (in <code>vim</code> normal mode). To send a paragraph or a selected region, I type <code>Ctrl-k</code>.</p><p>The first time I try to send <code>R</code> code from my script to the terminal, <code>byobu</code> will ask me to confirm which pane I want to use. The default is usually “correct”, so I just type <code>Enter</code>.</p><p>That’s it, we’re done!</p>
+<span class="calepin-syntax-f8">"</span> vim-tbone
+<span class="calepin-syntax-f10">nmap</span> ,tr :Tmux split-window -dh <span class="calepin-syntax-f8">'</span><span class="calepin-syntax-f8">R</span><span class="calepin-syntax-f8">'</span><span class="calepin-syntax-f9">&lt;</span>CR<span class="calepin-syntax-f9">></span></code></pre><p>Finally, to start the actual data analysis I launch <code>byobu</code>, open an <code>.R</code> script, and launch an <code>R</code> instance in a split window:</p><pre><code data-lang="sh"><span class="calepin-syntax-f7">#</span><span class="calepin-syntax-f7">| eval: false</span>
+<span class="calepin-syntax-f10">byobu</span>
+<span class="calepin-syntax-f10">vim</span> tmp.R
+<span class="calepin-syntax-f10">,tr</span></code></pre><p>To take a line of <code>R</code> code from my script and execute it in the <code>R</code> instance, I press space bar (in <code>vim</code> normal mode). To send a paragraph or a selected region, I type <code>Ctrl-k</code>.</p><p>The first time I try to send <code>R</code> code from my script to the terminal, <code>byobu</code> will ask me to confirm which pane I want to use. The default is usually “correct”, so I just type <code>Enter</code>.</p><p>That’s it, we’re done!</p>
     </main>
+
+
 <script>
 (() => {
   "use strict";
@@ -857,8 +860,11 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   };
 
   const normalize = (value) => value === "light" || value === "dark" ? value : "";
+  const root = document.documentElement;
+  const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   const storageKey = (button) => button.dataset.calepinThemeStorageKey || "calepin-theme";
   const urlParam = (button) => button.dataset.calepinThemeParam || "";
+  const systemTheme = () => media && media.matches ? "dark" : "light";
 
   function readUrl(button) {
     const param = urlParam(button);
@@ -910,17 +916,14 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   }
 
   function applyTheme(value) {
-    const theme = normalize(value);
-    if (theme) {
-      document.documentElement.dataset.theme = theme;
-      document.documentElement.style.colorScheme = theme;
-    } else {
-      delete document.documentElement.dataset.theme;
-      document.documentElement.style.colorScheme = "";
-    }
+    const mode = normalize(value);
+    const theme = mode || systemTheme();
+    root.dataset.calepinThemeMode = mode;
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme;
     buttons.forEach((button) => {
-      const label = labels[theme] || labels[""];
-      button.innerHTML = icons[theme] || icons[""];
+      const label = labels[mode] || labels[""];
+      button.innerHTML = icons[mode] || icons[""];
       button.setAttribute("aria-label", label);
       button.setAttribute("title", label);
     });
@@ -932,7 +935,7 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
     if (button.dataset.calepinThemeBound === "true") return;
     button.dataset.calepinThemeBound = "true";
     button.addEventListener("click", () => {
-      const current = normalize(document.documentElement.dataset.theme || "");
+      const current = normalize(root.dataset.calepinThemeMode || "");
       const next = order[(order.indexOf(current) + 1) % order.length];
       applyTheme(next);
       writeStored(button, next);
@@ -946,6 +949,14 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   window.addEventListener("storage", (event) => {
     if (event.key === storageKey(buttons[0])) applyTheme(readStored(buttons[0]));
   });
+
+  if (media) {
+    const updateSystemTheme = () => {
+      if (!normalize(root.dataset.calepinThemeMode || "")) applyTheme("");
+    };
+    if (media.addEventListener) media.addEventListener("change", updateSystemTheme);
+    else if (media.addListener) media.addListener(updateSystemTheme);
+  }
 })();
 
     </script>
@@ -972,8 +983,9 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
     document.querySelectorAll(".calepin-language-picker.is-open").forEach((picker) => {
       if (picker === except) return;
       picker.classList.remove("is-open");
-      const button = picker.querySelector("button");
-      if (button) button.setAttribute("aria-expanded", "false");
+      picker.open = false;
+      const summary = picker.querySelector("summary");
+      if (summary) summary.setAttribute("aria-expanded", "false");
     });
   }
 
@@ -985,42 +997,45 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
     if (options.length <= 1) return;
 
     const selected = options.find((option) => option.selected) || options[0];
-    const picker = document.createElement("div");
-    picker.className = "calepin-language-picker";
+    const picker = document.createElement("details");
+    picker.className = "calepin-language-picker dropdown";
 
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "calepin-language-picker-button outline secondary";
-    button.setAttribute("aria-haspopup", "menu");
-    button.setAttribute("aria-expanded", "false");
-    button.setAttribute("aria-label", select.getAttribute("aria-label") || "Language");
-    button.innerHTML = `${languageIcon()}<span>${escapeHtml(selected.textContent)}</span>`;
+    const summary = document.createElement("summary");
+    summary.className = "calepin-language-picker-button outline secondary";
+    summary.setAttribute("role", "button");
+    summary.setAttribute("aria-haspopup", "menu");
+    summary.setAttribute("aria-expanded", "false");
+    summary.setAttribute("aria-label", select.getAttribute("aria-label") || "Language");
+    summary.innerHTML = `${languageIcon()}<span>${escapeHtml(selected.textContent)}</span>`;
 
-    const menu = document.createElement("div");
+    const menu = document.createElement("ul");
     menu.className = "calepin-language-picker-menu";
     menu.setAttribute("role", "menu");
 
     options.forEach((option) => {
-      const item = document.createElement("button");
-      item.type = "button";
+      const li = document.createElement("li");
+      const item = document.createElement("a");
+      item.href = option.value;
       item.setAttribute("role", "menuitem");
-      item.dataset.href = option.value;
       item.innerHTML = `${languageIcon()}<span>${escapeHtml(option.textContent)}</span>`;
       if (option.selected) item.setAttribute("aria-current", "true");
-      item.addEventListener("click", () => {
-        window.location.href = option.value;
-      });
-      menu.appendChild(item);
+      li.appendChild(item);
+      menu.appendChild(li);
     });
 
-    button.addEventListener("click", () => {
-      const open = !picker.classList.contains("is-open");
+    summary.addEventListener("click", () => {
+      const open = !picker.open;
       closeAll(open ? picker : null);
       picker.classList.toggle("is-open", open);
-      button.setAttribute("aria-expanded", open ? "true" : "false");
+      summary.setAttribute("aria-expanded", open ? "true" : "false");
     });
 
-    picker.append(button, menu);
+    picker.addEventListener("toggle", () => {
+      picker.classList.toggle("is-open", picker.open);
+      summary.setAttribute("aria-expanded", picker.open ? "true" : "false");
+    });
+
+    picker.append(summary, menu);
     select.hidden = true;
     select.insertAdjacentElement("afterend", picker);
   }
@@ -1105,6 +1120,364 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 (() => {
   "use strict";
 
+  const pagefindModal = () => document.querySelector("pagefind-modal");
+
+  function modalSearchInput(modal) {
+    if (!modal) return null;
+    return modal.querySelector("pagefind-input input, input[type='search'], input");
+  }
+
+  function setModalSearchQuery(modal, query) {
+    if (!query) return false;
+    const input = modalSearchInput(modal);
+    if (!input) return false;
+    input.value = query;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    return true;
+  }
+
+  function focusModalSearch(modal) {
+    const input = modalSearchInput(modal);
+    if (!input) return false;
+    input.focus();
+    return true;
+  }
+
+  async function openPagefindSearch(query) {
+    const modal = pagefindModal();
+    if (!modal) return false;
+
+    if (typeof modal.open !== "function" && window.customElements?.whenDefined) {
+      try {
+        await window.customElements.whenDefined("pagefind-modal");
+      } catch {
+        /* ignore custom element registration errors */
+      }
+    }
+
+    if (typeof modal.open !== "function") return false;
+    modal.open();
+
+    const sync = () => {
+      const hasQuery = setModalSearchQuery(modal, query);
+      const hasFocus = focusModalSearch(modal);
+      return hasQuery || hasFocus;
+    };
+
+    if (!sync()) {
+      requestAnimationFrame(() => {
+        if (!sync()) window.setTimeout(sync, 50);
+      });
+    }
+
+    return true;
+  }
+
+  function isTextEntryElement(element) {
+    if (!element) return false;
+    return (
+      element.isContentEditable ||
+      element.tagName === "INPUT" ||
+      element.tagName === "SELECT" ||
+      element.tagName === "TEXTAREA"
+    );
+  }
+
+  const SEARCH_SUGGESTION_LIMIT = 20;
+  const SEARCH_SUBRESULT_LIMIT = 3;
+  const SEARCH_SUGGESTION_MIN_LENGTH = 2;
+  const SEARCH_SUGGESTION_DELAY = 160;
+  let pagefindModulePromise = null;
+
+  function pagefindBundlePath() {
+    const script = document.querySelector(
+      'script[src$="pagefind-component-ui.js"], script[src$="pagefind-ui.js"]',
+    );
+    if (script?.src) return new URL("./", script.src).toString();
+    return new URL("pagefind/", window.location.href).toString();
+  }
+
+  function loadPagefindModule() {
+    if (!pagefindModulePromise) {
+      pagefindModulePromise = import(`${pagefindBundlePath()}pagefind.js`);
+    }
+    return pagefindModulePromise;
+  }
+
+  function plainTextFromHtml(html) {
+    const element = document.createElement("div");
+    element.innerHTML = html || "";
+    return element.textContent?.trim() || "";
+  }
+
+  function setSearchResultsOpen(input, results, isOpen) {
+    results.hidden = !isOpen;
+    input.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  function clearSearchResults(input, results) {
+    results.innerHTML = "";
+    setSearchResultsOpen(input, results, false);
+  }
+
+  function renderSearchMessage(input, results, message) {
+    results.innerHTML = "";
+    const item = document.createElement("p");
+    item.className = "calepin-website-search-empty";
+    item.textContent = message;
+    results.appendChild(item);
+    setSearchResultsOpen(input, results, true);
+  }
+
+  function renderSearchResults(input, results, items) {
+    results.innerHTML = "";
+    if (!items.length) {
+      renderSearchMessage(input, results, "No results");
+      return;
+    }
+
+    const basePathPrefix = localCanonicalBasePathPrefix();
+    const addSearchLink = (item, className, titleClassName, excerptClassName) => {
+      const href = hrefWithoutLocalBasePath(item.meta?.url || item.url || "", basePathPrefix);
+      if (!href) return null;
+
+      const link = document.createElement("a");
+      link.className = className;
+      link.href = href;
+      link.setAttribute("role", "option");
+
+      const title = document.createElement("span");
+      title.className = titleClassName;
+      title.textContent = item.meta?.title || item.title || href;
+      link.appendChild(title);
+
+      const excerptText = plainTextFromHtml(item.excerpt || item.content || "");
+      if (excerptText) {
+        const excerpt = document.createElement("span");
+        excerpt.className = excerptClassName;
+        excerpt.textContent = excerptText;
+        link.appendChild(excerpt);
+      }
+
+      return link;
+    };
+
+    for (const item of items) {
+      const link = addSearchLink(
+        item,
+        "calepin-website-search-result",
+        "calepin-website-search-result-title",
+        "calepin-website-search-result-excerpt",
+      );
+      if (!link) continue;
+      results.appendChild(link);
+
+      const subResults = Array.isArray(item.sub_results)
+        ? item.sub_results.slice(0, SEARCH_SUBRESULT_LIMIT)
+        : [];
+      if (!subResults.length) continue;
+
+      const nested = document.createElement("div");
+      nested.className = "calepin-website-search-subresults";
+      for (const subResult of subResults) {
+        const subLink = addSearchLink(
+          subResult,
+          "calepin-website-search-subresult",
+          "calepin-website-search-subresult-title",
+          "calepin-website-search-subresult-excerpt",
+        );
+        if (subLink) nested.appendChild(subLink);
+      }
+      if (nested.children.length) results.appendChild(nested);
+    }
+
+    setSearchResultsOpen(input, results, Boolean(results.children.length));
+  }
+
+  function initNavbarSearch() {
+    const input = document.querySelector("[data-calepin-search-input]");
+    if (!input) return;
+    const form = input.closest("[data-calepin-search-form]");
+    const results = document.querySelector("[data-calepin-search-results]");
+
+    let opening = false;
+    let searchTimer = 0;
+    let searchToken = 0;
+    const openFromInput = async () => {
+      if (opening) return;
+      opening = true;
+      try {
+        const opened = await openPagefindSearch(input.value.trim());
+        if (opened) input.value = "";
+        if (opened && results) clearSearchResults(input, results);
+      } finally {
+        opening = false;
+      }
+    };
+
+    const scheduleSuggestions = () => {
+      if (!results) return;
+      window.clearTimeout(searchTimer);
+      const query = input.value.trim();
+      const token = ++searchToken;
+      if (query.length < SEARCH_SUGGESTION_MIN_LENGTH) {
+        clearSearchResults(input, results);
+        return;
+      }
+
+      searchTimer = window.setTimeout(async () => {
+        try {
+          const pagefind = await loadPagefindModule();
+          const search = await pagefind.search(query);
+          if (token !== searchToken || input.value.trim() !== query) return;
+          const items = await Promise.all(
+            search.results.slice(0, SEARCH_SUGGESTION_LIMIT).map((result) => result.data()),
+          );
+          if (token !== searchToken || input.value.trim() !== query) return;
+          renderSearchResults(input, results, items);
+        } catch {
+          if (token === searchToken) renderSearchMessage(input, results, "Search unavailable");
+        }
+      }, SEARCH_SUGGESTION_DELAY);
+    };
+
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      openFromInput();
+    });
+
+    input.addEventListener("input", scheduleSuggestions);
+    input.addEventListener("focus", scheduleSuggestions);
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        openFromInput();
+      } else if (event.key === "Escape") {
+        if (results) clearSearchResults(input, results);
+        input.blur();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!results || form?.contains(event.target)) return;
+      clearSearchResults(input, results);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      const modifier = /Mac|iPhone|iPad|iPod/.test(window.navigator.platform)
+        ? event.metaKey
+        : event.ctrlKey;
+      if (
+        !modifier ||
+        event.altKey ||
+        event.shiftKey ||
+        event.key.toLowerCase() !== "k" ||
+        isTextEntryElement(document.activeElement)
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      input.focus();
+    });
+  }
+
+  function isLoopbackHost(hostname) {
+    return (
+      hostname === "localhost" ||
+      hostname === "127.0.0.1" ||
+      hostname === "0.0.0.0" ||
+      hostname === "::1" ||
+      hostname === "[::1]"
+    );
+  }
+
+  function localCanonicalBasePathPrefix() {
+    if (!isLoopbackHost(window.location.hostname)) return "";
+    const canonical = document.querySelector('link[rel="canonical"]')?.href;
+    if (!canonical) return "";
+
+    try {
+      const canonicalPath = new URL(canonical).pathname;
+      const currentPath = window.location.pathname || "/";
+      if (canonicalPath === currentPath) return "";
+      if (canonicalPath.endsWith(currentPath)) {
+        return canonicalPath.slice(0, -currentPath.length).replace(/\/$/, "");
+      }
+      if (canonicalPath.endsWith("/index.html")) {
+        const indexPath = currentPath.endsWith("/") ? `${currentPath}index.html` : currentPath;
+        if (canonicalPath.endsWith(indexPath)) {
+          return canonicalPath.slice(0, -indexPath.length).replace(/\/$/, "");
+        }
+      }
+    } catch {
+      return "";
+    }
+    return "";
+  }
+
+  function hrefWithoutLocalBasePath(href, basePathPrefix) {
+    if (!href || !basePathPrefix) return href;
+    try {
+      const url = new URL(href, window.location.href);
+      if (url.origin !== window.location.origin) return href;
+      if (url.pathname !== basePathPrefix && !url.pathname.startsWith(`${basePathPrefix}/`)) {
+        return href;
+      }
+      url.pathname = url.pathname.slice(basePathPrefix.length) || "/";
+      return url.toString();
+    } catch {
+      return href;
+    }
+  }
+
+  function initPagefindLocalLinks() {
+    const basePathPrefix = localCanonicalBasePathPrefix();
+    if (!basePathPrefix) return;
+
+    const selector =
+      "pagefind-modal a[href], pagefind-searchbox a[href], .calepin-website-search-results a[href]";
+    const normalizeLinks = () => {
+      document.querySelectorAll(selector).forEach((link) => {
+        const next = hrefWithoutLocalBasePath(link.getAttribute("href"), basePathPrefix);
+        if (next && next !== link.getAttribute("href")) link.setAttribute("href", next);
+      });
+    };
+
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest(selector);
+      if (!link) return;
+      const next = hrefWithoutLocalBasePath(link.getAttribute("href"), basePathPrefix);
+      if (!next || next === link.getAttribute("href")) return;
+      event.preventDefault();
+      window.location.href = next;
+    });
+
+    normalizeLinks();
+    new MutationObserver(normalizeLinks).observe(document.body, {
+      childList: true,
+      subtree: true,
+    });
+  }
+
+  const hasSearch = !!(
+    document.querySelector("pagefind-modal") ||
+    document.querySelector("pagefind-searchbox") ||
+    document.querySelector("[data-calepin-search-input]") ||
+    document.querySelector("[data-calepin-search-results]") ||
+    document.querySelector(".calepin-website-search-results")
+  );
+  if (!hasSearch) return;
+
+  initNavbarSearch();
+  initPagefindLocalLinks();
+})();
+
+    </script>
+<script>
+(() => {
+  "use strict";
+
   function initMenu() {
     const button = document.querySelector(".academic-nav-toggle");
     const menu = document.getElementById("academic-menu");
@@ -1115,7 +1488,10 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
       button.setAttribute("aria-expanded", open ? "true" : "false");
     }
 
-    button.addEventListener("click", () => setOpen(!menu.classList.contains("is-open")));
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      setOpen(!menu.classList.contains("is-open"));
+    });
     menu.addEventListener("click", (event) => {
       if (event.target.closest("a")) setOpen(false);
     });
@@ -1128,4 +1504,5 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 })();
 
     </script>
+
 </body></html>

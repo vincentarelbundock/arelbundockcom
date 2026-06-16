@@ -89,22 +89,45 @@ mover[accent="true" i] > :not(:first-child) {
     <meta property="og:url" content="https://arelbundock.com/posts/declare_design/index.html">
     
     
+    <link rel="icon" href="../../.calepin/favicon.svg">
+    
+    
     <link rel="alternate" hreflang="en" href="index.html">
     
+
+
     <meta name="color-scheme" content="light dark">
     <script>
 (() => {
   "use strict";
-  let value = "";
-  try {
-    value = localStorage.getItem("calepin-academic-theme") || "";
-  } catch {
-    value = "";
+  const storageKey = "calepin-academic-theme";
+  const param = "";
+  const normalize = (value) => (value === "light" || value === "dark" ? value : "");
+  const root = document.documentElement;
+  const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const systemTheme = () => media && media.matches ? "dark" : "light";
+
+  let mode = "";
+  if (param) {
+    try {
+      mode = normalize(new URL(window.location.href).searchParams.get(param) || "");
+    } catch {
+      mode = "";
+    }
   }
-  if (value === "light" || value === "dark") {
-    document.documentElement.dataset.theme = value;
-    document.documentElement.style.colorScheme = value;
+
+  if (!mode) {
+    try {
+      mode = normalize(localStorage.getItem(storageKey) || "");
+    } catch {
+      mode = "";
+    }
   }
+
+  const theme = mode || systemTheme();
+  root.dataset.calepinThemeMode = mode;
+  root.dataset.theme = theme;
+  root.style.colorScheme = theme;
 })();
     </script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
@@ -117,26 +140,6 @@ mover[accent="true" i] > :not(:first-child) {
   --calepin-accent-hover: #16808f;
   --calepin-radius-sm: 4px;
   --calepin-topbar-height: 3.5rem;
-
-  --calepin-code-border: 1px solid var(--pico-muted-border-color);
-  --calepin-code-border-left: 3px solid var(--pico-primary);
-  --calepin-code-radius: var(--calepin-radius-sm);
-  --calepin-code-padding: 0.65rem 0.8rem;
-  --calepin-code-padding-right: 0.8rem;
-  --calepin-code-margin: 0.9rem 0 0.35rem;
-  --calepin-code-font-family: var(--pico-font-family-monospace);
-  --calepin-code-line-height: 1.45;
-  --calepin-output-background: var(--pico-card-sectioning-background-color);
-  --calepin-output-border: 1px solid var(--pico-muted-border-color);
-  --calepin-output-border-left: 3px solid var(--pico-primary);
-  --calepin-output-padding: 0.5rem 0.7rem;
-  --calepin-output-padding-right: 0.7rem;
-  --calepin-output-margin: 0.25rem 0 0.9rem;
-  --calepin-output-font-family: var(--pico-font-family-monospace);
-  --calepin-output-line-height: 1.4;
-  --calepin-stderr-background: #fff6f2;
-  --calepin-stderr-border-left-color: #b75e43;
-  --calepin-stderr-color: #663021;
 }
 
 :root:not([data-theme="dark"]),
@@ -171,8 +174,9 @@ h6 {
 }
 
 h1 {
-  font-size: clamp(1.85rem, 5vw, 2.55rem);
-  line-height: 1.15;
+  font-size: 1.9rem;
+  line-height: 1.2;
+  margin-bottom: 1rem;
 }
 
 figure {
@@ -191,128 +195,115 @@ figure > img {
   --calepin-syntax-foreground: #003b4f;
   --calepin-syntax-background: #f7f7f5;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --calepin-syntax-function: #4759ab;
-  --calepin-syntax-number: #ad0000;
-  --calepin-syntax-operator: #5e5e5e;
-  --calepin-syntax-parameter: #667321;
+  --calepin-syntax-t1-foreground: #4759ab;
+  --calepin-syntax-t2-foreground: #ad0000;
+  --calepin-syntax-t3-foreground: #5e5e5e;
+  --calepin-syntax-t4-foreground: #5e5e5e;
+  --calepin-syntax-t5-foreground: #667321;
+  --calepin-syntax-t6-foreground: #003b4f;
+  --calepin-syntax-t6-font-weight: 700;
+  --calepin-syntax-f7-foreground: #003b4f;
+  --calepin-syntax-f8-foreground: #003b4f;
+  --calepin-syntax-f9-foreground: #ad0000;
+  --calepin-syntax-f10-foreground: #003b4f;
+  --calepin-syntax-f11-foreground: #5e5e5e;
+  --calepin-syntax-f12-foreground: #667321;
 
-  --calepin-code-border: 1px solid var(--calepin-syntax-border);
-  --calepin-code-border-left: var(--calepin-code-border);
-  --calepin-code-radius: 4px;
-  --calepin-code-padding: 0.35rem 0.5rem;
-  --calepin-code-padding-right: 1.6rem;
-  --calepin-code-margin: 0.55rem 0 0.2rem 0;
-  --calepin-code-font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
-  --calepin-code-font-size: 0.9rem;
-  --calepin-code-line-height: 1.35;
-  --calepin-output-background: #fbfbfa;
-  --calepin-output-border: 1px solid #ddddda;
-  --calepin-output-border-left: 3px solid #cfcfc8;
-  --calepin-output-color: #333;
-  --calepin-output-padding: 0.3rem 0.5rem;
-  --calepin-output-padding-right: 1.6rem;
-  --calepin-output-margin: 0.2rem 0 0.7rem 0;
-  --calepin-output-font-family: var(--calepin-code-font-family);
-  --calepin-output-font-size: 0.86rem;
-  --calepin-output-line-height: 1.35;
-  --calepin-stderr-background: #fffaf7;
-  --calepin-stderr-border-color: #e2c7ba;
-  --calepin-stderr-border-left-color: #c48672;
-  --calepin-stderr-color: #5f3328;
 }
 
-.sourceCode,
 div.sourceCode,
-pre.sourceCode {
+pre.sourceCode,
+.cell-output,
+.cell-output-stdout,
+.cell-output-stderr {
   position: relative;
-  background: var(--calepin-syntax-background);
-  border: var(--calepin-code-border);
-  border-left: var(--calepin-code-border-left);
-  border-radius: var(--calepin-code-radius);
-  color: var(--calepin-syntax-foreground);
-  font-family: var(--calepin-code-font-family);
-  font-size: var(--calepin-code-font-size);
-  line-height: var(--calepin-code-line-height);
-  margin: var(--calepin-code-margin);
-  padding: var(--calepin-code-padding);
-  padding-right: var(--calepin-code-padding-right);
+  display: flow-root;
+}
+
+pre {
+  background: var(--pico-code-background-color, var(--pico-card-sectioning-background-color));
+  border-radius: var(--pico-border-radius);
+  color: var(--pico-code-color, var(--pico-color));
   overflow: auto;
+  padding: var(--pico-spacing);
 }
 
-.sourceCode .calepin-syntax-foreground {
-  color: var(--calepin-syntax-foreground);
-}
-
-.sourceCode .calepin-syntax-function {
-  color: var(--calepin-syntax-function);
-}
-
-.sourceCode .calepin-syntax-number {
-  color: var(--calepin-syntax-number);
-}
-
-.sourceCode .calepin-syntax-operator {
-  color: var(--calepin-syntax-operator);
-}
-
-.sourceCode .calepin-syntax-parameter {
-  color: var(--calepin-syntax-parameter);
-}
-
-
-
-div.sourceCode pre {
+pre > code {
   background: transparent;
-  border: 0;
-  line-height: inherit;
-  margin: 0;
+  color: inherit;
   padding: 0;
 }
 
-.sourceCode code {
-  background: none;
-  color: inherit;
-  font-size: inherit;
-  padding: 0;
+.sourceCode .calepin-syntax-t1,
+pre code .calepin-syntax-t1 {
+  color: var(--calepin-syntax-t1-foreground);
 }
+
+.sourceCode .calepin-syntax-t2,
+pre code .calepin-syntax-t2 {
+  color: var(--calepin-syntax-t2-foreground);
+}
+
+.sourceCode .calepin-syntax-t3,
+pre code .calepin-syntax-t3 {
+  color: var(--calepin-syntax-t3-foreground);
+}
+
+.sourceCode .calepin-syntax-t4,
+pre code .calepin-syntax-t4 {
+  color: var(--calepin-syntax-t4-foreground);
+}
+
+.sourceCode .calepin-syntax-t5,
+pre code .calepin-syntax-t5 {
+  color: var(--calepin-syntax-t5-foreground);
+}
+
+.sourceCode .calepin-syntax-t6,
+pre code .calepin-syntax-t6 {
+  color: var(--calepin-syntax-t6-foreground);
+  font-weight: var(--calepin-syntax-t6-font-weight);
+}
+
+.sourceCode .calepin-syntax-f7,
+pre code .calepin-syntax-f7 {
+  color: var(--calepin-syntax-f7-foreground);
+}
+
+.sourceCode .calepin-syntax-f8,
+pre code .calepin-syntax-f8 {
+  color: var(--calepin-syntax-f8-foreground);
+}
+
+.sourceCode .calepin-syntax-f9,
+pre code .calepin-syntax-f9 {
+  color: var(--calepin-syntax-f9-foreground);
+}
+
+.sourceCode .calepin-syntax-f10,
+pre code .calepin-syntax-f10 {
+  color: var(--calepin-syntax-f10-foreground);
+}
+
+.sourceCode .calepin-syntax-f11,
+pre code .calepin-syntax-f11 {
+  color: var(--calepin-syntax-f11-foreground);
+}
+
+.sourceCode .calepin-syntax-f12,
+pre code .calepin-syntax-f12 {
+  color: var(--calepin-syntax-f12-foreground);
+}
+
+
 
 pre.numberSource code > span > a:first-child::before {
   color: #aaa;
   font-size: 0.8rem;
 }
 
-.cell-output,
-.cell-output-stdout,
-.cell-output-stderr {
-  position: relative;
-  background: var(--calepin-output-background);
-  border: var(--calepin-output-border);
-  border-left: var(--calepin-output-border-left);
-  border-radius: var(--calepin-code-radius);
-  color: var(--calepin-output-color);
-  font-family: var(--calepin-output-font-family);
-  font-size: var(--calepin-output-font-size);
-  line-height: var(--calepin-output-line-height);
-  margin: var(--calepin-output-margin);
-  padding: var(--calepin-output-padding);
-  padding-right: var(--calepin-output-padding-right);
-  overflow: auto;
-}
-
 :is(.cell-output, .cell-output-stdout, .cell-output-stderr) pre {
-  background: transparent;
-  border: 0;
-  color: inherit;
-  font: inherit;
-  margin: 0;
-  padding: 0;
-}
-
-.cell-output-stderr {
-  background: var(--calepin-stderr-background);
-  border-color: var(--calepin-stderr-border-color);
-  border-left-color: var(--calepin-stderr-border-left-color);
-  color: var(--calepin-stderr-color);
+  border-left: 1px solid var(--pico-muted-border-color);
 }
 
 .calepin-copy-code {
@@ -328,7 +319,7 @@ pre.numberSource code > span > a:first-child::before {
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--calepin-code-radius);
+  border-radius: var(--pico-border-radius);
   background: rgba(31, 41, 51, 0.07);
   color: rgba(31, 41, 51, 0.58);
   box-shadow: none;
@@ -362,19 +353,20 @@ html[data-theme="dark"] {
   --calepin-syntax-foreground: #d8e7ef;
   --calepin-syntax-background: #161b22;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --calepin-syntax-function: #9db8ff;
-  --calepin-syntax-number: #ffb3a7;
-  --calepin-syntax-operator: #b5bdc9;
-  --calepin-syntax-parameter: #c3d86c;
+  --calepin-syntax-t1-foreground: #9db8ff;
+  --calepin-syntax-t2-foreground: #ffb3a7;
+  --calepin-syntax-t3-foreground: #b5bdc9;
+  --calepin-syntax-t4-foreground: #b5bdc9;
+  --calepin-syntax-t5-foreground: #c3d86c;
+  --calepin-syntax-t6-foreground: #d8e7ef;
+  --calepin-syntax-t6-font-weight: 700;
+  --calepin-syntax-f7-foreground: #d8e7ef;
+  --calepin-syntax-f8-foreground: #d8e7ef;
+  --calepin-syntax-f9-foreground: #ffb3a7;
+  --calepin-syntax-f10-foreground: #d8e7ef;
+  --calepin-syntax-f11-foreground: #b5bdc9;
+  --calepin-syntax-f12-foreground: #c3d86c;
 
-  --calepin-output-background: #11161d;
-  --calepin-output-border: 1px solid #2c3440;
-  --calepin-output-border-left: 3px solid #53606e;
-  --calepin-output-color: #d8dee9;
-  --calepin-stderr-background: #211612;
-  --calepin-stderr-border-color: #5a3428;
-  --calepin-stderr-border-left-color: #c48672;
-  --calepin-stderr-color: #f0d5cb;
 }
 
 html[data-theme="dark"] .calepin-copy-code {
@@ -396,19 +388,20 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   --calepin-syntax-foreground: #d8e7ef;
   --calepin-syntax-background: #161b22;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --calepin-syntax-function: #9db8ff;
-  --calepin-syntax-number: #ffb3a7;
-  --calepin-syntax-operator: #b5bdc9;
-  --calepin-syntax-parameter: #c3d86c;
+  --calepin-syntax-t1-foreground: #9db8ff;
+  --calepin-syntax-t2-foreground: #ffb3a7;
+  --calepin-syntax-t3-foreground: #b5bdc9;
+  --calepin-syntax-t4-foreground: #b5bdc9;
+  --calepin-syntax-t5-foreground: #c3d86c;
+  --calepin-syntax-t6-foreground: #d8e7ef;
+  --calepin-syntax-t6-font-weight: 700;
+  --calepin-syntax-f7-foreground: #d8e7ef;
+  --calepin-syntax-f8-foreground: #d8e7ef;
+  --calepin-syntax-f9-foreground: #ffb3a7;
+  --calepin-syntax-f10-foreground: #d8e7ef;
+  --calepin-syntax-f11-foreground: #b5bdc9;
+  --calepin-syntax-f12-foreground: #c3d86c;
 
-    --calepin-output-background: #11161d;
-    --calepin-output-border: 1px solid #2c3440;
-    --calepin-output-border-left: 3px solid #53606e;
-    --calepin-output-color: #d8dee9;
-    --calepin-stderr-background: #211612;
-    --calepin-stderr-border-color: #5a3428;
-    --calepin-stderr-border-left-color: #c48672;
-    --calepin-stderr-color: #f0d5cb;
   }
 
   html:not([data-theme]) .calepin-copy-code {
@@ -450,23 +443,35 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   fill: currentColor;
 }
 
-.calepin-language-picker {
-  position: relative;
-  display: inline-block;
+.calepin-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  width: 1.05em;
+  height: 1.05em;
+  flex: 0 0 auto;
 }
 
-.calepin-language-picker-button,
-.calepin-language-picker-menu button {
+.calepin-nav-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+a:has(.calepin-nav-icon) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.calepin-language-picker.dropdown {
+  margin: 0;
+}
+
+.calepin-language-picker-button {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   white-space: nowrap;
-}
-
-.calepin-language-picker-button {
-  min-height: 2.2rem;
-  margin: 0;
-  padding: 0.25rem 0.55rem;
 }
 
 .calepin-language-picker-icon {
@@ -475,39 +480,16 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   flex: 0 0 auto;
 }
 
-.calepin-language-picker-menu {
-  position: absolute;
-  top: calc(100% + 0.25rem);
-  right: 0;
-  z-index: 40;
-  display: none;
-  min-width: 100%;
-  padding: 0.25rem;
-  border: 1px solid var(--pico-muted-border-color);
-  border-radius: 6px;
-  background: var(--pico-background-color);
-  box-shadow: var(--pico-card-box-shadow);
-}
-
-.calepin-language-picker.is-open .calepin-language-picker-menu {
-  display: grid;
-  gap: 0.15rem;
-}
-
-.calepin-language-picker-menu button {
+.calepin-language-picker-menu a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   width: 100%;
-  min-height: 2rem;
-  margin: 0;
-  padding: 0.25rem 0.45rem;
-  border: 0;
-  background: transparent;
   color: inherit;
-  text-align: left;
+  white-space: nowrap;
 }
 
-.calepin-language-picker-menu button:hover,
-.calepin-language-picker-menu button:focus-visible,
-.calepin-language-picker-menu button[aria-current="true"] {
+.calepin-language-picker-menu a[aria-current="true"] {
   background: var(--pico-muted-border-color);
 }
 
@@ -564,7 +546,8 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   margin-left: auto;
 }
 
-.academic-language-picker {
+.academic-language-picker,
+.academic-view-mode {
   width: auto;
   min-width: 7rem;
   margin: 0;
@@ -588,15 +571,37 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 .academic-menu a.active,
 .academic-menu a[aria-current] {
   border-bottom-color: var(--pico-primary);
-  color: var(--pico-primary);
+  color: inherit;
 }
 
 .academic-theme-toggle,
 .academic-nav-toggle {
   min-width: 0;
   margin: 0;
+  border: 0;
   border-radius: var(--academic-radius);
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
   font-size: 0.82rem;
+}
+
+.academic-theme-toggle:hover,
+.academic-theme-toggle:focus,
+.academic-theme-toggle:active,
+.academic-nav-toggle:hover,
+.academic-nav-toggle:focus,
+.academic-nav-toggle:active {
+  border: 0;
+  background: color-mix(in srgb, var(--pico-primary) 10%, transparent);
+  box-shadow: none;
+  color: inherit;
+}
+
+.academic-theme-toggle:focus-visible,
+.academic-nav-toggle:focus-visible {
+  outline: 2px solid var(--pico-primary-focus);
+  outline-offset: 2px;
 }
 
 .academic-nav-toggle {
@@ -685,28 +690,18 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 }
 
 .academic-button {
-  display: inline-flex;
-  align-items: center;
   min-height: 2rem;
-  padding: 0.18rem 0.55rem;
-  border: 1px solid var(--pico-muted-border-color);
-  border-radius: var(--academic-radius);
-  color: inherit;
+  margin: 0;
+  padding-block: 0.18rem;
+  padding-inline: 0.55rem;
   font-size: 0.86rem;
-  text-decoration: none;
 }
 
-.academic-button:hover,
-.academic-button:focus-visible {
-  border-color: var(--pico-primary);
-  color: var(--pico-primary);
-}
-
-.academic-widget {
+.academic-section {
   margin: 2rem 0;
 }
 
-.academic-widget-header {
+.academic-section-header {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -715,13 +710,13 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   border-bottom: 1px solid var(--pico-muted-border-color);
 }
 
-.academic-widget-header h2 {
+.academic-section-header h2 {
   margin: 0;
   padding: 0 0 0.4rem;
   border: 0;
 }
 
-.academic-widget-header a {
+.academic-section-header a {
   white-space: nowrap;
   font-size: 0.9rem;
 }
@@ -774,9 +769,7 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 }
 
 .academic-panel {
-  padding: 0.9rem;
-  border: 1px solid var(--pico-muted-border-color);
-  border-radius: var(--academic-radius);
+  margin: 0;
 }
 
 .academic-panel h3 {
@@ -800,7 +793,8 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
     position: absolute;
     inset: calc(var(--academic-topbar-height) - 0.35rem) 0 auto auto;
     display: none;
-    width: min(18rem, calc(100vw - 2rem));
+    width: max-content;
+    max-width: calc(100vw - 2rem);
     padding: 0.7rem;
     border: 1px solid var(--pico-muted-border-color);
     border-radius: var(--academic-radius);
@@ -811,6 +805,7 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   .academic-menu.is-open {
     display: grid;
     gap: 0.25rem;
+    justify-items: stretch;
   }
 
   .academic-menu a {
@@ -834,6 +829,7 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
     </style>
 
 
+
 <script id="calepin-website-source-data" type="application/json">"#import \"@preview/calepin:0.0.1\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Simulation-based power calculations and model assessment with R and DeclareDesign], author: \"Vincent Arel-Bundock\")\n#metadata((title: \"Simulation-based power calculations and model assessment with R and DeclareDesign\", author: \"Vincent Arel-Bundock\", date: \"2021-02-04\", kind: \"post\", hidden: true)) <website-metadata>\n\n= Simulation-based power calculations and model assessment with R and DeclareDesign\n```r\n#| echo: false\n#| results: hide\n#| warning: false\n#| message: false\nlibrary(future.apply)\nplan(multicore, workers = 7)\n```\n\nThe `DeclareDesign` package for `R` is a flexible tool to\n#emph[describe] the elements of a research design, and to #emph[assess]\nthe properties of that design using simulations (power, coverage, etc.).\n\nThe authors of this package clearly put in a lot of effort to document\ntheir work. Make sure you\n#link(\"https://declaredesign.org/\")[visit their website] and the\n#link(\"https://declaredesign.org/r/designlibrary/\")[examples library]\nfor an in-depth treatment. Also, check out \\@BlaCooCopHum2019 for a more\nconceptual treatment of the `DeclareDesign` approach.\n\nThe present notebook has four goals:\n\n+ Explain how to use the `DeclareDesign` package for `R` to conduct\n  simulation-based power analyses and model assessments.\n+ Show how to easily compare the performance of several estimators and\n  sampling strategies.\n+ Work through 3 detailed examples: Two-Arm Trial, Blocking\n  vs.~Adjusting, and Cluster Sampling.\n+ Illustrate how users can use \"custom\" estimators and estimands.\n\n= A modular approach\n<a-modular-approach>\n`DeclareDesign` offers a modular \"grammar\" to encode the core features\nof a research design: data generating process, treatment assignment,\nsampling scheme, estimands, and estimators. Each of these features is\nspecified using a distinct function from the `declare_*` family. This\nmodular design is powerful, because it allows us to swap out parts of a\nresearch design to, for example, compare the power of different sampling\nschemes while keeping everything else constant.\n\nIn this notebook, we will use several `declare_*` functions. Their names\nare self-explanatory:\n\n- `declare_population`\n- `declare_potential_outcomes`\n- `declare_inquiry`\n- `declare_assignment`\n- `declare_sampling`\n- `declare_estimator`\n\nTechnical note: the `declare_*` functions are in fact \"function\nfactories.\" They do not simulate data themselves, but rather produce\nsubsidiary functions that we can call repeatedly to simulate data. This\nsounds a bit weird, but the examples below should clarify things.\n\n= Two-arm design\n<two-arm-design>\nThis section illustrates how `DeclareDesign` works in a simple two-arm\nexperimental design with outcome $Y$, treatment $Z$, covariate $W$, and\nnoise $e$.\n\nTo begin, we use the `declare_population` function to define the basic\nstructure of the dataset, and to generate exogenous variables. The\n`declare_population` function can create hierarchical data (e.g., cities\nin counties, or time in unit), but here we build a flat dataset with 100\nobservations:\n\n```r\n#| message: false\nlibrary(DeclareDesign)\nlibrary(tidyverse)\nset.seed(924033)\n\npopulation = declare_population(\n  N = 100, \n  e = rnorm(N),\n  W = rnorm(N))\n```\n\nThe code above called the `declare_population` function and assigned the\nresult to a new object called `population`. This new object is itself a\nfunction that can be used to simulate data. Every time we call\n`population()`, we get a new simulated dataset of 100 observations with\ndifferent numerical values for $e$ and $W$:\n\n```r\npopulation() %>% \n  head()\n```\n\nThe next step is to assign units to different treatment conditions using\n`declare_assignment`. This function can randomize treatment in a variety\nof ways, with blocks, clusters, factorial, or multi-arm designs. Here,\nwe use simple random assignment with a 45% probability of receiving\ntreatment $Z = 1$:\n\n```r\nassignment = declare_assignment(Z = conduct_ra(N = N, prob = 0.45))\n```\n\nWe have now defined a new function called `assignment`. Every time we\ncall it, we obtain a new simulated dataset with randomly assigned $Z$\ntreatment:\n\n```r\npopulation() %>% \n  assignment() %>%\n  head()\n```\n\nTo define the potential outcomes, we use `declare_potential_outcomes`.\nThis function takes two main arguments: (1) a formula to link treatment,\nexogenous variables, and potential outcomes; and (2) the list of\nconditions that we want to consider. In principle, we could consider\nseveral conditions (and their interactions) in some kind of factorial\ndesign. Here we only consider treatment $Z in { 0\\,1 }$ in a linear data\ngenerating process:\n\n$ Y = 0.31416 dot.op X + W + e\\, $\n\n```r\npotential_outcomes = declare_potential_outcomes(\n  Y ~ 0.31416 * Z + W + e,\n  conditions = list(Z = 0:1)\n)\n\npopulation() %>% \n  assignment() %>%\n  potential_outcomes() %>%\n  head()\n```\n\nOur data generation process is now fully specified. Now, we need to\ndeclare the estimand, that is, the quantity that we are trying to\nestimate. To do this, we use the `declare_inquiry` function.\n\nTechnical note: `declare_inquiry` evaluates in the scope of an input\ndata frame called `data`, so we can take the average difference without\nhaving to use `$`.\n\n```r\ninquiry = declare_inquiry(\n  mean(Y_Z_1 - Y_Z_0)) \n\npopulation() %>% \n  assignment() %>%\n  potential_outcomes() %>% \n  inquiry()\n```\n\nThe last thing we need to define is the estimation strategy using\n`declare_estimator`. This function is flexible enough to accomodate\npretty much any estimator (see the last section of this notebook). Here,\nwe will use the `lm` model from Base `R`:\n\n```r\nestimator = declare_estimator(\n  formula = Y ~ Z, \n  model = lm)\n```\n\nIt's now time for the big payoff! We can chain all our functions to run\na simulation, power analysis, and model assessment automatically:\n\n```r\ndesign = population +\n         assignment +\n         potential_outcomes +\n         declare_reveal(Y, Z) +\n         inquiry +\n         estimator\n\ndiagnose_design(design)\n```\n\nOur simulation suggests power and coverage of about 0.20 and 0.95 (for\n$alpha = 0.05$).\n\nHere's a compact version of what we have done so far:\n\n```r\n#| eval: false\ndesign = \n  declare_population(N = 100, e = rnorm(N), W = rnorm(N)) +\n  declare_assignment(assignment_variable = \"Z\", prob = 0.45) +\n  declare_potential_outcomes(Y ~ 0.31416 * Z + W + e) +\n  declare_inquiry(mean(Y_Z_1 - Y_Z_0)) +\n  declare_estimator(formula = Y ~ Z, model = lm)\n\ndiagnose_design(design)\n```\n\n= Comparing estimators\n<comparing-estimators>\nOne benefit of the modular `DeclareDesign` approach is that we can\neasily compare different estimators. For instance, to see what happens\nwhen I adjust for $W$ (a cause of outcome $Y$), I define a new estimator\nand simply add it to the chain:\n\n```r\nestimator = declare_estimator(\n  formula = Y ~ Z, \n  model = lm, \n  label = \"LM\")\n\nestimator_w = declare_estimator(\n  formula = Y ~ Z + W, \n  model = lm, \n  label = \"LM w/ W\")\n\ndesign = population +\n         assignment +\n         potential_outcomes +\n         declare_reveal(Y, Z) +\n         inquiry +\n         estimator +\n         estimator_w\n\ndiagnose_design(design)\n```\n\nControlling for $W$ increases power and decreases RMSE.\n\n= Blocking vs.~adjusting\n<blocking-vs.-adjusting>\nIn experimental settings, researchers often try to improve the precision\nof their estimates by using \"block\" randomization or by adjusting for\npre-treatment covariates in a regression framework. We can use\n`DeclareDesign` to compare those two strategies in a two-arm design with\noutcome $Y$, treatment $Z in { 0\\,1 }$, blocking covariate\n$W in { 0\\,1 }$ and noise $e$.\n\nFirst, we declare the data generation mechanism and estimand:\n\n```r\npopulation = declare_population(\n  N = 1000,\n  W = rbinom(N, 1, .5),\n  e = rnorm(N))\n\n\npotential_outcomes = declare_potential_outcomes(\n  Y ~ 0.31416 * Z + 2 * W + e)\n\nestimand = declare_inquiry(\n  mean(Y_Z_1 - Y_Z_0))\n```\n\nSecond, we declare two alternative assignment mechanisms: blocking\nvs.~no blocking.\n\n```r\nassignment = declare_assignment(\n  Z = conduct_ra(N = N, prob = .5))\n\nassignment_block = declare_assignment(\n  Z = block_ra(blocks = W, prob = .5))\n```\n\nThird, we declare two alternative estimators: linear regression models\nwith or without control for $W$.\n\n```r\nestimator = declare_estimator(\n  formula = Y ~ Z, \n  model = lm, \n  label = \"LM\")\n\nestimator_control = declare_estimator(\n  formula = Y ~ Z + W, \n  model = lm, \n  term = \"Z\", \n  label = \"LM + control\")\n```\n\nFinally, we combine all the steps to create two distinct designs:\n`design` and `design_block`. Since the two designs are identical except\nfor one \"step,\" we use the `replace_step` function to avoid code\nduplication:\n\n```r\ndesign = population +\n         assignment + \n         potential_outcomes +\n         declare_reveal(Y, Z) +\n         estimand +\n         estimator +\n         estimator_control\n\ndesign_block = replace_step(\n  design, assignment, assignment_block)\n```\n\nAt this stage, we could use the `diagnose_design` function to compare\npower, coverage and other diagnostics. A useful alternative is to run\nthe simulations with `simulate_design`, and to plot the results with\n`ggplot2`:\n\n```r\n#| message: false\n#| fig-width: 100%\n#| fig-device-aspect: .3\nsims = simulate_design(design, design_block) \n\nggplot(sims, aes(estimate)) +\n  geom_histogram() +\n  geom_vline(xintercept = 0.31416, color = \"red\") +\n  facet_grid(~design + estimator) +\n  theme_minimal()\n```\n\nThe histograms show that simulations are more spread-out (i.e., less\nprecise) in the left-most panel, which is the design with linear\nregression, no blocking, and no adjustement. In this context, it seems\nuseful to block or adjust.\n\n= Cluster sampling design\n<cluster-sampling-design>\nThis example is copied almost line-for-line from the\n#link(\"https://declaredesign.org/r/designlibrary/\")[DeclareDesign library.]\nI think it is useful to describe it here as a contrast to the other\nexamples.\n\nWe want to estimate the mean of an outcome $Y$ in some large population\n(e.g., the population of Canada). For practical reasons, we cannot take\na simple random sample. Instead, we draw a sample of 600 subjects in two\nsteps:\n\n+ Sample 30 clusters from the larger populations (e.g., 30 districts).\n+ Sample 20 subjects within each cluster.\n\nOne problem with this strategy is that observations on $Y$ might be\ncorrelated within clusters. To simulate this, we use `draw_normal_icc`\nto create a latent outcome variable with intra-cluster correlation, and\n`draw_ordered` to convert the latent into an ordinal variable. We also\nuse the `add_level` function to create a nested data structure.\n\n```r\npopulation_total = declare_population(\n  block = add_level(N = 1),\n  cluster = add_level(N = 1000),\n  subject = add_level(\n    N = 50,\n    latent = draw_normal_icc(mean = 0, N = N, clusters = cluster, ICC = 0.5),\n    Y = draw_ordered(x = latent, breaks = qnorm(seq(0, 1, length.out = 10)))))\n\npopulation_total() %>% \n  head\n\npopulation_total() %>%\n  nrow\n```\n\nOur total population has 50000 observations: 1000 clusters of 50\nindividuals.\n\nIn this application, we want to treat the total population as\n#emph[fixed], and to simulate what happens when different clusters are\nsampled. To do this, we create a single data.frame to hold\npopulation-level information. Then, we tell the `declare_population`\nfunction to draw from that fixed population:\n\n```r\npopulation_fixed = population_total()\n\npopulation = declare_population(\n  data = population_fixed)\n```\n\nWe declare the two stages of our sampling strategy using the\n`declare_sampling` function. When we apply those two stages to a\nsimulated data, we obtain a dataset with 600 observations (30 clusters\nand 20 subjects per cluster):\n\n```r\nsampling_stage1 <- declare_sampling(\n  Population = draw_rs(N = N, strata = block, clusters = cluster, n = 30),\n  filter = Population == 1)\n\nsampling_stage2 <- declare_sampling(\n  Cluster = draw_rs(N = N, strata = cluster, n = 20),\n  filter = Cluster == 1)\n\npopulation() %>%\n  sampling_stage1 %>%\n  sampling_stage2 %>%\n  nrow\n```\n\nWe wish to estimate the mean of outcome $Y$:\n\n```r\nestimand = declare_inquiry(\n  mean(Y), label = \"Ybar\")\n```\n\nFinally, we check the coverage of confidence intervals computed using\nclassical or clustered standard errors.\n\n```r\n#| fig-width: 100%\n#| fig-device-aspect: .5\nestimator_cluster = declare_estimator(\n  formula = Y ~ 1, \n  model = lm_robust, \n  clusters = cluster,\n  label = \"Clustered\")\n\nestimator_classical = declare_estimator(\n  formula = Y ~ 1, \n  model = lm,\n  label = \"Classical\")\n\ndesign = \n  population + \n  sampling_stage1 + \n  sampling_stage2 + \n  estimand + \n  estimator_classical + \n  estimator_cluster\n\nsim = simulate_design(design)\n\nsim %>%\n  mutate(Covered = conf.low < 5 & conf.high > 5) %>%\n  arrange(estimator, conf.low) %>%\n  mutate(sim_ID = factor(sim_ID, unique(sim_ID))) %>%\n  ggplot(aes(x = sim_ID, ymin = conf.low, ymax = conf.high, color = Covered)) +\n    geom_linerange() +\n    geom_hline(yintercept = 5, color = \"red\") +\n    facet_wrap(~estimator) +\n    theme_minimal() +\n    theme(axis.text.x = element_blank(),\n          axis.ticks.x = element_blank(),\n          panel.grid = element_blank()) +\n    scale_colour_grey() +\n    xlab(\"500 Simulations\")\n```\n\n= Custom estimands and estimators\n<custom-estimands-and-estimators>\nAbove, we saw how to use built-in estimation and estimand functions from\nthe `DeclareDesign` package. Now, we'll see how to easily define custom\nestimands and estimators.\n\nThis function has a nice shortcut syntax, but to properly understand\nwhat it does, I think it is useful to use the more flexible (and\nverbose) `handler` argument.\n\nThe `handler` argument accepts a function that takes our simulated\ndataset as a `data.frame`, and returns a `data.frame` with two entries.\nHere, the \"handler\" takes `data` and calcualtes the average of the\ndifference between potential outcomes. This is the average treatment\neffect that we ultimately want to estimate:\n\n```r\n#| eval: false\nestimand = declare_inquiry(\n  handler = function(data) {\n    data.frame(\n      estimand_label = \"ATE\",\n      estimand = mean(data$Y_Z_1 - data$Y_Z_0)\n    )\n  },\n  label = \"ATE\")\n```\n\nThe \"handler\" argument of the `declare_estimator` function accepts a\nsimulated dataset, and returns a `data.frame` that conforms to the\n#link(\"https://broom.tidymodels.org/\")[tidy `broom` package format.]\nThis is nice, because it means that `DeclareDesign` can easily\naccomodate pretty much any estimation strategy.\n\n```r\n#| eval: false\nestimator = declare_estimator(\n  handler = label_estimator(function(data) {\n    mod = lm(Y ~ Z, data)\n    out = broom::tidy(mod, conf.int = TRUE)\n    out[out$term == \"Z\",]\n  }),\n  label = \"LM\")\n```\n\nThese functions can be plugged in to any of the workflows described\nabove and should work immediately. I hope these examples make clear that\n`DeclareDesign` can accept pretty much any estimator or quantity of\ninterest.\n"</script>
 </head><body>
     <header class="academic-topbar">
@@ -843,27 +839,35 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
                 <span>Vincent Arel-Bundock</span>
                 
             </a>
-            <button class="academic-nav-toggle outline secondary" type="button" aria-controls="academic-menu" aria-expanded="false" aria-label="Toggle navigation">
+            <a class="academic-nav-toggle outline secondary" href="#academic-menu" aria-controls="academic-menu" aria-expanded="false" aria-label="Toggle navigation">
                 <span aria-hidden="true"></span>
                 <span aria-hidden="true"></span>
                 <span aria-hidden="true"></span>
-            </button>
+            </a>
             <div id="academic-menu" class="academic-menu">
                 
-                <a href="../../research.html">Research</a>
+                                <a href="../../research.html" aria-label="Research">Research</a>
                 
-                <a href="/files/arel-bundock_cv.pdf">CV</a>
+                                <a href="/files/arel-bundock_cv.pdf" aria-label="CV">CV</a>
                 
-                <a href="../../books.html">Books</a>
+                                <a href="../../books.html" aria-label="Books">Books</a>
                 
-                <a href="../../code.html">Code</a>
+                                <a href="../../code.html" aria-label="Code">Code</a>
                 
-                <a href="../../data.html">Data</a>
+                                <a href="../../data.html" aria-label="Data">Data</a>
                 
-                <a href="../../blog.html">Blog</a>
+                                <a href="../../blog.html" aria-label="Blog">Blog</a>
                 
                 
                 
+                                <a href="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en" aria-label="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M5.242 13.769L0 9.5L12 0l12 9.5l-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269M12 10a7 7 0 1 0 0 14a7 7 0 0 0 0-14"/></svg></span></a>
+                
+                                <a href="https://www.github.com/vincentarelbundock" aria-label="https://www.github.com/vincentarelbundock"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span></a>
+                
+                                <a href="mailto:vincent.arel-bundock@umontreal.ca" aria-label="mailto:vincent.arel-bundock@umontreal.ca"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></svg></span></a>
+                
+                
+                <button class="academic-theme-toggle outline secondary" type="button" aria-label="Theme" title="Theme" data-calepin-theme-toggle data-calepin-theme-storage-key="calepin-academic-theme">Theme</button>
                 
                 <select class="academic-language-picker" aria-label="Language" data-calepin-language-picker>
                     
@@ -874,73 +878,70 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
                 </select>
                 
                 
-                <button id="academic-theme-toggle" class="academic-theme-toggle outline secondary" type="button" aria-label="Theme: Auto" title="Theme: Auto" data-calepin-theme-toggle data-calepin-theme-storage-key="calepin-academic-theme">
-                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18" fill="currentColor" opacity="0.32" stroke="none"></path></svg>
-                </button>
             </div>
         </nav>
     </header>
-    <main class="academic-main">
-        <h2 id="simulation-based-power-calculations-and-model-assessment-with-r-and-declaredesign">Simulation-based power calculations and model assessment with R and DeclareDesign</h2><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">library</span>(future.apply)
-<span class="calepin-syntax-function">plan</span>(multicore<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">workers</span> = <span class="calepin-syntax-number">7</span>)</code></pre></div><p>The <code>DeclareDesign</code> package for <code>R</code> is a flexible tool to <em>describe</em> the elements of a research design, and to <em>assess</em> the properties of that design using simulations (power, coverage, etc.).</p><p>The authors of this package clearly put in a lot of effort to document their work. Make sure you <a href="https://declaredesign.org/">visit their website</a> and the <a href="https://declaredesign.org/r/designlibrary/">examples library</a> for an in-depth treatment. Also, check out @BlaCooCopHum2019 for a more conceptual treatment of the <code>DeclareDesign</code> approach.</p><p>The present notebook has four goals:</p><ol><li>Explain how to use the <code>DeclareDesign</code> package for <code>R</code> to conduct simulation-based power analyses and model assessments.</li><li>Show how to easily compare the performance of several estimators and sampling strategies.</li><li>Work through 3 detailed examples: Two-Arm Trial, Blocking vs. Adjusting, and Cluster Sampling.</li><li>Illustrate how users can use “custom” estimators and estimands.</li></ol><h2 id="a-modular-approach">A modular approach</h2><p><code>DeclareDesign</code> offers a modular “grammar” to encode the core features of a research design: data generating process, treatment assignment, sampling scheme, estimands, and estimators. Each of these features is specified using a distinct function from the <code>declare_*</code> family. This modular design is powerful, because it allows us to swap out parts of a research design to, for example, compare the power of different sampling schemes while keeping everything else constant.</p><p>In this notebook, we will use several <code>declare_*</code> functions. Their names are self-explanatory:</p><ul><li><code>declare_population</code></li><li><code>declare_potential_outcomes</code></li><li><code>declare_inquiry</code></li><li><code>declare_assignment</code></li><li><code>declare_sampling</code></li><li><code>declare_estimator</code></li></ul><p>Technical note: the <code>declare_*</code> functions are in fact “function factories.” They do not simulate data themselves, but rather produce subsidiary functions that we can call repeatedly to simulate data. This sounds a bit weird, but the examples below should clarify things.</p><h2 id="two-arm-design">Two-arm design</h2><p>This section illustrates how <code>DeclareDesign</code> works in a simple two-arm experimental design with outcome <math><mi>𝑌</mi></math>, treatment <math><mi>𝑍</mi></math>, covariate <math><mi>𝑊</mi></math>, and noise <math><mi>𝑒</mi></math>.</p><p>To begin, we use the <code>declare_population</code> function to define the basic structure of the dataset, and to generate exogenous variables. The <code>declare_population</code> function can create hierarchical data (e.g., cities in counties, or time in unit), but here we build a flat dataset with 100 observations:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">library</span>(DeclareDesign)
-<span class="calepin-syntax-function">library</span>(tidyverse)
-<span class="calepin-syntax-function">set.seed</span>(<span class="calepin-syntax-number">924033</span>)
+    <main class="academic-main" data-pagefind-body>
+        <h2 id="simulation-based-power-calculations-and-model-assessment-with-r-and-declaredesign">Simulation-based power calculations and model assessment with R and DeclareDesign</h2><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">library</span>(future.apply)
+<span class="calepin-syntax-t1">plan</span>(multicore<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">workers</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">7</span>)</code></pre></div><p>The <code>DeclareDesign</code> package for <code>R</code> is a flexible tool to <em>describe</em> the elements of a research design, and to <em>assess</em> the properties of that design using simulations (power, coverage, etc.).</p><p>The authors of this package clearly put in a lot of effort to document their work. Make sure you <a href="https://declaredesign.org/">visit their website</a> and the <a href="https://declaredesign.org/r/designlibrary/">examples library</a> for an in-depth treatment. Also, check out @BlaCooCopHum2019 for a more conceptual treatment of the <code>DeclareDesign</code> approach.</p><p>The present notebook has four goals:</p><ol><li>Explain how to use the <code>DeclareDesign</code> package for <code>R</code> to conduct simulation-based power analyses and model assessments.</li><li>Show how to easily compare the performance of several estimators and sampling strategies.</li><li>Work through 3 detailed examples: Two-Arm Trial, Blocking vs. Adjusting, and Cluster Sampling.</li><li>Illustrate how users can use “custom” estimators and estimands.</li></ol><h2 id="a-modular-approach">A modular approach</h2><p><code>DeclareDesign</code> offers a modular “grammar” to encode the core features of a research design: data generating process, treatment assignment, sampling scheme, estimands, and estimators. Each of these features is specified using a distinct function from the <code>declare_*</code> family. This modular design is powerful, because it allows us to swap out parts of a research design to, for example, compare the power of different sampling schemes while keeping everything else constant.</p><p>In this notebook, we will use several <code>declare_*</code> functions. Their names are self-explanatory:</p><ul><li><code>declare_population</code></li><li><code>declare_potential_outcomes</code></li><li><code>declare_inquiry</code></li><li><code>declare_assignment</code></li><li><code>declare_sampling</code></li><li><code>declare_estimator</code></li></ul><p>Technical note: the <code>declare_*</code> functions are in fact “function factories.” They do not simulate data themselves, but rather produce subsidiary functions that we can call repeatedly to simulate data. This sounds a bit weird, but the examples below should clarify things.</p><h2 id="two-arm-design">Two-arm design</h2><p>This section illustrates how <code>DeclareDesign</code> works in a simple two-arm experimental design with outcome <math><mi>𝑌</mi></math>, treatment <math><mi>𝑍</mi></math>, covariate <math><mi>𝑊</mi></math>, and noise <math><mi>𝑒</mi></math>.</p><p>To begin, we use the <code>declare_population</code> function to define the basic structure of the dataset, and to generate exogenous variables. The <code>declare_population</code> function can create hierarchical data (e.g., cities in counties, or time in unit), but here we build a flat dataset with 100 observations:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">library</span>(DeclareDesign)
+<span class="calepin-syntax-t1">library</span>(tidyverse)
+<span class="calepin-syntax-t1">set.seed</span>(<span class="calepin-syntax-t2">924033</span>)
 
-population = <span class="calepin-syntax-function">declare_population</span>(
-  <span class="calepin-syntax-parameter">N</span> = <span class="calepin-syntax-number">100</span><span class="calepin-syntax-operator">,</span> 
-  <span class="calepin-syntax-parameter">e</span> = <span class="calepin-syntax-function">rnorm</span>(N)<span class="calepin-syntax-operator">,</span>
-  <span class="calepin-syntax-parameter">W</span> = <span class="calepin-syntax-function">rnorm</span>(N))</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>package ‘ggplot2’ was built under R version 4.5.2
+population <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">declare_population</span>(
+  <span class="calepin-syntax-t5">N</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">100</span><span class="calepin-syntax-t3">,</span> 
+  <span class="calepin-syntax-t5">e</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">rnorm</span>(N)<span class="calepin-syntax-t3">,</span>
+  <span class="calepin-syntax-t5">W</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">rnorm</span>(N))</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>package ‘ggplot2’ was built under R version 4.5.2
 package ‘tibble’ was built under R version 4.5.2
 package ‘tidyr’ was built under R version 4.5.2
 package ‘readr’ was built under R version 4.5.2
 package ‘purrr’ was built under R version 4.5.2
 package ‘dplyr’ was built under R version 4.5.2
-package ‘lubridate’ was built under R version 4.5.2</code></pre></div><p>The code above called the <code>declare_population</code> function and assigned the result to a new object called <code>population</code>. This new object is itself a function that can be used to simulate data. Every time we call <code>population()</code>, we get a new simulated dataset of 100 observations with different numerical values for <math><mi>𝑒</mi></math> and <math><mi>𝑊</mi></math>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">population</span>() <span class="calepin-syntax-operator">%>%</span> 
-  <span class="calepin-syntax-function">head</span>()</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   ID          e           W
+package ‘lubridate’ was built under R version 4.5.2</code></pre></div><p>The code above called the <code>declare_population</code> function and assigned the result to a new object called <code>population</code>. This new object is itself a function that can be used to simulate data. Every time we call <code>population()</code>, we get a new simulated dataset of 100 observations with different numerical values for <math><mi>𝑒</mi></math> and <math><mi>𝑊</mi></math>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">population</span>() <span class="calepin-syntax-t3">%>%</span> 
+  <span class="calepin-syntax-t1">head</span>()</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   ID          e           W
 1 001  0.3780865  0.79871157
 2 002  0.8795205 -0.64124924
 3 003  1.0258454  0.03580886
 4 004 -0.9988735  0.46703447
 5 005  0.5194171  1.22085659
-6 006  0.6018485 -0.65019074</code></pre></div><p>The next step is to assign units to different treatment conditions using <code>declare_assignment</code>. This function can randomize treatment in a variety of ways, with blocks, clusters, factorial, or multi-arm designs. Here, we use simple random assignment with a 45% probability of receiving treatment <math><mi>𝑍</mi><mo>=</mo><mn>1</mn></math>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">assignment = <span class="calepin-syntax-function">declare_assignment</span>(<span class="calepin-syntax-parameter">Z</span> = <span class="calepin-syntax-function">conduct_ra</span>(<span class="calepin-syntax-parameter">N</span> = N<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">prob</span> = <span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">45</span>))</code></pre></div><p>We have now defined a new function called <code>assignment</code>. Every time we call it, we obtain a new simulated dataset with randomly assigned <math><mi>𝑍</mi></math> treatment:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">population</span>() <span class="calepin-syntax-operator">%>%</span> 
-  <span class="calepin-syntax-function">assignment</span>() <span class="calepin-syntax-operator">%>%</span>
-  <span class="calepin-syntax-function">head</span>()</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   ID           e          W Z
+6 006  0.6018485 -0.65019074</code></pre></div><p>The next step is to assign units to different treatment conditions using <code>declare_assignment</code>. This function can randomize treatment in a variety of ways, with blocks, clusters, factorial, or multi-arm designs. Here, we use simple random assignment with a 45% probability of receiving treatment <math><mi>𝑍</mi><mo>=</mo><mn>1</mn></math>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">assignment <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">declare_assignment</span>(<span class="calepin-syntax-t5">Z</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">conduct_ra</span>(<span class="calepin-syntax-t5">N</span> <span class="calepin-syntax-t4">=</span> N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">prob</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">45</span>))</code></pre></div><p>We have now defined a new function called <code>assignment</code>. Every time we call it, we obtain a new simulated dataset with randomly assigned <math><mi>𝑍</mi></math> treatment:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">population</span>() <span class="calepin-syntax-t3">%>%</span> 
+  <span class="calepin-syntax-t1">assignment</span>() <span class="calepin-syntax-t3">%>%</span>
+  <span class="calepin-syntax-t1">head</span>()</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   ID           e          W Z
 1 001 -0.90802590  1.3979111 1
 2 002  1.87353318  0.3681868 0
 3 003  0.25383880  1.0398030 0
 4 004  1.18620026 -0.6756406 1
 5 005  0.04633063  0.9697663 0
-6 006  0.02695792 -0.4390266 0</code></pre></div><p>To define the potential outcomes, we use <code>declare_potential_outcomes</code>. This function takes two main arguments: (1) a formula to link treatment, exogenous variables, and potential outcomes; and (2) the list of conditions that we want to consider. In principle, we could consider several conditions (and their interactions) in some kind of factorial design. Here we only consider treatment <math><mi>𝑍</mi><mo>∈</mo><mrow><mo>{</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>}</mo></mrow></math> in a linear data generating process:</p><math display="block"><mi>𝑌</mi><mo>=</mo><mn>0.31416</mn><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mi>𝑋</mi><mo>+</mo><mi>𝑊</mi><mo>+</mo><mi>𝑒</mi><mo rspace="0em">,</mo></math><div class="sourceCode" data-lang="R"><pre><code data-lang="r">potential_outcomes = <span class="calepin-syntax-function">declare_potential_outcomes</span>(
-  Y ~ <span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">31416</span> <span class="calepin-syntax-operator">*</span> Z <span class="calepin-syntax-operator">+</span> W <span class="calepin-syntax-operator">+</span> e<span class="calepin-syntax-operator">,</span>
-  <span class="calepin-syntax-parameter">conditions</span> = list(<span class="calepin-syntax-parameter">Z</span> = <span class="calepin-syntax-number">0</span>:<span class="calepin-syntax-number">1</span>)
+6 006  0.02695792 -0.4390266 0</code></pre></div><p>To define the potential outcomes, we use <code>declare_potential_outcomes</code>. This function takes two main arguments: (1) a formula to link treatment, exogenous variables, and potential outcomes; and (2) the list of conditions that we want to consider. In principle, we could consider several conditions (and their interactions) in some kind of factorial design. Here we only consider treatment <math><mi>𝑍</mi><mo>∈</mo><mrow><mo>{</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>}</mo></mrow></math> in a linear data generating process:</p><math display="block"><mi>𝑌</mi><mo>=</mo><mn>0.31416</mn><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mi>𝑋</mi><mo>+</mo><mi>𝑊</mi><mo>+</mo><mi>𝑒</mi><mo rspace="0em">,</mo></math><div class="sourceCode" data-lang="R"><pre><code data-lang="r">potential_outcomes <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">declare_potential_outcomes</span>(
+  Y ~ <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">31416</span> <span class="calepin-syntax-t3">*</span> Z <span class="calepin-syntax-t3">+</span> W <span class="calepin-syntax-t3">+</span> e<span class="calepin-syntax-t3">,</span>
+  <span class="calepin-syntax-t5">conditions</span> <span class="calepin-syntax-t4">=</span> list(<span class="calepin-syntax-t5">Z</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">0</span>:<span class="calepin-syntax-t2">1</span>)
 )
 
-<span class="calepin-syntax-function">population</span>() <span class="calepin-syntax-operator">%>%</span> 
-  <span class="calepin-syntax-function">assignment</span>() <span class="calepin-syntax-operator">%>%</span>
-  <span class="calepin-syntax-function">potential_outcomes</span>() <span class="calepin-syntax-operator">%>%</span>
-  <span class="calepin-syntax-function">head</span>()</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   ID          e         W Z     Y_Z_0     Y_Z_1
+<span class="calepin-syntax-t1">population</span>() <span class="calepin-syntax-t3">%>%</span> 
+  <span class="calepin-syntax-t1">assignment</span>() <span class="calepin-syntax-t3">%>%</span>
+  <span class="calepin-syntax-t1">potential_outcomes</span>() <span class="calepin-syntax-t3">%>%</span>
+  <span class="calepin-syntax-t1">head</span>()</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   ID          e         W Z     Y_Z_0     Y_Z_1
 1 001 -0.0301615 0.6814670 0 0.6513055 0.9654655
 2 002  0.6005652 0.3532419 1 0.9538071 1.2679671
 3 003  0.4977127 1.4589256 1 1.9566383 2.2707983
 4 004  0.8799200 1.1666211 1 2.0465411 2.3607011
 5 005  0.7868867 0.1957344 0 0.9826211 1.2967811
-6 006  1.5831428 2.0717843 0 3.6549272 3.9690872</code></pre></div><p>Our data generation process is now fully specified. Now, we need to declare the estimand, that is, the quantity that we are trying to estimate. To do this, we use the <code>declare_inquiry</code> function.</p><p>Technical note: <code>declare_inquiry</code> evaluates in the scope of an input data frame called <code>data</code>, so we can take the average difference without having to use <code>$</code>.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">inquiry = <span class="calepin-syntax-function">declare_inquiry</span>(
-  <span class="calepin-syntax-function">mean</span>(Y_Z_1 <span class="calepin-syntax-operator">-</span> Y_Z_0)) 
+6 006  1.5831428 2.0717843 0 3.6549272 3.9690872</code></pre></div><p>Our data generation process is now fully specified. Now, we need to declare the estimand, that is, the quantity that we are trying to estimate. To do this, we use the <code>declare_inquiry</code> function.</p><p>Technical note: <code>declare_inquiry</code> evaluates in the scope of an input data frame called <code>data</code>, so we can take the average difference without having to use <code>$</code>.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">inquiry <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">declare_inquiry</span>(
+  <span class="calepin-syntax-t1">mean</span>(Y_Z_1 <span class="calepin-syntax-t3">-</span> Y_Z_0)) 
 
-<span class="calepin-syntax-function">population</span>() <span class="calepin-syntax-operator">%>%</span> 
-  <span class="calepin-syntax-function">assignment</span>() <span class="calepin-syntax-operator">%>%</span>
-  <span class="calepin-syntax-function">potential_outcomes</span>() <span class="calepin-syntax-operator">%>%</span> 
-  <span class="calepin-syntax-function">inquiry</span>()</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>  inquiry estimand
-1 inquiry  0.31416</code></pre></div><p>The last thing we need to define is the estimation strategy using <code>declare_estimator</code>. This function is flexible enough to accomodate pretty much any estimator (see the last section of this notebook). Here, we will use the <code>lm</code> model from Base <code>R</code>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">estimator = <span class="calepin-syntax-function">declare_estimator</span>(
-  <span class="calepin-syntax-parameter">formula</span> = Y ~ Z<span class="calepin-syntax-operator">,</span> 
-  <span class="calepin-syntax-parameter">model</span> = lm)</code></pre></div><p>It’s now time for the big payoff! We can chain all our functions to run a simulation, power analysis, and model assessment automatically:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">design = population <span class="calepin-syntax-operator">+</span>
-         assignment <span class="calepin-syntax-operator">+</span>
-         potential_outcomes <span class="calepin-syntax-operator">+</span>
-         <span class="calepin-syntax-function">declare_reveal</span>(Y<span class="calepin-syntax-operator">,</span> Z) <span class="calepin-syntax-operator">+</span>
-         inquiry <span class="calepin-syntax-operator">+</span>
+<span class="calepin-syntax-t1">population</span>() <span class="calepin-syntax-t3">%>%</span> 
+  <span class="calepin-syntax-t1">assignment</span>() <span class="calepin-syntax-t3">%>%</span>
+  <span class="calepin-syntax-t1">potential_outcomes</span>() <span class="calepin-syntax-t3">%>%</span> 
+  <span class="calepin-syntax-t1">inquiry</span>()</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>  inquiry estimand
+1 inquiry  0.31416</code></pre></div><p>The last thing we need to define is the estimation strategy using <code>declare_estimator</code>. This function is flexible enough to accomodate pretty much any estimator (see the last section of this notebook). Here, we will use the <code>lm</code> model from Base <code>R</code>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">estimator <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">declare_estimator</span>(
+  <span class="calepin-syntax-t5">formula</span> <span class="calepin-syntax-t4">=</span> Y ~ Z<span class="calepin-syntax-t3">,</span> 
+  <span class="calepin-syntax-t5">model</span> <span class="calepin-syntax-t4">=</span> lm)</code></pre></div><p>It’s now time for the big payoff! We can chain all our functions to run a simulation, power analysis, and model assessment automatically:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">design <span class="calepin-syntax-t4">=</span> population <span class="calepin-syntax-t3">+</span>
+         assignment <span class="calepin-syntax-t3">+</span>
+         potential_outcomes <span class="calepin-syntax-t3">+</span>
+         <span class="calepin-syntax-t1">declare_reveal</span>(Y<span class="calepin-syntax-t3">,</span> Z) <span class="calepin-syntax-t3">+</span>
+         inquiry <span class="calepin-syntax-t3">+</span>
          estimator
 
-<span class="calepin-syntax-function">diagnose_design</span>(design)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>
+<span class="calepin-syntax-t1">diagnose_design</span>(design)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>
 Research design diagnosis based on 500 simulations. Diagnosis completed in 1 secs. Diagnosand estimates with bootstrapped standard errors in parentheses (100 replicates).
 
  Design Inquiry Estimator Term N Sims Mean Estimand Mean Estimate   Bias
@@ -948,32 +949,32 @@ Research design diagnosis based on 500 simulations. Diagnosis completed in 1 sec
                                              (0.00)        (0.02) (0.02)
  SD Estimate   RMSE  Power Coverage
         0.30   0.30   0.19     0.94
-      (0.01) (0.01) (0.02)   (0.01)</code></pre></div><p>Our simulation suggests power and coverage of about 0.20 and 0.95 (for <math><mi>𝛼</mi><mo>=</mo><mn>0.05</mn></math>).</p><p>Here’s a compact version of what we have done so far:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">design = 
-  <span class="calepin-syntax-function">declare_population</span>(<span class="calepin-syntax-parameter">N</span> = <span class="calepin-syntax-number">100</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">e</span> = <span class="calepin-syntax-function">rnorm</span>(N)<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">W</span> = <span class="calepin-syntax-function">rnorm</span>(N)) <span class="calepin-syntax-operator">+</span>
-  <span class="calepin-syntax-function">declare_assignment</span>(<span class="calepin-syntax-parameter">assignment_variable</span> = <span class="calepin-syntax-operator">"</span>Z<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">prob</span> = <span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">45</span>) <span class="calepin-syntax-operator">+</span>
-  <span class="calepin-syntax-function">declare_potential_outcomes</span>(Y ~ <span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">31416</span> <span class="calepin-syntax-operator">*</span> Z <span class="calepin-syntax-operator">+</span> W <span class="calepin-syntax-operator">+</span> e) <span class="calepin-syntax-operator">+</span>
-  <span class="calepin-syntax-function">declare_inquiry</span>(<span class="calepin-syntax-function">mean</span>(Y_Z_1 <span class="calepin-syntax-operator">-</span> Y_Z_0)) <span class="calepin-syntax-operator">+</span>
-  <span class="calepin-syntax-function">declare_estimator</span>(<span class="calepin-syntax-parameter">formula</span> = Y ~ Z<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">model</span> = lm)
+      (0.01) (0.01) (0.02)   (0.01)</code></pre></div><p>Our simulation suggests power and coverage of about 0.20 and 0.95 (for <math><mi>𝛼</mi><mo>=</mo><mn>0.05</mn></math>).</p><p>Here’s a compact version of what we have done so far:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">design <span class="calepin-syntax-t4">=</span> 
+  <span class="calepin-syntax-t1">declare_population</span>(<span class="calepin-syntax-t5">N</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">100</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">e</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">rnorm</span>(N)<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">W</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">rnorm</span>(N)) <span class="calepin-syntax-t3">+</span>
+  <span class="calepin-syntax-t1">declare_assignment</span>(<span class="calepin-syntax-t5">assignment_variable</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>Z<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">prob</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">45</span>) <span class="calepin-syntax-t3">+</span>
+  <span class="calepin-syntax-t1">declare_potential_outcomes</span>(Y ~ <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">31416</span> <span class="calepin-syntax-t3">*</span> Z <span class="calepin-syntax-t3">+</span> W <span class="calepin-syntax-t3">+</span> e) <span class="calepin-syntax-t3">+</span>
+  <span class="calepin-syntax-t1">declare_inquiry</span>(<span class="calepin-syntax-t1">mean</span>(Y_Z_1 <span class="calepin-syntax-t3">-</span> Y_Z_0)) <span class="calepin-syntax-t3">+</span>
+  <span class="calepin-syntax-t1">declare_estimator</span>(<span class="calepin-syntax-t5">formula</span> <span class="calepin-syntax-t4">=</span> Y ~ Z<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">model</span> <span class="calepin-syntax-t4">=</span> lm)
 
-<span class="calepin-syntax-function">diagnose_design</span>(design)</code></pre></div><h2 id="comparing-estimators">Comparing estimators</h2><p>One benefit of the modular <code>DeclareDesign</code> approach is that we can easily compare different estimators. For instance, to see what happens when I adjust for <math><mi>𝑊</mi></math> (a cause of outcome <math><mi>𝑌</mi></math>), I define a new estimator and simply add it to the chain:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">estimator = <span class="calepin-syntax-function">declare_estimator</span>(
-  <span class="calepin-syntax-parameter">formula</span> = Y ~ Z<span class="calepin-syntax-operator">,</span> 
-  <span class="calepin-syntax-parameter">model</span> = lm<span class="calepin-syntax-operator">,</span> 
-  <span class="calepin-syntax-parameter">label</span> = <span class="calepin-syntax-operator">"</span>LM<span class="calepin-syntax-operator">"</span>)
+<span class="calepin-syntax-t1">diagnose_design</span>(design)</code></pre></div><h2 id="comparing-estimators">Comparing estimators</h2><p>One benefit of the modular <code>DeclareDesign</code> approach is that we can easily compare different estimators. For instance, to see what happens when I adjust for <math><mi>𝑊</mi></math> (a cause of outcome <math><mi>𝑌</mi></math>), I define a new estimator and simply add it to the chain:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">estimator <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">declare_estimator</span>(
+  <span class="calepin-syntax-t5">formula</span> <span class="calepin-syntax-t4">=</span> Y ~ Z<span class="calepin-syntax-t3">,</span> 
+  <span class="calepin-syntax-t5">model</span> <span class="calepin-syntax-t4">=</span> lm<span class="calepin-syntax-t3">,</span> 
+  <span class="calepin-syntax-t5">label</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>LM<span class="calepin-syntax-t3">"</span>)
 
-estimator_w = <span class="calepin-syntax-function">declare_estimator</span>(
-  <span class="calepin-syntax-parameter">formula</span> = Y ~ Z <span class="calepin-syntax-operator">+</span> W<span class="calepin-syntax-operator">,</span> 
-  <span class="calepin-syntax-parameter">model</span> = lm<span class="calepin-syntax-operator">,</span> 
-  <span class="calepin-syntax-parameter">label</span> = <span class="calepin-syntax-operator">"</span>LM w/ W<span class="calepin-syntax-operator">"</span>)
+estimator_w <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">declare_estimator</span>(
+  <span class="calepin-syntax-t5">formula</span> <span class="calepin-syntax-t4">=</span> Y ~ Z <span class="calepin-syntax-t3">+</span> W<span class="calepin-syntax-t3">,</span> 
+  <span class="calepin-syntax-t5">model</span> <span class="calepin-syntax-t4">=</span> lm<span class="calepin-syntax-t3">,</span> 
+  <span class="calepin-syntax-t5">label</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>LM w/ W<span class="calepin-syntax-t3">"</span>)
 
-design = population <span class="calepin-syntax-operator">+</span>
-         assignment <span class="calepin-syntax-operator">+</span>
-         potential_outcomes <span class="calepin-syntax-operator">+</span>
-         <span class="calepin-syntax-function">declare_reveal</span>(Y<span class="calepin-syntax-operator">,</span> Z) <span class="calepin-syntax-operator">+</span>
-         inquiry <span class="calepin-syntax-operator">+</span>
-         estimator <span class="calepin-syntax-operator">+</span>
+design <span class="calepin-syntax-t4">=</span> population <span class="calepin-syntax-t3">+</span>
+         assignment <span class="calepin-syntax-t3">+</span>
+         potential_outcomes <span class="calepin-syntax-t3">+</span>
+         <span class="calepin-syntax-t1">declare_reveal</span>(Y<span class="calepin-syntax-t3">,</span> Z) <span class="calepin-syntax-t3">+</span>
+         inquiry <span class="calepin-syntax-t3">+</span>
+         estimator <span class="calepin-syntax-t3">+</span>
          estimator_w
 
-<span class="calepin-syntax-function">diagnose_design</span>(design)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>
+<span class="calepin-syntax-t1">diagnose_design</span>(design)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>
 Research design diagnosis based on 500 simulations. Diagnosis completed in 1 secs. Diagnosand estimates with bootstrapped standard errors in parentheses (100 replicates).
 
  Design Inquiry Estimator Term N Sims Mean Estimand Mean Estimate   Bias
@@ -985,126 +986,128 @@ Research design diagnosis based on 500 simulations. Diagnosis completed in 1 sec
         0.28   0.28   0.20     0.96
       (0.01) (0.01) (0.02)   (0.01)
         0.20   0.20   0.33     0.94
-      (0.01) (0.01) (0.02)   (0.01)</code></pre></div><p>Controlling for <math><mi>𝑊</mi></math> increases power and decreases RMSE.</p><h2 id="blocking-vs-adjusting">Blocking vs. adjusting</h2><p>In experimental settings, researchers often try to improve the precision of their estimates by using “block” randomization or by adjusting for pre-treatment covariates in a regression framework. We can use <code>DeclareDesign</code> to compare those two strategies in a two-arm design with outcome <math><mi>𝑌</mi></math>, treatment <math><mi>𝑍</mi><mo>∈</mo><mrow><mo>{</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>}</mo></mrow></math>, blocking covariate <math><mi>𝑊</mi><mo>∈</mo><mrow><mo>{</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>}</mo></mrow></math> and noise <math><mi>𝑒</mi></math>.</p><p>First, we declare the data generation mechanism and estimand:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">population = <span class="calepin-syntax-function">declare_population</span>(
-  <span class="calepin-syntax-parameter">N</span> = <span class="calepin-syntax-number">1000</span><span class="calepin-syntax-operator">,</span>
-  <span class="calepin-syntax-parameter">W</span> = <span class="calepin-syntax-function">rbinom</span>(N<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">1</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">5</span>)<span class="calepin-syntax-operator">,</span>
-  <span class="calepin-syntax-parameter">e</span> = <span class="calepin-syntax-function">rnorm</span>(N))
+      (0.01) (0.01) (0.02)   (0.01)</code></pre></div><p>Controlling for <math><mi>𝑊</mi></math> increases power and decreases RMSE.</p><h2 id="blocking-vs-adjusting">Blocking vs. adjusting</h2><p>In experimental settings, researchers often try to improve the precision of their estimates by using “block” randomization or by adjusting for pre-treatment covariates in a regression framework. We can use <code>DeclareDesign</code> to compare those two strategies in a two-arm design with outcome <math><mi>𝑌</mi></math>, treatment <math><mi>𝑍</mi><mo>∈</mo><mrow><mo>{</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>}</mo></mrow></math>, blocking covariate <math><mi>𝑊</mi><mo>∈</mo><mrow><mo>{</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>}</mo></mrow></math> and noise <math><mi>𝑒</mi></math>.</p><p>First, we declare the data generation mechanism and estimand:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">population <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">declare_population</span>(
+  <span class="calepin-syntax-t5">N</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">1000</span><span class="calepin-syntax-t3">,</span>
+  <span class="calepin-syntax-t5">W</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">rbinom</span>(N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">5</span>)<span class="calepin-syntax-t3">,</span>
+  <span class="calepin-syntax-t5">e</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">rnorm</span>(N))
 
 
-potential_outcomes = <span class="calepin-syntax-function">declare_potential_outcomes</span>(
-  Y ~ <span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">31416</span> <span class="calepin-syntax-operator">*</span> Z <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-number">2</span> <span class="calepin-syntax-operator">*</span> W <span class="calepin-syntax-operator">+</span> e)
+potential_outcomes <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">declare_potential_outcomes</span>(
+  Y ~ <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">31416</span> <span class="calepin-syntax-t3">*</span> Z <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t2">2</span> <span class="calepin-syntax-t3">*</span> W <span class="calepin-syntax-t3">+</span> e)
 
-estimand = <span class="calepin-syntax-function">declare_inquiry</span>(
-  <span class="calepin-syntax-function">mean</span>(Y_Z_1 <span class="calepin-syntax-operator">-</span> Y_Z_0))</code></pre></div><p>Second, we declare two alternative assignment mechanisms: blocking vs. no blocking.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">assignment = <span class="calepin-syntax-function">declare_assignment</span>(
-  <span class="calepin-syntax-parameter">Z</span> = <span class="calepin-syntax-function">conduct_ra</span>(<span class="calepin-syntax-parameter">N</span> = N<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">prob</span> = <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">5</span>))
+estimand <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">declare_inquiry</span>(
+  <span class="calepin-syntax-t1">mean</span>(Y_Z_1 <span class="calepin-syntax-t3">-</span> Y_Z_0))</code></pre></div><p>Second, we declare two alternative assignment mechanisms: blocking vs. no blocking.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">assignment <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">declare_assignment</span>(
+  <span class="calepin-syntax-t5">Z</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">conduct_ra</span>(<span class="calepin-syntax-t5">N</span> <span class="calepin-syntax-t4">=</span> N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">prob</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">5</span>))
 
-assignment_block = <span class="calepin-syntax-function">declare_assignment</span>(
-  <span class="calepin-syntax-parameter">Z</span> = <span class="calepin-syntax-function">block_ra</span>(<span class="calepin-syntax-parameter">blocks</span> = W<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">prob</span> = <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">5</span>))</code></pre></div><p>Third, we declare two alternative estimators: linear regression models with or without control for <math><mi>𝑊</mi></math>.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">estimator = <span class="calepin-syntax-function">declare_estimator</span>(
-  <span class="calepin-syntax-parameter">formula</span> = Y ~ Z<span class="calepin-syntax-operator">,</span> 
-  <span class="calepin-syntax-parameter">model</span> = lm<span class="calepin-syntax-operator">,</span> 
-  <span class="calepin-syntax-parameter">label</span> = <span class="calepin-syntax-operator">"</span>LM<span class="calepin-syntax-operator">"</span>)
+assignment_block <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">declare_assignment</span>(
+  <span class="calepin-syntax-t5">Z</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">block_ra</span>(<span class="calepin-syntax-t5">blocks</span> <span class="calepin-syntax-t4">=</span> W<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">prob</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">5</span>))</code></pre></div><p>Third, we declare two alternative estimators: linear regression models with or without control for <math><mi>𝑊</mi></math>.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">estimator <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">declare_estimator</span>(
+  <span class="calepin-syntax-t5">formula</span> <span class="calepin-syntax-t4">=</span> Y ~ Z<span class="calepin-syntax-t3">,</span> 
+  <span class="calepin-syntax-t5">model</span> <span class="calepin-syntax-t4">=</span> lm<span class="calepin-syntax-t3">,</span> 
+  <span class="calepin-syntax-t5">label</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>LM<span class="calepin-syntax-t3">"</span>)
 
-estimator_control = <span class="calepin-syntax-function">declare_estimator</span>(
-  <span class="calepin-syntax-parameter">formula</span> = Y ~ Z <span class="calepin-syntax-operator">+</span> W<span class="calepin-syntax-operator">,</span> 
-  <span class="calepin-syntax-parameter">model</span> = lm<span class="calepin-syntax-operator">,</span> 
-  <span class="calepin-syntax-parameter">term</span> = <span class="calepin-syntax-operator">"</span>Z<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span> 
-  <span class="calepin-syntax-parameter">label</span> = <span class="calepin-syntax-operator">"</span>LM + control<span class="calepin-syntax-operator">"</span>)</code></pre></div><p>Finally, we combine all the steps to create two distinct designs: <code>design</code> and <code>design_block</code>. Since the two designs are identical except for one “step,” we use the <code>replace_step</code> function to avoid code duplication:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">design = population <span class="calepin-syntax-operator">+</span>
-         assignment <span class="calepin-syntax-operator">+</span> 
-         potential_outcomes <span class="calepin-syntax-operator">+</span>
-         <span class="calepin-syntax-function">declare_reveal</span>(Y<span class="calepin-syntax-operator">,</span> Z) <span class="calepin-syntax-operator">+</span>
-         estimand <span class="calepin-syntax-operator">+</span>
-         estimator <span class="calepin-syntax-operator">+</span>
+estimator_control <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">declare_estimator</span>(
+  <span class="calepin-syntax-t5">formula</span> <span class="calepin-syntax-t4">=</span> Y ~ Z <span class="calepin-syntax-t3">+</span> W<span class="calepin-syntax-t3">,</span> 
+  <span class="calepin-syntax-t5">model</span> <span class="calepin-syntax-t4">=</span> lm<span class="calepin-syntax-t3">,</span> 
+  <span class="calepin-syntax-t5">term</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>Z<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> 
+  <span class="calepin-syntax-t5">label</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>LM + control<span class="calepin-syntax-t3">"</span>)</code></pre></div><p>Finally, we combine all the steps to create two distinct designs: <code>design</code> and <code>design_block</code>. Since the two designs are identical except for one “step,” we use the <code>replace_step</code> function to avoid code duplication:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">design <span class="calepin-syntax-t4">=</span> population <span class="calepin-syntax-t3">+</span>
+         assignment <span class="calepin-syntax-t3">+</span> 
+         potential_outcomes <span class="calepin-syntax-t3">+</span>
+         <span class="calepin-syntax-t1">declare_reveal</span>(Y<span class="calepin-syntax-t3">,</span> Z) <span class="calepin-syntax-t3">+</span>
+         estimand <span class="calepin-syntax-t3">+</span>
+         estimator <span class="calepin-syntax-t3">+</span>
          estimator_control
 
-design_block = <span class="calepin-syntax-function">replace_step</span>(
-  design<span class="calepin-syntax-operator">,</span> assignment<span class="calepin-syntax-operator">,</span> assignment_block)</code></pre></div><p>At this stage, we could use the <code>diagnose_design</code> function to compare power, coverage and other diagnostics. A useful alternative is to run the simulations with <code>simulate_design</code>, and to plot the results with <code>ggplot2</code>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">sims = <span class="calepin-syntax-function">simulate_design</span>(design<span class="calepin-syntax-operator">,</span> design_block) 
+design_block <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">replace_step</span>(
+  design<span class="calepin-syntax-t3">,</span> assignment<span class="calepin-syntax-t3">,</span> assignment_block)</code></pre></div><p>At this stage, we could use the <code>diagnose_design</code> function to compare power, coverage and other diagnostics. A useful alternative is to run the simulations with <code>simulate_design</code>, and to plot the results with <code>ggplot2</code>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">sims <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">simulate_design</span>(design<span class="calepin-syntax-t3">,</span> design_block) 
 
-<span class="calepin-syntax-function">ggplot</span>(sims<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">aes</span>(estimate)) <span class="calepin-syntax-operator">+</span>
-  <span class="calepin-syntax-function">geom_histogram</span>() <span class="calepin-syntax-operator">+</span>
-  <span class="calepin-syntax-function">geom_vline</span>(<span class="calepin-syntax-parameter">xintercept</span> = <span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">31416</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">color</span> = <span class="calepin-syntax-operator">"</span>red<span class="calepin-syntax-operator">"</span>) <span class="calepin-syntax-operator">+</span>
-  <span class="calepin-syntax-function">facet_grid</span>(~design <span class="calepin-syntax-operator">+</span> estimator) <span class="calepin-syntax-operator">+</span>
-  <span class="calepin-syntax-function">theme_minimal</span>()</code></pre></div><p>The histograms show that simulations are more spread-out (i.e., less precise) in the left-most panel, which is the design with linear regression, no blocking, and no adjustement. In this context, it seems useful to block or adjust.</p><h2 id="cluster-sampling-design">Cluster sampling design</h2><p>This example is copied almost line-for-line from the <a href="https://declaredesign.org/r/designlibrary/">DeclareDesign library.</a> I think it is useful to describe it here as a contrast to the other examples.</p><p>We want to estimate the mean of an outcome <math><mi>𝑌</mi></math> in some large population (e.g., the population of Canada). For practical reasons, we cannot take a simple random sample. Instead, we draw a sample of 600 subjects in two steps:</p><ol><li>Sample 30 clusters from the larger populations (e.g., 30 districts).</li><li>Sample 20 subjects within each cluster.</li></ol><p>One problem with this strategy is that observations on <math><mi>𝑌</mi></math> might be correlated within clusters. To simulate this, we use <code>draw_normal_icc</code> to create a latent outcome variable with intra-cluster correlation, and <code>draw_ordered</code> to convert the latent into an ordinal variable. We also use the <code>add_level</code> function to create a nested data structure.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">population_total = <span class="calepin-syntax-function">declare_population</span>(
-  <span class="calepin-syntax-parameter">block</span> = <span class="calepin-syntax-function">add_level</span>(<span class="calepin-syntax-parameter">N</span> = <span class="calepin-syntax-number">1</span>)<span class="calepin-syntax-operator">,</span>
-  <span class="calepin-syntax-parameter">cluster</span> = <span class="calepin-syntax-function">add_level</span>(<span class="calepin-syntax-parameter">N</span> = <span class="calepin-syntax-number">1000</span>)<span class="calepin-syntax-operator">,</span>
-  <span class="calepin-syntax-parameter">subject</span> = <span class="calepin-syntax-function">add_level</span>(
-    <span class="calepin-syntax-parameter">N</span> = <span class="calepin-syntax-number">50</span><span class="calepin-syntax-operator">,</span>
-    <span class="calepin-syntax-parameter">latent</span> = <span class="calepin-syntax-function">draw_normal_icc</span>(<span class="calepin-syntax-parameter">mean</span> = <span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">N</span> = N<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">clusters</span> = cluster<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">ICC</span> = <span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">5</span>)<span class="calepin-syntax-operator">,</span>
-    <span class="calepin-syntax-parameter">Y</span> = <span class="calepin-syntax-function">draw_ordered</span>(<span class="calepin-syntax-parameter">x</span> = latent<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">breaks</span> = <span class="calepin-syntax-function">qnorm</span>(<span class="calepin-syntax-function">seq</span>(<span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">1</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">length.out</span> = <span class="calepin-syntax-number">10</span>)))))
+<span class="calepin-syntax-t1">ggplot</span>(sims<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">aes</span>(estimate)) <span class="calepin-syntax-t3">+</span>
+  <span class="calepin-syntax-t1">geom_histogram</span>() <span class="calepin-syntax-t3">+</span>
+  <span class="calepin-syntax-t1">geom_vline</span>(<span class="calepin-syntax-t5">xintercept</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">31416</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">color</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>red<span class="calepin-syntax-t3">"</span>) <span class="calepin-syntax-t3">+</span>
+  <span class="calepin-syntax-t1">facet_grid</span>(~design <span class="calepin-syntax-t3">+</span> estimator) <span class="calepin-syntax-t3">+</span>
+  <span class="calepin-syntax-t1">theme_minimal</span>()</code></pre></div><p>The histograms show that simulations are more spread-out (i.e., less precise) in the left-most panel, which is the design with linear regression, no blocking, and no adjustement. In this context, it seems useful to block or adjust.</p><h2 id="cluster-sampling-design">Cluster sampling design</h2><p>This example is copied almost line-for-line from the <a href="https://declaredesign.org/r/designlibrary/">DeclareDesign library.</a> I think it is useful to describe it here as a contrast to the other examples.</p><p>We want to estimate the mean of an outcome <math><mi>𝑌</mi></math> in some large population (e.g., the population of Canada). For practical reasons, we cannot take a simple random sample. Instead, we draw a sample of 600 subjects in two steps:</p><ol><li>Sample 30 clusters from the larger populations (e.g., 30 districts).</li><li>Sample 20 subjects within each cluster.</li></ol><p>One problem with this strategy is that observations on <math><mi>𝑌</mi></math> might be correlated within clusters. To simulate this, we use <code>draw_normal_icc</code> to create a latent outcome variable with intra-cluster correlation, and <code>draw_ordered</code> to convert the latent into an ordinal variable. We also use the <code>add_level</code> function to create a nested data structure.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">population_total <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">declare_population</span>(
+  <span class="calepin-syntax-t5">block</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">add_level</span>(<span class="calepin-syntax-t5">N</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">1</span>)<span class="calepin-syntax-t3">,</span>
+  <span class="calepin-syntax-t5">cluster</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">add_level</span>(<span class="calepin-syntax-t5">N</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">1000</span>)<span class="calepin-syntax-t3">,</span>
+  <span class="calepin-syntax-t5">subject</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">add_level</span>(
+    <span class="calepin-syntax-t5">N</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">50</span><span class="calepin-syntax-t3">,</span>
+    <span class="calepin-syntax-t5">latent</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">draw_normal_icc</span>(<span class="calepin-syntax-t5">mean</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">N</span> <span class="calepin-syntax-t4">=</span> N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">clusters</span> <span class="calepin-syntax-t4">=</span> cluster<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">ICC</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">5</span>)<span class="calepin-syntax-t3">,</span>
+    <span class="calepin-syntax-t5">Y</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">draw_ordered</span>(<span class="calepin-syntax-t5">x</span> <span class="calepin-syntax-t4">=</span> latent<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">breaks</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">qnorm</span>(<span class="calepin-syntax-t1">seq</span>(<span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">length.out</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">10</span>)))))
 
-<span class="calepin-syntax-function">population_total</span>() <span class="calepin-syntax-operator">%>%</span> 
+<span class="calepin-syntax-t1">population_total</span>() <span class="calepin-syntax-t3">%>%</span> 
   head
 
-<span class="calepin-syntax-function">population_total</span>() <span class="calepin-syntax-operator">%>%</span>
+<span class="calepin-syntax-t1">population_total</span>() <span class="calepin-syntax-t3">%>%</span>
   nrow</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>  block cluster subject     latent Y
 1     1    0001   00001 -1.8909168 1
 2     1    0001   00002 -2.3684342 1
 3     1    0001   00003 -0.4404240 3
 4     1    0001   00004 -2.5420079 1
 5     1    0001   00005 -1.6946567 1
-6     1    0001   00006 -0.6603045 3</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 50000</code></pre></div><p>Our total population has 50000 observations: 1000 clusters of 50 individuals.</p><p>In this application, we want to treat the total population as <em>fixed</em>, and to simulate what happens when different clusters are sampled. To do this, we create a single data.frame to hold population-level information. Then, we tell the <code>declare_population</code> function to draw from that fixed population:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">population_fixed = <span class="calepin-syntax-function">population_total</span>()
+6     1    0001   00006 -0.6603045 3</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 50000</code></pre></div><p>Our total population has 50000 observations: 1000 clusters of 50 individuals.</p><p>In this application, we want to treat the total population as <em>fixed</em>, and to simulate what happens when different clusters are sampled. To do this, we create a single data.frame to hold population-level information. Then, we tell the <code>declare_population</code> function to draw from that fixed population:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">population_fixed <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">population_total</span>()
 
-population = <span class="calepin-syntax-function">declare_population</span>(
-  <span class="calepin-syntax-parameter">data</span> = population_fixed)</code></pre></div><p>We declare the two stages of our sampling strategy using the <code>declare_sampling</code> function. When we apply those two stages to a simulated data, we obtain a dataset with 600 observations (30 clusters and 20 subjects per cluster):</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">sampling_stage1 &lt;- <span class="calepin-syntax-function">declare_sampling</span>(
-  <span class="calepin-syntax-parameter">Population</span> = <span class="calepin-syntax-function">draw_rs</span>(<span class="calepin-syntax-parameter">N</span> = N<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">strata</span> = block<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">clusters</span> = cluster<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">n</span> = <span class="calepin-syntax-number">30</span>)<span class="calepin-syntax-operator">,</span>
-  <span class="calepin-syntax-parameter">filter</span> = Population <span class="calepin-syntax-operator">==</span> <span class="calepin-syntax-number">1</span>)
+population <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">declare_population</span>(
+  <span class="calepin-syntax-t5">data</span> <span class="calepin-syntax-t4">=</span> population_fixed)</code></pre></div><p>We declare the two stages of our sampling strategy using the <code>declare_sampling</code> function. When we apply those two stages to a simulated data, we obtain a dataset with 600 observations (30 clusters and 20 subjects per cluster):</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">sampling_stage1 <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">declare_sampling</span>(
+  <span class="calepin-syntax-t5">Population</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">draw_rs</span>(<span class="calepin-syntax-t5">N</span> <span class="calepin-syntax-t4">=</span> N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">strata</span> <span class="calepin-syntax-t4">=</span> block<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">clusters</span> <span class="calepin-syntax-t4">=</span> cluster<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">n</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">30</span>)<span class="calepin-syntax-t3">,</span>
+  <span class="calepin-syntax-t5">filter</span> <span class="calepin-syntax-t4">=</span> Population <span class="calepin-syntax-t3">==</span> <span class="calepin-syntax-t2">1</span>)
 
-sampling_stage2 &lt;- <span class="calepin-syntax-function">declare_sampling</span>(
-  <span class="calepin-syntax-parameter">Cluster</span> = <span class="calepin-syntax-function">draw_rs</span>(<span class="calepin-syntax-parameter">N</span> = N<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">strata</span> = cluster<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">n</span> = <span class="calepin-syntax-number">20</span>)<span class="calepin-syntax-operator">,</span>
-  <span class="calepin-syntax-parameter">filter</span> = Cluster <span class="calepin-syntax-operator">==</span> <span class="calepin-syntax-number">1</span>)
+sampling_stage2 <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">declare_sampling</span>(
+  <span class="calepin-syntax-t5">Cluster</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">draw_rs</span>(<span class="calepin-syntax-t5">N</span> <span class="calepin-syntax-t4">=</span> N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">strata</span> <span class="calepin-syntax-t4">=</span> cluster<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">n</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">20</span>)<span class="calepin-syntax-t3">,</span>
+  <span class="calepin-syntax-t5">filter</span> <span class="calepin-syntax-t4">=</span> Cluster <span class="calepin-syntax-t3">==</span> <span class="calepin-syntax-t2">1</span>)
 
-<span class="calepin-syntax-function">population</span>() <span class="calepin-syntax-operator">%>%</span>
-  sampling_stage1 <span class="calepin-syntax-operator">%>%</span>
-  sampling_stage2 <span class="calepin-syntax-operator">%>%</span>
-  nrow</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 600</code></pre></div><p>We wish to estimate the mean of outcome <math><mi>𝑌</mi></math>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">estimand = <span class="calepin-syntax-function">declare_inquiry</span>(
-  <span class="calepin-syntax-function">mean</span>(Y)<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">label</span> = <span class="calepin-syntax-operator">"</span>Ybar<span class="calepin-syntax-operator">"</span>)</code></pre></div><p>Finally, we check the coverage of confidence intervals computed using classical or clustered standard errors.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">estimator_cluster = <span class="calepin-syntax-function">declare_estimator</span>(
-  <span class="calepin-syntax-parameter">formula</span> = Y ~ <span class="calepin-syntax-number">1</span><span class="calepin-syntax-operator">,</span> 
-  <span class="calepin-syntax-parameter">model</span> = lm_robust<span class="calepin-syntax-operator">,</span> 
-  <span class="calepin-syntax-parameter">clusters</span> = cluster<span class="calepin-syntax-operator">,</span>
-  <span class="calepin-syntax-parameter">label</span> = <span class="calepin-syntax-operator">"</span>Clustered<span class="calepin-syntax-operator">"</span>)
+<span class="calepin-syntax-t1">population</span>() <span class="calepin-syntax-t3">%>%</span>
+  sampling_stage1 <span class="calepin-syntax-t3">%>%</span>
+  sampling_stage2 <span class="calepin-syntax-t3">%>%</span>
+  nrow</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 600</code></pre></div><p>We wish to estimate the mean of outcome <math><mi>𝑌</mi></math>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">estimand <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">declare_inquiry</span>(
+  <span class="calepin-syntax-t1">mean</span>(Y)<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">label</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>Ybar<span class="calepin-syntax-t3">"</span>)</code></pre></div><p>Finally, we check the coverage of confidence intervals computed using classical or clustered standard errors.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">estimator_cluster <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">declare_estimator</span>(
+  <span class="calepin-syntax-t5">formula</span> <span class="calepin-syntax-t4">=</span> Y ~ <span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">,</span> 
+  <span class="calepin-syntax-t5">model</span> <span class="calepin-syntax-t4">=</span> lm_robust<span class="calepin-syntax-t3">,</span> 
+  <span class="calepin-syntax-t5">clusters</span> <span class="calepin-syntax-t4">=</span> cluster<span class="calepin-syntax-t3">,</span>
+  <span class="calepin-syntax-t5">label</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>Clustered<span class="calepin-syntax-t3">"</span>)
 
-estimator_classical = <span class="calepin-syntax-function">declare_estimator</span>(
-  <span class="calepin-syntax-parameter">formula</span> = Y ~ <span class="calepin-syntax-number">1</span><span class="calepin-syntax-operator">,</span> 
-  <span class="calepin-syntax-parameter">model</span> = lm<span class="calepin-syntax-operator">,</span>
-  <span class="calepin-syntax-parameter">label</span> = <span class="calepin-syntax-operator">"</span>Classical<span class="calepin-syntax-operator">"</span>)
+estimator_classical <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">declare_estimator</span>(
+  <span class="calepin-syntax-t5">formula</span> <span class="calepin-syntax-t4">=</span> Y ~ <span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">,</span> 
+  <span class="calepin-syntax-t5">model</span> <span class="calepin-syntax-t4">=</span> lm<span class="calepin-syntax-t3">,</span>
+  <span class="calepin-syntax-t5">label</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>Classical<span class="calepin-syntax-t3">"</span>)
 
-design = 
-  population <span class="calepin-syntax-operator">+</span> 
-  sampling_stage1 <span class="calepin-syntax-operator">+</span> 
-  sampling_stage2 <span class="calepin-syntax-operator">+</span> 
-  estimand <span class="calepin-syntax-operator">+</span> 
-  estimator_classical <span class="calepin-syntax-operator">+</span> 
+design <span class="calepin-syntax-t4">=</span> 
+  population <span class="calepin-syntax-t3">+</span> 
+  sampling_stage1 <span class="calepin-syntax-t3">+</span> 
+  sampling_stage2 <span class="calepin-syntax-t3">+</span> 
+  estimand <span class="calepin-syntax-t3">+</span> 
+  estimator_classical <span class="calepin-syntax-t3">+</span> 
   estimator_cluster
 
-sim = <span class="calepin-syntax-function">simulate_design</span>(design)
+sim <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">simulate_design</span>(design)
 
-sim <span class="calepin-syntax-operator">%>%</span>
-  <span class="calepin-syntax-function">mutate</span>(<span class="calepin-syntax-parameter">Covered</span> = conf.low <span class="calepin-syntax-operator">&lt;</span> <span class="calepin-syntax-number">5</span> <span class="calepin-syntax-operator">&amp;</span> conf.high <span class="calepin-syntax-operator">></span> <span class="calepin-syntax-number">5</span>) <span class="calepin-syntax-operator">%>%</span>
-  <span class="calepin-syntax-function">arrange</span>(estimator<span class="calepin-syntax-operator">,</span> conf.low) <span class="calepin-syntax-operator">%>%</span>
-  <span class="calepin-syntax-function">mutate</span>(<span class="calepin-syntax-parameter">sim_ID</span> = <span class="calepin-syntax-function">factor</span>(sim_ID<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">unique</span>(sim_ID))) <span class="calepin-syntax-operator">%>%</span>
-  <span class="calepin-syntax-function">ggplot</span>(<span class="calepin-syntax-function">aes</span>(<span class="calepin-syntax-parameter">x</span> = sim_ID<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">ymin</span> = conf.low<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">ymax</span> = conf.high<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">color</span> = Covered)) <span class="calepin-syntax-operator">+</span>
-    <span class="calepin-syntax-function">geom_linerange</span>() <span class="calepin-syntax-operator">+</span>
-    <span class="calepin-syntax-function">geom_hline</span>(<span class="calepin-syntax-parameter">yintercept</span> = <span class="calepin-syntax-number">5</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">color</span> = <span class="calepin-syntax-operator">"</span>red<span class="calepin-syntax-operator">"</span>) <span class="calepin-syntax-operator">+</span>
-    <span class="calepin-syntax-function">facet_wrap</span>(~estimator) <span class="calepin-syntax-operator">+</span>
-    <span class="calepin-syntax-function">theme_minimal</span>() <span class="calepin-syntax-operator">+</span>
-    <span class="calepin-syntax-function">theme</span>(<span class="calepin-syntax-parameter">axis.text.x</span> = <span class="calepin-syntax-function">element_blank</span>()<span class="calepin-syntax-operator">,</span>
-          <span class="calepin-syntax-parameter">axis.ticks.x</span> = <span class="calepin-syntax-function">element_blank</span>()<span class="calepin-syntax-operator">,</span>
-          <span class="calepin-syntax-parameter">panel.grid</span> = <span class="calepin-syntax-function">element_blank</span>()) <span class="calepin-syntax-operator">+</span>
-    <span class="calepin-syntax-function">scale_colour_grey</span>() <span class="calepin-syntax-operator">+</span>
-    <span class="calepin-syntax-function">xlab</span>(<span class="calepin-syntax-operator">"</span>500 Simulations<span class="calepin-syntax-operator">"</span>)</code></pre></div><h2 id="custom-estimands-and-estimators">Custom estimands and estimators</h2><p>Above, we saw how to use built-in estimation and estimand functions from the <code>DeclareDesign</code> package. Now, we’ll see how to easily define custom estimands and estimators.</p><p>This function has a nice shortcut syntax, but to properly understand what it does, I think it is useful to use the more flexible (and verbose) <code>handler</code> argument.</p><p>The <code>handler</code> argument accepts a function that takes our simulated dataset as a <code>data.frame</code>, and returns a <code>data.frame</code> with two entries. Here, the “handler” takes <code>data</code> and calcualtes the average of the difference between potential outcomes. This is the average treatment effect that we ultimately want to estimate:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">estimand = <span class="calepin-syntax-function">declare_inquiry</span>(
-  <span class="calepin-syntax-parameter">handler</span> = function(<span class="calepin-syntax-parameter">data</span>) {
-    <span class="calepin-syntax-function">data.frame</span>(
-      <span class="calepin-syntax-parameter">estimand_label</span> = <span class="calepin-syntax-operator">"</span>ATE<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span>
-      <span class="calepin-syntax-parameter">estimand</span> = <span class="calepin-syntax-function">mean</span>(data$Y_Z_1 <span class="calepin-syntax-operator">-</span> data$Y_Z_0)
+sim <span class="calepin-syntax-t3">%>%</span>
+  <span class="calepin-syntax-t1">mutate</span>(<span class="calepin-syntax-t5">Covered</span> <span class="calepin-syntax-t4">=</span> conf.low <span class="calepin-syntax-t3">&lt;</span> <span class="calepin-syntax-t2">5</span> <span class="calepin-syntax-t3">&amp;</span> conf.high <span class="calepin-syntax-t3">></span> <span class="calepin-syntax-t2">5</span>) <span class="calepin-syntax-t3">%>%</span>
+  <span class="calepin-syntax-t1">arrange</span>(estimator<span class="calepin-syntax-t3">,</span> conf.low) <span class="calepin-syntax-t3">%>%</span>
+  <span class="calepin-syntax-t1">mutate</span>(<span class="calepin-syntax-t5">sim_ID</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">factor</span>(sim_ID<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">unique</span>(sim_ID))) <span class="calepin-syntax-t3">%>%</span>
+  <span class="calepin-syntax-t1">ggplot</span>(<span class="calepin-syntax-t1">aes</span>(<span class="calepin-syntax-t5">x</span> <span class="calepin-syntax-t4">=</span> sim_ID<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">ymin</span> <span class="calepin-syntax-t4">=</span> conf.low<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">ymax</span> <span class="calepin-syntax-t4">=</span> conf.high<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">color</span> <span class="calepin-syntax-t4">=</span> Covered)) <span class="calepin-syntax-t3">+</span>
+    <span class="calepin-syntax-t1">geom_linerange</span>() <span class="calepin-syntax-t3">+</span>
+    <span class="calepin-syntax-t1">geom_hline</span>(<span class="calepin-syntax-t5">yintercept</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">5</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">color</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>red<span class="calepin-syntax-t3">"</span>) <span class="calepin-syntax-t3">+</span>
+    <span class="calepin-syntax-t1">facet_wrap</span>(~estimator) <span class="calepin-syntax-t3">+</span>
+    <span class="calepin-syntax-t1">theme_minimal</span>() <span class="calepin-syntax-t3">+</span>
+    <span class="calepin-syntax-t1">theme</span>(<span class="calepin-syntax-t5">axis.text.x</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">element_blank</span>()<span class="calepin-syntax-t3">,</span>
+          <span class="calepin-syntax-t5">axis.ticks.x</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">element_blank</span>()<span class="calepin-syntax-t3">,</span>
+          <span class="calepin-syntax-t5">panel.grid</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">element_blank</span>()) <span class="calepin-syntax-t3">+</span>
+    <span class="calepin-syntax-t1">scale_colour_grey</span>() <span class="calepin-syntax-t3">+</span>
+    <span class="calepin-syntax-t1">xlab</span>(<span class="calepin-syntax-t3">"</span>500 Simulations<span class="calepin-syntax-t3">"</span>)</code></pre></div><h2 id="custom-estimands-and-estimators">Custom estimands and estimators</h2><p>Above, we saw how to use built-in estimation and estimand functions from the <code>DeclareDesign</code> package. Now, we’ll see how to easily define custom estimands and estimators.</p><p>This function has a nice shortcut syntax, but to properly understand what it does, I think it is useful to use the more flexible (and verbose) <code>handler</code> argument.</p><p>The <code>handler</code> argument accepts a function that takes our simulated dataset as a <code>data.frame</code>, and returns a <code>data.frame</code> with two entries. Here, the “handler” takes <code>data</code> and calcualtes the average of the difference between potential outcomes. This is the average treatment effect that we ultimately want to estimate:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">estimand <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">declare_inquiry</span>(
+  <span class="calepin-syntax-t5">handler</span> <span class="calepin-syntax-t4">=</span> function(<span class="calepin-syntax-t5">data</span>) {
+    <span class="calepin-syntax-t1">data.frame</span>(
+      <span class="calepin-syntax-t5">estimand_label</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>ATE<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span>
+      <span class="calepin-syntax-t5">estimand</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">mean</span>(data$Y_Z_1 <span class="calepin-syntax-t3">-</span> data$Y_Z_0)
     )
-  }<span class="calepin-syntax-operator">,</span>
-  <span class="calepin-syntax-parameter">label</span> = <span class="calepin-syntax-operator">"</span>ATE<span class="calepin-syntax-operator">"</span>)</code></pre></div><p>The “handler” argument of the <code>declare_estimator</code> function accepts a simulated dataset, and returns a <code>data.frame</code> that conforms to the <a href="https://broom.tidymodels.org/">tidy <code>broom</code> package format.</a> This is nice, because it means that <code>DeclareDesign</code> can easily accomodate pretty much any estimation strategy.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">estimator = <span class="calepin-syntax-function">declare_estimator</span>(
-  <span class="calepin-syntax-parameter">handler</span> = <span class="calepin-syntax-function">label_estimator</span>(function(<span class="calepin-syntax-parameter">data</span>) {
-    mod = <span class="calepin-syntax-function">lm</span>(Y ~ Z<span class="calepin-syntax-operator">,</span> data)
-    out = broom::<span class="calepin-syntax-function">tidy</span>(mod<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">conf.int</span> = TRUE)
-    out[out$term <span class="calepin-syntax-operator">==</span> <span class="calepin-syntax-operator">"</span>Z<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span>]
-  })<span class="calepin-syntax-operator">,</span>
-  <span class="calepin-syntax-parameter">label</span> = <span class="calepin-syntax-operator">"</span>LM<span class="calepin-syntax-operator">"</span>)</code></pre></div><p>These functions can be plugged in to any of the workflows described above and should work immediately. I hope these examples make clear that <code>DeclareDesign</code> can accept pretty much any estimator or quantity of interest.</p>
+  }<span class="calepin-syntax-t3">,</span>
+  <span class="calepin-syntax-t5">label</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>ATE<span class="calepin-syntax-t3">"</span>)</code></pre></div><p>The “handler” argument of the <code>declare_estimator</code> function accepts a simulated dataset, and returns a <code>data.frame</code> that conforms to the <a href="https://broom.tidymodels.org/">tidy <code>broom</code> package format.</a> This is nice, because it means that <code>DeclareDesign</code> can easily accomodate pretty much any estimation strategy.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">estimator <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">declare_estimator</span>(
+  <span class="calepin-syntax-t5">handler</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">label_estimator</span>(function(<span class="calepin-syntax-t5">data</span>) {
+    mod <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">lm</span>(Y ~ Z<span class="calepin-syntax-t3">,</span> data)
+    out <span class="calepin-syntax-t4">=</span> broom::<span class="calepin-syntax-t1">tidy</span>(mod<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">conf.int</span> <span class="calepin-syntax-t4">=</span> TRUE)
+    out[out$term <span class="calepin-syntax-t3">==</span> <span class="calepin-syntax-t3">"</span>Z<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span>]
+  })<span class="calepin-syntax-t3">,</span>
+  <span class="calepin-syntax-t5">label</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>LM<span class="calepin-syntax-t3">"</span>)</code></pre></div><p>These functions can be plugged in to any of the workflows described above and should work immediately. I hope these examples make clear that <code>DeclareDesign</code> can accept pretty much any estimator or quantity of interest.</p>
     </main>
+
+
 <script>
 (() => {
   "use strict";
@@ -1121,8 +1124,11 @@ sim <span class="calepin-syntax-operator">%>%</span>
   };
 
   const normalize = (value) => value === "light" || value === "dark" ? value : "";
+  const root = document.documentElement;
+  const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   const storageKey = (button) => button.dataset.calepinThemeStorageKey || "calepin-theme";
   const urlParam = (button) => button.dataset.calepinThemeParam || "";
+  const systemTheme = () => media && media.matches ? "dark" : "light";
 
   function readUrl(button) {
     const param = urlParam(button);
@@ -1174,17 +1180,14 @@ sim <span class="calepin-syntax-operator">%>%</span>
   }
 
   function applyTheme(value) {
-    const theme = normalize(value);
-    if (theme) {
-      document.documentElement.dataset.theme = theme;
-      document.documentElement.style.colorScheme = theme;
-    } else {
-      delete document.documentElement.dataset.theme;
-      document.documentElement.style.colorScheme = "";
-    }
+    const mode = normalize(value);
+    const theme = mode || systemTheme();
+    root.dataset.calepinThemeMode = mode;
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme;
     buttons.forEach((button) => {
-      const label = labels[theme] || labels[""];
-      button.innerHTML = icons[theme] || icons[""];
+      const label = labels[mode] || labels[""];
+      button.innerHTML = icons[mode] || icons[""];
       button.setAttribute("aria-label", label);
       button.setAttribute("title", label);
     });
@@ -1196,7 +1199,7 @@ sim <span class="calepin-syntax-operator">%>%</span>
     if (button.dataset.calepinThemeBound === "true") return;
     button.dataset.calepinThemeBound = "true";
     button.addEventListener("click", () => {
-      const current = normalize(document.documentElement.dataset.theme || "");
+      const current = normalize(root.dataset.calepinThemeMode || "");
       const next = order[(order.indexOf(current) + 1) % order.length];
       applyTheme(next);
       writeStored(button, next);
@@ -1210,6 +1213,14 @@ sim <span class="calepin-syntax-operator">%>%</span>
   window.addEventListener("storage", (event) => {
     if (event.key === storageKey(buttons[0])) applyTheme(readStored(buttons[0]));
   });
+
+  if (media) {
+    const updateSystemTheme = () => {
+      if (!normalize(root.dataset.calepinThemeMode || "")) applyTheme("");
+    };
+    if (media.addEventListener) media.addEventListener("change", updateSystemTheme);
+    else if (media.addListener) media.addListener(updateSystemTheme);
+  }
 })();
 
     </script>
@@ -1236,8 +1247,9 @@ sim <span class="calepin-syntax-operator">%>%</span>
     document.querySelectorAll(".calepin-language-picker.is-open").forEach((picker) => {
       if (picker === except) return;
       picker.classList.remove("is-open");
-      const button = picker.querySelector("button");
-      if (button) button.setAttribute("aria-expanded", "false");
+      picker.open = false;
+      const summary = picker.querySelector("summary");
+      if (summary) summary.setAttribute("aria-expanded", "false");
     });
   }
 
@@ -1249,42 +1261,45 @@ sim <span class="calepin-syntax-operator">%>%</span>
     if (options.length <= 1) return;
 
     const selected = options.find((option) => option.selected) || options[0];
-    const picker = document.createElement("div");
-    picker.className = "calepin-language-picker";
+    const picker = document.createElement("details");
+    picker.className = "calepin-language-picker dropdown";
 
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "calepin-language-picker-button outline secondary";
-    button.setAttribute("aria-haspopup", "menu");
-    button.setAttribute("aria-expanded", "false");
-    button.setAttribute("aria-label", select.getAttribute("aria-label") || "Language");
-    button.innerHTML = `${languageIcon()}<span>${escapeHtml(selected.textContent)}</span>`;
+    const summary = document.createElement("summary");
+    summary.className = "calepin-language-picker-button outline secondary";
+    summary.setAttribute("role", "button");
+    summary.setAttribute("aria-haspopup", "menu");
+    summary.setAttribute("aria-expanded", "false");
+    summary.setAttribute("aria-label", select.getAttribute("aria-label") || "Language");
+    summary.innerHTML = `${languageIcon()}<span>${escapeHtml(selected.textContent)}</span>`;
 
-    const menu = document.createElement("div");
+    const menu = document.createElement("ul");
     menu.className = "calepin-language-picker-menu";
     menu.setAttribute("role", "menu");
 
     options.forEach((option) => {
-      const item = document.createElement("button");
-      item.type = "button";
+      const li = document.createElement("li");
+      const item = document.createElement("a");
+      item.href = option.value;
       item.setAttribute("role", "menuitem");
-      item.dataset.href = option.value;
       item.innerHTML = `${languageIcon()}<span>${escapeHtml(option.textContent)}</span>`;
       if (option.selected) item.setAttribute("aria-current", "true");
-      item.addEventListener("click", () => {
-        window.location.href = option.value;
-      });
-      menu.appendChild(item);
+      li.appendChild(item);
+      menu.appendChild(li);
     });
 
-    button.addEventListener("click", () => {
-      const open = !picker.classList.contains("is-open");
+    summary.addEventListener("click", () => {
+      const open = !picker.open;
       closeAll(open ? picker : null);
       picker.classList.toggle("is-open", open);
-      button.setAttribute("aria-expanded", open ? "true" : "false");
+      summary.setAttribute("aria-expanded", open ? "true" : "false");
     });
 
-    picker.append(button, menu);
+    picker.addEventListener("toggle", () => {
+      picker.classList.toggle("is-open", picker.open);
+      summary.setAttribute("aria-expanded", picker.open ? "true" : "false");
+    });
+
+    picker.append(summary, menu);
     select.hidden = true;
     select.insertAdjacentElement("afterend", picker);
   }
@@ -1369,6 +1384,364 @@ sim <span class="calepin-syntax-operator">%>%</span>
 (() => {
   "use strict";
 
+  const pagefindModal = () => document.querySelector("pagefind-modal");
+
+  function modalSearchInput(modal) {
+    if (!modal) return null;
+    return modal.querySelector("pagefind-input input, input[type='search'], input");
+  }
+
+  function setModalSearchQuery(modal, query) {
+    if (!query) return false;
+    const input = modalSearchInput(modal);
+    if (!input) return false;
+    input.value = query;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    return true;
+  }
+
+  function focusModalSearch(modal) {
+    const input = modalSearchInput(modal);
+    if (!input) return false;
+    input.focus();
+    return true;
+  }
+
+  async function openPagefindSearch(query) {
+    const modal = pagefindModal();
+    if (!modal) return false;
+
+    if (typeof modal.open !== "function" && window.customElements?.whenDefined) {
+      try {
+        await window.customElements.whenDefined("pagefind-modal");
+      } catch {
+        /* ignore custom element registration errors */
+      }
+    }
+
+    if (typeof modal.open !== "function") return false;
+    modal.open();
+
+    const sync = () => {
+      const hasQuery = setModalSearchQuery(modal, query);
+      const hasFocus = focusModalSearch(modal);
+      return hasQuery || hasFocus;
+    };
+
+    if (!sync()) {
+      requestAnimationFrame(() => {
+        if (!sync()) window.setTimeout(sync, 50);
+      });
+    }
+
+    return true;
+  }
+
+  function isTextEntryElement(element) {
+    if (!element) return false;
+    return (
+      element.isContentEditable ||
+      element.tagName === "INPUT" ||
+      element.tagName === "SELECT" ||
+      element.tagName === "TEXTAREA"
+    );
+  }
+
+  const SEARCH_SUGGESTION_LIMIT = 20;
+  const SEARCH_SUBRESULT_LIMIT = 3;
+  const SEARCH_SUGGESTION_MIN_LENGTH = 2;
+  const SEARCH_SUGGESTION_DELAY = 160;
+  let pagefindModulePromise = null;
+
+  function pagefindBundlePath() {
+    const script = document.querySelector(
+      'script[src$="pagefind-component-ui.js"], script[src$="pagefind-ui.js"]',
+    );
+    if (script?.src) return new URL("./", script.src).toString();
+    return new URL("pagefind/", window.location.href).toString();
+  }
+
+  function loadPagefindModule() {
+    if (!pagefindModulePromise) {
+      pagefindModulePromise = import(`${pagefindBundlePath()}pagefind.js`);
+    }
+    return pagefindModulePromise;
+  }
+
+  function plainTextFromHtml(html) {
+    const element = document.createElement("div");
+    element.innerHTML = html || "";
+    return element.textContent?.trim() || "";
+  }
+
+  function setSearchResultsOpen(input, results, isOpen) {
+    results.hidden = !isOpen;
+    input.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  function clearSearchResults(input, results) {
+    results.innerHTML = "";
+    setSearchResultsOpen(input, results, false);
+  }
+
+  function renderSearchMessage(input, results, message) {
+    results.innerHTML = "";
+    const item = document.createElement("p");
+    item.className = "calepin-website-search-empty";
+    item.textContent = message;
+    results.appendChild(item);
+    setSearchResultsOpen(input, results, true);
+  }
+
+  function renderSearchResults(input, results, items) {
+    results.innerHTML = "";
+    if (!items.length) {
+      renderSearchMessage(input, results, "No results");
+      return;
+    }
+
+    const basePathPrefix = localCanonicalBasePathPrefix();
+    const addSearchLink = (item, className, titleClassName, excerptClassName) => {
+      const href = hrefWithoutLocalBasePath(item.meta?.url || item.url || "", basePathPrefix);
+      if (!href) return null;
+
+      const link = document.createElement("a");
+      link.className = className;
+      link.href = href;
+      link.setAttribute("role", "option");
+
+      const title = document.createElement("span");
+      title.className = titleClassName;
+      title.textContent = item.meta?.title || item.title || href;
+      link.appendChild(title);
+
+      const excerptText = plainTextFromHtml(item.excerpt || item.content || "");
+      if (excerptText) {
+        const excerpt = document.createElement("span");
+        excerpt.className = excerptClassName;
+        excerpt.textContent = excerptText;
+        link.appendChild(excerpt);
+      }
+
+      return link;
+    };
+
+    for (const item of items) {
+      const link = addSearchLink(
+        item,
+        "calepin-website-search-result",
+        "calepin-website-search-result-title",
+        "calepin-website-search-result-excerpt",
+      );
+      if (!link) continue;
+      results.appendChild(link);
+
+      const subResults = Array.isArray(item.sub_results)
+        ? item.sub_results.slice(0, SEARCH_SUBRESULT_LIMIT)
+        : [];
+      if (!subResults.length) continue;
+
+      const nested = document.createElement("div");
+      nested.className = "calepin-website-search-subresults";
+      for (const subResult of subResults) {
+        const subLink = addSearchLink(
+          subResult,
+          "calepin-website-search-subresult",
+          "calepin-website-search-subresult-title",
+          "calepin-website-search-subresult-excerpt",
+        );
+        if (subLink) nested.appendChild(subLink);
+      }
+      if (nested.children.length) results.appendChild(nested);
+    }
+
+    setSearchResultsOpen(input, results, Boolean(results.children.length));
+  }
+
+  function initNavbarSearch() {
+    const input = document.querySelector("[data-calepin-search-input]");
+    if (!input) return;
+    const form = input.closest("[data-calepin-search-form]");
+    const results = document.querySelector("[data-calepin-search-results]");
+
+    let opening = false;
+    let searchTimer = 0;
+    let searchToken = 0;
+    const openFromInput = async () => {
+      if (opening) return;
+      opening = true;
+      try {
+        const opened = await openPagefindSearch(input.value.trim());
+        if (opened) input.value = "";
+        if (opened && results) clearSearchResults(input, results);
+      } finally {
+        opening = false;
+      }
+    };
+
+    const scheduleSuggestions = () => {
+      if (!results) return;
+      window.clearTimeout(searchTimer);
+      const query = input.value.trim();
+      const token = ++searchToken;
+      if (query.length < SEARCH_SUGGESTION_MIN_LENGTH) {
+        clearSearchResults(input, results);
+        return;
+      }
+
+      searchTimer = window.setTimeout(async () => {
+        try {
+          const pagefind = await loadPagefindModule();
+          const search = await pagefind.search(query);
+          if (token !== searchToken || input.value.trim() !== query) return;
+          const items = await Promise.all(
+            search.results.slice(0, SEARCH_SUGGESTION_LIMIT).map((result) => result.data()),
+          );
+          if (token !== searchToken || input.value.trim() !== query) return;
+          renderSearchResults(input, results, items);
+        } catch {
+          if (token === searchToken) renderSearchMessage(input, results, "Search unavailable");
+        }
+      }, SEARCH_SUGGESTION_DELAY);
+    };
+
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      openFromInput();
+    });
+
+    input.addEventListener("input", scheduleSuggestions);
+    input.addEventListener("focus", scheduleSuggestions);
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        openFromInput();
+      } else if (event.key === "Escape") {
+        if (results) clearSearchResults(input, results);
+        input.blur();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!results || form?.contains(event.target)) return;
+      clearSearchResults(input, results);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      const modifier = /Mac|iPhone|iPad|iPod/.test(window.navigator.platform)
+        ? event.metaKey
+        : event.ctrlKey;
+      if (
+        !modifier ||
+        event.altKey ||
+        event.shiftKey ||
+        event.key.toLowerCase() !== "k" ||
+        isTextEntryElement(document.activeElement)
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      input.focus();
+    });
+  }
+
+  function isLoopbackHost(hostname) {
+    return (
+      hostname === "localhost" ||
+      hostname === "127.0.0.1" ||
+      hostname === "0.0.0.0" ||
+      hostname === "::1" ||
+      hostname === "[::1]"
+    );
+  }
+
+  function localCanonicalBasePathPrefix() {
+    if (!isLoopbackHost(window.location.hostname)) return "";
+    const canonical = document.querySelector('link[rel="canonical"]')?.href;
+    if (!canonical) return "";
+
+    try {
+      const canonicalPath = new URL(canonical).pathname;
+      const currentPath = window.location.pathname || "/";
+      if (canonicalPath === currentPath) return "";
+      if (canonicalPath.endsWith(currentPath)) {
+        return canonicalPath.slice(0, -currentPath.length).replace(/\/$/, "");
+      }
+      if (canonicalPath.endsWith("/index.html")) {
+        const indexPath = currentPath.endsWith("/") ? `${currentPath}index.html` : currentPath;
+        if (canonicalPath.endsWith(indexPath)) {
+          return canonicalPath.slice(0, -indexPath.length).replace(/\/$/, "");
+        }
+      }
+    } catch {
+      return "";
+    }
+    return "";
+  }
+
+  function hrefWithoutLocalBasePath(href, basePathPrefix) {
+    if (!href || !basePathPrefix) return href;
+    try {
+      const url = new URL(href, window.location.href);
+      if (url.origin !== window.location.origin) return href;
+      if (url.pathname !== basePathPrefix && !url.pathname.startsWith(`${basePathPrefix}/`)) {
+        return href;
+      }
+      url.pathname = url.pathname.slice(basePathPrefix.length) || "/";
+      return url.toString();
+    } catch {
+      return href;
+    }
+  }
+
+  function initPagefindLocalLinks() {
+    const basePathPrefix = localCanonicalBasePathPrefix();
+    if (!basePathPrefix) return;
+
+    const selector =
+      "pagefind-modal a[href], pagefind-searchbox a[href], .calepin-website-search-results a[href]";
+    const normalizeLinks = () => {
+      document.querySelectorAll(selector).forEach((link) => {
+        const next = hrefWithoutLocalBasePath(link.getAttribute("href"), basePathPrefix);
+        if (next && next !== link.getAttribute("href")) link.setAttribute("href", next);
+      });
+    };
+
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest(selector);
+      if (!link) return;
+      const next = hrefWithoutLocalBasePath(link.getAttribute("href"), basePathPrefix);
+      if (!next || next === link.getAttribute("href")) return;
+      event.preventDefault();
+      window.location.href = next;
+    });
+
+    normalizeLinks();
+    new MutationObserver(normalizeLinks).observe(document.body, {
+      childList: true,
+      subtree: true,
+    });
+  }
+
+  const hasSearch = !!(
+    document.querySelector("pagefind-modal") ||
+    document.querySelector("pagefind-searchbox") ||
+    document.querySelector("[data-calepin-search-input]") ||
+    document.querySelector("[data-calepin-search-results]") ||
+    document.querySelector(".calepin-website-search-results")
+  );
+  if (!hasSearch) return;
+
+  initNavbarSearch();
+  initPagefindLocalLinks();
+})();
+
+    </script>
+<script>
+(() => {
+  "use strict";
+
   function initMenu() {
     const button = document.querySelector(".academic-nav-toggle");
     const menu = document.getElementById("academic-menu");
@@ -1379,7 +1752,10 @@ sim <span class="calepin-syntax-operator">%>%</span>
       button.setAttribute("aria-expanded", open ? "true" : "false");
     }
 
-    button.addEventListener("click", () => setOpen(!menu.classList.contains("is-open")));
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      setOpen(!menu.classList.contains("is-open"));
+    });
     menu.addEventListener("click", (event) => {
       if (event.target.closest("a")) setOpen(false);
     });
@@ -1392,4 +1768,5 @@ sim <span class="calepin-syntax-operator">%>%</span>
 })();
 
     </script>
+
 </body></html>

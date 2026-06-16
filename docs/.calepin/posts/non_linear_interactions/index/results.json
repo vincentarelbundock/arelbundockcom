@@ -1,0 +1,393 @@
+{
+  "schema": 1,
+  "calepin_version": "0.0.14",
+  "input": "posts/non_linear_interactions/index.typ",
+  "chunks": {
+    "chunk-1": {
+      "label": "chunk-1",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": false,
+        "output": true,
+        "results": "hide",
+        "warning": false,
+        "message": false,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "diagnostic",
+          "text": "package ‘ggplot2’ was built under R version 4.5.2",
+          "level": "warning"
+        }
+      ]
+    },
+    "chunk-2": {
+      "label": "chunk-2",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": false,
+        "message": false,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "diagnostic",
+          "text": "package ‘data.table’ was built under R version 4.5.2",
+          "level": "warning"
+        },
+        {
+          "type": "diagnostic",
+          "text": "Loading required package: nlme\n\nThis is mgcv 1.9-4. For overview type '?mgcv'.",
+          "level": "message"
+        }
+      ]
+    },
+    "chunk-3": {
+      "label": "chunk-3",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": false,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "            X     D          z      truth         Y\n        <num> <int>      <num>      <num>     <num>\n1: -1.6914650     1 -1.6435275  0.3610539 -1.282474\n2:  2.9258055     1 -0.2248293  6.0603376  5.835508\n3: -0.9092287     1  0.4060946 -1.6733032 -1.267209\n4: -0.7137180     1 -1.7986797 -1.9906065 -3.789286\n5: -2.8740842     1 -1.0910748  5.7603601  4.669285\n6:  1.4983612     0  2.1108525  0.2549136  2.365766"
+        }
+      ]
+    },
+    "chunk-4": {
+      "label": "chunk-4",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": false,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "diagnostic",
+          "text": "`geom_smooth()` using formula = 'y ~ x'\n`geom_smooth()` using method = 'loess' and formula = 'y ~ x'",
+          "level": "message"
+        }
+      ]
+    },
+    "chunk-5": {
+      "label": "chunk-5",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "               X     D          z      truth          Y          bin\n           <num> <int>      <num>      <num>      <num>       <fctr>\n   1: -1.6914650     1 -1.6435275  0.3610539 -1.2824736      [-3,-1]\n   2:  2.9258055     1 -0.2248293  6.0603376  5.8355083 (0.978,2.98]\n   3: -0.9092287     1  0.4060946 -1.6733032 -1.2672086   (-1,0.978]\n   4: -0.7137180     1 -1.7986797 -1.9906065 -3.7892862   (-1,0.978]\n   5: -2.8740842     1 -1.0910748  5.7603601  4.6692853      [-3,-1]\n  ---                                                               \n 996:  2.3882345     1 -1.6918908  3.2036639  1.5117731 (0.978,2.98]\n 997:  1.8294101     1 -1.0865856  0.8467412 -0.2398444 (0.978,2.98]\n 998:  2.1849409     1  0.4855308  2.2739667  2.7594975 (0.978,2.98]\n 999:  0.7355077     1  1.7059007 -1.9590284 -0.2531276   (-1,0.978]\n1000: -0.3844208     1  2.6997303 -2.3522206  0.3475097   (-1,0.978]"
+        }
+      ]
+    },
+    "chunk-6": {
+      "label": "chunk-6",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "\nCall:\nlm(formula = Y ~ (1 + D + I(X - mid) + D:I(X - mid)):bin + bin, \n    data = dat)\n\nCoefficients:\n                 (Intercept)                 bin(-1,0.978]               bin(0.978,2.98]                  D:bin[-3,-1]  \n                     -1.9770                        4.1657                        0.3935                        3.6898  \n             D:bin(-1,0.978]             D:bin(0.978,2.98]         I(X - mid):bin[-3,-1]      I(X - mid):bin(-1,0.978]  \n                     -4.3717                        2.9852                        3.5812                       -0.2539  \n  I(X - mid):bin(0.978,2.98]       D:I(X - mid):bin[-3,-1]    D:I(X - mid):bin(-1,0.978]  D:I(X - mid):bin(0.978,2.98]  \n                     -4.1310                       -7.8325                        0.4824                        7.8430"
+        }
+      ]
+    },
+    "chunk-7": {
+      "label": "chunk-7",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "\n Estimate Std. Error     z Pr(>|z|)     S 2.5 % 97.5 %\n     3.69      0.225  16.4   <0.001 199.0  3.25   4.13\n     2.99      0.225  13.3   <0.001 131.2  2.54   3.43\n    -4.37      0.226 -19.4   <0.001 275.5 -4.81  -3.93\n\nTerm: D\nType: response\nComparison: 1 - 0"
+        }
+      ]
+    },
+    "chunk-8": {
+      "label": "chunk-8",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": false,
+        "message": false,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Baseline group not specified; choose treat = 0 as the baseline group."
+        },
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "                        x0      coef        sd  CI.lower  CI.upper\nX:[-3,-1]      -2.06018891  3.689766 0.2269162  3.244473  4.135059\nX:(-1,0.978]   -0.04869546 -4.371728 0.2189892 -4.801465 -3.941990\nX:(0.978,2.98]  1.95675821  2.985156 0.2259654  2.541729  3.428584"
+        },
+        {
+          "type": "diagnostic",
+          "text": "package ‘interflex’ was built under R version 4.5.2\nUsing `size` aesthetic for lines was deprecated in ggplot2 3.4.0.\nℹ Please use `linewidth` instead.\nℹ The deprecated feature was likely used in the interflex package.\n  Please report the issue to the authors.",
+          "level": "warning"
+        },
+        {
+          "type": "diagnostic",
+          "text": "## Syntax has changed since v.1.2.1.\n\n\n## See http://bit.ly/interflex for more info.\n## Comments and suggestions -> zyliu2020@uchicago.edu.",
+          "level": "message"
+        }
+      ]
+    },
+    "chunk-9": {
+      "label": "chunk-9",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": []
+    },
+    "chunk-10": {
+      "label": "chunk-10",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "\n     mid Estimate Std. Error     z Pr(>|z|)     S 2.5 % 97.5 %\n -2.0602     3.40      0.214  15.9   <0.001 185.6  2.98   3.82\n -0.0487    -4.40      0.205 -21.5   <0.001 338.8 -4.80  -4.00\n  1.9568     3.26      0.215  15.2   <0.001 170.5  2.84   3.68\n\nTerm: D\nType: response\nComparison: 1 - 0"
+        }
+      ]
+    },
+    "chunk-11": {
+      "label": "chunk-11",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": false,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": []
+    },
+    "chunk-12": {
+      "label": "chunk-12",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": []
+    }
+  }
+}

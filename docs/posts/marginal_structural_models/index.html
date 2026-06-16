@@ -89,22 +89,45 @@ mover[accent="true" i] > :not(:first-child) {
     <meta property="og:url" content="https://arelbundock.com/posts/marginal_structural_models/index.html">
     
     
+    <link rel="icon" href="../../.calepin/favicon.svg">
+    
+    
     <link rel="alternate" hreflang="en" href="index.html">
     
+
+
     <meta name="color-scheme" content="light dark">
     <script>
 (() => {
   "use strict";
-  let value = "";
-  try {
-    value = localStorage.getItem("calepin-academic-theme") || "";
-  } catch {
-    value = "";
+  const storageKey = "calepin-academic-theme";
+  const param = "";
+  const normalize = (value) => (value === "light" || value === "dark" ? value : "");
+  const root = document.documentElement;
+  const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const systemTheme = () => media && media.matches ? "dark" : "light";
+
+  let mode = "";
+  if (param) {
+    try {
+      mode = normalize(new URL(window.location.href).searchParams.get(param) || "");
+    } catch {
+      mode = "";
+    }
   }
-  if (value === "light" || value === "dark") {
-    document.documentElement.dataset.theme = value;
-    document.documentElement.style.colorScheme = value;
+
+  if (!mode) {
+    try {
+      mode = normalize(localStorage.getItem(storageKey) || "");
+    } catch {
+      mode = "";
+    }
   }
+
+  const theme = mode || systemTheme();
+  root.dataset.calepinThemeMode = mode;
+  root.dataset.theme = theme;
+  root.style.colorScheme = theme;
 })();
     </script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
@@ -117,26 +140,6 @@ mover[accent="true" i] > :not(:first-child) {
   --calepin-accent-hover: #16808f;
   --calepin-radius-sm: 4px;
   --calepin-topbar-height: 3.5rem;
-
-  --calepin-code-border: 1px solid var(--pico-muted-border-color);
-  --calepin-code-border-left: 3px solid var(--pico-primary);
-  --calepin-code-radius: var(--calepin-radius-sm);
-  --calepin-code-padding: 0.65rem 0.8rem;
-  --calepin-code-padding-right: 0.8rem;
-  --calepin-code-margin: 0.9rem 0 0.35rem;
-  --calepin-code-font-family: var(--pico-font-family-monospace);
-  --calepin-code-line-height: 1.45;
-  --calepin-output-background: var(--pico-card-sectioning-background-color);
-  --calepin-output-border: 1px solid var(--pico-muted-border-color);
-  --calepin-output-border-left: 3px solid var(--pico-primary);
-  --calepin-output-padding: 0.5rem 0.7rem;
-  --calepin-output-padding-right: 0.7rem;
-  --calepin-output-margin: 0.25rem 0 0.9rem;
-  --calepin-output-font-family: var(--pico-font-family-monospace);
-  --calepin-output-line-height: 1.4;
-  --calepin-stderr-background: #fff6f2;
-  --calepin-stderr-border-left-color: #b75e43;
-  --calepin-stderr-color: #663021;
 }
 
 :root:not([data-theme="dark"]),
@@ -171,8 +174,9 @@ h6 {
 }
 
 h1 {
-  font-size: clamp(1.85rem, 5vw, 2.55rem);
-  line-height: 1.15;
+  font-size: 1.9rem;
+  line-height: 1.2;
+  margin-bottom: 1rem;
 }
 
 figure {
@@ -191,128 +195,115 @@ figure > img {
   --calepin-syntax-foreground: #003b4f;
   --calepin-syntax-background: #f7f7f5;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --calepin-syntax-function: #4759ab;
-  --calepin-syntax-number: #ad0000;
-  --calepin-syntax-operator: #5e5e5e;
-  --calepin-syntax-parameter: #667321;
+  --calepin-syntax-t1-foreground: #4759ab;
+  --calepin-syntax-t2-foreground: #ad0000;
+  --calepin-syntax-t3-foreground: #5e5e5e;
+  --calepin-syntax-t4-foreground: #5e5e5e;
+  --calepin-syntax-t5-foreground: #667321;
+  --calepin-syntax-t6-foreground: #003b4f;
+  --calepin-syntax-t6-font-weight: 700;
+  --calepin-syntax-f7-foreground: #003b4f;
+  --calepin-syntax-f8-foreground: #003b4f;
+  --calepin-syntax-f9-foreground: #ad0000;
+  --calepin-syntax-f10-foreground: #003b4f;
+  --calepin-syntax-f11-foreground: #5e5e5e;
+  --calepin-syntax-f12-foreground: #667321;
 
-  --calepin-code-border: 1px solid var(--calepin-syntax-border);
-  --calepin-code-border-left: var(--calepin-code-border);
-  --calepin-code-radius: 4px;
-  --calepin-code-padding: 0.35rem 0.5rem;
-  --calepin-code-padding-right: 1.6rem;
-  --calepin-code-margin: 0.55rem 0 0.2rem 0;
-  --calepin-code-font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
-  --calepin-code-font-size: 0.9rem;
-  --calepin-code-line-height: 1.35;
-  --calepin-output-background: #fbfbfa;
-  --calepin-output-border: 1px solid #ddddda;
-  --calepin-output-border-left: 3px solid #cfcfc8;
-  --calepin-output-color: #333;
-  --calepin-output-padding: 0.3rem 0.5rem;
-  --calepin-output-padding-right: 1.6rem;
-  --calepin-output-margin: 0.2rem 0 0.7rem 0;
-  --calepin-output-font-family: var(--calepin-code-font-family);
-  --calepin-output-font-size: 0.86rem;
-  --calepin-output-line-height: 1.35;
-  --calepin-stderr-background: #fffaf7;
-  --calepin-stderr-border-color: #e2c7ba;
-  --calepin-stderr-border-left-color: #c48672;
-  --calepin-stderr-color: #5f3328;
 }
 
-.sourceCode,
 div.sourceCode,
-pre.sourceCode {
+pre.sourceCode,
+.cell-output,
+.cell-output-stdout,
+.cell-output-stderr {
   position: relative;
-  background: var(--calepin-syntax-background);
-  border: var(--calepin-code-border);
-  border-left: var(--calepin-code-border-left);
-  border-radius: var(--calepin-code-radius);
-  color: var(--calepin-syntax-foreground);
-  font-family: var(--calepin-code-font-family);
-  font-size: var(--calepin-code-font-size);
-  line-height: var(--calepin-code-line-height);
-  margin: var(--calepin-code-margin);
-  padding: var(--calepin-code-padding);
-  padding-right: var(--calepin-code-padding-right);
+  display: flow-root;
+}
+
+pre {
+  background: var(--pico-code-background-color, var(--pico-card-sectioning-background-color));
+  border-radius: var(--pico-border-radius);
+  color: var(--pico-code-color, var(--pico-color));
   overflow: auto;
+  padding: var(--pico-spacing);
 }
 
-.sourceCode .calepin-syntax-foreground {
-  color: var(--calepin-syntax-foreground);
-}
-
-.sourceCode .calepin-syntax-function {
-  color: var(--calepin-syntax-function);
-}
-
-.sourceCode .calepin-syntax-number {
-  color: var(--calepin-syntax-number);
-}
-
-.sourceCode .calepin-syntax-operator {
-  color: var(--calepin-syntax-operator);
-}
-
-.sourceCode .calepin-syntax-parameter {
-  color: var(--calepin-syntax-parameter);
-}
-
-
-
-div.sourceCode pre {
+pre > code {
   background: transparent;
-  border: 0;
-  line-height: inherit;
-  margin: 0;
+  color: inherit;
   padding: 0;
 }
 
-.sourceCode code {
-  background: none;
-  color: inherit;
-  font-size: inherit;
-  padding: 0;
+.sourceCode .calepin-syntax-t1,
+pre code .calepin-syntax-t1 {
+  color: var(--calepin-syntax-t1-foreground);
 }
+
+.sourceCode .calepin-syntax-t2,
+pre code .calepin-syntax-t2 {
+  color: var(--calepin-syntax-t2-foreground);
+}
+
+.sourceCode .calepin-syntax-t3,
+pre code .calepin-syntax-t3 {
+  color: var(--calepin-syntax-t3-foreground);
+}
+
+.sourceCode .calepin-syntax-t4,
+pre code .calepin-syntax-t4 {
+  color: var(--calepin-syntax-t4-foreground);
+}
+
+.sourceCode .calepin-syntax-t5,
+pre code .calepin-syntax-t5 {
+  color: var(--calepin-syntax-t5-foreground);
+}
+
+.sourceCode .calepin-syntax-t6,
+pre code .calepin-syntax-t6 {
+  color: var(--calepin-syntax-t6-foreground);
+  font-weight: var(--calepin-syntax-t6-font-weight);
+}
+
+.sourceCode .calepin-syntax-f7,
+pre code .calepin-syntax-f7 {
+  color: var(--calepin-syntax-f7-foreground);
+}
+
+.sourceCode .calepin-syntax-f8,
+pre code .calepin-syntax-f8 {
+  color: var(--calepin-syntax-f8-foreground);
+}
+
+.sourceCode .calepin-syntax-f9,
+pre code .calepin-syntax-f9 {
+  color: var(--calepin-syntax-f9-foreground);
+}
+
+.sourceCode .calepin-syntax-f10,
+pre code .calepin-syntax-f10 {
+  color: var(--calepin-syntax-f10-foreground);
+}
+
+.sourceCode .calepin-syntax-f11,
+pre code .calepin-syntax-f11 {
+  color: var(--calepin-syntax-f11-foreground);
+}
+
+.sourceCode .calepin-syntax-f12,
+pre code .calepin-syntax-f12 {
+  color: var(--calepin-syntax-f12-foreground);
+}
+
+
 
 pre.numberSource code > span > a:first-child::before {
   color: #aaa;
   font-size: 0.8rem;
 }
 
-.cell-output,
-.cell-output-stdout,
-.cell-output-stderr {
-  position: relative;
-  background: var(--calepin-output-background);
-  border: var(--calepin-output-border);
-  border-left: var(--calepin-output-border-left);
-  border-radius: var(--calepin-code-radius);
-  color: var(--calepin-output-color);
-  font-family: var(--calepin-output-font-family);
-  font-size: var(--calepin-output-font-size);
-  line-height: var(--calepin-output-line-height);
-  margin: var(--calepin-output-margin);
-  padding: var(--calepin-output-padding);
-  padding-right: var(--calepin-output-padding-right);
-  overflow: auto;
-}
-
 :is(.cell-output, .cell-output-stdout, .cell-output-stderr) pre {
-  background: transparent;
-  border: 0;
-  color: inherit;
-  font: inherit;
-  margin: 0;
-  padding: 0;
-}
-
-.cell-output-stderr {
-  background: var(--calepin-stderr-background);
-  border-color: var(--calepin-stderr-border-color);
-  border-left-color: var(--calepin-stderr-border-left-color);
-  color: var(--calepin-stderr-color);
+  border-left: 1px solid var(--pico-muted-border-color);
 }
 
 .calepin-copy-code {
@@ -328,7 +319,7 @@ pre.numberSource code > span > a:first-child::before {
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--calepin-code-radius);
+  border-radius: var(--pico-border-radius);
   background: rgba(31, 41, 51, 0.07);
   color: rgba(31, 41, 51, 0.58);
   box-shadow: none;
@@ -362,19 +353,20 @@ html[data-theme="dark"] {
   --calepin-syntax-foreground: #d8e7ef;
   --calepin-syntax-background: #161b22;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --calepin-syntax-function: #9db8ff;
-  --calepin-syntax-number: #ffb3a7;
-  --calepin-syntax-operator: #b5bdc9;
-  --calepin-syntax-parameter: #c3d86c;
+  --calepin-syntax-t1-foreground: #9db8ff;
+  --calepin-syntax-t2-foreground: #ffb3a7;
+  --calepin-syntax-t3-foreground: #b5bdc9;
+  --calepin-syntax-t4-foreground: #b5bdc9;
+  --calepin-syntax-t5-foreground: #c3d86c;
+  --calepin-syntax-t6-foreground: #d8e7ef;
+  --calepin-syntax-t6-font-weight: 700;
+  --calepin-syntax-f7-foreground: #d8e7ef;
+  --calepin-syntax-f8-foreground: #d8e7ef;
+  --calepin-syntax-f9-foreground: #ffb3a7;
+  --calepin-syntax-f10-foreground: #d8e7ef;
+  --calepin-syntax-f11-foreground: #b5bdc9;
+  --calepin-syntax-f12-foreground: #c3d86c;
 
-  --calepin-output-background: #11161d;
-  --calepin-output-border: 1px solid #2c3440;
-  --calepin-output-border-left: 3px solid #53606e;
-  --calepin-output-color: #d8dee9;
-  --calepin-stderr-background: #211612;
-  --calepin-stderr-border-color: #5a3428;
-  --calepin-stderr-border-left-color: #c48672;
-  --calepin-stderr-color: #f0d5cb;
 }
 
 html[data-theme="dark"] .calepin-copy-code {
@@ -396,19 +388,20 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   --calepin-syntax-foreground: #d8e7ef;
   --calepin-syntax-background: #161b22;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --calepin-syntax-function: #9db8ff;
-  --calepin-syntax-number: #ffb3a7;
-  --calepin-syntax-operator: #b5bdc9;
-  --calepin-syntax-parameter: #c3d86c;
+  --calepin-syntax-t1-foreground: #9db8ff;
+  --calepin-syntax-t2-foreground: #ffb3a7;
+  --calepin-syntax-t3-foreground: #b5bdc9;
+  --calepin-syntax-t4-foreground: #b5bdc9;
+  --calepin-syntax-t5-foreground: #c3d86c;
+  --calepin-syntax-t6-foreground: #d8e7ef;
+  --calepin-syntax-t6-font-weight: 700;
+  --calepin-syntax-f7-foreground: #d8e7ef;
+  --calepin-syntax-f8-foreground: #d8e7ef;
+  --calepin-syntax-f9-foreground: #ffb3a7;
+  --calepin-syntax-f10-foreground: #d8e7ef;
+  --calepin-syntax-f11-foreground: #b5bdc9;
+  --calepin-syntax-f12-foreground: #c3d86c;
 
-    --calepin-output-background: #11161d;
-    --calepin-output-border: 1px solid #2c3440;
-    --calepin-output-border-left: 3px solid #53606e;
-    --calepin-output-color: #d8dee9;
-    --calepin-stderr-background: #211612;
-    --calepin-stderr-border-color: #5a3428;
-    --calepin-stderr-border-left-color: #c48672;
-    --calepin-stderr-color: #f0d5cb;
   }
 
   html:not([data-theme]) .calepin-copy-code {
@@ -450,23 +443,35 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   fill: currentColor;
 }
 
-.calepin-language-picker {
-  position: relative;
-  display: inline-block;
+.calepin-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  width: 1.05em;
+  height: 1.05em;
+  flex: 0 0 auto;
 }
 
-.calepin-language-picker-button,
-.calepin-language-picker-menu button {
+.calepin-nav-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+a:has(.calepin-nav-icon) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.calepin-language-picker.dropdown {
+  margin: 0;
+}
+
+.calepin-language-picker-button {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   white-space: nowrap;
-}
-
-.calepin-language-picker-button {
-  min-height: 2.2rem;
-  margin: 0;
-  padding: 0.25rem 0.55rem;
 }
 
 .calepin-language-picker-icon {
@@ -475,39 +480,16 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   flex: 0 0 auto;
 }
 
-.calepin-language-picker-menu {
-  position: absolute;
-  top: calc(100% + 0.25rem);
-  right: 0;
-  z-index: 40;
-  display: none;
-  min-width: 100%;
-  padding: 0.25rem;
-  border: 1px solid var(--pico-muted-border-color);
-  border-radius: 6px;
-  background: var(--pico-background-color);
-  box-shadow: var(--pico-card-box-shadow);
-}
-
-.calepin-language-picker.is-open .calepin-language-picker-menu {
-  display: grid;
-  gap: 0.15rem;
-}
-
-.calepin-language-picker-menu button {
+.calepin-language-picker-menu a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   width: 100%;
-  min-height: 2rem;
-  margin: 0;
-  padding: 0.25rem 0.45rem;
-  border: 0;
-  background: transparent;
   color: inherit;
-  text-align: left;
+  white-space: nowrap;
 }
 
-.calepin-language-picker-menu button:hover,
-.calepin-language-picker-menu button:focus-visible,
-.calepin-language-picker-menu button[aria-current="true"] {
+.calepin-language-picker-menu a[aria-current="true"] {
   background: var(--pico-muted-border-color);
 }
 
@@ -564,7 +546,8 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   margin-left: auto;
 }
 
-.academic-language-picker {
+.academic-language-picker,
+.academic-view-mode {
   width: auto;
   min-width: 7rem;
   margin: 0;
@@ -588,15 +571,37 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 .academic-menu a.active,
 .academic-menu a[aria-current] {
   border-bottom-color: var(--pico-primary);
-  color: var(--pico-primary);
+  color: inherit;
 }
 
 .academic-theme-toggle,
 .academic-nav-toggle {
   min-width: 0;
   margin: 0;
+  border: 0;
   border-radius: var(--academic-radius);
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
   font-size: 0.82rem;
+}
+
+.academic-theme-toggle:hover,
+.academic-theme-toggle:focus,
+.academic-theme-toggle:active,
+.academic-nav-toggle:hover,
+.academic-nav-toggle:focus,
+.academic-nav-toggle:active {
+  border: 0;
+  background: color-mix(in srgb, var(--pico-primary) 10%, transparent);
+  box-shadow: none;
+  color: inherit;
+}
+
+.academic-theme-toggle:focus-visible,
+.academic-nav-toggle:focus-visible {
+  outline: 2px solid var(--pico-primary-focus);
+  outline-offset: 2px;
 }
 
 .academic-nav-toggle {
@@ -685,28 +690,18 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 }
 
 .academic-button {
-  display: inline-flex;
-  align-items: center;
   min-height: 2rem;
-  padding: 0.18rem 0.55rem;
-  border: 1px solid var(--pico-muted-border-color);
-  border-radius: var(--academic-radius);
-  color: inherit;
+  margin: 0;
+  padding-block: 0.18rem;
+  padding-inline: 0.55rem;
   font-size: 0.86rem;
-  text-decoration: none;
 }
 
-.academic-button:hover,
-.academic-button:focus-visible {
-  border-color: var(--pico-primary);
-  color: var(--pico-primary);
-}
-
-.academic-widget {
+.academic-section {
   margin: 2rem 0;
 }
 
-.academic-widget-header {
+.academic-section-header {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -715,13 +710,13 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   border-bottom: 1px solid var(--pico-muted-border-color);
 }
 
-.academic-widget-header h2 {
+.academic-section-header h2 {
   margin: 0;
   padding: 0 0 0.4rem;
   border: 0;
 }
 
-.academic-widget-header a {
+.academic-section-header a {
   white-space: nowrap;
   font-size: 0.9rem;
 }
@@ -774,9 +769,7 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 }
 
 .academic-panel {
-  padding: 0.9rem;
-  border: 1px solid var(--pico-muted-border-color);
-  border-radius: var(--academic-radius);
+  margin: 0;
 }
 
 .academic-panel h3 {
@@ -800,7 +793,8 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
     position: absolute;
     inset: calc(var(--academic-topbar-height) - 0.35rem) 0 auto auto;
     display: none;
-    width: min(18rem, calc(100vw - 2rem));
+    width: max-content;
+    max-width: calc(100vw - 2rem);
     padding: 0.7rem;
     border: 1px solid var(--pico-muted-border-color);
     border-radius: var(--academic-radius);
@@ -811,6 +805,7 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   .academic-menu.is-open {
     display: grid;
     gap: 0.25rem;
+    justify-items: stretch;
   }
 
   .academic-menu a {
@@ -834,6 +829,7 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
     </style>
 
 
+
 <script id="calepin-website-source-data" type="application/json">"#import \"@preview/calepin:0.0.1\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Marginal Structural Models: A Simulation With `R` and `data.table`], author: \"Vincent Arel-Bundock\")\n#metadata((title: \"Marginal Structural Models: A Simulation With `R` and `data.table`\", author: \"Vincent Arel-Bundock\", date: \"2021-01-15\", kind: \"post\", hidden: true)) <website-metadata>\n\n= Marginal Structural Models: A Simulation With `R` and `data.table`\nAndrew Heiss recently published a series of\n#link(\"https://www.andrewheiss.com/blog/2020/12/03/ipw-tscs-msm/\")[cool blog posts]\nabout his\n#link(\"https://www.andrewheiss.com/blog/2021/01/15/msm-gee-multilevel/\")[exploration of inverse probability weights for marginal structural models (MSM)].\nInspired by his work, I decided to look into this a bit too. This\nnotebook has four objectives:\n\n+ Replicate the simulation from an article by \\@BlaGly2018 who advocate\n  the use of MSM for causal inference with panel data.\n+ Extend their simulation by adding a simple fixed effects model.\n+ Provide well-annotated code for readers who may want to estimate their\n  own MSMs.\n+ Illustrate an easy way to run simulations in parallel using `R`'s\n  `mcMap` function.\n\nThis image is taken from \\@BlaGly2018 and describes the data generating\nprocess that the authors consider in their simulations:\n\n```r\n#| echo: false\n#| fig-width: 85%\n#| fig-align: center\nknitr::include_graphics(\"BlaGly_dag.png\")\n```\n\nIn this DAG, $Y$ is the dependent variable, $X$ is the explanator, $Z$\nis a time-varying confounder, and $U$ is a time-invariant unit-specific\nand unmeasured confounder.\n\nOur goal is to estimate two quantities: (1) the lagged effect of\n$X_(t - 1)$ on $Y_t$, and (2) the contemporaneous effect of $X_t$ on\n$Y_t$. The DAG shows that the former should be zero: there are no arrows\nfrom $X_(t - 1)$ to $Y_t$, except through $X_t$.\n\nAs \\@BlaGly2018 point out, in order to estimate the effect of $X_t$ on\n$Y_t$, we must adjust for $Z_t$, otherwise $U$ will confound the results\n(there is a backdoor path through $U$). Unfortunately, when there is a\nrelationship between $X_(t - 1)$ and $Z_t$ (the red dotted arrow),\nadjusting for $Z_t$ also introduces a bias because $Z_t$ is\npost-treatment with respect to $X_(t - 1)$. As a result, the standard\nautoregressive distributed lag model (ADL) will often produce bad\nresults.\n\nThe solution recommended by \\@BlaGly2018 is to use a Marginal Structural\nModel (MSM) or a Structural Nested Mean Model (SNMM). The authors do a\ngood job of describing both approaches, and interested readers should\nrefer to the article for background. But roughly speaking, the MSM\napproach involves estimating a weighted regression model of $Y_t$ on\n$X_t$ and $X_(t - 1)$, with weights defined as:\n\n$ w_(i t) = product_(t = 1)^t frac(P\\(X_(i t)\\|X_(i t - 1)\\), P\\(X_(i t)\\|X_(i t - 1)\\,Z_(i t)\\,Y_(i t - 1)\\)) $\n\nThe SNMM approach involves estimating an auxiliary model, using that\nmodel to transform the dependent variable, and then estimating the final\nSNMM model (see pp.7-9 or the code below).\n\nTo organize our simulation, we will use three functions:\n\n+ `sim`: a function to simulate data that conform to the DAG.\n+ `fit`: a function that estimates 5 models and returns the estimated\n  effect of $X_(t - 1)$ for each model in a named list.\n+ `montecarlo`: a wrapper function that calls both `sim` and `fit`.\n\nThis setup will allow us to run simulations in parallel for many\nreplications and many different data generating processes.\n\nWe will use only two packages for this:\n\n```r\n#| echo: true\nlibrary(data.table)\nlibrary(ggplot2)\n```\n\n= Data simulation\n<data-simulation>\nThe data generating process follows these rules:#footnote[This is a\nscreenshot from the supplementary materials available at DataVerse.]\n\n```r\n#| echo: false\n#| fig-width: 70%\n#| fig-align: center\nknitr::include_graphics(\"BlaGly_equations.png\")\n```\n\n```r\n#| echo: true\n#| fig-width: 100%\n#| fig-align: center\nsim = function(\n  N       = 10,     # number of units\n  T       = 10,     # number of time periods\n  gamma   = -0.5) { # effect of X on Z\n\n  # hardcoded values from Blackwell and Glynn's replication file\n  mu_1_1   = 0               # effect of X_l1 on Y\n  mu_2_01  = -0.1            # effect of X on Y\n  mu_2_11  = -0.1            # effect of X * X_l1 on Y\n  alpha1 = c(-0.23, 2.5)     # initial value of X\n  alpha2 = c(-1.3, 2.5, 1.5) # subsequent values of X\n\n  # store panel data as a bunch of NxT matrices\n  Y = X = Z = matrix(NA_real_, nrow = N, ncol = T)\n\n  # time invariant unit effects\n  U = rnorm(N, sd = .1)\n  eps1 = .8 + .9 * U\n\n  # first time period of each unit\n  Y_00 = eps1 + rnorm(N, sd = .1)\n  Y_01 = eps1 + mu_2_01 + rnorm(N, sd = .1)\n  Y_10 = Y_11 = Y_00\n  Z[, 1] = 1.7 * U + rnorm(N, .4, .1)\n  X_p = boot::inv.logit(alpha1[1] + alpha1[2] * Z)\n  X[, 1] = rbinom(N, 1, prob = X_p)\n  Y[, 1] = Y_01 * X[, 1] + Y_00 * (1 - X[, 1])\n\n  # recursive data generating process\n  for (i in 2:T) {\n\n    # potential outcomes\n    Y_11 = eps1 + mu_1_1 + mu_2_11 + rnorm(N, sd = .1)\n    Y_10 = eps1 + mu_1_1 + rnorm(N, sd = .1)\n    Y_01 = eps1 + mu_2_01 + rnorm(N, sd = .1)\n    Y_00 = eps1 + rnorm(N, sd = .1)\n\n    # potential confounders\n    Z_1 = 1 * gamma + 0.5 + 0.7 * U + rnorm(N, sd = .1)\n    Z_0 = 0 * gamma + 0.5 + 0.7 * U + rnorm(N, sd = .1)\n    Z[, i] = X[, i - 1] * Z_1 + (1 - X[, i - 1]) * Z_0\n    \n    # treatment\n    X_pr = alpha2[1] + alpha2[2] * Z[, i] + alpha2[3] * Y[, i - 1] + rnorm(N)\n    X[, i] = 1 * (X_pr > 0)\n\n    # outcome\n    Y[, i] = # control\n             Y_00 +\n             # effect of lagged X\n             X[, i - 1] * (Y_10 - Y_00) +\n             # effect of contemporaneous X\n             X[, i] * (Y_01 - Y_00) + \n             # effect of both (TODO: why is it \"-\"?)\n             X[, i - 1] * X[, i] * ((Y_11 - Y_01) - (Y_10 - Y_00)) \n  }\n\n  # reshape and combine matrices\n  out = list(X, Y, Z)\n  for (i in 1:3) {\n    out[[i]] = as.data.table(out[[i]])\n    out[[i]][, unit := 1:.N]\n    out[[i]] = melt(out[[i]], id.vars = \"unit\", variable.name = \"time\")\n    out[[i]] = out[[i]][, time := as.numeric(gsub(\"V\", \"\", time))]\n  }\n  colnames(out[[1]])[3] = \"X\"\n  colnames(out[[2]])[3] = \"Y\"\n  colnames(out[[3]])[3] = \"Z\"\n  out = Reduce(function(x, y) merge(x, y, by = c(\"unit\", \"time\")), out)\n\n  # lags\n  out[, `:=` (\n    Y_l1 = shift(Y),\n    Y_l2 = shift(Y, 2),\n    X_l1 = shift(X),\n    Z_l1 = shift(Z))]\n\n  return(out)\n\n}\n```\n\n= Fit function\n<fit-function>\nWe estimate five different models. Four of them were already reported in\nthe original paper. The last is a simple fixed effects model with a\ndummy variable for each unit. In principle, adjusting for unit fixed\neffects should close the backdoor through $U$ and reduce bias.\n\n```r\n#| echo: true\nfit = function(dat) {\n\n  results = list()\n\n  # 1. ADL (t-1)\n  pols = lm(Y ~ X + X_l1 + Y_l1 + Y_l2 + Z + Z_l1, data = dat)\n  co = coef(pols)\n  results[[\"ADL (t-1)\"]] = co[\"X_l1\"] + co[\"Y_l1\"] * co[\"X\"]\n\n  # 2. SNMM (t-1)\n  dat$Ytil = dat$Y - dat$X * coef(pols)[\"X\"]\n  pols2 = lm(Ytil ~ Y_l2 + X_l1 + Z_l1, data = dat) \n  results[[\"SNMM (t-1)\"]] = coef(pols2)[\"X_l1\"]\n\n  # 3. MSM (t-1)\n  ps.mod = glm(X ~ Y_l1 + Z + X_l1, data = dat, \n               na.action = na.exclude, family = binomial())\n  num.mod = glm(X ~ X_l1, data = dat, \n                na.action = na.exclude, family = binomial())\n  pscores = fitted(ps.mod) * dat$X + (1 - fitted(ps.mod)) * (1 - dat$X)\n  nscores = fitted(num.mod) * dat$X + (1 - fitted(num.mod)) * (1 - dat$X)\n  dat[, ws := nscores / pscores][\n      , cws := cumprod(ws), by = unit]\n  msm = lm(Y ~ X + X_l1, data = dat, weights = cws)\n  results[[\"MSM (t-1)\"]] = coef(msm)[\"X_l1\"]\n\n  # 4. Raw (t-1)\n  mod.raw = lm(Y ~ X + X_l1, data = dat)\n  results[[\"Raw (t-1)\"]] = coef(mod.raw)[\"X_l1\"]\n\n  # Extension: Fixed effects\n  mod.fe = lm(Y ~ X + X_l1 + factor(unit), data = dat, warn = FALSE)\n  results[[\"FE (t-1)\"]] = coef(mod.fe)[\"X_l1\"]\n\n  return(results)\n\n}\n```\n\n= Run the simulation\n<run-the-simulation>\nFirst, we use a `data.frame` store the parameter values that we want to\nuse for generating data. The `ID` column creates an identifier for the\n100 replications of the simulation experiment. If we wanted to run the\nexperiment 5000 times, we would simply change that variable.\n`expand.grid` create a `data.frame` with all the possible combinations\nof the supplied arguments:\n\n```r\n#| echo: true\n# simulation parameters\nparams <- expand.grid(\n  ID = 1:100,\n  N = c(20, 30, 50, 100),\n  T = c(20, 50),\n  gamma = c(0, -.5))\n\nhead(params)\n```\n\nThen we define a wrapper function to do all the steps for us and record\nthe DGP parameters for each simulation:\n\n```r\n#| echo: true\nmontecarlo = function(N, T, gamma) {\n  dat = sim(N = N, T = T, gamma = gamma)\n  res = fit(dat)\n  res[[\"N\"]] = N\n  res[[\"T\"]] = T\n  res[[\"gamma\"]] = ifelse(gamma == 0, \n                          \"Z exogenous\", \n                          \"Z endogenous\")\n  res\n}\n```\n\nFinally, we use the `mcMap` function from the `parallel` package (part\nof base `R`) to run the simulation using 8 cores:\n\n```r\n#| echo: true\nresults = parallel::mcMap(\n  montecarlo, \n  N = params$N, \n  T = params$T, \n  gamma = params$gamma, \n  mc.cores = 8)\n\n# combine and reshape results\nresults = rbindlist(results)\n\nresults = melt(\n  results, \n  id.vars = c(\"N\", \"T\", \"gamma\"), \n  variable.name = \"Model\")\n\n# calculate RMSE\ntruth = 0\nresults = results[\n  , .(rmse = sqrt(mean((value - truth)^2))), by = .(N, T, gamma, Model)][\n  , T := paste(\"T =\", T)]\n```\n\n= Results\n<results>\nWhen we plot the results, we find that our simulation results come very\nclose to those in the original article. Success!\n\nAlso, as expected, the fixed effects model seems to perform well.\n\n```r\n#| echo: true\n#| fig-caption: New simulation results.\n# plot results\nggplot(results, aes(N, rmse, color = Model)) +\n  geom_line() +\n  geom_point() +\n  facet_grid(T ~ gamma, scales = \"free\") + \n  theme_classic() +\n  labs(y = \"RMSE\", x = \"Number of units\") +\n  scale_y_continuous(breaks = c(0, .05, .1, .15), limits = c(0, .15)) +\n  scale_color_manual(values = c(\"#CC6677\", \"#332288\", \"#DDCC77\", \"#117733\",\n                                \"#88CCEE\", \"#882255\", \"#44AA99\", \"#999933\",\n                                \"#AA4499\", \"#DDDDDD\"))\n```\n\n```r\n#| echo: false\n#| fig-width: 100%\n#| fig-align: center\n#| fig-caption: Original simulation reported by Blackwell and Glynn (2018)\nknitr::include_graphics(\"BlaGly_replication.png\")\n```\n"</script>
 </head><body>
     <header class="academic-topbar">
@@ -843,27 +839,35 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
                 <span>Vincent Arel-Bundock</span>
                 
             </a>
-            <button class="academic-nav-toggle outline secondary" type="button" aria-controls="academic-menu" aria-expanded="false" aria-label="Toggle navigation">
+            <a class="academic-nav-toggle outline secondary" href="#academic-menu" aria-controls="academic-menu" aria-expanded="false" aria-label="Toggle navigation">
                 <span aria-hidden="true"></span>
                 <span aria-hidden="true"></span>
                 <span aria-hidden="true"></span>
-            </button>
+            </a>
             <div id="academic-menu" class="academic-menu">
                 
-                <a href="../../research.html">Research</a>
+                                <a href="../../research.html" aria-label="Research">Research</a>
                 
-                <a href="/files/arel-bundock_cv.pdf">CV</a>
+                                <a href="/files/arel-bundock_cv.pdf" aria-label="CV">CV</a>
                 
-                <a href="../../books.html">Books</a>
+                                <a href="../../books.html" aria-label="Books">Books</a>
                 
-                <a href="../../code.html">Code</a>
+                                <a href="../../code.html" aria-label="Code">Code</a>
                 
-                <a href="../../data.html">Data</a>
+                                <a href="../../data.html" aria-label="Data">Data</a>
                 
-                <a href="../../blog.html">Blog</a>
+                                <a href="../../blog.html" aria-label="Blog">Blog</a>
                 
                 
                 
+                                <a href="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en" aria-label="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M5.242 13.769L0 9.5L12 0l12 9.5l-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269M12 10a7 7 0 1 0 0 14a7 7 0 0 0 0-14"/></svg></span></a>
+                
+                                <a href="https://www.github.com/vincentarelbundock" aria-label="https://www.github.com/vincentarelbundock"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span></a>
+                
+                                <a href="mailto:vincent.arel-bundock@umontreal.ca" aria-label="mailto:vincent.arel-bundock@umontreal.ca"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></svg></span></a>
+                
+                
+                <button class="academic-theme-toggle outline secondary" type="button" aria-label="Theme" title="Theme" data-calepin-theme-toggle data-calepin-theme-storage-key="calepin-academic-theme">Theme</button>
                 
                 <select class="academic-language-picker" aria-label="Language" data-calepin-language-picker>
                     
@@ -874,189 +878,188 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
                 </select>
                 
                 
-                <button id="academic-theme-toggle" class="academic-theme-toggle outline secondary" type="button" aria-label="Theme: Auto" title="Theme: Auto" data-calepin-theme-toggle data-calepin-theme-storage-key="calepin-academic-theme">
-                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18" fill="currentColor" opacity="0.32" stroke="none"></path></svg>
-                </button>
             </div>
         </nav>
     </header>
-    <main class="academic-main">
-        <h2 id="marginal-structural-models-a-simulation-with-r-and-data-table">Marginal Structural Models: A Simulation With <code>R</code> and <code>data.table</code></h2><p>Andrew Heiss recently published a series of <a href="https://www.andrewheiss.com/blog/2020/12/03/ipw-tscs-msm/">cool blog posts</a> about his <a href="https://www.andrewheiss.com/blog/2021/01/15/msm-gee-multilevel/">exploration of inverse probability weights for marginal structural models (MSM)</a>. Inspired by his work, I decided to look into this a bit too. This notebook has four objectives:</p><ol><li>Replicate the simulation from an article by @BlaGly2018 who advocate the use of MSM for causal inference with panel data.</li><li>Extend their simulation by adding a simple fixed effects model.</li><li>Provide well-annotated code for readers who may want to estimate their own MSMs.</li><li>Illustrate an easy way to run simulations in parallel using <code>R</code>’s <code>mcMap</code> function.</li></ol><p>This image is taken from @BlaGly2018 and describes the data generating process that the authors consider in their simulations:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">knitr::<span class="calepin-syntax-function">include_graphics</span>(<span class="calepin-syntax-operator">"</span>BlaGly_dag.png<span class="calepin-syntax-operator">"</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] "BlaGly_dag.png"
+    <main class="academic-main" data-pagefind-body>
+        <h2 id="marginal-structural-models-a-simulation-with-r-and-data-table">Marginal Structural Models: A Simulation With <code>R</code> and <code>data.table</code></h2><p>Andrew Heiss recently published a series of <a href="https://www.andrewheiss.com/blog/2020/12/03/ipw-tscs-msm/">cool blog posts</a> about his <a href="https://www.andrewheiss.com/blog/2021/01/15/msm-gee-multilevel/">exploration of inverse probability weights for marginal structural models (MSM)</a>. Inspired by his work, I decided to look into this a bit too. This notebook has four objectives:</p><ol><li>Replicate the simulation from an article by @BlaGly2018 who advocate the use of MSM for causal inference with panel data.</li><li>Extend their simulation by adding a simple fixed effects model.</li><li>Provide well-annotated code for readers who may want to estimate their own MSMs.</li><li>Illustrate an easy way to run simulations in parallel using <code>R</code>’s <code>mcMap</code> function.</li></ol><p>This image is taken from @BlaGly2018 and describes the data generating process that the authors consider in their simulations:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">knitr::<span class="calepin-syntax-t1">include_graphics</span>(<span class="calepin-syntax-t3">"</span>BlaGly_dag.png<span class="calepin-syntax-t3">"</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] "BlaGly_dag.png"
 attr(,"class")
-[1] "knit_image_paths" "knit_asis"</code></pre></div><p>In this DAG, <math><mi>𝑌</mi></math> is the dependent variable, <math><mi>𝑋</mi></math> is the explanator, <math><mi>𝑍</mi></math> is a time-varying confounder, and <math><mi>𝑈</mi></math> is a time-invariant unit-specific and unmeasured confounder.</p><p>Our goal is to estimate two quantities: (1) the lagged effect of <math><msub><mi>𝑋</mi><mrow><mi>𝑡</mi><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msub></math> on <math><msub><mi>𝑌</mi><mi>𝑡</mi></msub></math>, and (2) the contemporaneous effect of <math><msub><mi>𝑋</mi><mi>𝑡</mi></msub></math> on <math><msub><mi>𝑌</mi><mi>𝑡</mi></msub></math>. The DAG shows that the former should be zero: there are no arrows from <math><msub><mi>𝑋</mi><mrow><mi>𝑡</mi><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msub></math> to <math><msub><mi>𝑌</mi><mi>𝑡</mi></msub></math>, except through <math><msub><mi>𝑋</mi><mi>𝑡</mi></msub></math>.</p><p>As @BlaGly2018 point out, in order to estimate the effect of <math><msub><mi>𝑋</mi><mi>𝑡</mi></msub></math> on <math><msub><mi>𝑌</mi><mi>𝑡</mi></msub></math>, we must adjust for <math><msub><mi>𝑍</mi><mi>𝑡</mi></msub></math>, otherwise <math><mi>𝑈</mi></math> will confound the results (there is a backdoor path through <math><mi>𝑈</mi></math>). Unfortunately, when there is a relationship between <math><msub><mi>𝑋</mi><mrow><mi>𝑡</mi><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msub></math> and <math><msub><mi>𝑍</mi><mi>𝑡</mi></msub></math> (the red dotted arrow), adjusting for <math><msub><mi>𝑍</mi><mi>𝑡</mi></msub></math> also introduces a bias because <math><msub><mi>𝑍</mi><mi>𝑡</mi></msub></math> is post-treatment with respect to <math><msub><mi>𝑋</mi><mrow><mi>𝑡</mi><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msub></math>. As a result, the standard autoregressive distributed lag model (ADL) will often produce bad results.</p><p>The solution recommended by @BlaGly2018 is to use a Marginal Structural Model (MSM) or a Structural Nested Mean Model (SNMM). The authors do a good job of describing both approaches, and interested readers should refer to the article for background. But roughly speaking, the MSM approach involves estimating a weighted regression model of <math><msub><mi>𝑌</mi><mi>𝑡</mi></msub></math> on <math><msub><mi>𝑋</mi><mi>𝑡</mi></msub></math> and <math><msub><mi>𝑋</mi><mrow><mi>𝑡</mi><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msub></math>, with weights defined as:</p><math display="block"><msub><mi>𝑤</mi><mrow><mi>𝑖</mi><mi>𝑡</mi></mrow></msub><mo>=</mo><munderover><mo form="prefix" lspace="0em">∏</mo><mrow><mi>𝑡</mi><mo lspace="0em" rspace="0em">=</mo><mn>1</mn></mrow><mi>𝑡</mi></munderover><mfrac><mrow><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><msub><mi>𝑋</mi><mrow><mi>𝑖</mi><mi>𝑡</mi></mrow></msub><mo lspace="0em" rspace="0em">|</mo><msub><mi>𝑋</mi><mrow><mi>𝑖</mi><mi>𝑡</mi><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><msub><mi>𝑋</mi><mrow><mi>𝑖</mi><mi>𝑡</mi></mrow></msub><mo lspace="0em" rspace="0em">|</mo><msub><mi>𝑋</mi><mrow><mi>𝑖</mi><mi>𝑡</mi><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>𝑍</mi><mrow><mi>𝑖</mi><mi>𝑡</mi></mrow></msub><mo>,</mo><msub><mi>𝑌</mi><mrow><mi>𝑖</mi><mi>𝑡</mi><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></mrow></mfrac></math><p>The SNMM approach involves estimating an auxiliary model, using that model to transform the dependent variable, and then estimating the final SNMM model (see pp.7-9 or the code below).</p><p>To organize our simulation, we will use three functions:</p><ol><li><code>sim</code>: a function to simulate data that conform to the DAG.</li><li><code>fit</code>: a function that estimates 5 models and returns the estimated effect of <math><msub><mi>𝑋</mi><mrow><mi>𝑡</mi><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msub></math> for each model in a named list.</li><li><code>montecarlo</code>: a wrapper function that calls both <code>sim</code> and <code>fit</code>.</li></ol><p>This setup will allow us to run simulations in parallel for many replications and many different data generating processes.</p><p>We will use only two packages for this:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">library</span>(data.table)
-<span class="calepin-syntax-function">library</span>(ggplot2)</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>package ‘data.table’ was built under R version 4.5.2
-package ‘ggplot2’ was built under R version 4.5.2</code></pre></div><h2 id="data-simulation">Data simulation</h2><p>The data generating process follows these rules:<sup id="loc-1" role="doc-noteref"><a href="#loc-2">1</a></sup></p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">knitr::<span class="calepin-syntax-function">include_graphics</span>(<span class="calepin-syntax-operator">"</span>BlaGly_equations.png<span class="calepin-syntax-operator">"</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] "BlaGly_equations.png"
+[1] "knit_image_paths" "knit_asis"</code></pre></div><p>In this DAG, <math><mi>𝑌</mi></math> is the dependent variable, <math><mi>𝑋</mi></math> is the explanator, <math><mi>𝑍</mi></math> is a time-varying confounder, and <math><mi>𝑈</mi></math> is a time-invariant unit-specific and unmeasured confounder.</p><p>Our goal is to estimate two quantities: (1) the lagged effect of <math><msub><mi>𝑋</mi><mrow><mi>𝑡</mi><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msub></math> on <math><msub><mi>𝑌</mi><mi>𝑡</mi></msub></math>, and (2) the contemporaneous effect of <math><msub><mi>𝑋</mi><mi>𝑡</mi></msub></math> on <math><msub><mi>𝑌</mi><mi>𝑡</mi></msub></math>. The DAG shows that the former should be zero: there are no arrows from <math><msub><mi>𝑋</mi><mrow><mi>𝑡</mi><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msub></math> to <math><msub><mi>𝑌</mi><mi>𝑡</mi></msub></math>, except through <math><msub><mi>𝑋</mi><mi>𝑡</mi></msub></math>.</p><p>As @BlaGly2018 point out, in order to estimate the effect of <math><msub><mi>𝑋</mi><mi>𝑡</mi></msub></math> on <math><msub><mi>𝑌</mi><mi>𝑡</mi></msub></math>, we must adjust for <math><msub><mi>𝑍</mi><mi>𝑡</mi></msub></math>, otherwise <math><mi>𝑈</mi></math> will confound the results (there is a backdoor path through <math><mi>𝑈</mi></math>). Unfortunately, when there is a relationship between <math><msub><mi>𝑋</mi><mrow><mi>𝑡</mi><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msub></math> and <math><msub><mi>𝑍</mi><mi>𝑡</mi></msub></math> (the red dotted arrow), adjusting for <math><msub><mi>𝑍</mi><mi>𝑡</mi></msub></math> also introduces a bias because <math><msub><mi>𝑍</mi><mi>𝑡</mi></msub></math> is post-treatment with respect to <math><msub><mi>𝑋</mi><mrow><mi>𝑡</mi><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msub></math>. As a result, the standard autoregressive distributed lag model (ADL) will often produce bad results.</p><p>The solution recommended by @BlaGly2018 is to use a Marginal Structural Model (MSM) or a Structural Nested Mean Model (SNMM). The authors do a good job of describing both approaches, and interested readers should refer to the article for background. But roughly speaking, the MSM approach involves estimating a weighted regression model of <math><msub><mi>𝑌</mi><mi>𝑡</mi></msub></math> on <math><msub><mi>𝑋</mi><mi>𝑡</mi></msub></math> and <math><msub><mi>𝑋</mi><mrow><mi>𝑡</mi><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msub></math>, with weights defined as:</p><math display="block"><msub><mi>𝑤</mi><mrow><mi>𝑖</mi><mi>𝑡</mi></mrow></msub><mo>=</mo><munderover><mo form="prefix" lspace="0em">∏</mo><mrow><mi>𝑡</mi><mo lspace="0em" rspace="0em">=</mo><mn>1</mn></mrow><mi>𝑡</mi></munderover><mfrac><mrow><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><msub><mi>𝑋</mi><mrow><mi>𝑖</mi><mi>𝑡</mi></mrow></msub><mo lspace="0em" rspace="0em">|</mo><msub><mi>𝑋</mi><mrow><mi>𝑖</mi><mi>𝑡</mi><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><msub><mi>𝑋</mi><mrow><mi>𝑖</mi><mi>𝑡</mi></mrow></msub><mo lspace="0em" rspace="0em">|</mo><msub><mi>𝑋</mi><mrow><mi>𝑖</mi><mi>𝑡</mi><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>𝑍</mi><mrow><mi>𝑖</mi><mi>𝑡</mi></mrow></msub><mo>,</mo><msub><mi>𝑌</mi><mrow><mi>𝑖</mi><mi>𝑡</mi><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></mrow></mfrac></math><p>The SNMM approach involves estimating an auxiliary model, using that model to transform the dependent variable, and then estimating the final SNMM model (see pp.7-9 or the code below).</p><p>To organize our simulation, we will use three functions:</p><ol><li><code>sim</code>: a function to simulate data that conform to the DAG.</li><li><code>fit</code>: a function that estimates 5 models and returns the estimated effect of <math><msub><mi>𝑋</mi><mrow><mi>𝑡</mi><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msub></math> for each model in a named list.</li><li><code>montecarlo</code>: a wrapper function that calls both <code>sim</code> and <code>fit</code>.</li></ol><p>This setup will allow us to run simulations in parallel for many replications and many different data generating processes.</p><p>We will use only two packages for this:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">library</span>(data.table)
+<span class="calepin-syntax-t1">library</span>(ggplot2)</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>package ‘data.table’ was built under R version 4.5.2
+package ‘ggplot2’ was built under R version 4.5.2</code></pre></div><h2 id="data-simulation">Data simulation</h2><p>The data generating process follows these rules:<sup id="loc-1" role="doc-noteref"><a href="#loc-2">1</a></sup></p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">knitr::<span class="calepin-syntax-t1">include_graphics</span>(<span class="calepin-syntax-t3">"</span>BlaGly_equations.png<span class="calepin-syntax-t3">"</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] "BlaGly_equations.png"
 attr(,"class")
-[1] "knit_image_paths" "knit_asis"</code></pre></div><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">sim</span> = function(
-  <span class="calepin-syntax-parameter">N</span>       = <span class="calepin-syntax-number">10</span><span class="calepin-syntax-operator">,</span>     <span class="calepin-syntax-operator">#</span> number of units
-  <span class="calepin-syntax-parameter">T</span>       = <span class="calepin-syntax-number">10</span><span class="calepin-syntax-operator">,</span>     <span class="calepin-syntax-operator">#</span> number of time periods
-  <span class="calepin-syntax-parameter">gamma</span>   = <span class="calepin-syntax-operator">-</span><span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">5</span>) { <span class="calepin-syntax-operator">#</span> effect of X on Z
+[1] "knit_image_paths" "knit_asis"</code></pre></div><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">sim</span> <span class="calepin-syntax-t4">=</span> function(
+  <span class="calepin-syntax-t5">N</span>       <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">10</span><span class="calepin-syntax-t3">,</span>     <span class="calepin-syntax-t3">#</span> number of units
+  <span class="calepin-syntax-t5">T</span>       <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">10</span><span class="calepin-syntax-t3">,</span>     <span class="calepin-syntax-t3">#</span> number of time periods
+  <span class="calepin-syntax-t5">gamma</span>   <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">-</span><span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">5</span>) { <span class="calepin-syntax-t3">#</span> effect of X on Z
 
-  <span class="calepin-syntax-operator">#</span> hardcoded values from Blackwell and Glynn's replication file
-  mu_1_1   = <span class="calepin-syntax-number">0</span>               <span class="calepin-syntax-operator">#</span> effect of X_l1 on Y
-  mu_2_01  = <span class="calepin-syntax-operator">-</span><span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">1</span>            <span class="calepin-syntax-operator">#</span> effect of X on Y
-  mu_2_11  = <span class="calepin-syntax-operator">-</span><span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">1</span>            <span class="calepin-syntax-operator">#</span> effect of X * X_l1 on Y
-  alpha1 = <span class="calepin-syntax-function">c</span>(<span class="calepin-syntax-operator">-</span><span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">23</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">2</span><span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">5</span>)     <span class="calepin-syntax-operator">#</span> initial value of X
-  alpha2 = <span class="calepin-syntax-function">c</span>(<span class="calepin-syntax-operator">-</span><span class="calepin-syntax-number">1</span><span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">3</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">2</span><span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">5</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">1</span><span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">5</span>) <span class="calepin-syntax-operator">#</span> subsequent values of X
+  <span class="calepin-syntax-t3">#</span> hardcoded values from Blackwell and Glynn's replication file
+  mu_1_1   <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">0</span>               <span class="calepin-syntax-t3">#</span> effect of X_l1 on Y
+  mu_2_01  <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">-</span><span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">1</span>            <span class="calepin-syntax-t3">#</span> effect of X on Y
+  mu_2_11  <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">-</span><span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">1</span>            <span class="calepin-syntax-t3">#</span> effect of X * X_l1 on Y
+  alpha1 <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">c</span>(<span class="calepin-syntax-t3">-</span><span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">23</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">2</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">5</span>)     <span class="calepin-syntax-t3">#</span> initial value of X
+  alpha2 <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">c</span>(<span class="calepin-syntax-t3">-</span><span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">3</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">2</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">5</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">5</span>) <span class="calepin-syntax-t3">#</span> subsequent values of X
 
-  <span class="calepin-syntax-operator">#</span> store panel data as a bunch of NxT matrices
-  Y = X = Z = <span class="calepin-syntax-function">matrix</span>(NA_real_<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">nrow</span> = N<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">ncol</span> = T)
+  <span class="calepin-syntax-t3">#</span> store panel data as a bunch of NxT matrices
+  Y <span class="calepin-syntax-t4">=</span> X <span class="calepin-syntax-t4">=</span> Z <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">matrix</span>(NA_real_<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">nrow</span> <span class="calepin-syntax-t4">=</span> N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">ncol</span> <span class="calepin-syntax-t4">=</span> T)
 
-  <span class="calepin-syntax-operator">#</span> time invariant unit effects
-  U = <span class="calepin-syntax-function">rnorm</span>(N<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">sd</span> = <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">1</span>)
-  eps1 = <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">8</span> <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">9</span> <span class="calepin-syntax-operator">*</span> U
+  <span class="calepin-syntax-t3">#</span> time invariant unit effects
+  U <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">rnorm</span>(N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">sd</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">1</span>)
+  eps1 <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">8</span> <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">9</span> <span class="calepin-syntax-t3">*</span> U
 
-  <span class="calepin-syntax-operator">#</span> first time period of each unit
-  Y_00 = eps1 <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">rnorm</span>(N<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">sd</span> = <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">1</span>)
-  Y_01 = eps1 <span class="calepin-syntax-operator">+</span> mu_2_01 <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">rnorm</span>(N<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">sd</span> = <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">1</span>)
-  Y_10 = Y_11 = Y_00
-  Z[<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">1</span>] = <span class="calepin-syntax-number">1</span><span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">7</span> <span class="calepin-syntax-operator">*</span> U <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">rnorm</span>(N<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">4</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">1</span>)
-  X_p = boot::<span class="calepin-syntax-function">inv.logit</span>(alpha1[<span class="calepin-syntax-number">1</span>] <span class="calepin-syntax-operator">+</span> alpha1[<span class="calepin-syntax-number">2</span>] <span class="calepin-syntax-operator">*</span> Z)
-  X[<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">1</span>] = <span class="calepin-syntax-function">rbinom</span>(N<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">1</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">prob</span> = X_p)
-  Y[<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">1</span>] = Y_01 <span class="calepin-syntax-operator">*</span> X[<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">1</span>] <span class="calepin-syntax-operator">+</span> Y_00 <span class="calepin-syntax-operator">*</span> (<span class="calepin-syntax-number">1</span> <span class="calepin-syntax-operator">-</span> X[<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">1</span>])
+  <span class="calepin-syntax-t3">#</span> first time period of each unit
+  Y_00 <span class="calepin-syntax-t4">=</span> eps1 <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">rnorm</span>(N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">sd</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">1</span>)
+  Y_01 <span class="calepin-syntax-t4">=</span> eps1 <span class="calepin-syntax-t3">+</span> mu_2_01 <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">rnorm</span>(N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">sd</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">1</span>)
+  Y_10 <span class="calepin-syntax-t4">=</span> Y_11 <span class="calepin-syntax-t4">=</span> Y_00
+  Z[<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">1</span>] <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">7</span> <span class="calepin-syntax-t3">*</span> U <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">rnorm</span>(N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">4</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">1</span>)
+  X_p <span class="calepin-syntax-t4">=</span> boot::<span class="calepin-syntax-t1">inv.logit</span>(alpha1[<span class="calepin-syntax-t2">1</span>] <span class="calepin-syntax-t3">+</span> alpha1[<span class="calepin-syntax-t2">2</span>] <span class="calepin-syntax-t3">*</span> Z)
+  X[<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">1</span>] <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">rbinom</span>(N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">prob</span> <span class="calepin-syntax-t4">=</span> X_p)
+  Y[<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">1</span>] <span class="calepin-syntax-t4">=</span> Y_01 <span class="calepin-syntax-t3">*</span> X[<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">1</span>] <span class="calepin-syntax-t3">+</span> Y_00 <span class="calepin-syntax-t3">*</span> (<span class="calepin-syntax-t2">1</span> <span class="calepin-syntax-t3">-</span> X[<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">1</span>])
 
-  <span class="calepin-syntax-operator">#</span> recursive data generating process
-  for (i <span class="calepin-syntax-operator">in</span> <span class="calepin-syntax-number">2</span>:T) {
+  <span class="calepin-syntax-t3">#</span> recursive data generating process
+  for (i <span class="calepin-syntax-t3">in</span> <span class="calepin-syntax-t2">2</span>:T) {
 
-    <span class="calepin-syntax-operator">#</span> potential outcomes
-    Y_11 = eps1 <span class="calepin-syntax-operator">+</span> mu_1_1 <span class="calepin-syntax-operator">+</span> mu_2_11 <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">rnorm</span>(N<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">sd</span> = <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">1</span>)
-    Y_10 = eps1 <span class="calepin-syntax-operator">+</span> mu_1_1 <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">rnorm</span>(N<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">sd</span> = <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">1</span>)
-    Y_01 = eps1 <span class="calepin-syntax-operator">+</span> mu_2_01 <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">rnorm</span>(N<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">sd</span> = <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">1</span>)
-    Y_00 = eps1 <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">rnorm</span>(N<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">sd</span> = <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">1</span>)
+    <span class="calepin-syntax-t3">#</span> potential outcomes
+    Y_11 <span class="calepin-syntax-t4">=</span> eps1 <span class="calepin-syntax-t3">+</span> mu_1_1 <span class="calepin-syntax-t3">+</span> mu_2_11 <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">rnorm</span>(N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">sd</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">1</span>)
+    Y_10 <span class="calepin-syntax-t4">=</span> eps1 <span class="calepin-syntax-t3">+</span> mu_1_1 <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">rnorm</span>(N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">sd</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">1</span>)
+    Y_01 <span class="calepin-syntax-t4">=</span> eps1 <span class="calepin-syntax-t3">+</span> mu_2_01 <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">rnorm</span>(N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">sd</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">1</span>)
+    Y_00 <span class="calepin-syntax-t4">=</span> eps1 <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">rnorm</span>(N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">sd</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">1</span>)
 
-    <span class="calepin-syntax-operator">#</span> potential confounders
-    Z_1 = <span class="calepin-syntax-number">1</span> <span class="calepin-syntax-operator">*</span> gamma <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">5</span> <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">7</span> <span class="calepin-syntax-operator">*</span> U <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">rnorm</span>(N<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">sd</span> = <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">1</span>)
-    Z_0 = <span class="calepin-syntax-number">0</span> <span class="calepin-syntax-operator">*</span> gamma <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">5</span> <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">7</span> <span class="calepin-syntax-operator">*</span> U <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">rnorm</span>(N<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">sd</span> = <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">1</span>)
-    Z[<span class="calepin-syntax-operator">,</span> i] = X[<span class="calepin-syntax-operator">,</span> i <span class="calepin-syntax-operator">-</span> <span class="calepin-syntax-number">1</span>] <span class="calepin-syntax-operator">*</span> Z_1 <span class="calepin-syntax-operator">+</span> (<span class="calepin-syntax-number">1</span> <span class="calepin-syntax-operator">-</span> X[<span class="calepin-syntax-operator">,</span> i <span class="calepin-syntax-operator">-</span> <span class="calepin-syntax-number">1</span>]) <span class="calepin-syntax-operator">*</span> Z_0
+    <span class="calepin-syntax-t3">#</span> potential confounders
+    Z_1 <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">1</span> <span class="calepin-syntax-t3">*</span> gamma <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">5</span> <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">7</span> <span class="calepin-syntax-t3">*</span> U <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">rnorm</span>(N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">sd</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">1</span>)
+    Z_0 <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">0</span> <span class="calepin-syntax-t3">*</span> gamma <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">5</span> <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">7</span> <span class="calepin-syntax-t3">*</span> U <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">rnorm</span>(N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">sd</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">1</span>)
+    Z[<span class="calepin-syntax-t3">,</span> i] <span class="calepin-syntax-t4">=</span> X[<span class="calepin-syntax-t3">,</span> i <span class="calepin-syntax-t3">-</span> <span class="calepin-syntax-t2">1</span>] <span class="calepin-syntax-t3">*</span> Z_1 <span class="calepin-syntax-t3">+</span> (<span class="calepin-syntax-t2">1</span> <span class="calepin-syntax-t3">-</span> X[<span class="calepin-syntax-t3">,</span> i <span class="calepin-syntax-t3">-</span> <span class="calepin-syntax-t2">1</span>]) <span class="calepin-syntax-t3">*</span> Z_0
     
-    <span class="calepin-syntax-operator">#</span> treatment
-    X_pr = alpha2[<span class="calepin-syntax-number">1</span>] <span class="calepin-syntax-operator">+</span> alpha2[<span class="calepin-syntax-number">2</span>] <span class="calepin-syntax-operator">*</span> Z[<span class="calepin-syntax-operator">,</span> i] <span class="calepin-syntax-operator">+</span> alpha2[<span class="calepin-syntax-number">3</span>] <span class="calepin-syntax-operator">*</span> Y[<span class="calepin-syntax-operator">,</span> i <span class="calepin-syntax-operator">-</span> <span class="calepin-syntax-number">1</span>] <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">rnorm</span>(N)
-    X[<span class="calepin-syntax-operator">,</span> i] = <span class="calepin-syntax-number">1</span> <span class="calepin-syntax-operator">*</span> (X_pr <span class="calepin-syntax-operator">></span> <span class="calepin-syntax-number">0</span>)
+    <span class="calepin-syntax-t3">#</span> treatment
+    X_pr <span class="calepin-syntax-t4">=</span> alpha2[<span class="calepin-syntax-t2">1</span>] <span class="calepin-syntax-t3">+</span> alpha2[<span class="calepin-syntax-t2">2</span>] <span class="calepin-syntax-t3">*</span> Z[<span class="calepin-syntax-t3">,</span> i] <span class="calepin-syntax-t3">+</span> alpha2[<span class="calepin-syntax-t2">3</span>] <span class="calepin-syntax-t3">*</span> Y[<span class="calepin-syntax-t3">,</span> i <span class="calepin-syntax-t3">-</span> <span class="calepin-syntax-t2">1</span>] <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">rnorm</span>(N)
+    X[<span class="calepin-syntax-t3">,</span> i] <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">1</span> <span class="calepin-syntax-t3">*</span> (X_pr <span class="calepin-syntax-t3">></span> <span class="calepin-syntax-t2">0</span>)
 
-    <span class="calepin-syntax-operator">#</span> outcome
-    Y[<span class="calepin-syntax-operator">,</span> i] = <span class="calepin-syntax-operator">#</span> control
-             Y_00 <span class="calepin-syntax-operator">+</span>
-             <span class="calepin-syntax-operator">#</span> effect of lagged X
-             X[<span class="calepin-syntax-operator">,</span> i <span class="calepin-syntax-operator">-</span> <span class="calepin-syntax-number">1</span>] <span class="calepin-syntax-operator">*</span> (Y_10 <span class="calepin-syntax-operator">-</span> Y_00) <span class="calepin-syntax-operator">+</span>
-             <span class="calepin-syntax-operator">#</span> effect of contemporaneous X
-             X[<span class="calepin-syntax-operator">,</span> i] <span class="calepin-syntax-operator">*</span> (Y_01 <span class="calepin-syntax-operator">-</span> Y_00) <span class="calepin-syntax-operator">+</span> 
-             <span class="calepin-syntax-operator">#</span> effect of both (TODO: why is it "-"?)
-             X[<span class="calepin-syntax-operator">,</span> i <span class="calepin-syntax-operator">-</span> <span class="calepin-syntax-number">1</span>] <span class="calepin-syntax-operator">*</span> X[<span class="calepin-syntax-operator">,</span> i] <span class="calepin-syntax-operator">*</span> ((Y_11 <span class="calepin-syntax-operator">-</span> Y_01) <span class="calepin-syntax-operator">-</span> (Y_10 <span class="calepin-syntax-operator">-</span> Y_00)) 
+    <span class="calepin-syntax-t3">#</span> outcome
+    Y[<span class="calepin-syntax-t3">,</span> i] <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">#</span> control
+             Y_00 <span class="calepin-syntax-t3">+</span>
+             <span class="calepin-syntax-t3">#</span> effect of lagged X
+             X[<span class="calepin-syntax-t3">,</span> i <span class="calepin-syntax-t3">-</span> <span class="calepin-syntax-t2">1</span>] <span class="calepin-syntax-t3">*</span> (Y_10 <span class="calepin-syntax-t3">-</span> Y_00) <span class="calepin-syntax-t3">+</span>
+             <span class="calepin-syntax-t3">#</span> effect of contemporaneous X
+             X[<span class="calepin-syntax-t3">,</span> i] <span class="calepin-syntax-t3">*</span> (Y_01 <span class="calepin-syntax-t3">-</span> Y_00) <span class="calepin-syntax-t3">+</span> 
+             <span class="calepin-syntax-t3">#</span> effect of both (TODO: why is it "-"?)
+             X[<span class="calepin-syntax-t3">,</span> i <span class="calepin-syntax-t3">-</span> <span class="calepin-syntax-t2">1</span>] <span class="calepin-syntax-t3">*</span> X[<span class="calepin-syntax-t3">,</span> i] <span class="calepin-syntax-t3">*</span> ((Y_11 <span class="calepin-syntax-t3">-</span> Y_01) <span class="calepin-syntax-t3">-</span> (Y_10 <span class="calepin-syntax-t3">-</span> Y_00)) 
   }
 
-  <span class="calepin-syntax-operator">#</span> reshape and combine matrices
-  out = list(X<span class="calepin-syntax-operator">,</span> Y<span class="calepin-syntax-operator">,</span> Z)
-  for (i <span class="calepin-syntax-operator">in</span> <span class="calepin-syntax-number">1</span>:<span class="calepin-syntax-number">3</span>) {
-    out[[i]] = <span class="calepin-syntax-function">as.data.table</span>(out[[i]])
-    out[[i]][<span class="calepin-syntax-operator">,</span> unit <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-number">1</span>:.N]
-    out[[i]] = <span class="calepin-syntax-function">melt</span>(out[[i]]<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">id.vars</span> = <span class="calepin-syntax-operator">"</span>unit<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">variable.name</span> = <span class="calepin-syntax-operator">"</span>time<span class="calepin-syntax-operator">"</span>)
-    out[[i]] = out[[i]][<span class="calepin-syntax-operator">,</span> time <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-function">as.numeric</span>(<span class="calepin-syntax-function">gsub</span>(<span class="calepin-syntax-operator">"</span>V<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span> time))]
+  <span class="calepin-syntax-t3">#</span> reshape and combine matrices
+  out <span class="calepin-syntax-t4">=</span> list(X<span class="calepin-syntax-t3">,</span> Y<span class="calepin-syntax-t3">,</span> Z)
+  for (i <span class="calepin-syntax-t3">in</span> <span class="calepin-syntax-t2">1</span>:<span class="calepin-syntax-t2">3</span>) {
+    out[[i]] <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">as.data.table</span>(out[[i]])
+    out[[i]][<span class="calepin-syntax-t3">,</span> unit <span class="calepin-syntax-t3">:=</span> <span class="calepin-syntax-t2">1</span>:.N]
+    out[[i]] <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">melt</span>(out[[i]]<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">id.vars</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>unit<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">variable.name</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>time<span class="calepin-syntax-t3">"</span>)
+    out[[i]] <span class="calepin-syntax-t4">=</span> out[[i]][<span class="calepin-syntax-t3">,</span> time <span class="calepin-syntax-t3">:=</span> <span class="calepin-syntax-t1">as.numeric</span>(<span class="calepin-syntax-t1">gsub</span>(<span class="calepin-syntax-t3">"</span>V<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> time))]
   }
-  <span class="calepin-syntax-function">colnames</span>(out[[<span class="calepin-syntax-number">1</span>]])[<span class="calepin-syntax-number">3</span>] = <span class="calepin-syntax-operator">"</span>X<span class="calepin-syntax-operator">"</span>
-  <span class="calepin-syntax-function">colnames</span>(out[[<span class="calepin-syntax-number">2</span>]])[<span class="calepin-syntax-number">3</span>] = <span class="calepin-syntax-operator">"</span>Y<span class="calepin-syntax-operator">"</span>
-  <span class="calepin-syntax-function">colnames</span>(out[[<span class="calepin-syntax-number">3</span>]])[<span class="calepin-syntax-number">3</span>] = <span class="calepin-syntax-operator">"</span>Z<span class="calepin-syntax-operator">"</span>
-  out = <span class="calepin-syntax-function">Reduce</span>(function(<span class="calepin-syntax-parameter">x</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">y</span>) <span class="calepin-syntax-function">merge</span>(x<span class="calepin-syntax-operator">,</span> y<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">by</span> = <span class="calepin-syntax-function">c</span>(<span class="calepin-syntax-operator">"</span>unit<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">"</span>time<span class="calepin-syntax-operator">"</span>))<span class="calepin-syntax-operator">,</span> out)
+  <span class="calepin-syntax-t1">colnames</span>(out[[<span class="calepin-syntax-t2">1</span>]])[<span class="calepin-syntax-t2">3</span>] <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>X<span class="calepin-syntax-t3">"</span>
+  <span class="calepin-syntax-t1">colnames</span>(out[[<span class="calepin-syntax-t2">2</span>]])[<span class="calepin-syntax-t2">3</span>] <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>Y<span class="calepin-syntax-t3">"</span>
+  <span class="calepin-syntax-t1">colnames</span>(out[[<span class="calepin-syntax-t2">3</span>]])[<span class="calepin-syntax-t2">3</span>] <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>Z<span class="calepin-syntax-t3">"</span>
+  out <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">Reduce</span>(function(<span class="calepin-syntax-t5">x</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">y</span>) <span class="calepin-syntax-t1">merge</span>(x<span class="calepin-syntax-t3">,</span> y<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">by</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">c</span>(<span class="calepin-syntax-t3">"</span>unit<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">"</span>time<span class="calepin-syntax-t3">"</span>))<span class="calepin-syntax-t3">,</span> out)
 
-  <span class="calepin-syntax-operator">#</span> lags
-  out[<span class="calepin-syntax-operator">,</span> `:=` (
-    Y_l1 = <span class="calepin-syntax-function">shift</span>(Y),
-    Y_l2 = <span class="calepin-syntax-function">shift</span>(Y<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">2</span>),
-    X_l1 = <span class="calepin-syntax-function">shift</span>(X),
-    Z_l1 = <span class="calepin-syntax-function">shift</span>(Z))]
+  <span class="calepin-syntax-t3">#</span> lags
+  out[<span class="calepin-syntax-t3">,</span> `:=` (
+    Y_l1 <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">shift</span>(Y),
+    Y_l2 <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">shift</span>(Y<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">2</span>),
+    X_l1 <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">shift</span>(X),
+    Z_l1 <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">shift</span>(Z))]
 
   return(out)
 
-}</code></pre></div><h2 id="fit-function">Fit function</h2><p>We estimate five different models. Four of them were already reported in the original paper. The last is a simple fixed effects model with a dummy variable for each unit. In principle, adjusting for unit fixed effects should close the backdoor through <math><mi>𝑈</mi></math> and reduce bias.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">fit</span> = function(<span class="calepin-syntax-parameter">dat</span>) {
+}</code></pre></div><h2 id="fit-function">Fit function</h2><p>We estimate five different models. Four of them were already reported in the original paper. The last is a simple fixed effects model with a dummy variable for each unit. In principle, adjusting for unit fixed effects should close the backdoor through <math><mi>𝑈</mi></math> and reduce bias.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">fit</span> <span class="calepin-syntax-t4">=</span> function(<span class="calepin-syntax-t5">dat</span>) {
 
-  results = list()
+  results <span class="calepin-syntax-t4">=</span> list()
 
-  <span class="calepin-syntax-operator">#</span> 1. ADL (t-1)
-  pols = <span class="calepin-syntax-function">lm</span>(Y ~ X <span class="calepin-syntax-operator">+</span> X_l1 <span class="calepin-syntax-operator">+</span> Y_l1 <span class="calepin-syntax-operator">+</span> Y_l2 <span class="calepin-syntax-operator">+</span> Z <span class="calepin-syntax-operator">+</span> Z_l1<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">data</span> = dat)
-  co = <span class="calepin-syntax-function">coef</span>(pols)
-  results[[<span class="calepin-syntax-operator">"</span>ADL (t-1)<span class="calepin-syntax-operator">"</span>]] = co[<span class="calepin-syntax-operator">"</span>X_l1<span class="calepin-syntax-operator">"</span>] <span class="calepin-syntax-operator">+</span> co[<span class="calepin-syntax-operator">"</span>Y_l1<span class="calepin-syntax-operator">"</span>] <span class="calepin-syntax-operator">*</span> co[<span class="calepin-syntax-operator">"</span>X<span class="calepin-syntax-operator">"</span>]
+  <span class="calepin-syntax-t3">#</span> 1. ADL (t-1)
+  pols <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">lm</span>(Y ~ X <span class="calepin-syntax-t3">+</span> X_l1 <span class="calepin-syntax-t3">+</span> Y_l1 <span class="calepin-syntax-t3">+</span> Y_l2 <span class="calepin-syntax-t3">+</span> Z <span class="calepin-syntax-t3">+</span> Z_l1<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">data</span> <span class="calepin-syntax-t4">=</span> dat)
+  co <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">coef</span>(pols)
+  results[[<span class="calepin-syntax-t3">"</span>ADL (t-1)<span class="calepin-syntax-t3">"</span>]] <span class="calepin-syntax-t4">=</span> co[<span class="calepin-syntax-t3">"</span>X_l1<span class="calepin-syntax-t3">"</span>] <span class="calepin-syntax-t3">+</span> co[<span class="calepin-syntax-t3">"</span>Y_l1<span class="calepin-syntax-t3">"</span>] <span class="calepin-syntax-t3">*</span> co[<span class="calepin-syntax-t3">"</span>X<span class="calepin-syntax-t3">"</span>]
 
-  <span class="calepin-syntax-operator">#</span> 2. SNMM (t-1)
-  dat$Ytil = dat$Y <span class="calepin-syntax-operator">-</span> dat$X <span class="calepin-syntax-operator">*</span> <span class="calepin-syntax-function">coef</span>(pols)[<span class="calepin-syntax-operator">"</span>X<span class="calepin-syntax-operator">"</span>]
-  pols2 = <span class="calepin-syntax-function">lm</span>(Ytil ~ Y_l2 <span class="calepin-syntax-operator">+</span> X_l1 <span class="calepin-syntax-operator">+</span> Z_l1<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">data</span> = dat) 
-  results[[<span class="calepin-syntax-operator">"</span>SNMM (t-1)<span class="calepin-syntax-operator">"</span>]] = <span class="calepin-syntax-function">coef</span>(pols2)[<span class="calepin-syntax-operator">"</span>X_l1<span class="calepin-syntax-operator">"</span>]
+  <span class="calepin-syntax-t3">#</span> 2. SNMM (t-1)
+  dat$Ytil <span class="calepin-syntax-t4">=</span> dat$Y <span class="calepin-syntax-t3">-</span> dat$X <span class="calepin-syntax-t3">*</span> <span class="calepin-syntax-t1">coef</span>(pols)[<span class="calepin-syntax-t3">"</span>X<span class="calepin-syntax-t3">"</span>]
+  pols2 <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">lm</span>(Ytil ~ Y_l2 <span class="calepin-syntax-t3">+</span> X_l1 <span class="calepin-syntax-t3">+</span> Z_l1<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">data</span> <span class="calepin-syntax-t4">=</span> dat) 
+  results[[<span class="calepin-syntax-t3">"</span>SNMM (t-1)<span class="calepin-syntax-t3">"</span>]] <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">coef</span>(pols2)[<span class="calepin-syntax-t3">"</span>X_l1<span class="calepin-syntax-t3">"</span>]
 
-  <span class="calepin-syntax-operator">#</span> 3. MSM (t-1)
-  ps.mod = <span class="calepin-syntax-function">glm</span>(X ~ Y_l1 <span class="calepin-syntax-operator">+</span> Z <span class="calepin-syntax-operator">+</span> X_l1<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">data</span> = dat<span class="calepin-syntax-operator">,</span> 
-               <span class="calepin-syntax-parameter">na.action</span> = na.exclude<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">family</span> = <span class="calepin-syntax-function">binomial</span>())
-  num.mod = <span class="calepin-syntax-function">glm</span>(X ~ X_l1<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">data</span> = dat<span class="calepin-syntax-operator">,</span> 
-                <span class="calepin-syntax-parameter">na.action</span> = na.exclude<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">family</span> = <span class="calepin-syntax-function">binomial</span>())
-  pscores = <span class="calepin-syntax-function">fitted</span>(ps.mod) <span class="calepin-syntax-operator">*</span> dat$X <span class="calepin-syntax-operator">+</span> (<span class="calepin-syntax-number">1</span> <span class="calepin-syntax-operator">-</span> <span class="calepin-syntax-function">fitted</span>(ps.mod)) <span class="calepin-syntax-operator">*</span> (<span class="calepin-syntax-number">1</span> <span class="calepin-syntax-operator">-</span> dat$X)
-  nscores = <span class="calepin-syntax-function">fitted</span>(num.mod) <span class="calepin-syntax-operator">*</span> dat$X <span class="calepin-syntax-operator">+</span> (<span class="calepin-syntax-number">1</span> <span class="calepin-syntax-operator">-</span> <span class="calepin-syntax-function">fitted</span>(num.mod)) <span class="calepin-syntax-operator">*</span> (<span class="calepin-syntax-number">1</span> <span class="calepin-syntax-operator">-</span> dat$X)
-  dat[<span class="calepin-syntax-operator">,</span> ws <span class="calepin-syntax-operator">:=</span> nscores <span class="calepin-syntax-operator">/</span> pscores][
-      <span class="calepin-syntax-operator">,</span> cws <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-function">cumprod</span>(ws)<span class="calepin-syntax-operator">,</span> by = unit]
-  msm = <span class="calepin-syntax-function">lm</span>(Y ~ X <span class="calepin-syntax-operator">+</span> X_l1<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">data</span> = dat<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">weights</span> = cws)
-  results[[<span class="calepin-syntax-operator">"</span>MSM (t-1)<span class="calepin-syntax-operator">"</span>]] = <span class="calepin-syntax-function">coef</span>(msm)[<span class="calepin-syntax-operator">"</span>X_l1<span class="calepin-syntax-operator">"</span>]
+  <span class="calepin-syntax-t3">#</span> 3. MSM (t-1)
+  ps.mod <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">glm</span>(X ~ Y_l1 <span class="calepin-syntax-t3">+</span> Z <span class="calepin-syntax-t3">+</span> X_l1<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">data</span> <span class="calepin-syntax-t4">=</span> dat<span class="calepin-syntax-t3">,</span> 
+               <span class="calepin-syntax-t5">na.action</span> <span class="calepin-syntax-t4">=</span> na.exclude<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">family</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">binomial</span>())
+  num.mod <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">glm</span>(X ~ X_l1<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">data</span> <span class="calepin-syntax-t4">=</span> dat<span class="calepin-syntax-t3">,</span> 
+                <span class="calepin-syntax-t5">na.action</span> <span class="calepin-syntax-t4">=</span> na.exclude<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">family</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">binomial</span>())
+  pscores <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">fitted</span>(ps.mod) <span class="calepin-syntax-t3">*</span> dat$X <span class="calepin-syntax-t3">+</span> (<span class="calepin-syntax-t2">1</span> <span class="calepin-syntax-t3">-</span> <span class="calepin-syntax-t1">fitted</span>(ps.mod)) <span class="calepin-syntax-t3">*</span> (<span class="calepin-syntax-t2">1</span> <span class="calepin-syntax-t3">-</span> dat$X)
+  nscores <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">fitted</span>(num.mod) <span class="calepin-syntax-t3">*</span> dat$X <span class="calepin-syntax-t3">+</span> (<span class="calepin-syntax-t2">1</span> <span class="calepin-syntax-t3">-</span> <span class="calepin-syntax-t1">fitted</span>(num.mod)) <span class="calepin-syntax-t3">*</span> (<span class="calepin-syntax-t2">1</span> <span class="calepin-syntax-t3">-</span> dat$X)
+  dat[<span class="calepin-syntax-t3">,</span> ws <span class="calepin-syntax-t3">:=</span> nscores <span class="calepin-syntax-t3">/</span> pscores][
+      <span class="calepin-syntax-t3">,</span> cws <span class="calepin-syntax-t3">:=</span> <span class="calepin-syntax-t1">cumprod</span>(ws)<span class="calepin-syntax-t3">,</span> by <span class="calepin-syntax-t4">=</span> unit]
+  msm <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">lm</span>(Y ~ X <span class="calepin-syntax-t3">+</span> X_l1<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">data</span> <span class="calepin-syntax-t4">=</span> dat<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">weights</span> <span class="calepin-syntax-t4">=</span> cws)
+  results[[<span class="calepin-syntax-t3">"</span>MSM (t-1)<span class="calepin-syntax-t3">"</span>]] <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">coef</span>(msm)[<span class="calepin-syntax-t3">"</span>X_l1<span class="calepin-syntax-t3">"</span>]
 
-  <span class="calepin-syntax-operator">#</span> 4. Raw (t-1)
-  mod.raw = <span class="calepin-syntax-function">lm</span>(Y ~ X <span class="calepin-syntax-operator">+</span> X_l1<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">data</span> = dat)
-  results[[<span class="calepin-syntax-operator">"</span>Raw (t-1)<span class="calepin-syntax-operator">"</span>]] = <span class="calepin-syntax-function">coef</span>(mod.raw)[<span class="calepin-syntax-operator">"</span>X_l1<span class="calepin-syntax-operator">"</span>]
+  <span class="calepin-syntax-t3">#</span> 4. Raw (t-1)
+  mod.raw <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">lm</span>(Y ~ X <span class="calepin-syntax-t3">+</span> X_l1<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">data</span> <span class="calepin-syntax-t4">=</span> dat)
+  results[[<span class="calepin-syntax-t3">"</span>Raw (t-1)<span class="calepin-syntax-t3">"</span>]] <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">coef</span>(mod.raw)[<span class="calepin-syntax-t3">"</span>X_l1<span class="calepin-syntax-t3">"</span>]
 
-  <span class="calepin-syntax-operator">#</span> Extension: Fixed effects
-  mod.fe = <span class="calepin-syntax-function">lm</span>(Y ~ X <span class="calepin-syntax-operator">+</span> X_l1 <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">factor</span>(unit)<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">data</span> = dat<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">warn</span> = FALSE)
-  results[[<span class="calepin-syntax-operator">"</span>FE (t-1)<span class="calepin-syntax-operator">"</span>]] = <span class="calepin-syntax-function">coef</span>(mod.fe)[<span class="calepin-syntax-operator">"</span>X_l1<span class="calepin-syntax-operator">"</span>]
+  <span class="calepin-syntax-t3">#</span> Extension: Fixed effects
+  mod.fe <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">lm</span>(Y ~ X <span class="calepin-syntax-t3">+</span> X_l1 <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">factor</span>(unit)<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">data</span> <span class="calepin-syntax-t4">=</span> dat<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">warn</span> <span class="calepin-syntax-t4">=</span> FALSE)
+  results[[<span class="calepin-syntax-t3">"</span>FE (t-1)<span class="calepin-syntax-t3">"</span>]] <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">coef</span>(mod.fe)[<span class="calepin-syntax-t3">"</span>X_l1<span class="calepin-syntax-t3">"</span>]
 
   return(results)
 
-}</code></pre></div><h2 id="run-the-simulation">Run the simulation</h2><p>First, we use a <code>data.frame</code> store the parameter values that we want to use for generating data. The <code>ID</code> column creates an identifier for the 100 replications of the simulation experiment. If we wanted to run the experiment 5000 times, we would simply change that variable. <code>expand.grid</code> create a <code>data.frame</code> with all the possible combinations of the supplied arguments:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-operator">#</span> simulation parameters
-params &lt;- <span class="calepin-syntax-function">expand.grid</span>(
-  <span class="calepin-syntax-parameter">ID</span> = <span class="calepin-syntax-number">1</span>:<span class="calepin-syntax-number">100</span><span class="calepin-syntax-operator">,</span>
-  <span class="calepin-syntax-parameter">N</span> = <span class="calepin-syntax-function">c</span>(<span class="calepin-syntax-number">20</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">30</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">50</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">100</span>)<span class="calepin-syntax-operator">,</span>
-  <span class="calepin-syntax-parameter">T</span> = <span class="calepin-syntax-function">c</span>(<span class="calepin-syntax-number">20</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">50</span>)<span class="calepin-syntax-operator">,</span>
-  <span class="calepin-syntax-parameter">gamma</span> = <span class="calepin-syntax-function">c</span>(<span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">-</span><span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">5</span>))
+}</code></pre></div><h2 id="run-the-simulation">Run the simulation</h2><p>First, we use a <code>data.frame</code> store the parameter values that we want to use for generating data. The <code>ID</code> column creates an identifier for the 100 replications of the simulation experiment. If we wanted to run the experiment 5000 times, we would simply change that variable. <code>expand.grid</code> create a <code>data.frame</code> with all the possible combinations of the supplied arguments:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t3">#</span> simulation parameters
+params <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">expand.grid</span>(
+  <span class="calepin-syntax-t5">ID</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">1</span>:<span class="calepin-syntax-t2">100</span><span class="calepin-syntax-t3">,</span>
+  <span class="calepin-syntax-t5">N</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">c</span>(<span class="calepin-syntax-t2">20</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">30</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">50</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">100</span>)<span class="calepin-syntax-t3">,</span>
+  <span class="calepin-syntax-t5">T</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">c</span>(<span class="calepin-syntax-t2">20</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">50</span>)<span class="calepin-syntax-t3">,</span>
+  <span class="calepin-syntax-t5">gamma</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">c</span>(<span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">-</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">5</span>))
 
-<span class="calepin-syntax-function">head</span>(params)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>  ID  N  T gamma
+<span class="calepin-syntax-t1">head</span>(params)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>  ID  N  T gamma
 1  1 20 20     0
 2  2 20 20     0
 3  3 20 20     0
 4  4 20 20     0
 5  5 20 20     0
-6  6 20 20     0</code></pre></div><p>Then we define a wrapper function to do all the steps for us and record the DGP parameters for each simulation:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">montecarlo</span> = function(<span class="calepin-syntax-parameter">N</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">T</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">gamma</span>) {
-  dat = <span class="calepin-syntax-function">sim</span>(<span class="calepin-syntax-parameter">N</span> = N<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">T</span> = T<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">gamma</span> = gamma)
-  res = <span class="calepin-syntax-function">fit</span>(dat)
-  res[[<span class="calepin-syntax-operator">"</span>N<span class="calepin-syntax-operator">"</span>]] = N
-  res[[<span class="calepin-syntax-operator">"</span>T<span class="calepin-syntax-operator">"</span>]] = T
-  res[[<span class="calepin-syntax-operator">"</span>gamma<span class="calepin-syntax-operator">"</span>]] = <span class="calepin-syntax-function">ifelse</span>(gamma <span class="calepin-syntax-operator">==</span> <span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">,</span> 
-                          <span class="calepin-syntax-operator">"</span>Z exogenous<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span> 
-                          <span class="calepin-syntax-operator">"</span>Z endogenous<span class="calepin-syntax-operator">"</span>)
+6  6 20 20     0</code></pre></div><p>Then we define a wrapper function to do all the steps for us and record the DGP parameters for each simulation:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">montecarlo</span> <span class="calepin-syntax-t4">=</span> function(<span class="calepin-syntax-t5">N</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">T</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">gamma</span>) {
+  dat <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">sim</span>(<span class="calepin-syntax-t5">N</span> <span class="calepin-syntax-t4">=</span> N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">T</span> <span class="calepin-syntax-t4">=</span> T<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">gamma</span> <span class="calepin-syntax-t4">=</span> gamma)
+  res <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">fit</span>(dat)
+  res[[<span class="calepin-syntax-t3">"</span>N<span class="calepin-syntax-t3">"</span>]] <span class="calepin-syntax-t4">=</span> N
+  res[[<span class="calepin-syntax-t3">"</span>T<span class="calepin-syntax-t3">"</span>]] <span class="calepin-syntax-t4">=</span> T
+  res[[<span class="calepin-syntax-t3">"</span>gamma<span class="calepin-syntax-t3">"</span>]] <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">ifelse</span>(gamma <span class="calepin-syntax-t3">==</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">,</span> 
+                          <span class="calepin-syntax-t3">"</span>Z exogenous<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> 
+                          <span class="calepin-syntax-t3">"</span>Z endogenous<span class="calepin-syntax-t3">"</span>)
   res
-}</code></pre></div><p>Finally, we use the <code>mcMap</code> function from the <code>parallel</code> package (part of base <code>R</code>) to run the simulation using 8 cores:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">results = parallel::<span class="calepin-syntax-function">mcMap</span>(
-  montecarlo<span class="calepin-syntax-operator">,</span> 
-  <span class="calepin-syntax-parameter">N</span> = params$N<span class="calepin-syntax-operator">,</span> 
-  <span class="calepin-syntax-parameter">T</span> = params$T<span class="calepin-syntax-operator">,</span> 
-  <span class="calepin-syntax-parameter">gamma</span> = params$gamma<span class="calepin-syntax-operator">,</span> 
-  <span class="calepin-syntax-parameter">mc.cores</span> = <span class="calepin-syntax-number">8</span>)
+}</code></pre></div><p>Finally, we use the <code>mcMap</code> function from the <code>parallel</code> package (part of base <code>R</code>) to run the simulation using 8 cores:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">results <span class="calepin-syntax-t4">=</span> parallel::<span class="calepin-syntax-t1">mcMap</span>(
+  montecarlo<span class="calepin-syntax-t3">,</span> 
+  <span class="calepin-syntax-t5">N</span> <span class="calepin-syntax-t4">=</span> params$N<span class="calepin-syntax-t3">,</span> 
+  <span class="calepin-syntax-t5">T</span> <span class="calepin-syntax-t4">=</span> params$T<span class="calepin-syntax-t3">,</span> 
+  <span class="calepin-syntax-t5">gamma</span> <span class="calepin-syntax-t4">=</span> params$gamma<span class="calepin-syntax-t3">,</span> 
+  <span class="calepin-syntax-t5">mc.cores</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">8</span>)
 
-<span class="calepin-syntax-operator">#</span> combine and reshape results
-results = <span class="calepin-syntax-function">rbindlist</span>(results)
+<span class="calepin-syntax-t3">#</span> combine and reshape results
+results <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">rbindlist</span>(results)
 
-results = <span class="calepin-syntax-function">melt</span>(
-  results<span class="calepin-syntax-operator">,</span> 
-  <span class="calepin-syntax-parameter">id.vars</span> = <span class="calepin-syntax-function">c</span>(<span class="calepin-syntax-operator">"</span>N<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">"</span>T<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">"</span>gamma<span class="calepin-syntax-operator">"</span>)<span class="calepin-syntax-operator">,</span> 
-  <span class="calepin-syntax-parameter">variable.name</span> = <span class="calepin-syntax-operator">"</span>Model<span class="calepin-syntax-operator">"</span>)
+results <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">melt</span>(
+  results<span class="calepin-syntax-t3">,</span> 
+  <span class="calepin-syntax-t5">id.vars</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">c</span>(<span class="calepin-syntax-t3">"</span>N<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">"</span>T<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">"</span>gamma<span class="calepin-syntax-t3">"</span>)<span class="calepin-syntax-t3">,</span> 
+  <span class="calepin-syntax-t5">variable.name</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>Model<span class="calepin-syntax-t3">"</span>)
 
-<span class="calepin-syntax-operator">#</span> calculate RMSE
-truth = <span class="calepin-syntax-number">0</span>
-results = results[
-  <span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">.</span>(<span class="calepin-syntax-parameter">rmse</span> = <span class="calepin-syntax-function">sqrt</span>(<span class="calepin-syntax-function">mean</span>((value <span class="calepin-syntax-operator">-</span> truth)<span class="calepin-syntax-operator">^</span><span class="calepin-syntax-number">2</span>)))<span class="calepin-syntax-operator">,</span> by = <span class="calepin-syntax-function">.</span>(N<span class="calepin-syntax-operator">,</span> T<span class="calepin-syntax-operator">,</span> gamma<span class="calepin-syntax-operator">,</span> Model)][
-  <span class="calepin-syntax-operator">,</span> T <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-function">paste</span>(<span class="calepin-syntax-operator">"</span>T =<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span> T)]</code></pre></div><h2 id="results">Results</h2><p>When we plot the results, we find that our simulation results come very close to those in the original article. Success!</p><p>Also, as expected, the fixed effects model seems to perform well.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-operator">#</span> plot results
-<span class="calepin-syntax-function">ggplot</span>(results<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">aes</span>(N<span class="calepin-syntax-operator">,</span> rmse<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">color</span> = Model)) <span class="calepin-syntax-operator">+</span>
-  <span class="calepin-syntax-function">geom_line</span>() <span class="calepin-syntax-operator">+</span>
-  <span class="calepin-syntax-function">geom_point</span>() <span class="calepin-syntax-operator">+</span>
-  <span class="calepin-syntax-function">facet_grid</span>(T ~ gamma<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">scales</span> = <span class="calepin-syntax-operator">"</span>free<span class="calepin-syntax-operator">"</span>) <span class="calepin-syntax-operator">+</span> 
-  <span class="calepin-syntax-function">theme_classic</span>() <span class="calepin-syntax-operator">+</span>
-  <span class="calepin-syntax-function">labs</span>(<span class="calepin-syntax-parameter">y</span> = <span class="calepin-syntax-operator">"</span>RMSE<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">x</span> = <span class="calepin-syntax-operator">"</span>Number of units<span class="calepin-syntax-operator">"</span>) <span class="calepin-syntax-operator">+</span>
-  <span class="calepin-syntax-function">scale_y_continuous</span>(<span class="calepin-syntax-parameter">breaks</span> = <span class="calepin-syntax-function">c</span>(<span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">05</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">1</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">15</span>)<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">limits</span> = <span class="calepin-syntax-function">c</span>(<span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">15</span>)) <span class="calepin-syntax-operator">+</span>
-  <span class="calepin-syntax-function">scale_color_manual</span>(<span class="calepin-syntax-parameter">values</span> = <span class="calepin-syntax-function">c</span>(<span class="calepin-syntax-operator">"</span>#CC6677<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">"</span>#332288<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">"</span>#DDCC77<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">"</span>#117733<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span>
-                                <span class="calepin-syntax-operator">"</span>#88CCEE<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">"</span>#882255<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">"</span>#44AA99<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">"</span>#999933<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span>
-                                <span class="calepin-syntax-operator">"</span>#AA4499<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">"</span>#DDDDDD<span class="calepin-syntax-operator">"</span>))</code></pre></div><div class="sourceCode" data-lang="R"><pre><code data-lang="r">knitr::<span class="calepin-syntax-function">include_graphics</span>(<span class="calepin-syntax-operator">"</span>BlaGly_replication.png<span class="calepin-syntax-operator">"</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] "BlaGly_replication.png"
+<span class="calepin-syntax-t3">#</span> calculate RMSE
+truth <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">0</span>
+results <span class="calepin-syntax-t4">=</span> results[
+  <span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">.</span>(<span class="calepin-syntax-t5">rmse</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">sqrt</span>(<span class="calepin-syntax-t1">mean</span>((value <span class="calepin-syntax-t3">-</span> truth)<span class="calepin-syntax-t3">^</span><span class="calepin-syntax-t2">2</span>)))<span class="calepin-syntax-t3">,</span> by <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">.</span>(N<span class="calepin-syntax-t3">,</span> T<span class="calepin-syntax-t3">,</span> gamma<span class="calepin-syntax-t3">,</span> Model)][
+  <span class="calepin-syntax-t3">,</span> T <span class="calepin-syntax-t3">:=</span> <span class="calepin-syntax-t1">paste</span>(<span class="calepin-syntax-t3">"</span>T =<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> T)]</code></pre></div><h2 id="results">Results</h2><p>When we plot the results, we find that our simulation results come very close to those in the original article. Success!</p><p>Also, as expected, the fixed effects model seems to perform well.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t3">#</span> plot results
+<span class="calepin-syntax-t1">ggplot</span>(results<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">aes</span>(N<span class="calepin-syntax-t3">,</span> rmse<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">color</span> <span class="calepin-syntax-t4">=</span> Model)) <span class="calepin-syntax-t3">+</span>
+  <span class="calepin-syntax-t1">geom_line</span>() <span class="calepin-syntax-t3">+</span>
+  <span class="calepin-syntax-t1">geom_point</span>() <span class="calepin-syntax-t3">+</span>
+  <span class="calepin-syntax-t1">facet_grid</span>(T ~ gamma<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">scales</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>free<span class="calepin-syntax-t3">"</span>) <span class="calepin-syntax-t3">+</span> 
+  <span class="calepin-syntax-t1">theme_classic</span>() <span class="calepin-syntax-t3">+</span>
+  <span class="calepin-syntax-t1">labs</span>(<span class="calepin-syntax-t5">y</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>RMSE<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">x</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>Number of units<span class="calepin-syntax-t3">"</span>) <span class="calepin-syntax-t3">+</span>
+  <span class="calepin-syntax-t1">scale_y_continuous</span>(<span class="calepin-syntax-t5">breaks</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">c</span>(<span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">05</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">15</span>)<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">limits</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">c</span>(<span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">15</span>)) <span class="calepin-syntax-t3">+</span>
+  <span class="calepin-syntax-t1">scale_color_manual</span>(<span class="calepin-syntax-t5">values</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">c</span>(<span class="calepin-syntax-t3">"</span>#CC6677<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">"</span>#332288<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">"</span>#DDCC77<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">"</span>#117733<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span>
+                                <span class="calepin-syntax-t3">"</span>#88CCEE<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">"</span>#882255<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">"</span>#44AA99<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">"</span>#999933<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span>
+                                <span class="calepin-syntax-t3">"</span>#AA4499<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">"</span>#DDDDDD<span class="calepin-syntax-t3">"</span>))</code></pre></div><div class="sourceCode" data-lang="R"><pre><code data-lang="r">knitr::<span class="calepin-syntax-t1">include_graphics</span>(<span class="calepin-syntax-t3">"</span>BlaGly_replication.png<span class="calepin-syntax-t3">"</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] "BlaGly_replication.png"
 attr(,"class")
 [1] "knit_image_paths" "knit_asis"</code></pre></div><section role="doc-endnotes"><ol style="list-style-type: none"><li id="loc-2"><sup role="doc-backlink"><a href="#loc-1">1</a></sup>This is a screenshot from the supplementary materials available at DataVerse.</li></ol></section>
     </main>
+
+
 <script>
 (() => {
   "use strict";
@@ -1073,8 +1076,11 @@ attr(,"class")
   };
 
   const normalize = (value) => value === "light" || value === "dark" ? value : "";
+  const root = document.documentElement;
+  const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   const storageKey = (button) => button.dataset.calepinThemeStorageKey || "calepin-theme";
   const urlParam = (button) => button.dataset.calepinThemeParam || "";
+  const systemTheme = () => media && media.matches ? "dark" : "light";
 
   function readUrl(button) {
     const param = urlParam(button);
@@ -1126,17 +1132,14 @@ attr(,"class")
   }
 
   function applyTheme(value) {
-    const theme = normalize(value);
-    if (theme) {
-      document.documentElement.dataset.theme = theme;
-      document.documentElement.style.colorScheme = theme;
-    } else {
-      delete document.documentElement.dataset.theme;
-      document.documentElement.style.colorScheme = "";
-    }
+    const mode = normalize(value);
+    const theme = mode || systemTheme();
+    root.dataset.calepinThemeMode = mode;
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme;
     buttons.forEach((button) => {
-      const label = labels[theme] || labels[""];
-      button.innerHTML = icons[theme] || icons[""];
+      const label = labels[mode] || labels[""];
+      button.innerHTML = icons[mode] || icons[""];
       button.setAttribute("aria-label", label);
       button.setAttribute("title", label);
     });
@@ -1148,7 +1151,7 @@ attr(,"class")
     if (button.dataset.calepinThemeBound === "true") return;
     button.dataset.calepinThemeBound = "true";
     button.addEventListener("click", () => {
-      const current = normalize(document.documentElement.dataset.theme || "");
+      const current = normalize(root.dataset.calepinThemeMode || "");
       const next = order[(order.indexOf(current) + 1) % order.length];
       applyTheme(next);
       writeStored(button, next);
@@ -1162,6 +1165,14 @@ attr(,"class")
   window.addEventListener("storage", (event) => {
     if (event.key === storageKey(buttons[0])) applyTheme(readStored(buttons[0]));
   });
+
+  if (media) {
+    const updateSystemTheme = () => {
+      if (!normalize(root.dataset.calepinThemeMode || "")) applyTheme("");
+    };
+    if (media.addEventListener) media.addEventListener("change", updateSystemTheme);
+    else if (media.addListener) media.addListener(updateSystemTheme);
+  }
 })();
 
     </script>
@@ -1188,8 +1199,9 @@ attr(,"class")
     document.querySelectorAll(".calepin-language-picker.is-open").forEach((picker) => {
       if (picker === except) return;
       picker.classList.remove("is-open");
-      const button = picker.querySelector("button");
-      if (button) button.setAttribute("aria-expanded", "false");
+      picker.open = false;
+      const summary = picker.querySelector("summary");
+      if (summary) summary.setAttribute("aria-expanded", "false");
     });
   }
 
@@ -1201,42 +1213,45 @@ attr(,"class")
     if (options.length <= 1) return;
 
     const selected = options.find((option) => option.selected) || options[0];
-    const picker = document.createElement("div");
-    picker.className = "calepin-language-picker";
+    const picker = document.createElement("details");
+    picker.className = "calepin-language-picker dropdown";
 
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "calepin-language-picker-button outline secondary";
-    button.setAttribute("aria-haspopup", "menu");
-    button.setAttribute("aria-expanded", "false");
-    button.setAttribute("aria-label", select.getAttribute("aria-label") || "Language");
-    button.innerHTML = `${languageIcon()}<span>${escapeHtml(selected.textContent)}</span>`;
+    const summary = document.createElement("summary");
+    summary.className = "calepin-language-picker-button outline secondary";
+    summary.setAttribute("role", "button");
+    summary.setAttribute("aria-haspopup", "menu");
+    summary.setAttribute("aria-expanded", "false");
+    summary.setAttribute("aria-label", select.getAttribute("aria-label") || "Language");
+    summary.innerHTML = `${languageIcon()}<span>${escapeHtml(selected.textContent)}</span>`;
 
-    const menu = document.createElement("div");
+    const menu = document.createElement("ul");
     menu.className = "calepin-language-picker-menu";
     menu.setAttribute("role", "menu");
 
     options.forEach((option) => {
-      const item = document.createElement("button");
-      item.type = "button";
+      const li = document.createElement("li");
+      const item = document.createElement("a");
+      item.href = option.value;
       item.setAttribute("role", "menuitem");
-      item.dataset.href = option.value;
       item.innerHTML = `${languageIcon()}<span>${escapeHtml(option.textContent)}</span>`;
       if (option.selected) item.setAttribute("aria-current", "true");
-      item.addEventListener("click", () => {
-        window.location.href = option.value;
-      });
-      menu.appendChild(item);
+      li.appendChild(item);
+      menu.appendChild(li);
     });
 
-    button.addEventListener("click", () => {
-      const open = !picker.classList.contains("is-open");
+    summary.addEventListener("click", () => {
+      const open = !picker.open;
       closeAll(open ? picker : null);
       picker.classList.toggle("is-open", open);
-      button.setAttribute("aria-expanded", open ? "true" : "false");
+      summary.setAttribute("aria-expanded", open ? "true" : "false");
     });
 
-    picker.append(button, menu);
+    picker.addEventListener("toggle", () => {
+      picker.classList.toggle("is-open", picker.open);
+      summary.setAttribute("aria-expanded", picker.open ? "true" : "false");
+    });
+
+    picker.append(summary, menu);
     select.hidden = true;
     select.insertAdjacentElement("afterend", picker);
   }
@@ -1321,6 +1336,364 @@ attr(,"class")
 (() => {
   "use strict";
 
+  const pagefindModal = () => document.querySelector("pagefind-modal");
+
+  function modalSearchInput(modal) {
+    if (!modal) return null;
+    return modal.querySelector("pagefind-input input, input[type='search'], input");
+  }
+
+  function setModalSearchQuery(modal, query) {
+    if (!query) return false;
+    const input = modalSearchInput(modal);
+    if (!input) return false;
+    input.value = query;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    return true;
+  }
+
+  function focusModalSearch(modal) {
+    const input = modalSearchInput(modal);
+    if (!input) return false;
+    input.focus();
+    return true;
+  }
+
+  async function openPagefindSearch(query) {
+    const modal = pagefindModal();
+    if (!modal) return false;
+
+    if (typeof modal.open !== "function" && window.customElements?.whenDefined) {
+      try {
+        await window.customElements.whenDefined("pagefind-modal");
+      } catch {
+        /* ignore custom element registration errors */
+      }
+    }
+
+    if (typeof modal.open !== "function") return false;
+    modal.open();
+
+    const sync = () => {
+      const hasQuery = setModalSearchQuery(modal, query);
+      const hasFocus = focusModalSearch(modal);
+      return hasQuery || hasFocus;
+    };
+
+    if (!sync()) {
+      requestAnimationFrame(() => {
+        if (!sync()) window.setTimeout(sync, 50);
+      });
+    }
+
+    return true;
+  }
+
+  function isTextEntryElement(element) {
+    if (!element) return false;
+    return (
+      element.isContentEditable ||
+      element.tagName === "INPUT" ||
+      element.tagName === "SELECT" ||
+      element.tagName === "TEXTAREA"
+    );
+  }
+
+  const SEARCH_SUGGESTION_LIMIT = 20;
+  const SEARCH_SUBRESULT_LIMIT = 3;
+  const SEARCH_SUGGESTION_MIN_LENGTH = 2;
+  const SEARCH_SUGGESTION_DELAY = 160;
+  let pagefindModulePromise = null;
+
+  function pagefindBundlePath() {
+    const script = document.querySelector(
+      'script[src$="pagefind-component-ui.js"], script[src$="pagefind-ui.js"]',
+    );
+    if (script?.src) return new URL("./", script.src).toString();
+    return new URL("pagefind/", window.location.href).toString();
+  }
+
+  function loadPagefindModule() {
+    if (!pagefindModulePromise) {
+      pagefindModulePromise = import(`${pagefindBundlePath()}pagefind.js`);
+    }
+    return pagefindModulePromise;
+  }
+
+  function plainTextFromHtml(html) {
+    const element = document.createElement("div");
+    element.innerHTML = html || "";
+    return element.textContent?.trim() || "";
+  }
+
+  function setSearchResultsOpen(input, results, isOpen) {
+    results.hidden = !isOpen;
+    input.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  function clearSearchResults(input, results) {
+    results.innerHTML = "";
+    setSearchResultsOpen(input, results, false);
+  }
+
+  function renderSearchMessage(input, results, message) {
+    results.innerHTML = "";
+    const item = document.createElement("p");
+    item.className = "calepin-website-search-empty";
+    item.textContent = message;
+    results.appendChild(item);
+    setSearchResultsOpen(input, results, true);
+  }
+
+  function renderSearchResults(input, results, items) {
+    results.innerHTML = "";
+    if (!items.length) {
+      renderSearchMessage(input, results, "No results");
+      return;
+    }
+
+    const basePathPrefix = localCanonicalBasePathPrefix();
+    const addSearchLink = (item, className, titleClassName, excerptClassName) => {
+      const href = hrefWithoutLocalBasePath(item.meta?.url || item.url || "", basePathPrefix);
+      if (!href) return null;
+
+      const link = document.createElement("a");
+      link.className = className;
+      link.href = href;
+      link.setAttribute("role", "option");
+
+      const title = document.createElement("span");
+      title.className = titleClassName;
+      title.textContent = item.meta?.title || item.title || href;
+      link.appendChild(title);
+
+      const excerptText = plainTextFromHtml(item.excerpt || item.content || "");
+      if (excerptText) {
+        const excerpt = document.createElement("span");
+        excerpt.className = excerptClassName;
+        excerpt.textContent = excerptText;
+        link.appendChild(excerpt);
+      }
+
+      return link;
+    };
+
+    for (const item of items) {
+      const link = addSearchLink(
+        item,
+        "calepin-website-search-result",
+        "calepin-website-search-result-title",
+        "calepin-website-search-result-excerpt",
+      );
+      if (!link) continue;
+      results.appendChild(link);
+
+      const subResults = Array.isArray(item.sub_results)
+        ? item.sub_results.slice(0, SEARCH_SUBRESULT_LIMIT)
+        : [];
+      if (!subResults.length) continue;
+
+      const nested = document.createElement("div");
+      nested.className = "calepin-website-search-subresults";
+      for (const subResult of subResults) {
+        const subLink = addSearchLink(
+          subResult,
+          "calepin-website-search-subresult",
+          "calepin-website-search-subresult-title",
+          "calepin-website-search-subresult-excerpt",
+        );
+        if (subLink) nested.appendChild(subLink);
+      }
+      if (nested.children.length) results.appendChild(nested);
+    }
+
+    setSearchResultsOpen(input, results, Boolean(results.children.length));
+  }
+
+  function initNavbarSearch() {
+    const input = document.querySelector("[data-calepin-search-input]");
+    if (!input) return;
+    const form = input.closest("[data-calepin-search-form]");
+    const results = document.querySelector("[data-calepin-search-results]");
+
+    let opening = false;
+    let searchTimer = 0;
+    let searchToken = 0;
+    const openFromInput = async () => {
+      if (opening) return;
+      opening = true;
+      try {
+        const opened = await openPagefindSearch(input.value.trim());
+        if (opened) input.value = "";
+        if (opened && results) clearSearchResults(input, results);
+      } finally {
+        opening = false;
+      }
+    };
+
+    const scheduleSuggestions = () => {
+      if (!results) return;
+      window.clearTimeout(searchTimer);
+      const query = input.value.trim();
+      const token = ++searchToken;
+      if (query.length < SEARCH_SUGGESTION_MIN_LENGTH) {
+        clearSearchResults(input, results);
+        return;
+      }
+
+      searchTimer = window.setTimeout(async () => {
+        try {
+          const pagefind = await loadPagefindModule();
+          const search = await pagefind.search(query);
+          if (token !== searchToken || input.value.trim() !== query) return;
+          const items = await Promise.all(
+            search.results.slice(0, SEARCH_SUGGESTION_LIMIT).map((result) => result.data()),
+          );
+          if (token !== searchToken || input.value.trim() !== query) return;
+          renderSearchResults(input, results, items);
+        } catch {
+          if (token === searchToken) renderSearchMessage(input, results, "Search unavailable");
+        }
+      }, SEARCH_SUGGESTION_DELAY);
+    };
+
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      openFromInput();
+    });
+
+    input.addEventListener("input", scheduleSuggestions);
+    input.addEventListener("focus", scheduleSuggestions);
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        openFromInput();
+      } else if (event.key === "Escape") {
+        if (results) clearSearchResults(input, results);
+        input.blur();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!results || form?.contains(event.target)) return;
+      clearSearchResults(input, results);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      const modifier = /Mac|iPhone|iPad|iPod/.test(window.navigator.platform)
+        ? event.metaKey
+        : event.ctrlKey;
+      if (
+        !modifier ||
+        event.altKey ||
+        event.shiftKey ||
+        event.key.toLowerCase() !== "k" ||
+        isTextEntryElement(document.activeElement)
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      input.focus();
+    });
+  }
+
+  function isLoopbackHost(hostname) {
+    return (
+      hostname === "localhost" ||
+      hostname === "127.0.0.1" ||
+      hostname === "0.0.0.0" ||
+      hostname === "::1" ||
+      hostname === "[::1]"
+    );
+  }
+
+  function localCanonicalBasePathPrefix() {
+    if (!isLoopbackHost(window.location.hostname)) return "";
+    const canonical = document.querySelector('link[rel="canonical"]')?.href;
+    if (!canonical) return "";
+
+    try {
+      const canonicalPath = new URL(canonical).pathname;
+      const currentPath = window.location.pathname || "/";
+      if (canonicalPath === currentPath) return "";
+      if (canonicalPath.endsWith(currentPath)) {
+        return canonicalPath.slice(0, -currentPath.length).replace(/\/$/, "");
+      }
+      if (canonicalPath.endsWith("/index.html")) {
+        const indexPath = currentPath.endsWith("/") ? `${currentPath}index.html` : currentPath;
+        if (canonicalPath.endsWith(indexPath)) {
+          return canonicalPath.slice(0, -indexPath.length).replace(/\/$/, "");
+        }
+      }
+    } catch {
+      return "";
+    }
+    return "";
+  }
+
+  function hrefWithoutLocalBasePath(href, basePathPrefix) {
+    if (!href || !basePathPrefix) return href;
+    try {
+      const url = new URL(href, window.location.href);
+      if (url.origin !== window.location.origin) return href;
+      if (url.pathname !== basePathPrefix && !url.pathname.startsWith(`${basePathPrefix}/`)) {
+        return href;
+      }
+      url.pathname = url.pathname.slice(basePathPrefix.length) || "/";
+      return url.toString();
+    } catch {
+      return href;
+    }
+  }
+
+  function initPagefindLocalLinks() {
+    const basePathPrefix = localCanonicalBasePathPrefix();
+    if (!basePathPrefix) return;
+
+    const selector =
+      "pagefind-modal a[href], pagefind-searchbox a[href], .calepin-website-search-results a[href]";
+    const normalizeLinks = () => {
+      document.querySelectorAll(selector).forEach((link) => {
+        const next = hrefWithoutLocalBasePath(link.getAttribute("href"), basePathPrefix);
+        if (next && next !== link.getAttribute("href")) link.setAttribute("href", next);
+      });
+    };
+
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest(selector);
+      if (!link) return;
+      const next = hrefWithoutLocalBasePath(link.getAttribute("href"), basePathPrefix);
+      if (!next || next === link.getAttribute("href")) return;
+      event.preventDefault();
+      window.location.href = next;
+    });
+
+    normalizeLinks();
+    new MutationObserver(normalizeLinks).observe(document.body, {
+      childList: true,
+      subtree: true,
+    });
+  }
+
+  const hasSearch = !!(
+    document.querySelector("pagefind-modal") ||
+    document.querySelector("pagefind-searchbox") ||
+    document.querySelector("[data-calepin-search-input]") ||
+    document.querySelector("[data-calepin-search-results]") ||
+    document.querySelector(".calepin-website-search-results")
+  );
+  if (!hasSearch) return;
+
+  initNavbarSearch();
+  initPagefindLocalLinks();
+})();
+
+    </script>
+<script>
+(() => {
+  "use strict";
+
   function initMenu() {
     const button = document.querySelector(".academic-nav-toggle");
     const menu = document.getElementById("academic-menu");
@@ -1331,7 +1704,10 @@ attr(,"class")
       button.setAttribute("aria-expanded", open ? "true" : "false");
     }
 
-    button.addEventListener("click", () => setOpen(!menu.classList.contains("is-open")));
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      setOpen(!menu.classList.contains("is-open"));
+    });
     menu.addEventListener("click", (event) => {
       if (event.target.closest("a")) setOpen(false);
     });
@@ -1344,4 +1720,5 @@ attr(,"class")
 })();
 
     </script>
+
 </body></html>

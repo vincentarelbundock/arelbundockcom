@@ -1,0 +1,435 @@
+{
+  "schema": 1,
+  "calepin_version": "0.0.14",
+  "input": "posts/datatable_rowwise/index.typ",
+  "chunks": {
+    "chunk-1": {
+      "label": "chunk-1",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": []
+    },
+    "chunk-2": {
+      "label": "chunk-2",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "       x     y\n   <int> <int>\n1:     9     1\n2:     2     4\n3:     3     9\n4:     1     6"
+        },
+        {
+          "type": "diagnostic",
+          "text": "package ‘data.table’ was built under R version 4.5.2",
+          "level": "warning"
+        }
+      ]
+    },
+    "chunk-3": {
+      "label": "chunk-3",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": []
+    },
+    "chunk-4": {
+      "label": "chunk-4",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "       x     y    z1\n   <int> <int> <int>\n1:     9     1     9\n2:     2     4     4\n3:     3     9     9\n4:     1     6     6"
+        },
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "       x     y    z1     z2\n   <int> <int> <int> <list>\n1:     9     1     9      9\n2:     2     4     4      4\n3:     3     9     9      9\n4:     1     6     6      6"
+        },
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "       x     y    z1     z2\n   <int> <int> <int> <list>\n1:     9     1     9      9\n2:     2     4     4      4\n3:     3     9     9      9\n4:     1     6     6      6"
+        }
+      ]
+    },
+    "chunk-5": {
+      "label": "chunk-5",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": false,
+        "output": true,
+        "results": "verbatim",
+        "warning": false,
+        "message": false,
+        "placeholder": true,
+        "fig-width": "50%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "diagnostic",
+          "text": "\nAttaching package: ‘ggdag’\n\n\nThe following object is masked from ‘package:stats’:\n\n    filter",
+          "level": "message"
+        }
+      ]
+    },
+    "chunk-6": {
+      "label": "chunk-6",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": []
+    },
+    "chunk-7": {
+      "label": "chunk-7",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "[1] 900   3"
+        },
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Key: <replication, b_xz, b_yz>\n   replication  b_xz  b_yz\n         <int> <int> <int>\n1:         100     0    -1\n2:         100     0     0\n3:         100     0     1\n4:         100     1    -1\n5:         100     1     0\n6:         100     1     1"
+        }
+      ]
+    },
+    "chunk-8": {
+      "label": "chunk-8",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "    nrow      Biased  Unbiased\n   <int>       <num>     <num>\n1:     1 -0.01723128 0.9884276\n2:     2  0.92631128 1.0146390\n3:     3  1.03765059 1.0041715\n4:     4  0.28818854 0.9350003\n5:     5  0.91518233 0.9129573\n6:     6  0.61884030 1.2013585"
+        }
+      ]
+    },
+    "chunk-9": {
+      "label": "chunk-9",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Key: <replication, b_xz, b_yz>\n   replication  b_xz  b_yz     Biased  Unbiased\n         <int> <int> <int>      <num>     <num>\n1:           1    -1    -1 0.01247715 1.0371168\n2:           1    -1     0 1.03431370 0.9687347\n3:           1    -1     1 1.07899244 0.9738551\n4:           1     0    -1 0.72669444 1.1135464\n5:           1     0     0 0.97200903 0.9751390\n6:           1     0     1 0.70268068 1.1879717"
+        }
+      ]
+    },
+    "chunk-10": {
+      "label": "chunk-10",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "    b_xz  b_yz      Biased  Unbiased\n   <int> <int>       <num>     <num>\n1:    -1    -1 0.005753066 1.0060821\n2:    -1     0 1.032445223 1.0195756\n3:    -1     1 0.998845382 0.9945345\n4:     0    -1 0.510010117 0.9965415\n5:     0     0 0.990174328 0.9907054\n6:     0     1 0.497241640 0.9976653\n7:     1    -1 1.006002068 1.0077494\n8:     1     0 1.003550065 0.9986808\n9:     1     1 0.004560044 0.9867779"
+        }
+      ]
+    },
+    "chunk-11": {
+      "label": "chunk-11",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Key: <replication, b_xz, b_yz>\n     replication  b_xz  b_yz     coefs\n           <int> <int> <int>    <list>\n  1:           1    -1    -1 <list[2]>\n  2:           1    -1     0 <list[2]>\n  3:           1    -1     1 <list[2]>\n  4:           1     0    -1 <list[2]>\n  5:           1     0     0 <list[2]>\n ---                                  \n896:         100     0     0 <list[2]>\n897:         100     0     1 <list[2]>\n898:         100     1    -1 <list[2]>\n899:         100     1     0 <list[2]>\n900:         100     1     1 <list[2]>"
+        },
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Key: <replication, b_xz, b_yz>\n   replication  b_xz  b_yz     coefs\n         <int> <int> <int>    <list>\n1:           1    -1    -1 <list[2]>\n2:           1    -1     0 <list[2]>\n3:           1    -1     1 <list[2]>\n4:           1     0    -1 <list[2]>\n5:           1     0     0 <list[2]>\n6:           1     0     1 <list[2]>"
+        }
+      ]
+    },
+    "chunk-12": {
+      "label": "chunk-12",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Key: <replication, b_xz, b_yz>\n     replication  b_xz  b_yz     Biased  Unbiased\n           <int> <int> <int>      <num>     <num>\n  1:           1    -1    -1 -0.1548834 0.9964310\n  2:           1    -1     0  1.1573618 1.0512472\n  3:           1    -1     1  1.0874509 1.1651031\n  4:           1     0    -1  0.4060620 0.9381167\n  5:           1     0     0  1.0408373 1.0438923\n ---                                             \n896:         100     0     0  0.9937826 0.9890470\n897:         100     0     1  0.5487397 1.1051524\n898:         100     1    -1  0.9404295 1.0078137\n899:         100     1     0  1.0258530 1.0156454\n900:         100     1     1 -0.2287936 0.9910195"
+        }
+      ]
+    },
+    "chunk-13": {
+      "label": "chunk-13",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Unit: milliseconds\n    expr      min       lq     mean   median       uq      max neval cld\n f_map() 812.2836 1051.973 1134.605 1291.663 1295.765 1299.867     3   a\n  f_by() 867.6686 1007.656 1103.145 1147.643 1220.884 1294.124     3   a"
+        },
+        {
+          "type": "diagnostic",
+          "text": "less accurate nanosecond times to avoid potential integer overflows",
+          "level": "warning"
+        }
+      ]
+    }
+  }
+}

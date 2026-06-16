@@ -89,22 +89,45 @@ mover[accent="true" i] > :not(:first-child) {
     <meta property="og:url" content="https://arelbundock.com/posts/frontdoor/index.html">
     
     
+    <link rel="icon" href="../../.calepin/favicon.svg">
+    
+    
     <link rel="alternate" hreflang="en" href="index.html">
     
+
+
     <meta name="color-scheme" content="light dark">
     <script>
 (() => {
   "use strict";
-  let value = "";
-  try {
-    value = localStorage.getItem("calepin-academic-theme") || "";
-  } catch {
-    value = "";
+  const storageKey = "calepin-academic-theme";
+  const param = "";
+  const normalize = (value) => (value === "light" || value === "dark" ? value : "");
+  const root = document.documentElement;
+  const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const systemTheme = () => media && media.matches ? "dark" : "light";
+
+  let mode = "";
+  if (param) {
+    try {
+      mode = normalize(new URL(window.location.href).searchParams.get(param) || "");
+    } catch {
+      mode = "";
+    }
   }
-  if (value === "light" || value === "dark") {
-    document.documentElement.dataset.theme = value;
-    document.documentElement.style.colorScheme = value;
+
+  if (!mode) {
+    try {
+      mode = normalize(localStorage.getItem(storageKey) || "");
+    } catch {
+      mode = "";
+    }
   }
+
+  const theme = mode || systemTheme();
+  root.dataset.calepinThemeMode = mode;
+  root.dataset.theme = theme;
+  root.style.colorScheme = theme;
 })();
     </script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
@@ -117,26 +140,6 @@ mover[accent="true" i] > :not(:first-child) {
   --calepin-accent-hover: #16808f;
   --calepin-radius-sm: 4px;
   --calepin-topbar-height: 3.5rem;
-
-  --calepin-code-border: 1px solid var(--pico-muted-border-color);
-  --calepin-code-border-left: 3px solid var(--pico-primary);
-  --calepin-code-radius: var(--calepin-radius-sm);
-  --calepin-code-padding: 0.65rem 0.8rem;
-  --calepin-code-padding-right: 0.8rem;
-  --calepin-code-margin: 0.9rem 0 0.35rem;
-  --calepin-code-font-family: var(--pico-font-family-monospace);
-  --calepin-code-line-height: 1.45;
-  --calepin-output-background: var(--pico-card-sectioning-background-color);
-  --calepin-output-border: 1px solid var(--pico-muted-border-color);
-  --calepin-output-border-left: 3px solid var(--pico-primary);
-  --calepin-output-padding: 0.5rem 0.7rem;
-  --calepin-output-padding-right: 0.7rem;
-  --calepin-output-margin: 0.25rem 0 0.9rem;
-  --calepin-output-font-family: var(--pico-font-family-monospace);
-  --calepin-output-line-height: 1.4;
-  --calepin-stderr-background: #fff6f2;
-  --calepin-stderr-border-left-color: #b75e43;
-  --calepin-stderr-color: #663021;
 }
 
 :root:not([data-theme="dark"]),
@@ -171,8 +174,9 @@ h6 {
 }
 
 h1 {
-  font-size: clamp(1.85rem, 5vw, 2.55rem);
-  line-height: 1.15;
+  font-size: 1.9rem;
+  line-height: 1.2;
+  margin-bottom: 1rem;
 }
 
 figure {
@@ -191,128 +195,115 @@ figure > img {
   --calepin-syntax-foreground: #003b4f;
   --calepin-syntax-background: #f7f7f5;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --calepin-syntax-function: #4759ab;
-  --calepin-syntax-number: #ad0000;
-  --calepin-syntax-operator: #5e5e5e;
-  --calepin-syntax-parameter: #667321;
+  --calepin-syntax-t1-foreground: #4759ab;
+  --calepin-syntax-t2-foreground: #ad0000;
+  --calepin-syntax-t3-foreground: #5e5e5e;
+  --calepin-syntax-t4-foreground: #5e5e5e;
+  --calepin-syntax-t5-foreground: #667321;
+  --calepin-syntax-t6-foreground: #003b4f;
+  --calepin-syntax-t6-font-weight: 700;
+  --calepin-syntax-f7-foreground: #003b4f;
+  --calepin-syntax-f8-foreground: #003b4f;
+  --calepin-syntax-f9-foreground: #ad0000;
+  --calepin-syntax-f10-foreground: #003b4f;
+  --calepin-syntax-f11-foreground: #5e5e5e;
+  --calepin-syntax-f12-foreground: #667321;
 
-  --calepin-code-border: 1px solid var(--calepin-syntax-border);
-  --calepin-code-border-left: var(--calepin-code-border);
-  --calepin-code-radius: 4px;
-  --calepin-code-padding: 0.35rem 0.5rem;
-  --calepin-code-padding-right: 1.6rem;
-  --calepin-code-margin: 0.55rem 0 0.2rem 0;
-  --calepin-code-font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
-  --calepin-code-font-size: 0.9rem;
-  --calepin-code-line-height: 1.35;
-  --calepin-output-background: #fbfbfa;
-  --calepin-output-border: 1px solid #ddddda;
-  --calepin-output-border-left: 3px solid #cfcfc8;
-  --calepin-output-color: #333;
-  --calepin-output-padding: 0.3rem 0.5rem;
-  --calepin-output-padding-right: 1.6rem;
-  --calepin-output-margin: 0.2rem 0 0.7rem 0;
-  --calepin-output-font-family: var(--calepin-code-font-family);
-  --calepin-output-font-size: 0.86rem;
-  --calepin-output-line-height: 1.35;
-  --calepin-stderr-background: #fffaf7;
-  --calepin-stderr-border-color: #e2c7ba;
-  --calepin-stderr-border-left-color: #c48672;
-  --calepin-stderr-color: #5f3328;
 }
 
-.sourceCode,
 div.sourceCode,
-pre.sourceCode {
+pre.sourceCode,
+.cell-output,
+.cell-output-stdout,
+.cell-output-stderr {
   position: relative;
-  background: var(--calepin-syntax-background);
-  border: var(--calepin-code-border);
-  border-left: var(--calepin-code-border-left);
-  border-radius: var(--calepin-code-radius);
-  color: var(--calepin-syntax-foreground);
-  font-family: var(--calepin-code-font-family);
-  font-size: var(--calepin-code-font-size);
-  line-height: var(--calepin-code-line-height);
-  margin: var(--calepin-code-margin);
-  padding: var(--calepin-code-padding);
-  padding-right: var(--calepin-code-padding-right);
+  display: flow-root;
+}
+
+pre {
+  background: var(--pico-code-background-color, var(--pico-card-sectioning-background-color));
+  border-radius: var(--pico-border-radius);
+  color: var(--pico-code-color, var(--pico-color));
   overflow: auto;
+  padding: var(--pico-spacing);
 }
 
-.sourceCode .calepin-syntax-foreground {
-  color: var(--calepin-syntax-foreground);
-}
-
-.sourceCode .calepin-syntax-function {
-  color: var(--calepin-syntax-function);
-}
-
-.sourceCode .calepin-syntax-number {
-  color: var(--calepin-syntax-number);
-}
-
-.sourceCode .calepin-syntax-operator {
-  color: var(--calepin-syntax-operator);
-}
-
-.sourceCode .calepin-syntax-parameter {
-  color: var(--calepin-syntax-parameter);
-}
-
-
-
-div.sourceCode pre {
+pre > code {
   background: transparent;
-  border: 0;
-  line-height: inherit;
-  margin: 0;
+  color: inherit;
   padding: 0;
 }
 
-.sourceCode code {
-  background: none;
-  color: inherit;
-  font-size: inherit;
-  padding: 0;
+.sourceCode .calepin-syntax-t1,
+pre code .calepin-syntax-t1 {
+  color: var(--calepin-syntax-t1-foreground);
 }
+
+.sourceCode .calepin-syntax-t2,
+pre code .calepin-syntax-t2 {
+  color: var(--calepin-syntax-t2-foreground);
+}
+
+.sourceCode .calepin-syntax-t3,
+pre code .calepin-syntax-t3 {
+  color: var(--calepin-syntax-t3-foreground);
+}
+
+.sourceCode .calepin-syntax-t4,
+pre code .calepin-syntax-t4 {
+  color: var(--calepin-syntax-t4-foreground);
+}
+
+.sourceCode .calepin-syntax-t5,
+pre code .calepin-syntax-t5 {
+  color: var(--calepin-syntax-t5-foreground);
+}
+
+.sourceCode .calepin-syntax-t6,
+pre code .calepin-syntax-t6 {
+  color: var(--calepin-syntax-t6-foreground);
+  font-weight: var(--calepin-syntax-t6-font-weight);
+}
+
+.sourceCode .calepin-syntax-f7,
+pre code .calepin-syntax-f7 {
+  color: var(--calepin-syntax-f7-foreground);
+}
+
+.sourceCode .calepin-syntax-f8,
+pre code .calepin-syntax-f8 {
+  color: var(--calepin-syntax-f8-foreground);
+}
+
+.sourceCode .calepin-syntax-f9,
+pre code .calepin-syntax-f9 {
+  color: var(--calepin-syntax-f9-foreground);
+}
+
+.sourceCode .calepin-syntax-f10,
+pre code .calepin-syntax-f10 {
+  color: var(--calepin-syntax-f10-foreground);
+}
+
+.sourceCode .calepin-syntax-f11,
+pre code .calepin-syntax-f11 {
+  color: var(--calepin-syntax-f11-foreground);
+}
+
+.sourceCode .calepin-syntax-f12,
+pre code .calepin-syntax-f12 {
+  color: var(--calepin-syntax-f12-foreground);
+}
+
+
 
 pre.numberSource code > span > a:first-child::before {
   color: #aaa;
   font-size: 0.8rem;
 }
 
-.cell-output,
-.cell-output-stdout,
-.cell-output-stderr {
-  position: relative;
-  background: var(--calepin-output-background);
-  border: var(--calepin-output-border);
-  border-left: var(--calepin-output-border-left);
-  border-radius: var(--calepin-code-radius);
-  color: var(--calepin-output-color);
-  font-family: var(--calepin-output-font-family);
-  font-size: var(--calepin-output-font-size);
-  line-height: var(--calepin-output-line-height);
-  margin: var(--calepin-output-margin);
-  padding: var(--calepin-output-padding);
-  padding-right: var(--calepin-output-padding-right);
-  overflow: auto;
-}
-
 :is(.cell-output, .cell-output-stdout, .cell-output-stderr) pre {
-  background: transparent;
-  border: 0;
-  color: inherit;
-  font: inherit;
-  margin: 0;
-  padding: 0;
-}
-
-.cell-output-stderr {
-  background: var(--calepin-stderr-background);
-  border-color: var(--calepin-stderr-border-color);
-  border-left-color: var(--calepin-stderr-border-left-color);
-  color: var(--calepin-stderr-color);
+  border-left: 1px solid var(--pico-muted-border-color);
 }
 
 .calepin-copy-code {
@@ -328,7 +319,7 @@ pre.numberSource code > span > a:first-child::before {
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--calepin-code-radius);
+  border-radius: var(--pico-border-radius);
   background: rgba(31, 41, 51, 0.07);
   color: rgba(31, 41, 51, 0.58);
   box-shadow: none;
@@ -362,19 +353,20 @@ html[data-theme="dark"] {
   --calepin-syntax-foreground: #d8e7ef;
   --calepin-syntax-background: #161b22;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --calepin-syntax-function: #9db8ff;
-  --calepin-syntax-number: #ffb3a7;
-  --calepin-syntax-operator: #b5bdc9;
-  --calepin-syntax-parameter: #c3d86c;
+  --calepin-syntax-t1-foreground: #9db8ff;
+  --calepin-syntax-t2-foreground: #ffb3a7;
+  --calepin-syntax-t3-foreground: #b5bdc9;
+  --calepin-syntax-t4-foreground: #b5bdc9;
+  --calepin-syntax-t5-foreground: #c3d86c;
+  --calepin-syntax-t6-foreground: #d8e7ef;
+  --calepin-syntax-t6-font-weight: 700;
+  --calepin-syntax-f7-foreground: #d8e7ef;
+  --calepin-syntax-f8-foreground: #d8e7ef;
+  --calepin-syntax-f9-foreground: #ffb3a7;
+  --calepin-syntax-f10-foreground: #d8e7ef;
+  --calepin-syntax-f11-foreground: #b5bdc9;
+  --calepin-syntax-f12-foreground: #c3d86c;
 
-  --calepin-output-background: #11161d;
-  --calepin-output-border: 1px solid #2c3440;
-  --calepin-output-border-left: 3px solid #53606e;
-  --calepin-output-color: #d8dee9;
-  --calepin-stderr-background: #211612;
-  --calepin-stderr-border-color: #5a3428;
-  --calepin-stderr-border-left-color: #c48672;
-  --calepin-stderr-color: #f0d5cb;
 }
 
 html[data-theme="dark"] .calepin-copy-code {
@@ -396,19 +388,20 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   --calepin-syntax-foreground: #d8e7ef;
   --calepin-syntax-background: #161b22;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --calepin-syntax-function: #9db8ff;
-  --calepin-syntax-number: #ffb3a7;
-  --calepin-syntax-operator: #b5bdc9;
-  --calepin-syntax-parameter: #c3d86c;
+  --calepin-syntax-t1-foreground: #9db8ff;
+  --calepin-syntax-t2-foreground: #ffb3a7;
+  --calepin-syntax-t3-foreground: #b5bdc9;
+  --calepin-syntax-t4-foreground: #b5bdc9;
+  --calepin-syntax-t5-foreground: #c3d86c;
+  --calepin-syntax-t6-foreground: #d8e7ef;
+  --calepin-syntax-t6-font-weight: 700;
+  --calepin-syntax-f7-foreground: #d8e7ef;
+  --calepin-syntax-f8-foreground: #d8e7ef;
+  --calepin-syntax-f9-foreground: #ffb3a7;
+  --calepin-syntax-f10-foreground: #d8e7ef;
+  --calepin-syntax-f11-foreground: #b5bdc9;
+  --calepin-syntax-f12-foreground: #c3d86c;
 
-    --calepin-output-background: #11161d;
-    --calepin-output-border: 1px solid #2c3440;
-    --calepin-output-border-left: 3px solid #53606e;
-    --calepin-output-color: #d8dee9;
-    --calepin-stderr-background: #211612;
-    --calepin-stderr-border-color: #5a3428;
-    --calepin-stderr-border-left-color: #c48672;
-    --calepin-stderr-color: #f0d5cb;
   }
 
   html:not([data-theme]) .calepin-copy-code {
@@ -450,23 +443,35 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   fill: currentColor;
 }
 
-.calepin-language-picker {
-  position: relative;
-  display: inline-block;
+.calepin-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  width: 1.05em;
+  height: 1.05em;
+  flex: 0 0 auto;
 }
 
-.calepin-language-picker-button,
-.calepin-language-picker-menu button {
+.calepin-nav-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+a:has(.calepin-nav-icon) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.calepin-language-picker.dropdown {
+  margin: 0;
+}
+
+.calepin-language-picker-button {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   white-space: nowrap;
-}
-
-.calepin-language-picker-button {
-  min-height: 2.2rem;
-  margin: 0;
-  padding: 0.25rem 0.55rem;
 }
 
 .calepin-language-picker-icon {
@@ -475,39 +480,16 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   flex: 0 0 auto;
 }
 
-.calepin-language-picker-menu {
-  position: absolute;
-  top: calc(100% + 0.25rem);
-  right: 0;
-  z-index: 40;
-  display: none;
-  min-width: 100%;
-  padding: 0.25rem;
-  border: 1px solid var(--pico-muted-border-color);
-  border-radius: 6px;
-  background: var(--pico-background-color);
-  box-shadow: var(--pico-card-box-shadow);
-}
-
-.calepin-language-picker.is-open .calepin-language-picker-menu {
-  display: grid;
-  gap: 0.15rem;
-}
-
-.calepin-language-picker-menu button {
+.calepin-language-picker-menu a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   width: 100%;
-  min-height: 2rem;
-  margin: 0;
-  padding: 0.25rem 0.45rem;
-  border: 0;
-  background: transparent;
   color: inherit;
-  text-align: left;
+  white-space: nowrap;
 }
 
-.calepin-language-picker-menu button:hover,
-.calepin-language-picker-menu button:focus-visible,
-.calepin-language-picker-menu button[aria-current="true"] {
+.calepin-language-picker-menu a[aria-current="true"] {
   background: var(--pico-muted-border-color);
 }
 
@@ -564,7 +546,8 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   margin-left: auto;
 }
 
-.academic-language-picker {
+.academic-language-picker,
+.academic-view-mode {
   width: auto;
   min-width: 7rem;
   margin: 0;
@@ -588,15 +571,37 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 .academic-menu a.active,
 .academic-menu a[aria-current] {
   border-bottom-color: var(--pico-primary);
-  color: var(--pico-primary);
+  color: inherit;
 }
 
 .academic-theme-toggle,
 .academic-nav-toggle {
   min-width: 0;
   margin: 0;
+  border: 0;
   border-radius: var(--academic-radius);
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
   font-size: 0.82rem;
+}
+
+.academic-theme-toggle:hover,
+.academic-theme-toggle:focus,
+.academic-theme-toggle:active,
+.academic-nav-toggle:hover,
+.academic-nav-toggle:focus,
+.academic-nav-toggle:active {
+  border: 0;
+  background: color-mix(in srgb, var(--pico-primary) 10%, transparent);
+  box-shadow: none;
+  color: inherit;
+}
+
+.academic-theme-toggle:focus-visible,
+.academic-nav-toggle:focus-visible {
+  outline: 2px solid var(--pico-primary-focus);
+  outline-offset: 2px;
 }
 
 .academic-nav-toggle {
@@ -685,28 +690,18 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 }
 
 .academic-button {
-  display: inline-flex;
-  align-items: center;
   min-height: 2rem;
-  padding: 0.18rem 0.55rem;
-  border: 1px solid var(--pico-muted-border-color);
-  border-radius: var(--academic-radius);
-  color: inherit;
+  margin: 0;
+  padding-block: 0.18rem;
+  padding-inline: 0.55rem;
   font-size: 0.86rem;
-  text-decoration: none;
 }
 
-.academic-button:hover,
-.academic-button:focus-visible {
-  border-color: var(--pico-primary);
-  color: var(--pico-primary);
-}
-
-.academic-widget {
+.academic-section {
   margin: 2rem 0;
 }
 
-.academic-widget-header {
+.academic-section-header {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -715,13 +710,13 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   border-bottom: 1px solid var(--pico-muted-border-color);
 }
 
-.academic-widget-header h2 {
+.academic-section-header h2 {
   margin: 0;
   padding: 0 0 0.4rem;
   border: 0;
 }
 
-.academic-widget-header a {
+.academic-section-header a {
   white-space: nowrap;
   font-size: 0.9rem;
 }
@@ -774,9 +769,7 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 }
 
 .academic-panel {
-  padding: 0.9rem;
-  border: 1px solid var(--pico-muted-border-color);
-  border-radius: var(--academic-radius);
+  margin: 0;
 }
 
 .academic-panel h3 {
@@ -800,7 +793,8 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
     position: absolute;
     inset: calc(var(--academic-topbar-height) - 0.35rem) 0 auto auto;
     display: none;
-    width: min(18rem, calc(100vw - 2rem));
+    width: max-content;
+    max-width: calc(100vw - 2rem);
     padding: 0.7rem;
     border: 1px solid var(--pico-muted-border-color);
     border-radius: var(--academic-radius);
@@ -811,6 +805,7 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   .academic-menu.is-open {
     display: grid;
     gap: 0.25rem;
+    justify-items: stretch;
   }
 
   .academic-menu a {
@@ -834,6 +829,7 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
     </style>
 
 
+
 <script id="calepin-website-source-data" type="application/json">"#import \"@preview/calepin:0.0.1\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Frontdoor adjustment for causal inference: A primer with examples in `R`], author: \"Vincent Arel-Bundock\")\n#metadata((title: \"Frontdoor adjustment for causal inference: A primer with examples in `R`\", author: \"Vincent Arel-Bundock\", date: \"2021-01-24\", kind: \"post\", hidden: true)) <website-metadata>\n\n= Frontdoor adjustment for causal inference: A primer with examples in `R`\nThis notebook has 3 objectives:\n\n+ Offer some intuition about the \"frontdoor\" criterion and adjustment\n  formula for causal inference.\n+ Show how to derive the frontdoor both algebraically and\n  algorithmically using the `dosearch` package for `R`.\n+ Show how to apply the frontdoor adjustment formula in simulated data.\n\nI assume that you know what a DAG and a backdoor path are.#footnote[Les\nlecteurs francophones peuvent se référer au chapitre 6 de mon livre\n\"Analyse Causale et Méthodes Quantitatives\", disponible gratuitement en\nPDF:\nhttps:/\\/www.pum.umontreal.ca/catalogue/analyse\\_causale\\_et\\_methodes\\_quantitatives]\nThe data I will consider follows this data generating process, with a\ncause $X$, a mediator $Z$, an outcome $Y$, and an unobserved confounder\n$U$:\n\n```r\n#| fig-device-width: 5\n#| fig-device-aspect: .7\n#| fig-width: 80%\n#| message: false\n#| echo: false\n#| fig-align: center\nlibrary(ggdag)\n#theme_set(theme_dag_blank())\nco = read.table(header = TRUE, text = \"\n  x y name\n  0 0 X\n  1 0 Z\n  2 0 Y\n  1 1 U\")\nd = dagify(\n  X ~ U,\n  Z ~ X,\n  Y ~ Z,\n  Y ~ U,\n  coords = co)\nggdag(d)\n```\n\n\\@Pea2009 uses the $d o\\(\\)$ operator to represent variables on which we\nintervene or that we manipulate.#footnote[The manipulation could be\nhypothetical or counterfactual.] For instance, the expression\n$P\\(Y\\|d o\\(X = x\\)\\)$ represents the distribution of the $Y$ when we\nmanipulate the treatment variable $X$ to give it a specific value $x$.\n\nOur goal is to estimate $P\\(Y\\|d o\\(X\\)\\)$. Unfortunately, this\nrelationship between $X$ and $Y$ is confounded by the unobserved\nvariable $U$, via this backdoor path: $X arrow.l U arrow.r Y$.\nTherefore, we cannot estimate the causal quantity of interest directly.\n\nInstead, we will estimate the effect of $X$ on $Y$ #emph[indirectly] via\nfrontdoor adjustment. The key intuition behind this approach is this:\n\n#quote(block: true)[\nIn a causal chain with three nodes $X arrow.r Z arrow.r Y$, we can\nestimate the effect of $X$ on $Y$ indirectly by combining two distinct\nquantities: (1) an estimate of the effect of $X$ on $Z$, and (2) an\nestimate of the effect of $Z$ on $Y$.\n]\n\nRoughly speaking, frontdoor adjustment thus proceeds in 3 steps:\n\n+ Estimate $P\\(Z\\|d o\\(X\\)\\)$\n+ Estimate $P\\(Y\\|d o\\(Z\\)\\,X\\)$\n+ Combine the two\n\nTo illustrate these steps, I will use a simulated dataset that conforms\nto the DAG above, and where the true effect of $X$ on $Y$ is equal to\n0.25:\n\n```r\n#| message: false\nlibrary(data.table)\nset.seed(731460)\n\nN = 1e5\nU = rbinom(N, 1, prob = .2)\nX = rbinom(N, 1, prob = .1 + U * .6)\nZ = rbinom(N, 1, prob = .3 + X * .5)\nY = rbinom(N, 1, prob = .1 + U * .3 + Z * .5)\ndat = data.table(X, Z, Y)\n```\n\nIn the simplest case, we can estimate the effect of $X$ on $Y$ by\nmultiplying two linear regression coefficients.\n\nFrist we estimate the effect of $Z$ on $X$. Since there is no open\nbackdoor, we do not need to control for other variables:\n\n```r\nstep1 = lm(Z ~ X, dat)\n```\n\nThen, we estimate the effect of $Z$ on $Y$, controlling for $X$ to close\nthe backdoor:\n\n```r\nstep2 = lm(Y ~ Z + X, dat)\n```\n\nFinally, we combine the two estimates by multiplication:\n\n```r\ncoef(step1)[\"X\"] * coef(step2)[\"Z\"] \n```\n\nWhy did this produce the correct result (0.25)? To answer this question,\nwe can use do-calculus to derive a frontdoor adjustment formula, or we\ncan use an `R` package called `dosearch` to derive the formula\nautomatically. The algorithmic approach is very useful in more\ncomplicated cases, but the algebraic approach helps us understand the\nassumptions that underlie the method.\n\n= Algebraic frontdoor\n<algebraic-frontdoor>\nI borrow notation from\n#link(\"https://stats.stackexchange.com/questions/312992/causal-effect-by-back-door-and-front-door-adjustments\")[a nice Cross Validated answer],\nand make the following assumptions:\n\n+ #emph[Full mediation:] there is no directed path from $X$ to $Y$,\n  except through $Z$.\n+ #emph[Unconfoundedness 1:] There is no open backdoor from $X$ to $Z$.\n+ #emph[Unconfoundedness 2:] All backdoors from Z to Y are blocked by X.\n\nThe estimation proceeds in three steps.\n\n#emph[Step 1:] Under assumption 2, the relationship between $X$ and $Z$\n#emph[is not] confounded (see DAG at the top). As a result, we have:\n\n$ P\\(Z\\|d o\\(X\\)\\)= P\\(Z\\|X\\) $\n\n#emph[Step 2:] In contrast, the relationship between $Z$ and $Y$ is\nconfounded. Thankfully, adjusting for $X$ suffices to estimate the\neffect of $Z$ on $Y$, because it blocks the backdoor path. As a result,\nwe can use the backdoor adjustment formula#footnote[See \\@Pea2009 for a\ndetailed treatment of backdoor adjustment, and \\@Pea2016 for an\naccessible primer.] to get:\n\n$ P\\(Y\\|d o\\(Z\\)\\)= sum_X P\\(Y\\|X\\,Z\\)P\\(X\\) $\n\n#emph[Step 3:] Back out the effect of $X$ on $Y$ by combining what we\nobtained above:\n\n$ P\\(Y\\|d o\\(X\\)\\) & = sum_Z P\\(Y\\|Z\\,d o\\(X\\)\\)P\\(Z\\|d o\\(X\\)\\) &  & upright(\"(1)\")\\\n & = sum_Z P\\(Y\\|d o\\(Z\\)\\)P\\(Z\\|d o\\(X\\)\\) &  & upright(\"(2)\")\\\n & = sum_Z P\\(Y\\|d o\\(Z\\)\\)P\\(Z\\|X\\) &  & upright(\"(3)\")\\\n & = sum_Z sum_X P\\(Y\\|X\\,Z\\)P\\(X\\)P\\(Z\\|X\\) &  & upright(\"(4)\")\\\n & = sum_Z P\\(Z\\|X\\)sum_X P\\(Y\\|X\\,Z\\)P\\(X\\) &  & upright(\"(5)\") $\n\nEquation (1) conditions on Z and sums over its values. Equation (2) is\nallowed because the effect of $X$ is entirely mediated by $Z$, and\nbecause $X$ blocks the backdoor path from $Z$ to $Y$. Intuitively, if we\nmanipulate $Z$, it no longer matters what happened to $X$. Equation (3)\nis allowed because the relationship between $X$ and $Z$ is unconfounded.\nEquation (4) applies the backdoor adjustment formula to estimate the\neffect of $Z$ on $Y$ by conditioning on $X$.\n\nEquation (5) is the frontdoor adjustment formula. The left part is the\neffect of $X$ on $Z$. The right part is the effect of $Z$ on $Y$.\n\n= Algorithmic frontdoor: `R` & `dosearch`\n<algorithmic-frontdoor-r-dosearch>\nThe `dosearch` package for `R` includes an algorithm that can\nautomatically apply the rules of do-calculus to convert DAGs to\nadjustment formulas. Instead of manipulating equations ourselves like we\ndid above, we can simply call the `dosearch` function to obtain the\nfrontdoor adjustment formula automatically:\n\n```r\n#| results: typst\nlibrary('dosearch')\n\ndata1 = \"P(X, Y, Z)\"\n\nquery1 = \"P(Y | do(X))\"\n\ngraph1 = \"\nU -> X\nU -> Y\nX -> Z\nZ -> Y\n\"\n\n# compute\nfrontdoor = dosearch(data1, query1, graph1)\n\n# convert to Rmarkdown equation\ncat(paste(\"$$\", frontdoor$formula, \"$$\"))\n```\n\nWhich is equivalent to the formula we obtained above.\n\n= Example: Frontdoor simulation\n<example-frontdoor-simulation>\nWith the frontdoor adjustment formula in hand, we can finally estimate\nthe causal effect of $X$ in our simulated data. We will work with this\nversion fo the formula:\n\n$ P\\(Y\\|d o\\(X\\)\\)= sum_Z P\\(Z\\|X\\)sum_X P\\(Y\\|X\\,Z\\)P\\(X\\) $\n\n```r\n\ndat[, `P(X)`     := fifelse(X == 1, mean(X), 1 - mean(X)) ][\n    , `P(Z|X)`   := mean(Z), by = X                       ][\n    , `P(Y|Z,X)` := mean(Y), by = .(Z, X)                 ][\n    , `P(Z|X)`   := mean(Z), by = X                       ][\n    , Y := NULL                                           ]\ndat = unique(dat)\ndat[, `P(Y|do(Z))` := sum(`P(Y|Z,X)` * `P(X)`), by = Z]\n\n`P(Y|do(X=0))` = with(dat[X == 0], \n  `P(Z|X)`           [Z == 1] * \n  `P(Y|do(Z))`       [Z == 1] +\n  (1 - `P(Z|X)`)     [Z == 0] * \n  `P(Y|do(Z))`       [Z == 0]\n)\n\n`P(Y|do(X=1))` = with(dat[X == 1], {\n  `P(Z|X)`           [Z == 1] * \n  `P(Y|do(Z))`       [Z == 1] +\n  (1 - `P(Z|X)`)     [Z == 0] * \n  `P(Y|do(Z))`       [Z == 0]\n})\n\n`P(Y|do(X=1))` - `P(Y|do(X=0))`\n```\n\nAs shown above, we can get essentially the same result using regression\nand multiplication:\n\n```r\ncoef(lm(Y ~ Z + X))[\"Z\"] * coef(lm(Z ~ X))[\"X\"]\n```\n\nOr by estimating an impossible model (remember that $U$ is\nunobservable):\n\n```r\ncoef(lm(Y ~ X + U))[\"X\"]\n```\n"</script>
 </head><body>
     <header class="academic-topbar">
@@ -843,27 +839,35 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
                 <span>Vincent Arel-Bundock</span>
                 
             </a>
-            <button class="academic-nav-toggle outline secondary" type="button" aria-controls="academic-menu" aria-expanded="false" aria-label="Toggle navigation">
+            <a class="academic-nav-toggle outline secondary" href="#academic-menu" aria-controls="academic-menu" aria-expanded="false" aria-label="Toggle navigation">
                 <span aria-hidden="true"></span>
                 <span aria-hidden="true"></span>
                 <span aria-hidden="true"></span>
-            </button>
+            </a>
             <div id="academic-menu" class="academic-menu">
                 
-                <a href="../../research.html">Research</a>
+                                <a href="../../research.html" aria-label="Research">Research</a>
                 
-                <a href="/files/arel-bundock_cv.pdf">CV</a>
+                                <a href="/files/arel-bundock_cv.pdf" aria-label="CV">CV</a>
                 
-                <a href="../../books.html">Books</a>
+                                <a href="../../books.html" aria-label="Books">Books</a>
                 
-                <a href="../../code.html">Code</a>
+                                <a href="../../code.html" aria-label="Code">Code</a>
                 
-                <a href="../../data.html">Data</a>
+                                <a href="../../data.html" aria-label="Data">Data</a>
                 
-                <a href="../../blog.html">Blog</a>
+                                <a href="../../blog.html" aria-label="Blog">Blog</a>
                 
                 
                 
+                                <a href="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en" aria-label="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M5.242 13.769L0 9.5L12 0l12 9.5l-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269M12 10a7 7 0 1 0 0 14a7 7 0 0 0 0-14"/></svg></span></a>
+                
+                                <a href="https://www.github.com/vincentarelbundock" aria-label="https://www.github.com/vincentarelbundock"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span></a>
+                
+                                <a href="mailto:vincent.arel-bundock@umontreal.ca" aria-label="mailto:vincent.arel-bundock@umontreal.ca"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></svg></span></a>
+                
+                
+                <button class="academic-theme-toggle outline secondary" type="button" aria-label="Theme" title="Theme" data-calepin-theme-toggle data-calepin-theme-storage-key="calepin-academic-theme">Theme</button>
                 
                 <select class="academic-language-picker" aria-label="Language" data-calepin-language-picker>
                     
@@ -874,76 +878,73 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
                 </select>
                 
                 
-                <button id="academic-theme-toggle" class="academic-theme-toggle outline secondary" type="button" aria-label="Theme: Auto" title="Theme: Auto" data-calepin-theme-toggle data-calepin-theme-storage-key="calepin-academic-theme">
-                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18" fill="currentColor" opacity="0.32" stroke="none"></path></svg>
-                </button>
             </div>
         </nav>
     </header>
-    <main class="academic-main">
-        <h2 id="frontdoor-adjustment-for-causal-inference-a-primer-with-examples-in-r">Frontdoor adjustment for causal inference: A primer with examples in <code>R</code></h2><p>This notebook has 3 objectives:</p><ol><li>Offer some intuition about the “frontdoor” criterion and adjustment formula for causal inference.</li><li>Show how to derive the frontdoor both algebraically and algorithmically using the <code>dosearch</code> package for <code>R</code>.</li><li>Show how to apply the frontdoor adjustment formula in simulated data.</li></ol><p>I assume that you know what a DAG and a backdoor path are.<sup id="loc-1" role="doc-noteref"><a href="#loc-4">1</a></sup> The data I will consider follows this data generating process, with a cause <math><mi>𝑋</mi></math>, a mediator <math><mi>𝑍</mi></math>, an outcome <math><mi>𝑌</mi></math>, and an unobserved confounder <math><mi>𝑈</mi></math>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">library</span>(ggdag)
-<span class="calepin-syntax-operator">#</span>theme_set(theme_dag_blank())
-co = <span class="calepin-syntax-function">read.table</span>(<span class="calepin-syntax-parameter">header</span> = TRUE<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">text</span> = <span class="calepin-syntax-operator">"</span>
+    <main class="academic-main" data-pagefind-body>
+        <h2 id="frontdoor-adjustment-for-causal-inference-a-primer-with-examples-in-r">Frontdoor adjustment for causal inference: A primer with examples in <code>R</code></h2><p>This notebook has 3 objectives:</p><ol><li>Offer some intuition about the “frontdoor” criterion and adjustment formula for causal inference.</li><li>Show how to derive the frontdoor both algebraically and algorithmically using the <code>dosearch</code> package for <code>R</code>.</li><li>Show how to apply the frontdoor adjustment formula in simulated data.</li></ol><p>I assume that you know what a DAG and a backdoor path are.<sup id="loc-1" role="doc-noteref"><a href="#loc-4">1</a></sup> The data I will consider follows this data generating process, with a cause <math><mi>𝑋</mi></math>, a mediator <math><mi>𝑍</mi></math>, an outcome <math><mi>𝑌</mi></math>, and an unobserved confounder <math><mi>𝑈</mi></math>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">library</span>(ggdag)
+<span class="calepin-syntax-t3">#</span>theme_set(theme_dag_blank())
+co <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">read.table</span>(<span class="calepin-syntax-t5">header</span> <span class="calepin-syntax-t4">=</span> TRUE<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">text</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>
   x y name
   0 0 X
   1 0 Z
   2 0 Y
-  1 1 U<span class="calepin-syntax-operator">"</span>)
-d = <span class="calepin-syntax-function">dagify</span>(
-  X ~ U<span class="calepin-syntax-operator">,</span>
-  Z ~ X<span class="calepin-syntax-operator">,</span>
-  Y ~ Z<span class="calepin-syntax-operator">,</span>
-  Y ~ U<span class="calepin-syntax-operator">,</span>
-  <span class="calepin-syntax-parameter">coords</span> = co)
-<span class="calepin-syntax-function">ggdag</span>(d)</code></pre></div><p>@Pea2009 uses the <math><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mo stretchy="false">)</mo></math> operator to represent variables on which we intervene or that we manipulate.<sup id="loc-2" role="doc-noteref"><a href="#loc-5">2</a></sup> For instance, the expression <math><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo>=</mo><mi>𝑥</mi><mo form="postfix" stretchy="false">)</mo><mo stretchy="false">)</mo></math> represents the distribution of the <math><mi>𝑌</mi></math> when we manipulate the treatment variable <math><mi>𝑋</mi></math> to give it a specific value <math><mi>𝑥</mi></math>.</p><p>Our goal is to estimate <math><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo stretchy="false">)</mo></math>. Unfortunately, this relationship between <math><mi>𝑋</mi></math> and <math><mi>𝑌</mi></math> is confounded by the unobserved variable <math><mi>𝑈</mi></math>, via this backdoor path: <math><mi>𝑋</mi><mo stretchy="false">←</mo><mi>𝑈</mi><mo stretchy="false">→</mo><mi>𝑌</mi></math>. Therefore, we cannot estimate the causal quantity of interest directly.</p><p>Instead, we will estimate the effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math> <em>indirectly</em> via frontdoor adjustment. The key intuition behind this approach is this:</p><blockquote>In a causal chain with three nodes <math><mi>𝑋</mi><mo stretchy="false">→</mo><mi>𝑍</mi><mo stretchy="false">→</mo><mi>𝑌</mi></math>, we can estimate the effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math> indirectly by combining two distinct quantities: (1) an estimate of the effect of <math><mi>𝑋</mi></math> on <math><mi>𝑍</mi></math>, and (2) an estimate of the effect of <math><mi>𝑍</mi></math> on <math><mi>𝑌</mi></math>.</blockquote><p>Roughly speaking, frontdoor adjustment thus proceeds in 3 steps:</p><ol><li>Estimate <math><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo stretchy="false">)</mo></math></li><li>Estimate <math><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mo>,</mo><mi>𝑋</mi><mo stretchy="false">)</mo></math></li><li>Combine the two</li></ol><p>To illustrate these steps, I will use a simulated dataset that conforms to the DAG above, and where the true effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math> is equal to 0.25:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">library</span>(data.table)
-<span class="calepin-syntax-function">set.seed</span>(<span class="calepin-syntax-number">731460</span>)
+  1 1 U<span class="calepin-syntax-t3">"</span>)
+d <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">dagify</span>(
+  X ~ U<span class="calepin-syntax-t3">,</span>
+  Z ~ X<span class="calepin-syntax-t3">,</span>
+  Y ~ Z<span class="calepin-syntax-t3">,</span>
+  Y ~ U<span class="calepin-syntax-t3">,</span>
+  <span class="calepin-syntax-t5">coords</span> <span class="calepin-syntax-t4">=</span> co)
+<span class="calepin-syntax-t1">ggdag</span>(d)</code></pre></div><p>@Pea2009 uses the <math><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mo stretchy="false">)</mo></math> operator to represent variables on which we intervene or that we manipulate.<sup id="loc-2" role="doc-noteref"><a href="#loc-5">2</a></sup> For instance, the expression <math><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo>=</mo><mi>𝑥</mi><mo form="postfix" stretchy="false">)</mo><mo stretchy="false">)</mo></math> represents the distribution of the <math><mi>𝑌</mi></math> when we manipulate the treatment variable <math><mi>𝑋</mi></math> to give it a specific value <math><mi>𝑥</mi></math>.</p><p>Our goal is to estimate <math><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo stretchy="false">)</mo></math>. Unfortunately, this relationship between <math><mi>𝑋</mi></math> and <math><mi>𝑌</mi></math> is confounded by the unobserved variable <math><mi>𝑈</mi></math>, via this backdoor path: <math><mi>𝑋</mi><mo stretchy="false">←</mo><mi>𝑈</mi><mo stretchy="false">→</mo><mi>𝑌</mi></math>. Therefore, we cannot estimate the causal quantity of interest directly.</p><p>Instead, we will estimate the effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math> <em>indirectly</em> via frontdoor adjustment. The key intuition behind this approach is this:</p><blockquote>In a causal chain with three nodes <math><mi>𝑋</mi><mo stretchy="false">→</mo><mi>𝑍</mi><mo stretchy="false">→</mo><mi>𝑌</mi></math>, we can estimate the effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math> indirectly by combining two distinct quantities: (1) an estimate of the effect of <math><mi>𝑋</mi></math> on <math><mi>𝑍</mi></math>, and (2) an estimate of the effect of <math><mi>𝑍</mi></math> on <math><mi>𝑌</mi></math>.</blockquote><p>Roughly speaking, frontdoor adjustment thus proceeds in 3 steps:</p><ol><li>Estimate <math><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo stretchy="false">)</mo></math></li><li>Estimate <math><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mo>,</mo><mi>𝑋</mi><mo stretchy="false">)</mo></math></li><li>Combine the two</li></ol><p>To illustrate these steps, I will use a simulated dataset that conforms to the DAG above, and where the true effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math> is equal to 0.25:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">library</span>(data.table)
+<span class="calepin-syntax-t1">set.seed</span>(<span class="calepin-syntax-t2">731460</span>)
 
-N = <span class="calepin-syntax-number">1e5</span>
-U = <span class="calepin-syntax-function">rbinom</span>(N<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">1</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">prob</span> = <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">2</span>)
-X = <span class="calepin-syntax-function">rbinom</span>(N<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">1</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">prob</span> = <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">1</span> <span class="calepin-syntax-operator">+</span> U <span class="calepin-syntax-operator">*</span> <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">6</span>)
-Z = <span class="calepin-syntax-function">rbinom</span>(N<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">1</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">prob</span> = <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">3</span> <span class="calepin-syntax-operator">+</span> X <span class="calepin-syntax-operator">*</span> <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">5</span>)
-Y = <span class="calepin-syntax-function">rbinom</span>(N<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">1</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">prob</span> = <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">1</span> <span class="calepin-syntax-operator">+</span> U <span class="calepin-syntax-operator">*</span> <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">3</span> <span class="calepin-syntax-operator">+</span> Z <span class="calepin-syntax-operator">*</span> <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">5</span>)
-dat = <span class="calepin-syntax-function">data.table</span>(X<span class="calepin-syntax-operator">,</span> Z<span class="calepin-syntax-operator">,</span> Y)</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>package ‘data.table’ was built under R version 4.5.2</code></pre></div><p>In the simplest case, we can estimate the effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math> by multiplying two linear regression coefficients.</p><p>Frist we estimate the effect of <math><mi>𝑍</mi></math> on <math><mi>𝑋</mi></math>. Since there is no open backdoor, we do not need to control for other variables:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">step1 = <span class="calepin-syntax-function">lm</span>(Z ~ X<span class="calepin-syntax-operator">,</span> dat)</code></pre></div><p>Then, we estimate the effect of <math><mi>𝑍</mi></math> on <math><mi>𝑌</mi></math>, controlling for <math><mi>𝑋</mi></math> to close the backdoor:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">step2 = <span class="calepin-syntax-function">lm</span>(Y ~ Z <span class="calepin-syntax-operator">+</span> X<span class="calepin-syntax-operator">,</span> dat)</code></pre></div><p>Finally, we combine the two estimates by multiplication:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">coef</span>(step1)[<span class="calepin-syntax-operator">"</span>X<span class="calepin-syntax-operator">"</span>] <span class="calepin-syntax-operator">*</span> <span class="calepin-syntax-function">coef</span>(step2)[<span class="calepin-syntax-operator">"</span>Z<span class="calepin-syntax-operator">"</span>] </code></pre></div><div class="cell-output cell-output-stdout"><pre><code>        X 
-0.2496002</code></pre></div><p>Why did this produce the correct result (0.25)? To answer this question, we can use do-calculus to derive a frontdoor adjustment formula, or we can use an <code>R</code> package called <code>dosearch</code> to derive the formula automatically. The algorithmic approach is very useful in more complicated cases, but the algebraic approach helps us understand the assumptions that underlie the method.</p><h2 id="algebraic-frontdoor">Algebraic frontdoor</h2><p>I borrow notation from <a href="https://stats.stackexchange.com/questions/312992/causal-effect-by-back-door-and-front-door-adjustments">a nice Cross Validated answer</a>, and make the following assumptions:</p><ol><li><em>Full mediation:</em> there is no directed path from <math><mi>𝑋</mi></math> to <math><mi>𝑌</mi></math>, except through <math><mi>𝑍</mi></math>.</li><li><em>Unconfoundedness 1:</em> There is no open backdoor from <math><mi>𝑋</mi></math> to <math><mi>𝑍</mi></math>.</li><li><em>Unconfoundedness 2:</em> All backdoors from Z to Y are blocked by X.</li></ol><p>The estimation proceeds in three steps.</p><p><em>Step 1:</em> Under assumption 2, the relationship between <math><mi>𝑋</mi></math> and <math><mi>𝑍</mi></math> <em>is not</em> confounded (see DAG at the top). As a result, we have:</p><math display="block"><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo stretchy="false">)</mo></math><p><em>Step 2:</em> In contrast, the relationship between <math><mi>𝑍</mi></math> and <math><mi>𝑌</mi></math> is confounded. Thankfully, adjusting for <math><mi>𝑋</mi></math> suffices to estimate the effect of <math><mi>𝑍</mi></math> on <math><mi>𝑌</mi></math>, because it blocks the backdoor path. As a result, we can use the backdoor adjustment formula<sup id="loc-3" role="doc-noteref"><a href="#loc-6">3</a></sup> to get:</p><math display="block"><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mo>=</mo><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑋</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo>,</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo stretchy="false">)</mo></math><p><em>Step 3:</em> Back out the effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math> by combining what we obtained above:</p><math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo stretchy="false">)</mo></mtd><mtd><mo form="infix">=</mo><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑍</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑍</mi><mo>,</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mspace width="0.2222em"/></mtd><mtd></mtd><mtd><mtext>(1)</mtext></mtd></mtr><mtr><mtd></mtd><mtd><mo form="infix">=</mo><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑍</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mspace width="0.2222em"/></mtd><mtd></mtd><mtd><mtext>(2)</mtext></mtd></mtr><mtr><mtd></mtd><mtd><mo form="infix">=</mo><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑍</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mspace width="0.2222em"/></mtd><mtd></mtd><mtd><mtext>(3)</mtext></mtd></mtr><mtr><mtd></mtd><mtd><mo form="infix">=</mo><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑍</mi></munder><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑋</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo>,</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mspace width="0.2222em"/></mtd><mtd></mtd><mtd><mtext>(4)</mtext></mtd></mtr><mtr><mtd></mtd><mtd><mo form="infix">=</mo><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑍</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><munder><mo form="prefix">∑</mo><mi>𝑋</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo>,</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mspace width="0.2222em"/></mtd><mtd></mtd><mtd><mtext>(5)</mtext></mtd></mtr></mtable></math><p>Equation (1) conditions on Z and sums over its values. Equation (2) is allowed because the effect of <math><mi>𝑋</mi></math> is entirely mediated by <math><mi>𝑍</mi></math>, and because <math><mi>𝑋</mi></math> blocks the backdoor path from <math><mi>𝑍</mi></math> to <math><mi>𝑌</mi></math>. Intuitively, if we manipulate <math><mi>𝑍</mi></math>, it no longer matters what happened to <math><mi>𝑋</mi></math>. Equation (3) is allowed because the relationship between <math><mi>𝑋</mi></math> and <math><mi>𝑍</mi></math> is unconfounded. Equation (4) applies the backdoor adjustment formula to estimate the effect of <math><mi>𝑍</mi></math> on <math><mi>𝑌</mi></math> by conditioning on <math><mi>𝑋</mi></math>.</p><p>Equation (5) is the frontdoor adjustment formula. The left part is the effect of <math><mi>𝑋</mi></math> on <math><mi>𝑍</mi></math>. The right part is the effect of <math><mi>𝑍</mi></math> on <math><mi>𝑌</mi></math>.</p><h2 id="algorithmic-frontdoor-r-amp-dosearch">Algorithmic frontdoor: <code>R</code> &amp; <code>dosearch</code></h2><p>The <code>dosearch</code> package for <code>R</code> includes an algorithm that can automatically apply the rules of do-calculus to convert DAGs to adjustment formulas. Instead of manipulating equations ourselves like we did above, we can simply call the <code>dosearch</code> function to obtain the frontdoor adjustment formula automatically:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">library</span>(<span class="calepin-syntax-operator">'</span>dosearch<span class="calepin-syntax-operator">'</span>)
+N <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">1e5</span>
+U <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">rbinom</span>(N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">prob</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">2</span>)
+X <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">rbinom</span>(N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">prob</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">1</span> <span class="calepin-syntax-t3">+</span> U <span class="calepin-syntax-t3">*</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">6</span>)
+Z <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">rbinom</span>(N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">prob</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">3</span> <span class="calepin-syntax-t3">+</span> X <span class="calepin-syntax-t3">*</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">5</span>)
+Y <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">rbinom</span>(N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">prob</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">1</span> <span class="calepin-syntax-t3">+</span> U <span class="calepin-syntax-t3">*</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">3</span> <span class="calepin-syntax-t3">+</span> Z <span class="calepin-syntax-t3">*</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">5</span>)
+dat <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">data.table</span>(X<span class="calepin-syntax-t3">,</span> Z<span class="calepin-syntax-t3">,</span> Y)</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>package ‘data.table’ was built under R version 4.5.2</code></pre></div><p>In the simplest case, we can estimate the effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math> by multiplying two linear regression coefficients.</p><p>Frist we estimate the effect of <math><mi>𝑍</mi></math> on <math><mi>𝑋</mi></math>. Since there is no open backdoor, we do not need to control for other variables:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">step1 <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">lm</span>(Z ~ X<span class="calepin-syntax-t3">,</span> dat)</code></pre></div><p>Then, we estimate the effect of <math><mi>𝑍</mi></math> on <math><mi>𝑌</mi></math>, controlling for <math><mi>𝑋</mi></math> to close the backdoor:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">step2 <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">lm</span>(Y ~ Z <span class="calepin-syntax-t3">+</span> X<span class="calepin-syntax-t3">,</span> dat)</code></pre></div><p>Finally, we combine the two estimates by multiplication:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">coef</span>(step1)[<span class="calepin-syntax-t3">"</span>X<span class="calepin-syntax-t3">"</span>] <span class="calepin-syntax-t3">*</span> <span class="calepin-syntax-t1">coef</span>(step2)[<span class="calepin-syntax-t3">"</span>Z<span class="calepin-syntax-t3">"</span>] </code></pre></div><div class="cell-output cell-output-stdout"><pre><code>        X 
+0.2496002</code></pre></div><p>Why did this produce the correct result (0.25)? To answer this question, we can use do-calculus to derive a frontdoor adjustment formula, or we can use an <code>R</code> package called <code>dosearch</code> to derive the formula automatically. The algorithmic approach is very useful in more complicated cases, but the algebraic approach helps us understand the assumptions that underlie the method.</p><h2 id="algebraic-frontdoor">Algebraic frontdoor</h2><p>I borrow notation from <a href="https://stats.stackexchange.com/questions/312992/causal-effect-by-back-door-and-front-door-adjustments">a nice Cross Validated answer</a>, and make the following assumptions:</p><ol><li><em>Full mediation:</em> there is no directed path from <math><mi>𝑋</mi></math> to <math><mi>𝑌</mi></math>, except through <math><mi>𝑍</mi></math>.</li><li><em>Unconfoundedness 1:</em> There is no open backdoor from <math><mi>𝑋</mi></math> to <math><mi>𝑍</mi></math>.</li><li><em>Unconfoundedness 2:</em> All backdoors from Z to Y are blocked by X.</li></ol><p>The estimation proceeds in three steps.</p><p><em>Step 1:</em> Under assumption 2, the relationship between <math><mi>𝑋</mi></math> and <math><mi>𝑍</mi></math> <em>is not</em> confounded (see DAG at the top). As a result, we have:</p><math display="block"><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo stretchy="false">)</mo></math><p><em>Step 2:</em> In contrast, the relationship between <math><mi>𝑍</mi></math> and <math><mi>𝑌</mi></math> is confounded. Thankfully, adjusting for <math><mi>𝑋</mi></math> suffices to estimate the effect of <math><mi>𝑍</mi></math> on <math><mi>𝑌</mi></math>, because it blocks the backdoor path. As a result, we can use the backdoor adjustment formula<sup id="loc-3" role="doc-noteref"><a href="#loc-6">3</a></sup> to get:</p><math display="block"><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mo>=</mo><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑋</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo>,</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo stretchy="false">)</mo></math><p><em>Step 3:</em> Back out the effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math> by combining what we obtained above:</p><math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo stretchy="false">)</mo></mtd><mtd><mo form="infix">=</mo><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑍</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑍</mi><mo>,</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mspace width="0.2222em"/></mtd><mtd></mtd><mtd><mtext>(1)</mtext></mtd></mtr><mtr><mtd></mtd><mtd><mo form="infix">=</mo><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑍</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mspace width="0.2222em"/></mtd><mtd></mtd><mtd><mtext>(2)</mtext></mtd></mtr><mtr><mtd></mtd><mtd><mo form="infix">=</mo><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑍</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mspace width="0.2222em"/></mtd><mtd></mtd><mtd><mtext>(3)</mtext></mtd></mtr><mtr><mtd></mtd><mtd><mo form="infix">=</mo><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑍</mi></munder><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑋</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo>,</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mspace width="0.2222em"/></mtd><mtd></mtd><mtd><mtext>(4)</mtext></mtd></mtr><mtr><mtd></mtd><mtd><mo form="infix">=</mo><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑍</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><munder><mo form="prefix">∑</mo><mi>𝑋</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo>,</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mspace width="0.2222em"/></mtd><mtd></mtd><mtd><mtext>(5)</mtext></mtd></mtr></mtable></math><p>Equation (1) conditions on Z and sums over its values. Equation (2) is allowed because the effect of <math><mi>𝑋</mi></math> is entirely mediated by <math><mi>𝑍</mi></math>, and because <math><mi>𝑋</mi></math> blocks the backdoor path from <math><mi>𝑍</mi></math> to <math><mi>𝑌</mi></math>. Intuitively, if we manipulate <math><mi>𝑍</mi></math>, it no longer matters what happened to <math><mi>𝑋</mi></math>. Equation (3) is allowed because the relationship between <math><mi>𝑋</mi></math> and <math><mi>𝑍</mi></math> is unconfounded. Equation (4) applies the backdoor adjustment formula to estimate the effect of <math><mi>𝑍</mi></math> on <math><mi>𝑌</mi></math> by conditioning on <math><mi>𝑋</mi></math>.</p><p>Equation (5) is the frontdoor adjustment formula. The left part is the effect of <math><mi>𝑋</mi></math> on <math><mi>𝑍</mi></math>. The right part is the effect of <math><mi>𝑍</mi></math> on <math><mi>𝑌</mi></math>.</p><h2 id="algorithmic-frontdoor-r-amp-dosearch">Algorithmic frontdoor: <code>R</code> &amp; <code>dosearch</code></h2><p>The <code>dosearch</code> package for <code>R</code> includes an algorithm that can automatically apply the rules of do-calculus to convert DAGs to adjustment formulas. Instead of manipulating equations ourselves like we did above, we can simply call the <code>dosearch</code> function to obtain the frontdoor adjustment formula automatically:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">library</span>(<span class="calepin-syntax-t3">'</span>dosearch<span class="calepin-syntax-t3">'</span>)
 
-data1 = <span class="calepin-syntax-operator">"</span>P(X, Y, Z)<span class="calepin-syntax-operator">"</span>
+data1 <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>P(X, Y, Z)<span class="calepin-syntax-t3">"</span>
 
-query1 = <span class="calepin-syntax-operator">"</span>P(Y | do(X))<span class="calepin-syntax-operator">"</span>
+query1 <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>P(Y | do(X))<span class="calepin-syntax-t3">"</span>
 
-graph1 = <span class="calepin-syntax-operator">"</span>
+graph1 <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>
 U -> X
 U -> Y
 X -> Z
 Z -> Y
-<span class="calepin-syntax-operator">"</span>
+<span class="calepin-syntax-t3">"</span>
 
-<span class="calepin-syntax-operator">#</span> compute
-frontdoor = <span class="calepin-syntax-function">dosearch</span>(data1<span class="calepin-syntax-operator">,</span> query1<span class="calepin-syntax-operator">,</span> graph1)
+<span class="calepin-syntax-t3">#</span> compute
+frontdoor <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">dosearch</span>(data1<span class="calepin-syntax-t3">,</span> query1<span class="calepin-syntax-t3">,</span> graph1)
 
-<span class="calepin-syntax-operator">#</span> convert to Rmarkdown equation
-<span class="calepin-syntax-function">cat</span>(<span class="calepin-syntax-function">paste</span>(<span class="calepin-syntax-operator">"</span>$$<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span> frontdoor$formula<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">"</span>$$<span class="calepin-syntax-operator">"</span>))</code></pre></div><p><math></math><span style="white-space: pre-wrap">&#x20;</span>sum<em>{Z}left(p(Z|X)sum</em>{X}left(p(X)p(Y|X,Z)right)right)<span style="white-space: pre-wrap">&#x20;</span><math></math></p><p>Which is equivalent to the formula we obtained above.</p><h2 id="example-frontdoor-simulation">Example: Frontdoor simulation</h2><p>With the frontdoor adjustment formula in hand, we can finally estimate the causal effect of <math><mi>𝑋</mi></math> in our simulated data. We will work with this version fo the formula:</p><math display="block"><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mo>=</mo><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑍</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><munder><mo form="prefix">∑</mo><mi>𝑋</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo>,</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo stretchy="false">)</mo></math><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat[<span class="calepin-syntax-operator">,</span> `P(X)`     <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-function">fifelse</span>(X <span class="calepin-syntax-operator">==</span> <span class="calepin-syntax-number">1</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">mean</span>(X)<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">1</span> <span class="calepin-syntax-operator">-</span> <span class="calepin-syntax-function">mean</span>(X)) ][
-    <span class="calepin-syntax-operator">,</span> `P(Z|X)`   <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-function">mean</span>(Z)<span class="calepin-syntax-operator">,</span> by = X                       ][
-    <span class="calepin-syntax-operator">,</span> `P(Y|Z,X)` <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-function">mean</span>(Y)<span class="calepin-syntax-operator">,</span> by = <span class="calepin-syntax-function">.</span>(Z<span class="calepin-syntax-operator">,</span> X)                 ][
-    <span class="calepin-syntax-operator">,</span> `P(Z|X)`   <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-function">mean</span>(Z)<span class="calepin-syntax-operator">,</span> by = X                       ][
-    <span class="calepin-syntax-operator">,</span> Y <span class="calepin-syntax-operator">:=</span> NULL                                           ]
-dat = <span class="calepin-syntax-function">unique</span>(dat)
-dat[<span class="calepin-syntax-operator">,</span> `P(Y|do(Z))` <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-function">sum</span>(`P(Y|Z,X)` <span class="calepin-syntax-operator">*</span> `P(X)`)<span class="calepin-syntax-operator">,</span> by = Z]
+<span class="calepin-syntax-t3">#</span> convert to Rmarkdown equation
+<span class="calepin-syntax-t1">cat</span>(<span class="calepin-syntax-t1">paste</span>(<span class="calepin-syntax-t3">"</span>$$<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> frontdoor$formula<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">"</span>$$<span class="calepin-syntax-t3">"</span>))</code></pre></div><p><math></math><span style="white-space: pre-wrap">&#x20;</span>sum<em>{Z}left(p(Z|X)sum</em>{X}left(p(X)p(Y|X,Z)right)right)<span style="white-space: pre-wrap">&#x20;</span><math></math></p><p>Which is equivalent to the formula we obtained above.</p><h2 id="example-frontdoor-simulation">Example: Frontdoor simulation</h2><p>With the frontdoor adjustment formula in hand, we can finally estimate the causal effect of <math><mi>𝑋</mi></math> in our simulated data. We will work with this version fo the formula:</p><math display="block"><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mo>=</mo><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑍</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><munder><mo form="prefix">∑</mo><mi>𝑋</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo>,</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo stretchy="false">)</mo></math><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat[<span class="calepin-syntax-t3">,</span> `P(X)`     <span class="calepin-syntax-t3">:=</span> <span class="calepin-syntax-t1">fifelse</span>(X <span class="calepin-syntax-t3">==</span> <span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">mean</span>(X)<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">1</span> <span class="calepin-syntax-t3">-</span> <span class="calepin-syntax-t1">mean</span>(X)) ][
+    <span class="calepin-syntax-t3">,</span> `P(Z|X)`   <span class="calepin-syntax-t3">:=</span> <span class="calepin-syntax-t1">mean</span>(Z)<span class="calepin-syntax-t3">,</span> by <span class="calepin-syntax-t4">=</span> X                       ][
+    <span class="calepin-syntax-t3">,</span> `P(Y|Z,X)` <span class="calepin-syntax-t3">:=</span> <span class="calepin-syntax-t1">mean</span>(Y)<span class="calepin-syntax-t3">,</span> by <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">.</span>(Z<span class="calepin-syntax-t3">,</span> X)                 ][
+    <span class="calepin-syntax-t3">,</span> `P(Z|X)`   <span class="calepin-syntax-t3">:=</span> <span class="calepin-syntax-t1">mean</span>(Z)<span class="calepin-syntax-t3">,</span> by <span class="calepin-syntax-t4">=</span> X                       ][
+    <span class="calepin-syntax-t3">,</span> Y <span class="calepin-syntax-t3">:=</span> NULL                                           ]
+dat <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">unique</span>(dat)
+dat[<span class="calepin-syntax-t3">,</span> `P(Y|do(Z))` <span class="calepin-syntax-t3">:=</span> <span class="calepin-syntax-t1">sum</span>(`P(Y|Z,X)` <span class="calepin-syntax-t3">*</span> `P(X)`)<span class="calepin-syntax-t3">,</span> by <span class="calepin-syntax-t4">=</span> Z]
 
-`P(Y|do(X=0))` = <span class="calepin-syntax-function">with</span>(dat[X <span class="calepin-syntax-operator">==</span> <span class="calepin-syntax-number">0</span>]<span class="calepin-syntax-operator">,</span> 
-  `P(Z|X)`           [Z <span class="calepin-syntax-operator">==</span> <span class="calepin-syntax-number">1</span>] <span class="calepin-syntax-operator">*</span> 
-  `P(Y|do(Z))`       [Z <span class="calepin-syntax-operator">==</span> <span class="calepin-syntax-number">1</span>] <span class="calepin-syntax-operator">+</span>
-  (<span class="calepin-syntax-number">1</span> <span class="calepin-syntax-operator">-</span> `P(Z|X)`)     [Z <span class="calepin-syntax-operator">==</span> <span class="calepin-syntax-number">0</span>] <span class="calepin-syntax-operator">*</span> 
-  `P(Y|do(Z))`       [Z <span class="calepin-syntax-operator">==</span> <span class="calepin-syntax-number">0</span>]
+`P(Y|do(X=0))` <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">with</span>(dat[X <span class="calepin-syntax-t3">==</span> <span class="calepin-syntax-t2">0</span>]<span class="calepin-syntax-t3">,</span> 
+  `P(Z|X)`           [Z <span class="calepin-syntax-t3">==</span> <span class="calepin-syntax-t2">1</span>] <span class="calepin-syntax-t3">*</span> 
+  `P(Y|do(Z))`       [Z <span class="calepin-syntax-t3">==</span> <span class="calepin-syntax-t2">1</span>] <span class="calepin-syntax-t3">+</span>
+  (<span class="calepin-syntax-t2">1</span> <span class="calepin-syntax-t3">-</span> `P(Z|X)`)     [Z <span class="calepin-syntax-t3">==</span> <span class="calepin-syntax-t2">0</span>] <span class="calepin-syntax-t3">*</span> 
+  `P(Y|do(Z))`       [Z <span class="calepin-syntax-t3">==</span> <span class="calepin-syntax-t2">0</span>]
 )
 
-`P(Y|do(X=1))` = <span class="calepin-syntax-function">with</span>(dat[X <span class="calepin-syntax-operator">==</span> <span class="calepin-syntax-number">1</span>]<span class="calepin-syntax-operator">,</span> {
-  `P(Z|X)`           [Z <span class="calepin-syntax-operator">==</span> <span class="calepin-syntax-number">1</span>] <span class="calepin-syntax-operator">*</span> 
-  `P(Y|do(Z))`       [Z <span class="calepin-syntax-operator">==</span> <span class="calepin-syntax-number">1</span>] <span class="calepin-syntax-operator">+</span>
-  (<span class="calepin-syntax-number">1</span> <span class="calepin-syntax-operator">-</span> `P(Z|X)`)     [Z <span class="calepin-syntax-operator">==</span> <span class="calepin-syntax-number">0</span>] <span class="calepin-syntax-operator">*</span> 
-  `P(Y|do(Z))`       [Z <span class="calepin-syntax-operator">==</span> <span class="calepin-syntax-number">0</span>]
+`P(Y|do(X=1))` <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">with</span>(dat[X <span class="calepin-syntax-t3">==</span> <span class="calepin-syntax-t2">1</span>]<span class="calepin-syntax-t3">,</span> {
+  `P(Z|X)`           [Z <span class="calepin-syntax-t3">==</span> <span class="calepin-syntax-t2">1</span>] <span class="calepin-syntax-t3">*</span> 
+  `P(Y|do(Z))`       [Z <span class="calepin-syntax-t3">==</span> <span class="calepin-syntax-t2">1</span>] <span class="calepin-syntax-t3">+</span>
+  (<span class="calepin-syntax-t2">1</span> <span class="calepin-syntax-t3">-</span> `P(Z|X)`)     [Z <span class="calepin-syntax-t3">==</span> <span class="calepin-syntax-t2">0</span>] <span class="calepin-syntax-t3">*</span> 
+  `P(Y|do(Z))`       [Z <span class="calepin-syntax-t3">==</span> <span class="calepin-syntax-t2">0</span>]
 })
 
-`P(Y|do(X=1))` <span class="calepin-syntax-operator">-</span> `P(Y|do(X=0))`</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>            X     Z    P(X)    P(Z|X)  P(Y|Z,X)
+`P(Y|do(X=1))` <span class="calepin-syntax-t3">-</span> `P(Y|do(X=0))`</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>            X     Z    P(X)    P(Z|X)  P(Y|Z,X)
         &lt;int> &lt;int>   &lt;num>     &lt;num>     &lt;num>
      1:     0     0 0.78018 0.2993796 0.1245495
      2:     0     0 0.78018 0.2993796 0.1245495
@@ -960,10 +961,12 @@ dat[<span class="calepin-syntax-operator">,</span> `P(Y|do(Z))` <span class="cal
 1:     0     0 0.78018 0.2993796 0.1245495  0.1607537
 2:     1     1 0.21982 0.7977436 0.7966469  0.6619256
 3:     0     1 0.78018 0.2993796 0.6239671  0.6619256
-4:     1     0 0.21982 0.7977436 0.2892488  0.1607537</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 0.249766</code></pre></div><p>As shown above, we can get essentially the same result using regression and multiplication:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">coef</span>(<span class="calepin-syntax-function">lm</span>(Y ~ Z <span class="calepin-syntax-operator">+</span> X))[<span class="calepin-syntax-operator">"</span>Z<span class="calepin-syntax-operator">"</span>] <span class="calepin-syntax-operator">*</span> <span class="calepin-syntax-function">coef</span>(<span class="calepin-syntax-function">lm</span>(Z ~ X))[<span class="calepin-syntax-operator">"</span>X<span class="calepin-syntax-operator">"</span>]</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>        Z 
-0.2496002</code></pre></div><p>Or by estimating an impossible model (remember that <math><mi>𝑈</mi></math> is unobservable):</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">coef</span>(<span class="calepin-syntax-function">lm</span>(Y ~ X <span class="calepin-syntax-operator">+</span> U))[<span class="calepin-syntax-operator">"</span>X<span class="calepin-syntax-operator">"</span>]</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>        X 
+4:     1     0 0.21982 0.7977436 0.2892488  0.1607537</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 0.249766</code></pre></div><p>As shown above, we can get essentially the same result using regression and multiplication:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">coef</span>(<span class="calepin-syntax-t1">lm</span>(Y ~ Z <span class="calepin-syntax-t3">+</span> X))[<span class="calepin-syntax-t3">"</span>Z<span class="calepin-syntax-t3">"</span>] <span class="calepin-syntax-t3">*</span> <span class="calepin-syntax-t1">coef</span>(<span class="calepin-syntax-t1">lm</span>(Z ~ X))[<span class="calepin-syntax-t3">"</span>X<span class="calepin-syntax-t3">"</span>]</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>        Z 
+0.2496002</code></pre></div><p>Or by estimating an impossible model (remember that <math><mi>𝑈</mi></math> is unobservable):</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">coef</span>(<span class="calepin-syntax-t1">lm</span>(Y ~ X <span class="calepin-syntax-t3">+</span> U))[<span class="calepin-syntax-t3">"</span>X<span class="calepin-syntax-t3">"</span>]</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>        X 
 0.2549541</code></pre></div><section role="doc-endnotes"><ol style="list-style-type: none"><li id="loc-4"><sup role="doc-backlink"><a href="#loc-1">1</a></sup>Les lecteurs francophones peuvent se référer au chapitre 6 de mon livre “Analyse Causale et Méthodes Quantitatives”, disponible gratuitement en PDF: https://www.pum.umontreal.ca/catalogue/analyse_causale_et_methodes_quantitatives</li><li id="loc-5"><sup role="doc-backlink"><a href="#loc-2">2</a></sup>The manipulation could be hypothetical or counterfactual.</li><li id="loc-6"><sup role="doc-backlink"><a href="#loc-3">3</a></sup>See @Pea2009 for a detailed treatment of backdoor adjustment, and @Pea2016 for an accessible primer.</li></ol></section>
     </main>
+
+
 <script>
 (() => {
   "use strict";
@@ -980,8 +983,11 @@ dat[<span class="calepin-syntax-operator">,</span> `P(Y|do(Z))` <span class="cal
   };
 
   const normalize = (value) => value === "light" || value === "dark" ? value : "";
+  const root = document.documentElement;
+  const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   const storageKey = (button) => button.dataset.calepinThemeStorageKey || "calepin-theme";
   const urlParam = (button) => button.dataset.calepinThemeParam || "";
+  const systemTheme = () => media && media.matches ? "dark" : "light";
 
   function readUrl(button) {
     const param = urlParam(button);
@@ -1033,17 +1039,14 @@ dat[<span class="calepin-syntax-operator">,</span> `P(Y|do(Z))` <span class="cal
   }
 
   function applyTheme(value) {
-    const theme = normalize(value);
-    if (theme) {
-      document.documentElement.dataset.theme = theme;
-      document.documentElement.style.colorScheme = theme;
-    } else {
-      delete document.documentElement.dataset.theme;
-      document.documentElement.style.colorScheme = "";
-    }
+    const mode = normalize(value);
+    const theme = mode || systemTheme();
+    root.dataset.calepinThemeMode = mode;
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme;
     buttons.forEach((button) => {
-      const label = labels[theme] || labels[""];
-      button.innerHTML = icons[theme] || icons[""];
+      const label = labels[mode] || labels[""];
+      button.innerHTML = icons[mode] || icons[""];
       button.setAttribute("aria-label", label);
       button.setAttribute("title", label);
     });
@@ -1055,7 +1058,7 @@ dat[<span class="calepin-syntax-operator">,</span> `P(Y|do(Z))` <span class="cal
     if (button.dataset.calepinThemeBound === "true") return;
     button.dataset.calepinThemeBound = "true";
     button.addEventListener("click", () => {
-      const current = normalize(document.documentElement.dataset.theme || "");
+      const current = normalize(root.dataset.calepinThemeMode || "");
       const next = order[(order.indexOf(current) + 1) % order.length];
       applyTheme(next);
       writeStored(button, next);
@@ -1069,6 +1072,14 @@ dat[<span class="calepin-syntax-operator">,</span> `P(Y|do(Z))` <span class="cal
   window.addEventListener("storage", (event) => {
     if (event.key === storageKey(buttons[0])) applyTheme(readStored(buttons[0]));
   });
+
+  if (media) {
+    const updateSystemTheme = () => {
+      if (!normalize(root.dataset.calepinThemeMode || "")) applyTheme("");
+    };
+    if (media.addEventListener) media.addEventListener("change", updateSystemTheme);
+    else if (media.addListener) media.addListener(updateSystemTheme);
+  }
 })();
 
     </script>
@@ -1095,8 +1106,9 @@ dat[<span class="calepin-syntax-operator">,</span> `P(Y|do(Z))` <span class="cal
     document.querySelectorAll(".calepin-language-picker.is-open").forEach((picker) => {
       if (picker === except) return;
       picker.classList.remove("is-open");
-      const button = picker.querySelector("button");
-      if (button) button.setAttribute("aria-expanded", "false");
+      picker.open = false;
+      const summary = picker.querySelector("summary");
+      if (summary) summary.setAttribute("aria-expanded", "false");
     });
   }
 
@@ -1108,42 +1120,45 @@ dat[<span class="calepin-syntax-operator">,</span> `P(Y|do(Z))` <span class="cal
     if (options.length <= 1) return;
 
     const selected = options.find((option) => option.selected) || options[0];
-    const picker = document.createElement("div");
-    picker.className = "calepin-language-picker";
+    const picker = document.createElement("details");
+    picker.className = "calepin-language-picker dropdown";
 
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "calepin-language-picker-button outline secondary";
-    button.setAttribute("aria-haspopup", "menu");
-    button.setAttribute("aria-expanded", "false");
-    button.setAttribute("aria-label", select.getAttribute("aria-label") || "Language");
-    button.innerHTML = `${languageIcon()}<span>${escapeHtml(selected.textContent)}</span>`;
+    const summary = document.createElement("summary");
+    summary.className = "calepin-language-picker-button outline secondary";
+    summary.setAttribute("role", "button");
+    summary.setAttribute("aria-haspopup", "menu");
+    summary.setAttribute("aria-expanded", "false");
+    summary.setAttribute("aria-label", select.getAttribute("aria-label") || "Language");
+    summary.innerHTML = `${languageIcon()}<span>${escapeHtml(selected.textContent)}</span>`;
 
-    const menu = document.createElement("div");
+    const menu = document.createElement("ul");
     menu.className = "calepin-language-picker-menu";
     menu.setAttribute("role", "menu");
 
     options.forEach((option) => {
-      const item = document.createElement("button");
-      item.type = "button";
+      const li = document.createElement("li");
+      const item = document.createElement("a");
+      item.href = option.value;
       item.setAttribute("role", "menuitem");
-      item.dataset.href = option.value;
       item.innerHTML = `${languageIcon()}<span>${escapeHtml(option.textContent)}</span>`;
       if (option.selected) item.setAttribute("aria-current", "true");
-      item.addEventListener("click", () => {
-        window.location.href = option.value;
-      });
-      menu.appendChild(item);
+      li.appendChild(item);
+      menu.appendChild(li);
     });
 
-    button.addEventListener("click", () => {
-      const open = !picker.classList.contains("is-open");
+    summary.addEventListener("click", () => {
+      const open = !picker.open;
       closeAll(open ? picker : null);
       picker.classList.toggle("is-open", open);
-      button.setAttribute("aria-expanded", open ? "true" : "false");
+      summary.setAttribute("aria-expanded", open ? "true" : "false");
     });
 
-    picker.append(button, menu);
+    picker.addEventListener("toggle", () => {
+      picker.classList.toggle("is-open", picker.open);
+      summary.setAttribute("aria-expanded", picker.open ? "true" : "false");
+    });
+
+    picker.append(summary, menu);
     select.hidden = true;
     select.insertAdjacentElement("afterend", picker);
   }
@@ -1228,6 +1243,364 @@ dat[<span class="calepin-syntax-operator">,</span> `P(Y|do(Z))` <span class="cal
 (() => {
   "use strict";
 
+  const pagefindModal = () => document.querySelector("pagefind-modal");
+
+  function modalSearchInput(modal) {
+    if (!modal) return null;
+    return modal.querySelector("pagefind-input input, input[type='search'], input");
+  }
+
+  function setModalSearchQuery(modal, query) {
+    if (!query) return false;
+    const input = modalSearchInput(modal);
+    if (!input) return false;
+    input.value = query;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    return true;
+  }
+
+  function focusModalSearch(modal) {
+    const input = modalSearchInput(modal);
+    if (!input) return false;
+    input.focus();
+    return true;
+  }
+
+  async function openPagefindSearch(query) {
+    const modal = pagefindModal();
+    if (!modal) return false;
+
+    if (typeof modal.open !== "function" && window.customElements?.whenDefined) {
+      try {
+        await window.customElements.whenDefined("pagefind-modal");
+      } catch {
+        /* ignore custom element registration errors */
+      }
+    }
+
+    if (typeof modal.open !== "function") return false;
+    modal.open();
+
+    const sync = () => {
+      const hasQuery = setModalSearchQuery(modal, query);
+      const hasFocus = focusModalSearch(modal);
+      return hasQuery || hasFocus;
+    };
+
+    if (!sync()) {
+      requestAnimationFrame(() => {
+        if (!sync()) window.setTimeout(sync, 50);
+      });
+    }
+
+    return true;
+  }
+
+  function isTextEntryElement(element) {
+    if (!element) return false;
+    return (
+      element.isContentEditable ||
+      element.tagName === "INPUT" ||
+      element.tagName === "SELECT" ||
+      element.tagName === "TEXTAREA"
+    );
+  }
+
+  const SEARCH_SUGGESTION_LIMIT = 20;
+  const SEARCH_SUBRESULT_LIMIT = 3;
+  const SEARCH_SUGGESTION_MIN_LENGTH = 2;
+  const SEARCH_SUGGESTION_DELAY = 160;
+  let pagefindModulePromise = null;
+
+  function pagefindBundlePath() {
+    const script = document.querySelector(
+      'script[src$="pagefind-component-ui.js"], script[src$="pagefind-ui.js"]',
+    );
+    if (script?.src) return new URL("./", script.src).toString();
+    return new URL("pagefind/", window.location.href).toString();
+  }
+
+  function loadPagefindModule() {
+    if (!pagefindModulePromise) {
+      pagefindModulePromise = import(`${pagefindBundlePath()}pagefind.js`);
+    }
+    return pagefindModulePromise;
+  }
+
+  function plainTextFromHtml(html) {
+    const element = document.createElement("div");
+    element.innerHTML = html || "";
+    return element.textContent?.trim() || "";
+  }
+
+  function setSearchResultsOpen(input, results, isOpen) {
+    results.hidden = !isOpen;
+    input.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  function clearSearchResults(input, results) {
+    results.innerHTML = "";
+    setSearchResultsOpen(input, results, false);
+  }
+
+  function renderSearchMessage(input, results, message) {
+    results.innerHTML = "";
+    const item = document.createElement("p");
+    item.className = "calepin-website-search-empty";
+    item.textContent = message;
+    results.appendChild(item);
+    setSearchResultsOpen(input, results, true);
+  }
+
+  function renderSearchResults(input, results, items) {
+    results.innerHTML = "";
+    if (!items.length) {
+      renderSearchMessage(input, results, "No results");
+      return;
+    }
+
+    const basePathPrefix = localCanonicalBasePathPrefix();
+    const addSearchLink = (item, className, titleClassName, excerptClassName) => {
+      const href = hrefWithoutLocalBasePath(item.meta?.url || item.url || "", basePathPrefix);
+      if (!href) return null;
+
+      const link = document.createElement("a");
+      link.className = className;
+      link.href = href;
+      link.setAttribute("role", "option");
+
+      const title = document.createElement("span");
+      title.className = titleClassName;
+      title.textContent = item.meta?.title || item.title || href;
+      link.appendChild(title);
+
+      const excerptText = plainTextFromHtml(item.excerpt || item.content || "");
+      if (excerptText) {
+        const excerpt = document.createElement("span");
+        excerpt.className = excerptClassName;
+        excerpt.textContent = excerptText;
+        link.appendChild(excerpt);
+      }
+
+      return link;
+    };
+
+    for (const item of items) {
+      const link = addSearchLink(
+        item,
+        "calepin-website-search-result",
+        "calepin-website-search-result-title",
+        "calepin-website-search-result-excerpt",
+      );
+      if (!link) continue;
+      results.appendChild(link);
+
+      const subResults = Array.isArray(item.sub_results)
+        ? item.sub_results.slice(0, SEARCH_SUBRESULT_LIMIT)
+        : [];
+      if (!subResults.length) continue;
+
+      const nested = document.createElement("div");
+      nested.className = "calepin-website-search-subresults";
+      for (const subResult of subResults) {
+        const subLink = addSearchLink(
+          subResult,
+          "calepin-website-search-subresult",
+          "calepin-website-search-subresult-title",
+          "calepin-website-search-subresult-excerpt",
+        );
+        if (subLink) nested.appendChild(subLink);
+      }
+      if (nested.children.length) results.appendChild(nested);
+    }
+
+    setSearchResultsOpen(input, results, Boolean(results.children.length));
+  }
+
+  function initNavbarSearch() {
+    const input = document.querySelector("[data-calepin-search-input]");
+    if (!input) return;
+    const form = input.closest("[data-calepin-search-form]");
+    const results = document.querySelector("[data-calepin-search-results]");
+
+    let opening = false;
+    let searchTimer = 0;
+    let searchToken = 0;
+    const openFromInput = async () => {
+      if (opening) return;
+      opening = true;
+      try {
+        const opened = await openPagefindSearch(input.value.trim());
+        if (opened) input.value = "";
+        if (opened && results) clearSearchResults(input, results);
+      } finally {
+        opening = false;
+      }
+    };
+
+    const scheduleSuggestions = () => {
+      if (!results) return;
+      window.clearTimeout(searchTimer);
+      const query = input.value.trim();
+      const token = ++searchToken;
+      if (query.length < SEARCH_SUGGESTION_MIN_LENGTH) {
+        clearSearchResults(input, results);
+        return;
+      }
+
+      searchTimer = window.setTimeout(async () => {
+        try {
+          const pagefind = await loadPagefindModule();
+          const search = await pagefind.search(query);
+          if (token !== searchToken || input.value.trim() !== query) return;
+          const items = await Promise.all(
+            search.results.slice(0, SEARCH_SUGGESTION_LIMIT).map((result) => result.data()),
+          );
+          if (token !== searchToken || input.value.trim() !== query) return;
+          renderSearchResults(input, results, items);
+        } catch {
+          if (token === searchToken) renderSearchMessage(input, results, "Search unavailable");
+        }
+      }, SEARCH_SUGGESTION_DELAY);
+    };
+
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      openFromInput();
+    });
+
+    input.addEventListener("input", scheduleSuggestions);
+    input.addEventListener("focus", scheduleSuggestions);
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        openFromInput();
+      } else if (event.key === "Escape") {
+        if (results) clearSearchResults(input, results);
+        input.blur();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!results || form?.contains(event.target)) return;
+      clearSearchResults(input, results);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      const modifier = /Mac|iPhone|iPad|iPod/.test(window.navigator.platform)
+        ? event.metaKey
+        : event.ctrlKey;
+      if (
+        !modifier ||
+        event.altKey ||
+        event.shiftKey ||
+        event.key.toLowerCase() !== "k" ||
+        isTextEntryElement(document.activeElement)
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      input.focus();
+    });
+  }
+
+  function isLoopbackHost(hostname) {
+    return (
+      hostname === "localhost" ||
+      hostname === "127.0.0.1" ||
+      hostname === "0.0.0.0" ||
+      hostname === "::1" ||
+      hostname === "[::1]"
+    );
+  }
+
+  function localCanonicalBasePathPrefix() {
+    if (!isLoopbackHost(window.location.hostname)) return "";
+    const canonical = document.querySelector('link[rel="canonical"]')?.href;
+    if (!canonical) return "";
+
+    try {
+      const canonicalPath = new URL(canonical).pathname;
+      const currentPath = window.location.pathname || "/";
+      if (canonicalPath === currentPath) return "";
+      if (canonicalPath.endsWith(currentPath)) {
+        return canonicalPath.slice(0, -currentPath.length).replace(/\/$/, "");
+      }
+      if (canonicalPath.endsWith("/index.html")) {
+        const indexPath = currentPath.endsWith("/") ? `${currentPath}index.html` : currentPath;
+        if (canonicalPath.endsWith(indexPath)) {
+          return canonicalPath.slice(0, -indexPath.length).replace(/\/$/, "");
+        }
+      }
+    } catch {
+      return "";
+    }
+    return "";
+  }
+
+  function hrefWithoutLocalBasePath(href, basePathPrefix) {
+    if (!href || !basePathPrefix) return href;
+    try {
+      const url = new URL(href, window.location.href);
+      if (url.origin !== window.location.origin) return href;
+      if (url.pathname !== basePathPrefix && !url.pathname.startsWith(`${basePathPrefix}/`)) {
+        return href;
+      }
+      url.pathname = url.pathname.slice(basePathPrefix.length) || "/";
+      return url.toString();
+    } catch {
+      return href;
+    }
+  }
+
+  function initPagefindLocalLinks() {
+    const basePathPrefix = localCanonicalBasePathPrefix();
+    if (!basePathPrefix) return;
+
+    const selector =
+      "pagefind-modal a[href], pagefind-searchbox a[href], .calepin-website-search-results a[href]";
+    const normalizeLinks = () => {
+      document.querySelectorAll(selector).forEach((link) => {
+        const next = hrefWithoutLocalBasePath(link.getAttribute("href"), basePathPrefix);
+        if (next && next !== link.getAttribute("href")) link.setAttribute("href", next);
+      });
+    };
+
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest(selector);
+      if (!link) return;
+      const next = hrefWithoutLocalBasePath(link.getAttribute("href"), basePathPrefix);
+      if (!next || next === link.getAttribute("href")) return;
+      event.preventDefault();
+      window.location.href = next;
+    });
+
+    normalizeLinks();
+    new MutationObserver(normalizeLinks).observe(document.body, {
+      childList: true,
+      subtree: true,
+    });
+  }
+
+  const hasSearch = !!(
+    document.querySelector("pagefind-modal") ||
+    document.querySelector("pagefind-searchbox") ||
+    document.querySelector("[data-calepin-search-input]") ||
+    document.querySelector("[data-calepin-search-results]") ||
+    document.querySelector(".calepin-website-search-results")
+  );
+  if (!hasSearch) return;
+
+  initNavbarSearch();
+  initPagefindLocalLinks();
+})();
+
+    </script>
+<script>
+(() => {
+  "use strict";
+
   function initMenu() {
     const button = document.querySelector(".academic-nav-toggle");
     const menu = document.getElementById("academic-menu");
@@ -1238,7 +1611,10 @@ dat[<span class="calepin-syntax-operator">,</span> `P(Y|do(Z))` <span class="cal
       button.setAttribute("aria-expanded", open ? "true" : "false");
     }
 
-    button.addEventListener("click", () => setOpen(!menu.classList.contains("is-open")));
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      setOpen(!menu.classList.contains("is-open"));
+    });
     menu.addEventListener("click", (event) => {
       if (event.target.closest("a")) setOpen(false);
     });
@@ -1251,4 +1627,5 @@ dat[<span class="calepin-syntax-operator">,</span> `P(Y|do(Z))` <span class="cal
 })();
 
     </script>
+
 </body></html>

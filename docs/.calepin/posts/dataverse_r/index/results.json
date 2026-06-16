@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "calepin_version": "0.0.14",
+  "input": "posts/dataverse_r/index.typ",
+  "chunks": {
+    "chunk-1": {
+      "label": "chunk-1",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": false,
+        "output": true,
+        "results": "hide",
+        "warning": false,
+        "message": false,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "      renv    ggplot2    anytime         DT       here   parallel  patchwork \n      TRUE       TRUE       TRUE       TRUE       TRUE       TRUE       TRUE \ndata.table \n      TRUE"
+        },
+        {
+          "type": "diagnostic",
+          "text": "package ‘renv’ was built under R version 4.5.2\npackage ‘ggplot2’ was built under R version 4.5.2\npackage ‘anytime’ was built under R version 4.5.2\npackage ‘data.table’ was built under R version 4.5.2",
+          "level": "warning"
+        },
+        {
+          "type": "diagnostic",
+          "text": "Loading required package: renv\n\n\nAttaching package: ‘renv’\n\n\nThe following objects are masked from ‘package:stats’:\n\n    embed, update\n\n\nThe following objects are masked from ‘package:utils’:\n\n    history, upgrade\n\n\nThe following objects are masked from ‘package:base’:\n\n    autoload, load, remove, use\n\n\nLoading required package: ggplot2\n\nLoading required package: anytime\n\nLoading required package: DT\n\nLoading required package: here\n\nhere() starts at /Users/vincent/repos/arelbundockcom\n\nLoading required package: parallel\n\nLoading required package: patchwork\n\nLoading required package: data.table",
+          "level": "message"
+        }
+      ]
+    },
+    "chunk-2": {
+      "label": "chunk-2",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": "Number of projects uploaded to Dataverse and number of packages used in those projects, by month.",
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "       dataset_id   Package                date\n            <int>    <char>              <POSc>\n    1:      46760       car 2015-07-29 11:32:37\n    2:      46890      epiR 2016-03-11 17:54:53\n    3:      46890       irr 2016-03-11 17:54:53\n    4:      46890    austin 2016-03-11 17:54:53\n    5:      46935  MCMCpack 2016-03-11 17:33:12\n   ---                                         \n41818:    6789403   sjstats 2022-12-06 10:41:05\n41819:    6789403     srvyr 2022-12-06 10:41:05\n41820:    6789403 tidyverse 2022-12-06 10:41:05\n41821:    6789403   weights 2022-12-06 10:41:05\n41822:    6789403   writexl 2022-12-06 10:41:05\n                                                                                                                                                                                                                                                                                      dataset_citation\n                                                                                                                                                                                                                                                                                                <char>\n    1:    Simons, Joseph; Mallinson, Daniel J., 2015, \"\"Replication data for: Party Control and Perverse Effects in Majority-Minority Districting: Replication Challenges When Using DW-NOMINATE\"\", https://doi.org/10.7910/DVN/28763, Harvard Dataverse, V1, UNF:6:COakdf2t21U/4QgnYTB5cQ== [fileUNF]\n    2: Dolezal, Martin; Ennser-Jedenastik, Laurenz; MÃ¼ller, Wolfgang C.; Winkler, Anna Katharina, 2016, \"\"Replication data for: Analyzing Manifestos in their Electoral Context: A New Approach Applied to Austria, 2002â\\u0080\\u00932008\"\", https://doi.org/10.7910/DVN/27864, Harvard Dataverse, V1\n    3: Dolezal, Martin; Ennser-Jedenastik, Laurenz; MÃ¼ller, Wolfgang C.; Winkler, Anna Katharina, 2016, \"\"Replication data for: Analyzing Manifestos in their Electoral Context: A New Approach Applied to Austria, 2002â\\u0080\\u00932008\"\", https://doi.org/10.7910/DVN/27864, Harvard Dataverse, V1\n    4: Dolezal, Martin; Ennser-Jedenastik, Laurenz; MÃ¼ller, Wolfgang C.; Winkler, Anna Katharina, 2016, \"\"Replication data for: Analyzing Manifestos in their Electoral Context: A New Approach Applied to Austria, 2002â\\u0080\\u00932008\"\", https://doi.org/10.7910/DVN/27864, Harvard Dataverse, V1\n    5:                                           Schwarz, Daniel; Traber, Denise; Benoit, Kenneth, 2016, \"\"Replication data for: Estimating Intra-Party Preferences: Comparing Speeches to Votes\"\", https://doi.org/10.7910/DVN/27702, Harvard Dataverse, V1, UNF:6:lzjSYjrMMhScH7QDurVAAw== [fileUNF]\n   ---                                                                                                                                                                                                                                                                                                \n41818:                     Stefkovics, Adam, 2022, \"\"Global warming vs. climate change frames. Revisiting framing effects based on new experimental evidence collected in 30 European countries\"\", https://doi.org/10.7910/DVN/OYWFB9, Harvard Dataverse, V1, UNF:6:q7NQHWV34EwjSer8wMmT+g== [fileUNF]\n41819:                     Stefkovics, Adam, 2022, \"\"Global warming vs. climate change frames. Revisiting framing effects based on new experimental evidence collected in 30 European countries\"\", https://doi.org/10.7910/DVN/OYWFB9, Harvard Dataverse, V1, UNF:6:q7NQHWV34EwjSer8wMmT+g== [fileUNF]\n41820:                     Stefkovics, Adam, 2022, \"\"Global warming vs. climate change frames. Revisiting framing effects based on new experimental evidence collected in 30 European countries\"\", https://doi.org/10.7910/DVN/OYWFB9, Harvard Dataverse, V1, UNF:6:q7NQHWV34EwjSer8wMmT+g== [fileUNF]\n41821:                     Stefkovics, Adam, 2022, \"\"Global warming vs. climate change frames. Revisiting framing effects based on new experimental evidence collected in 30 European countries\"\", https://doi.org/10.7910/DVN/OYWFB9, Harvard Dataverse, V1, UNF:6:q7NQHWV34EwjSer8wMmT+g== [fileUNF]\n41822:                     Stefkovics, Adam, 2022, \"\"Global warming vs. climate change frames. Revisiting framing effects based on new experimental evidence collected in 30 European countries\"\", https://doi.org/10.7910/DVN/OYWFB9, Harvard Dataverse, V1, UNF:6:q7NQHWV34EwjSer8wMmT+g== [fileUNF]\n            month\n           <POSc>\n    1: 2015-07-15\n    2: 2016-03-15\n    3: 2016-03-15\n    4: 2016-03-15\n    5: 2016-03-15\n   ---           \n41818: 2022-12-15\n41819: 2022-12-15\n41820: 2022-12-15\n41821: 2022-12-15\n41822: 2022-12-15"
+        },
+        {
+          "type": "diagnostic",
+          "text": "'tzone' attributes are inconsistent",
+          "level": "warning"
+        }
+      ]
+    },
+    "chunk-3": {
+      "label": "chunk-3",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": []
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "calepin_version": "0.0.14",
+  "input": "posts/dt_tb_df/index.typ",
+  "chunks": {
+    "chunk-1": {
+      "label": "chunk-1",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": false,
+        "output": true,
+        "results": "hide",
+        "warning": false,
+        "message": false,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "diagnostic",
+          "text": "package ‘knitr’ was built under R version 4.5.2",
+          "level": "warning"
+        }
+      ]
+    },
+    "chunk-2": {
+      "label": "chunk-2",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": false,
+        "message": false,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "diagnostic",
+          "text": "package ‘data.table’ was built under R version 4.5.2\npackage ‘dplyr’ was built under R version 4.5.2",
+          "level": "warning"
+        },
+        {
+          "type": "diagnostic",
+          "text": "\nAttaching package: ‘dplyr’\n\n\nThe following objects are masked from ‘package:data.table’:\n\n    between, first, last\n\n\nThe following objects are masked from ‘package:stats’:\n\n    filter, lag\n\n\nThe following objects are masked from ‘package:base’:\n\n    intersect, setdiff, setequal, union",
+          "level": "message"
+        }
+      ]
+    }
+  }
+}

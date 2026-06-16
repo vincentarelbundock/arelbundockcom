@@ -89,22 +89,45 @@ mover[accent="true" i] > :not(:first-child) {
     <meta property="og:url" content="https://arelbundock.com/posts/non_linear_interactions/index.html">
     
     
+    <link rel="icon" href="../../.calepin/favicon.svg">
+    
+    
     <link rel="alternate" hreflang="en" href="index.html">
     
+
+
     <meta name="color-scheme" content="light dark">
     <script>
 (() => {
   "use strict";
-  let value = "";
-  try {
-    value = localStorage.getItem("calepin-academic-theme") || "";
-  } catch {
-    value = "";
+  const storageKey = "calepin-academic-theme";
+  const param = "";
+  const normalize = (value) => (value === "light" || value === "dark" ? value : "");
+  const root = document.documentElement;
+  const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const systemTheme = () => media && media.matches ? "dark" : "light";
+
+  let mode = "";
+  if (param) {
+    try {
+      mode = normalize(new URL(window.location.href).searchParams.get(param) || "");
+    } catch {
+      mode = "";
+    }
   }
-  if (value === "light" || value === "dark") {
-    document.documentElement.dataset.theme = value;
-    document.documentElement.style.colorScheme = value;
+
+  if (!mode) {
+    try {
+      mode = normalize(localStorage.getItem(storageKey) || "");
+    } catch {
+      mode = "";
+    }
   }
+
+  const theme = mode || systemTheme();
+  root.dataset.calepinThemeMode = mode;
+  root.dataset.theme = theme;
+  root.style.colorScheme = theme;
 })();
     </script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
@@ -117,26 +140,6 @@ mover[accent="true" i] > :not(:first-child) {
   --calepin-accent-hover: #16808f;
   --calepin-radius-sm: 4px;
   --calepin-topbar-height: 3.5rem;
-
-  --calepin-code-border: 1px solid var(--pico-muted-border-color);
-  --calepin-code-border-left: 3px solid var(--pico-primary);
-  --calepin-code-radius: var(--calepin-radius-sm);
-  --calepin-code-padding: 0.65rem 0.8rem;
-  --calepin-code-padding-right: 0.8rem;
-  --calepin-code-margin: 0.9rem 0 0.35rem;
-  --calepin-code-font-family: var(--pico-font-family-monospace);
-  --calepin-code-line-height: 1.45;
-  --calepin-output-background: var(--pico-card-sectioning-background-color);
-  --calepin-output-border: 1px solid var(--pico-muted-border-color);
-  --calepin-output-border-left: 3px solid var(--pico-primary);
-  --calepin-output-padding: 0.5rem 0.7rem;
-  --calepin-output-padding-right: 0.7rem;
-  --calepin-output-margin: 0.25rem 0 0.9rem;
-  --calepin-output-font-family: var(--pico-font-family-monospace);
-  --calepin-output-line-height: 1.4;
-  --calepin-stderr-background: #fff6f2;
-  --calepin-stderr-border-left-color: #b75e43;
-  --calepin-stderr-color: #663021;
 }
 
 :root:not([data-theme="dark"]),
@@ -171,8 +174,9 @@ h6 {
 }
 
 h1 {
-  font-size: clamp(1.85rem, 5vw, 2.55rem);
-  line-height: 1.15;
+  font-size: 1.9rem;
+  line-height: 1.2;
+  margin-bottom: 1rem;
 }
 
 figure {
@@ -191,128 +195,115 @@ figure > img {
   --calepin-syntax-foreground: #003b4f;
   --calepin-syntax-background: #f7f7f5;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --calepin-syntax-function: #4759ab;
-  --calepin-syntax-number: #ad0000;
-  --calepin-syntax-operator: #5e5e5e;
-  --calepin-syntax-parameter: #667321;
+  --calepin-syntax-t1-foreground: #4759ab;
+  --calepin-syntax-t2-foreground: #ad0000;
+  --calepin-syntax-t3-foreground: #5e5e5e;
+  --calepin-syntax-t4-foreground: #5e5e5e;
+  --calepin-syntax-t5-foreground: #667321;
+  --calepin-syntax-t6-foreground: #003b4f;
+  --calepin-syntax-t6-font-weight: 700;
+  --calepin-syntax-f7-foreground: #003b4f;
+  --calepin-syntax-f8-foreground: #003b4f;
+  --calepin-syntax-f9-foreground: #ad0000;
+  --calepin-syntax-f10-foreground: #003b4f;
+  --calepin-syntax-f11-foreground: #5e5e5e;
+  --calepin-syntax-f12-foreground: #667321;
 
-  --calepin-code-border: 1px solid var(--calepin-syntax-border);
-  --calepin-code-border-left: var(--calepin-code-border);
-  --calepin-code-radius: 4px;
-  --calepin-code-padding: 0.35rem 0.5rem;
-  --calepin-code-padding-right: 1.6rem;
-  --calepin-code-margin: 0.55rem 0 0.2rem 0;
-  --calepin-code-font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
-  --calepin-code-font-size: 0.9rem;
-  --calepin-code-line-height: 1.35;
-  --calepin-output-background: #fbfbfa;
-  --calepin-output-border: 1px solid #ddddda;
-  --calepin-output-border-left: 3px solid #cfcfc8;
-  --calepin-output-color: #333;
-  --calepin-output-padding: 0.3rem 0.5rem;
-  --calepin-output-padding-right: 1.6rem;
-  --calepin-output-margin: 0.2rem 0 0.7rem 0;
-  --calepin-output-font-family: var(--calepin-code-font-family);
-  --calepin-output-font-size: 0.86rem;
-  --calepin-output-line-height: 1.35;
-  --calepin-stderr-background: #fffaf7;
-  --calepin-stderr-border-color: #e2c7ba;
-  --calepin-stderr-border-left-color: #c48672;
-  --calepin-stderr-color: #5f3328;
 }
 
-.sourceCode,
 div.sourceCode,
-pre.sourceCode {
+pre.sourceCode,
+.cell-output,
+.cell-output-stdout,
+.cell-output-stderr {
   position: relative;
-  background: var(--calepin-syntax-background);
-  border: var(--calepin-code-border);
-  border-left: var(--calepin-code-border-left);
-  border-radius: var(--calepin-code-radius);
-  color: var(--calepin-syntax-foreground);
-  font-family: var(--calepin-code-font-family);
-  font-size: var(--calepin-code-font-size);
-  line-height: var(--calepin-code-line-height);
-  margin: var(--calepin-code-margin);
-  padding: var(--calepin-code-padding);
-  padding-right: var(--calepin-code-padding-right);
+  display: flow-root;
+}
+
+pre {
+  background: var(--pico-code-background-color, var(--pico-card-sectioning-background-color));
+  border-radius: var(--pico-border-radius);
+  color: var(--pico-code-color, var(--pico-color));
   overflow: auto;
+  padding: var(--pico-spacing);
 }
 
-.sourceCode .calepin-syntax-foreground {
-  color: var(--calepin-syntax-foreground);
-}
-
-.sourceCode .calepin-syntax-function {
-  color: var(--calepin-syntax-function);
-}
-
-.sourceCode .calepin-syntax-number {
-  color: var(--calepin-syntax-number);
-}
-
-.sourceCode .calepin-syntax-operator {
-  color: var(--calepin-syntax-operator);
-}
-
-.sourceCode .calepin-syntax-parameter {
-  color: var(--calepin-syntax-parameter);
-}
-
-
-
-div.sourceCode pre {
+pre > code {
   background: transparent;
-  border: 0;
-  line-height: inherit;
-  margin: 0;
+  color: inherit;
   padding: 0;
 }
 
-.sourceCode code {
-  background: none;
-  color: inherit;
-  font-size: inherit;
-  padding: 0;
+.sourceCode .calepin-syntax-t1,
+pre code .calepin-syntax-t1 {
+  color: var(--calepin-syntax-t1-foreground);
 }
+
+.sourceCode .calepin-syntax-t2,
+pre code .calepin-syntax-t2 {
+  color: var(--calepin-syntax-t2-foreground);
+}
+
+.sourceCode .calepin-syntax-t3,
+pre code .calepin-syntax-t3 {
+  color: var(--calepin-syntax-t3-foreground);
+}
+
+.sourceCode .calepin-syntax-t4,
+pre code .calepin-syntax-t4 {
+  color: var(--calepin-syntax-t4-foreground);
+}
+
+.sourceCode .calepin-syntax-t5,
+pre code .calepin-syntax-t5 {
+  color: var(--calepin-syntax-t5-foreground);
+}
+
+.sourceCode .calepin-syntax-t6,
+pre code .calepin-syntax-t6 {
+  color: var(--calepin-syntax-t6-foreground);
+  font-weight: var(--calepin-syntax-t6-font-weight);
+}
+
+.sourceCode .calepin-syntax-f7,
+pre code .calepin-syntax-f7 {
+  color: var(--calepin-syntax-f7-foreground);
+}
+
+.sourceCode .calepin-syntax-f8,
+pre code .calepin-syntax-f8 {
+  color: var(--calepin-syntax-f8-foreground);
+}
+
+.sourceCode .calepin-syntax-f9,
+pre code .calepin-syntax-f9 {
+  color: var(--calepin-syntax-f9-foreground);
+}
+
+.sourceCode .calepin-syntax-f10,
+pre code .calepin-syntax-f10 {
+  color: var(--calepin-syntax-f10-foreground);
+}
+
+.sourceCode .calepin-syntax-f11,
+pre code .calepin-syntax-f11 {
+  color: var(--calepin-syntax-f11-foreground);
+}
+
+.sourceCode .calepin-syntax-f12,
+pre code .calepin-syntax-f12 {
+  color: var(--calepin-syntax-f12-foreground);
+}
+
+
 
 pre.numberSource code > span > a:first-child::before {
   color: #aaa;
   font-size: 0.8rem;
 }
 
-.cell-output,
-.cell-output-stdout,
-.cell-output-stderr {
-  position: relative;
-  background: var(--calepin-output-background);
-  border: var(--calepin-output-border);
-  border-left: var(--calepin-output-border-left);
-  border-radius: var(--calepin-code-radius);
-  color: var(--calepin-output-color);
-  font-family: var(--calepin-output-font-family);
-  font-size: var(--calepin-output-font-size);
-  line-height: var(--calepin-output-line-height);
-  margin: var(--calepin-output-margin);
-  padding: var(--calepin-output-padding);
-  padding-right: var(--calepin-output-padding-right);
-  overflow: auto;
-}
-
 :is(.cell-output, .cell-output-stdout, .cell-output-stderr) pre {
-  background: transparent;
-  border: 0;
-  color: inherit;
-  font: inherit;
-  margin: 0;
-  padding: 0;
-}
-
-.cell-output-stderr {
-  background: var(--calepin-stderr-background);
-  border-color: var(--calepin-stderr-border-color);
-  border-left-color: var(--calepin-stderr-border-left-color);
-  color: var(--calepin-stderr-color);
+  border-left: 1px solid var(--pico-muted-border-color);
 }
 
 .calepin-copy-code {
@@ -328,7 +319,7 @@ pre.numberSource code > span > a:first-child::before {
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--calepin-code-radius);
+  border-radius: var(--pico-border-radius);
   background: rgba(31, 41, 51, 0.07);
   color: rgba(31, 41, 51, 0.58);
   box-shadow: none;
@@ -362,19 +353,20 @@ html[data-theme="dark"] {
   --calepin-syntax-foreground: #d8e7ef;
   --calepin-syntax-background: #161b22;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --calepin-syntax-function: #9db8ff;
-  --calepin-syntax-number: #ffb3a7;
-  --calepin-syntax-operator: #b5bdc9;
-  --calepin-syntax-parameter: #c3d86c;
+  --calepin-syntax-t1-foreground: #9db8ff;
+  --calepin-syntax-t2-foreground: #ffb3a7;
+  --calepin-syntax-t3-foreground: #b5bdc9;
+  --calepin-syntax-t4-foreground: #b5bdc9;
+  --calepin-syntax-t5-foreground: #c3d86c;
+  --calepin-syntax-t6-foreground: #d8e7ef;
+  --calepin-syntax-t6-font-weight: 700;
+  --calepin-syntax-f7-foreground: #d8e7ef;
+  --calepin-syntax-f8-foreground: #d8e7ef;
+  --calepin-syntax-f9-foreground: #ffb3a7;
+  --calepin-syntax-f10-foreground: #d8e7ef;
+  --calepin-syntax-f11-foreground: #b5bdc9;
+  --calepin-syntax-f12-foreground: #c3d86c;
 
-  --calepin-output-background: #11161d;
-  --calepin-output-border: 1px solid #2c3440;
-  --calepin-output-border-left: 3px solid #53606e;
-  --calepin-output-color: #d8dee9;
-  --calepin-stderr-background: #211612;
-  --calepin-stderr-border-color: #5a3428;
-  --calepin-stderr-border-left-color: #c48672;
-  --calepin-stderr-color: #f0d5cb;
 }
 
 html[data-theme="dark"] .calepin-copy-code {
@@ -396,19 +388,20 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   --calepin-syntax-foreground: #d8e7ef;
   --calepin-syntax-background: #161b22;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --calepin-syntax-function: #9db8ff;
-  --calepin-syntax-number: #ffb3a7;
-  --calepin-syntax-operator: #b5bdc9;
-  --calepin-syntax-parameter: #c3d86c;
+  --calepin-syntax-t1-foreground: #9db8ff;
+  --calepin-syntax-t2-foreground: #ffb3a7;
+  --calepin-syntax-t3-foreground: #b5bdc9;
+  --calepin-syntax-t4-foreground: #b5bdc9;
+  --calepin-syntax-t5-foreground: #c3d86c;
+  --calepin-syntax-t6-foreground: #d8e7ef;
+  --calepin-syntax-t6-font-weight: 700;
+  --calepin-syntax-f7-foreground: #d8e7ef;
+  --calepin-syntax-f8-foreground: #d8e7ef;
+  --calepin-syntax-f9-foreground: #ffb3a7;
+  --calepin-syntax-f10-foreground: #d8e7ef;
+  --calepin-syntax-f11-foreground: #b5bdc9;
+  --calepin-syntax-f12-foreground: #c3d86c;
 
-    --calepin-output-background: #11161d;
-    --calepin-output-border: 1px solid #2c3440;
-    --calepin-output-border-left: 3px solid #53606e;
-    --calepin-output-color: #d8dee9;
-    --calepin-stderr-background: #211612;
-    --calepin-stderr-border-color: #5a3428;
-    --calepin-stderr-border-left-color: #c48672;
-    --calepin-stderr-color: #f0d5cb;
   }
 
   html:not([data-theme]) .calepin-copy-code {
@@ -450,23 +443,35 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   fill: currentColor;
 }
 
-.calepin-language-picker {
-  position: relative;
-  display: inline-block;
+.calepin-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  width: 1.05em;
+  height: 1.05em;
+  flex: 0 0 auto;
 }
 
-.calepin-language-picker-button,
-.calepin-language-picker-menu button {
+.calepin-nav-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+a:has(.calepin-nav-icon) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.calepin-language-picker.dropdown {
+  margin: 0;
+}
+
+.calepin-language-picker-button {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   white-space: nowrap;
-}
-
-.calepin-language-picker-button {
-  min-height: 2.2rem;
-  margin: 0;
-  padding: 0.25rem 0.55rem;
 }
 
 .calepin-language-picker-icon {
@@ -475,39 +480,16 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   flex: 0 0 auto;
 }
 
-.calepin-language-picker-menu {
-  position: absolute;
-  top: calc(100% + 0.25rem);
-  right: 0;
-  z-index: 40;
-  display: none;
-  min-width: 100%;
-  padding: 0.25rem;
-  border: 1px solid var(--pico-muted-border-color);
-  border-radius: 6px;
-  background: var(--pico-background-color);
-  box-shadow: var(--pico-card-box-shadow);
-}
-
-.calepin-language-picker.is-open .calepin-language-picker-menu {
-  display: grid;
-  gap: 0.15rem;
-}
-
-.calepin-language-picker-menu button {
+.calepin-language-picker-menu a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   width: 100%;
-  min-height: 2rem;
-  margin: 0;
-  padding: 0.25rem 0.45rem;
-  border: 0;
-  background: transparent;
   color: inherit;
-  text-align: left;
+  white-space: nowrap;
 }
 
-.calepin-language-picker-menu button:hover,
-.calepin-language-picker-menu button:focus-visible,
-.calepin-language-picker-menu button[aria-current="true"] {
+.calepin-language-picker-menu a[aria-current="true"] {
   background: var(--pico-muted-border-color);
 }
 
@@ -564,7 +546,8 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   margin-left: auto;
 }
 
-.academic-language-picker {
+.academic-language-picker,
+.academic-view-mode {
   width: auto;
   min-width: 7rem;
   margin: 0;
@@ -588,15 +571,37 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 .academic-menu a.active,
 .academic-menu a[aria-current] {
   border-bottom-color: var(--pico-primary);
-  color: var(--pico-primary);
+  color: inherit;
 }
 
 .academic-theme-toggle,
 .academic-nav-toggle {
   min-width: 0;
   margin: 0;
+  border: 0;
   border-radius: var(--academic-radius);
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
   font-size: 0.82rem;
+}
+
+.academic-theme-toggle:hover,
+.academic-theme-toggle:focus,
+.academic-theme-toggle:active,
+.academic-nav-toggle:hover,
+.academic-nav-toggle:focus,
+.academic-nav-toggle:active {
+  border: 0;
+  background: color-mix(in srgb, var(--pico-primary) 10%, transparent);
+  box-shadow: none;
+  color: inherit;
+}
+
+.academic-theme-toggle:focus-visible,
+.academic-nav-toggle:focus-visible {
+  outline: 2px solid var(--pico-primary-focus);
+  outline-offset: 2px;
 }
 
 .academic-nav-toggle {
@@ -685,28 +690,18 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 }
 
 .academic-button {
-  display: inline-flex;
-  align-items: center;
   min-height: 2rem;
-  padding: 0.18rem 0.55rem;
-  border: 1px solid var(--pico-muted-border-color);
-  border-radius: var(--academic-radius);
-  color: inherit;
+  margin: 0;
+  padding-block: 0.18rem;
+  padding-inline: 0.55rem;
   font-size: 0.86rem;
-  text-decoration: none;
 }
 
-.academic-button:hover,
-.academic-button:focus-visible {
-  border-color: var(--pico-primary);
-  color: var(--pico-primary);
-}
-
-.academic-widget {
+.academic-section {
   margin: 2rem 0;
 }
 
-.academic-widget-header {
+.academic-section-header {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -715,13 +710,13 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   border-bottom: 1px solid var(--pico-muted-border-color);
 }
 
-.academic-widget-header h2 {
+.academic-section-header h2 {
   margin: 0;
   padding: 0 0 0.4rem;
   border: 0;
 }
 
-.academic-widget-header a {
+.academic-section-header a {
   white-space: nowrap;
   font-size: 0.9rem;
 }
@@ -774,9 +769,7 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 }
 
 .academic-panel {
-  padding: 0.9rem;
-  border: 1px solid var(--pico-muted-border-color);
-  border-radius: var(--academic-radius);
+  margin: 0;
 }
 
 .academic-panel h3 {
@@ -800,7 +793,8 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
     position: absolute;
     inset: calc(var(--academic-topbar-height) - 0.35rem) 0 auto auto;
     display: none;
-    width: min(18rem, calc(100vw - 2rem));
+    width: max-content;
+    max-width: calc(100vw - 2rem);
     padding: 0.7rem;
     border: 1px solid var(--pico-muted-border-color);
     border-radius: var(--academic-radius);
@@ -811,6 +805,7 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   .academic-menu.is-open {
     display: grid;
     gap: 0.25rem;
+    justify-items: stretch;
   }
 
   .academic-menu a {
@@ -834,6 +829,7 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
     </style>
 
 
+
 <script id="calepin-website-source-data" type="application/json">"#import \"@preview/calepin:0.0.1\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Notes on Hainmueller, Mummolo & Xu: How Much Should we Trust Estimates from Multiplicative Interaction Models?], author: \"Vincent Arel-Bundock\")\n#metadata((title: \"Notes on Hainmueller, Mummolo & Xu: How Much Should we Trust Estimates from Multiplicative Interaction Models?\", author: \"Vincent Arel-Bundock\", date: \"2023-01-24\", kind: \"post\", hidden: true)) <website-metadata>\n\n= Notes on Hainmueller, Mummolo & Xu: How Much Should we Trust Estimates from Multiplicative Interaction Models?\n```r\n#| echo: false\n#| results: hide\n#| warning: false\n#| message: false\nokabeito <- c('#E69F00', '#56B4E9', '#009E73', '#F0E442', '#0072B2', '#D55E00', '#CC79A7', '#999999', '#000000')\noptions(ggplot2.discrete.fill = okabeito)\noptions(ggplot2.discrete.colour = okabeito)\noptions(width = 120)\nlibrary(ggplot2)\nggplot2::theme_set(theme_bw())\n```\n\nPolitical Scientists absolutely looove regression models with\nmultiplicative interactions \\[\\@brambor2006;\\@Bra2004\\]. In \"How Much\nShould we Trust Estimates from Multiplicative Interaction Models?\"\nHainmueller, Mummolo, and Xu (HMX) criticize the standard practice of\nentering these interactions linearly, and they propose two alternative\nstrategies, using binning or kernel estimation \\[\\@hmx2019\\].\n\nThese two approaches are pretty straightforward to implement, but the\nspecifications can be a little finicky to code up. And while\n#link(\"https://cran.r-project.org/web/packages/interflex/index.html\")[the authors generously published an `R` package to implement their recommendations,]\nthe objects produced by this package are a little \"non standard\", which\nmakes them hard to use with packages to draw regression tables, etc.\n\nThese are my reading notes on HMX, showing how to estimate and interpret\nthe recommended interaction models with standard `R` commands and the\n`marginaleffects` package. Very similar code could be used in `Stata`\nusing the `margins` command.\n\nTo start, we load a few libraries:\n\n```r\n#| message: false\n#| warning: false\nlibrary(mgcv)\nlibrary(ggplot2)\nlibrary(data.table)\nlibrary(marginaleffects)\nset.seed(1024)\n```\n\n= Simulated data\n<simulated-data>\nConsider this data generating process:\n\n$ Y = 2.5 + - X^2 - 5 dot.op D + 2 dot.op D dot.op X^2 + zeta\\, $\n\nwith 1000 observations, $X tilde.op U\\(- 3\\,3\\)$,\n$D tilde.op B e r n o u l l i\\(.5\\)$, and $zeta tilde.op N\\(0\\,2\\)$.\n\nWe can simulate a dataset which conforms to this process as follows:\n\n```r\n#| message: false\nN <- 1e3\nFUN <- function(D, X) 2.5 - X^2 - 5 * D + 2 * D * X^2\n\ndat <- data.table(\n    X = runif(N, min = -3, max = 3),\n    D = rbinom(N, size = 1, prob = .5),\n    z = rnorm(N, mean = 0, sd = 2))[\n    , truth := FUN(D, X)           ][\n    , Y := truth + z               ]\n\nhead(dat)\n```\n\nThe effect of $D$ on $Y$ depends on $X$, and the moderating effect of\n$X$ is non-linear. As such, fitting a simple model like this would\nprobably generate less than useful results:\n\n$ Y = beta_0 + beta_1 X + beta_2 D + beta_3 X dot.op D + epsilon $\n\nIndeed, a simple plot (HMX call this a \"Linear Interaction Diagnostic\nPlot\") shows that the slope estimated by linear regression is\nessentially the same in the $D = 0$ and $D = 1$, even if the\nrelationship is completely different:\n\n```r\n#| message: false\nggplot(dat, aes(X, Y)) +\n    geom_point(alpha = .2) +\n    geom_smooth(se = FALSE, method = \"lm\", color = \"#E69F00\") +\n    geom_smooth(se = FALSE, color = \"#56B4E9\") +\n    facet_wrap(~ D)\n```\n\n= Bins\n<bins>\nThe first estimation strategy that HMX propose is reasonably simple:\nSplit the moderator into bins, and estimate a model with carefully\nselected interactions and de-meaned (de-binned?) versions of the\nmoderator. Say we decide to use 3 equal-sized bins. We then estimate:\n\n$ Y = sum_(j = 1)^3 { mu_j + alpha_j D + eta_j\\(X - x_j\\)+ beta_j\\(X - x_j\\)D } G_j + epsilon\\, $\n\nwhere $x_j$ are the midpoints of each bin.\n\nThe clever thing about this specification is that the $alpha_j$\ncoefficients can immediately be interpreted as the marginal effects\n(partial derivatives) of $D$ on $Y$, when the moderator $X$ is equal to\n$x_1$, $x_2$, or $x_3$.\n\nHow would we do this in `R`? First, we create three bins on the\nmoderator $X$, and we calculate the midpoint value for each bin:\n\n```r\n# create equal-sized bins \nbin <- seq(0, 1, length.out = 4)\ndat[, bin := cut(X, quantile(X, prob = bin), include.lowest = TRUE)]\n\n# midpoints of each bin\nmid <- dat[, .(X = median(X), D = 0), by = \"bin\"]\ndat <- merge(dat, mid[, .(mid = X, bin)])\n```\n\nThen, we estimate the model in the equation above using `lm()` and lots\nof parentheses and interaction terms:\n\n```r\nlm(Y ~ (1 + D + I(X - mid) + D:I(X - mid)) : bin + bin,\n   data = dat)\n```\n\nSuccess! Three of the coefficients above correspond to the marginal\neffects (or slopes, or partial derivatives) we are looking for. But\nwhich ones, specifically? And did we include all the correct interaction\nterms? ¯\\\\\\_(ツ)\\_/¯️\n\nHere's an alternative that I personally (100% subjective) find simpler:\n\n+ Interact everything.\n+ Call the the `slopes()` function (or `margins, dydx at()` in Stata) to\n  compute marginal effects at the midpoints of each bin:\n\n```r\nmod <- lm(Y ~ D * X * bin, data = dat)\n\nslopes(mod,             # model with interactions\n       variables = \"D\", # slope of Y with respect to D: dY/dD\n       newdata = mid)   # values of the bin midpoints where we want to evaluate dY/dD\n```\n\nThese are these are exactly the same results that we obtain with\n`interflex`, the package written by HMX:\n\n```r\n#| message: false\n#| warning: false\nlibrary(interflex)\nint <- interflex(\n    Y = \"Y\",\n    D = \"D\",\n    X = \"X\",\n    data = data.frame(dat),\n    estimator = \"binning\",\n    X.eval = mid$X)\nint$est.bin[[1]]\n```\n\n= Kernel estimator\n<kernel-estimator>\nIn the next part of their paper, HMX recommend using a kernel estimator\nto more flexibly estimate the non-linear relationship between $D$, $X$,\nand $Y$. Frankly, I did not read that section very attentively, and I\ndon't know exactly what kernel and cross-validation magic `interflex`\ndoes under the hood.\n\nThat said, it seems useful to know that there are tons of off-the-shelf\nsoftware to estimate very flexible models with interactions and smooths.\nFor example, a very simple GAM model can easily match the true data\ngenerating process simulated by HMX very closely. And since GAM-fitting\npackages like `mgcv`, are supported by `marginaleffects`, analysts can\neasily report useful quantities and plots.\n\nFirst, estimate a GAM model with a smooth term of interaction between\n$X$ and $D$:\n\n```r\ndat$D <- factor(dat$D)\nmod <- gam(Y ~ s(X, by = D) + D, data = dat)\n```\n\nEstimate the average marginal effects for different values of $X$ (the\nmidpoints of the bins we used above):\n\n```r\navg_slopes(mod, by = \"mid\", variables = \"D\")\n```\n\nUse the `plot_predictions()` function to plot the predictions of our GAM\nmodel against the true data generating process. Note that GAM (colors)\npredictions match the true curves (black dots) very closely:\n\n```r\n#| warning: false\nplot_predictions(mod, condition = c(\"X\", \"D\")) +\n    geom_line(data = dat, aes(x = X, y = truth, group = D), linetype = 3)\n```\n\nWe can also use the `plot_slopes()` function to plot the marginal\neffects ($partial Y\\/partial D$) at different values of $X$:\n\n```r\nplot_slopes(mod, variables = \"D\", condition = \"X\")\n```\n"</script>
 </head><body>
     <header class="academic-topbar">
@@ -843,27 +839,35 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
                 <span>Vincent Arel-Bundock</span>
                 
             </a>
-            <button class="academic-nav-toggle outline secondary" type="button" aria-controls="academic-menu" aria-expanded="false" aria-label="Toggle navigation">
+            <a class="academic-nav-toggle outline secondary" href="#academic-menu" aria-controls="academic-menu" aria-expanded="false" aria-label="Toggle navigation">
                 <span aria-hidden="true"></span>
                 <span aria-hidden="true"></span>
                 <span aria-hidden="true"></span>
-            </button>
+            </a>
             <div id="academic-menu" class="academic-menu">
                 
-                <a href="../../research.html">Research</a>
+                                <a href="../../research.html" aria-label="Research">Research</a>
                 
-                <a href="/files/arel-bundock_cv.pdf">CV</a>
+                                <a href="/files/arel-bundock_cv.pdf" aria-label="CV">CV</a>
                 
-                <a href="../../books.html">Books</a>
+                                <a href="../../books.html" aria-label="Books">Books</a>
                 
-                <a href="../../code.html">Code</a>
+                                <a href="../../code.html" aria-label="Code">Code</a>
                 
-                <a href="../../data.html">Data</a>
+                                <a href="../../data.html" aria-label="Data">Data</a>
                 
-                <a href="../../blog.html">Blog</a>
+                                <a href="../../blog.html" aria-label="Blog">Blog</a>
                 
                 
                 
+                                <a href="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en" aria-label="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M5.242 13.769L0 9.5L12 0l12 9.5l-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269M12 10a7 7 0 1 0 0 14a7 7 0 0 0 0-14"/></svg></span></a>
+                
+                                <a href="https://www.github.com/vincentarelbundock" aria-label="https://www.github.com/vincentarelbundock"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span></a>
+                
+                                <a href="mailto:vincent.arel-bundock@umontreal.ca" aria-label="mailto:vincent.arel-bundock@umontreal.ca"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></svg></span></a>
+                
+                
+                <button class="academic-theme-toggle outline secondary" type="button" aria-label="Theme" title="Theme" data-calepin-theme-toggle data-calepin-theme-storage-key="calepin-academic-theme">Theme</button>
                 
                 <select class="academic-language-picker" aria-label="Language" data-calepin-language-picker>
                     
@@ -874,50 +878,47 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
                 </select>
                 
                 
-                <button id="academic-theme-toggle" class="academic-theme-toggle outline secondary" type="button" aria-label="Theme: Auto" title="Theme: Auto" data-calepin-theme-toggle data-calepin-theme-storage-key="calepin-academic-theme">
-                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18" fill="currentColor" opacity="0.32" stroke="none"></path></svg>
-                </button>
             </div>
         </nav>
     </header>
-    <main class="academic-main">
-        <h2 id="notes-on-hainmueller-mummolo-amp-xu-how-much-should-we-trust-estimates-from-multiplicative-interaction-models">Notes on Hainmueller, Mummolo &amp; Xu: How Much Should we Trust Estimates from Multiplicative Interaction Models?</h2><div class="sourceCode" data-lang="R"><pre><code data-lang="r">okabeito &lt;- <span class="calepin-syntax-function">c</span>(<span class="calepin-syntax-operator">'</span>#E69F00<span class="calepin-syntax-operator">'</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">'</span>#56B4E9<span class="calepin-syntax-operator">'</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">'</span>#009E73<span class="calepin-syntax-operator">'</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">'</span>#F0E442<span class="calepin-syntax-operator">'</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">'</span>#0072B2<span class="calepin-syntax-operator">'</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">'</span>#D55E00<span class="calepin-syntax-operator">'</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">'</span>#CC79A7<span class="calepin-syntax-operator">'</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">'</span>#999999<span class="calepin-syntax-operator">'</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">'</span>#000000<span class="calepin-syntax-operator">'</span>)
-<span class="calepin-syntax-function">options</span>(<span class="calepin-syntax-parameter">ggplot2.discrete.fill</span> = okabeito)
-<span class="calepin-syntax-function">options</span>(<span class="calepin-syntax-parameter">ggplot2.discrete.colour</span> = okabeito)
-<span class="calepin-syntax-function">options</span>(<span class="calepin-syntax-parameter">width</span> = <span class="calepin-syntax-number">120</span>)
-<span class="calepin-syntax-function">library</span>(ggplot2)
-ggplot2::<span class="calepin-syntax-function">theme_set</span>(<span class="calepin-syntax-function">theme_bw</span>())</code></pre></div><p>Political Scientists absolutely looove regression models with multiplicative interactions [@brambor2006;@Bra2004]. In “How Much Should we Trust Estimates from Multiplicative Interaction Models?” Hainmueller, Mummolo, and Xu (HMX) criticize the standard practice of entering these interactions linearly, and they propose two alternative strategies, using binning or kernel estimation [@hmx2019].</p><p>These two approaches are pretty straightforward to implement, but the specifications can be a little finicky to code up. And while <a href="https://cran.r-project.org/web/packages/interflex/index.html">the authors generously published an <code>R</code> package to implement their recommendations,</a> the objects produced by this package are a little “non standard”, which makes them hard to use with packages to draw regression tables, etc.</p><p>These are my reading notes on HMX, showing how to estimate and interpret the recommended interaction models with standard <code>R</code> commands and the <code>marginaleffects</code> package. Very similar code could be used in <code>Stata</code> using the <code>margins</code> command.</p><p>To start, we load a few libraries:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">library</span>(mgcv)
-<span class="calepin-syntax-function">library</span>(ggplot2)
-<span class="calepin-syntax-function">library</span>(data.table)
-<span class="calepin-syntax-function">library</span>(marginaleffects)
-<span class="calepin-syntax-function">set.seed</span>(<span class="calepin-syntax-number">1024</span>)</code></pre></div><h2 id="simulated-data">Simulated data</h2><p>Consider this data generating process:</p><math display="block"><mi>𝑌</mi><mo>=</mo><mn>2.5</mn><mo>+</mo><mo form="prefix">−</mo><msup><mi>𝑋</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mi>𝐷</mi><mo>+</mo><mn>2</mn><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mi>𝐷</mi><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><msup><mi>𝑋</mi><mn>2</mn></msup><mo>+</mo><mi>𝜁</mi><mo rspace="0em">,</mo></math><p>with 1000 observations, <math><mi>𝑋</mi><mo>∼</mo><mi>𝑈</mi><mo form="prefix" stretchy="false">(</mo><mo form="prefix">−</mo><mn>3</mn><mo>,</mo><mn>3</mn><mo stretchy="false">)</mo></math>, <math><mi>𝐷</mi><mo>∼</mo><mi>𝐵</mi><mi>𝑒</mi><mi>𝑟</mi><mi>𝑛</mi><mi>𝑜</mi><mi>𝑢</mi><mi>𝑙</mi><mi>𝑙</mi><mi>𝑖</mi><mo form="prefix" stretchy="false">(</mo><mi>.</mi><mn>5</mn><mo stretchy="false">)</mo></math>, and <math><mi>𝜁</mi><mo>∼</mo><mi>𝑁</mi><mo form="prefix" stretchy="false">(</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></math>.</p><p>We can simulate a dataset which conforms to this process as follows:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">N &lt;- <span class="calepin-syntax-number">1e3</span>
-<span class="calepin-syntax-function">FUN</span> &lt;- function(<span class="calepin-syntax-parameter">D</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">X</span>) <span class="calepin-syntax-number">2</span><span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">5</span> <span class="calepin-syntax-operator">-</span> X<span class="calepin-syntax-operator">^</span><span class="calepin-syntax-number">2</span> <span class="calepin-syntax-operator">-</span> <span class="calepin-syntax-number">5</span> <span class="calepin-syntax-operator">*</span> D <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-number">2</span> <span class="calepin-syntax-operator">*</span> D <span class="calepin-syntax-operator">*</span> X<span class="calepin-syntax-operator">^</span><span class="calepin-syntax-number">2</span>
+    <main class="academic-main" data-pagefind-body>
+        <h2 id="notes-on-hainmueller-mummolo-amp-xu-how-much-should-we-trust-estimates-from-multiplicative-interaction-models">Notes on Hainmueller, Mummolo &amp; Xu: How Much Should we Trust Estimates from Multiplicative Interaction Models?</h2><div class="sourceCode" data-lang="R"><pre><code data-lang="r">okabeito <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">c</span>(<span class="calepin-syntax-t3">'</span>#E69F00<span class="calepin-syntax-t3">'</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">'</span>#56B4E9<span class="calepin-syntax-t3">'</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">'</span>#009E73<span class="calepin-syntax-t3">'</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">'</span>#F0E442<span class="calepin-syntax-t3">'</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">'</span>#0072B2<span class="calepin-syntax-t3">'</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">'</span>#D55E00<span class="calepin-syntax-t3">'</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">'</span>#CC79A7<span class="calepin-syntax-t3">'</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">'</span>#999999<span class="calepin-syntax-t3">'</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">'</span>#000000<span class="calepin-syntax-t3">'</span>)
+<span class="calepin-syntax-t1">options</span>(<span class="calepin-syntax-t5">ggplot2.discrete.fill</span> <span class="calepin-syntax-t4">=</span> okabeito)
+<span class="calepin-syntax-t1">options</span>(<span class="calepin-syntax-t5">ggplot2.discrete.colour</span> <span class="calepin-syntax-t4">=</span> okabeito)
+<span class="calepin-syntax-t1">options</span>(<span class="calepin-syntax-t5">width</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">120</span>)
+<span class="calepin-syntax-t1">library</span>(ggplot2)
+ggplot2::<span class="calepin-syntax-t1">theme_set</span>(<span class="calepin-syntax-t1">theme_bw</span>())</code></pre></div><p>Political Scientists absolutely looove regression models with multiplicative interactions [@brambor2006;@Bra2004]. In “How Much Should we Trust Estimates from Multiplicative Interaction Models?” Hainmueller, Mummolo, and Xu (HMX) criticize the standard practice of entering these interactions linearly, and they propose two alternative strategies, using binning or kernel estimation [@hmx2019].</p><p>These two approaches are pretty straightforward to implement, but the specifications can be a little finicky to code up. And while <a href="https://cran.r-project.org/web/packages/interflex/index.html">the authors generously published an <code>R</code> package to implement their recommendations,</a> the objects produced by this package are a little “non standard”, which makes them hard to use with packages to draw regression tables, etc.</p><p>These are my reading notes on HMX, showing how to estimate and interpret the recommended interaction models with standard <code>R</code> commands and the <code>marginaleffects</code> package. Very similar code could be used in <code>Stata</code> using the <code>margins</code> command.</p><p>To start, we load a few libraries:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">library</span>(mgcv)
+<span class="calepin-syntax-t1">library</span>(ggplot2)
+<span class="calepin-syntax-t1">library</span>(data.table)
+<span class="calepin-syntax-t1">library</span>(marginaleffects)
+<span class="calepin-syntax-t1">set.seed</span>(<span class="calepin-syntax-t2">1024</span>)</code></pre></div><h2 id="simulated-data">Simulated data</h2><p>Consider this data generating process:</p><math display="block"><mi>𝑌</mi><mo>=</mo><mn>2.5</mn><mo>+</mo><mo form="prefix">−</mo><msup><mi>𝑋</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mi>𝐷</mi><mo>+</mo><mn>2</mn><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mi>𝐷</mi><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><msup><mi>𝑋</mi><mn>2</mn></msup><mo>+</mo><mi>𝜁</mi><mo rspace="0em">,</mo></math><p>with 1000 observations, <math><mi>𝑋</mi><mo>∼</mo><mi>𝑈</mi><mo form="prefix" stretchy="false">(</mo><mo form="prefix">−</mo><mn>3</mn><mo>,</mo><mn>3</mn><mo stretchy="false">)</mo></math>, <math><mi>𝐷</mi><mo>∼</mo><mi>𝐵</mi><mi>𝑒</mi><mi>𝑟</mi><mi>𝑛</mi><mi>𝑜</mi><mi>𝑢</mi><mi>𝑙</mi><mi>𝑙</mi><mi>𝑖</mi><mo form="prefix" stretchy="false">(</mo><mi>.</mi><mn>5</mn><mo stretchy="false">)</mo></math>, and <math><mi>𝜁</mi><mo>∼</mo><mi>𝑁</mi><mo form="prefix" stretchy="false">(</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></math>.</p><p>We can simulate a dataset which conforms to this process as follows:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">N <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t2">1e3</span>
+<span class="calepin-syntax-t1">FUN</span> <span class="calepin-syntax-t4">&lt;-</span> function(<span class="calepin-syntax-t5">D</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">X</span>) <span class="calepin-syntax-t2">2</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">5</span> <span class="calepin-syntax-t3">-</span> X<span class="calepin-syntax-t3">^</span><span class="calepin-syntax-t2">2</span> <span class="calepin-syntax-t3">-</span> <span class="calepin-syntax-t2">5</span> <span class="calepin-syntax-t3">*</span> D <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t2">2</span> <span class="calepin-syntax-t3">*</span> D <span class="calepin-syntax-t3">*</span> X<span class="calepin-syntax-t3">^</span><span class="calepin-syntax-t2">2</span>
 
-dat &lt;- <span class="calepin-syntax-function">data.table</span>(
-    <span class="calepin-syntax-parameter">X</span> = <span class="calepin-syntax-function">runif</span>(N<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">min</span> = <span class="calepin-syntax-operator">-</span><span class="calepin-syntax-number">3</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">max</span> = <span class="calepin-syntax-number">3</span>)<span class="calepin-syntax-operator">,</span>
-    <span class="calepin-syntax-parameter">D</span> = <span class="calepin-syntax-function">rbinom</span>(N<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">size</span> = <span class="calepin-syntax-number">1</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">prob</span> = <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">5</span>)<span class="calepin-syntax-operator">,</span>
-    <span class="calepin-syntax-parameter">z</span> = <span class="calepin-syntax-function">rnorm</span>(N<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">mean</span> = <span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">sd</span> = <span class="calepin-syntax-number">2</span>))[
-    <span class="calepin-syntax-operator">,</span> truth <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-function">FUN</span>(D<span class="calepin-syntax-operator">,</span> X)           ][
-    <span class="calepin-syntax-operator">,</span> Y <span class="calepin-syntax-operator">:=</span> truth <span class="calepin-syntax-operator">+</span> z               ]
+dat <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">data.table</span>(
+    <span class="calepin-syntax-t5">X</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">runif</span>(N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">min</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">-</span><span class="calepin-syntax-t2">3</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">max</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">3</span>)<span class="calepin-syntax-t3">,</span>
+    <span class="calepin-syntax-t5">D</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">rbinom</span>(N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">size</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">prob</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">5</span>)<span class="calepin-syntax-t3">,</span>
+    <span class="calepin-syntax-t5">z</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">rnorm</span>(N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">mean</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">sd</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">2</span>))[
+    <span class="calepin-syntax-t3">,</span> truth <span class="calepin-syntax-t3">:=</span> <span class="calepin-syntax-t1">FUN</span>(D<span class="calepin-syntax-t3">,</span> X)           ][
+    <span class="calepin-syntax-t3">,</span> Y <span class="calepin-syntax-t3">:=</span> truth <span class="calepin-syntax-t3">+</span> z               ]
 
-<span class="calepin-syntax-function">head</span>(dat)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>            X     D          z      truth         Y
+<span class="calepin-syntax-t1">head</span>(dat)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>            X     D          z      truth         Y
         &lt;num> &lt;int>      &lt;num>      &lt;num>     &lt;num>
 1: -1.6914650     1 -1.6435275  0.3610539 -1.282474
 2:  2.9258055     1 -0.2248293  6.0603376  5.835508
 3: -0.9092287     1  0.4060946 -1.6733032 -1.267209
 4: -0.7137180     1 -1.7986797 -1.9906065 -3.789286
 5: -2.8740842     1 -1.0910748  5.7603601  4.669285
-6:  1.4983612     0  2.1108525  0.2549136  2.365766</code></pre></div><p>The effect of <math><mi>𝐷</mi></math> on <math><mi>𝑌</mi></math> depends on <math><mi>𝑋</mi></math>, and the moderating effect of <math><mi>𝑋</mi></math> is non-linear. As such, fitting a simple model like this would probably generate less than useful results:</p><math display="block"><mi>𝑌</mi><mo>=</mo><msub><mi>𝛽</mi><mn>0</mn></msub><mo>+</mo><msub><mi>𝛽</mi><mn>1</mn></msub><mi>𝑋</mi><mo>+</mo><msub><mi>𝛽</mi><mn>2</mn></msub><mi>𝐷</mi><mo>+</mo><msub><mi>𝛽</mi><mn>3</mn></msub><mi>𝑋</mi><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mi>𝐷</mi><mo>+</mo><mi>𝜀</mi></math><p>Indeed, a simple plot (HMX call this a “Linear Interaction Diagnostic Plot”) shows that the slope estimated by linear regression is essentially the same in the <math><mi>𝐷</mi><mo>=</mo><mn>0</mn></math> and <math><mi>𝐷</mi><mo>=</mo><mn>1</mn></math>, even if the relationship is completely different:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">ggplot</span>(dat<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">aes</span>(X<span class="calepin-syntax-operator">,</span> Y)) <span class="calepin-syntax-operator">+</span>
-    <span class="calepin-syntax-function">geom_point</span>(<span class="calepin-syntax-parameter">alpha</span> = <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">2</span>) <span class="calepin-syntax-operator">+</span>
-    <span class="calepin-syntax-function">geom_smooth</span>(<span class="calepin-syntax-parameter">se</span> = FALSE<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">method</span> = <span class="calepin-syntax-operator">"</span>lm<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">color</span> = <span class="calepin-syntax-operator">"</span>#E69F00<span class="calepin-syntax-operator">"</span>) <span class="calepin-syntax-operator">+</span>
-    <span class="calepin-syntax-function">geom_smooth</span>(<span class="calepin-syntax-parameter">se</span> = FALSE<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">color</span> = <span class="calepin-syntax-operator">"</span>#56B4E9<span class="calepin-syntax-operator">"</span>) <span class="calepin-syntax-operator">+</span>
-    <span class="calepin-syntax-function">facet_wrap</span>(~ D)</code></pre></div><h2 id="bins">Bins</h2><p>The first estimation strategy that HMX propose is reasonably simple: Split the moderator into bins, and estimate a model with carefully selected interactions and de-meaned (de-binned?) versions of the moderator. Say we decide to use 3 equal-sized bins. We then estimate:</p><math display="block"><mi>𝑌</mi><mo>=</mo><munderover><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mrow><mi>𝑗</mi><mo lspace="0em" rspace="0em">=</mo><mn>1</mn></mrow><mn>3</mn></munderover><mrow><mo>{</mo><mrow><msub><mi>𝜇</mi><mi>𝑗</mi></msub><mo>+</mo><msub><mi>𝛼</mi><mi>𝑗</mi></msub><mi>𝐷</mi><mo>+</mo><msub><mi>𝜂</mi><mi>𝑗</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo>−</mo><msub><mi>𝑥</mi><mi>𝑗</mi></msub><mo form="postfix" stretchy="false">)</mo><mo>+</mo><msub><mi>𝛽</mi><mi>𝑗</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo>−</mo><msub><mi>𝑥</mi><mi>𝑗</mi></msub><mo form="postfix" stretchy="false">)</mo><mi>𝐷</mi></mrow><mo>}</mo></mrow><msub><mi>𝐺</mi><mi>𝑗</mi></msub><mo>+</mo><mi>𝜀</mi><mo rspace="0em">,</mo></math><p>where <math><msub><mi>𝑥</mi><mi>𝑗</mi></msub></math> are the midpoints of each bin.</p><p>The clever thing about this specification is that the <math><msub><mi>𝛼</mi><mi>𝑗</mi></msub></math> coefficients can immediately be interpreted as the marginal effects (partial derivatives) of <math><mi>𝐷</mi></math> on <math><mi>𝑌</mi></math>, when the moderator <math><mi>𝑋</mi></math> is equal to <math><msub><mi>𝑥</mi><mn>1</mn></msub></math>, <math><msub><mi>𝑥</mi><mn>2</mn></msub></math>, or <math><msub><mi>𝑥</mi><mn>3</mn></msub></math>.</p><p>How would we do this in <code>R</code>? First, we create three bins on the moderator <math><mi>𝑋</mi></math>, and we calculate the midpoint value for each bin:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-operator">#</span> create equal-sized bins 
-bin &lt;- <span class="calepin-syntax-function">seq</span>(<span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">1</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">length.out</span> = <span class="calepin-syntax-number">4</span>)
-dat[<span class="calepin-syntax-operator">,</span> bin <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-function">cut</span>(X<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">quantile</span>(X<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">prob</span> = bin)<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">include.lowest</span> = TRUE)]
+6:  1.4983612     0  2.1108525  0.2549136  2.365766</code></pre></div><p>The effect of <math><mi>𝐷</mi></math> on <math><mi>𝑌</mi></math> depends on <math><mi>𝑋</mi></math>, and the moderating effect of <math><mi>𝑋</mi></math> is non-linear. As such, fitting a simple model like this would probably generate less than useful results:</p><math display="block"><mi>𝑌</mi><mo>=</mo><msub><mi>𝛽</mi><mn>0</mn></msub><mo>+</mo><msub><mi>𝛽</mi><mn>1</mn></msub><mi>𝑋</mi><mo>+</mo><msub><mi>𝛽</mi><mn>2</mn></msub><mi>𝐷</mi><mo>+</mo><msub><mi>𝛽</mi><mn>3</mn></msub><mi>𝑋</mi><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mi>𝐷</mi><mo>+</mo><mi>𝜀</mi></math><p>Indeed, a simple plot (HMX call this a “Linear Interaction Diagnostic Plot”) shows that the slope estimated by linear regression is essentially the same in the <math><mi>𝐷</mi><mo>=</mo><mn>0</mn></math> and <math><mi>𝐷</mi><mo>=</mo><mn>1</mn></math>, even if the relationship is completely different:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">ggplot</span>(dat<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">aes</span>(X<span class="calepin-syntax-t3">,</span> Y)) <span class="calepin-syntax-t3">+</span>
+    <span class="calepin-syntax-t1">geom_point</span>(<span class="calepin-syntax-t5">alpha</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">2</span>) <span class="calepin-syntax-t3">+</span>
+    <span class="calepin-syntax-t1">geom_smooth</span>(<span class="calepin-syntax-t5">se</span> <span class="calepin-syntax-t4">=</span> FALSE<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">method</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>lm<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">color</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>#E69F00<span class="calepin-syntax-t3">"</span>) <span class="calepin-syntax-t3">+</span>
+    <span class="calepin-syntax-t1">geom_smooth</span>(<span class="calepin-syntax-t5">se</span> <span class="calepin-syntax-t4">=</span> FALSE<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">color</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>#56B4E9<span class="calepin-syntax-t3">"</span>) <span class="calepin-syntax-t3">+</span>
+    <span class="calepin-syntax-t1">facet_wrap</span>(~ D)</code></pre></div><h2 id="bins">Bins</h2><p>The first estimation strategy that HMX propose is reasonably simple: Split the moderator into bins, and estimate a model with carefully selected interactions and de-meaned (de-binned?) versions of the moderator. Say we decide to use 3 equal-sized bins. We then estimate:</p><math display="block"><mi>𝑌</mi><mo>=</mo><munderover><mo form="prefix" lspace="0em" rspace="0em">∑</mo><mrow><mi>𝑗</mi><mo lspace="0em" rspace="0em">=</mo><mn>1</mn></mrow><mn>3</mn></munderover><mrow><mo>{</mo><mrow><msub><mi>𝜇</mi><mi>𝑗</mi></msub><mo>+</mo><msub><mi>𝛼</mi><mi>𝑗</mi></msub><mi>𝐷</mi><mo>+</mo><msub><mi>𝜂</mi><mi>𝑗</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo>−</mo><msub><mi>𝑥</mi><mi>𝑗</mi></msub><mo form="postfix" stretchy="false">)</mo><mo>+</mo><msub><mi>𝛽</mi><mi>𝑗</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo>−</mo><msub><mi>𝑥</mi><mi>𝑗</mi></msub><mo form="postfix" stretchy="false">)</mo><mi>𝐷</mi></mrow><mo>}</mo></mrow><msub><mi>𝐺</mi><mi>𝑗</mi></msub><mo>+</mo><mi>𝜀</mi><mo rspace="0em">,</mo></math><p>where <math><msub><mi>𝑥</mi><mi>𝑗</mi></msub></math> are the midpoints of each bin.</p><p>The clever thing about this specification is that the <math><msub><mi>𝛼</mi><mi>𝑗</mi></msub></math> coefficients can immediately be interpreted as the marginal effects (partial derivatives) of <math><mi>𝐷</mi></math> on <math><mi>𝑌</mi></math>, when the moderator <math><mi>𝑋</mi></math> is equal to <math><msub><mi>𝑥</mi><mn>1</mn></msub></math>, <math><msub><mi>𝑥</mi><mn>2</mn></msub></math>, or <math><msub><mi>𝑥</mi><mn>3</mn></msub></math>.</p><p>How would we do this in <code>R</code>? First, we create three bins on the moderator <math><mi>𝑋</mi></math>, and we calculate the midpoint value for each bin:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t3">#</span> create equal-sized bins 
+bin <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">seq</span>(<span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">length.out</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">4</span>)
+dat[<span class="calepin-syntax-t3">,</span> bin <span class="calepin-syntax-t3">:=</span> <span class="calepin-syntax-t1">cut</span>(X<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">quantile</span>(X<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">prob</span> <span class="calepin-syntax-t4">=</span> bin)<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">include.lowest</span> <span class="calepin-syntax-t4">=</span> TRUE)]
 
-<span class="calepin-syntax-operator">#</span> midpoints of each bin
-mid &lt;- dat[<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">.</span>(<span class="calepin-syntax-parameter">X</span> = <span class="calepin-syntax-function">median</span>(X)<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">D</span> = <span class="calepin-syntax-number">0</span>)<span class="calepin-syntax-operator">,</span> by = <span class="calepin-syntax-operator">"</span>bin<span class="calepin-syntax-operator">"</span>]
-dat &lt;- <span class="calepin-syntax-function">merge</span>(dat<span class="calepin-syntax-operator">,</span> mid[<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">.</span>(<span class="calepin-syntax-parameter">mid</span> = X<span class="calepin-syntax-operator">,</span> bin)])</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>               X     D          z      truth          Y          bin
+<span class="calepin-syntax-t3">#</span> midpoints of each bin
+mid <span class="calepin-syntax-t4">&lt;-</span> dat[<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">.</span>(<span class="calepin-syntax-t5">X</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">median</span>(X)<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">D</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">0</span>)<span class="calepin-syntax-t3">,</span> by <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>bin<span class="calepin-syntax-t3">"</span>]
+dat <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">merge</span>(dat<span class="calepin-syntax-t3">,</span> mid[<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">.</span>(<span class="calepin-syntax-t5">mid</span> <span class="calepin-syntax-t4">=</span> X<span class="calepin-syntax-t3">,</span> bin)])</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>               X     D          z      truth          Y          bin
            &lt;num> &lt;int>      &lt;num>      &lt;num>      &lt;num>       &lt;fctr>
    1: -1.6914650     1 -1.6435275  0.3610539 -1.2824736      [-3,-1]
    2:  2.9258055     1 -0.2248293  6.0603376  5.8355083 (0.978,2.98]
@@ -929,8 +930,8 @@ dat &lt;- <span class="calepin-syntax-function">merge</span>(dat<span class="cal
  997:  1.8294101     1 -1.0865856  0.8467412 -0.2398444 (0.978,2.98]
  998:  2.1849409     1  0.4855308  2.2739667  2.7594975 (0.978,2.98]
  999:  0.7355077     1  1.7059007 -1.9590284 -0.2531276   (-1,0.978]
-1000: -0.3844208     1  2.6997303 -2.3522206  0.3475097   (-1,0.978]</code></pre></div><p>Then, we estimate the model in the equation above using <code>lm()</code> and lots of parentheses and interaction terms:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">lm</span>(Y ~ (<span class="calepin-syntax-number">1</span> <span class="calepin-syntax-operator">+</span> D <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">I</span>(X <span class="calepin-syntax-operator">-</span> mid) <span class="calepin-syntax-operator">+</span> D:<span class="calepin-syntax-function">I</span>(X <span class="calepin-syntax-operator">-</span> mid)) : bin <span class="calepin-syntax-operator">+</span> bin<span class="calepin-syntax-operator">,</span>
-   <span class="calepin-syntax-parameter">data</span> = dat)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>
+1000: -0.3844208     1  2.6997303 -2.3522206  0.3475097   (-1,0.978]</code></pre></div><p>Then, we estimate the model in the equation above using <code>lm()</code> and lots of parentheses and interaction terms:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">lm</span>(Y ~ (<span class="calepin-syntax-t2">1</span> <span class="calepin-syntax-t3">+</span> D <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">I</span>(X <span class="calepin-syntax-t3">-</span> mid) <span class="calepin-syntax-t3">+</span> D:<span class="calepin-syntax-t1">I</span>(X <span class="calepin-syntax-t3">-</span> mid)) : bin <span class="calepin-syntax-t3">+</span> bin<span class="calepin-syntax-t3">,</span>
+   <span class="calepin-syntax-t5">data</span> <span class="calepin-syntax-t4">=</span> dat)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>
 Call:
 lm(formula = Y ~ (1 + D + I(X - mid) + D:I(X - mid)):bin + bin, 
     data = dat)
@@ -941,11 +942,11 @@ Coefficients:
              D:bin(-1,0.978]             D:bin(0.978,2.98]         I(X - mid):bin[-3,-1]      I(X - mid):bin(-1,0.978]  
                      -4.3717                        2.9852                        3.5812                       -0.2539  
   I(X - mid):bin(0.978,2.98]       D:I(X - mid):bin[-3,-1]    D:I(X - mid):bin(-1,0.978]  D:I(X - mid):bin(0.978,2.98]  
-                     -4.1310                       -7.8325                        0.4824                        7.8430</code></pre></div><p>Success! Three of the coefficients above correspond to the marginal effects (or slopes, or partial derivatives) we are looking for. But which ones, specifically? And did we include all the correct interaction terms? ¯\_(ツ)_/¯️</p><p>Here’s an alternative that I personally (100% subjective) find simpler:</p><ol><li>Interact everything.</li><li>Call the the <code>slopes()</code> function (or <code>margins, dydx at()</code> in Stata) to compute marginal effects at the midpoints of each bin:</li></ol><div class="sourceCode" data-lang="R"><pre><code data-lang="r">mod &lt;- <span class="calepin-syntax-function">lm</span>(Y ~ D <span class="calepin-syntax-operator">*</span> X <span class="calepin-syntax-operator">*</span> bin<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">data</span> = dat)
+                     -4.1310                       -7.8325                        0.4824                        7.8430</code></pre></div><p>Success! Three of the coefficients above correspond to the marginal effects (or slopes, or partial derivatives) we are looking for. But which ones, specifically? And did we include all the correct interaction terms? ¯\_(ツ)_/¯️</p><p>Here’s an alternative that I personally (100% subjective) find simpler:</p><ol><li>Interact everything.</li><li>Call the the <code>slopes()</code> function (or <code>margins, dydx at()</code> in Stata) to compute marginal effects at the midpoints of each bin:</li></ol><div class="sourceCode" data-lang="R"><pre><code data-lang="r">mod <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">lm</span>(Y ~ D <span class="calepin-syntax-t3">*</span> X <span class="calepin-syntax-t3">*</span> bin<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">data</span> <span class="calepin-syntax-t4">=</span> dat)
 
-<span class="calepin-syntax-function">slopes</span>(mod<span class="calepin-syntax-operator">,</span>             <span class="calepin-syntax-operator">#</span> model with interactions
-       <span class="calepin-syntax-parameter">variables</span> = <span class="calepin-syntax-operator">"</span>D<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">#</span> slope of Y with respect to D: dY/dD
-       <span class="calepin-syntax-parameter">newdata</span> = mid)   <span class="calepin-syntax-operator">#</span> values of the bin midpoints where we want to evaluate dY/dD</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>
+<span class="calepin-syntax-t1">slopes</span>(mod<span class="calepin-syntax-t3">,</span>             <span class="calepin-syntax-t3">#</span> model with interactions
+       <span class="calepin-syntax-t5">variables</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>D<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">#</span> slope of Y with respect to D: dY/dD
+       <span class="calepin-syntax-t5">newdata</span> <span class="calepin-syntax-t4">=</span> mid)   <span class="calepin-syntax-t3">#</span> values of the bin midpoints where we want to evaluate dY/dD</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>
  Estimate Std. Error     z Pr(>|z|)     S 2.5 % 97.5 %
      3.69      0.225  16.4   &lt;0.001 199.0  3.25   4.13
      2.99      0.225  13.3   &lt;0.001 131.2  2.54   3.43
@@ -953,19 +954,19 @@ Coefficients:
 
 Term: D
 Type: response
-Comparison: 1 - 0</code></pre></div><p>These are these are exactly the same results that we obtain with <code>interflex</code>, the package written by HMX:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">library</span>(interflex)
-int &lt;- <span class="calepin-syntax-function">interflex</span>(
-    <span class="calepin-syntax-parameter">Y</span> = <span class="calepin-syntax-operator">"</span>Y<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span>
-    <span class="calepin-syntax-parameter">D</span> = <span class="calepin-syntax-operator">"</span>D<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span>
-    <span class="calepin-syntax-parameter">X</span> = <span class="calepin-syntax-operator">"</span>X<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span>
-    <span class="calepin-syntax-parameter">data</span> = <span class="calepin-syntax-function">data.frame</span>(dat)<span class="calepin-syntax-operator">,</span>
-    <span class="calepin-syntax-parameter">estimator</span> = <span class="calepin-syntax-operator">"</span>binning<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span>
-    <span class="calepin-syntax-parameter">X.eval</span> = mid$X)
-int$est.bin[[<span class="calepin-syntax-number">1</span>]]</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Baseline group not specified; choose treat = 0 as the baseline group.</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>                        x0      coef        sd  CI.lower  CI.upper
+Comparison: 1 - 0</code></pre></div><p>These are these are exactly the same results that we obtain with <code>interflex</code>, the package written by HMX:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">library</span>(interflex)
+int <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">interflex</span>(
+    <span class="calepin-syntax-t5">Y</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>Y<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span>
+    <span class="calepin-syntax-t5">D</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>D<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span>
+    <span class="calepin-syntax-t5">X</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>X<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span>
+    <span class="calepin-syntax-t5">data</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">data.frame</span>(dat)<span class="calepin-syntax-t3">,</span>
+    <span class="calepin-syntax-t5">estimator</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>binning<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span>
+    <span class="calepin-syntax-t5">X.eval</span> <span class="calepin-syntax-t4">=</span> mid$X)
+int$est.bin[[<span class="calepin-syntax-t2">1</span>]]</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Baseline group not specified; choose treat = 0 as the baseline group.</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>                        x0      coef        sd  CI.lower  CI.upper
 X:[-3,-1]      -2.06018891  3.689766 0.2269162  3.244473  4.135059
 X:(-1,0.978]   -0.04869546 -4.371728 0.2189892 -4.801465 -3.941990
-X:(0.978,2.98]  1.95675821  2.985156 0.2259654  2.541729  3.428584</code></pre></div><h2 id="kernel-estimator">Kernel estimator</h2><p>In the next part of their paper, HMX recommend using a kernel estimator to more flexibly estimate the non-linear relationship between <math><mi>𝐷</mi></math>, <math><mi>𝑋</mi></math>, and <math><mi>𝑌</mi></math>. Frankly, I did not read that section very attentively, and I don’t know exactly what kernel and cross-validation magic <code>interflex</code> does under the hood.</p><p>That said, it seems useful to know that there are tons of off-the-shelf software to estimate very flexible models with interactions and smooths. For example, a very simple GAM model can easily match the true data generating process simulated by HMX very closely. And since GAM-fitting packages like <code>mgcv</code>, are supported by <code>marginaleffects</code>, analysts can easily report useful quantities and plots.</p><p>First, estimate a GAM model with a smooth term of interaction between <math><mi>𝑋</mi></math> and <math><mi>𝐷</mi></math>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat$D &lt;- <span class="calepin-syntax-function">factor</span>(dat$D)
-mod &lt;- <span class="calepin-syntax-function">gam</span>(Y ~ <span class="calepin-syntax-function">s</span>(X<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">by</span> = D) <span class="calepin-syntax-operator">+</span> D<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">data</span> = dat)</code></pre></div><p>Estimate the average marginal effects for different values of <math><mi>𝑋</mi></math> (the midpoints of the bins we used above):</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">avg_slopes</span>(mod<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">by</span> = <span class="calepin-syntax-operator">"</span>mid<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">variables</span> = <span class="calepin-syntax-operator">"</span>D<span class="calepin-syntax-operator">"</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>
+X:(0.978,2.98]  1.95675821  2.985156 0.2259654  2.541729  3.428584</code></pre></div><h2 id="kernel-estimator">Kernel estimator</h2><p>In the next part of their paper, HMX recommend using a kernel estimator to more flexibly estimate the non-linear relationship between <math><mi>𝐷</mi></math>, <math><mi>𝑋</mi></math>, and <math><mi>𝑌</mi></math>. Frankly, I did not read that section very attentively, and I don’t know exactly what kernel and cross-validation magic <code>interflex</code> does under the hood.</p><p>That said, it seems useful to know that there are tons of off-the-shelf software to estimate very flexible models with interactions and smooths. For example, a very simple GAM model can easily match the true data generating process simulated by HMX very closely. And since GAM-fitting packages like <code>mgcv</code>, are supported by <code>marginaleffects</code>, analysts can easily report useful quantities and plots.</p><p>First, estimate a GAM model with a smooth term of interaction between <math><mi>𝑋</mi></math> and <math><mi>𝐷</mi></math>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat$D <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">factor</span>(dat$D)
+mod <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">gam</span>(Y ~ <span class="calepin-syntax-t1">s</span>(X<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">by</span> <span class="calepin-syntax-t4">=</span> D) <span class="calepin-syntax-t3">+</span> D<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">data</span> <span class="calepin-syntax-t4">=</span> dat)</code></pre></div><p>Estimate the average marginal effects for different values of <math><mi>𝑋</mi></math> (the midpoints of the bins we used above):</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">avg_slopes</span>(mod<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">by</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>mid<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">variables</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>D<span class="calepin-syntax-t3">"</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>
      mid Estimate Std. Error     z Pr(>|z|)     S 2.5 % 97.5 %
  -2.0602     3.40      0.214  15.9   &lt;0.001 185.6  2.98   3.82
  -0.0487    -4.40      0.205 -21.5   &lt;0.001 338.8 -4.80  -4.00
@@ -973,9 +974,11 @@ mod &lt;- <span class="calepin-syntax-function">gam</span>(Y ~ <span class="cale
 
 Term: D
 Type: response
-Comparison: 1 - 0</code></pre></div><p>Use the <code>plot_predictions()</code> function to plot the predictions of our GAM model against the true data generating process. Note that GAM (colors) predictions match the true curves (black dots) very closely:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">plot_predictions</span>(mod<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">condition</span> = <span class="calepin-syntax-function">c</span>(<span class="calepin-syntax-operator">"</span>X<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">"</span>D<span class="calepin-syntax-operator">"</span>)) <span class="calepin-syntax-operator">+</span>
-    <span class="calepin-syntax-function">geom_line</span>(<span class="calepin-syntax-parameter">data</span> = dat<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">aes</span>(<span class="calepin-syntax-parameter">x</span> = X<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">y</span> = truth<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">group</span> = D)<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">linetype</span> = <span class="calepin-syntax-number">3</span>)</code></pre></div><p>We can also use the <code>plot_slopes()</code> function to plot the marginal effects (<math><mi>𝜕</mi><mi>𝑌</mi><mi>/</mi><mi>𝜕</mi><mi>𝐷</mi></math>) at different values of <math><mi>𝑋</mi></math>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">plot_slopes</span>(mod<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">variables</span> = <span class="calepin-syntax-operator">"</span>D<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">condition</span> = <span class="calepin-syntax-operator">"</span>X<span class="calepin-syntax-operator">"</span>)</code></pre></div>
+Comparison: 1 - 0</code></pre></div><p>Use the <code>plot_predictions()</code> function to plot the predictions of our GAM model against the true data generating process. Note that GAM (colors) predictions match the true curves (black dots) very closely:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">plot_predictions</span>(mod<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">condition</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">c</span>(<span class="calepin-syntax-t3">"</span>X<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">"</span>D<span class="calepin-syntax-t3">"</span>)) <span class="calepin-syntax-t3">+</span>
+    <span class="calepin-syntax-t1">geom_line</span>(<span class="calepin-syntax-t5">data</span> <span class="calepin-syntax-t4">=</span> dat<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">aes</span>(<span class="calepin-syntax-t5">x</span> <span class="calepin-syntax-t4">=</span> X<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">y</span> <span class="calepin-syntax-t4">=</span> truth<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">group</span> <span class="calepin-syntax-t4">=</span> D)<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">linetype</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">3</span>)</code></pre></div><p>We can also use the <code>plot_slopes()</code> function to plot the marginal effects (<math><mi>𝜕</mi><mi>𝑌</mi><mi>/</mi><mi>𝜕</mi><mi>𝐷</mi></math>) at different values of <math><mi>𝑋</mi></math>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">plot_slopes</span>(mod<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">variables</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>D<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">condition</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>X<span class="calepin-syntax-t3">"</span>)</code></pre></div>
     </main>
+
+
 <script>
 (() => {
   "use strict";
@@ -992,8 +995,11 @@ Comparison: 1 - 0</code></pre></div><p>Use the <code>plot_predictions()</code> f
   };
 
   const normalize = (value) => value === "light" || value === "dark" ? value : "";
+  const root = document.documentElement;
+  const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   const storageKey = (button) => button.dataset.calepinThemeStorageKey || "calepin-theme";
   const urlParam = (button) => button.dataset.calepinThemeParam || "";
+  const systemTheme = () => media && media.matches ? "dark" : "light";
 
   function readUrl(button) {
     const param = urlParam(button);
@@ -1045,17 +1051,14 @@ Comparison: 1 - 0</code></pre></div><p>Use the <code>plot_predictions()</code> f
   }
 
   function applyTheme(value) {
-    const theme = normalize(value);
-    if (theme) {
-      document.documentElement.dataset.theme = theme;
-      document.documentElement.style.colorScheme = theme;
-    } else {
-      delete document.documentElement.dataset.theme;
-      document.documentElement.style.colorScheme = "";
-    }
+    const mode = normalize(value);
+    const theme = mode || systemTheme();
+    root.dataset.calepinThemeMode = mode;
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme;
     buttons.forEach((button) => {
-      const label = labels[theme] || labels[""];
-      button.innerHTML = icons[theme] || icons[""];
+      const label = labels[mode] || labels[""];
+      button.innerHTML = icons[mode] || icons[""];
       button.setAttribute("aria-label", label);
       button.setAttribute("title", label);
     });
@@ -1067,7 +1070,7 @@ Comparison: 1 - 0</code></pre></div><p>Use the <code>plot_predictions()</code> f
     if (button.dataset.calepinThemeBound === "true") return;
     button.dataset.calepinThemeBound = "true";
     button.addEventListener("click", () => {
-      const current = normalize(document.documentElement.dataset.theme || "");
+      const current = normalize(root.dataset.calepinThemeMode || "");
       const next = order[(order.indexOf(current) + 1) % order.length];
       applyTheme(next);
       writeStored(button, next);
@@ -1081,6 +1084,14 @@ Comparison: 1 - 0</code></pre></div><p>Use the <code>plot_predictions()</code> f
   window.addEventListener("storage", (event) => {
     if (event.key === storageKey(buttons[0])) applyTheme(readStored(buttons[0]));
   });
+
+  if (media) {
+    const updateSystemTheme = () => {
+      if (!normalize(root.dataset.calepinThemeMode || "")) applyTheme("");
+    };
+    if (media.addEventListener) media.addEventListener("change", updateSystemTheme);
+    else if (media.addListener) media.addListener(updateSystemTheme);
+  }
 })();
 
     </script>
@@ -1107,8 +1118,9 @@ Comparison: 1 - 0</code></pre></div><p>Use the <code>plot_predictions()</code> f
     document.querySelectorAll(".calepin-language-picker.is-open").forEach((picker) => {
       if (picker === except) return;
       picker.classList.remove("is-open");
-      const button = picker.querySelector("button");
-      if (button) button.setAttribute("aria-expanded", "false");
+      picker.open = false;
+      const summary = picker.querySelector("summary");
+      if (summary) summary.setAttribute("aria-expanded", "false");
     });
   }
 
@@ -1120,42 +1132,45 @@ Comparison: 1 - 0</code></pre></div><p>Use the <code>plot_predictions()</code> f
     if (options.length <= 1) return;
 
     const selected = options.find((option) => option.selected) || options[0];
-    const picker = document.createElement("div");
-    picker.className = "calepin-language-picker";
+    const picker = document.createElement("details");
+    picker.className = "calepin-language-picker dropdown";
 
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "calepin-language-picker-button outline secondary";
-    button.setAttribute("aria-haspopup", "menu");
-    button.setAttribute("aria-expanded", "false");
-    button.setAttribute("aria-label", select.getAttribute("aria-label") || "Language");
-    button.innerHTML = `${languageIcon()}<span>${escapeHtml(selected.textContent)}</span>`;
+    const summary = document.createElement("summary");
+    summary.className = "calepin-language-picker-button outline secondary";
+    summary.setAttribute("role", "button");
+    summary.setAttribute("aria-haspopup", "menu");
+    summary.setAttribute("aria-expanded", "false");
+    summary.setAttribute("aria-label", select.getAttribute("aria-label") || "Language");
+    summary.innerHTML = `${languageIcon()}<span>${escapeHtml(selected.textContent)}</span>`;
 
-    const menu = document.createElement("div");
+    const menu = document.createElement("ul");
     menu.className = "calepin-language-picker-menu";
     menu.setAttribute("role", "menu");
 
     options.forEach((option) => {
-      const item = document.createElement("button");
-      item.type = "button";
+      const li = document.createElement("li");
+      const item = document.createElement("a");
+      item.href = option.value;
       item.setAttribute("role", "menuitem");
-      item.dataset.href = option.value;
       item.innerHTML = `${languageIcon()}<span>${escapeHtml(option.textContent)}</span>`;
       if (option.selected) item.setAttribute("aria-current", "true");
-      item.addEventListener("click", () => {
-        window.location.href = option.value;
-      });
-      menu.appendChild(item);
+      li.appendChild(item);
+      menu.appendChild(li);
     });
 
-    button.addEventListener("click", () => {
-      const open = !picker.classList.contains("is-open");
+    summary.addEventListener("click", () => {
+      const open = !picker.open;
       closeAll(open ? picker : null);
       picker.classList.toggle("is-open", open);
-      button.setAttribute("aria-expanded", open ? "true" : "false");
+      summary.setAttribute("aria-expanded", open ? "true" : "false");
     });
 
-    picker.append(button, menu);
+    picker.addEventListener("toggle", () => {
+      picker.classList.toggle("is-open", picker.open);
+      summary.setAttribute("aria-expanded", picker.open ? "true" : "false");
+    });
+
+    picker.append(summary, menu);
     select.hidden = true;
     select.insertAdjacentElement("afterend", picker);
   }
@@ -1240,6 +1255,364 @@ Comparison: 1 - 0</code></pre></div><p>Use the <code>plot_predictions()</code> f
 (() => {
   "use strict";
 
+  const pagefindModal = () => document.querySelector("pagefind-modal");
+
+  function modalSearchInput(modal) {
+    if (!modal) return null;
+    return modal.querySelector("pagefind-input input, input[type='search'], input");
+  }
+
+  function setModalSearchQuery(modal, query) {
+    if (!query) return false;
+    const input = modalSearchInput(modal);
+    if (!input) return false;
+    input.value = query;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    return true;
+  }
+
+  function focusModalSearch(modal) {
+    const input = modalSearchInput(modal);
+    if (!input) return false;
+    input.focus();
+    return true;
+  }
+
+  async function openPagefindSearch(query) {
+    const modal = pagefindModal();
+    if (!modal) return false;
+
+    if (typeof modal.open !== "function" && window.customElements?.whenDefined) {
+      try {
+        await window.customElements.whenDefined("pagefind-modal");
+      } catch {
+        /* ignore custom element registration errors */
+      }
+    }
+
+    if (typeof modal.open !== "function") return false;
+    modal.open();
+
+    const sync = () => {
+      const hasQuery = setModalSearchQuery(modal, query);
+      const hasFocus = focusModalSearch(modal);
+      return hasQuery || hasFocus;
+    };
+
+    if (!sync()) {
+      requestAnimationFrame(() => {
+        if (!sync()) window.setTimeout(sync, 50);
+      });
+    }
+
+    return true;
+  }
+
+  function isTextEntryElement(element) {
+    if (!element) return false;
+    return (
+      element.isContentEditable ||
+      element.tagName === "INPUT" ||
+      element.tagName === "SELECT" ||
+      element.tagName === "TEXTAREA"
+    );
+  }
+
+  const SEARCH_SUGGESTION_LIMIT = 20;
+  const SEARCH_SUBRESULT_LIMIT = 3;
+  const SEARCH_SUGGESTION_MIN_LENGTH = 2;
+  const SEARCH_SUGGESTION_DELAY = 160;
+  let pagefindModulePromise = null;
+
+  function pagefindBundlePath() {
+    const script = document.querySelector(
+      'script[src$="pagefind-component-ui.js"], script[src$="pagefind-ui.js"]',
+    );
+    if (script?.src) return new URL("./", script.src).toString();
+    return new URL("pagefind/", window.location.href).toString();
+  }
+
+  function loadPagefindModule() {
+    if (!pagefindModulePromise) {
+      pagefindModulePromise = import(`${pagefindBundlePath()}pagefind.js`);
+    }
+    return pagefindModulePromise;
+  }
+
+  function plainTextFromHtml(html) {
+    const element = document.createElement("div");
+    element.innerHTML = html || "";
+    return element.textContent?.trim() || "";
+  }
+
+  function setSearchResultsOpen(input, results, isOpen) {
+    results.hidden = !isOpen;
+    input.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  function clearSearchResults(input, results) {
+    results.innerHTML = "";
+    setSearchResultsOpen(input, results, false);
+  }
+
+  function renderSearchMessage(input, results, message) {
+    results.innerHTML = "";
+    const item = document.createElement("p");
+    item.className = "calepin-website-search-empty";
+    item.textContent = message;
+    results.appendChild(item);
+    setSearchResultsOpen(input, results, true);
+  }
+
+  function renderSearchResults(input, results, items) {
+    results.innerHTML = "";
+    if (!items.length) {
+      renderSearchMessage(input, results, "No results");
+      return;
+    }
+
+    const basePathPrefix = localCanonicalBasePathPrefix();
+    const addSearchLink = (item, className, titleClassName, excerptClassName) => {
+      const href = hrefWithoutLocalBasePath(item.meta?.url || item.url || "", basePathPrefix);
+      if (!href) return null;
+
+      const link = document.createElement("a");
+      link.className = className;
+      link.href = href;
+      link.setAttribute("role", "option");
+
+      const title = document.createElement("span");
+      title.className = titleClassName;
+      title.textContent = item.meta?.title || item.title || href;
+      link.appendChild(title);
+
+      const excerptText = plainTextFromHtml(item.excerpt || item.content || "");
+      if (excerptText) {
+        const excerpt = document.createElement("span");
+        excerpt.className = excerptClassName;
+        excerpt.textContent = excerptText;
+        link.appendChild(excerpt);
+      }
+
+      return link;
+    };
+
+    for (const item of items) {
+      const link = addSearchLink(
+        item,
+        "calepin-website-search-result",
+        "calepin-website-search-result-title",
+        "calepin-website-search-result-excerpt",
+      );
+      if (!link) continue;
+      results.appendChild(link);
+
+      const subResults = Array.isArray(item.sub_results)
+        ? item.sub_results.slice(0, SEARCH_SUBRESULT_LIMIT)
+        : [];
+      if (!subResults.length) continue;
+
+      const nested = document.createElement("div");
+      nested.className = "calepin-website-search-subresults";
+      for (const subResult of subResults) {
+        const subLink = addSearchLink(
+          subResult,
+          "calepin-website-search-subresult",
+          "calepin-website-search-subresult-title",
+          "calepin-website-search-subresult-excerpt",
+        );
+        if (subLink) nested.appendChild(subLink);
+      }
+      if (nested.children.length) results.appendChild(nested);
+    }
+
+    setSearchResultsOpen(input, results, Boolean(results.children.length));
+  }
+
+  function initNavbarSearch() {
+    const input = document.querySelector("[data-calepin-search-input]");
+    if (!input) return;
+    const form = input.closest("[data-calepin-search-form]");
+    const results = document.querySelector("[data-calepin-search-results]");
+
+    let opening = false;
+    let searchTimer = 0;
+    let searchToken = 0;
+    const openFromInput = async () => {
+      if (opening) return;
+      opening = true;
+      try {
+        const opened = await openPagefindSearch(input.value.trim());
+        if (opened) input.value = "";
+        if (opened && results) clearSearchResults(input, results);
+      } finally {
+        opening = false;
+      }
+    };
+
+    const scheduleSuggestions = () => {
+      if (!results) return;
+      window.clearTimeout(searchTimer);
+      const query = input.value.trim();
+      const token = ++searchToken;
+      if (query.length < SEARCH_SUGGESTION_MIN_LENGTH) {
+        clearSearchResults(input, results);
+        return;
+      }
+
+      searchTimer = window.setTimeout(async () => {
+        try {
+          const pagefind = await loadPagefindModule();
+          const search = await pagefind.search(query);
+          if (token !== searchToken || input.value.trim() !== query) return;
+          const items = await Promise.all(
+            search.results.slice(0, SEARCH_SUGGESTION_LIMIT).map((result) => result.data()),
+          );
+          if (token !== searchToken || input.value.trim() !== query) return;
+          renderSearchResults(input, results, items);
+        } catch {
+          if (token === searchToken) renderSearchMessage(input, results, "Search unavailable");
+        }
+      }, SEARCH_SUGGESTION_DELAY);
+    };
+
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      openFromInput();
+    });
+
+    input.addEventListener("input", scheduleSuggestions);
+    input.addEventListener("focus", scheduleSuggestions);
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        openFromInput();
+      } else if (event.key === "Escape") {
+        if (results) clearSearchResults(input, results);
+        input.blur();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!results || form?.contains(event.target)) return;
+      clearSearchResults(input, results);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      const modifier = /Mac|iPhone|iPad|iPod/.test(window.navigator.platform)
+        ? event.metaKey
+        : event.ctrlKey;
+      if (
+        !modifier ||
+        event.altKey ||
+        event.shiftKey ||
+        event.key.toLowerCase() !== "k" ||
+        isTextEntryElement(document.activeElement)
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      input.focus();
+    });
+  }
+
+  function isLoopbackHost(hostname) {
+    return (
+      hostname === "localhost" ||
+      hostname === "127.0.0.1" ||
+      hostname === "0.0.0.0" ||
+      hostname === "::1" ||
+      hostname === "[::1]"
+    );
+  }
+
+  function localCanonicalBasePathPrefix() {
+    if (!isLoopbackHost(window.location.hostname)) return "";
+    const canonical = document.querySelector('link[rel="canonical"]')?.href;
+    if (!canonical) return "";
+
+    try {
+      const canonicalPath = new URL(canonical).pathname;
+      const currentPath = window.location.pathname || "/";
+      if (canonicalPath === currentPath) return "";
+      if (canonicalPath.endsWith(currentPath)) {
+        return canonicalPath.slice(0, -currentPath.length).replace(/\/$/, "");
+      }
+      if (canonicalPath.endsWith("/index.html")) {
+        const indexPath = currentPath.endsWith("/") ? `${currentPath}index.html` : currentPath;
+        if (canonicalPath.endsWith(indexPath)) {
+          return canonicalPath.slice(0, -indexPath.length).replace(/\/$/, "");
+        }
+      }
+    } catch {
+      return "";
+    }
+    return "";
+  }
+
+  function hrefWithoutLocalBasePath(href, basePathPrefix) {
+    if (!href || !basePathPrefix) return href;
+    try {
+      const url = new URL(href, window.location.href);
+      if (url.origin !== window.location.origin) return href;
+      if (url.pathname !== basePathPrefix && !url.pathname.startsWith(`${basePathPrefix}/`)) {
+        return href;
+      }
+      url.pathname = url.pathname.slice(basePathPrefix.length) || "/";
+      return url.toString();
+    } catch {
+      return href;
+    }
+  }
+
+  function initPagefindLocalLinks() {
+    const basePathPrefix = localCanonicalBasePathPrefix();
+    if (!basePathPrefix) return;
+
+    const selector =
+      "pagefind-modal a[href], pagefind-searchbox a[href], .calepin-website-search-results a[href]";
+    const normalizeLinks = () => {
+      document.querySelectorAll(selector).forEach((link) => {
+        const next = hrefWithoutLocalBasePath(link.getAttribute("href"), basePathPrefix);
+        if (next && next !== link.getAttribute("href")) link.setAttribute("href", next);
+      });
+    };
+
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest(selector);
+      if (!link) return;
+      const next = hrefWithoutLocalBasePath(link.getAttribute("href"), basePathPrefix);
+      if (!next || next === link.getAttribute("href")) return;
+      event.preventDefault();
+      window.location.href = next;
+    });
+
+    normalizeLinks();
+    new MutationObserver(normalizeLinks).observe(document.body, {
+      childList: true,
+      subtree: true,
+    });
+  }
+
+  const hasSearch = !!(
+    document.querySelector("pagefind-modal") ||
+    document.querySelector("pagefind-searchbox") ||
+    document.querySelector("[data-calepin-search-input]") ||
+    document.querySelector("[data-calepin-search-results]") ||
+    document.querySelector(".calepin-website-search-results")
+  );
+  if (!hasSearch) return;
+
+  initNavbarSearch();
+  initPagefindLocalLinks();
+})();
+
+    </script>
+<script>
+(() => {
+  "use strict";
+
   function initMenu() {
     const button = document.querySelector(".academic-nav-toggle");
     const menu = document.getElementById("academic-menu");
@@ -1250,7 +1623,10 @@ Comparison: 1 - 0</code></pre></div><p>Use the <code>plot_predictions()</code> f
       button.setAttribute("aria-expanded", open ? "true" : "false");
     }
 
-    button.addEventListener("click", () => setOpen(!menu.classList.contains("is-open")));
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      setOpen(!menu.classList.contains("is-open"));
+    });
     menu.addEventListener("click", (event) => {
       if (event.target.closest("a")) setOpen(false);
     });
@@ -1263,4 +1639,5 @@ Comparison: 1 - 0</code></pre></div><p>Use the <code>plot_predictions()</code> f
 })();
 
     </script>
+
 </body></html>

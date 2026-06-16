@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "calepin_version": "0.0.14",
+  "input": "posts/dind/index.typ",
+  "chunks": {
+    "chunk-1": {
+      "label": "chunk-1",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "diagnostic",
+          "text": "package ‘data.table’ was built under R version 4.5.2\npackage ‘fixest’ was built under R version 4.5.2",
+          "level": "warning"
+        }
+      ]
+    },
+    "chunk-2": {
+      "label": "chunk-2",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": []
+    },
+    "chunk-3": {
+      "label": "chunk-3",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/dind/index/figures/chunk-3.svg"
+            }
+          }
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/dind/index/figures/chunk-3-2.svg"
+            }
+          }
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/dind/index/figures/chunk-3-3.svg"
+            }
+          }
+        }
+      ]
+    },
+    "chunk-4": {
+      "label": "chunk-4",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Key: <unit, year>\n       state  year  unit    unit_fe        mu     year_fe cohort_year\n       <int> <int> <int>      <num>     <num>       <num>       <num>\n    1:    25  1980     1  0.1532167 0.2471331  0.22187221        1992\n    2:    25  1981     1  0.1532167 0.2471331  0.82007038        1992\n    3:    25  1982     1  0.1532167 0.2471331 -1.12880140        1992\n    4:    25  1983     1  0.1532167 0.2471331 -0.03149213        1992\n    5:    25  1984     1  0.1532167 0.2471331 -0.06428879        1992\n   ---                                                               \n23996:    37  1999  1000 -1.1772196 0.5223886  0.11619145        1992\n23997:    37  2000  1000 -1.1772196 0.5223886  1.15151408        1992\n23998:    37  2001  1000 -1.1772196 0.5223886  0.02710977        1992\n23999:    37  2002  1000 -1.1772196 0.5223886 -1.02256484        1992\n24000:    37  2003  1000 -1.1772196 0.5223886 -1.57309442        1992\n             error treat       tau  tau_cum    dep_var rel_year\n             <num> <num>     <num>    <num>      <num>    <num>\n    1:  0.48474250     0 0.0000000 0.000000  0.8598314      -12\n    2:  0.73221714     0 0.0000000 0.000000  1.7055042      -11\n    3: -0.80607328     0 0.0000000 0.000000 -1.7816580      -10\n    4: -0.73410370     0 0.0000000 0.000000 -0.6123792       -9\n    5: -0.64713181     0 0.0000000 0.000000 -0.5582039       -8\n   ---                                                         \n23996: -0.29997871     1 0.5223886 4.179109  2.8181017        7\n23997: -0.05451457     1 0.5223886 4.701497  4.6212771        8\n23998:  0.16228384     1 0.5223886 5.223886  4.2360597        9\n23999:  0.31997007     1 0.5223886 5.746274  3.8664599       10\n24000: -0.79078282     1 0.5223886 6.268663  2.7275660       11"
+        },
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Key: <unit, year>\nIndex: <cohort_year>\n       state  year  unit    unit_fe        mu     year_fe cohort_year\n       <int> <int> <int>      <num>     <num>       <num>       <num>\n    1:    25  1980     1  0.1532167 0.2471331  0.22187221        1992\n    2:    25  1981     1  0.1532167 0.2471331  0.82007038        1992\n    3:    25  1982     1  0.1532167 0.2471331 -1.12880140        1992\n    4:    25  1983     1  0.1532167 0.2471331 -0.03149213        1992\n    5:    25  1984     1  0.1532167 0.2471331 -0.06428879        1992\n   ---                                                               \n23996:    37  1999  1000 -1.1772196 0.5223886  0.11619145        1992\n23997:    37  2000  1000 -1.1772196 0.5223886  1.15151408        1992\n23998:    37  2001  1000 -1.1772196 0.5223886  0.02710977        1992\n23999:    37  2002  1000 -1.1772196 0.5223886 -1.02256484        1992\n24000:    37  2003  1000 -1.1772196 0.5223886 -1.57309442        1992\n             error treat       tau  tau_cum    dep_var rel_year\n             <num> <num>     <num>    <num>      <num>   <fctr>\n    1:  0.48474250     0 0.0000000 0.000000  0.8598314      -12\n    2:  0.73221714     0 0.0000000 0.000000  1.7055042      -11\n    3: -0.80607328     0 0.0000000 0.000000 -1.7816580      -10\n    4: -0.73410370     0 0.0000000 0.000000 -0.6123792       -9\n    5: -0.64713181     0 0.0000000 0.000000 -0.5582039       -8\n   ---                                                         \n23996: -0.29997871     1 0.5223886 4.179109  2.8181017        7\n23997: -0.05451457     1 0.5223886 4.701497  4.6212771        8\n23998:  0.16228384     1 0.5223886 5.223886  4.2360597        9\n23999:  0.31997007     1 0.5223886 5.746274  3.8664599       10\n24000: -0.79078282     1 0.5223886 6.268663  2.7275660       11"
+        },
+        {
+          "type": "diagnostic",
+          "text": "The variables 'rel_year12', 'rel_year13', 'rel_year14', 'rel_year15',\n'rel_year16' and 'rel_year17' have been removed because of collinearity (see\n$collin.var).",
+          "level": "message"
+        }
+      ]
+    },
+    "chunk-5": {
+      "label": "chunk-5",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/dind/index/figures/chunk-5.svg"
+            }
+          }
+        },
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "     term estimate\n    <int>    <num>\n 1:    -5      0.0\n 2:    -4      0.0\n 3:    -3      0.0\n 4:    -2      0.0\n 5:    -1      0.0\n 6:     0      0.3\n 7:     1      0.6\n 8:     2      0.9\n 9:     3      1.2\n10:     4      1.5\n11:     5      1.8"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/dind/index/figures/chunk-5-2.svg"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

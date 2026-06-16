@@ -1,0 +1,527 @@
+{
+  "schema": 1,
+  "calepin_version": "0.0.14",
+  "input": "posts/distribution_regression/index.typ",
+  "chunks": {
+    "chunk-1": {
+      "label": "chunk-1",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": false,
+        "output": true,
+        "results": "hide",
+        "warning": false,
+        "message": false,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "diagnostic",
+          "text": "package ‘ggplot2’ was built under R version 4.5.2",
+          "level": "warning"
+        }
+      ]
+    },
+    "chunk-2": {
+      "label": "chunk-2",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": false,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "  rownames            business_name inspection_score Year NumberofLocations\n1        1            MCGINLEYS PUB               94 2017                 9\n2        2           VILLAGE INN #1               86 2015                66\n3        3           RONNIE SUSHI 2               80 2016                79\n4        4 FRED MEYER - RETAIL FISH               96 2003                86\n5        5                PHO GRILL               83 2017                53\n6        6             TACO KING #2               95 2008                89\n  Weekend\n1   FALSE\n2   FALSE\n3   FALSE\n4   FALSE\n5   FALSE\n6   FALSE"
+        }
+      ]
+    },
+    "chunk-3": {
+      "label": "chunk-3",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": []
+    },
+    "chunk-4": {
+      "label": "chunk-4",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "#show figure: set block(breakable: false)\n#figure( // start preamble figure\n  \n  kind: \"tinytable\",\n  supplement: \"Table\", // end preamble figure\n\nblock[ // start block\n\n  #let style-dict = (\n    // tinytable style-dict after\n    \"0_1\": 0, \"1_1\": 0, \"2_1\": 0, \"3_1\": 0, \"4_1\": 0, \"5_1\": 0, \"6_1\": 0, \"7_1\": 0, \"8_1\": 0, \"9_1\": 0, \"10_1\": 0, \"11_1\": 0, \"12_1\": 0, \"13_1\": 0, \"14_1\": 0, \"15_1\": 0, \"16_1\": 0, \"17_1\": 0, \"18_1\": 0, \"19_1\": 0, \"20_1\": 0, \"0_0\": 1, \"1_0\": 1, \"2_0\": 1, \"3_0\": 1, \"4_0\": 1, \"5_0\": 1, \"6_0\": 1, \"7_0\": 1, \"8_0\": 1, \"9_0\": 1, \"10_0\": 1, \"11_0\": 1, \"12_0\": 1, \"13_0\": 1, \"14_0\": 1, \"15_0\": 1, \"16_0\": 1, \"17_0\": 1, \"18_0\": 1, \"19_0\": 1, \"20_0\": 1\n  )\n\n  #let style-array = ( \n    // tinytable cell style after\n    (align: center,),\n    (align: left,),\n  )\n\n  // Helper function to get cell style\n  #let get-style(x, y) = {\n    let key = str(y) + \"_\" + str(x)\n    if key in style-dict { style-array.at(style-dict.at(key)) } else { none }\n  }\n\n  // tinytable align-default-array before\n  #let align-default-array = ( left, left, ) // tinytable align-default-array here\n  #show table.cell: it => {\n    if style-array.len() == 0 { return it }\n    \n    let style = get-style(it.x, it.y)\n    if style == none { return it }\n    \n    let tmp = it\n    if (\"fontsize\" in style) { tmp = text(size: style.fontsize, tmp) }\n    if (\"color\" in style) { tmp = text(fill: style.color, tmp) }\n    if (\"indent\" in style) { tmp = pad(left: style.indent, tmp) }\n    if (\"underline\" in style) { tmp = underline(tmp) }\n    if (\"italic\" in style) { tmp = emph(tmp) }\n    if (\"bold\" in style) { tmp = strong(tmp) }\n    if (\"mono\" in style) { tmp = math.mono(tmp) }\n    if (\"strikeout\" in style) { tmp = strike(tmp) }\n    if (\"smallcaps\" in style) { tmp = smallcaps(tmp) }\n    tmp\n  }\n\n  #align(center, [\n\n  #table( // tinytable table start\n    columns: (auto, auto),\n    stroke: none,\n    rows: auto,\n    align: (x, y) => {\n      let style = get-style(x, y)\n      if style != none and \"align\" in style { style.align } else { left }\n    },\n    fill: (x, y) => {\n      let style = get-style(x, y)\n      if style != none and \"background\" in style { style.background }\n    },\n table.hline(y: 1, start: 0, end: 2, stroke: 0.05em + black),\n table.hline(y: 13, start: 0, end: 2, stroke: 0.05em + black),\n table.hline(y: 21, start: 0, end: 2, stroke: 0.08em + black),\n table.hline(y: 0, start: 0, end: 2, stroke: 0.08em + black),\n    // tinytable lines before\n\n    // tinytable header start\n    table.header(\n      repeat: true,\n[ ], [(1)],\n    ),\n    // tinytable header end\n\n    // tinytable cell content after\n[(Intercept)], [225.651],\n[], [(12.472)],\n[WeekendTRUE], [-55.462],\n[], [(130.256)],\n[Year], [-0.065],\n[], [(0.006)],\n[NumberofLocations], [-0.019],\n[], [(0.000)],\n[WeekendTRUE × Year], [0.028],\n[], [(0.065)],\n[WeekendTRUE × NumberofLocations], [-0.009],\n[], [(0.008)],\n[Num.Obs.], [27178],\n[R2], [0.069],\n[R2 Adj.], [0.069],\n[AIC], [174873.7],\n[BIC], [174931.2],\n[Log.Lik.], [-87429.866],\n[F], [401.830],\n[RMSE], [6.04],\n\n    // tinytable footer after\n\n  ) // end table\n\n  ]) // end align\n\n] // end block\n) // end figure"
+        }
+      ]
+    },
+    "chunk-5": {
+      "label": "chunk-5",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "\n Weekend Estimate Std. Error    z Pr(>|z|)   S 2.5 % 97.5 %\n   FALSE     93.6     0.0368 2546   <0.001 Inf  93.6   93.7\n    TRUE     95.7     0.4167  230   <0.001 Inf  94.9   96.5\n\nType: response"
+        }
+      ]
+    },
+    "chunk-6": {
+      "label": "chunk-6",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "\n Weekend Estimate Std. Error    z Pr(>|z|)   S 2.5 % 97.5 %\n   FALSE     93.6     0.0368 2546   <0.001 Inf  93.6   93.7\n    TRUE     94.8     0.4977  190   <0.001 Inf  93.8   95.8\n\nType: response"
+        }
+      ]
+    },
+    "chunk-7": {
+      "label": "chunk-7",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "\n       Hypothesis Estimate Std. Error     z Pr(>|z|)   S 2.5 % 97.5 %\n (FALSE) - (TRUE)    -1.18      0.499 -2.37    0.018 5.8 -2.16 -0.202\n\nType: response"
+        }
+      ]
+    },
+    "chunk-8": {
+      "label": "chunk-8",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "\n Estimate Std. Error    z Pr(>|z|)   S 2.5 % 97.5 %\n     1.18      0.499 2.36    0.018 5.8 0.202   2.16\n\nTerm: Weekend\nType: response\nComparison: TRUE - FALSE"
+        }
+      ]
+    },
+    "chunk-9": {
+      "label": "chunk-9",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "30% \n 91"
+        }
+      ]
+    },
+    "chunk-10": {
+      "label": "chunk-10",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "#show figure: set block(breakable: false)\n#figure( // start preamble figure\n  \n  kind: \"tinytable\",\n  supplement: \"Table\", // end preamble figure\n\nblock[ // start block\n\n  #let style-dict = (\n    // tinytable style-dict after\n    \"0_1\": 0, \"1_1\": 0, \"2_1\": 0, \"3_1\": 0, \"4_1\": 0, \"5_1\": 0, \"6_1\": 0, \"7_1\": 0, \"8_1\": 0, \"9_1\": 0, \"10_1\": 0, \"11_1\": 0, \"12_1\": 0, \"13_1\": 0, \"14_1\": 0, \"15_1\": 0, \"16_1\": 0, \"17_1\": 0, \"0_0\": 1, \"1_0\": 1, \"2_0\": 1, \"3_0\": 1, \"4_0\": 1, \"5_0\": 1, \"6_0\": 1, \"7_0\": 1, \"8_0\": 1, \"9_0\": 1, \"10_0\": 1, \"11_0\": 1, \"12_0\": 1, \"13_0\": 1, \"14_0\": 1, \"15_0\": 1, \"16_0\": 1, \"17_0\": 1\n  )\n\n  #let style-array = ( \n    // tinytable cell style after\n    (align: center,),\n    (align: left,),\n  )\n\n  // Helper function to get cell style\n  #let get-style(x, y) = {\n    let key = str(y) + \"_\" + str(x)\n    if key in style-dict { style-array.at(style-dict.at(key)) } else { none }\n  }\n\n  // tinytable align-default-array before\n  #let align-default-array = ( left, left, ) // tinytable align-default-array here\n  #show table.cell: it => {\n    if style-array.len() == 0 { return it }\n    \n    let style = get-style(it.x, it.y)\n    if style == none { return it }\n    \n    let tmp = it\n    if (\"fontsize\" in style) { tmp = text(size: style.fontsize, tmp) }\n    if (\"color\" in style) { tmp = text(fill: style.color, tmp) }\n    if (\"indent\" in style) { tmp = pad(left: style.indent, tmp) }\n    if (\"underline\" in style) { tmp = underline(tmp) }\n    if (\"italic\" in style) { tmp = emph(tmp) }\n    if (\"bold\" in style) { tmp = strong(tmp) }\n    if (\"mono\" in style) { tmp = math.mono(tmp) }\n    if (\"strikeout\" in style) { tmp = strike(tmp) }\n    if (\"smallcaps\" in style) { tmp = smallcaps(tmp) }\n    tmp\n  }\n\n  #align(center, [\n\n  #table( // tinytable table start\n    columns: (auto, auto),\n    stroke: none,\n    rows: auto,\n    align: (x, y) => {\n      let style = get-style(x, y)\n      if style != none and \"align\" in style { style.align } else { left }\n    },\n    fill: (x, y) => {\n      let style = get-style(x, y)\n      if style != none and \"background\" in style { style.background }\n    },\n table.hline(y: 1, start: 0, end: 2, stroke: 0.05em + black),\n table.hline(y: 13, start: 0, end: 2, stroke: 0.05em + black),\n table.hline(y: 18, start: 0, end: 2, stroke: 0.08em + black),\n table.hline(y: 0, start: 0, end: 2, stroke: 0.08em + black),\n    // tinytable lines before\n\n    // tinytable header start\n    table.header(\n      repeat: true,\n[ ], [(1)],\n    ),\n    // tinytable header end\n\n    // tinytable cell content after\n[(Intercept)], [-35.138],\n[], [(4.806)],\n[WeekendTRUE], [-41.335],\n[], [(72.576)],\n[Year], [0.017],\n[], [(0.002)],\n[NumberofLocations], [0.006],\n[], [(0.000)],\n[WeekendTRUE × Year], [0.020],\n[], [(0.036)],\n[WeekendTRUE × NumberofLocations], [0.017],\n[], [(0.007)],\n[Num.Obs.], [27178],\n[AIC], [30590.4],\n[BIC], [30639.7],\n[F], [174.844],\n[RMSE], [0.43],\n\n    // tinytable footer after\n\n  ) // end table\n\n  ]) // end align\n\n] // end block\n) // end figure"
+        },
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "\n Estimate Pr(>|z|)     S 2.5 % 97.5 %\n    0.231   <0.001   Inf 0.223  0.239\n    0.286   <0.001   Inf 0.279  0.293\n    0.305   <0.001   Inf 0.297  0.314\n    0.269   <0.001   Inf 0.260  0.278\n    0.278   <0.001   Inf 0.270  0.286\n--- 27168 rows omitted. See ?print.marginaleffects ---\n    0.374   <0.001 272.5 0.362  0.386\n    0.374   <0.001 272.5 0.362  0.386\n    0.374   <0.001 272.5 0.362  0.386\n    0.374   <0.001 272.5 0.362  0.386\n    0.374   <0.001 272.5 0.362  0.386\nType: invlink(link)"
+        },
+        {
+          "type": "diagnostic",
+          "text": "Profiled confidence intervals may take longer time to compute.\n  Use `ci_method=\"wald\"` for faster computation of CIs.",
+          "level": "message"
+        }
+      ]
+    },
+    "chunk-11": {
+      "label": "chunk-11",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "\n Weekend Estimate Std. Error      z Pr(>|z|)    S  2.5 % 97.5 %\n   FALSE    0.273    0.00265 103.10   <0.001  Inf 0.2677  0.278\n    TRUE    0.138    0.02208   6.25   <0.001 31.2 0.0948  0.181\n\nType: response"
+        }
+      ]
+    },
+    "chunk-12": {
+      "label": "chunk-12",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "\n Estimate Std. Error      z Pr(>|z|)   S  2.5 % 97.5 %\n  -0.0319     0.0412 -0.773    0.439 1.2 -0.113 0.0489\n\nTerm: Weekend\nType: response\nComparison: TRUE - FALSE"
+        }
+      ]
+    },
+    "chunk-13": {
+      "label": "chunk-13",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": []
+    },
+    "chunk-14": {
+      "label": "chunk-14",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": false,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": []
+    },
+    "chunk-15": {
+      "label": "chunk-15",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": false,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "diagnostic",
+          "text": "glm.fit: fitted probabilities numerically 0 or 1 occurred\nglm.fit: fitted probabilities numerically 0 or 1 occurred",
+          "level": "warning"
+        }
+      ]
+    },
+    "chunk-16": {
+      "label": "chunk-16",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": false,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/distribution_regression/index/figures/chunk-16.svg"
+            }
+          }
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/distribution_regression/index/figures/chunk-16-2.svg"
+            }
+          }
+        },
+        {
+          "type": "diagnostic",
+          "text": "glm.fit: fitted probabilities numerically 0 or 1 occurred\nglm.fit: fitted probabilities numerically 0 or 1 occurred\nglm.fit: fitted probabilities numerically 0 or 1 occurred\nglm.fit: fitted probabilities numerically 0 or 1 occurred\nglm.fit: fitted probabilities numerically 0 or 1 occurred\nglm.fit: fitted probabilities numerically 0 or 1 occurred",
+          "level": "warning"
+        }
+      ]
+    }
+  }
+}

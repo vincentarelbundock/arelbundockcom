@@ -1,0 +1,382 @@
+{
+  "schema": 1,
+  "calepin_version": "0.0.14",
+  "input": "posts/datatable_nesting/index.typ",
+  "chunks": {
+    "chunk-1": {
+      "label": "chunk-1",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": false,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "diagnostic",
+          "text": "package ‘data.table’ was built under R version 4.5.2\npackage ‘ggplot2’ was built under R version 4.5.2\npackage ‘tibble’ was built under R version 4.5.2\npackage ‘tidyr’ was built under R version 4.5.2\npackage ‘readr’ was built under R version 4.5.2\npackage ‘purrr’ was built under R version 4.5.2\npackage ‘dplyr’ was built under R version 4.5.2\npackage ‘lubridate’ was built under R version 4.5.2\npackage ‘broom’ was built under R version 4.5.2",
+          "level": "warning"
+        },
+        {
+          "type": "diagnostic",
+          "text": "── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──\n✔ dplyr     1.2.1     ✔ readr     2.2.0\n✔ forcats   1.0.1     ✔ stringr   1.6.0\n✔ ggplot2   4.0.3     ✔ tibble    3.3.1\n✔ lubridate 1.9.5     ✔ tidyr     1.3.2\n✔ purrr     1.2.2     \n── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──\n✖ dplyr::between()     masks data.table::between()\n✖ dplyr::filter()      masks stats::filter()\n✖ dplyr::first()       masks data.table::first()\n✖ lubridate::hour()    masks data.table::hour()\n✖ lubridate::isoweek() masks data.table::isoweek()\n✖ lubridate::isoyear() masks data.table::isoyear()\n✖ dplyr::lag()         masks stats::lag()\n✖ dplyr::last()        masks data.table::last()\n✖ lubridate::mday()    masks data.table::mday()\n✖ lubridate::minute()  masks data.table::minute()\n✖ lubridate::month()   masks data.table::month()\n✖ lubridate::quarter() masks data.table::quarter()\n✖ lubridate::second()  masks data.table::second()\n✖ purrr::transpose()   masks data.table::transpose()\n✖ lubridate::wday()    masks data.table::wday()\n✖ lubridate::week()    masks data.table::week()\n✖ lubridate::yday()    masks data.table::yday()\n✖ lubridate::year()    masks data.table::year()\nℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors",
+          "level": "message"
+        }
+      ]
+    },
+    "chunk-2": {
+      "label": "chunk-2",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "   Region clergy_sd\n   <char>     <num>\n1:      E  19.04754\n2:      N  24.09845\n3:      C  25.03527\n4:      S  25.76706\n5:      W  20.29181\n6:               NA"
+        }
+      ]
+    },
+    "chunk-3": {
+      "label": "chunk-3",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": []
+    },
+    "chunk-4": {
+      "label": "chunk-4",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "   Region                data\n   <char>              <list>\n1:      E <data.table[17x23]>\n2:      N <data.table[17x23]>\n3:      C <data.table[17x23]>\n4:      S <data.table[17x23]>\n5:      W <data.table[17x23]>\n6:         <data.table[1x23]>"
+        }
+      ]
+    },
+    "chunk-5": {
+      "label": "chunk-5",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "   Region                data    model\n   <char>              <list>   <list>\n1:      E <data.table[17x23]> <lm[12]>\n2:      N <data.table[17x23]> <lm[12]>\n3:      C <data.table[17x23]> <lm[12]>\n4:      S <data.table[17x23]> <lm[12]>\n5:      W <data.table[17x23]> <lm[12]>\n6:         <data.table[1x23]> <lm[12]>"
+        },
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "   Region                data    model\n   <char>              <list>   <list>\n1:      E <data.table[17x23]> <lm[12]>\n2:      N <data.table[17x23]> <lm[12]>\n3:      C <data.table[17x23]> <lm[12]>\n4:      S <data.table[17x23]> <lm[12]>\n5:      W <data.table[17x23]> <lm[12]>\n6:         <data.table[1x23]> <lm[12]>"
+        }
+      ]
+    },
+    "chunk-6": {
+      "label": "chunk-6",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "#show figure: set block(breakable: false)\n#figure( // start preamble figure\n  \n  kind: \"tinytable\",\n  supplement: \"Table\", // end preamble figure\n\nblock[ // start block\n\n  #let style-dict = (\n    // tinytable style-dict after\n    \"0_1\": 0, \"1_1\": 0, \"2_1\": 0, \"3_1\": 0, \"4_1\": 0, \"5_1\": 0, \"6_1\": 0, \"7_1\": 0, \"8_1\": 0, \"9_1\": 0, \"10_1\": 0, \"11_1\": 0, \"0_2\": 0, \"1_2\": 0, \"2_2\": 0, \"3_2\": 0, \"4_2\": 0, \"5_2\": 0, \"6_2\": 0, \"7_2\": 0, \"8_2\": 0, \"9_2\": 0, \"10_2\": 0, \"11_2\": 0, \"0_3\": 0, \"1_3\": 0, \"2_3\": 0, \"3_3\": 0, \"4_3\": 0, \"5_3\": 0, \"6_3\": 0, \"7_3\": 0, \"8_3\": 0, \"9_3\": 0, \"10_3\": 0, \"11_3\": 0, \"0_4\": 0, \"1_4\": 0, \"2_4\": 0, \"3_4\": 0, \"4_4\": 0, \"5_4\": 0, \"6_4\": 0, \"7_4\": 0, \"8_4\": 0, \"9_4\": 0, \"10_4\": 0, \"11_4\": 0, \"0_5\": 0, \"1_5\": 0, \"2_5\": 0, \"3_5\": 0, \"4_5\": 0, \"5_5\": 0, \"6_5\": 0, \"7_5\": 0, \"8_5\": 0, \"9_5\": 0, \"10_5\": 0, \"11_5\": 0, \"0_6\": 0, \"1_6\": 0, \"2_6\": 0, \"3_6\": 0, \"4_6\": 0, \"5_6\": 0, \"6_6\": 0, \"7_6\": 0, \"8_6\": 0, \"9_6\": 0, \"10_6\": 0, \"11_6\": 0, \"0_0\": 1, \"1_0\": 1, \"2_0\": 1, \"3_0\": 1, \"4_0\": 1, \"5_0\": 1, \"6_0\": 1, \"7_0\": 1, \"8_0\": 1, \"9_0\": 1, \"10_0\": 1, \"11_0\": 1\n  )\n\n  #let style-array = ( \n    // tinytable cell style after\n    (align: center,),\n    (align: left,),\n  )\n\n  // Helper function to get cell style\n  #let get-style(x, y) = {\n    let key = str(y) + \"_\" + str(x)\n    if key in style-dict { style-array.at(style-dict.at(key)) } else { none }\n  }\n\n  // tinytable align-default-array before\n  #let align-default-array = ( left, left, left, left, left, left, left, ) // tinytable align-default-array here\n  #show table.cell: it => {\n    if style-array.len() == 0 { return it }\n    \n    let style = get-style(it.x, it.y)\n    if style == none { return it }\n    \n    let tmp = it\n    if (\"fontsize\" in style) { tmp = text(size: style.fontsize, tmp) }\n    if (\"color\" in style) { tmp = text(fill: style.color, tmp) }\n    if (\"indent\" in style) { tmp = pad(left: style.indent, tmp) }\n    if (\"underline\" in style) { tmp = underline(tmp) }\n    if (\"italic\" in style) { tmp = emph(tmp) }\n    if (\"bold\" in style) { tmp = strong(tmp) }\n    if (\"mono\" in style) { tmp = math.mono(tmp) }\n    if (\"strikeout\" in style) { tmp = strike(tmp) }\n    if (\"smallcaps\" in style) { tmp = smallcaps(tmp) }\n    tmp\n  }\n\n  #align(center, [\n\n  #table( // tinytable table start\n    columns: (auto, auto, auto, auto, auto, auto, auto),\n    stroke: none,\n    rows: auto,\n    align: (x, y) => {\n      let style = get-style(x, y)\n      if style != none and \"align\" in style { style.align } else { left }\n    },\n    fill: (x, y) => {\n      let style = get-style(x, y)\n      if style != none and \"background\" in style { style.background }\n    },\n table.hline(y: 1, start: 0, end: 7, stroke: 0.05em + black),\n table.hline(y: 5, start: 0, end: 7, stroke: 0.05em + black),\n table.hline(y: 12, start: 0, end: 7, stroke: 0.08em + black),\n table.hline(y: 0, start: 0, end: 7, stroke: 0.08em + black),\n    // tinytable lines before\n\n    // tinytable header start\n    table.header(\n      repeat: true,\n[ ], [(1)], [(2)], [(3)], [(4)], [(5)], [(6)],\n    ),\n    // tinytable header end\n\n    // tinytable cell content after\n[(Intercept)], [3459.206], [12616.594], [1906.380], [4792.878], [4646.248], [37015.000],\n[], [(1698.357)], [(2708.688)], [(1719.969)], [(869.711)], [(4255.843)], [],\n[Clergy], [43.731], [-110.731], [107.241], [-38.621], [91.106], [],\n[], [(43.830)], [(53.525)], [(29.720)], [(21.940)], [(70.121)], [],\n[Num.Obs.], [17], [17], [17], [17], [17], [1],\n[R2], [0.062], [0.222], [0.465], [0.171], [0.101], [0.000],\n[R2 Adj.], [-0.000], [0.170], [0.429], [0.116], [0.041], [0.000],\n[AIC], [328.0], [342.8], [324.1], [314.7], [346.1], [],\n[BIC], [330.5], [345.3], [326.6], [317.2], [348.6], [],\n[Log.Lik.], [-160.988], [-168.384], [-159.031], [-154.361], [-170.052], [],\n[RMSE], [3136.83], [4846.46], [2795.64], [2124.14], [5346.24], [0.00],\n\n    // tinytable footer after\n\n  ) // end table\n\n  ]) // end align\n\n] // end block\n) // end figure"
+        },
+        {
+          "type": "diagnostic",
+          "text": "Model has zero degrees of freedom!\nModel has zero degrees of freedom!",
+          "level": "warning"
+        },
+        {
+          "type": "diagnostic",
+          "text": "Model matrix is rank deficient. Parameters `Clergy` were not estimable.",
+          "level": "message"
+        }
+      ]
+    },
+    "chunk-7": {
+      "label": "chunk-7",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "   Region                data    model        result\n   <char>              <list>   <list>        <list>\n1:      E <data.table[17x23]> <lm[12]> <tbl_df[2x5]>\n2:      N <data.table[17x23]> <lm[12]> <tbl_df[2x5]>\n3:      C <data.table[17x23]> <lm[12]> <tbl_df[2x5]>\n4:      S <data.table[17x23]> <lm[12]> <tbl_df[2x5]>\n5:      W <data.table[17x23]> <lm[12]> <tbl_df[2x5]>\n6:         <data.table[1x23]> <lm[12]> <tbl_df[2x5]>"
+        },
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "   Region                data    model        result\n   <char>              <list>   <list>        <list>\n1:      E <data.table[17x23]> <lm[12]> <tbl_df[2x5]>\n2:      N <data.table[17x23]> <lm[12]> <tbl_df[2x5]>\n3:      C <data.table[17x23]> <lm[12]> <tbl_df[2x5]>\n4:      S <data.table[17x23]> <lm[12]> <tbl_df[2x5]>\n5:      W <data.table[17x23]> <lm[12]> <tbl_df[2x5]>\n6:         <data.table[1x23]> <lm[12]> <tbl_df[2x5]>"
+        }
+      ]
+    },
+    "chunk-8": {
+      "label": "chunk-8",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "    Region        term    estimate  std.error  statistic      p.value\n    <char>      <char>       <num>      <num>      <num>        <num>\n 1:      E (Intercept)  3459.20615 1698.35697  2.0367957 5.972055e-02\n 2:      E      Clergy    43.73143   43.82991  0.9977531 3.342234e-01\n 3:      N (Intercept) 12616.59395 2708.68810  4.6578246 3.094474e-04\n 4:      N      Clergy  -110.73145   53.52470 -2.0687918 5.625602e-02\n 5:      C (Intercept)  1906.38003 1719.96865  1.1083807 2.851535e-01\n 6:      C      Clergy   107.24137   29.71992  3.6083997 2.580823e-03\n 7:      S (Intercept)  4792.87834  869.71107  5.5108857 5.982135e-05\n 8:      S      Clergy   -38.62128   21.94008 -1.7603077 9.872506e-02\n 9:      W (Intercept)  4646.24822 4255.84350  1.0917338 2.921758e-01\n10:      W      Clergy    91.10633   70.12076  1.2992775 2.134648e-01\n11:        (Intercept) 37015.00000        NaN        NaN          NaN\n12:             Clergy          NA         NA         NA           NA"
+        }
+      ]
+    },
+    "chunk-9": {
+      "label": "chunk-9",
+      "engine": "r",
+      "status": "skipped",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": []
+    },
+    "chunk-10": {
+      "label": "chunk-10",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": false,
+        "message": false,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "# A tibble: 10 × 8\n# Groups:   Region [5]\n   Region                data model  term   estimate std.error statistic p.value\n   <chr>  <list<tibble[,23]>> <list> <chr>     <dbl>     <dbl>     <dbl>   <dbl>\n 1 C                [17 × 23] <lm>   (Inte…   1906.     1720.      1.11  2.85e-1\n 2 C                [17 × 23] <lm>   Clergy    107.       29.7     3.61  2.58e-3\n 3 E                [17 × 23] <lm>   (Inte…   3459.     1698.      2.04  5.97e-2\n 4 E                [17 × 23] <lm>   Clergy     43.7      43.8     0.998 3.34e-1\n 5 N                [17 × 23] <lm>   (Inte…  12617.     2709.      4.66  3.09e-4\n 6 N                [17 × 23] <lm>   Clergy   -111.       53.5    -2.07  5.63e-2\n 7 S                [17 × 23] <lm>   (Inte…   4793.      870.      5.51  5.98e-5\n 8 S                [17 × 23] <lm>   Clergy    -38.6      21.9    -1.76  9.87e-2\n 9 W                [17 × 23] <lm>   (Inte…   4646.     4256.      1.09  2.92e-1\n10 W                [17 × 23] <lm>   Clergy     91.1      70.1     1.30  2.13e-1"
+        },
+        {
+          "type": "diagnostic",
+          "text": "Rows: 86 Columns: 24\n── Column specification ────────────────────────────────────────────────────────\nDelimiter: \",\"\nchr  (3): Region, Department, MainCity\ndbl (21): rownames, dept, Crime_pers, Crime_prop, Literacy, Donations, Infan...\n\nℹ Use `spec()` to retrieve the full column specification for this data.\nℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.",
+          "level": "message"
+        }
+      ]
+    },
+    "chunk-11": {
+      "label": "chunk-11",
+      "engine": "r",
+      "status": "ok",
+      "options": {
+        "echo": true,
+        "output": true,
+        "results": "verbatim",
+        "warning": true,
+        "message": true,
+        "placeholder": true,
+        "fig-width": "70%",
+        "fig-height": null,
+        "fig-align": "center",
+        "fig-responsive": true,
+        "fig-link": null,
+        "fig-caption": null,
+        "fig-cap-location": null,
+        "fig-alt-text": null,
+        "fig-subcaptions": null,
+        "fig-layout-columns": null,
+        "fig-layout-rows": null,
+        "kind": null
+      },
+      "items": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Unit: milliseconds\n        expr      min       lq     mean   median       uq      max neval cld\n unnest_dt() 10.95581 27.42773 39.26501 40.00173 47.42310 70.51668     5   a\n unnest_tb() 20.95936 26.70752 35.35709 27.72223 49.49651 51.89981     5   a"
+        },
+        {
+          "type": "diagnostic",
+          "text": "less accurate nanosecond times to avoid potential integer overflows",
+          "level": "warning"
+        }
+      ]
+    }
+  }
+}

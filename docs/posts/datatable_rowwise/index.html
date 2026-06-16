@@ -89,22 +89,45 @@ mover[accent="true" i] > :not(:first-child) {
     <meta property="og:url" content="https://arelbundock.com/posts/datatable_rowwise/index.html">
     
     
+    <link rel="icon" href="../../.calepin/favicon.svg">
+    
+    
     <link rel="alternate" hreflang="en" href="index.html">
     
+
+
     <meta name="color-scheme" content="light dark">
     <script>
 (() => {
   "use strict";
-  let value = "";
-  try {
-    value = localStorage.getItem("calepin-academic-theme") || "";
-  } catch {
-    value = "";
+  const storageKey = "calepin-academic-theme";
+  const param = "";
+  const normalize = (value) => (value === "light" || value === "dark" ? value : "");
+  const root = document.documentElement;
+  const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const systemTheme = () => media && media.matches ? "dark" : "light";
+
+  let mode = "";
+  if (param) {
+    try {
+      mode = normalize(new URL(window.location.href).searchParams.get(param) || "");
+    } catch {
+      mode = "";
+    }
   }
-  if (value === "light" || value === "dark") {
-    document.documentElement.dataset.theme = value;
-    document.documentElement.style.colorScheme = value;
+
+  if (!mode) {
+    try {
+      mode = normalize(localStorage.getItem(storageKey) || "");
+    } catch {
+      mode = "";
+    }
   }
+
+  const theme = mode || systemTheme();
+  root.dataset.calepinThemeMode = mode;
+  root.dataset.theme = theme;
+  root.style.colorScheme = theme;
 })();
     </script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
@@ -117,26 +140,6 @@ mover[accent="true" i] > :not(:first-child) {
   --calepin-accent-hover: #16808f;
   --calepin-radius-sm: 4px;
   --calepin-topbar-height: 3.5rem;
-
-  --calepin-code-border: 1px solid var(--pico-muted-border-color);
-  --calepin-code-border-left: 3px solid var(--pico-primary);
-  --calepin-code-radius: var(--calepin-radius-sm);
-  --calepin-code-padding: 0.65rem 0.8rem;
-  --calepin-code-padding-right: 0.8rem;
-  --calepin-code-margin: 0.9rem 0 0.35rem;
-  --calepin-code-font-family: var(--pico-font-family-monospace);
-  --calepin-code-line-height: 1.45;
-  --calepin-output-background: var(--pico-card-sectioning-background-color);
-  --calepin-output-border: 1px solid var(--pico-muted-border-color);
-  --calepin-output-border-left: 3px solid var(--pico-primary);
-  --calepin-output-padding: 0.5rem 0.7rem;
-  --calepin-output-padding-right: 0.7rem;
-  --calepin-output-margin: 0.25rem 0 0.9rem;
-  --calepin-output-font-family: var(--pico-font-family-monospace);
-  --calepin-output-line-height: 1.4;
-  --calepin-stderr-background: #fff6f2;
-  --calepin-stderr-border-left-color: #b75e43;
-  --calepin-stderr-color: #663021;
 }
 
 :root:not([data-theme="dark"]),
@@ -171,8 +174,9 @@ h6 {
 }
 
 h1 {
-  font-size: clamp(1.85rem, 5vw, 2.55rem);
-  line-height: 1.15;
+  font-size: 1.9rem;
+  line-height: 1.2;
+  margin-bottom: 1rem;
 }
 
 figure {
@@ -191,128 +195,115 @@ figure > img {
   --calepin-syntax-foreground: #003b4f;
   --calepin-syntax-background: #f7f7f5;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --calepin-syntax-function: #4759ab;
-  --calepin-syntax-number: #ad0000;
-  --calepin-syntax-operator: #5e5e5e;
-  --calepin-syntax-parameter: #667321;
+  --calepin-syntax-t1-foreground: #4759ab;
+  --calepin-syntax-t2-foreground: #ad0000;
+  --calepin-syntax-t3-foreground: #5e5e5e;
+  --calepin-syntax-t4-foreground: #5e5e5e;
+  --calepin-syntax-t5-foreground: #667321;
+  --calepin-syntax-t6-foreground: #003b4f;
+  --calepin-syntax-t6-font-weight: 700;
+  --calepin-syntax-f7-foreground: #003b4f;
+  --calepin-syntax-f8-foreground: #003b4f;
+  --calepin-syntax-f9-foreground: #ad0000;
+  --calepin-syntax-f10-foreground: #003b4f;
+  --calepin-syntax-f11-foreground: #5e5e5e;
+  --calepin-syntax-f12-foreground: #667321;
 
-  --calepin-code-border: 1px solid var(--calepin-syntax-border);
-  --calepin-code-border-left: var(--calepin-code-border);
-  --calepin-code-radius: 4px;
-  --calepin-code-padding: 0.35rem 0.5rem;
-  --calepin-code-padding-right: 1.6rem;
-  --calepin-code-margin: 0.55rem 0 0.2rem 0;
-  --calepin-code-font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
-  --calepin-code-font-size: 0.9rem;
-  --calepin-code-line-height: 1.35;
-  --calepin-output-background: #fbfbfa;
-  --calepin-output-border: 1px solid #ddddda;
-  --calepin-output-border-left: 3px solid #cfcfc8;
-  --calepin-output-color: #333;
-  --calepin-output-padding: 0.3rem 0.5rem;
-  --calepin-output-padding-right: 1.6rem;
-  --calepin-output-margin: 0.2rem 0 0.7rem 0;
-  --calepin-output-font-family: var(--calepin-code-font-family);
-  --calepin-output-font-size: 0.86rem;
-  --calepin-output-line-height: 1.35;
-  --calepin-stderr-background: #fffaf7;
-  --calepin-stderr-border-color: #e2c7ba;
-  --calepin-stderr-border-left-color: #c48672;
-  --calepin-stderr-color: #5f3328;
 }
 
-.sourceCode,
 div.sourceCode,
-pre.sourceCode {
+pre.sourceCode,
+.cell-output,
+.cell-output-stdout,
+.cell-output-stderr {
   position: relative;
-  background: var(--calepin-syntax-background);
-  border: var(--calepin-code-border);
-  border-left: var(--calepin-code-border-left);
-  border-radius: var(--calepin-code-radius);
-  color: var(--calepin-syntax-foreground);
-  font-family: var(--calepin-code-font-family);
-  font-size: var(--calepin-code-font-size);
-  line-height: var(--calepin-code-line-height);
-  margin: var(--calepin-code-margin);
-  padding: var(--calepin-code-padding);
-  padding-right: var(--calepin-code-padding-right);
+  display: flow-root;
+}
+
+pre {
+  background: var(--pico-code-background-color, var(--pico-card-sectioning-background-color));
+  border-radius: var(--pico-border-radius);
+  color: var(--pico-code-color, var(--pico-color));
   overflow: auto;
+  padding: var(--pico-spacing);
 }
 
-.sourceCode .calepin-syntax-foreground {
-  color: var(--calepin-syntax-foreground);
-}
-
-.sourceCode .calepin-syntax-function {
-  color: var(--calepin-syntax-function);
-}
-
-.sourceCode .calepin-syntax-number {
-  color: var(--calepin-syntax-number);
-}
-
-.sourceCode .calepin-syntax-operator {
-  color: var(--calepin-syntax-operator);
-}
-
-.sourceCode .calepin-syntax-parameter {
-  color: var(--calepin-syntax-parameter);
-}
-
-
-
-div.sourceCode pre {
+pre > code {
   background: transparent;
-  border: 0;
-  line-height: inherit;
-  margin: 0;
+  color: inherit;
   padding: 0;
 }
 
-.sourceCode code {
-  background: none;
-  color: inherit;
-  font-size: inherit;
-  padding: 0;
+.sourceCode .calepin-syntax-t1,
+pre code .calepin-syntax-t1 {
+  color: var(--calepin-syntax-t1-foreground);
 }
+
+.sourceCode .calepin-syntax-t2,
+pre code .calepin-syntax-t2 {
+  color: var(--calepin-syntax-t2-foreground);
+}
+
+.sourceCode .calepin-syntax-t3,
+pre code .calepin-syntax-t3 {
+  color: var(--calepin-syntax-t3-foreground);
+}
+
+.sourceCode .calepin-syntax-t4,
+pre code .calepin-syntax-t4 {
+  color: var(--calepin-syntax-t4-foreground);
+}
+
+.sourceCode .calepin-syntax-t5,
+pre code .calepin-syntax-t5 {
+  color: var(--calepin-syntax-t5-foreground);
+}
+
+.sourceCode .calepin-syntax-t6,
+pre code .calepin-syntax-t6 {
+  color: var(--calepin-syntax-t6-foreground);
+  font-weight: var(--calepin-syntax-t6-font-weight);
+}
+
+.sourceCode .calepin-syntax-f7,
+pre code .calepin-syntax-f7 {
+  color: var(--calepin-syntax-f7-foreground);
+}
+
+.sourceCode .calepin-syntax-f8,
+pre code .calepin-syntax-f8 {
+  color: var(--calepin-syntax-f8-foreground);
+}
+
+.sourceCode .calepin-syntax-f9,
+pre code .calepin-syntax-f9 {
+  color: var(--calepin-syntax-f9-foreground);
+}
+
+.sourceCode .calepin-syntax-f10,
+pre code .calepin-syntax-f10 {
+  color: var(--calepin-syntax-f10-foreground);
+}
+
+.sourceCode .calepin-syntax-f11,
+pre code .calepin-syntax-f11 {
+  color: var(--calepin-syntax-f11-foreground);
+}
+
+.sourceCode .calepin-syntax-f12,
+pre code .calepin-syntax-f12 {
+  color: var(--calepin-syntax-f12-foreground);
+}
+
+
 
 pre.numberSource code > span > a:first-child::before {
   color: #aaa;
   font-size: 0.8rem;
 }
 
-.cell-output,
-.cell-output-stdout,
-.cell-output-stderr {
-  position: relative;
-  background: var(--calepin-output-background);
-  border: var(--calepin-output-border);
-  border-left: var(--calepin-output-border-left);
-  border-radius: var(--calepin-code-radius);
-  color: var(--calepin-output-color);
-  font-family: var(--calepin-output-font-family);
-  font-size: var(--calepin-output-font-size);
-  line-height: var(--calepin-output-line-height);
-  margin: var(--calepin-output-margin);
-  padding: var(--calepin-output-padding);
-  padding-right: var(--calepin-output-padding-right);
-  overflow: auto;
-}
-
 :is(.cell-output, .cell-output-stdout, .cell-output-stderr) pre {
-  background: transparent;
-  border: 0;
-  color: inherit;
-  font: inherit;
-  margin: 0;
-  padding: 0;
-}
-
-.cell-output-stderr {
-  background: var(--calepin-stderr-background);
-  border-color: var(--calepin-stderr-border-color);
-  border-left-color: var(--calepin-stderr-border-left-color);
-  color: var(--calepin-stderr-color);
+  border-left: 1px solid var(--pico-muted-border-color);
 }
 
 .calepin-copy-code {
@@ -328,7 +319,7 @@ pre.numberSource code > span > a:first-child::before {
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--calepin-code-radius);
+  border-radius: var(--pico-border-radius);
   background: rgba(31, 41, 51, 0.07);
   color: rgba(31, 41, 51, 0.58);
   box-shadow: none;
@@ -362,19 +353,20 @@ html[data-theme="dark"] {
   --calepin-syntax-foreground: #d8e7ef;
   --calepin-syntax-background: #161b22;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --calepin-syntax-function: #9db8ff;
-  --calepin-syntax-number: #ffb3a7;
-  --calepin-syntax-operator: #b5bdc9;
-  --calepin-syntax-parameter: #c3d86c;
+  --calepin-syntax-t1-foreground: #9db8ff;
+  --calepin-syntax-t2-foreground: #ffb3a7;
+  --calepin-syntax-t3-foreground: #b5bdc9;
+  --calepin-syntax-t4-foreground: #b5bdc9;
+  --calepin-syntax-t5-foreground: #c3d86c;
+  --calepin-syntax-t6-foreground: #d8e7ef;
+  --calepin-syntax-t6-font-weight: 700;
+  --calepin-syntax-f7-foreground: #d8e7ef;
+  --calepin-syntax-f8-foreground: #d8e7ef;
+  --calepin-syntax-f9-foreground: #ffb3a7;
+  --calepin-syntax-f10-foreground: #d8e7ef;
+  --calepin-syntax-f11-foreground: #b5bdc9;
+  --calepin-syntax-f12-foreground: #c3d86c;
 
-  --calepin-output-background: #11161d;
-  --calepin-output-border: 1px solid #2c3440;
-  --calepin-output-border-left: 3px solid #53606e;
-  --calepin-output-color: #d8dee9;
-  --calepin-stderr-background: #211612;
-  --calepin-stderr-border-color: #5a3428;
-  --calepin-stderr-border-left-color: #c48672;
-  --calepin-stderr-color: #f0d5cb;
 }
 
 html[data-theme="dark"] .calepin-copy-code {
@@ -396,19 +388,20 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   --calepin-syntax-foreground: #d8e7ef;
   --calepin-syntax-background: #161b22;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --calepin-syntax-function: #9db8ff;
-  --calepin-syntax-number: #ffb3a7;
-  --calepin-syntax-operator: #b5bdc9;
-  --calepin-syntax-parameter: #c3d86c;
+  --calepin-syntax-t1-foreground: #9db8ff;
+  --calepin-syntax-t2-foreground: #ffb3a7;
+  --calepin-syntax-t3-foreground: #b5bdc9;
+  --calepin-syntax-t4-foreground: #b5bdc9;
+  --calepin-syntax-t5-foreground: #c3d86c;
+  --calepin-syntax-t6-foreground: #d8e7ef;
+  --calepin-syntax-t6-font-weight: 700;
+  --calepin-syntax-f7-foreground: #d8e7ef;
+  --calepin-syntax-f8-foreground: #d8e7ef;
+  --calepin-syntax-f9-foreground: #ffb3a7;
+  --calepin-syntax-f10-foreground: #d8e7ef;
+  --calepin-syntax-f11-foreground: #b5bdc9;
+  --calepin-syntax-f12-foreground: #c3d86c;
 
-    --calepin-output-background: #11161d;
-    --calepin-output-border: 1px solid #2c3440;
-    --calepin-output-border-left: 3px solid #53606e;
-    --calepin-output-color: #d8dee9;
-    --calepin-stderr-background: #211612;
-    --calepin-stderr-border-color: #5a3428;
-    --calepin-stderr-border-left-color: #c48672;
-    --calepin-stderr-color: #f0d5cb;
   }
 
   html:not([data-theme]) .calepin-copy-code {
@@ -450,23 +443,35 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   fill: currentColor;
 }
 
-.calepin-language-picker {
-  position: relative;
-  display: inline-block;
+.calepin-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  width: 1.05em;
+  height: 1.05em;
+  flex: 0 0 auto;
 }
 
-.calepin-language-picker-button,
-.calepin-language-picker-menu button {
+.calepin-nav-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+a:has(.calepin-nav-icon) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.calepin-language-picker.dropdown {
+  margin: 0;
+}
+
+.calepin-language-picker-button {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   white-space: nowrap;
-}
-
-.calepin-language-picker-button {
-  min-height: 2.2rem;
-  margin: 0;
-  padding: 0.25rem 0.55rem;
 }
 
 .calepin-language-picker-icon {
@@ -475,39 +480,16 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   flex: 0 0 auto;
 }
 
-.calepin-language-picker-menu {
-  position: absolute;
-  top: calc(100% + 0.25rem);
-  right: 0;
-  z-index: 40;
-  display: none;
-  min-width: 100%;
-  padding: 0.25rem;
-  border: 1px solid var(--pico-muted-border-color);
-  border-radius: 6px;
-  background: var(--pico-background-color);
-  box-shadow: var(--pico-card-box-shadow);
-}
-
-.calepin-language-picker.is-open .calepin-language-picker-menu {
-  display: grid;
-  gap: 0.15rem;
-}
-
-.calepin-language-picker-menu button {
+.calepin-language-picker-menu a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   width: 100%;
-  min-height: 2rem;
-  margin: 0;
-  padding: 0.25rem 0.45rem;
-  border: 0;
-  background: transparent;
   color: inherit;
-  text-align: left;
+  white-space: nowrap;
 }
 
-.calepin-language-picker-menu button:hover,
-.calepin-language-picker-menu button:focus-visible,
-.calepin-language-picker-menu button[aria-current="true"] {
+.calepin-language-picker-menu a[aria-current="true"] {
   background: var(--pico-muted-border-color);
 }
 
@@ -564,7 +546,8 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   margin-left: auto;
 }
 
-.academic-language-picker {
+.academic-language-picker,
+.academic-view-mode {
   width: auto;
   min-width: 7rem;
   margin: 0;
@@ -588,15 +571,37 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 .academic-menu a.active,
 .academic-menu a[aria-current] {
   border-bottom-color: var(--pico-primary);
-  color: var(--pico-primary);
+  color: inherit;
 }
 
 .academic-theme-toggle,
 .academic-nav-toggle {
   min-width: 0;
   margin: 0;
+  border: 0;
   border-radius: var(--academic-radius);
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
   font-size: 0.82rem;
+}
+
+.academic-theme-toggle:hover,
+.academic-theme-toggle:focus,
+.academic-theme-toggle:active,
+.academic-nav-toggle:hover,
+.academic-nav-toggle:focus,
+.academic-nav-toggle:active {
+  border: 0;
+  background: color-mix(in srgb, var(--pico-primary) 10%, transparent);
+  box-shadow: none;
+  color: inherit;
+}
+
+.academic-theme-toggle:focus-visible,
+.academic-nav-toggle:focus-visible {
+  outline: 2px solid var(--pico-primary-focus);
+  outline-offset: 2px;
 }
 
 .academic-nav-toggle {
@@ -685,28 +690,18 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 }
 
 .academic-button {
-  display: inline-flex;
-  align-items: center;
   min-height: 2rem;
-  padding: 0.18rem 0.55rem;
-  border: 1px solid var(--pico-muted-border-color);
-  border-radius: var(--academic-radius);
-  color: inherit;
+  margin: 0;
+  padding-block: 0.18rem;
+  padding-inline: 0.55rem;
   font-size: 0.86rem;
-  text-decoration: none;
 }
 
-.academic-button:hover,
-.academic-button:focus-visible {
-  border-color: var(--pico-primary);
-  color: var(--pico-primary);
-}
-
-.academic-widget {
+.academic-section {
   margin: 2rem 0;
 }
 
-.academic-widget-header {
+.academic-section-header {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -715,13 +710,13 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   border-bottom: 1px solid var(--pico-muted-border-color);
 }
 
-.academic-widget-header h2 {
+.academic-section-header h2 {
   margin: 0;
   padding: 0 0 0.4rem;
   border: 0;
 }
 
-.academic-widget-header a {
+.academic-section-header a {
   white-space: nowrap;
   font-size: 0.9rem;
 }
@@ -774,9 +769,7 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 }
 
 .academic-panel {
-  padding: 0.9rem;
-  border: 1px solid var(--pico-muted-border-color);
-  border-radius: var(--academic-radius);
+  margin: 0;
 }
 
 .academic-panel h3 {
@@ -800,7 +793,8 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
     position: absolute;
     inset: calc(var(--academic-topbar-height) - 0.35rem) 0 auto auto;
     display: none;
-    width: min(18rem, calc(100vw - 2rem));
+    width: max-content;
+    max-width: calc(100vw - 2rem);
     padding: 0.7rem;
     border: 1px solid var(--pico-muted-border-color);
     border-radius: var(--academic-radius);
@@ -811,6 +805,7 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   .academic-menu.is-open {
     display: grid;
     gap: 0.25rem;
+    justify-items: stretch;
   }
 
   .academic-menu a {
@@ -834,6 +829,7 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
     </style>
 
 
+
 <script id="calepin-website-source-data" type="application/json">"#import \"@preview/calepin:0.0.1\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Rowwise operations with data.table], author: \"Vincent Arel-Bundock\")\n#metadata((title: \"Rowwise operations with data.table\", author: \"Vincent Arel-Bundock\", date: \"2020-08-23\", kind: \"post\", hidden: true)) <website-metadata>\n\n= Rowwise operations with data.table\nThis notebook illustrates how one can apply a function to every\n#emph[row] of a dataset using the `data.table` package. I begin with a\ntrivial example, and continue with a slightly less trivial one.\n\n= Trivial example\n<trivial-example>\nSay you want to apply this function:\n\n```r\nf <- function(x, y) {\n  if (x > y) {\n    return(x)\n  } else {\n    return(y)\n  }\n}\n```\n\nto every row of this dataset:\n\n```r\nlibrary(data.table)\nset.seed(6913)\n\ndat <- data.table(x = sample(1:10, 4), \n                  y = sample(1:10, 4))\ndat\n```\n\nSince `f()` is not #emph[vectorized], you can't simply pass the `x` and\n`y` vectors to `f()`. This would produce a warning and the #emph[wrong]\nanswer:\n\n```r\n#dat[, z := f(x, y)][]\n```\n\nInstead, we will explore 2 alternatives for #emph[rowwise] operations in\n#emph[data.table], using the `by` argument or `Map` function. In the\nend, our code will look like this:\n\n```r\ndat[, z1 := f(x, y), by=1:nrow(dat)]\ndat[, z2 := Map(f, x, y)]\ndat\n```\n\nIn the code above, `by=1:nrow(dat)` tells #emph[data.table] that it\nshould treat every row as a distinct group, and that it should apply the\n`f` function to each of those groups separately. The `Map` function\n(from base `R`) applies an element-wise operation to the \"x\" and \"y\"\nvectors, and returns a list.\n\nTo understand how these two strategies work, we will now consider a\nslightly more complicated (but still rather trivial) example.\n\n= Task description\n<task-description>\nConsider this data generating process:\n\n$ y = 1 dot.op x + epsilon $\n$ z = beta_(x z) dot.op x + beta_(y z) dot.op y + nu\\, $\n\nwhere $epsilon\\,nu\\,x tilde.op upright(\"Normal\")\\(0\\,1\\)$. To assess the\neffect of $x$ on $y$, we can estimate a linear regression model with $y$\nas dependent variable and $x$ as regressor. In `R`, we could type\n`lm(y~x)`. However, if we estimate a more complex model with #emph[z] as\ncontrol variable, `lm(y ~ x + z)`, our estimates are likely to be\nbiased, because #emph[z] is \"post-treatment\" with respect to #emph[x].\nIn DAG-world, they call this \"collider bias\".\n\n```r\n#| echo: false\n#| message: false\n#| warning: false\n#| fig-width: 50%\nlibrary(ggdag)\ndag<- dagify(y ~ x,\n             z ~ x + y,\n             exposure = \"x\",\n             outcome = \"y\")\nggdag(dag)+theme_dag()\n```\n\nOur task will be to estimate the magnitude of this collider bias for\ndifferent values of $beta_(y z)$ and $beta_(x z)$ using rowwise\noperations in `data.table`.\n\n= A partial solution\n<a-partial-solution>\nFirst, we define a function to simulate datasets which conform to the\ndata generating process described above:\n\n```r\nsimulation <- function(b_zx, b_zy) {\n  N <- 100                                   # 100 observations\n  x <- rnorm(N)                              # x has no ancestors\n  y <- 1 * x + rnorm(N)                      # x causes y\n  z <- b_zx * x + b_zy * y + rnorm(N)        # x and y cause z\n  out <- list(\"Biased\"=coef(lm(y~x+z))[\"x\"], # collider bias\n              \"Unbiased\"=coef(lm(y~x))[\"x\"]) # unbiased model\n  out\n}\n```\n\nNote that this function returns two \"x\" coefficients in a #emph[list].\nThis is important because `data.table` treats elements of lists as\ndistinct #emph[columns]. This ensures that our final output will a\ndataset with a column called \"Biased\" and a column called \"Unbiased\".\n\nWe want to assess the performance of both models for every combination\nof `b_xz` and `b_yz` in {-1, 0, 1}, and we want to replicate our\nexperiment 100 times. To achieve this, we use the `CJ` function to\ncreate a dataset with every combination of `b_xz`, `b_yz`, and a\n`replication` index:\n\n```r\nparams <- CJ(replication = 1:100,\n             b_xz = -1:1,\n             b_yz = -1:1)\ndim(params)\ntail(params)\n```\n\nThe `simulation` function is not #emph[vectorized], which means that it\nonly accepts 2 numerical values as arguments; we can't simply give it\nthe full vectors of parameters in `params`. We need to apply the\n`simulation` function #emph[rowwise], that is, to every row of the\ndataset. To achieve this, we use `data.table`'s `by` argument.\nTypically, `by` is used to apply an operation to a \"group\" or \"subset\"\nof the data. Here, we assign each row to its own group:\n\n```r\nresults <- params[, simulation(b_xz, b_yz), by=1:nrow(params)]\nhead(results)\n```\n\nGreat! Now we know that the unbiased estimate for row 1 is equal to\n`r results$Biased[1]`, and that the unbiased estimate for row 1 is equal\nto `r results$Unbiased[1]`. The problem, of course, is that \"row 1\" is\nnot very informative. We lost relevant information about the values of\n`b_yz` and `b_xz` on every row.\n\n= A better solution\n<a-better-solution>\nA better way to leverage the `by` argument would be:\n\n```r\nresults <- params[, simulation(b_xz, b_yz), by=list(replication, b_xz, b_yz)]\nhead(results)\n```\n\nNow we can find the mean biased and unbiased estimates using normal\n#emph[data.table] operations:\n\n```r\nresults[, list(Biased=mean(Biased), Unbiased=mean(Unbiased)), by=list(b_xz, b_yz)][]\n```\n\nRecall that the true value of the coefficient is 1. There appears to be\nno collider bias (a) x does not cause z, (b) y does not cause z, or (b)\nthe effects of x and y on z exactly offset each other (-1 and 1).\n\n\\(These are weird edge cases. Don't condition on colliders!)\n\n= A useful alternative\n<a-useful-alternative>\nAn alternative approach is to use the `Map` function from base `R`. The\n`Map(simulate, x, y)` call produces a list where element 1 is\n`simulate(x[1], y[1])`, element 2 is `simulate(x[2], y[2])`, etc. This\nlist can be used as\n#link(\"http://arelbundock.com/blog/2020-08-17-nesting-datatable.html\")[a list-column in a \"nesting\" / \"unnesting\" programming pattern]:\n\n```r\nparams[, coefs := Map(simulation, b_xz, b_yz)]\nhead(params)\n```\n\nNotice that each entry in the `coefs` column is itself a list of\ncoefficients. We can \"unnest\" that list:\n\n```r\nparams[, coefs[[1]], by=list(replication, b_xz, b_yz)]\n```\n\n= Benchmarking\n<benchmarking>\nTo optimize efficiency, the first thing to consider is whether you\n#emph[actually] need to apply a function to every row. In general, this\nis a very expensive operation, and you are better off using a vectorized\napproach.\n\nIn most rowwise applications, the computational difference between the\ntwo approaches outlined above is likely to dwarfed by the cost of\ncomputation #emph[inside] the function you apply rowwise. My advice is\nto just use the approach you think is easier to read and understand.\n\n```r\nlibrary(microbenchmark)\n\nparams <- CJ(replication = 1:100,\n                         b_xz = -1:1,\n                         b_yz = -1:1)\n\nf_map <- function() {\n  out <- params[, coefs := Map(simulation, b_xz, b_yz)]\n  out <- out[, coefs[[1]], by=list(b_xz, b_yz)]\n  out\n}\n\nf_by <- function() {\n  out <- params[, simulation(b_xz, b_yz), by=list(replication, b_xz, b_yz)]\n  out\n}\n\nmicrobenchmark(f_map(), f_by(), times=3)\n```\n"</script>
 </head><body>
     <header class="academic-topbar">
@@ -843,27 +839,35 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
                 <span>Vincent Arel-Bundock</span>
                 
             </a>
-            <button class="academic-nav-toggle outline secondary" type="button" aria-controls="academic-menu" aria-expanded="false" aria-label="Toggle navigation">
+            <a class="academic-nav-toggle outline secondary" href="#academic-menu" aria-controls="academic-menu" aria-expanded="false" aria-label="Toggle navigation">
                 <span aria-hidden="true"></span>
                 <span aria-hidden="true"></span>
                 <span aria-hidden="true"></span>
-            </button>
+            </a>
             <div id="academic-menu" class="academic-menu">
                 
-                <a href="../../research.html">Research</a>
+                                <a href="../../research.html" aria-label="Research">Research</a>
                 
-                <a href="/files/arel-bundock_cv.pdf">CV</a>
+                                <a href="/files/arel-bundock_cv.pdf" aria-label="CV">CV</a>
                 
-                <a href="../../books.html">Books</a>
+                                <a href="../../books.html" aria-label="Books">Books</a>
                 
-                <a href="../../code.html">Code</a>
+                                <a href="../../code.html" aria-label="Code">Code</a>
                 
-                <a href="../../data.html">Data</a>
+                                <a href="../../data.html" aria-label="Data">Data</a>
                 
-                <a href="../../blog.html">Blog</a>
+                                <a href="../../blog.html" aria-label="Blog">Blog</a>
                 
                 
                 
+                                <a href="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en" aria-label="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M5.242 13.769L0 9.5L12 0l12 9.5l-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269M12 10a7 7 0 1 0 0 14a7 7 0 0 0 0-14"/></svg></span></a>
+                
+                                <a href="https://www.github.com/vincentarelbundock" aria-label="https://www.github.com/vincentarelbundock"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span></a>
+                
+                                <a href="mailto:vincent.arel-bundock@umontreal.ca" aria-label="mailto:vincent.arel-bundock@umontreal.ca"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></svg></span></a>
+                
+                
+                <button class="academic-theme-toggle outline secondary" type="button" aria-label="Theme" title="Theme" data-calepin-theme-toggle data-calepin-theme-storage-key="calepin-academic-theme">Theme</button>
                 
                 <select class="academic-language-picker" aria-label="Language" data-calepin-language-picker>
                     
@@ -874,31 +878,28 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
                 </select>
                 
                 
-                <button id="academic-theme-toggle" class="academic-theme-toggle outline secondary" type="button" aria-label="Theme: Auto" title="Theme: Auto" data-calepin-theme-toggle data-calepin-theme-storage-key="calepin-academic-theme">
-                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18" fill="currentColor" opacity="0.32" stroke="none"></path></svg>
-                </button>
             </div>
         </nav>
     </header>
-    <main class="academic-main">
-        <h2 id="rowwise-operations-with-data-table">Rowwise operations with data.table</h2><p>This notebook illustrates how one can apply a function to every <em>row</em> of a dataset using the <code>data.table</code> package. I begin with a trivial example, and continue with a slightly less trivial one.</p><h2 id="trivial-example">Trivial example</h2><p>Say you want to apply this function:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">f</span> &lt;- function(<span class="calepin-syntax-parameter">x</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">y</span>) {
-  if (x <span class="calepin-syntax-operator">></span> y) {
+    <main class="academic-main" data-pagefind-body>
+        <h2 id="rowwise-operations-with-data-table">Rowwise operations with data.table</h2><p>This notebook illustrates how one can apply a function to every <em>row</em> of a dataset using the <code>data.table</code> package. I begin with a trivial example, and continue with a slightly less trivial one.</p><h2 id="trivial-example">Trivial example</h2><p>Say you want to apply this function:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">f</span> <span class="calepin-syntax-t4">&lt;-</span> function(<span class="calepin-syntax-t5">x</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">y</span>) {
+  if (x <span class="calepin-syntax-t3">></span> y) {
     return(x)
   } else {
     return(y)
   }
-}</code></pre></div><p>to every row of this dataset:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">library</span>(data.table)
-<span class="calepin-syntax-function">set.seed</span>(<span class="calepin-syntax-number">6913</span>)
+}</code></pre></div><p>to every row of this dataset:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">library</span>(data.table)
+<span class="calepin-syntax-t1">set.seed</span>(<span class="calepin-syntax-t2">6913</span>)
 
-dat &lt;- <span class="calepin-syntax-function">data.table</span>(<span class="calepin-syntax-parameter">x</span> = <span class="calepin-syntax-function">sample</span>(<span class="calepin-syntax-number">1</span>:<span class="calepin-syntax-number">10</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">4</span>)<span class="calepin-syntax-operator">,</span> 
-                  <span class="calepin-syntax-parameter">y</span> = <span class="calepin-syntax-function">sample</span>(<span class="calepin-syntax-number">1</span>:<span class="calepin-syntax-number">10</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">4</span>))
+dat <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">data.table</span>(<span class="calepin-syntax-t5">x</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">sample</span>(<span class="calepin-syntax-t2">1</span>:<span class="calepin-syntax-t2">10</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">4</span>)<span class="calepin-syntax-t3">,</span> 
+                  <span class="calepin-syntax-t5">y</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">sample</span>(<span class="calepin-syntax-t2">1</span>:<span class="calepin-syntax-t2">10</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">4</span>))
 dat</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>       x     y
    &lt;int> &lt;int>
 1:     9     1
 2:     2     4
 3:     3     9
-4:     1     6</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>package ‘data.table’ was built under R version 4.5.2</code></pre></div><p>Since <code>f()</code> is not <em>vectorized</em>, you can’t simply pass the <code>x</code> and <code>y</code> vectors to <code>f()</code>. This would produce a warning and the <em>wrong</em> answer:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-operator">#</span>dat[, z := f(x, y)][]</code></pre></div><p>Instead, we will explore 2 alternatives for <em>rowwise</em> operations in <em>data.table</em>, using the <code>by</code> argument or <code>Map</code> function. In the end, our code will look like this:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat[<span class="calepin-syntax-operator">,</span> z1 <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-function">f</span>(x<span class="calepin-syntax-operator">,</span> y)<span class="calepin-syntax-operator">,</span> by=<span class="calepin-syntax-number">1</span>:<span class="calepin-syntax-function">nrow</span>(dat)]
-dat[<span class="calepin-syntax-operator">,</span> z2 <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-function">Map</span>(f<span class="calepin-syntax-operator">,</span> x<span class="calepin-syntax-operator">,</span> y)]
+4:     1     6</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>package ‘data.table’ was built under R version 4.5.2</code></pre></div><p>Since <code>f()</code> is not <em>vectorized</em>, you can’t simply pass the <code>x</code> and <code>y</code> vectors to <code>f()</code>. This would produce a warning and the <em>wrong</em> answer:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t3">#</span>dat[, z := f(x, y)][]</code></pre></div><p>Instead, we will explore 2 alternatives for <em>rowwise</em> operations in <em>data.table</em>, using the <code>by</code> argument or <code>Map</code> function. In the end, our code will look like this:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat[<span class="calepin-syntax-t3">,</span> z1 <span class="calepin-syntax-t3">:=</span> <span class="calepin-syntax-t1">f</span>(x<span class="calepin-syntax-t3">,</span> y)<span class="calepin-syntax-t3">,</span> by<span class="calepin-syntax-t4">=</span><span class="calepin-syntax-t2">1</span>:<span class="calepin-syntax-t1">nrow</span>(dat)]
+dat[<span class="calepin-syntax-t3">,</span> z2 <span class="calepin-syntax-t3">:=</span> <span class="calepin-syntax-t1">Map</span>(f<span class="calepin-syntax-t3">,</span> x<span class="calepin-syntax-t3">,</span> y)]
 dat</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>       x     y    z1
    &lt;int> &lt;int> &lt;int>
 1:     9     1     9
@@ -914,24 +915,24 @@ dat</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   
 1:     9     1     9      9
 2:     2     4     4      4
 3:     3     9     9      9
-4:     1     6     6      6</code></pre></div><p>In the code above, <code>by=1:nrow(dat)</code> tells <em>data.table</em> that it should treat every row as a distinct group, and that it should apply the <code>f</code> function to each of those groups separately. The <code>Map</code> function (from base <code>R</code>) applies an element-wise operation to the “x” and “y” vectors, and returns a list.</p><p>To understand how these two strategies work, we will now consider a slightly more complicated (but still rather trivial) example.</p><h2 id="task-description">Task description</h2><p>Consider this data generating process:</p><math display="block"><mi>𝑦</mi><mo>=</mo><mn>1</mn><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mi>𝑥</mi><mo>+</mo><mi>𝜀</mi></math><math display="block"><mi>𝑧</mi><mo>=</mo><msub><mi>𝛽</mi><mrow><mi>𝑥</mi><mi>𝑧</mi></mrow></msub><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mi>𝑥</mi><mo>+</mo><msub><mi>𝛽</mi><mrow><mi>𝑦</mi><mi>𝑧</mi></mrow></msub><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mi>𝑦</mi><mo>+</mo><mi>𝜈</mi><mo rspace="0em">,</mo></math><p>where <math><mi>𝜀</mi><mo>,</mo><mi>𝜈</mi><mo>,</mo><mi>𝑥</mi><mo>∼</mo><mtext>Normal</mtext><mo form="prefix" stretchy="false">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></math>. To assess the effect of <math><mi>𝑥</mi></math> on <math><mi>𝑦</mi></math>, we can estimate a linear regression model with <math><mi>𝑦</mi></math> as dependent variable and <math><mi>𝑥</mi></math> as regressor. In <code>R</code>, we could type <code>lm(y~x)</code>. However, if we estimate a more complex model with <em>z</em> as control variable, <code>lm(y ~ x + z)</code>, our estimates are likely to be biased, because <em>z</em> is “post-treatment” with respect to <em>x</em>. In DAG-world, they call this “collider bias”.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">library</span>(ggdag)
-dag&lt;- <span class="calepin-syntax-function">dagify</span>(y ~ x<span class="calepin-syntax-operator">,</span>
-             z ~ x <span class="calepin-syntax-operator">+</span> y<span class="calepin-syntax-operator">,</span>
-             <span class="calepin-syntax-parameter">exposure</span> = <span class="calepin-syntax-operator">"</span>x<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span>
-             <span class="calepin-syntax-parameter">outcome</span> = <span class="calepin-syntax-operator">"</span>y<span class="calepin-syntax-operator">"</span>)
-<span class="calepin-syntax-function">ggdag</span>(dag)<span class="calepin-syntax-operator">+</span><span class="calepin-syntax-function">theme_dag</span>()</code></pre></div><p>Our task will be to estimate the magnitude of this collider bias for different values of <math><msub><mi>𝛽</mi><mrow><mi>𝑦</mi><mi>𝑧</mi></mrow></msub></math> and <math><msub><mi>𝛽</mi><mrow><mi>𝑥</mi><mi>𝑧</mi></mrow></msub></math> using rowwise operations in <code>data.table</code>.</p><h2 id="a-partial-solution">A partial solution</h2><p>First, we define a function to simulate datasets which conform to the data generating process described above:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">simulation</span> &lt;- function(<span class="calepin-syntax-parameter">b_zx</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">b_zy</span>) {
-  N &lt;- <span class="calepin-syntax-number">100</span>                                   <span class="calepin-syntax-operator">#</span> 100 observations
-  x &lt;- <span class="calepin-syntax-function">rnorm</span>(N)                              <span class="calepin-syntax-operator">#</span> x has no ancestors
-  y &lt;- <span class="calepin-syntax-number">1</span> <span class="calepin-syntax-operator">*</span> x <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">rnorm</span>(N)                      <span class="calepin-syntax-operator">#</span> x causes y
-  z &lt;- b_zx <span class="calepin-syntax-operator">*</span> x <span class="calepin-syntax-operator">+</span> b_zy <span class="calepin-syntax-operator">*</span> y <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">rnorm</span>(N)        <span class="calepin-syntax-operator">#</span> x and y cause z
-  out &lt;- list(<span class="calepin-syntax-operator">"</span>Biased<span class="calepin-syntax-operator">"</span>=<span class="calepin-syntax-function">coef</span>(<span class="calepin-syntax-function">lm</span>(y~x<span class="calepin-syntax-operator">+</span>z))[<span class="calepin-syntax-operator">"</span>x<span class="calepin-syntax-operator">"</span>]<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-operator">#</span> collider bias
-              <span class="calepin-syntax-operator">"</span>Unbiased<span class="calepin-syntax-operator">"</span>=<span class="calepin-syntax-function">coef</span>(<span class="calepin-syntax-function">lm</span>(y~x))[<span class="calepin-syntax-operator">"</span>x<span class="calepin-syntax-operator">"</span>]) <span class="calepin-syntax-operator">#</span> unbiased model
+4:     1     6     6      6</code></pre></div><p>In the code above, <code>by=1:nrow(dat)</code> tells <em>data.table</em> that it should treat every row as a distinct group, and that it should apply the <code>f</code> function to each of those groups separately. The <code>Map</code> function (from base <code>R</code>) applies an element-wise operation to the “x” and “y” vectors, and returns a list.</p><p>To understand how these two strategies work, we will now consider a slightly more complicated (but still rather trivial) example.</p><h2 id="task-description">Task description</h2><p>Consider this data generating process:</p><math display="block"><mi>𝑦</mi><mo>=</mo><mn>1</mn><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mi>𝑥</mi><mo>+</mo><mi>𝜀</mi></math><math display="block"><mi>𝑧</mi><mo>=</mo><msub><mi>𝛽</mi><mrow><mi>𝑥</mi><mi>𝑧</mi></mrow></msub><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mi>𝑥</mi><mo>+</mo><msub><mi>𝛽</mi><mrow><mi>𝑦</mi><mi>𝑧</mi></mrow></msub><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mi>𝑦</mi><mo>+</mo><mi>𝜈</mi><mo rspace="0em">,</mo></math><p>where <math><mi>𝜀</mi><mo>,</mo><mi>𝜈</mi><mo>,</mo><mi>𝑥</mi><mo>∼</mo><mtext>Normal</mtext><mo form="prefix" stretchy="false">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></math>. To assess the effect of <math><mi>𝑥</mi></math> on <math><mi>𝑦</mi></math>, we can estimate a linear regression model with <math><mi>𝑦</mi></math> as dependent variable and <math><mi>𝑥</mi></math> as regressor. In <code>R</code>, we could type <code>lm(y~x)</code>. However, if we estimate a more complex model with <em>z</em> as control variable, <code>lm(y ~ x + z)</code>, our estimates are likely to be biased, because <em>z</em> is “post-treatment” with respect to <em>x</em>. In DAG-world, they call this “collider bias”.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">library</span>(ggdag)
+dag<span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">dagify</span>(y ~ x<span class="calepin-syntax-t3">,</span>
+             z ~ x <span class="calepin-syntax-t3">+</span> y<span class="calepin-syntax-t3">,</span>
+             <span class="calepin-syntax-t5">exposure</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>x<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span>
+             <span class="calepin-syntax-t5">outcome</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>y<span class="calepin-syntax-t3">"</span>)
+<span class="calepin-syntax-t1">ggdag</span>(dag)<span class="calepin-syntax-t3">+</span><span class="calepin-syntax-t1">theme_dag</span>()</code></pre></div><p>Our task will be to estimate the magnitude of this collider bias for different values of <math><msub><mi>𝛽</mi><mrow><mi>𝑦</mi><mi>𝑧</mi></mrow></msub></math> and <math><msub><mi>𝛽</mi><mrow><mi>𝑥</mi><mi>𝑧</mi></mrow></msub></math> using rowwise operations in <code>data.table</code>.</p><h2 id="a-partial-solution">A partial solution</h2><p>First, we define a function to simulate datasets which conform to the data generating process described above:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">simulation</span> <span class="calepin-syntax-t4">&lt;-</span> function(<span class="calepin-syntax-t5">b_zx</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">b_zy</span>) {
+  N <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t2">100</span>                                   <span class="calepin-syntax-t3">#</span> 100 observations
+  x <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">rnorm</span>(N)                              <span class="calepin-syntax-t3">#</span> x has no ancestors
+  y <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t2">1</span> <span class="calepin-syntax-t3">*</span> x <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">rnorm</span>(N)                      <span class="calepin-syntax-t3">#</span> x causes y
+  z <span class="calepin-syntax-t4">&lt;-</span> b_zx <span class="calepin-syntax-t3">*</span> x <span class="calepin-syntax-t3">+</span> b_zy <span class="calepin-syntax-t3">*</span> y <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">rnorm</span>(N)        <span class="calepin-syntax-t3">#</span> x and y cause z
+  out <span class="calepin-syntax-t4">&lt;-</span> list(<span class="calepin-syntax-t3">"</span>Biased<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t4">=</span><span class="calepin-syntax-t1">coef</span>(<span class="calepin-syntax-t1">lm</span>(y~x<span class="calepin-syntax-t3">+</span>z))[<span class="calepin-syntax-t3">"</span>x<span class="calepin-syntax-t3">"</span>]<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">#</span> collider bias
+              <span class="calepin-syntax-t3">"</span>Unbiased<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t4">=</span><span class="calepin-syntax-t1">coef</span>(<span class="calepin-syntax-t1">lm</span>(y~x))[<span class="calepin-syntax-t3">"</span>x<span class="calepin-syntax-t3">"</span>]) <span class="calepin-syntax-t3">#</span> unbiased model
   out
-}</code></pre></div><p>Note that this function returns two “x” coefficients in a <em>list</em>. This is important because <code>data.table</code> treats elements of lists as distinct <em>columns</em>. This ensures that our final output will a dataset with a column called “Biased” and a column called “Unbiased”.</p><p>We want to assess the performance of both models for every combination of <code>b_xz</code> and <code>b_yz</code> in {-1, 0, 1}, and we want to replicate our experiment 100 times. To achieve this, we use the <code>CJ</code> function to create a dataset with every combination of <code>b_xz</code>, <code>b_yz</code>, and a <code>replication</code> index:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">params &lt;- <span class="calepin-syntax-function">CJ</span>(<span class="calepin-syntax-parameter">replication</span> = <span class="calepin-syntax-number">1</span>:<span class="calepin-syntax-number">100</span><span class="calepin-syntax-operator">,</span>
-             <span class="calepin-syntax-parameter">b_xz</span> = <span class="calepin-syntax-operator">-</span><span class="calepin-syntax-number">1</span>:<span class="calepin-syntax-number">1</span><span class="calepin-syntax-operator">,</span>
-             <span class="calepin-syntax-parameter">b_yz</span> = <span class="calepin-syntax-operator">-</span><span class="calepin-syntax-number">1</span>:<span class="calepin-syntax-number">1</span>)
-<span class="calepin-syntax-function">dim</span>(params)
-<span class="calepin-syntax-function">tail</span>(params)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 900   3</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Key: &lt;replication, b_xz, b_yz>
+}</code></pre></div><p>Note that this function returns two “x” coefficients in a <em>list</em>. This is important because <code>data.table</code> treats elements of lists as distinct <em>columns</em>. This ensures that our final output will a dataset with a column called “Biased” and a column called “Unbiased”.</p><p>We want to assess the performance of both models for every combination of <code>b_xz</code> and <code>b_yz</code> in {-1, 0, 1}, and we want to replicate our experiment 100 times. To achieve this, we use the <code>CJ</code> function to create a dataset with every combination of <code>b_xz</code>, <code>b_yz</code>, and a <code>replication</code> index:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">params <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">CJ</span>(<span class="calepin-syntax-t5">replication</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">1</span>:<span class="calepin-syntax-t2">100</span><span class="calepin-syntax-t3">,</span>
+             <span class="calepin-syntax-t5">b_xz</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">-</span><span class="calepin-syntax-t2">1</span>:<span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">,</span>
+             <span class="calepin-syntax-t5">b_yz</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">-</span><span class="calepin-syntax-t2">1</span>:<span class="calepin-syntax-t2">1</span>)
+<span class="calepin-syntax-t1">dim</span>(params)
+<span class="calepin-syntax-t1">tail</span>(params)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 900   3</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Key: &lt;replication, b_xz, b_yz>
    replication  b_xz  b_yz
          &lt;int> &lt;int> &lt;int>
 1:         100     0    -1
@@ -939,16 +940,16 @@ dag&lt;- <span class="calepin-syntax-function">dagify</span>(y ~ x<span class="c
 3:         100     0     1
 4:         100     1    -1
 5:         100     1     0
-6:         100     1     1</code></pre></div><p>The <code>simulation</code> function is not <em>vectorized</em>, which means that it only accepts 2 numerical values as arguments; we can’t simply give it the full vectors of parameters in <code>params</code>. We need to apply the <code>simulation</code> function <em>rowwise</em>, that is, to every row of the dataset. To achieve this, we use <code>data.table</code>’s <code>by</code> argument. Typically, <code>by</code> is used to apply an operation to a “group” or “subset” of the data. Here, we assign each row to its own group:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">results &lt;- params[<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">simulation</span>(b_xz<span class="calepin-syntax-operator">,</span> b_yz)<span class="calepin-syntax-operator">,</span> by=<span class="calepin-syntax-number">1</span>:<span class="calepin-syntax-function">nrow</span>(params)]
-<span class="calepin-syntax-function">head</span>(results)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>    nrow      Biased  Unbiased
+6:         100     1     1</code></pre></div><p>The <code>simulation</code> function is not <em>vectorized</em>, which means that it only accepts 2 numerical values as arguments; we can’t simply give it the full vectors of parameters in <code>params</code>. We need to apply the <code>simulation</code> function <em>rowwise</em>, that is, to every row of the dataset. To achieve this, we use <code>data.table</code>’s <code>by</code> argument. Typically, <code>by</code> is used to apply an operation to a “group” or “subset” of the data. Here, we assign each row to its own group:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">results <span class="calepin-syntax-t4">&lt;-</span> params[<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">simulation</span>(b_xz<span class="calepin-syntax-t3">,</span> b_yz)<span class="calepin-syntax-t3">,</span> by<span class="calepin-syntax-t4">=</span><span class="calepin-syntax-t2">1</span>:<span class="calepin-syntax-t1">nrow</span>(params)]
+<span class="calepin-syntax-t1">head</span>(results)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>    nrow      Biased  Unbiased
    &lt;int>       &lt;num>     &lt;num>
 1:     1 -0.01723128 0.9884276
 2:     2  0.92631128 1.0146390
 3:     3  1.03765059 1.0041715
 4:     4  0.28818854 0.9350003
 5:     5  0.91518233 0.9129573
-6:     6  0.61884030 1.2013585</code></pre></div><p>Great! Now we know that the unbiased estimate for row 1 is equal to <code>r results$Biased[1]</code>, and that the unbiased estimate for row 1 is equal to <code>r results$Unbiased[1]</code>. The problem, of course, is that “row 1” is not very informative. We lost relevant information about the values of <code>b_yz</code> and <code>b_xz</code> on every row.</p><h2 id="a-better-solution">A better solution</h2><p>A better way to leverage the <code>by</code> argument would be:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">results &lt;- params[<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">simulation</span>(b_xz<span class="calepin-syntax-operator">,</span> b_yz)<span class="calepin-syntax-operator">,</span> by=list(replication<span class="calepin-syntax-operator">,</span> b_xz<span class="calepin-syntax-operator">,</span> b_yz)]
-<span class="calepin-syntax-function">head</span>(results)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Key: &lt;replication, b_xz, b_yz>
+6:     6  0.61884030 1.2013585</code></pre></div><p>Great! Now we know that the unbiased estimate for row 1 is equal to <code>r results$Biased[1]</code>, and that the unbiased estimate for row 1 is equal to <code>r results$Unbiased[1]</code>. The problem, of course, is that “row 1” is not very informative. We lost relevant information about the values of <code>b_yz</code> and <code>b_xz</code> on every row.</p><h2 id="a-better-solution">A better solution</h2><p>A better way to leverage the <code>by</code> argument would be:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">results <span class="calepin-syntax-t4">&lt;-</span> params[<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">simulation</span>(b_xz<span class="calepin-syntax-t3">,</span> b_yz)<span class="calepin-syntax-t3">,</span> by<span class="calepin-syntax-t4">=</span>list(replication<span class="calepin-syntax-t3">,</span> b_xz<span class="calepin-syntax-t3">,</span> b_yz)]
+<span class="calepin-syntax-t1">head</span>(results)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Key: &lt;replication, b_xz, b_yz>
    replication  b_xz  b_yz     Biased  Unbiased
          &lt;int> &lt;int> &lt;int>      &lt;num>     &lt;num>
 1:           1    -1    -1 0.01247715 1.0371168
@@ -956,7 +957,7 @@ dag&lt;- <span class="calepin-syntax-function">dagify</span>(y ~ x<span class="c
 3:           1    -1     1 1.07899244 0.9738551
 4:           1     0    -1 0.72669444 1.1135464
 5:           1     0     0 0.97200903 0.9751390
-6:           1     0     1 0.70268068 1.1879717</code></pre></div><p>Now we can find the mean biased and unbiased estimates using normal <em>data.table</em> operations:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">results[<span class="calepin-syntax-operator">,</span> list(<span class="calepin-syntax-parameter">Biased</span>=<span class="calepin-syntax-function">mean</span>(Biased)<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">Unbiased</span>=<span class="calepin-syntax-function">mean</span>(Unbiased))<span class="calepin-syntax-operator">,</span> by=list(b_xz<span class="calepin-syntax-operator">,</span> b_yz)][]</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>    b_xz  b_yz      Biased  Unbiased
+6:           1     0     1 0.70268068 1.1879717</code></pre></div><p>Now we can find the mean biased and unbiased estimates using normal <em>data.table</em> operations:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">results[<span class="calepin-syntax-t3">,</span> list(<span class="calepin-syntax-t5">Biased</span><span class="calepin-syntax-t4">=</span><span class="calepin-syntax-t1">mean</span>(Biased)<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">Unbiased</span><span class="calepin-syntax-t4">=</span><span class="calepin-syntax-t1">mean</span>(Unbiased))<span class="calepin-syntax-t3">,</span> by<span class="calepin-syntax-t4">=</span>list(b_xz<span class="calepin-syntax-t3">,</span> b_yz)][]</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>    b_xz  b_yz      Biased  Unbiased
    &lt;int> &lt;int>       &lt;num>     &lt;num>
 1:    -1    -1 0.005753066 1.0060821
 2:    -1     0 1.032445223 1.0195756
@@ -966,8 +967,8 @@ dag&lt;- <span class="calepin-syntax-function">dagify</span>(y ~ x<span class="c
 6:     0     1 0.497241640 0.9976653
 7:     1    -1 1.006002068 1.0077494
 8:     1     0 1.003550065 0.9986808
-9:     1     1 0.004560044 0.9867779</code></pre></div><p>Recall that the true value of the coefficient is 1. There appears to be no collider bias (a) x does not cause z, (b) y does not cause z, or (b) the effects of x and y on z exactly offset each other (-1 and 1).</p><p>(These are weird edge cases. Don’t condition on colliders!)</p><h2 id="a-useful-alternative">A useful alternative</h2><p>An alternative approach is to use the <code>Map</code> function from base <code>R</code>. The <code>Map(simulate, x, y)</code> call produces a list where element 1 is <code>simulate(x[1], y[1])</code>, element 2 is <code>simulate(x[2], y[2])</code>, etc. This list can be used as <a href="http://arelbundock.com/blog/2020-08-17-nesting-datatable.html">a list-column in a “nesting” / “unnesting” programming pattern</a>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">params[<span class="calepin-syntax-operator">,</span> coefs <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-function">Map</span>(simulation<span class="calepin-syntax-operator">,</span> b_xz<span class="calepin-syntax-operator">,</span> b_yz)]
-<span class="calepin-syntax-function">head</span>(params)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Key: &lt;replication, b_xz, b_yz>
+9:     1     1 0.004560044 0.9867779</code></pre></div><p>Recall that the true value of the coefficient is 1. There appears to be no collider bias (a) x does not cause z, (b) y does not cause z, or (b) the effects of x and y on z exactly offset each other (-1 and 1).</p><p>(These are weird edge cases. Don’t condition on colliders!)</p><h2 id="a-useful-alternative">A useful alternative</h2><p>An alternative approach is to use the <code>Map</code> function from base <code>R</code>. The <code>Map(simulate, x, y)</code> call produces a list where element 1 is <code>simulate(x[1], y[1])</code>, element 2 is <code>simulate(x[2], y[2])</code>, etc. This list can be used as <a href="http://arelbundock.com/blog/2020-08-17-nesting-datatable.html">a list-column in a “nesting” / “unnesting” programming pattern</a>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">params[<span class="calepin-syntax-t3">,</span> coefs <span class="calepin-syntax-t3">:=</span> <span class="calepin-syntax-t1">Map</span>(simulation<span class="calepin-syntax-t3">,</span> b_xz<span class="calepin-syntax-t3">,</span> b_yz)]
+<span class="calepin-syntax-t1">head</span>(params)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Key: &lt;replication, b_xz, b_yz>
      replication  b_xz  b_yz     coefs
            &lt;int> &lt;int> &lt;int>    &lt;list>
   1:           1    -1    -1 &lt;list[2]>
@@ -988,7 +989,7 @@ dag&lt;- <span class="calepin-syntax-function">dagify</span>(y ~ x<span class="c
 3:           1    -1     1 &lt;list[2]>
 4:           1     0    -1 &lt;list[2]>
 5:           1     0     0 &lt;list[2]>
-6:           1     0     1 &lt;list[2]></code></pre></div><p>Notice that each entry in the <code>coefs</code> column is itself a list of coefficients. We can “unnest” that list:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">params[<span class="calepin-syntax-operator">,</span> coefs[[<span class="calepin-syntax-number">1</span>]]<span class="calepin-syntax-operator">,</span> by=list(replication<span class="calepin-syntax-operator">,</span> b_xz<span class="calepin-syntax-operator">,</span> b_yz)]</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Key: &lt;replication, b_xz, b_yz>
+6:           1     0     1 &lt;list[2]></code></pre></div><p>Notice that each entry in the <code>coefs</code> column is itself a list of coefficients. We can “unnest” that list:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">params[<span class="calepin-syntax-t3">,</span> coefs[[<span class="calepin-syntax-t2">1</span>]]<span class="calepin-syntax-t3">,</span> by<span class="calepin-syntax-t4">=</span>list(replication<span class="calepin-syntax-t3">,</span> b_xz<span class="calepin-syntax-t3">,</span> b_yz)]</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Key: &lt;replication, b_xz, b_yz>
      replication  b_xz  b_yz     Biased  Unbiased
            &lt;int> &lt;int> &lt;int>      &lt;num>     &lt;num>
   1:           1    -1    -1 -0.1548834 0.9964310
@@ -1001,28 +1002,30 @@ dag&lt;- <span class="calepin-syntax-function">dagify</span>(y ~ x<span class="c
 897:         100     0     1  0.5487397 1.1051524
 898:         100     1    -1  0.9404295 1.0078137
 899:         100     1     0  1.0258530 1.0156454
-900:         100     1     1 -0.2287936 0.9910195</code></pre></div><h2 id="benchmarking">Benchmarking</h2><p>To optimize efficiency, the first thing to consider is whether you <em>actually</em> need to apply a function to every row. In general, this is a very expensive operation, and you are better off using a vectorized approach.</p><p>In most rowwise applications, the computational difference between the two approaches outlined above is likely to dwarfed by the cost of computation <em>inside</em> the function you apply rowwise. My advice is to just use the approach you think is easier to read and understand.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">library</span>(microbenchmark)
+900:         100     1     1 -0.2287936 0.9910195</code></pre></div><h2 id="benchmarking">Benchmarking</h2><p>To optimize efficiency, the first thing to consider is whether you <em>actually</em> need to apply a function to every row. In general, this is a very expensive operation, and you are better off using a vectorized approach.</p><p>In most rowwise applications, the computational difference between the two approaches outlined above is likely to dwarfed by the cost of computation <em>inside</em> the function you apply rowwise. My advice is to just use the approach you think is easier to read and understand.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">library</span>(microbenchmark)
 
-params &lt;- <span class="calepin-syntax-function">CJ</span>(<span class="calepin-syntax-parameter">replication</span> = <span class="calepin-syntax-number">1</span>:<span class="calepin-syntax-number">100</span><span class="calepin-syntax-operator">,</span>
-                         <span class="calepin-syntax-parameter">b_xz</span> = <span class="calepin-syntax-operator">-</span><span class="calepin-syntax-number">1</span>:<span class="calepin-syntax-number">1</span><span class="calepin-syntax-operator">,</span>
-                         <span class="calepin-syntax-parameter">b_yz</span> = <span class="calepin-syntax-operator">-</span><span class="calepin-syntax-number">1</span>:<span class="calepin-syntax-number">1</span>)
+params <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">CJ</span>(<span class="calepin-syntax-t5">replication</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">1</span>:<span class="calepin-syntax-t2">100</span><span class="calepin-syntax-t3">,</span>
+                         <span class="calepin-syntax-t5">b_xz</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">-</span><span class="calepin-syntax-t2">1</span>:<span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">,</span>
+                         <span class="calepin-syntax-t5">b_yz</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">-</span><span class="calepin-syntax-t2">1</span>:<span class="calepin-syntax-t2">1</span>)
 
-<span class="calepin-syntax-function">f_map</span> &lt;- function() {
-  out &lt;- params[<span class="calepin-syntax-operator">,</span> coefs <span class="calepin-syntax-operator">:=</span> <span class="calepin-syntax-function">Map</span>(simulation<span class="calepin-syntax-operator">,</span> b_xz<span class="calepin-syntax-operator">,</span> b_yz)]
-  out &lt;- out[<span class="calepin-syntax-operator">,</span> coefs[[<span class="calepin-syntax-number">1</span>]]<span class="calepin-syntax-operator">,</span> by=list(b_xz<span class="calepin-syntax-operator">,</span> b_yz)]
+<span class="calepin-syntax-t1">f_map</span> <span class="calepin-syntax-t4">&lt;-</span> function() {
+  out <span class="calepin-syntax-t4">&lt;-</span> params[<span class="calepin-syntax-t3">,</span> coefs <span class="calepin-syntax-t3">:=</span> <span class="calepin-syntax-t1">Map</span>(simulation<span class="calepin-syntax-t3">,</span> b_xz<span class="calepin-syntax-t3">,</span> b_yz)]
+  out <span class="calepin-syntax-t4">&lt;-</span> out[<span class="calepin-syntax-t3">,</span> coefs[[<span class="calepin-syntax-t2">1</span>]]<span class="calepin-syntax-t3">,</span> by<span class="calepin-syntax-t4">=</span>list(b_xz<span class="calepin-syntax-t3">,</span> b_yz)]
   out
 }
 
-<span class="calepin-syntax-function">f_by</span> &lt;- function() {
-  out &lt;- params[<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">simulation</span>(b_xz<span class="calepin-syntax-operator">,</span> b_yz)<span class="calepin-syntax-operator">,</span> by=list(replication<span class="calepin-syntax-operator">,</span> b_xz<span class="calepin-syntax-operator">,</span> b_yz)]
+<span class="calepin-syntax-t1">f_by</span> <span class="calepin-syntax-t4">&lt;-</span> function() {
+  out <span class="calepin-syntax-t4">&lt;-</span> params[<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">simulation</span>(b_xz<span class="calepin-syntax-t3">,</span> b_yz)<span class="calepin-syntax-t3">,</span> by<span class="calepin-syntax-t4">=</span>list(replication<span class="calepin-syntax-t3">,</span> b_xz<span class="calepin-syntax-t3">,</span> b_yz)]
   out
 }
 
-<span class="calepin-syntax-function">microbenchmark</span>(<span class="calepin-syntax-function">f_map</span>()<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">f_by</span>()<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">times</span>=<span class="calepin-syntax-number">3</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Unit: seconds
+<span class="calepin-syntax-t1">microbenchmark</span>(<span class="calepin-syntax-t1">f_map</span>()<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">f_by</span>()<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">times</span><span class="calepin-syntax-t4">=</span><span class="calepin-syntax-t2">3</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Unit: milliseconds
     expr      min       lq     mean   median       uq      max neval cld
- f_map() 1.004515 1.077911 1.122575 1.151307 1.181605 1.211903     3   a
-  f_by() 1.137583 1.189325 1.243630 1.241068 1.296654 1.352240     3   a</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>less accurate nanosecond times to avoid potential integer overflows</code></pre></div>
+ f_map() 812.2836 1051.973 1134.605 1291.663 1295.765 1299.867     3   a
+  f_by() 867.6686 1007.656 1103.145 1147.643 1220.884 1294.124     3   a</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>less accurate nanosecond times to avoid potential integer overflows</code></pre></div>
     </main>
+
+
 <script>
 (() => {
   "use strict";
@@ -1039,8 +1042,11 @@ params &lt;- <span class="calepin-syntax-function">CJ</span>(<span class="calepi
   };
 
   const normalize = (value) => value === "light" || value === "dark" ? value : "";
+  const root = document.documentElement;
+  const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   const storageKey = (button) => button.dataset.calepinThemeStorageKey || "calepin-theme";
   const urlParam = (button) => button.dataset.calepinThemeParam || "";
+  const systemTheme = () => media && media.matches ? "dark" : "light";
 
   function readUrl(button) {
     const param = urlParam(button);
@@ -1092,17 +1098,14 @@ params &lt;- <span class="calepin-syntax-function">CJ</span>(<span class="calepi
   }
 
   function applyTheme(value) {
-    const theme = normalize(value);
-    if (theme) {
-      document.documentElement.dataset.theme = theme;
-      document.documentElement.style.colorScheme = theme;
-    } else {
-      delete document.documentElement.dataset.theme;
-      document.documentElement.style.colorScheme = "";
-    }
+    const mode = normalize(value);
+    const theme = mode || systemTheme();
+    root.dataset.calepinThemeMode = mode;
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme;
     buttons.forEach((button) => {
-      const label = labels[theme] || labels[""];
-      button.innerHTML = icons[theme] || icons[""];
+      const label = labels[mode] || labels[""];
+      button.innerHTML = icons[mode] || icons[""];
       button.setAttribute("aria-label", label);
       button.setAttribute("title", label);
     });
@@ -1114,7 +1117,7 @@ params &lt;- <span class="calepin-syntax-function">CJ</span>(<span class="calepi
     if (button.dataset.calepinThemeBound === "true") return;
     button.dataset.calepinThemeBound = "true";
     button.addEventListener("click", () => {
-      const current = normalize(document.documentElement.dataset.theme || "");
+      const current = normalize(root.dataset.calepinThemeMode || "");
       const next = order[(order.indexOf(current) + 1) % order.length];
       applyTheme(next);
       writeStored(button, next);
@@ -1128,6 +1131,14 @@ params &lt;- <span class="calepin-syntax-function">CJ</span>(<span class="calepi
   window.addEventListener("storage", (event) => {
     if (event.key === storageKey(buttons[0])) applyTheme(readStored(buttons[0]));
   });
+
+  if (media) {
+    const updateSystemTheme = () => {
+      if (!normalize(root.dataset.calepinThemeMode || "")) applyTheme("");
+    };
+    if (media.addEventListener) media.addEventListener("change", updateSystemTheme);
+    else if (media.addListener) media.addListener(updateSystemTheme);
+  }
 })();
 
     </script>
@@ -1154,8 +1165,9 @@ params &lt;- <span class="calepin-syntax-function">CJ</span>(<span class="calepi
     document.querySelectorAll(".calepin-language-picker.is-open").forEach((picker) => {
       if (picker === except) return;
       picker.classList.remove("is-open");
-      const button = picker.querySelector("button");
-      if (button) button.setAttribute("aria-expanded", "false");
+      picker.open = false;
+      const summary = picker.querySelector("summary");
+      if (summary) summary.setAttribute("aria-expanded", "false");
     });
   }
 
@@ -1167,42 +1179,45 @@ params &lt;- <span class="calepin-syntax-function">CJ</span>(<span class="calepi
     if (options.length <= 1) return;
 
     const selected = options.find((option) => option.selected) || options[0];
-    const picker = document.createElement("div");
-    picker.className = "calepin-language-picker";
+    const picker = document.createElement("details");
+    picker.className = "calepin-language-picker dropdown";
 
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "calepin-language-picker-button outline secondary";
-    button.setAttribute("aria-haspopup", "menu");
-    button.setAttribute("aria-expanded", "false");
-    button.setAttribute("aria-label", select.getAttribute("aria-label") || "Language");
-    button.innerHTML = `${languageIcon()}<span>${escapeHtml(selected.textContent)}</span>`;
+    const summary = document.createElement("summary");
+    summary.className = "calepin-language-picker-button outline secondary";
+    summary.setAttribute("role", "button");
+    summary.setAttribute("aria-haspopup", "menu");
+    summary.setAttribute("aria-expanded", "false");
+    summary.setAttribute("aria-label", select.getAttribute("aria-label") || "Language");
+    summary.innerHTML = `${languageIcon()}<span>${escapeHtml(selected.textContent)}</span>`;
 
-    const menu = document.createElement("div");
+    const menu = document.createElement("ul");
     menu.className = "calepin-language-picker-menu";
     menu.setAttribute("role", "menu");
 
     options.forEach((option) => {
-      const item = document.createElement("button");
-      item.type = "button";
+      const li = document.createElement("li");
+      const item = document.createElement("a");
+      item.href = option.value;
       item.setAttribute("role", "menuitem");
-      item.dataset.href = option.value;
       item.innerHTML = `${languageIcon()}<span>${escapeHtml(option.textContent)}</span>`;
       if (option.selected) item.setAttribute("aria-current", "true");
-      item.addEventListener("click", () => {
-        window.location.href = option.value;
-      });
-      menu.appendChild(item);
+      li.appendChild(item);
+      menu.appendChild(li);
     });
 
-    button.addEventListener("click", () => {
-      const open = !picker.classList.contains("is-open");
+    summary.addEventListener("click", () => {
+      const open = !picker.open;
       closeAll(open ? picker : null);
       picker.classList.toggle("is-open", open);
-      button.setAttribute("aria-expanded", open ? "true" : "false");
+      summary.setAttribute("aria-expanded", open ? "true" : "false");
     });
 
-    picker.append(button, menu);
+    picker.addEventListener("toggle", () => {
+      picker.classList.toggle("is-open", picker.open);
+      summary.setAttribute("aria-expanded", picker.open ? "true" : "false");
+    });
+
+    picker.append(summary, menu);
     select.hidden = true;
     select.insertAdjacentElement("afterend", picker);
   }
@@ -1287,6 +1302,364 @@ params &lt;- <span class="calepin-syntax-function">CJ</span>(<span class="calepi
 (() => {
   "use strict";
 
+  const pagefindModal = () => document.querySelector("pagefind-modal");
+
+  function modalSearchInput(modal) {
+    if (!modal) return null;
+    return modal.querySelector("pagefind-input input, input[type='search'], input");
+  }
+
+  function setModalSearchQuery(modal, query) {
+    if (!query) return false;
+    const input = modalSearchInput(modal);
+    if (!input) return false;
+    input.value = query;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    return true;
+  }
+
+  function focusModalSearch(modal) {
+    const input = modalSearchInput(modal);
+    if (!input) return false;
+    input.focus();
+    return true;
+  }
+
+  async function openPagefindSearch(query) {
+    const modal = pagefindModal();
+    if (!modal) return false;
+
+    if (typeof modal.open !== "function" && window.customElements?.whenDefined) {
+      try {
+        await window.customElements.whenDefined("pagefind-modal");
+      } catch {
+        /* ignore custom element registration errors */
+      }
+    }
+
+    if (typeof modal.open !== "function") return false;
+    modal.open();
+
+    const sync = () => {
+      const hasQuery = setModalSearchQuery(modal, query);
+      const hasFocus = focusModalSearch(modal);
+      return hasQuery || hasFocus;
+    };
+
+    if (!sync()) {
+      requestAnimationFrame(() => {
+        if (!sync()) window.setTimeout(sync, 50);
+      });
+    }
+
+    return true;
+  }
+
+  function isTextEntryElement(element) {
+    if (!element) return false;
+    return (
+      element.isContentEditable ||
+      element.tagName === "INPUT" ||
+      element.tagName === "SELECT" ||
+      element.tagName === "TEXTAREA"
+    );
+  }
+
+  const SEARCH_SUGGESTION_LIMIT = 20;
+  const SEARCH_SUBRESULT_LIMIT = 3;
+  const SEARCH_SUGGESTION_MIN_LENGTH = 2;
+  const SEARCH_SUGGESTION_DELAY = 160;
+  let pagefindModulePromise = null;
+
+  function pagefindBundlePath() {
+    const script = document.querySelector(
+      'script[src$="pagefind-component-ui.js"], script[src$="pagefind-ui.js"]',
+    );
+    if (script?.src) return new URL("./", script.src).toString();
+    return new URL("pagefind/", window.location.href).toString();
+  }
+
+  function loadPagefindModule() {
+    if (!pagefindModulePromise) {
+      pagefindModulePromise = import(`${pagefindBundlePath()}pagefind.js`);
+    }
+    return pagefindModulePromise;
+  }
+
+  function plainTextFromHtml(html) {
+    const element = document.createElement("div");
+    element.innerHTML = html || "";
+    return element.textContent?.trim() || "";
+  }
+
+  function setSearchResultsOpen(input, results, isOpen) {
+    results.hidden = !isOpen;
+    input.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  function clearSearchResults(input, results) {
+    results.innerHTML = "";
+    setSearchResultsOpen(input, results, false);
+  }
+
+  function renderSearchMessage(input, results, message) {
+    results.innerHTML = "";
+    const item = document.createElement("p");
+    item.className = "calepin-website-search-empty";
+    item.textContent = message;
+    results.appendChild(item);
+    setSearchResultsOpen(input, results, true);
+  }
+
+  function renderSearchResults(input, results, items) {
+    results.innerHTML = "";
+    if (!items.length) {
+      renderSearchMessage(input, results, "No results");
+      return;
+    }
+
+    const basePathPrefix = localCanonicalBasePathPrefix();
+    const addSearchLink = (item, className, titleClassName, excerptClassName) => {
+      const href = hrefWithoutLocalBasePath(item.meta?.url || item.url || "", basePathPrefix);
+      if (!href) return null;
+
+      const link = document.createElement("a");
+      link.className = className;
+      link.href = href;
+      link.setAttribute("role", "option");
+
+      const title = document.createElement("span");
+      title.className = titleClassName;
+      title.textContent = item.meta?.title || item.title || href;
+      link.appendChild(title);
+
+      const excerptText = plainTextFromHtml(item.excerpt || item.content || "");
+      if (excerptText) {
+        const excerpt = document.createElement("span");
+        excerpt.className = excerptClassName;
+        excerpt.textContent = excerptText;
+        link.appendChild(excerpt);
+      }
+
+      return link;
+    };
+
+    for (const item of items) {
+      const link = addSearchLink(
+        item,
+        "calepin-website-search-result",
+        "calepin-website-search-result-title",
+        "calepin-website-search-result-excerpt",
+      );
+      if (!link) continue;
+      results.appendChild(link);
+
+      const subResults = Array.isArray(item.sub_results)
+        ? item.sub_results.slice(0, SEARCH_SUBRESULT_LIMIT)
+        : [];
+      if (!subResults.length) continue;
+
+      const nested = document.createElement("div");
+      nested.className = "calepin-website-search-subresults";
+      for (const subResult of subResults) {
+        const subLink = addSearchLink(
+          subResult,
+          "calepin-website-search-subresult",
+          "calepin-website-search-subresult-title",
+          "calepin-website-search-subresult-excerpt",
+        );
+        if (subLink) nested.appendChild(subLink);
+      }
+      if (nested.children.length) results.appendChild(nested);
+    }
+
+    setSearchResultsOpen(input, results, Boolean(results.children.length));
+  }
+
+  function initNavbarSearch() {
+    const input = document.querySelector("[data-calepin-search-input]");
+    if (!input) return;
+    const form = input.closest("[data-calepin-search-form]");
+    const results = document.querySelector("[data-calepin-search-results]");
+
+    let opening = false;
+    let searchTimer = 0;
+    let searchToken = 0;
+    const openFromInput = async () => {
+      if (opening) return;
+      opening = true;
+      try {
+        const opened = await openPagefindSearch(input.value.trim());
+        if (opened) input.value = "";
+        if (opened && results) clearSearchResults(input, results);
+      } finally {
+        opening = false;
+      }
+    };
+
+    const scheduleSuggestions = () => {
+      if (!results) return;
+      window.clearTimeout(searchTimer);
+      const query = input.value.trim();
+      const token = ++searchToken;
+      if (query.length < SEARCH_SUGGESTION_MIN_LENGTH) {
+        clearSearchResults(input, results);
+        return;
+      }
+
+      searchTimer = window.setTimeout(async () => {
+        try {
+          const pagefind = await loadPagefindModule();
+          const search = await pagefind.search(query);
+          if (token !== searchToken || input.value.trim() !== query) return;
+          const items = await Promise.all(
+            search.results.slice(0, SEARCH_SUGGESTION_LIMIT).map((result) => result.data()),
+          );
+          if (token !== searchToken || input.value.trim() !== query) return;
+          renderSearchResults(input, results, items);
+        } catch {
+          if (token === searchToken) renderSearchMessage(input, results, "Search unavailable");
+        }
+      }, SEARCH_SUGGESTION_DELAY);
+    };
+
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      openFromInput();
+    });
+
+    input.addEventListener("input", scheduleSuggestions);
+    input.addEventListener("focus", scheduleSuggestions);
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        openFromInput();
+      } else if (event.key === "Escape") {
+        if (results) clearSearchResults(input, results);
+        input.blur();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!results || form?.contains(event.target)) return;
+      clearSearchResults(input, results);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      const modifier = /Mac|iPhone|iPad|iPod/.test(window.navigator.platform)
+        ? event.metaKey
+        : event.ctrlKey;
+      if (
+        !modifier ||
+        event.altKey ||
+        event.shiftKey ||
+        event.key.toLowerCase() !== "k" ||
+        isTextEntryElement(document.activeElement)
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      input.focus();
+    });
+  }
+
+  function isLoopbackHost(hostname) {
+    return (
+      hostname === "localhost" ||
+      hostname === "127.0.0.1" ||
+      hostname === "0.0.0.0" ||
+      hostname === "::1" ||
+      hostname === "[::1]"
+    );
+  }
+
+  function localCanonicalBasePathPrefix() {
+    if (!isLoopbackHost(window.location.hostname)) return "";
+    const canonical = document.querySelector('link[rel="canonical"]')?.href;
+    if (!canonical) return "";
+
+    try {
+      const canonicalPath = new URL(canonical).pathname;
+      const currentPath = window.location.pathname || "/";
+      if (canonicalPath === currentPath) return "";
+      if (canonicalPath.endsWith(currentPath)) {
+        return canonicalPath.slice(0, -currentPath.length).replace(/\/$/, "");
+      }
+      if (canonicalPath.endsWith("/index.html")) {
+        const indexPath = currentPath.endsWith("/") ? `${currentPath}index.html` : currentPath;
+        if (canonicalPath.endsWith(indexPath)) {
+          return canonicalPath.slice(0, -indexPath.length).replace(/\/$/, "");
+        }
+      }
+    } catch {
+      return "";
+    }
+    return "";
+  }
+
+  function hrefWithoutLocalBasePath(href, basePathPrefix) {
+    if (!href || !basePathPrefix) return href;
+    try {
+      const url = new URL(href, window.location.href);
+      if (url.origin !== window.location.origin) return href;
+      if (url.pathname !== basePathPrefix && !url.pathname.startsWith(`${basePathPrefix}/`)) {
+        return href;
+      }
+      url.pathname = url.pathname.slice(basePathPrefix.length) || "/";
+      return url.toString();
+    } catch {
+      return href;
+    }
+  }
+
+  function initPagefindLocalLinks() {
+    const basePathPrefix = localCanonicalBasePathPrefix();
+    if (!basePathPrefix) return;
+
+    const selector =
+      "pagefind-modal a[href], pagefind-searchbox a[href], .calepin-website-search-results a[href]";
+    const normalizeLinks = () => {
+      document.querySelectorAll(selector).forEach((link) => {
+        const next = hrefWithoutLocalBasePath(link.getAttribute("href"), basePathPrefix);
+        if (next && next !== link.getAttribute("href")) link.setAttribute("href", next);
+      });
+    };
+
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest(selector);
+      if (!link) return;
+      const next = hrefWithoutLocalBasePath(link.getAttribute("href"), basePathPrefix);
+      if (!next || next === link.getAttribute("href")) return;
+      event.preventDefault();
+      window.location.href = next;
+    });
+
+    normalizeLinks();
+    new MutationObserver(normalizeLinks).observe(document.body, {
+      childList: true,
+      subtree: true,
+    });
+  }
+
+  const hasSearch = !!(
+    document.querySelector("pagefind-modal") ||
+    document.querySelector("pagefind-searchbox") ||
+    document.querySelector("[data-calepin-search-input]") ||
+    document.querySelector("[data-calepin-search-results]") ||
+    document.querySelector(".calepin-website-search-results")
+  );
+  if (!hasSearch) return;
+
+  initNavbarSearch();
+  initPagefindLocalLinks();
+})();
+
+    </script>
+<script>
+(() => {
+  "use strict";
+
   function initMenu() {
     const button = document.querySelector(".academic-nav-toggle");
     const menu = document.getElementById("academic-menu");
@@ -1297,7 +1670,10 @@ params &lt;- <span class="calepin-syntax-function">CJ</span>(<span class="calepi
       button.setAttribute("aria-expanded", open ? "true" : "false");
     }
 
-    button.addEventListener("click", () => setOpen(!menu.classList.contains("is-open")));
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      setOpen(!menu.classList.contains("is-open"));
+    });
     menu.addEventListener("click", (event) => {
       if (event.target.closest("a")) setOpen(false);
     });
@@ -1310,4 +1686,5 @@ params &lt;- <span class="calepin-syntax-function">CJ</span>(<span class="calepi
 })();
 
     </script>
+
 </body></html>

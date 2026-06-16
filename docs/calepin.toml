@@ -1,10 +1,16 @@
-html_theme = "academic"
+theme = "themes/academic"
 title = "Vincent Arel-Bundock"
 description = "Academic website and blog of Vincent Arel-Bundock."
 base_url = "https://arelbundock.com"
-home = "index.html"
 pdf = false
 default_language = "en"
+
+[static]
+include = [
+  "CNAME",
+  "files/**",
+  "research/**",
+]
 
 [languages.en]
 label = "English"
@@ -18,28 +24,43 @@ content_dir = "fr"
 
 [[navbar.item]]
 position = "left"
-path = "research.typ"
+target = "research.typ"
 
 [[navbar.item]]
 position = "left"
-url = "/files/arel-bundock_cv.pdf"
+target = "/files/arel-bundock_cv.pdf"
 label = "CV"
 
 [[navbar.item]]
 position = "left"
-path = "books.typ"
+target = "books.typ"
 
 [[navbar.item]]
 position = "left"
-path = "code.typ"
+target = "code.typ"
 
 [[navbar.item]]
 position = "left"
-path = "data.typ"
+target = "data.typ"
 
 [[navbar.item]]
 position = "left"
-path = "blog.typ"
+target = "blog.typ"
+
+[[navbar.item]]
+position = "right"
+target = "https://scholar.google.com/citations?user=eFtJoKkAAAAJ&hl=en"
+label = "{icon:simple-icons:googlescholar}"
+
+[[navbar.item]]
+position = "right"
+target = "https://www.github.com/vincentarelbundock"
+label = "{icon:simple-icons:github}"
+
+[[navbar.item]]
+position = "right"
+target = "mailto:vincent.arel-bundock@umontreal.ca"
+label = "{icon:lucide:mail}"
 
 [pages]
 include = ["posts/**/index.typ"]

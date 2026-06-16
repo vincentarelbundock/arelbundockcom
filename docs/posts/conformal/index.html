@@ -89,22 +89,45 @@ mover[accent="true" i] > :not(:first-child) {
     <meta property="og:url" content="https://arelbundock.com/posts/conformal/index.html">
     
     
+    <link rel="icon" href="../../.calepin/favicon.svg">
+    
+    
     <link rel="alternate" hreflang="en" href="index.html">
     
+
+
     <meta name="color-scheme" content="light dark">
     <script>
 (() => {
   "use strict";
-  let value = "";
-  try {
-    value = localStorage.getItem("calepin-academic-theme") || "";
-  } catch {
-    value = "";
+  const storageKey = "calepin-academic-theme";
+  const param = "";
+  const normalize = (value) => (value === "light" || value === "dark" ? value : "");
+  const root = document.documentElement;
+  const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const systemTheme = () => media && media.matches ? "dark" : "light";
+
+  let mode = "";
+  if (param) {
+    try {
+      mode = normalize(new URL(window.location.href).searchParams.get(param) || "");
+    } catch {
+      mode = "";
+    }
   }
-  if (value === "light" || value === "dark") {
-    document.documentElement.dataset.theme = value;
-    document.documentElement.style.colorScheme = value;
+
+  if (!mode) {
+    try {
+      mode = normalize(localStorage.getItem(storageKey) || "");
+    } catch {
+      mode = "";
+    }
   }
+
+  const theme = mode || systemTheme();
+  root.dataset.calepinThemeMode = mode;
+  root.dataset.theme = theme;
+  root.style.colorScheme = theme;
 })();
     </script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
@@ -117,26 +140,6 @@ mover[accent="true" i] > :not(:first-child) {
   --calepin-accent-hover: #16808f;
   --calepin-radius-sm: 4px;
   --calepin-topbar-height: 3.5rem;
-
-  --calepin-code-border: 1px solid var(--pico-muted-border-color);
-  --calepin-code-border-left: 3px solid var(--pico-primary);
-  --calepin-code-radius: var(--calepin-radius-sm);
-  --calepin-code-padding: 0.65rem 0.8rem;
-  --calepin-code-padding-right: 0.8rem;
-  --calepin-code-margin: 0.9rem 0 0.35rem;
-  --calepin-code-font-family: var(--pico-font-family-monospace);
-  --calepin-code-line-height: 1.45;
-  --calepin-output-background: var(--pico-card-sectioning-background-color);
-  --calepin-output-border: 1px solid var(--pico-muted-border-color);
-  --calepin-output-border-left: 3px solid var(--pico-primary);
-  --calepin-output-padding: 0.5rem 0.7rem;
-  --calepin-output-padding-right: 0.7rem;
-  --calepin-output-margin: 0.25rem 0 0.9rem;
-  --calepin-output-font-family: var(--pico-font-family-monospace);
-  --calepin-output-line-height: 1.4;
-  --calepin-stderr-background: #fff6f2;
-  --calepin-stderr-border-left-color: #b75e43;
-  --calepin-stderr-color: #663021;
 }
 
 :root:not([data-theme="dark"]),
@@ -171,8 +174,9 @@ h6 {
 }
 
 h1 {
-  font-size: clamp(1.85rem, 5vw, 2.55rem);
-  line-height: 1.15;
+  font-size: 1.9rem;
+  line-height: 1.2;
+  margin-bottom: 1rem;
 }
 
 figure {
@@ -191,128 +195,115 @@ figure > img {
   --calepin-syntax-foreground: #003b4f;
   --calepin-syntax-background: #f7f7f5;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --calepin-syntax-function: #4759ab;
-  --calepin-syntax-number: #ad0000;
-  --calepin-syntax-operator: #5e5e5e;
-  --calepin-syntax-parameter: #667321;
+  --calepin-syntax-t1-foreground: #4759ab;
+  --calepin-syntax-t2-foreground: #ad0000;
+  --calepin-syntax-t3-foreground: #5e5e5e;
+  --calepin-syntax-t4-foreground: #5e5e5e;
+  --calepin-syntax-t5-foreground: #667321;
+  --calepin-syntax-t6-foreground: #003b4f;
+  --calepin-syntax-t6-font-weight: 700;
+  --calepin-syntax-f7-foreground: #003b4f;
+  --calepin-syntax-f8-foreground: #003b4f;
+  --calepin-syntax-f9-foreground: #ad0000;
+  --calepin-syntax-f10-foreground: #003b4f;
+  --calepin-syntax-f11-foreground: #5e5e5e;
+  --calepin-syntax-f12-foreground: #667321;
 
-  --calepin-code-border: 1px solid var(--calepin-syntax-border);
-  --calepin-code-border-left: var(--calepin-code-border);
-  --calepin-code-radius: 4px;
-  --calepin-code-padding: 0.35rem 0.5rem;
-  --calepin-code-padding-right: 1.6rem;
-  --calepin-code-margin: 0.55rem 0 0.2rem 0;
-  --calepin-code-font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
-  --calepin-code-font-size: 0.9rem;
-  --calepin-code-line-height: 1.35;
-  --calepin-output-background: #fbfbfa;
-  --calepin-output-border: 1px solid #ddddda;
-  --calepin-output-border-left: 3px solid #cfcfc8;
-  --calepin-output-color: #333;
-  --calepin-output-padding: 0.3rem 0.5rem;
-  --calepin-output-padding-right: 1.6rem;
-  --calepin-output-margin: 0.2rem 0 0.7rem 0;
-  --calepin-output-font-family: var(--calepin-code-font-family);
-  --calepin-output-font-size: 0.86rem;
-  --calepin-output-line-height: 1.35;
-  --calepin-stderr-background: #fffaf7;
-  --calepin-stderr-border-color: #e2c7ba;
-  --calepin-stderr-border-left-color: #c48672;
-  --calepin-stderr-color: #5f3328;
 }
 
-.sourceCode,
 div.sourceCode,
-pre.sourceCode {
+pre.sourceCode,
+.cell-output,
+.cell-output-stdout,
+.cell-output-stderr {
   position: relative;
-  background: var(--calepin-syntax-background);
-  border: var(--calepin-code-border);
-  border-left: var(--calepin-code-border-left);
-  border-radius: var(--calepin-code-radius);
-  color: var(--calepin-syntax-foreground);
-  font-family: var(--calepin-code-font-family);
-  font-size: var(--calepin-code-font-size);
-  line-height: var(--calepin-code-line-height);
-  margin: var(--calepin-code-margin);
-  padding: var(--calepin-code-padding);
-  padding-right: var(--calepin-code-padding-right);
+  display: flow-root;
+}
+
+pre {
+  background: var(--pico-code-background-color, var(--pico-card-sectioning-background-color));
+  border-radius: var(--pico-border-radius);
+  color: var(--pico-code-color, var(--pico-color));
   overflow: auto;
+  padding: var(--pico-spacing);
 }
 
-.sourceCode .calepin-syntax-foreground {
-  color: var(--calepin-syntax-foreground);
-}
-
-.sourceCode .calepin-syntax-function {
-  color: var(--calepin-syntax-function);
-}
-
-.sourceCode .calepin-syntax-number {
-  color: var(--calepin-syntax-number);
-}
-
-.sourceCode .calepin-syntax-operator {
-  color: var(--calepin-syntax-operator);
-}
-
-.sourceCode .calepin-syntax-parameter {
-  color: var(--calepin-syntax-parameter);
-}
-
-
-
-div.sourceCode pre {
+pre > code {
   background: transparent;
-  border: 0;
-  line-height: inherit;
-  margin: 0;
+  color: inherit;
   padding: 0;
 }
 
-.sourceCode code {
-  background: none;
-  color: inherit;
-  font-size: inherit;
-  padding: 0;
+.sourceCode .calepin-syntax-t1,
+pre code .calepin-syntax-t1 {
+  color: var(--calepin-syntax-t1-foreground);
 }
+
+.sourceCode .calepin-syntax-t2,
+pre code .calepin-syntax-t2 {
+  color: var(--calepin-syntax-t2-foreground);
+}
+
+.sourceCode .calepin-syntax-t3,
+pre code .calepin-syntax-t3 {
+  color: var(--calepin-syntax-t3-foreground);
+}
+
+.sourceCode .calepin-syntax-t4,
+pre code .calepin-syntax-t4 {
+  color: var(--calepin-syntax-t4-foreground);
+}
+
+.sourceCode .calepin-syntax-t5,
+pre code .calepin-syntax-t5 {
+  color: var(--calepin-syntax-t5-foreground);
+}
+
+.sourceCode .calepin-syntax-t6,
+pre code .calepin-syntax-t6 {
+  color: var(--calepin-syntax-t6-foreground);
+  font-weight: var(--calepin-syntax-t6-font-weight);
+}
+
+.sourceCode .calepin-syntax-f7,
+pre code .calepin-syntax-f7 {
+  color: var(--calepin-syntax-f7-foreground);
+}
+
+.sourceCode .calepin-syntax-f8,
+pre code .calepin-syntax-f8 {
+  color: var(--calepin-syntax-f8-foreground);
+}
+
+.sourceCode .calepin-syntax-f9,
+pre code .calepin-syntax-f9 {
+  color: var(--calepin-syntax-f9-foreground);
+}
+
+.sourceCode .calepin-syntax-f10,
+pre code .calepin-syntax-f10 {
+  color: var(--calepin-syntax-f10-foreground);
+}
+
+.sourceCode .calepin-syntax-f11,
+pre code .calepin-syntax-f11 {
+  color: var(--calepin-syntax-f11-foreground);
+}
+
+.sourceCode .calepin-syntax-f12,
+pre code .calepin-syntax-f12 {
+  color: var(--calepin-syntax-f12-foreground);
+}
+
+
 
 pre.numberSource code > span > a:first-child::before {
   color: #aaa;
   font-size: 0.8rem;
 }
 
-.cell-output,
-.cell-output-stdout,
-.cell-output-stderr {
-  position: relative;
-  background: var(--calepin-output-background);
-  border: var(--calepin-output-border);
-  border-left: var(--calepin-output-border-left);
-  border-radius: var(--calepin-code-radius);
-  color: var(--calepin-output-color);
-  font-family: var(--calepin-output-font-family);
-  font-size: var(--calepin-output-font-size);
-  line-height: var(--calepin-output-line-height);
-  margin: var(--calepin-output-margin);
-  padding: var(--calepin-output-padding);
-  padding-right: var(--calepin-output-padding-right);
-  overflow: auto;
-}
-
 :is(.cell-output, .cell-output-stdout, .cell-output-stderr) pre {
-  background: transparent;
-  border: 0;
-  color: inherit;
-  font: inherit;
-  margin: 0;
-  padding: 0;
-}
-
-.cell-output-stderr {
-  background: var(--calepin-stderr-background);
-  border-color: var(--calepin-stderr-border-color);
-  border-left-color: var(--calepin-stderr-border-left-color);
-  color: var(--calepin-stderr-color);
+  border-left: 1px solid var(--pico-muted-border-color);
 }
 
 .calepin-copy-code {
@@ -328,7 +319,7 @@ pre.numberSource code > span > a:first-child::before {
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--calepin-code-radius);
+  border-radius: var(--pico-border-radius);
   background: rgba(31, 41, 51, 0.07);
   color: rgba(31, 41, 51, 0.58);
   box-shadow: none;
@@ -362,19 +353,20 @@ html[data-theme="dark"] {
   --calepin-syntax-foreground: #d8e7ef;
   --calepin-syntax-background: #161b22;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --calepin-syntax-function: #9db8ff;
-  --calepin-syntax-number: #ffb3a7;
-  --calepin-syntax-operator: #b5bdc9;
-  --calepin-syntax-parameter: #c3d86c;
+  --calepin-syntax-t1-foreground: #9db8ff;
+  --calepin-syntax-t2-foreground: #ffb3a7;
+  --calepin-syntax-t3-foreground: #b5bdc9;
+  --calepin-syntax-t4-foreground: #b5bdc9;
+  --calepin-syntax-t5-foreground: #c3d86c;
+  --calepin-syntax-t6-foreground: #d8e7ef;
+  --calepin-syntax-t6-font-weight: 700;
+  --calepin-syntax-f7-foreground: #d8e7ef;
+  --calepin-syntax-f8-foreground: #d8e7ef;
+  --calepin-syntax-f9-foreground: #ffb3a7;
+  --calepin-syntax-f10-foreground: #d8e7ef;
+  --calepin-syntax-f11-foreground: #b5bdc9;
+  --calepin-syntax-f12-foreground: #c3d86c;
 
-  --calepin-output-background: #11161d;
-  --calepin-output-border: 1px solid #2c3440;
-  --calepin-output-border-left: 3px solid #53606e;
-  --calepin-output-color: #d8dee9;
-  --calepin-stderr-background: #211612;
-  --calepin-stderr-border-color: #5a3428;
-  --calepin-stderr-border-left-color: #c48672;
-  --calepin-stderr-color: #f0d5cb;
 }
 
 html[data-theme="dark"] .calepin-copy-code {
@@ -396,19 +388,20 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   --calepin-syntax-foreground: #d8e7ef;
   --calepin-syntax-background: #161b22;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --calepin-syntax-function: #9db8ff;
-  --calepin-syntax-number: #ffb3a7;
-  --calepin-syntax-operator: #b5bdc9;
-  --calepin-syntax-parameter: #c3d86c;
+  --calepin-syntax-t1-foreground: #9db8ff;
+  --calepin-syntax-t2-foreground: #ffb3a7;
+  --calepin-syntax-t3-foreground: #b5bdc9;
+  --calepin-syntax-t4-foreground: #b5bdc9;
+  --calepin-syntax-t5-foreground: #c3d86c;
+  --calepin-syntax-t6-foreground: #d8e7ef;
+  --calepin-syntax-t6-font-weight: 700;
+  --calepin-syntax-f7-foreground: #d8e7ef;
+  --calepin-syntax-f8-foreground: #d8e7ef;
+  --calepin-syntax-f9-foreground: #ffb3a7;
+  --calepin-syntax-f10-foreground: #d8e7ef;
+  --calepin-syntax-f11-foreground: #b5bdc9;
+  --calepin-syntax-f12-foreground: #c3d86c;
 
-    --calepin-output-background: #11161d;
-    --calepin-output-border: 1px solid #2c3440;
-    --calepin-output-border-left: 3px solid #53606e;
-    --calepin-output-color: #d8dee9;
-    --calepin-stderr-background: #211612;
-    --calepin-stderr-border-color: #5a3428;
-    --calepin-stderr-border-left-color: #c48672;
-    --calepin-stderr-color: #f0d5cb;
   }
 
   html:not([data-theme]) .calepin-copy-code {
@@ -450,23 +443,35 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   fill: currentColor;
 }
 
-.calepin-language-picker {
-  position: relative;
-  display: inline-block;
+.calepin-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  width: 1.05em;
+  height: 1.05em;
+  flex: 0 0 auto;
 }
 
-.calepin-language-picker-button,
-.calepin-language-picker-menu button {
+.calepin-nav-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+a:has(.calepin-nav-icon) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.calepin-language-picker.dropdown {
+  margin: 0;
+}
+
+.calepin-language-picker-button {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   white-space: nowrap;
-}
-
-.calepin-language-picker-button {
-  min-height: 2.2rem;
-  margin: 0;
-  padding: 0.25rem 0.55rem;
 }
 
 .calepin-language-picker-icon {
@@ -475,39 +480,16 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   flex: 0 0 auto;
 }
 
-.calepin-language-picker-menu {
-  position: absolute;
-  top: calc(100% + 0.25rem);
-  right: 0;
-  z-index: 40;
-  display: none;
-  min-width: 100%;
-  padding: 0.25rem;
-  border: 1px solid var(--pico-muted-border-color);
-  border-radius: 6px;
-  background: var(--pico-background-color);
-  box-shadow: var(--pico-card-box-shadow);
-}
-
-.calepin-language-picker.is-open .calepin-language-picker-menu {
-  display: grid;
-  gap: 0.15rem;
-}
-
-.calepin-language-picker-menu button {
+.calepin-language-picker-menu a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   width: 100%;
-  min-height: 2rem;
-  margin: 0;
-  padding: 0.25rem 0.45rem;
-  border: 0;
-  background: transparent;
   color: inherit;
-  text-align: left;
+  white-space: nowrap;
 }
 
-.calepin-language-picker-menu button:hover,
-.calepin-language-picker-menu button:focus-visible,
-.calepin-language-picker-menu button[aria-current="true"] {
+.calepin-language-picker-menu a[aria-current="true"] {
   background: var(--pico-muted-border-color);
 }
 
@@ -564,7 +546,8 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   margin-left: auto;
 }
 
-.academic-language-picker {
+.academic-language-picker,
+.academic-view-mode {
   width: auto;
   min-width: 7rem;
   margin: 0;
@@ -588,15 +571,37 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 .academic-menu a.active,
 .academic-menu a[aria-current] {
   border-bottom-color: var(--pico-primary);
-  color: var(--pico-primary);
+  color: inherit;
 }
 
 .academic-theme-toggle,
 .academic-nav-toggle {
   min-width: 0;
   margin: 0;
+  border: 0;
   border-radius: var(--academic-radius);
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
   font-size: 0.82rem;
+}
+
+.academic-theme-toggle:hover,
+.academic-theme-toggle:focus,
+.academic-theme-toggle:active,
+.academic-nav-toggle:hover,
+.academic-nav-toggle:focus,
+.academic-nav-toggle:active {
+  border: 0;
+  background: color-mix(in srgb, var(--pico-primary) 10%, transparent);
+  box-shadow: none;
+  color: inherit;
+}
+
+.academic-theme-toggle:focus-visible,
+.academic-nav-toggle:focus-visible {
+  outline: 2px solid var(--pico-primary-focus);
+  outline-offset: 2px;
 }
 
 .academic-nav-toggle {
@@ -685,28 +690,18 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 }
 
 .academic-button {
-  display: inline-flex;
-  align-items: center;
   min-height: 2rem;
-  padding: 0.18rem 0.55rem;
-  border: 1px solid var(--pico-muted-border-color);
-  border-radius: var(--academic-radius);
-  color: inherit;
+  margin: 0;
+  padding-block: 0.18rem;
+  padding-inline: 0.55rem;
   font-size: 0.86rem;
-  text-decoration: none;
 }
 
-.academic-button:hover,
-.academic-button:focus-visible {
-  border-color: var(--pico-primary);
-  color: var(--pico-primary);
-}
-
-.academic-widget {
+.academic-section {
   margin: 2rem 0;
 }
 
-.academic-widget-header {
+.academic-section-header {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -715,13 +710,13 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   border-bottom: 1px solid var(--pico-muted-border-color);
 }
 
-.academic-widget-header h2 {
+.academic-section-header h2 {
   margin: 0;
   padding: 0 0 0.4rem;
   border: 0;
 }
 
-.academic-widget-header a {
+.academic-section-header a {
   white-space: nowrap;
   font-size: 0.9rem;
 }
@@ -774,9 +769,7 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 }
 
 .academic-panel {
-  padding: 0.9rem;
-  border: 1px solid var(--pico-muted-border-color);
-  border-radius: var(--academic-radius);
+  margin: 0;
 }
 
 .academic-panel h3 {
@@ -800,7 +793,8 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
     position: absolute;
     inset: calc(var(--academic-topbar-height) - 0.35rem) 0 auto auto;
     display: none;
-    width: min(18rem, calc(100vw - 2rem));
+    width: max-content;
+    max-width: calc(100vw - 2rem);
     padding: 0.7rem;
     border: 1px solid var(--pico-muted-border-color);
     border-radius: var(--academic-radius);
@@ -811,6 +805,7 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   .academic-menu.is-open {
     display: grid;
     gap: 0.25rem;
+    justify-items: stretch;
   }
 
   .academic-menu a {
@@ -834,6 +829,7 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
     </style>
 
 
+
 <script id="calepin-website-source-data" type="application/json">"#import \"@preview/calepin:0.0.1\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Distribution-Free Prediction Intervals with Conformal Inference using `R`], author: \"Vincent Arel-Bundock\")\n#metadata((title: \"Distribution-Free Prediction Intervals with Conformal Inference using `R`\", author: \"Vincent Arel-Bundock\", date: \"2022-09-09\", kind: \"post\", hidden: true)) <website-metadata>\n\n= Distribution-Free Prediction Intervals with Conformal Inference using `R`\nWarning: This notebook is #emph[not] authoritative. I am very new to\nconformal inference, and this is just my attempt to work things out (in\npublic). Let me know if you spot mistakes.\n\nConformal prediction is\n\n#quote(block: true)[\n\"a user-friendly paradigm for creating statistically rigorous\nuncertainty sets/intervals for the predictions of such models.\nCritically, the sets are valid in a distribution-free sense: they\npossess explicit, non-asymptotic guarantees even without distributional\nassumptions or model assumptions (Angelopoulos & Bates, 2022)\"\n]\n\nThis is kind of amazing. As I show below, we can get prediction sets\nwith good coverage #emph[even if our model is misspecified!] The main\ncaveats appear to be that we need iid (or exchangeable) data, and that\nthe tightness of the prediction set will be determined by the quality of\na \"conformity score\" function and of the initial estimator.\n\nThis notebook shows several worked examples of split conformal\ninference, using different score functions to build predictions sets\nabout a mean, linear regression, logitistic regression, and quantile\nregression. We will only focus on computation; for theory and intuition,\ninterested readers can turn to the reference list at the end of this\nnotebook.\n\n```r\n#| message: false\nlibrary(ggplot2)\nlibrary(insight)\nlibrary(quantreg)\nlibrary(patchwork)\nlibrary(marginaleffects)\n```\n\n= Mean\n<mean>\nTake two samples $X$ and $Z$ of length $n$, produced by the same data\ngenerating process. Our goal is to use the information in $X$ to build a\nprediction set which will cover a proportion of $Z$ equal to\n$1 - alpha$, for a user-specified error rate $alpha$. To achieve this,\nwe proceed as follows:\n\n+ Split $X$ into two roughly equal-sized training and calibration\n  datasets.\n+ Using the training set, estimate the mean $macron(X)_t$.\n+ Using the calibration set, estimate the \"conformity score\" of each\n  observation.\n  - The conformity score measures the extent to which observations in\n    the calibration set \"conform\" to the model estimated in the training\n    set.\n  - More \"informative\" conformity score functions tend to produce\n    tighter prediction sets.\n  - In this example, we use the squared deviation from the training mean\n    as the score.\n+ Sort observations in the calibration set by their score and let $d$\n  equal the absolute residual of the $k^(t h)$ element of the\n  calibration set, with $k =\\(n\\/2 + 1\\)\\(1 - alpha\\)$.\n+ Prediction set: $\\[macron(X)_t - d\\,macron(X)_t + d\\]$\n\n==== Code\n<code>\n```r\nconformal <- function(X, alpha = 0.05) {\n    # split the original data randomly in two roughly equal parts\n    idx <- sample(c(rep(FALSE, floor(length(X) / 2)), rep(TRUE, ceiling(length(X) / 2))))\n    X_train <- X[idx]\n    X_calib <- X[!idx]\n    # fit a new model in the training set\n    X_bar <- mean(X_train)\n    # conformity score in calibration set: squared residual\n    # d: absolute residual\n    conf <- data.frame(\n        d = abs(X_calib - X_bar),\n        score = (X_calib - X_bar)^2)\n    # nth conformity score and d\n    conf <- conf[order(conf$score), ]\n    idx <- ceiling(((length(X) / 2) + 1) * (1 - alpha))\n    d <- conf$d[idx]\n    # bounds\n    out <- c(X_bar - d, X_bar + d)\n    return(out)\n}\n```\n\n==== Prediction sets\n<prediction-sets>\nNow we can call the `conform()` function to compute prediction sets for\narbitrary $X$ vectors. Of course, the results will differ based on the\nmean and standard deviation of our datasets:\n\n```r\nconformal(rnorm(100, mean = 0, sd = 1))\nconformal(rnorm(100, mean = 10, sd = 1))\nconformal(rnorm(100, mean = 0, sd = 10))\n```\n\n==== Coverage\n<coverage>\nWe can check the coverage of those bounds by running some simulations.\nThe next function generates two separate samples: $X$ and $Z$. Then, it\nbuilds prediction sets using $X$, and checks if the values in $Z$ fall\nwithin the bounds of that set. Finally, we report the mean covedrage\nacross 1000 simulations. We repeat the experiment a few times with\ndifferent parameters of the data generation function, and with :\n\n```r\nsimulate <- function(mean = 0, sd = 1, N = 1000, alpha = .05) {\n    X <- rnorm(N, mean = mean, sd = sd)\n    Z <- rnorm(N, mean = mean, sd = sd)\n    bounds <- conformal(X, alpha = alpha)\n    out <- Z > bounds[1] & Z < bounds[2]\n    return(out)\n}\n\n# Different DGP parameters\nmean(replicate(1000, simulate()))\n\nmean(replicate(1000, simulate(mean = 10, sd = 1)))\n\nmean(replicate(1000, simulate(mean = 0, sd = 10)))\n\n# Different error rate\nmean(replicate(1000, simulate(alpha = .1)))\n```\n\nIn all cases, the average coverage hovers around $1 - alpha$.\n\n= Linear regression\n<linear-regression>\nTo build prediction sets for a linear regression model, we proceed in\nthe same was as above. Fit a model in the training set, and use\nquantiles of the residuals in the calibration set to construct bounds.\n\n==== Code\n<code-1>\n```r\nconformal <- function(model, newdata, alpha = 0.05) {\n    # compute bounds using the original data and model\n    dat <- insight::get_data(model)\n    response <- insight::find_response(model)\n    # split the original data randomly in two roughly equal parts\n    idx <- sample(c(rep(FALSE, floor(nrow(dat) / 2)), rep(TRUE, ceiling(nrow(dat) / 2))))\n    dat_train <- dat[idx, ]\n    dat_calib <- dat[!idx, ]\n    # fit a new model in training split\n    mod <- update(model, data = dat_train)\n    # conformity score in calibration split: squared residuals\n    # d: absolute residuals\n    conf <- predictions(\n        mod,\n        vcov = FALSE,\n        newdata = dat_calib)\n    conf$score <- residuals(mod)^2\n    conf$d <- abs(residuals(mod))\n    # nth conformity score and d\n    conf <- conf[order(conf$score), ]\n    idx <- ceiling(((nrow(dat) / 2) + 1) * (1 - alpha))\n    d <- conf$d[idx]\n    # add bounds around predictions made on new data\n    out <- predictions(\n        mod,\n        vcov = FALSE,\n        newdata = newdata)\n    out$conf.low <- out$estimate - d\n    out$conf.high <- out$estimate + d\n    return(out)\n}\n```\n\n==== Illustration\n<illustration>\nConsider a correctly-specified linear regression model with polynomial\nterms, fit on simulated data:\n\n```r\n#| warning: false\nset.seed(1024)\n\n# simulate two datasets\nN <- 100\n\nX <- rnorm(N)\npast <- data.frame(\n    X = X,\n    Y = X + X^2 + X^3 + rnorm(N))\n\nX <- rnorm(N)\nfuture <- data.frame(\n    X = X,\n    Y = X + X^2 + X^3 + rnorm(N))\n\n# fit model\nmodel <- lm(Y ~ X + I(X^2) + I(X^3), data = past)\n```\n\nWe first use the `predictions()` function from the `marginaleffects`\npackage to build the usual confidence interval around fitted values\n(displayed in orange below). This interval captures uncertainty around\nthe conditional mean function, but #emph[not] the irreducible noise that\nis contained in individual observations. As such, this interval will\nundercover the predictions by a considerable amount. In contrast, the\nconformal sets provide adequate coverage for predicted values in new\ndatasets.\n\n```r\n#| warning: false\n# predictions on a grid of predictions, using the original model\npred <- predictions(model)\n\n# use conformal inference to build prediction sets\nconf <- conformal(model, newdata = future)\n\n# display results\nggplot(pred) +\n    geom_ribbon(data = conf, aes(x = X, ymin = conf.low, ymax = conf.high), alpha = .1, fill = \"black\") +\n    geom_ribbon(aes(x = X, ymin = conf.low, ymax = conf.high), fill = \"orange\") +\n    geom_point(aes(X, Y), alpha = .5) +\n    geom_line(aes(X, estimate)) +\n    xlim(-2, 2)\n```\n\n==== Coverage and Misspecification\n<coverage-and-misspecification>\nOne great benefit of conformal inference is that it can yield prediction\nsets with valid coverage under very minimal assumptions, and even when\nthe model is misspecified. The function below simulates data based on a\nlinear model with polynomial terms. Then, it constructs bounds using two\ndifferent models: a correctly specified model and a misspecified model\nwithout polynomial terms.\n\n```r\nsimulate <- function(misspecified = FALSE, N = 1000) {\n    # past: data used to compute bounds \n    X <- rnorm(N)\n    past <- data.frame(\n        X = X,\n        Y = X + X^2 + X^3 + rnorm(N))\n    # future: data we want to predict on\n    X <- rnorm(N)\n    future <- data.frame(\n        X = X,\n        Y = X + X^2 + X^3 + rnorm(N))\n    # misspecified model excludes polynomial terms\n    if (isTRUE(misspecified)) {\n        model <- lm(Y ~ X + I(X^2) + I(X^3), data = past)\n    } else {\n        model <- lm(Y ~ X, data = past)\n    }\n    pred <- conformal(\n        model = model,\n        newdata = future,\n        alpha = .05)\n    coverage <- pred$Y > pred$conf.low & pred$Y < pred$conf.high\n    return(coverage)\n}\n\n# correct model\ncoverage <- replicate(1000, simulate())\nmean(coverage)\n\n# misspecified model\ncoverage <- replicate(1000, simulate(misspecified = TRUE))\nmean(coverage)\n```\n\nThe coverage rate is about correct, even when the model is misspecified.\n\n= Logistic regression\n<logistic-regression>\nWe can build prediction intervals for GLM models as well. For a logistic\nregression model, we modify the procedure above in 3 ways:\n\n+ Use the absolute deviance residuals for conformity scores.\n+ Use the $k^(t h)$ quantile of the partial residuals as $d$ value to\n  build the bounds.\n+ Make predictions on the link scale and backtransform them to make sure\n  that the bounds stay in the $\\[0\\,1\\]$ interval.\n\nWarning: I am not 100% confident in the choice of partial residuals for\n$d$ (mostly because I'm too lazy to read the `residuals.glm`\ndocumentation). If you can confirm or recommend something else, please\nlet me know.\n\n==== Code\n<code-2>\n```r\nconformal <- function(model, newdata, alpha = 0.05) {\n    dat <- insight::get_data(model)\n    # split the original data randomly in two roughly equal parts\n    idx <- sample(c(rep(FALSE, floor(nrow(dat) / 2)), rep(TRUE, ceiling(nrow(dat) / 2))))\n    dat_train <- dat[idx, ]\n    dat_calib <- dat[!idx, ]\n    # fit a new model on split 1\n    mod <- update(model, data = dat_train)\n    # conformity score in split 2: absolute residuals\n    conf <- predictions(\n        mod,\n        vcov = FALSE,\n        newdata = dat_calib)\n    conf$score <- abs(residuals(mod, type = \"deviance\"))\n    conf$d <- abs(residuals(mod, type = \"partial\"))\n    # nth conformity score and d\n    conf <- conf[order(conf$score), ]\n    idx <- ceiling(((nrow(dat) / 2) + 1) * (1 - alpha))\n    d <- conf$d[idx]\n    # bounds around link scale predictions on `newdata`\n    out <- predictions(\n        mod,\n        type = \"link\",\n        vcov = FALSE,\n        newdata = newdata)\n    out$conf.low <- out$estimate - d\n    out$conf.high <- out$estimate + d\n    # backtransform\n    link_inv <- insight::link_inverse(model)\n    out$conf.low <- link_inv(out$conf.low)\n    out$conf.high <- link_inv(out$conf.high)\n    return(out)\n}\n```\n\n==== Illustration\n<illustration-1>\nWe now simulate data for a simple logistic regression model, and build a\nstandard confidence interval around fitted values, as well as prediction\nintervals using split conformal inference.\n\n```r\nN <- 1000\nX <- rnorm(N)\nZ <- rnorm(N)\nY <- rbinom(N, 1, plogis(5 * X))\ndat <- data.frame(Y, X)\nmodel <- glm(Y ~ X, data = dat, family = binomial)\nnewdata <- data.frame(Y, X)\n\n# conformal inference\nconf <- conformal(model, newdata = newdata)\n\n# confidence intervals around predicted values\npred <- predictions(model, newdata = datagrid(X = seq(-3, 3, length.out = 200)))\n\np1 <- ggplot(conf, aes(x = X, y = Y, ymin = conf.low, ymax = conf.high)) + \n    geom_ribbon(aes(x = X, ymin = conf.low, ymax = conf.high), alpha = .2) +\n    geom_point(alpha = .1) +\n    ylab(\"Conformal interval\")\n\np2 <- ggplot(pred, aes(x = X, y = estimate, ymin = conf.low, ymax = conf.high)) +\n    geom_ribbon(alpha = .2) +\n    geom_line() +\n    ylab(\"Confidence interval\")\n\np1 / p2\n```\n\n= Quantile regression\n<quantile-regression>\nThe code below is an attempt to apply the procedure and check the bounds\nsuggested in:\n\n- Romano, Yaniv, Evan Patterson, and Emmanuel Candes. \"Conformalized\n  Quantile Regression.\" In Advances in Neural Information Processing\n  Systems, Vol. 32. Curran Associates, Inc., 2019.\n  https:/\\/proceedings.neurips.cc/paper/2019/hash/5103c3584b063c431bd1268e9b5e76fb-Abstract.html.\n\nIn a very simple simulation the coverage seems fine, but I make no\nguarantees that the code works as intended. Please let me know if you\nspot mistakes.\n\n```r\n#| warning: false\nset.seed(1024)\n\nconformal <- function(model, newdata, alpha = 0.05) {\n    # get the original data and the name of the response variable\n    dat <- insight::get_data(model)\n    response <- insight::find_response(model)\n    # split the original data randomly in two roughly equal parts\n    idx <- sample(c(rep(FALSE, floor(nrow(dat) / 2)), rep(TRUE, ceiling(nrow(dat) / 2))))\n    dat_train <- dat[idx, ]\n    dat_calib <- dat[!idx, ]\n    # fit two conditional quantile functions in the training split\n    mod.low <- update(model, tau = alpha / 2, data = dat_train)\n    mod.high <- update(model, tau = (1 - alpha / 2), data = dat_train)\n    # conformity score in calibration split: absolute residuals\n    # d and score are the same\n    pred.low <- predictions(mod.low, vcov = FALSE, newdata = dat_calib)\n    pred.high <- predictions(mod.high, vcov = FALSE, newdata = dat_calib)\n    conf <- predictions(model, vcov = FALSE, newdata = dat_calib)\n    conf$predicted.low <- pred.low$estimate\n    conf$predicted.high <- pred.high$estimate\n    conf$d <- conf$score <- pmax(\n        conf[[\"predicted.low\"]] - conf[[response]],\n        conf[[response]] - conf[[\"predicted.high\"]])\n    # nth conformity score and d\n    conf <- conf[order(conf$score), ]\n    idx <- ceiling(((nrow(dat) / 2) + 1) * (1 - alpha))\n    d <- conf$d[idx]\n    # bounds around predictions on `newdata`\n    conf$conf.low <- conf$predicted.low - d\n    conf$conf.high <- conf$predicted.high + d\n    return(conf)\n}\n\nsimulate <- function(N = 1000) {\n    # data used to compute bounds \n    X <- rnorm(N)\n    dat_past <- data.frame(\n        X = X,\n        Y = X + X^2 + X^3 + rnorm(N))\n    # data we want to predict on\n    X <- rnorm(N)\n    dat_future <- data.frame(\n        X = X,\n        Y = X + X^2 + X^3 + rnorm(N))\n    model <- rq(Y ~ X + I(X^2) + I(X^3), data = dat_past)\n    pred <- conformal(\n        model = model,\n        newdata = dat_future,\n        alpha = .05)\n    coverage <- pred$Y > pred$conf.low & pred$Y < pred$conf.high\n    return(coverage)\n}\n\ncoverage <- replicate(1000, simulate())\nmean(coverage)\n\nN <- 1000\nX <- seq(-3, 3, length.out = N)\npast <- data.frame(\n    X = X,\n    Y = X + X^2 + X^3 + rnorm(N))\n\nX <- seq(-3, 3, length.out = N)\nfuture <- data.frame(\n    X = X,\n    Y = X + X^2 + X^3 + rnorm(N))\nmodel <- rq(Y ~ X + I(X^2) + I(X^3), data = past)\nconf <- conformal(model, newdata = future)\n\nggplot(conf) +\n    geom_ribbon(aes(x = X, ymin = conf.low, ymax = conf.high), alpha = .3) +\n    geom_ribbon(aes(x = X, ymin = predicted.low, ymax = predicted.high), fill = \"orange\") +\n    geom_point(aes(x = X, y = Y), alpha = .3) +\n    ggtitle(\"Grey: Conformal prediction set\\nOrange: Quantile regression interval\")\n```\n\n= References\n<references>\n- Samii, Cyrus. \"Conformal Inference Tutorial.\"\n  https:/\\/cdsamii.github.io/cds-demos/conformal/conformal-tutorial.html\n- Angelopoulos, Anastasios N., and Stephen Bates. \"A Gentle Introduction\n  to Conformal Prediction and Distribution-Free Uncertainty\n  Quantification.\" arXiv, September 3, 2022.\n  https:/\\/doi.org/10.48550/arXiv.2107.07511.\n- Lei, Jing, Max G'Sell, Alessandro Rinaldo, Ryan J. Tibshirani, and\n  Larry Wasserman. \"Distribution-Free Predictive Inference for\n  Regression.\" Journal of the American Statistical Association 113, no.\n  523 (July 3, 2018): 1094--1111.\n  https:/\\/doi.org/10.1080/01621459.2017.1307116.\n- Romano, Yaniv, Evan Patterson, and Emmanuel Candes. \"Conformalized\n  Quantile Regression.\" In Advances in Neural Information Processing\n  Systems, Vol. 32. Curran Associates, Inc., 2019.\n  https:/\\/proceedings.neurips.cc/paper/2019/hash/5103c3584b063c431bd1268e9b5e76fb-Abstract.html.\n- Shafer, Glenn, and Vladimir Vovk. \"A Tutorial on Conformal\n  Prediction.\" arXiv, June 21, 2007.\n  https:/\\/doi.org/10.48550/arXiv.0706.3188.\n"</script>
 </head><body>
     <header class="academic-topbar">
@@ -843,27 +839,35 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
                 <span>Vincent Arel-Bundock</span>
                 
             </a>
-            <button class="academic-nav-toggle outline secondary" type="button" aria-controls="academic-menu" aria-expanded="false" aria-label="Toggle navigation">
+            <a class="academic-nav-toggle outline secondary" href="#academic-menu" aria-controls="academic-menu" aria-expanded="false" aria-label="Toggle navigation">
                 <span aria-hidden="true"></span>
                 <span aria-hidden="true"></span>
                 <span aria-hidden="true"></span>
-            </button>
+            </a>
             <div id="academic-menu" class="academic-menu">
                 
-                <a href="../../research.html">Research</a>
+                                <a href="../../research.html" aria-label="Research">Research</a>
                 
-                <a href="/files/arel-bundock_cv.pdf">CV</a>
+                                <a href="/files/arel-bundock_cv.pdf" aria-label="CV">CV</a>
                 
-                <a href="../../books.html">Books</a>
+                                <a href="../../books.html" aria-label="Books">Books</a>
                 
-                <a href="../../code.html">Code</a>
+                                <a href="../../code.html" aria-label="Code">Code</a>
                 
-                <a href="../../data.html">Data</a>
+                                <a href="../../data.html" aria-label="Data">Data</a>
                 
-                <a href="../../blog.html">Blog</a>
+                                <a href="../../blog.html" aria-label="Blog">Blog</a>
                 
                 
                 
+                                <a href="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en" aria-label="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M5.242 13.769L0 9.5L12 0l12 9.5l-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269M12 10a7 7 0 1 0 0 14a7 7 0 0 0 0-14"/></svg></span></a>
+                
+                                <a href="https://www.github.com/vincentarelbundock" aria-label="https://www.github.com/vincentarelbundock"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span></a>
+                
+                                <a href="mailto:vincent.arel-bundock@umontreal.ca" aria-label="mailto:vincent.arel-bundock@umontreal.ca"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></svg></span></a>
+                
+                
+                <button class="academic-theme-toggle outline secondary" type="button" aria-label="Theme" title="Theme" data-calepin-theme-toggle data-calepin-theme-storage-key="calepin-academic-theme">Theme</button>
                 
                 <select class="academic-language-picker" aria-label="Language" data-calepin-language-picker>
                     
@@ -874,274 +878,273 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
                 </select>
                 
                 
-                <button id="academic-theme-toggle" class="academic-theme-toggle outline secondary" type="button" aria-label="Theme: Auto" title="Theme: Auto" data-calepin-theme-toggle data-calepin-theme-storage-key="calepin-academic-theme">
-                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18" fill="currentColor" opacity="0.32" stroke="none"></path></svg>
-                </button>
             </div>
         </nav>
     </header>
-    <main class="academic-main">
-        <h2 id="distribution-free-prediction-intervals-with-conformal-inference-using-r">Distribution-Free Prediction Intervals with Conformal Inference using <code>R</code></h2><p>Warning: This notebook is <em>not</em> authoritative. I am very new to conformal inference, and this is just my attempt to work things out (in public). Let me know if you spot mistakes.</p><p>Conformal prediction is</p><blockquote>“a user-friendly paradigm for creating statistically rigorous uncertainty sets/intervals for the predictions of such models. Critically, the sets are valid in a distribution-free sense: they possess explicit, non-asymptotic guarantees even without distributional assumptions or model assumptions (Angelopoulos &amp; Bates, 2022)”</blockquote><p>This is kind of amazing. As I show below, we can get prediction sets with good coverage <em>even if our model is misspecified!</em> The main caveats appear to be that we need iid (or exchangeable) data, and that the tightness of the prediction set will be determined by the quality of a “conformity score” function and of the initial estimator.</p><p>This notebook shows several worked examples of split conformal inference, using different score functions to build predictions sets about a mean, linear regression, logitistic regression, and quantile regression. We will only focus on computation; for theory and intuition, interested readers can turn to the reference list at the end of this notebook.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">library</span>(ggplot2)
-<span class="calepin-syntax-function">library</span>(insight)
-<span class="calepin-syntax-function">library</span>(quantreg)
-<span class="calepin-syntax-function">library</span>(patchwork)
-<span class="calepin-syntax-function">library</span>(marginaleffects)</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>package ‘ggplot2’ was built under R version 4.5.2</code></pre></div><h2 id="mean">Mean</h2><p>Take two samples <math><mi>𝑋</mi></math> and <math><mi>𝑍</mi></math> of length <math><mi>𝑛</mi></math>, produced by the same data generating process. Our goal is to use the information in <math><mi>𝑋</mi></math> to build a prediction set which will cover a proportion of <math><mi>𝑍</mi></math> equal to <math><mn>1</mn><mo>−</mo><mi>𝛼</mi></math>, for a user-specified error rate <math><mi>𝛼</mi></math>. To achieve this, we proceed as follows:</p><ol><li>Split <math><mi>𝑋</mi></math> into two roughly equal-sized training and calibration datasets.</li><li>Using the training set, estimate the mean <math><msub><mover accent="true"><mi>𝑋</mi><mo>̄</mo></mover><mi>𝑡</mi></msub></math>.</li><li><p>Using the calibration set, estimate the “conformity score” of each observation.</p><ul><li>The conformity score measures the extent to which observations in the calibration set “conform” to the model estimated in the training set.</li><li>More “informative” conformity score functions tend to produce tighter prediction sets.</li><li>In this example, we use the squared deviation from the training mean as the score.</li></ul></li><li>Sort observations in the calibration set by their score and let <math><mi>𝑑</mi></math> equal the absolute residual of the <math><msup><mi>𝑘</mi><mrow><mi>𝑡</mi><mi>ℎ</mi></mrow></msup></math> element of the calibration set, with <math><mi>𝑘</mi><mo>=</mo><mo form="prefix" stretchy="false">(</mo><mi>𝑛</mi><mi>/</mi><mn>2</mn><mo>+</mo><mn>1</mn><mo form="postfix" stretchy="false">)</mo><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>𝛼</mi><mo stretchy="false">)</mo></math>.</li><li>Prediction set: <math><mo stretchy="false">[</mo><msub><mover accent="true"><mi>𝑋</mi><mo>̄</mo></mover><mi>𝑡</mi></msub><mo>−</mo><mi>𝑑</mi><mo>,</mo><msub><mover accent="true"><mi>𝑋</mi><mo>̄</mo></mover><mi>𝑡</mi></msub><mo>+</mo><mi>𝑑</mi><mo stretchy="false">]</mo></math></li></ol><h5 id="code">Code</h5><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">conformal</span> &lt;- function(<span class="calepin-syntax-parameter">X</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">alpha</span> = <span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">05</span>) {
-    <span class="calepin-syntax-operator">#</span> split the original data randomly in two roughly equal parts
-    idx &lt;- <span class="calepin-syntax-function">sample</span>(<span class="calepin-syntax-function">c</span>(<span class="calepin-syntax-function">rep</span>(FALSE<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">floor</span>(<span class="calepin-syntax-function">length</span>(X) <span class="calepin-syntax-operator">/</span> <span class="calepin-syntax-number">2</span>))<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">rep</span>(TRUE<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">ceiling</span>(<span class="calepin-syntax-function">length</span>(X) <span class="calepin-syntax-operator">/</span> <span class="calepin-syntax-number">2</span>))))
-    X_train &lt;- X[idx]
-    X_calib &lt;- X[<span class="calepin-syntax-operator">!</span>idx]
-    <span class="calepin-syntax-operator">#</span> fit a new model in the training set
-    X_bar &lt;- <span class="calepin-syntax-function">mean</span>(X_train)
-    <span class="calepin-syntax-operator">#</span> conformity score in calibration set: squared residual
-    <span class="calepin-syntax-operator">#</span> d: absolute residual
-    conf &lt;- <span class="calepin-syntax-function">data.frame</span>(
-        <span class="calepin-syntax-parameter">d</span> = <span class="calepin-syntax-function">abs</span>(X_calib <span class="calepin-syntax-operator">-</span> X_bar)<span class="calepin-syntax-operator">,</span>
-        <span class="calepin-syntax-parameter">score</span> = (X_calib <span class="calepin-syntax-operator">-</span> X_bar)<span class="calepin-syntax-operator">^</span><span class="calepin-syntax-number">2</span>)
-    <span class="calepin-syntax-operator">#</span> nth conformity score and d
-    conf &lt;- conf[<span class="calepin-syntax-function">order</span>(conf$score)<span class="calepin-syntax-operator">,</span> ]
-    idx &lt;- <span class="calepin-syntax-function">ceiling</span>(((<span class="calepin-syntax-function">length</span>(X) <span class="calepin-syntax-operator">/</span> <span class="calepin-syntax-number">2</span>) <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-number">1</span>) <span class="calepin-syntax-operator">*</span> (<span class="calepin-syntax-number">1</span> <span class="calepin-syntax-operator">-</span> alpha))
-    d &lt;- conf$d[idx]
-    <span class="calepin-syntax-operator">#</span> bounds
-    out &lt;- <span class="calepin-syntax-function">c</span>(X_bar <span class="calepin-syntax-operator">-</span> d<span class="calepin-syntax-operator">,</span> X_bar <span class="calepin-syntax-operator">+</span> d)
+    <main class="academic-main" data-pagefind-body>
+        <h2 id="distribution-free-prediction-intervals-with-conformal-inference-using-r">Distribution-Free Prediction Intervals with Conformal Inference using <code>R</code></h2><p>Warning: This notebook is <em>not</em> authoritative. I am very new to conformal inference, and this is just my attempt to work things out (in public). Let me know if you spot mistakes.</p><p>Conformal prediction is</p><blockquote>“a user-friendly paradigm for creating statistically rigorous uncertainty sets/intervals for the predictions of such models. Critically, the sets are valid in a distribution-free sense: they possess explicit, non-asymptotic guarantees even without distributional assumptions or model assumptions (Angelopoulos &amp; Bates, 2022)”</blockquote><p>This is kind of amazing. As I show below, we can get prediction sets with good coverage <em>even if our model is misspecified!</em> The main caveats appear to be that we need iid (or exchangeable) data, and that the tightness of the prediction set will be determined by the quality of a “conformity score” function and of the initial estimator.</p><p>This notebook shows several worked examples of split conformal inference, using different score functions to build predictions sets about a mean, linear regression, logitistic regression, and quantile regression. We will only focus on computation; for theory and intuition, interested readers can turn to the reference list at the end of this notebook.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">library</span>(ggplot2)
+<span class="calepin-syntax-t1">library</span>(insight)
+<span class="calepin-syntax-t1">library</span>(quantreg)
+<span class="calepin-syntax-t1">library</span>(patchwork)
+<span class="calepin-syntax-t1">library</span>(marginaleffects)</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>package ‘ggplot2’ was built under R version 4.5.2</code></pre></div><h2 id="mean">Mean</h2><p>Take two samples <math><mi>𝑋</mi></math> and <math><mi>𝑍</mi></math> of length <math><mi>𝑛</mi></math>, produced by the same data generating process. Our goal is to use the information in <math><mi>𝑋</mi></math> to build a prediction set which will cover a proportion of <math><mi>𝑍</mi></math> equal to <math><mn>1</mn><mo>−</mo><mi>𝛼</mi></math>, for a user-specified error rate <math><mi>𝛼</mi></math>. To achieve this, we proceed as follows:</p><ol><li>Split <math><mi>𝑋</mi></math> into two roughly equal-sized training and calibration datasets.</li><li>Using the training set, estimate the mean <math><msub><mover accent="true"><mi>𝑋</mi><mo>̄</mo></mover><mi>𝑡</mi></msub></math>.</li><li><p>Using the calibration set, estimate the “conformity score” of each observation.</p><ul><li>The conformity score measures the extent to which observations in the calibration set “conform” to the model estimated in the training set.</li><li>More “informative” conformity score functions tend to produce tighter prediction sets.</li><li>In this example, we use the squared deviation from the training mean as the score.</li></ul></li><li>Sort observations in the calibration set by their score and let <math><mi>𝑑</mi></math> equal the absolute residual of the <math><msup><mi>𝑘</mi><mrow><mi>𝑡</mi><mi>ℎ</mi></mrow></msup></math> element of the calibration set, with <math><mi>𝑘</mi><mo>=</mo><mo form="prefix" stretchy="false">(</mo><mi>𝑛</mi><mi>/</mi><mn>2</mn><mo>+</mo><mn>1</mn><mo form="postfix" stretchy="false">)</mo><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>𝛼</mi><mo stretchy="false">)</mo></math>.</li><li>Prediction set: <math><mo stretchy="false">[</mo><msub><mover accent="true"><mi>𝑋</mi><mo>̄</mo></mover><mi>𝑡</mi></msub><mo>−</mo><mi>𝑑</mi><mo>,</mo><msub><mover accent="true"><mi>𝑋</mi><mo>̄</mo></mover><mi>𝑡</mi></msub><mo>+</mo><mi>𝑑</mi><mo stretchy="false">]</mo></math></li></ol><h5 id="code">Code</h5><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">conformal</span> <span class="calepin-syntax-t4">&lt;-</span> function(<span class="calepin-syntax-t5">X</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">alpha</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">05</span>) {
+    <span class="calepin-syntax-t3">#</span> split the original data randomly in two roughly equal parts
+    idx <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">sample</span>(<span class="calepin-syntax-t1">c</span>(<span class="calepin-syntax-t1">rep</span>(FALSE<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">floor</span>(<span class="calepin-syntax-t1">length</span>(X) <span class="calepin-syntax-t3">/</span> <span class="calepin-syntax-t2">2</span>))<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">rep</span>(TRUE<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">ceiling</span>(<span class="calepin-syntax-t1">length</span>(X) <span class="calepin-syntax-t3">/</span> <span class="calepin-syntax-t2">2</span>))))
+    X_train <span class="calepin-syntax-t4">&lt;-</span> X[idx]
+    X_calib <span class="calepin-syntax-t4">&lt;-</span> X[<span class="calepin-syntax-t3">!</span>idx]
+    <span class="calepin-syntax-t3">#</span> fit a new model in the training set
+    X_bar <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">mean</span>(X_train)
+    <span class="calepin-syntax-t3">#</span> conformity score in calibration set: squared residual
+    <span class="calepin-syntax-t3">#</span> d: absolute residual
+    conf <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">data.frame</span>(
+        <span class="calepin-syntax-t5">d</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">abs</span>(X_calib <span class="calepin-syntax-t3">-</span> X_bar)<span class="calepin-syntax-t3">,</span>
+        <span class="calepin-syntax-t5">score</span> <span class="calepin-syntax-t4">=</span> (X_calib <span class="calepin-syntax-t3">-</span> X_bar)<span class="calepin-syntax-t3">^</span><span class="calepin-syntax-t2">2</span>)
+    <span class="calepin-syntax-t3">#</span> nth conformity score and d
+    conf <span class="calepin-syntax-t4">&lt;-</span> conf[<span class="calepin-syntax-t1">order</span>(conf$score)<span class="calepin-syntax-t3">,</span> ]
+    idx <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">ceiling</span>(((<span class="calepin-syntax-t1">length</span>(X) <span class="calepin-syntax-t3">/</span> <span class="calepin-syntax-t2">2</span>) <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t2">1</span>) <span class="calepin-syntax-t3">*</span> (<span class="calepin-syntax-t2">1</span> <span class="calepin-syntax-t3">-</span> alpha))
+    d <span class="calepin-syntax-t4">&lt;-</span> conf$d[idx]
+    <span class="calepin-syntax-t3">#</span> bounds
+    out <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">c</span>(X_bar <span class="calepin-syntax-t3">-</span> d<span class="calepin-syntax-t3">,</span> X_bar <span class="calepin-syntax-t3">+</span> d)
     return(out)
-}</code></pre></div><h5 id="prediction-sets">Prediction sets</h5><p>Now we can call the <code>conform()</code> function to compute prediction sets for arbitrary <math><mi>𝑋</mi></math> vectors. Of course, the results will differ based on the mean and standard deviation of our datasets:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">conformal</span>(<span class="calepin-syntax-function">rnorm</span>(<span class="calepin-syntax-number">100</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">mean</span> = <span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">sd</span> = <span class="calepin-syntax-number">1</span>))
-<span class="calepin-syntax-function">conformal</span>(<span class="calepin-syntax-function">rnorm</span>(<span class="calepin-syntax-number">100</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">mean</span> = <span class="calepin-syntax-number">10</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">sd</span> = <span class="calepin-syntax-number">1</span>))
-<span class="calepin-syntax-function">conformal</span>(<span class="calepin-syntax-function">rnorm</span>(<span class="calepin-syntax-number">100</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">mean</span> = <span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">sd</span> = <span class="calepin-syntax-number">10</span>))</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] -1.951581  1.795722</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1]  7.913541 12.206248</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] -15.20612  17.84528</code></pre></div><h5 id="coverage">Coverage</h5><p>We can check the coverage of those bounds by running some simulations. The next function generates two separate samples: <math><mi>𝑋</mi></math> and <math><mi>𝑍</mi></math>. Then, it builds prediction sets using <math><mi>𝑋</mi></math>, and checks if the values in <math><mi>𝑍</mi></math> fall within the bounds of that set. Finally, we report the mean covedrage across 1000 simulations. We repeat the experiment a few times with different parameters of the data generation function, and with :</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">simulate</span> &lt;- function(<span class="calepin-syntax-parameter">mean</span> = <span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">sd</span> = <span class="calepin-syntax-number">1</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">N</span> = <span class="calepin-syntax-number">1000</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">alpha</span> = <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">05</span>) {
-    X &lt;- <span class="calepin-syntax-function">rnorm</span>(N<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">mean</span> = mean<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">sd</span> = sd)
-    Z &lt;- <span class="calepin-syntax-function">rnorm</span>(N<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">mean</span> = mean<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">sd</span> = sd)
-    bounds &lt;- <span class="calepin-syntax-function">conformal</span>(X<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">alpha</span> = alpha)
-    out &lt;- Z <span class="calepin-syntax-operator">></span> bounds[<span class="calepin-syntax-number">1</span>] <span class="calepin-syntax-operator">&amp;</span> Z <span class="calepin-syntax-operator">&lt;</span> bounds[<span class="calepin-syntax-number">2</span>]
+}</code></pre></div><h5 id="prediction-sets">Prediction sets</h5><p>Now we can call the <code>conform()</code> function to compute prediction sets for arbitrary <math><mi>𝑋</mi></math> vectors. Of course, the results will differ based on the mean and standard deviation of our datasets:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">conformal</span>(<span class="calepin-syntax-t1">rnorm</span>(<span class="calepin-syntax-t2">100</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">mean</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">sd</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">1</span>))
+<span class="calepin-syntax-t1">conformal</span>(<span class="calepin-syntax-t1">rnorm</span>(<span class="calepin-syntax-t2">100</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">mean</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">10</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">sd</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">1</span>))
+<span class="calepin-syntax-t1">conformal</span>(<span class="calepin-syntax-t1">rnorm</span>(<span class="calepin-syntax-t2">100</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">mean</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">sd</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">10</span>))</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] -1.760369  1.738763</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1]  7.788824 12.135834</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] -24.67892  24.59010</code></pre></div><h5 id="coverage">Coverage</h5><p>We can check the coverage of those bounds by running some simulations. The next function generates two separate samples: <math><mi>𝑋</mi></math> and <math><mi>𝑍</mi></math>. Then, it builds prediction sets using <math><mi>𝑋</mi></math>, and checks if the values in <math><mi>𝑍</mi></math> fall within the bounds of that set. Finally, we report the mean covedrage across 1000 simulations. We repeat the experiment a few times with different parameters of the data generation function, and with :</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">simulate</span> <span class="calepin-syntax-t4">&lt;-</span> function(<span class="calepin-syntax-t5">mean</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">sd</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">N</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">1000</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">alpha</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">05</span>) {
+    X <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">rnorm</span>(N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">mean</span> <span class="calepin-syntax-t4">=</span> mean<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">sd</span> <span class="calepin-syntax-t4">=</span> sd)
+    Z <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">rnorm</span>(N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">mean</span> <span class="calepin-syntax-t4">=</span> mean<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">sd</span> <span class="calepin-syntax-t4">=</span> sd)
+    bounds <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">conformal</span>(X<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">alpha</span> <span class="calepin-syntax-t4">=</span> alpha)
+    out <span class="calepin-syntax-t4">&lt;-</span> Z <span class="calepin-syntax-t3">></span> bounds[<span class="calepin-syntax-t2">1</span>] <span class="calepin-syntax-t3">&amp;</span> Z <span class="calepin-syntax-t3">&lt;</span> bounds[<span class="calepin-syntax-t2">2</span>]
     return(out)
 }
 
-<span class="calepin-syntax-operator">#</span> Different DGP parameters
-<span class="calepin-syntax-function">mean</span>(<span class="calepin-syntax-function">replicate</span>(<span class="calepin-syntax-number">1000</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">simulate</span>()))
+<span class="calepin-syntax-t3">#</span> Different DGP parameters
+<span class="calepin-syntax-t1">mean</span>(<span class="calepin-syntax-t1">replicate</span>(<span class="calepin-syntax-t2">1000</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">simulate</span>()))
 
-<span class="calepin-syntax-function">mean</span>(<span class="calepin-syntax-function">replicate</span>(<span class="calepin-syntax-number">1000</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">simulate</span>(<span class="calepin-syntax-parameter">mean</span> = <span class="calepin-syntax-number">10</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">sd</span> = <span class="calepin-syntax-number">1</span>)))
+<span class="calepin-syntax-t1">mean</span>(<span class="calepin-syntax-t1">replicate</span>(<span class="calepin-syntax-t2">1000</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">simulate</span>(<span class="calepin-syntax-t5">mean</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">10</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">sd</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">1</span>)))
 
-<span class="calepin-syntax-function">mean</span>(<span class="calepin-syntax-function">replicate</span>(<span class="calepin-syntax-number">1000</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">simulate</span>(<span class="calepin-syntax-parameter">mean</span> = <span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">sd</span> = <span class="calepin-syntax-number">10</span>)))
+<span class="calepin-syntax-t1">mean</span>(<span class="calepin-syntax-t1">replicate</span>(<span class="calepin-syntax-t2">1000</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">simulate</span>(<span class="calepin-syntax-t5">mean</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">sd</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">10</span>)))
 
-<span class="calepin-syntax-operator">#</span> Different error rate
-<span class="calepin-syntax-function">mean</span>(<span class="calepin-syntax-function">replicate</span>(<span class="calepin-syntax-number">1000</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">simulate</span>(<span class="calepin-syntax-parameter">alpha</span> = <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">1</span>)))</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 0.949947</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 0.949369</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 0.949673</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 0.900686</code></pre></div><p>In all cases, the average coverage hovers around <math><mn>1</mn><mo>−</mo><mi>𝛼</mi></math>.</p><h2 id="linear-regression">Linear regression</h2><p>To build prediction sets for a linear regression model, we proceed in the same was as above. Fit a model in the training set, and use quantiles of the residuals in the calibration set to construct bounds.</p><h5 id="code-2">Code</h5><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">conformal</span> &lt;- function(<span class="calepin-syntax-parameter">model</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">newdata</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">alpha</span> = <span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">05</span>) {
-    <span class="calepin-syntax-operator">#</span> compute bounds using the original data and model
-    dat &lt;- insight::<span class="calepin-syntax-function">get_data</span>(model)
-    response &lt;- insight::<span class="calepin-syntax-function">find_response</span>(model)
-    <span class="calepin-syntax-operator">#</span> split the original data randomly in two roughly equal parts
-    idx &lt;- <span class="calepin-syntax-function">sample</span>(<span class="calepin-syntax-function">c</span>(<span class="calepin-syntax-function">rep</span>(FALSE<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">floor</span>(<span class="calepin-syntax-function">nrow</span>(dat) <span class="calepin-syntax-operator">/</span> <span class="calepin-syntax-number">2</span>))<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">rep</span>(TRUE<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">ceiling</span>(<span class="calepin-syntax-function">nrow</span>(dat) <span class="calepin-syntax-operator">/</span> <span class="calepin-syntax-number">2</span>))))
-    dat_train &lt;- dat[idx<span class="calepin-syntax-operator">,</span> ]
-    dat_calib &lt;- dat[<span class="calepin-syntax-operator">!</span>idx<span class="calepin-syntax-operator">,</span> ]
-    <span class="calepin-syntax-operator">#</span> fit a new model in training split
-    mod &lt;- <span class="calepin-syntax-function">update</span>(model<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">data</span> = dat_train)
-    <span class="calepin-syntax-operator">#</span> conformity score in calibration split: squared residuals
-    <span class="calepin-syntax-operator">#</span> d: absolute residuals
-    conf &lt;- <span class="calepin-syntax-function">predictions</span>(
-        mod<span class="calepin-syntax-operator">,</span>
-        <span class="calepin-syntax-parameter">vcov</span> = FALSE<span class="calepin-syntax-operator">,</span>
-        <span class="calepin-syntax-parameter">newdata</span> = dat_calib)
-    conf$score &lt;- <span class="calepin-syntax-function">residuals</span>(mod)<span class="calepin-syntax-operator">^</span><span class="calepin-syntax-number">2</span>
-    conf$d &lt;- <span class="calepin-syntax-function">abs</span>(<span class="calepin-syntax-function">residuals</span>(mod))
-    <span class="calepin-syntax-operator">#</span> nth conformity score and d
-    conf &lt;- conf[<span class="calepin-syntax-function">order</span>(conf$score)<span class="calepin-syntax-operator">,</span> ]
-    idx &lt;- <span class="calepin-syntax-function">ceiling</span>(((<span class="calepin-syntax-function">nrow</span>(dat) <span class="calepin-syntax-operator">/</span> <span class="calepin-syntax-number">2</span>) <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-number">1</span>) <span class="calepin-syntax-operator">*</span> (<span class="calepin-syntax-number">1</span> <span class="calepin-syntax-operator">-</span> alpha))
-    d &lt;- conf$d[idx]
-    <span class="calepin-syntax-operator">#</span> add bounds around predictions made on new data
-    out &lt;- <span class="calepin-syntax-function">predictions</span>(
-        mod<span class="calepin-syntax-operator">,</span>
-        <span class="calepin-syntax-parameter">vcov</span> = FALSE<span class="calepin-syntax-operator">,</span>
-        <span class="calepin-syntax-parameter">newdata</span> = newdata)
-    out$conf.low &lt;- out$estimate <span class="calepin-syntax-operator">-</span> d
-    out$conf.high &lt;- out$estimate <span class="calepin-syntax-operator">+</span> d
+<span class="calepin-syntax-t3">#</span> Different error rate
+<span class="calepin-syntax-t1">mean</span>(<span class="calepin-syntax-t1">replicate</span>(<span class="calepin-syntax-t2">1000</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">simulate</span>(<span class="calepin-syntax-t5">alpha</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">1</span>)))</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 0.949968</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 0.949647</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 0.950044</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 0.900529</code></pre></div><p>In all cases, the average coverage hovers around <math><mn>1</mn><mo>−</mo><mi>𝛼</mi></math>.</p><h2 id="linear-regression">Linear regression</h2><p>To build prediction sets for a linear regression model, we proceed in the same was as above. Fit a model in the training set, and use quantiles of the residuals in the calibration set to construct bounds.</p><h5 id="code-2">Code</h5><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">conformal</span> <span class="calepin-syntax-t4">&lt;-</span> function(<span class="calepin-syntax-t5">model</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">newdata</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">alpha</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">05</span>) {
+    <span class="calepin-syntax-t3">#</span> compute bounds using the original data and model
+    dat <span class="calepin-syntax-t4">&lt;-</span> insight::<span class="calepin-syntax-t1">get_data</span>(model)
+    response <span class="calepin-syntax-t4">&lt;-</span> insight::<span class="calepin-syntax-t1">find_response</span>(model)
+    <span class="calepin-syntax-t3">#</span> split the original data randomly in two roughly equal parts
+    idx <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">sample</span>(<span class="calepin-syntax-t1">c</span>(<span class="calepin-syntax-t1">rep</span>(FALSE<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">floor</span>(<span class="calepin-syntax-t1">nrow</span>(dat) <span class="calepin-syntax-t3">/</span> <span class="calepin-syntax-t2">2</span>))<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">rep</span>(TRUE<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">ceiling</span>(<span class="calepin-syntax-t1">nrow</span>(dat) <span class="calepin-syntax-t3">/</span> <span class="calepin-syntax-t2">2</span>))))
+    dat_train <span class="calepin-syntax-t4">&lt;-</span> dat[idx<span class="calepin-syntax-t3">,</span> ]
+    dat_calib <span class="calepin-syntax-t4">&lt;-</span> dat[<span class="calepin-syntax-t3">!</span>idx<span class="calepin-syntax-t3">,</span> ]
+    <span class="calepin-syntax-t3">#</span> fit a new model in training split
+    mod <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">update</span>(model<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">data</span> <span class="calepin-syntax-t4">=</span> dat_train)
+    <span class="calepin-syntax-t3">#</span> conformity score in calibration split: squared residuals
+    <span class="calepin-syntax-t3">#</span> d: absolute residuals
+    conf <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">predictions</span>(
+        mod<span class="calepin-syntax-t3">,</span>
+        <span class="calepin-syntax-t5">vcov</span> <span class="calepin-syntax-t4">=</span> FALSE<span class="calepin-syntax-t3">,</span>
+        <span class="calepin-syntax-t5">newdata</span> <span class="calepin-syntax-t4">=</span> dat_calib)
+    conf$score <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">residuals</span>(mod)<span class="calepin-syntax-t3">^</span><span class="calepin-syntax-t2">2</span>
+    conf$d <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">abs</span>(<span class="calepin-syntax-t1">residuals</span>(mod))
+    <span class="calepin-syntax-t3">#</span> nth conformity score and d
+    conf <span class="calepin-syntax-t4">&lt;-</span> conf[<span class="calepin-syntax-t1">order</span>(conf$score)<span class="calepin-syntax-t3">,</span> ]
+    idx <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">ceiling</span>(((<span class="calepin-syntax-t1">nrow</span>(dat) <span class="calepin-syntax-t3">/</span> <span class="calepin-syntax-t2">2</span>) <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t2">1</span>) <span class="calepin-syntax-t3">*</span> (<span class="calepin-syntax-t2">1</span> <span class="calepin-syntax-t3">-</span> alpha))
+    d <span class="calepin-syntax-t4">&lt;-</span> conf$d[idx]
+    <span class="calepin-syntax-t3">#</span> add bounds around predictions made on new data
+    out <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">predictions</span>(
+        mod<span class="calepin-syntax-t3">,</span>
+        <span class="calepin-syntax-t5">vcov</span> <span class="calepin-syntax-t4">=</span> FALSE<span class="calepin-syntax-t3">,</span>
+        <span class="calepin-syntax-t5">newdata</span> <span class="calepin-syntax-t4">=</span> newdata)
+    out$conf.low <span class="calepin-syntax-t4">&lt;-</span> out$estimate <span class="calepin-syntax-t3">-</span> d
+    out$conf.high <span class="calepin-syntax-t4">&lt;-</span> out$estimate <span class="calepin-syntax-t3">+</span> d
     return(out)
-}</code></pre></div><h5 id="illustration">Illustration</h5><p>Consider a correctly-specified linear regression model with polynomial terms, fit on simulated data:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">set.seed</span>(<span class="calepin-syntax-number">1024</span>)
+}</code></pre></div><h5 id="illustration">Illustration</h5><p>Consider a correctly-specified linear regression model with polynomial terms, fit on simulated data:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">set.seed</span>(<span class="calepin-syntax-t2">1024</span>)
 
-<span class="calepin-syntax-operator">#</span> simulate two datasets
-N &lt;- <span class="calepin-syntax-number">100</span>
+<span class="calepin-syntax-t3">#</span> simulate two datasets
+N <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t2">100</span>
 
-X &lt;- <span class="calepin-syntax-function">rnorm</span>(N)
-past &lt;- <span class="calepin-syntax-function">data.frame</span>(
-    <span class="calepin-syntax-parameter">X</span> = X<span class="calepin-syntax-operator">,</span>
-    <span class="calepin-syntax-parameter">Y</span> = X <span class="calepin-syntax-operator">+</span> X<span class="calepin-syntax-operator">^</span><span class="calepin-syntax-number">2</span> <span class="calepin-syntax-operator">+</span> X<span class="calepin-syntax-operator">^</span><span class="calepin-syntax-number">3</span> <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">rnorm</span>(N))
+X <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">rnorm</span>(N)
+past <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">data.frame</span>(
+    <span class="calepin-syntax-t5">X</span> <span class="calepin-syntax-t4">=</span> X<span class="calepin-syntax-t3">,</span>
+    <span class="calepin-syntax-t5">Y</span> <span class="calepin-syntax-t4">=</span> X <span class="calepin-syntax-t3">+</span> X<span class="calepin-syntax-t3">^</span><span class="calepin-syntax-t2">2</span> <span class="calepin-syntax-t3">+</span> X<span class="calepin-syntax-t3">^</span><span class="calepin-syntax-t2">3</span> <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">rnorm</span>(N))
 
-X &lt;- <span class="calepin-syntax-function">rnorm</span>(N)
-future &lt;- <span class="calepin-syntax-function">data.frame</span>(
-    <span class="calepin-syntax-parameter">X</span> = X<span class="calepin-syntax-operator">,</span>
-    <span class="calepin-syntax-parameter">Y</span> = X <span class="calepin-syntax-operator">+</span> X<span class="calepin-syntax-operator">^</span><span class="calepin-syntax-number">2</span> <span class="calepin-syntax-operator">+</span> X<span class="calepin-syntax-operator">^</span><span class="calepin-syntax-number">3</span> <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">rnorm</span>(N))
+X <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">rnorm</span>(N)
+future <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">data.frame</span>(
+    <span class="calepin-syntax-t5">X</span> <span class="calepin-syntax-t4">=</span> X<span class="calepin-syntax-t3">,</span>
+    <span class="calepin-syntax-t5">Y</span> <span class="calepin-syntax-t4">=</span> X <span class="calepin-syntax-t3">+</span> X<span class="calepin-syntax-t3">^</span><span class="calepin-syntax-t2">2</span> <span class="calepin-syntax-t3">+</span> X<span class="calepin-syntax-t3">^</span><span class="calepin-syntax-t2">3</span> <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">rnorm</span>(N))
 
-<span class="calepin-syntax-operator">#</span> fit model
-model &lt;- <span class="calepin-syntax-function">lm</span>(Y ~ X <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">I</span>(X<span class="calepin-syntax-operator">^</span><span class="calepin-syntax-number">2</span>) <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">I</span>(X<span class="calepin-syntax-operator">^</span><span class="calepin-syntax-number">3</span>)<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">data</span> = past)</code></pre></div><p>We first use the <code>predictions()</code> function from the <code>marginaleffects</code> package to build the usual confidence interval around fitted values (displayed in orange below). This interval captures uncertainty around the conditional mean function, but <em>not</em> the irreducible noise that is contained in individual observations. As such, this interval will undercover the predictions by a considerable amount. In contrast, the conformal sets provide adequate coverage for predicted values in new datasets.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-operator">#</span> predictions on a grid of predictions, using the original model
-pred &lt;- <span class="calepin-syntax-function">predictions</span>(model)
+<span class="calepin-syntax-t3">#</span> fit model
+model <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">lm</span>(Y ~ X <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">I</span>(X<span class="calepin-syntax-t3">^</span><span class="calepin-syntax-t2">2</span>) <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">I</span>(X<span class="calepin-syntax-t3">^</span><span class="calepin-syntax-t2">3</span>)<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">data</span> <span class="calepin-syntax-t4">=</span> past)</code></pre></div><p>We first use the <code>predictions()</code> function from the <code>marginaleffects</code> package to build the usual confidence interval around fitted values (displayed in orange below). This interval captures uncertainty around the conditional mean function, but <em>not</em> the irreducible noise that is contained in individual observations. As such, this interval will undercover the predictions by a considerable amount. In contrast, the conformal sets provide adequate coverage for predicted values in new datasets.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t3">#</span> predictions on a grid of predictions, using the original model
+pred <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">predictions</span>(model)
 
-<span class="calepin-syntax-operator">#</span> use conformal inference to build prediction sets
-conf &lt;- <span class="calepin-syntax-function">conformal</span>(model<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">newdata</span> = future)
+<span class="calepin-syntax-t3">#</span> use conformal inference to build prediction sets
+conf <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">conformal</span>(model<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">newdata</span> <span class="calepin-syntax-t4">=</span> future)
 
-<span class="calepin-syntax-operator">#</span> display results
-<span class="calepin-syntax-function">ggplot</span>(pred) <span class="calepin-syntax-operator">+</span>
-    <span class="calepin-syntax-function">geom_ribbon</span>(<span class="calepin-syntax-parameter">data</span> = conf<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">aes</span>(<span class="calepin-syntax-parameter">x</span> = X<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">ymin</span> = conf.low<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">ymax</span> = conf.high)<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">alpha</span> = <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">1</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">fill</span> = <span class="calepin-syntax-operator">"</span>black<span class="calepin-syntax-operator">"</span>) <span class="calepin-syntax-operator">+</span>
-    <span class="calepin-syntax-function">geom_ribbon</span>(<span class="calepin-syntax-function">aes</span>(<span class="calepin-syntax-parameter">x</span> = X<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">ymin</span> = conf.low<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">ymax</span> = conf.high)<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">fill</span> = <span class="calepin-syntax-operator">"</span>orange<span class="calepin-syntax-operator">"</span>) <span class="calepin-syntax-operator">+</span>
-    <span class="calepin-syntax-function">geom_point</span>(<span class="calepin-syntax-function">aes</span>(X<span class="calepin-syntax-operator">,</span> Y)<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">alpha</span> = <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">5</span>) <span class="calepin-syntax-operator">+</span>
-    <span class="calepin-syntax-function">geom_line</span>(<span class="calepin-syntax-function">aes</span>(X<span class="calepin-syntax-operator">,</span> estimate)) <span class="calepin-syntax-operator">+</span>
-    <span class="calepin-syntax-function">xlim</span>(<span class="calepin-syntax-operator">-</span><span class="calepin-syntax-number">2</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">2</span>)</code></pre></div><h5 id="coverage-and-misspecification">Coverage and Misspecification</h5><p>One great benefit of conformal inference is that it can yield prediction sets with valid coverage under very minimal assumptions, and even when the model is misspecified. The function below simulates data based on a linear model with polynomial terms. Then, it constructs bounds using two different models: a correctly specified model and a misspecified model without polynomial terms.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">simulate</span> &lt;- function(<span class="calepin-syntax-parameter">misspecified</span> = FALSE<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">N</span> = <span class="calepin-syntax-number">1000</span>) {
-    <span class="calepin-syntax-operator">#</span> past: data used to compute bounds 
-    X &lt;- <span class="calepin-syntax-function">rnorm</span>(N)
-    past &lt;- <span class="calepin-syntax-function">data.frame</span>(
-        <span class="calepin-syntax-parameter">X</span> = X<span class="calepin-syntax-operator">,</span>
-        <span class="calepin-syntax-parameter">Y</span> = X <span class="calepin-syntax-operator">+</span> X<span class="calepin-syntax-operator">^</span><span class="calepin-syntax-number">2</span> <span class="calepin-syntax-operator">+</span> X<span class="calepin-syntax-operator">^</span><span class="calepin-syntax-number">3</span> <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">rnorm</span>(N))
-    <span class="calepin-syntax-operator">#</span> future: data we want to predict on
-    X &lt;- <span class="calepin-syntax-function">rnorm</span>(N)
-    future &lt;- <span class="calepin-syntax-function">data.frame</span>(
-        <span class="calepin-syntax-parameter">X</span> = X<span class="calepin-syntax-operator">,</span>
-        <span class="calepin-syntax-parameter">Y</span> = X <span class="calepin-syntax-operator">+</span> X<span class="calepin-syntax-operator">^</span><span class="calepin-syntax-number">2</span> <span class="calepin-syntax-operator">+</span> X<span class="calepin-syntax-operator">^</span><span class="calepin-syntax-number">3</span> <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">rnorm</span>(N))
-    <span class="calepin-syntax-operator">#</span> misspecified model excludes polynomial terms
-    if (<span class="calepin-syntax-function">isTRUE</span>(misspecified)) {
-        model &lt;- <span class="calepin-syntax-function">lm</span>(Y ~ X <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">I</span>(X<span class="calepin-syntax-operator">^</span><span class="calepin-syntax-number">2</span>) <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">I</span>(X<span class="calepin-syntax-operator">^</span><span class="calepin-syntax-number">3</span>)<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">data</span> = past)
+<span class="calepin-syntax-t3">#</span> display results
+<span class="calepin-syntax-t1">ggplot</span>(pred) <span class="calepin-syntax-t3">+</span>
+    <span class="calepin-syntax-t1">geom_ribbon</span>(<span class="calepin-syntax-t5">data</span> <span class="calepin-syntax-t4">=</span> conf<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">aes</span>(<span class="calepin-syntax-t5">x</span> <span class="calepin-syntax-t4">=</span> X<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">ymin</span> <span class="calepin-syntax-t4">=</span> conf.low<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">ymax</span> <span class="calepin-syntax-t4">=</span> conf.high)<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">alpha</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">fill</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>black<span class="calepin-syntax-t3">"</span>) <span class="calepin-syntax-t3">+</span>
+    <span class="calepin-syntax-t1">geom_ribbon</span>(<span class="calepin-syntax-t1">aes</span>(<span class="calepin-syntax-t5">x</span> <span class="calepin-syntax-t4">=</span> X<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">ymin</span> <span class="calepin-syntax-t4">=</span> conf.low<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">ymax</span> <span class="calepin-syntax-t4">=</span> conf.high)<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">fill</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>orange<span class="calepin-syntax-t3">"</span>) <span class="calepin-syntax-t3">+</span>
+    <span class="calepin-syntax-t1">geom_point</span>(<span class="calepin-syntax-t1">aes</span>(X<span class="calepin-syntax-t3">,</span> Y)<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">alpha</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">5</span>) <span class="calepin-syntax-t3">+</span>
+    <span class="calepin-syntax-t1">geom_line</span>(<span class="calepin-syntax-t1">aes</span>(X<span class="calepin-syntax-t3">,</span> estimate)) <span class="calepin-syntax-t3">+</span>
+    <span class="calepin-syntax-t1">xlim</span>(<span class="calepin-syntax-t3">-</span><span class="calepin-syntax-t2">2</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">2</span>)</code></pre></div><h5 id="coverage-and-misspecification">Coverage and Misspecification</h5><p>One great benefit of conformal inference is that it can yield prediction sets with valid coverage under very minimal assumptions, and even when the model is misspecified. The function below simulates data based on a linear model with polynomial terms. Then, it constructs bounds using two different models: a correctly specified model and a misspecified model without polynomial terms.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">simulate</span> <span class="calepin-syntax-t4">&lt;-</span> function(<span class="calepin-syntax-t5">misspecified</span> <span class="calepin-syntax-t4">=</span> FALSE<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">N</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">1000</span>) {
+    <span class="calepin-syntax-t3">#</span> past: data used to compute bounds 
+    X <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">rnorm</span>(N)
+    past <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">data.frame</span>(
+        <span class="calepin-syntax-t5">X</span> <span class="calepin-syntax-t4">=</span> X<span class="calepin-syntax-t3">,</span>
+        <span class="calepin-syntax-t5">Y</span> <span class="calepin-syntax-t4">=</span> X <span class="calepin-syntax-t3">+</span> X<span class="calepin-syntax-t3">^</span><span class="calepin-syntax-t2">2</span> <span class="calepin-syntax-t3">+</span> X<span class="calepin-syntax-t3">^</span><span class="calepin-syntax-t2">3</span> <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">rnorm</span>(N))
+    <span class="calepin-syntax-t3">#</span> future: data we want to predict on
+    X <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">rnorm</span>(N)
+    future <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">data.frame</span>(
+        <span class="calepin-syntax-t5">X</span> <span class="calepin-syntax-t4">=</span> X<span class="calepin-syntax-t3">,</span>
+        <span class="calepin-syntax-t5">Y</span> <span class="calepin-syntax-t4">=</span> X <span class="calepin-syntax-t3">+</span> X<span class="calepin-syntax-t3">^</span><span class="calepin-syntax-t2">2</span> <span class="calepin-syntax-t3">+</span> X<span class="calepin-syntax-t3">^</span><span class="calepin-syntax-t2">3</span> <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">rnorm</span>(N))
+    <span class="calepin-syntax-t3">#</span> misspecified model excludes polynomial terms
+    if (<span class="calepin-syntax-t1">isTRUE</span>(misspecified)) {
+        model <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">lm</span>(Y ~ X <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">I</span>(X<span class="calepin-syntax-t3">^</span><span class="calepin-syntax-t2">2</span>) <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">I</span>(X<span class="calepin-syntax-t3">^</span><span class="calepin-syntax-t2">3</span>)<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">data</span> <span class="calepin-syntax-t4">=</span> past)
     } else {
-        model &lt;- <span class="calepin-syntax-function">lm</span>(Y ~ X<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">data</span> = past)
+        model <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">lm</span>(Y ~ X<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">data</span> <span class="calepin-syntax-t4">=</span> past)
     }
-    pred &lt;- <span class="calepin-syntax-function">conformal</span>(
-        <span class="calepin-syntax-parameter">model</span> = model<span class="calepin-syntax-operator">,</span>
-        <span class="calepin-syntax-parameter">newdata</span> = future<span class="calepin-syntax-operator">,</span>
-        <span class="calepin-syntax-parameter">alpha</span> = <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">05</span>)
-    coverage &lt;- pred$Y <span class="calepin-syntax-operator">></span> pred$conf.low <span class="calepin-syntax-operator">&amp;</span> pred$Y <span class="calepin-syntax-operator">&lt;</span> pred$conf.high
+    pred <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">conformal</span>(
+        <span class="calepin-syntax-t5">model</span> <span class="calepin-syntax-t4">=</span> model<span class="calepin-syntax-t3">,</span>
+        <span class="calepin-syntax-t5">newdata</span> <span class="calepin-syntax-t4">=</span> future<span class="calepin-syntax-t3">,</span>
+        <span class="calepin-syntax-t5">alpha</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">05</span>)
+    coverage <span class="calepin-syntax-t4">&lt;-</span> pred$Y <span class="calepin-syntax-t3">></span> pred$conf.low <span class="calepin-syntax-t3">&amp;</span> pred$Y <span class="calepin-syntax-t3">&lt;</span> pred$conf.high
     return(coverage)
 }
 
-<span class="calepin-syntax-operator">#</span> correct model
-coverage &lt;- <span class="calepin-syntax-function">replicate</span>(<span class="calepin-syntax-number">1000</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">simulate</span>())
-<span class="calepin-syntax-function">mean</span>(coverage)
+<span class="calepin-syntax-t3">#</span> correct model
+coverage <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">replicate</span>(<span class="calepin-syntax-t2">1000</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">simulate</span>())
+<span class="calepin-syntax-t1">mean</span>(coverage)
 
-<span class="calepin-syntax-operator">#</span> misspecified model
-coverage &lt;- <span class="calepin-syntax-function">replicate</span>(<span class="calepin-syntax-number">1000</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">simulate</span>(<span class="calepin-syntax-parameter">misspecified</span> = TRUE))
-<span class="calepin-syntax-function">mean</span>(coverage)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 0.948552</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 0.9482</code></pre></div><p>The coverage rate is about correct, even when the model is misspecified.</p><h2 id="logistic-regression">Logistic regression</h2><p>We can build prediction intervals for GLM models as well. For a logistic regression model, we modify the procedure above in 3 ways:</p><ol><li>Use the absolute deviance residuals for conformity scores.</li><li>Use the <math><msup><mi>𝑘</mi><mrow><mi>𝑡</mi><mi>ℎ</mi></mrow></msup></math> quantile of the partial residuals as <math><mi>𝑑</mi></math> value to build the bounds.</li><li>Make predictions on the link scale and backtransform them to make sure that the bounds stay in the <math><mo stretchy="false">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">]</mo></math> interval.</li></ol><p>Warning: I am not 100% confident in the choice of partial residuals for <math><mi>𝑑</mi></math> (mostly because I’m too lazy to read the <code>residuals.glm</code> documentation). If you can confirm or recommend something else, please let me know.</p><h5 id="code-3">Code</h5><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">conformal</span> &lt;- function(<span class="calepin-syntax-parameter">model</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">newdata</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">alpha</span> = <span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">05</span>) {
-    dat &lt;- insight::<span class="calepin-syntax-function">get_data</span>(model)
-    <span class="calepin-syntax-operator">#</span> split the original data randomly in two roughly equal parts
-    idx &lt;- <span class="calepin-syntax-function">sample</span>(<span class="calepin-syntax-function">c</span>(<span class="calepin-syntax-function">rep</span>(FALSE<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">floor</span>(<span class="calepin-syntax-function">nrow</span>(dat) <span class="calepin-syntax-operator">/</span> <span class="calepin-syntax-number">2</span>))<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">rep</span>(TRUE<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">ceiling</span>(<span class="calepin-syntax-function">nrow</span>(dat) <span class="calepin-syntax-operator">/</span> <span class="calepin-syntax-number">2</span>))))
-    dat_train &lt;- dat[idx<span class="calepin-syntax-operator">,</span> ]
-    dat_calib &lt;- dat[<span class="calepin-syntax-operator">!</span>idx<span class="calepin-syntax-operator">,</span> ]
-    <span class="calepin-syntax-operator">#</span> fit a new model on split 1
-    mod &lt;- <span class="calepin-syntax-function">update</span>(model<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">data</span> = dat_train)
-    <span class="calepin-syntax-operator">#</span> conformity score in split 2: absolute residuals
-    conf &lt;- <span class="calepin-syntax-function">predictions</span>(
-        mod<span class="calepin-syntax-operator">,</span>
-        <span class="calepin-syntax-parameter">vcov</span> = FALSE<span class="calepin-syntax-operator">,</span>
-        <span class="calepin-syntax-parameter">newdata</span> = dat_calib)
-    conf$score &lt;- <span class="calepin-syntax-function">abs</span>(<span class="calepin-syntax-function">residuals</span>(mod<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">type</span> = <span class="calepin-syntax-operator">"</span>deviance<span class="calepin-syntax-operator">"</span>))
-    conf$d &lt;- <span class="calepin-syntax-function">abs</span>(<span class="calepin-syntax-function">residuals</span>(mod<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">type</span> = <span class="calepin-syntax-operator">"</span>partial<span class="calepin-syntax-operator">"</span>))
-    <span class="calepin-syntax-operator">#</span> nth conformity score and d
-    conf &lt;- conf[<span class="calepin-syntax-function">order</span>(conf$score)<span class="calepin-syntax-operator">,</span> ]
-    idx &lt;- <span class="calepin-syntax-function">ceiling</span>(((<span class="calepin-syntax-function">nrow</span>(dat) <span class="calepin-syntax-operator">/</span> <span class="calepin-syntax-number">2</span>) <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-number">1</span>) <span class="calepin-syntax-operator">*</span> (<span class="calepin-syntax-number">1</span> <span class="calepin-syntax-operator">-</span> alpha))
-    d &lt;- conf$d[idx]
-    <span class="calepin-syntax-operator">#</span> bounds around link scale predictions on `newdata`
-    out &lt;- <span class="calepin-syntax-function">predictions</span>(
-        mod<span class="calepin-syntax-operator">,</span>
-        <span class="calepin-syntax-parameter">type</span> = <span class="calepin-syntax-operator">"</span>link<span class="calepin-syntax-operator">"</span><span class="calepin-syntax-operator">,</span>
-        <span class="calepin-syntax-parameter">vcov</span> = FALSE<span class="calepin-syntax-operator">,</span>
-        <span class="calepin-syntax-parameter">newdata</span> = newdata)
-    out$conf.low &lt;- out$estimate <span class="calepin-syntax-operator">-</span> d
-    out$conf.high &lt;- out$estimate <span class="calepin-syntax-operator">+</span> d
-    <span class="calepin-syntax-operator">#</span> backtransform
-    link_inv &lt;- insight::<span class="calepin-syntax-function">link_inverse</span>(model)
-    out$conf.low &lt;- <span class="calepin-syntax-function">link_inv</span>(out$conf.low)
-    out$conf.high &lt;- <span class="calepin-syntax-function">link_inv</span>(out$conf.high)
+<span class="calepin-syntax-t3">#</span> misspecified model
+coverage <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">replicate</span>(<span class="calepin-syntax-t2">1000</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">simulate</span>(<span class="calepin-syntax-t5">misspecified</span> <span class="calepin-syntax-t4">=</span> TRUE))
+<span class="calepin-syntax-t1">mean</span>(coverage)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 0.948552</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 0.9482</code></pre></div><p>The coverage rate is about correct, even when the model is misspecified.</p><h2 id="logistic-regression">Logistic regression</h2><p>We can build prediction intervals for GLM models as well. For a logistic regression model, we modify the procedure above in 3 ways:</p><ol><li>Use the absolute deviance residuals for conformity scores.</li><li>Use the <math><msup><mi>𝑘</mi><mrow><mi>𝑡</mi><mi>ℎ</mi></mrow></msup></math> quantile of the partial residuals as <math><mi>𝑑</mi></math> value to build the bounds.</li><li>Make predictions on the link scale and backtransform them to make sure that the bounds stay in the <math><mo stretchy="false">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">]</mo></math> interval.</li></ol><p>Warning: I am not 100% confident in the choice of partial residuals for <math><mi>𝑑</mi></math> (mostly because I’m too lazy to read the <code>residuals.glm</code> documentation). If you can confirm or recommend something else, please let me know.</p><h5 id="code-3">Code</h5><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">conformal</span> <span class="calepin-syntax-t4">&lt;-</span> function(<span class="calepin-syntax-t5">model</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">newdata</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">alpha</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">05</span>) {
+    dat <span class="calepin-syntax-t4">&lt;-</span> insight::<span class="calepin-syntax-t1">get_data</span>(model)
+    <span class="calepin-syntax-t3">#</span> split the original data randomly in two roughly equal parts
+    idx <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">sample</span>(<span class="calepin-syntax-t1">c</span>(<span class="calepin-syntax-t1">rep</span>(FALSE<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">floor</span>(<span class="calepin-syntax-t1">nrow</span>(dat) <span class="calepin-syntax-t3">/</span> <span class="calepin-syntax-t2">2</span>))<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">rep</span>(TRUE<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">ceiling</span>(<span class="calepin-syntax-t1">nrow</span>(dat) <span class="calepin-syntax-t3">/</span> <span class="calepin-syntax-t2">2</span>))))
+    dat_train <span class="calepin-syntax-t4">&lt;-</span> dat[idx<span class="calepin-syntax-t3">,</span> ]
+    dat_calib <span class="calepin-syntax-t4">&lt;-</span> dat[<span class="calepin-syntax-t3">!</span>idx<span class="calepin-syntax-t3">,</span> ]
+    <span class="calepin-syntax-t3">#</span> fit a new model on split 1
+    mod <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">update</span>(model<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">data</span> <span class="calepin-syntax-t4">=</span> dat_train)
+    <span class="calepin-syntax-t3">#</span> conformity score in split 2: absolute residuals
+    conf <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">predictions</span>(
+        mod<span class="calepin-syntax-t3">,</span>
+        <span class="calepin-syntax-t5">vcov</span> <span class="calepin-syntax-t4">=</span> FALSE<span class="calepin-syntax-t3">,</span>
+        <span class="calepin-syntax-t5">newdata</span> <span class="calepin-syntax-t4">=</span> dat_calib)
+    conf$score <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">abs</span>(<span class="calepin-syntax-t1">residuals</span>(mod<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">type</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>deviance<span class="calepin-syntax-t3">"</span>))
+    conf$d <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">abs</span>(<span class="calepin-syntax-t1">residuals</span>(mod<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">type</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>partial<span class="calepin-syntax-t3">"</span>))
+    <span class="calepin-syntax-t3">#</span> nth conformity score and d
+    conf <span class="calepin-syntax-t4">&lt;-</span> conf[<span class="calepin-syntax-t1">order</span>(conf$score)<span class="calepin-syntax-t3">,</span> ]
+    idx <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">ceiling</span>(((<span class="calepin-syntax-t1">nrow</span>(dat) <span class="calepin-syntax-t3">/</span> <span class="calepin-syntax-t2">2</span>) <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t2">1</span>) <span class="calepin-syntax-t3">*</span> (<span class="calepin-syntax-t2">1</span> <span class="calepin-syntax-t3">-</span> alpha))
+    d <span class="calepin-syntax-t4">&lt;-</span> conf$d[idx]
+    <span class="calepin-syntax-t3">#</span> bounds around link scale predictions on `newdata`
+    out <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">predictions</span>(
+        mod<span class="calepin-syntax-t3">,</span>
+        <span class="calepin-syntax-t5">type</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>link<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span>
+        <span class="calepin-syntax-t5">vcov</span> <span class="calepin-syntax-t4">=</span> FALSE<span class="calepin-syntax-t3">,</span>
+        <span class="calepin-syntax-t5">newdata</span> <span class="calepin-syntax-t4">=</span> newdata)
+    out$conf.low <span class="calepin-syntax-t4">&lt;-</span> out$estimate <span class="calepin-syntax-t3">-</span> d
+    out$conf.high <span class="calepin-syntax-t4">&lt;-</span> out$estimate <span class="calepin-syntax-t3">+</span> d
+    <span class="calepin-syntax-t3">#</span> backtransform
+    link_inv <span class="calepin-syntax-t4">&lt;-</span> insight::<span class="calepin-syntax-t1">link_inverse</span>(model)
+    out$conf.low <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">link_inv</span>(out$conf.low)
+    out$conf.high <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">link_inv</span>(out$conf.high)
     return(out)
-}</code></pre></div><h5 id="illustration-2">Illustration</h5><p>We now simulate data for a simple logistic regression model, and build a standard confidence interval around fitted values, as well as prediction intervals using split conformal inference.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">N &lt;- <span class="calepin-syntax-number">1000</span>
-X &lt;- <span class="calepin-syntax-function">rnorm</span>(N)
-Z &lt;- <span class="calepin-syntax-function">rnorm</span>(N)
-Y &lt;- <span class="calepin-syntax-function">rbinom</span>(N<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">1</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">plogis</span>(<span class="calepin-syntax-number">5</span> <span class="calepin-syntax-operator">*</span> X))
-dat &lt;- <span class="calepin-syntax-function">data.frame</span>(Y<span class="calepin-syntax-operator">,</span> X)
-model &lt;- <span class="calepin-syntax-function">glm</span>(Y ~ X<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">data</span> = dat<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">family</span> = binomial)
-newdata &lt;- <span class="calepin-syntax-function">data.frame</span>(Y<span class="calepin-syntax-operator">,</span> X)
+}</code></pre></div><h5 id="illustration-2">Illustration</h5><p>We now simulate data for a simple logistic regression model, and build a standard confidence interval around fitted values, as well as prediction intervals using split conformal inference.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">N <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t2">1000</span>
+X <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">rnorm</span>(N)
+Z <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">rnorm</span>(N)
+Y <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">rbinom</span>(N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">plogis</span>(<span class="calepin-syntax-t2">5</span> <span class="calepin-syntax-t3">*</span> X))
+dat <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">data.frame</span>(Y<span class="calepin-syntax-t3">,</span> X)
+model <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">glm</span>(Y ~ X<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">data</span> <span class="calepin-syntax-t4">=</span> dat<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">family</span> <span class="calepin-syntax-t4">=</span> binomial)
+newdata <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">data.frame</span>(Y<span class="calepin-syntax-t3">,</span> X)
 
-<span class="calepin-syntax-operator">#</span> conformal inference
-conf &lt;- <span class="calepin-syntax-function">conformal</span>(model<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">newdata</span> = newdata)
+<span class="calepin-syntax-t3">#</span> conformal inference
+conf <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">conformal</span>(model<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">newdata</span> <span class="calepin-syntax-t4">=</span> newdata)
 
-<span class="calepin-syntax-operator">#</span> confidence intervals around predicted values
-pred &lt;- <span class="calepin-syntax-function">predictions</span>(model<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">newdata</span> = <span class="calepin-syntax-function">datagrid</span>(<span class="calepin-syntax-parameter">X</span> = <span class="calepin-syntax-function">seq</span>(<span class="calepin-syntax-operator">-</span><span class="calepin-syntax-number">3</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">3</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">length.out</span> = <span class="calepin-syntax-number">200</span>)))
+<span class="calepin-syntax-t3">#</span> confidence intervals around predicted values
+pred <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">predictions</span>(model<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">newdata</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">datagrid</span>(<span class="calepin-syntax-t5">X</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">seq</span>(<span class="calepin-syntax-t3">-</span><span class="calepin-syntax-t2">3</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">3</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">length.out</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">200</span>)))
 
-p1 &lt;- <span class="calepin-syntax-function">ggplot</span>(conf<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">aes</span>(<span class="calepin-syntax-parameter">x</span> = X<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">y</span> = Y<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">ymin</span> = conf.low<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">ymax</span> = conf.high)) <span class="calepin-syntax-operator">+</span> 
-    <span class="calepin-syntax-function">geom_ribbon</span>(<span class="calepin-syntax-function">aes</span>(<span class="calepin-syntax-parameter">x</span> = X<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">ymin</span> = conf.low<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">ymax</span> = conf.high)<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">alpha</span> = <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">2</span>) <span class="calepin-syntax-operator">+</span>
-    <span class="calepin-syntax-function">geom_point</span>(<span class="calepin-syntax-parameter">alpha</span> = <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">1</span>) <span class="calepin-syntax-operator">+</span>
-    <span class="calepin-syntax-function">ylab</span>(<span class="calepin-syntax-operator">"</span>Conformal interval<span class="calepin-syntax-operator">"</span>)
+p1 <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">ggplot</span>(conf<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">aes</span>(<span class="calepin-syntax-t5">x</span> <span class="calepin-syntax-t4">=</span> X<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">y</span> <span class="calepin-syntax-t4">=</span> Y<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">ymin</span> <span class="calepin-syntax-t4">=</span> conf.low<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">ymax</span> <span class="calepin-syntax-t4">=</span> conf.high)) <span class="calepin-syntax-t3">+</span> 
+    <span class="calepin-syntax-t1">geom_ribbon</span>(<span class="calepin-syntax-t1">aes</span>(<span class="calepin-syntax-t5">x</span> <span class="calepin-syntax-t4">=</span> X<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">ymin</span> <span class="calepin-syntax-t4">=</span> conf.low<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">ymax</span> <span class="calepin-syntax-t4">=</span> conf.high)<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">alpha</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">2</span>) <span class="calepin-syntax-t3">+</span>
+    <span class="calepin-syntax-t1">geom_point</span>(<span class="calepin-syntax-t5">alpha</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">1</span>) <span class="calepin-syntax-t3">+</span>
+    <span class="calepin-syntax-t1">ylab</span>(<span class="calepin-syntax-t3">"</span>Conformal interval<span class="calepin-syntax-t3">"</span>)
 
-p2 &lt;- <span class="calepin-syntax-function">ggplot</span>(pred<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">aes</span>(<span class="calepin-syntax-parameter">x</span> = X<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">y</span> = estimate<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">ymin</span> = conf.low<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">ymax</span> = conf.high)) <span class="calepin-syntax-operator">+</span>
-    <span class="calepin-syntax-function">geom_ribbon</span>(<span class="calepin-syntax-parameter">alpha</span> = <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">2</span>) <span class="calepin-syntax-operator">+</span>
-    <span class="calepin-syntax-function">geom_line</span>() <span class="calepin-syntax-operator">+</span>
-    <span class="calepin-syntax-function">ylab</span>(<span class="calepin-syntax-operator">"</span>Confidence interval<span class="calepin-syntax-operator">"</span>)
+p2 <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">ggplot</span>(pred<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">aes</span>(<span class="calepin-syntax-t5">x</span> <span class="calepin-syntax-t4">=</span> X<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">y</span> <span class="calepin-syntax-t4">=</span> estimate<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">ymin</span> <span class="calepin-syntax-t4">=</span> conf.low<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">ymax</span> <span class="calepin-syntax-t4">=</span> conf.high)) <span class="calepin-syntax-t3">+</span>
+    <span class="calepin-syntax-t1">geom_ribbon</span>(<span class="calepin-syntax-t5">alpha</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">2</span>) <span class="calepin-syntax-t3">+</span>
+    <span class="calepin-syntax-t1">geom_line</span>() <span class="calepin-syntax-t3">+</span>
+    <span class="calepin-syntax-t1">ylab</span>(<span class="calepin-syntax-t3">"</span>Confidence interval<span class="calepin-syntax-t3">"</span>)
 
-p1 <span class="calepin-syntax-operator">/</span> p2</code></pre></div><h2 id="quantile-regression">Quantile regression</h2><p>The code below is an attempt to apply the procedure and check the bounds suggested in:</p><ul><li>Romano, Yaniv, Evan Patterson, and Emmanuel Candes. “Conformalized Quantile Regression.” In Advances in Neural Information Processing Systems, Vol. 32. Curran Associates, Inc., 2019. https://proceedings.neurips.cc/paper/2019/hash/5103c3584b063c431bd1268e9b5e76fb-Abstract.html.</li></ul><p>In a very simple simulation the coverage seems fine, but I make no guarantees that the code works as intended. Please let me know if you spot mistakes.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-function">set.seed</span>(<span class="calepin-syntax-number">1024</span>)
+p1 <span class="calepin-syntax-t3">/</span> p2</code></pre></div><h2 id="quantile-regression">Quantile regression</h2><p>The code below is an attempt to apply the procedure and check the bounds suggested in:</p><ul><li>Romano, Yaniv, Evan Patterson, and Emmanuel Candes. “Conformalized Quantile Regression.” In Advances in Neural Information Processing Systems, Vol. 32. Curran Associates, Inc., 2019. https://proceedings.neurips.cc/paper/2019/hash/5103c3584b063c431bd1268e9b5e76fb-Abstract.html.</li></ul><p>In a very simple simulation the coverage seems fine, but I make no guarantees that the code works as intended. Please let me know if you spot mistakes.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">set.seed</span>(<span class="calepin-syntax-t2">1024</span>)
 
-<span class="calepin-syntax-function">conformal</span> &lt;- function(<span class="calepin-syntax-parameter">model</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">newdata</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">alpha</span> = <span class="calepin-syntax-number">0</span><span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">05</span>) {
-    <span class="calepin-syntax-operator">#</span> get the original data and the name of the response variable
-    dat &lt;- insight::<span class="calepin-syntax-function">get_data</span>(model)
-    response &lt;- insight::<span class="calepin-syntax-function">find_response</span>(model)
-    <span class="calepin-syntax-operator">#</span> split the original data randomly in two roughly equal parts
-    idx &lt;- <span class="calepin-syntax-function">sample</span>(<span class="calepin-syntax-function">c</span>(<span class="calepin-syntax-function">rep</span>(FALSE<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">floor</span>(<span class="calepin-syntax-function">nrow</span>(dat) <span class="calepin-syntax-operator">/</span> <span class="calepin-syntax-number">2</span>))<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">rep</span>(TRUE<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">ceiling</span>(<span class="calepin-syntax-function">nrow</span>(dat) <span class="calepin-syntax-operator">/</span> <span class="calepin-syntax-number">2</span>))))
-    dat_train &lt;- dat[idx<span class="calepin-syntax-operator">,</span> ]
-    dat_calib &lt;- dat[<span class="calepin-syntax-operator">!</span>idx<span class="calepin-syntax-operator">,</span> ]
-    <span class="calepin-syntax-operator">#</span> fit two conditional quantile functions in the training split
-    mod.low &lt;- <span class="calepin-syntax-function">update</span>(model<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">tau</span> = alpha <span class="calepin-syntax-operator">/</span> <span class="calepin-syntax-number">2</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">data</span> = dat_train)
-    mod.high &lt;- <span class="calepin-syntax-function">update</span>(model<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">tau</span> = (<span class="calepin-syntax-number">1</span> <span class="calepin-syntax-operator">-</span> alpha <span class="calepin-syntax-operator">/</span> <span class="calepin-syntax-number">2</span>)<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">data</span> = dat_train)
-    <span class="calepin-syntax-operator">#</span> conformity score in calibration split: absolute residuals
-    <span class="calepin-syntax-operator">#</span> d and score are the same
-    pred.low &lt;- <span class="calepin-syntax-function">predictions</span>(mod.low<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">vcov</span> = FALSE<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">newdata</span> = dat_calib)
-    pred.high &lt;- <span class="calepin-syntax-function">predictions</span>(mod.high<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">vcov</span> = FALSE<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">newdata</span> = dat_calib)
-    conf &lt;- <span class="calepin-syntax-function">predictions</span>(model<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">vcov</span> = FALSE<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">newdata</span> = dat_calib)
-    conf$predicted.low &lt;- pred.low$estimate
-    conf$predicted.high &lt;- pred.high$estimate
-    conf$d &lt;- conf$score &lt;- <span class="calepin-syntax-function">pmax</span>(
-        conf[[<span class="calepin-syntax-operator">"</span>predicted.low<span class="calepin-syntax-operator">"</span>]] <span class="calepin-syntax-operator">-</span> conf[[response]]<span class="calepin-syntax-operator">,</span>
-        conf[[response]] <span class="calepin-syntax-operator">-</span> conf[[<span class="calepin-syntax-operator">"</span>predicted.high<span class="calepin-syntax-operator">"</span>]])
-    <span class="calepin-syntax-operator">#</span> nth conformity score and d
-    conf &lt;- conf[<span class="calepin-syntax-function">order</span>(conf$score)<span class="calepin-syntax-operator">,</span> ]
-    idx &lt;- <span class="calepin-syntax-function">ceiling</span>(((<span class="calepin-syntax-function">nrow</span>(dat) <span class="calepin-syntax-operator">/</span> <span class="calepin-syntax-number">2</span>) <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-number">1</span>) <span class="calepin-syntax-operator">*</span> (<span class="calepin-syntax-number">1</span> <span class="calepin-syntax-operator">-</span> alpha))
-    d &lt;- conf$d[idx]
-    <span class="calepin-syntax-operator">#</span> bounds around predictions on `newdata`
-    conf$conf.low &lt;- conf$predicted.low <span class="calepin-syntax-operator">-</span> d
-    conf$conf.high &lt;- conf$predicted.high <span class="calepin-syntax-operator">+</span> d
+<span class="calepin-syntax-t1">conformal</span> <span class="calepin-syntax-t4">&lt;-</span> function(<span class="calepin-syntax-t5">model</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">newdata</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">alpha</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">05</span>) {
+    <span class="calepin-syntax-t3">#</span> get the original data and the name of the response variable
+    dat <span class="calepin-syntax-t4">&lt;-</span> insight::<span class="calepin-syntax-t1">get_data</span>(model)
+    response <span class="calepin-syntax-t4">&lt;-</span> insight::<span class="calepin-syntax-t1">find_response</span>(model)
+    <span class="calepin-syntax-t3">#</span> split the original data randomly in two roughly equal parts
+    idx <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">sample</span>(<span class="calepin-syntax-t1">c</span>(<span class="calepin-syntax-t1">rep</span>(FALSE<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">floor</span>(<span class="calepin-syntax-t1">nrow</span>(dat) <span class="calepin-syntax-t3">/</span> <span class="calepin-syntax-t2">2</span>))<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">rep</span>(TRUE<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">ceiling</span>(<span class="calepin-syntax-t1">nrow</span>(dat) <span class="calepin-syntax-t3">/</span> <span class="calepin-syntax-t2">2</span>))))
+    dat_train <span class="calepin-syntax-t4">&lt;-</span> dat[idx<span class="calepin-syntax-t3">,</span> ]
+    dat_calib <span class="calepin-syntax-t4">&lt;-</span> dat[<span class="calepin-syntax-t3">!</span>idx<span class="calepin-syntax-t3">,</span> ]
+    <span class="calepin-syntax-t3">#</span> fit two conditional quantile functions in the training split
+    mod.low <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">update</span>(model<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">tau</span> <span class="calepin-syntax-t4">=</span> alpha <span class="calepin-syntax-t3">/</span> <span class="calepin-syntax-t2">2</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">data</span> <span class="calepin-syntax-t4">=</span> dat_train)
+    mod.high <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">update</span>(model<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">tau</span> <span class="calepin-syntax-t4">=</span> (<span class="calepin-syntax-t2">1</span> <span class="calepin-syntax-t3">-</span> alpha <span class="calepin-syntax-t3">/</span> <span class="calepin-syntax-t2">2</span>)<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">data</span> <span class="calepin-syntax-t4">=</span> dat_train)
+    <span class="calepin-syntax-t3">#</span> conformity score in calibration split: absolute residuals
+    <span class="calepin-syntax-t3">#</span> d and score are the same
+    pred.low <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">predictions</span>(mod.low<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">vcov</span> <span class="calepin-syntax-t4">=</span> FALSE<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">newdata</span> <span class="calepin-syntax-t4">=</span> dat_calib)
+    pred.high <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">predictions</span>(mod.high<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">vcov</span> <span class="calepin-syntax-t4">=</span> FALSE<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">newdata</span> <span class="calepin-syntax-t4">=</span> dat_calib)
+    conf <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">predictions</span>(model<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">vcov</span> <span class="calepin-syntax-t4">=</span> FALSE<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">newdata</span> <span class="calepin-syntax-t4">=</span> dat_calib)
+    conf$predicted.low <span class="calepin-syntax-t4">&lt;-</span> pred.low$estimate
+    conf$predicted.high <span class="calepin-syntax-t4">&lt;-</span> pred.high$estimate
+    conf$d <span class="calepin-syntax-t4">&lt;-</span> conf$score <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">pmax</span>(
+        conf[[<span class="calepin-syntax-t3">"</span>predicted.low<span class="calepin-syntax-t3">"</span>]] <span class="calepin-syntax-t3">-</span> conf[[response]]<span class="calepin-syntax-t3">,</span>
+        conf[[response]] <span class="calepin-syntax-t3">-</span> conf[[<span class="calepin-syntax-t3">"</span>predicted.high<span class="calepin-syntax-t3">"</span>]])
+    <span class="calepin-syntax-t3">#</span> nth conformity score and d
+    conf <span class="calepin-syntax-t4">&lt;-</span> conf[<span class="calepin-syntax-t1">order</span>(conf$score)<span class="calepin-syntax-t3">,</span> ]
+    idx <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">ceiling</span>(((<span class="calepin-syntax-t1">nrow</span>(dat) <span class="calepin-syntax-t3">/</span> <span class="calepin-syntax-t2">2</span>) <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t2">1</span>) <span class="calepin-syntax-t3">*</span> (<span class="calepin-syntax-t2">1</span> <span class="calepin-syntax-t3">-</span> alpha))
+    d <span class="calepin-syntax-t4">&lt;-</span> conf$d[idx]
+    <span class="calepin-syntax-t3">#</span> bounds around predictions on `newdata`
+    conf$conf.low <span class="calepin-syntax-t4">&lt;-</span> conf$predicted.low <span class="calepin-syntax-t3">-</span> d
+    conf$conf.high <span class="calepin-syntax-t4">&lt;-</span> conf$predicted.high <span class="calepin-syntax-t3">+</span> d
     return(conf)
 }
 
-<span class="calepin-syntax-function">simulate</span> &lt;- function(<span class="calepin-syntax-parameter">N</span> = <span class="calepin-syntax-number">1000</span>) {
-    <span class="calepin-syntax-operator">#</span> data used to compute bounds 
-    X &lt;- <span class="calepin-syntax-function">rnorm</span>(N)
-    dat_past &lt;- <span class="calepin-syntax-function">data.frame</span>(
-        <span class="calepin-syntax-parameter">X</span> = X<span class="calepin-syntax-operator">,</span>
-        <span class="calepin-syntax-parameter">Y</span> = X <span class="calepin-syntax-operator">+</span> X<span class="calepin-syntax-operator">^</span><span class="calepin-syntax-number">2</span> <span class="calepin-syntax-operator">+</span> X<span class="calepin-syntax-operator">^</span><span class="calepin-syntax-number">3</span> <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">rnorm</span>(N))
-    <span class="calepin-syntax-operator">#</span> data we want to predict on
-    X &lt;- <span class="calepin-syntax-function">rnorm</span>(N)
-    dat_future &lt;- <span class="calepin-syntax-function">data.frame</span>(
-        <span class="calepin-syntax-parameter">X</span> = X<span class="calepin-syntax-operator">,</span>
-        <span class="calepin-syntax-parameter">Y</span> = X <span class="calepin-syntax-operator">+</span> X<span class="calepin-syntax-operator">^</span><span class="calepin-syntax-number">2</span> <span class="calepin-syntax-operator">+</span> X<span class="calepin-syntax-operator">^</span><span class="calepin-syntax-number">3</span> <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">rnorm</span>(N))
-    model &lt;- <span class="calepin-syntax-function">rq</span>(Y ~ X <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">I</span>(X<span class="calepin-syntax-operator">^</span><span class="calepin-syntax-number">2</span>) <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">I</span>(X<span class="calepin-syntax-operator">^</span><span class="calepin-syntax-number">3</span>)<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">data</span> = dat_past)
-    pred &lt;- <span class="calepin-syntax-function">conformal</span>(
-        <span class="calepin-syntax-parameter">model</span> = model<span class="calepin-syntax-operator">,</span>
-        <span class="calepin-syntax-parameter">newdata</span> = dat_future<span class="calepin-syntax-operator">,</span>
-        <span class="calepin-syntax-parameter">alpha</span> = <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">05</span>)
-    coverage &lt;- pred$Y <span class="calepin-syntax-operator">></span> pred$conf.low <span class="calepin-syntax-operator">&amp;</span> pred$Y <span class="calepin-syntax-operator">&lt;</span> pred$conf.high
+<span class="calepin-syntax-t1">simulate</span> <span class="calepin-syntax-t4">&lt;-</span> function(<span class="calepin-syntax-t5">N</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">1000</span>) {
+    <span class="calepin-syntax-t3">#</span> data used to compute bounds 
+    X <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">rnorm</span>(N)
+    dat_past <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">data.frame</span>(
+        <span class="calepin-syntax-t5">X</span> <span class="calepin-syntax-t4">=</span> X<span class="calepin-syntax-t3">,</span>
+        <span class="calepin-syntax-t5">Y</span> <span class="calepin-syntax-t4">=</span> X <span class="calepin-syntax-t3">+</span> X<span class="calepin-syntax-t3">^</span><span class="calepin-syntax-t2">2</span> <span class="calepin-syntax-t3">+</span> X<span class="calepin-syntax-t3">^</span><span class="calepin-syntax-t2">3</span> <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">rnorm</span>(N))
+    <span class="calepin-syntax-t3">#</span> data we want to predict on
+    X <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">rnorm</span>(N)
+    dat_future <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">data.frame</span>(
+        <span class="calepin-syntax-t5">X</span> <span class="calepin-syntax-t4">=</span> X<span class="calepin-syntax-t3">,</span>
+        <span class="calepin-syntax-t5">Y</span> <span class="calepin-syntax-t4">=</span> X <span class="calepin-syntax-t3">+</span> X<span class="calepin-syntax-t3">^</span><span class="calepin-syntax-t2">2</span> <span class="calepin-syntax-t3">+</span> X<span class="calepin-syntax-t3">^</span><span class="calepin-syntax-t2">3</span> <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">rnorm</span>(N))
+    model <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">rq</span>(Y ~ X <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">I</span>(X<span class="calepin-syntax-t3">^</span><span class="calepin-syntax-t2">2</span>) <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">I</span>(X<span class="calepin-syntax-t3">^</span><span class="calepin-syntax-t2">3</span>)<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">data</span> <span class="calepin-syntax-t4">=</span> dat_past)
+    pred <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">conformal</span>(
+        <span class="calepin-syntax-t5">model</span> <span class="calepin-syntax-t4">=</span> model<span class="calepin-syntax-t3">,</span>
+        <span class="calepin-syntax-t5">newdata</span> <span class="calepin-syntax-t4">=</span> dat_future<span class="calepin-syntax-t3">,</span>
+        <span class="calepin-syntax-t5">alpha</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">05</span>)
+    coverage <span class="calepin-syntax-t4">&lt;-</span> pred$Y <span class="calepin-syntax-t3">></span> pred$conf.low <span class="calepin-syntax-t3">&amp;</span> pred$Y <span class="calepin-syntax-t3">&lt;</span> pred$conf.high
     return(coverage)
 }
 
-coverage &lt;- <span class="calepin-syntax-function">replicate</span>(<span class="calepin-syntax-number">1000</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-function">simulate</span>())
-<span class="calepin-syntax-function">mean</span>(coverage)
+coverage <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">replicate</span>(<span class="calepin-syntax-t2">1000</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">simulate</span>())
+<span class="calepin-syntax-t1">mean</span>(coverage)
 
-N &lt;- <span class="calepin-syntax-number">1000</span>
-X &lt;- <span class="calepin-syntax-function">seq</span>(<span class="calepin-syntax-operator">-</span><span class="calepin-syntax-number">3</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">3</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">length.out</span> = N)
-past &lt;- <span class="calepin-syntax-function">data.frame</span>(
-    <span class="calepin-syntax-parameter">X</span> = X<span class="calepin-syntax-operator">,</span>
-    <span class="calepin-syntax-parameter">Y</span> = X <span class="calepin-syntax-operator">+</span> X<span class="calepin-syntax-operator">^</span><span class="calepin-syntax-number">2</span> <span class="calepin-syntax-operator">+</span> X<span class="calepin-syntax-operator">^</span><span class="calepin-syntax-number">3</span> <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">rnorm</span>(N))
+N <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t2">1000</span>
+X <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">seq</span>(<span class="calepin-syntax-t3">-</span><span class="calepin-syntax-t2">3</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">3</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">length.out</span> <span class="calepin-syntax-t4">=</span> N)
+past <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">data.frame</span>(
+    <span class="calepin-syntax-t5">X</span> <span class="calepin-syntax-t4">=</span> X<span class="calepin-syntax-t3">,</span>
+    <span class="calepin-syntax-t5">Y</span> <span class="calepin-syntax-t4">=</span> X <span class="calepin-syntax-t3">+</span> X<span class="calepin-syntax-t3">^</span><span class="calepin-syntax-t2">2</span> <span class="calepin-syntax-t3">+</span> X<span class="calepin-syntax-t3">^</span><span class="calepin-syntax-t2">3</span> <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">rnorm</span>(N))
 
-X &lt;- <span class="calepin-syntax-function">seq</span>(<span class="calepin-syntax-operator">-</span><span class="calepin-syntax-number">3</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-number">3</span><span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">length.out</span> = N)
-future &lt;- <span class="calepin-syntax-function">data.frame</span>(
-    <span class="calepin-syntax-parameter">X</span> = X<span class="calepin-syntax-operator">,</span>
-    <span class="calepin-syntax-parameter">Y</span> = X <span class="calepin-syntax-operator">+</span> X<span class="calepin-syntax-operator">^</span><span class="calepin-syntax-number">2</span> <span class="calepin-syntax-operator">+</span> X<span class="calepin-syntax-operator">^</span><span class="calepin-syntax-number">3</span> <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">rnorm</span>(N))
-model &lt;- <span class="calepin-syntax-function">rq</span>(Y ~ X <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">I</span>(X<span class="calepin-syntax-operator">^</span><span class="calepin-syntax-number">2</span>) <span class="calepin-syntax-operator">+</span> <span class="calepin-syntax-function">I</span>(X<span class="calepin-syntax-operator">^</span><span class="calepin-syntax-number">3</span>)<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">data</span> = past)
-conf &lt;- <span class="calepin-syntax-function">conformal</span>(model<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">newdata</span> = future)
+X <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">seq</span>(<span class="calepin-syntax-t3">-</span><span class="calepin-syntax-t2">3</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">3</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">length.out</span> <span class="calepin-syntax-t4">=</span> N)
+future <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">data.frame</span>(
+    <span class="calepin-syntax-t5">X</span> <span class="calepin-syntax-t4">=</span> X<span class="calepin-syntax-t3">,</span>
+    <span class="calepin-syntax-t5">Y</span> <span class="calepin-syntax-t4">=</span> X <span class="calepin-syntax-t3">+</span> X<span class="calepin-syntax-t3">^</span><span class="calepin-syntax-t2">2</span> <span class="calepin-syntax-t3">+</span> X<span class="calepin-syntax-t3">^</span><span class="calepin-syntax-t2">3</span> <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">rnorm</span>(N))
+model <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">rq</span>(Y ~ X <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">I</span>(X<span class="calepin-syntax-t3">^</span><span class="calepin-syntax-t2">2</span>) <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">I</span>(X<span class="calepin-syntax-t3">^</span><span class="calepin-syntax-t2">3</span>)<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">data</span> <span class="calepin-syntax-t4">=</span> past)
+conf <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">conformal</span>(model<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">newdata</span> <span class="calepin-syntax-t4">=</span> future)
 
-<span class="calepin-syntax-function">ggplot</span>(conf) <span class="calepin-syntax-operator">+</span>
-    <span class="calepin-syntax-function">geom_ribbon</span>(<span class="calepin-syntax-function">aes</span>(<span class="calepin-syntax-parameter">x</span> = X<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">ymin</span> = conf.low<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">ymax</span> = conf.high)<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">alpha</span> = <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">3</span>) <span class="calepin-syntax-operator">+</span>
-    <span class="calepin-syntax-function">geom_ribbon</span>(<span class="calepin-syntax-function">aes</span>(<span class="calepin-syntax-parameter">x</span> = X<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">ymin</span> = predicted.low<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">ymax</span> = predicted.high)<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">fill</span> = <span class="calepin-syntax-operator">"</span>orange<span class="calepin-syntax-operator">"</span>) <span class="calepin-syntax-operator">+</span>
-    <span class="calepin-syntax-function">geom_point</span>(<span class="calepin-syntax-function">aes</span>(<span class="calepin-syntax-parameter">x</span> = X<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">y</span> = Y)<span class="calepin-syntax-operator">,</span> <span class="calepin-syntax-parameter">alpha</span> = <span class="calepin-syntax-operator">.</span><span class="calepin-syntax-number">3</span>) <span class="calepin-syntax-operator">+</span>
-    <span class="calepin-syntax-function">ggtitle</span>(<span class="calepin-syntax-operator">"</span>Grey: Conformal prediction set\nOrange: Quantile regression interval<span class="calepin-syntax-operator">"</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 0.95</code></pre></div><h2 id="references">References</h2><ul><li>Samii, Cyrus. “Conformal Inference Tutorial.” https://cdsamii.github.io/cds-demos/conformal/conformal-tutorial.html</li><li>Angelopoulos, Anastasios N., and Stephen Bates. “A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification.” arXiv, September 3, 2022. https://doi.org/10.48550/arXiv.2107.07511.</li><li>Lei, Jing, Max G’Sell, Alessandro Rinaldo, Ryan J. Tibshirani, and Larry Wasserman. “Distribution-Free Predictive Inference for Regression.” Journal of the American Statistical Association 113, no. 523 (July 3, 2018): 1094–1111. https://doi.org/10.1080/01621459.2017.1307116.</li><li>Romano, Yaniv, Evan Patterson, and Emmanuel Candes. “Conformalized Quantile Regression.” In Advances in Neural Information Processing Systems, Vol. 32. Curran Associates, Inc., 2019. https://proceedings.neurips.cc/paper/2019/hash/5103c3584b063c431bd1268e9b5e76fb-Abstract.html.</li><li>Shafer, Glenn, and Vladimir Vovk. “A Tutorial on Conformal Prediction.” arXiv, June 21, 2007. https://doi.org/10.48550/arXiv.0706.3188.</li></ul>
+<span class="calepin-syntax-t1">ggplot</span>(conf) <span class="calepin-syntax-t3">+</span>
+    <span class="calepin-syntax-t1">geom_ribbon</span>(<span class="calepin-syntax-t1">aes</span>(<span class="calepin-syntax-t5">x</span> <span class="calepin-syntax-t4">=</span> X<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">ymin</span> <span class="calepin-syntax-t4">=</span> conf.low<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">ymax</span> <span class="calepin-syntax-t4">=</span> conf.high)<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">alpha</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">3</span>) <span class="calepin-syntax-t3">+</span>
+    <span class="calepin-syntax-t1">geom_ribbon</span>(<span class="calepin-syntax-t1">aes</span>(<span class="calepin-syntax-t5">x</span> <span class="calepin-syntax-t4">=</span> X<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">ymin</span> <span class="calepin-syntax-t4">=</span> predicted.low<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">ymax</span> <span class="calepin-syntax-t4">=</span> predicted.high)<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">fill</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>orange<span class="calepin-syntax-t3">"</span>) <span class="calepin-syntax-t3">+</span>
+    <span class="calepin-syntax-t1">geom_point</span>(<span class="calepin-syntax-t1">aes</span>(<span class="calepin-syntax-t5">x</span> <span class="calepin-syntax-t4">=</span> X<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">y</span> <span class="calepin-syntax-t4">=</span> Y)<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">alpha</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">3</span>) <span class="calepin-syntax-t3">+</span>
+    <span class="calepin-syntax-t1">ggtitle</span>(<span class="calepin-syntax-t3">"</span>Grey: Conformal prediction set\nOrange: Quantile regression interval<span class="calepin-syntax-t3">"</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 0.95</code></pre></div><h2 id="references">References</h2><ul><li>Samii, Cyrus. “Conformal Inference Tutorial.” https://cdsamii.github.io/cds-demos/conformal/conformal-tutorial.html</li><li>Angelopoulos, Anastasios N., and Stephen Bates. “A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification.” arXiv, September 3, 2022. https://doi.org/10.48550/arXiv.2107.07511.</li><li>Lei, Jing, Max G’Sell, Alessandro Rinaldo, Ryan J. Tibshirani, and Larry Wasserman. “Distribution-Free Predictive Inference for Regression.” Journal of the American Statistical Association 113, no. 523 (July 3, 2018): 1094–1111. https://doi.org/10.1080/01621459.2017.1307116.</li><li>Romano, Yaniv, Evan Patterson, and Emmanuel Candes. “Conformalized Quantile Regression.” In Advances in Neural Information Processing Systems, Vol. 32. Curran Associates, Inc., 2019. https://proceedings.neurips.cc/paper/2019/hash/5103c3584b063c431bd1268e9b5e76fb-Abstract.html.</li><li>Shafer, Glenn, and Vladimir Vovk. “A Tutorial on Conformal Prediction.” arXiv, June 21, 2007. https://doi.org/10.48550/arXiv.0706.3188.</li></ul>
     </main>
+
+
 <script>
 (() => {
   "use strict";
@@ -1158,8 +1161,11 @@ conf &lt;- <span class="calepin-syntax-function">conformal</span>(model<span cla
   };
 
   const normalize = (value) => value === "light" || value === "dark" ? value : "";
+  const root = document.documentElement;
+  const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   const storageKey = (button) => button.dataset.calepinThemeStorageKey || "calepin-theme";
   const urlParam = (button) => button.dataset.calepinThemeParam || "";
+  const systemTheme = () => media && media.matches ? "dark" : "light";
 
   function readUrl(button) {
     const param = urlParam(button);
@@ -1211,17 +1217,14 @@ conf &lt;- <span class="calepin-syntax-function">conformal</span>(model<span cla
   }
 
   function applyTheme(value) {
-    const theme = normalize(value);
-    if (theme) {
-      document.documentElement.dataset.theme = theme;
-      document.documentElement.style.colorScheme = theme;
-    } else {
-      delete document.documentElement.dataset.theme;
-      document.documentElement.style.colorScheme = "";
-    }
+    const mode = normalize(value);
+    const theme = mode || systemTheme();
+    root.dataset.calepinThemeMode = mode;
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme;
     buttons.forEach((button) => {
-      const label = labels[theme] || labels[""];
-      button.innerHTML = icons[theme] || icons[""];
+      const label = labels[mode] || labels[""];
+      button.innerHTML = icons[mode] || icons[""];
       button.setAttribute("aria-label", label);
       button.setAttribute("title", label);
     });
@@ -1233,7 +1236,7 @@ conf &lt;- <span class="calepin-syntax-function">conformal</span>(model<span cla
     if (button.dataset.calepinThemeBound === "true") return;
     button.dataset.calepinThemeBound = "true";
     button.addEventListener("click", () => {
-      const current = normalize(document.documentElement.dataset.theme || "");
+      const current = normalize(root.dataset.calepinThemeMode || "");
       const next = order[(order.indexOf(current) + 1) % order.length];
       applyTheme(next);
       writeStored(button, next);
@@ -1247,6 +1250,14 @@ conf &lt;- <span class="calepin-syntax-function">conformal</span>(model<span cla
   window.addEventListener("storage", (event) => {
     if (event.key === storageKey(buttons[0])) applyTheme(readStored(buttons[0]));
   });
+
+  if (media) {
+    const updateSystemTheme = () => {
+      if (!normalize(root.dataset.calepinThemeMode || "")) applyTheme("");
+    };
+    if (media.addEventListener) media.addEventListener("change", updateSystemTheme);
+    else if (media.addListener) media.addListener(updateSystemTheme);
+  }
 })();
 
     </script>
@@ -1273,8 +1284,9 @@ conf &lt;- <span class="calepin-syntax-function">conformal</span>(model<span cla
     document.querySelectorAll(".calepin-language-picker.is-open").forEach((picker) => {
       if (picker === except) return;
       picker.classList.remove("is-open");
-      const button = picker.querySelector("button");
-      if (button) button.setAttribute("aria-expanded", "false");
+      picker.open = false;
+      const summary = picker.querySelector("summary");
+      if (summary) summary.setAttribute("aria-expanded", "false");
     });
   }
 
@@ -1286,42 +1298,45 @@ conf &lt;- <span class="calepin-syntax-function">conformal</span>(model<span cla
     if (options.length <= 1) return;
 
     const selected = options.find((option) => option.selected) || options[0];
-    const picker = document.createElement("div");
-    picker.className = "calepin-language-picker";
+    const picker = document.createElement("details");
+    picker.className = "calepin-language-picker dropdown";
 
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "calepin-language-picker-button outline secondary";
-    button.setAttribute("aria-haspopup", "menu");
-    button.setAttribute("aria-expanded", "false");
-    button.setAttribute("aria-label", select.getAttribute("aria-label") || "Language");
-    button.innerHTML = `${languageIcon()}<span>${escapeHtml(selected.textContent)}</span>`;
+    const summary = document.createElement("summary");
+    summary.className = "calepin-language-picker-button outline secondary";
+    summary.setAttribute("role", "button");
+    summary.setAttribute("aria-haspopup", "menu");
+    summary.setAttribute("aria-expanded", "false");
+    summary.setAttribute("aria-label", select.getAttribute("aria-label") || "Language");
+    summary.innerHTML = `${languageIcon()}<span>${escapeHtml(selected.textContent)}</span>`;
 
-    const menu = document.createElement("div");
+    const menu = document.createElement("ul");
     menu.className = "calepin-language-picker-menu";
     menu.setAttribute("role", "menu");
 
     options.forEach((option) => {
-      const item = document.createElement("button");
-      item.type = "button";
+      const li = document.createElement("li");
+      const item = document.createElement("a");
+      item.href = option.value;
       item.setAttribute("role", "menuitem");
-      item.dataset.href = option.value;
       item.innerHTML = `${languageIcon()}<span>${escapeHtml(option.textContent)}</span>`;
       if (option.selected) item.setAttribute("aria-current", "true");
-      item.addEventListener("click", () => {
-        window.location.href = option.value;
-      });
-      menu.appendChild(item);
+      li.appendChild(item);
+      menu.appendChild(li);
     });
 
-    button.addEventListener("click", () => {
-      const open = !picker.classList.contains("is-open");
+    summary.addEventListener("click", () => {
+      const open = !picker.open;
       closeAll(open ? picker : null);
       picker.classList.toggle("is-open", open);
-      button.setAttribute("aria-expanded", open ? "true" : "false");
+      summary.setAttribute("aria-expanded", open ? "true" : "false");
     });
 
-    picker.append(button, menu);
+    picker.addEventListener("toggle", () => {
+      picker.classList.toggle("is-open", picker.open);
+      summary.setAttribute("aria-expanded", picker.open ? "true" : "false");
+    });
+
+    picker.append(summary, menu);
     select.hidden = true;
     select.insertAdjacentElement("afterend", picker);
   }
@@ -1406,6 +1421,364 @@ conf &lt;- <span class="calepin-syntax-function">conformal</span>(model<span cla
 (() => {
   "use strict";
 
+  const pagefindModal = () => document.querySelector("pagefind-modal");
+
+  function modalSearchInput(modal) {
+    if (!modal) return null;
+    return modal.querySelector("pagefind-input input, input[type='search'], input");
+  }
+
+  function setModalSearchQuery(modal, query) {
+    if (!query) return false;
+    const input = modalSearchInput(modal);
+    if (!input) return false;
+    input.value = query;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    return true;
+  }
+
+  function focusModalSearch(modal) {
+    const input = modalSearchInput(modal);
+    if (!input) return false;
+    input.focus();
+    return true;
+  }
+
+  async function openPagefindSearch(query) {
+    const modal = pagefindModal();
+    if (!modal) return false;
+
+    if (typeof modal.open !== "function" && window.customElements?.whenDefined) {
+      try {
+        await window.customElements.whenDefined("pagefind-modal");
+      } catch {
+        /* ignore custom element registration errors */
+      }
+    }
+
+    if (typeof modal.open !== "function") return false;
+    modal.open();
+
+    const sync = () => {
+      const hasQuery = setModalSearchQuery(modal, query);
+      const hasFocus = focusModalSearch(modal);
+      return hasQuery || hasFocus;
+    };
+
+    if (!sync()) {
+      requestAnimationFrame(() => {
+        if (!sync()) window.setTimeout(sync, 50);
+      });
+    }
+
+    return true;
+  }
+
+  function isTextEntryElement(element) {
+    if (!element) return false;
+    return (
+      element.isContentEditable ||
+      element.tagName === "INPUT" ||
+      element.tagName === "SELECT" ||
+      element.tagName === "TEXTAREA"
+    );
+  }
+
+  const SEARCH_SUGGESTION_LIMIT = 20;
+  const SEARCH_SUBRESULT_LIMIT = 3;
+  const SEARCH_SUGGESTION_MIN_LENGTH = 2;
+  const SEARCH_SUGGESTION_DELAY = 160;
+  let pagefindModulePromise = null;
+
+  function pagefindBundlePath() {
+    const script = document.querySelector(
+      'script[src$="pagefind-component-ui.js"], script[src$="pagefind-ui.js"]',
+    );
+    if (script?.src) return new URL("./", script.src).toString();
+    return new URL("pagefind/", window.location.href).toString();
+  }
+
+  function loadPagefindModule() {
+    if (!pagefindModulePromise) {
+      pagefindModulePromise = import(`${pagefindBundlePath()}pagefind.js`);
+    }
+    return pagefindModulePromise;
+  }
+
+  function plainTextFromHtml(html) {
+    const element = document.createElement("div");
+    element.innerHTML = html || "";
+    return element.textContent?.trim() || "";
+  }
+
+  function setSearchResultsOpen(input, results, isOpen) {
+    results.hidden = !isOpen;
+    input.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  function clearSearchResults(input, results) {
+    results.innerHTML = "";
+    setSearchResultsOpen(input, results, false);
+  }
+
+  function renderSearchMessage(input, results, message) {
+    results.innerHTML = "";
+    const item = document.createElement("p");
+    item.className = "calepin-website-search-empty";
+    item.textContent = message;
+    results.appendChild(item);
+    setSearchResultsOpen(input, results, true);
+  }
+
+  function renderSearchResults(input, results, items) {
+    results.innerHTML = "";
+    if (!items.length) {
+      renderSearchMessage(input, results, "No results");
+      return;
+    }
+
+    const basePathPrefix = localCanonicalBasePathPrefix();
+    const addSearchLink = (item, className, titleClassName, excerptClassName) => {
+      const href = hrefWithoutLocalBasePath(item.meta?.url || item.url || "", basePathPrefix);
+      if (!href) return null;
+
+      const link = document.createElement("a");
+      link.className = className;
+      link.href = href;
+      link.setAttribute("role", "option");
+
+      const title = document.createElement("span");
+      title.className = titleClassName;
+      title.textContent = item.meta?.title || item.title || href;
+      link.appendChild(title);
+
+      const excerptText = plainTextFromHtml(item.excerpt || item.content || "");
+      if (excerptText) {
+        const excerpt = document.createElement("span");
+        excerpt.className = excerptClassName;
+        excerpt.textContent = excerptText;
+        link.appendChild(excerpt);
+      }
+
+      return link;
+    };
+
+    for (const item of items) {
+      const link = addSearchLink(
+        item,
+        "calepin-website-search-result",
+        "calepin-website-search-result-title",
+        "calepin-website-search-result-excerpt",
+      );
+      if (!link) continue;
+      results.appendChild(link);
+
+      const subResults = Array.isArray(item.sub_results)
+        ? item.sub_results.slice(0, SEARCH_SUBRESULT_LIMIT)
+        : [];
+      if (!subResults.length) continue;
+
+      const nested = document.createElement("div");
+      nested.className = "calepin-website-search-subresults";
+      for (const subResult of subResults) {
+        const subLink = addSearchLink(
+          subResult,
+          "calepin-website-search-subresult",
+          "calepin-website-search-subresult-title",
+          "calepin-website-search-subresult-excerpt",
+        );
+        if (subLink) nested.appendChild(subLink);
+      }
+      if (nested.children.length) results.appendChild(nested);
+    }
+
+    setSearchResultsOpen(input, results, Boolean(results.children.length));
+  }
+
+  function initNavbarSearch() {
+    const input = document.querySelector("[data-calepin-search-input]");
+    if (!input) return;
+    const form = input.closest("[data-calepin-search-form]");
+    const results = document.querySelector("[data-calepin-search-results]");
+
+    let opening = false;
+    let searchTimer = 0;
+    let searchToken = 0;
+    const openFromInput = async () => {
+      if (opening) return;
+      opening = true;
+      try {
+        const opened = await openPagefindSearch(input.value.trim());
+        if (opened) input.value = "";
+        if (opened && results) clearSearchResults(input, results);
+      } finally {
+        opening = false;
+      }
+    };
+
+    const scheduleSuggestions = () => {
+      if (!results) return;
+      window.clearTimeout(searchTimer);
+      const query = input.value.trim();
+      const token = ++searchToken;
+      if (query.length < SEARCH_SUGGESTION_MIN_LENGTH) {
+        clearSearchResults(input, results);
+        return;
+      }
+
+      searchTimer = window.setTimeout(async () => {
+        try {
+          const pagefind = await loadPagefindModule();
+          const search = await pagefind.search(query);
+          if (token !== searchToken || input.value.trim() !== query) return;
+          const items = await Promise.all(
+            search.results.slice(0, SEARCH_SUGGESTION_LIMIT).map((result) => result.data()),
+          );
+          if (token !== searchToken || input.value.trim() !== query) return;
+          renderSearchResults(input, results, items);
+        } catch {
+          if (token === searchToken) renderSearchMessage(input, results, "Search unavailable");
+        }
+      }, SEARCH_SUGGESTION_DELAY);
+    };
+
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      openFromInput();
+    });
+
+    input.addEventListener("input", scheduleSuggestions);
+    input.addEventListener("focus", scheduleSuggestions);
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        openFromInput();
+      } else if (event.key === "Escape") {
+        if (results) clearSearchResults(input, results);
+        input.blur();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!results || form?.contains(event.target)) return;
+      clearSearchResults(input, results);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      const modifier = /Mac|iPhone|iPad|iPod/.test(window.navigator.platform)
+        ? event.metaKey
+        : event.ctrlKey;
+      if (
+        !modifier ||
+        event.altKey ||
+        event.shiftKey ||
+        event.key.toLowerCase() !== "k" ||
+        isTextEntryElement(document.activeElement)
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      input.focus();
+    });
+  }
+
+  function isLoopbackHost(hostname) {
+    return (
+      hostname === "localhost" ||
+      hostname === "127.0.0.1" ||
+      hostname === "0.0.0.0" ||
+      hostname === "::1" ||
+      hostname === "[::1]"
+    );
+  }
+
+  function localCanonicalBasePathPrefix() {
+    if (!isLoopbackHost(window.location.hostname)) return "";
+    const canonical = document.querySelector('link[rel="canonical"]')?.href;
+    if (!canonical) return "";
+
+    try {
+      const canonicalPath = new URL(canonical).pathname;
+      const currentPath = window.location.pathname || "/";
+      if (canonicalPath === currentPath) return "";
+      if (canonicalPath.endsWith(currentPath)) {
+        return canonicalPath.slice(0, -currentPath.length).replace(/\/$/, "");
+      }
+      if (canonicalPath.endsWith("/index.html")) {
+        const indexPath = currentPath.endsWith("/") ? `${currentPath}index.html` : currentPath;
+        if (canonicalPath.endsWith(indexPath)) {
+          return canonicalPath.slice(0, -indexPath.length).replace(/\/$/, "");
+        }
+      }
+    } catch {
+      return "";
+    }
+    return "";
+  }
+
+  function hrefWithoutLocalBasePath(href, basePathPrefix) {
+    if (!href || !basePathPrefix) return href;
+    try {
+      const url = new URL(href, window.location.href);
+      if (url.origin !== window.location.origin) return href;
+      if (url.pathname !== basePathPrefix && !url.pathname.startsWith(`${basePathPrefix}/`)) {
+        return href;
+      }
+      url.pathname = url.pathname.slice(basePathPrefix.length) || "/";
+      return url.toString();
+    } catch {
+      return href;
+    }
+  }
+
+  function initPagefindLocalLinks() {
+    const basePathPrefix = localCanonicalBasePathPrefix();
+    if (!basePathPrefix) return;
+
+    const selector =
+      "pagefind-modal a[href], pagefind-searchbox a[href], .calepin-website-search-results a[href]";
+    const normalizeLinks = () => {
+      document.querySelectorAll(selector).forEach((link) => {
+        const next = hrefWithoutLocalBasePath(link.getAttribute("href"), basePathPrefix);
+        if (next && next !== link.getAttribute("href")) link.setAttribute("href", next);
+      });
+    };
+
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest(selector);
+      if (!link) return;
+      const next = hrefWithoutLocalBasePath(link.getAttribute("href"), basePathPrefix);
+      if (!next || next === link.getAttribute("href")) return;
+      event.preventDefault();
+      window.location.href = next;
+    });
+
+    normalizeLinks();
+    new MutationObserver(normalizeLinks).observe(document.body, {
+      childList: true,
+      subtree: true,
+    });
+  }
+
+  const hasSearch = !!(
+    document.querySelector("pagefind-modal") ||
+    document.querySelector("pagefind-searchbox") ||
+    document.querySelector("[data-calepin-search-input]") ||
+    document.querySelector("[data-calepin-search-results]") ||
+    document.querySelector(".calepin-website-search-results")
+  );
+  if (!hasSearch) return;
+
+  initNavbarSearch();
+  initPagefindLocalLinks();
+})();
+
+    </script>
+<script>
+(() => {
+  "use strict";
+
   function initMenu() {
     const button = document.querySelector(".academic-nav-toggle");
     const menu = document.getElementById("academic-menu");
@@ -1416,7 +1789,10 @@ conf &lt;- <span class="calepin-syntax-function">conformal</span>(model<span cla
       button.setAttribute("aria-expanded", open ? "true" : "false");
     }
 
-    button.addEventListener("click", () => setOpen(!menu.classList.contains("is-open")));
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      setOpen(!menu.classList.contains("is-open"));
+    });
     menu.addEventListener("click", (event) => {
       if (event.target.closest("a")) setOpen(false);
     });
@@ -1429,4 +1805,5 @@ conf &lt;- <span class="calepin-syntax-function">conformal</span>(model<span cla
 })();
 
     </script>
+
 </body></html>
