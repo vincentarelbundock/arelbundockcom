@@ -62,10 +62,39 @@
 @import url('https://fonts.googleapis.com/css2?family=GFS+Didot&display=swap');
 
 :root {
+  --pico-font-size: 100%;
   --calepin-accent: #1c9bad;
   --calepin-accent-hover: #16808f;
   --calepin-radius-sm: 4px;
+  --calepin-radius-md: 0.5rem;
   --calepin-topbar-height: 3.5rem;
+  --calepin-topbar-z: 20;
+  --calepin-content-width: 39rem;
+  --calepin-wide-width: 68rem;
+  --calepin-page-width: var(--calepin-wide-width);
+  --calepin-surface: color-mix(in srgb, var(--pico-background-color) 94%, #ffffff);
+  --calepin-muted-surface: color-mix(in srgb, var(--pico-muted-border-color) 28%, var(--calepin-surface));
+  --calepin-card-shadow: 0 10px 30px color-mix(in srgb, var(--pico-color) 8%, transparent);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --pico-font-size: 106.25%;
+  }
+}
+
+html[data-theme="dark"] {
+  --calepin-surface: color-mix(in srgb, var(--pico-background-color) 86%, #17202a);
+  --calepin-muted-surface: color-mix(in srgb, var(--pico-muted-border-color) 24%, var(--calepin-surface));
+  --calepin-card-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    --calepin-surface: color-mix(in srgb, var(--pico-background-color) 86%, #17202a);
+    --calepin-muted-surface: color-mix(in srgb, var(--pico-muted-border-color) 24%, var(--calepin-surface));
+    --calepin-card-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+  }
 }
 
 :root:not([data-theme="dark"]),
@@ -73,11 +102,11 @@
   --pico-primary: var(--calepin-accent);
   --pico-primary-background: var(--calepin-accent);
   --pico-primary-border: var(--calepin-accent);
-  --pico-primary-underline: rgba(28, 155, 173, 0.5);
+  --pico-primary-underline: transparent;
   --pico-primary-hover: var(--calepin-accent-hover);
   --pico-primary-hover-background: var(--calepin-accent-hover);
   --pico-primary-hover-border: var(--calepin-accent-hover);
-  --pico-primary-hover-underline: var(--calepin-accent-hover);
+  --pico-primary-hover-underline: transparent;
   --pico-primary-focus: rgba(28, 155, 173, 0.4);
   --pico-primary-inverse: #fff;
 }
@@ -90,6 +119,15 @@ body {
   font-variant-numeric: oldstyle-nums;
 }
 
+a,
+a:hover,
+a:focus,
+a:focus-visible,
+a:active,
+a:visited {
+  text-decoration: none;
+}
+
 h1,
 h2,
 h3,
@@ -100,9 +138,39 @@ h6 {
 }
 
 h1 {
-  font-size: 1.9rem;
-  line-height: 1.2;
-  margin-bottom: 1rem;
+  font-size: 2rem;
+  line-height: 1.12;
+  margin-bottom: 1.15rem;
+}
+
+h2 {
+  margin-top: 2.4rem;
+  font-size: 1.55rem;
+}
+
+h3 {
+  margin-top: 1.8rem;
+  font-size: 1.2rem;
+}
+
+.calepin-content :where(p, li, dd) {
+  line-height: 1.65;
+}
+
+.calepin-content {
+  min-width: 0;
+}
+
+.calepin-content > :first-child {
+  margin-top: 0;
+}
+
+.calepin-content img,
+.calepin-content svg,
+.calepin-content video,
+.calepin-content canvas {
+  max-width: 100%;
+  height: auto;
 }
 
 figure {
@@ -113,6 +181,188 @@ figure > img {
   display: block;
   max-width: 100%;
   margin-inline: auto;
+}
+
+.calepin-content figure {
+  margin: 1.6rem 0;
+}
+
+.calepin-content figcaption {
+  max-width: 34rem;
+  margin-top: 0.6rem;
+  color: var(--pico-muted-color);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.calepin-content .fullwidth,
+.calepin-content .full-width,
+.calepin-content figure.fullwidth,
+.calepin-content figure.full-width,
+.calepin-content .calepin-figure-grid {
+  width: min(100vw - 2rem, var(--calepin-page-width));
+  max-width: var(--calepin-page-width);
+}
+
+.calepin-content blockquote {
+  margin: 1.6rem 0;
+  padding: 0.15rem 0 0.15rem 1.1rem;
+  border-left: 2px solid var(--pico-primary);
+  color: var(--pico-muted-color);
+}
+
+.calepin-content .calepin-float-right {
+  float: right;
+  width: min(32%, 12rem);
+  height: auto;
+  margin: 0.25rem 0 1rem 1.25rem;
+  border-radius: var(--calepin-radius-md);
+}
+
+.calepin-content table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin-block: 1.6rem;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.calepin-content th,
+.calepin-content td {
+  padding: 0.45rem 0.65rem;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+  vertical-align: top;
+}
+
+.calepin-content th {
+  font-weight: 700;
+}
+
+.calepin-landing,
+.calepin-landing-page {
+  width: 100%;
+  margin: 0;
+}
+
+.calepin-landing > :first-child,
+.calepin-landing-page > :first-child {
+  margin-top: 0;
+}
+
+.landing-button,
+.landing-button:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2.35rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--calepin-radius-md);
+  color: inherit;
+  font-weight: 650;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.landing-button-primary,
+.landing-button-primary:visited {
+  border-color: var(--pico-primary);
+  background: var(--pico-primary);
+  color: var(--pico-primary-inverse);
+}
+
+.landing-button-primary:hover,
+.landing-button-primary:focus-visible {
+  border-color: var(--pico-primary-hover);
+  background: var(--pico-primary-hover);
+  color: var(--pico-primary-inverse);
+}
+
+.landing-button-secondary,
+.landing-button-secondary:visited {
+  border-color: var(--pico-muted-border-color);
+  background: var(--calepin-surface);
+  color: inherit;
+}
+
+.landing-button-secondary:hover,
+.landing-button-secondary:focus-visible {
+  border-color: color-mix(in srgb, var(--pico-primary) 50%, var(--pico-muted-border-color));
+  color: var(--pico-primary-hover);
+}
+
+.landing-command-row,
+.landing-cta-row,
+.landing-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.landing-command-row code {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.35rem;
+  margin: 0;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--calepin-radius-md);
+  background: var(--calepin-muted-surface);
+  color: var(--pico-color);
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+.landing-primary-features,
+.landing-editor-integration,
+.landing-two-column {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-block: 2.2rem;
+}
+
+.landing-feature-card,
+.landing-panel {
+  padding-block: 1rem;
+  border-top: 1px solid var(--pico-muted-border-color);
+}
+
+.landing-feature-card footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  color: var(--pico-muted-color);
+  font-size: 0.9rem;
+}
+
+.landing-checklist {
+  padding-left: 1.1rem;
+}
+
+@media (max-width: 48rem) {
+  h1 {
+    font-size: 1.9rem;
+  }
+
+  .landing-primary-features,
+  .landing-editor-integration,
+  .landing-two-column {
+    grid-template-columns: 1fr;
+  }
+
+  .calepin-content .calepin-float-right {
+    float: none;
+    display: block;
+    width: min(100%, 16rem);
+    margin: 0.75rem auto 1.2rem;
+  }
 }
 
     </style>
@@ -347,6 +597,17 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 
     </style>
 <style>
+[data-calepin-theme-toggle],
+.calepin-nav-toggle {
+  min-width: 0;
+  border: 0;
+  border-radius: var(--calepin-radius-sm);
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font-size: 0.82rem;
+}
+
 [data-calepin-theme-toggle] {
   display: inline-grid;
   width: 2.2rem;
@@ -355,6 +616,24 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   padding: 0;
   place-items: center;
   line-height: 1;
+}
+
+[data-calepin-theme-toggle]:hover,
+[data-calepin-theme-toggle]:focus,
+[data-calepin-theme-toggle]:active,
+.calepin-nav-toggle:hover,
+.calepin-nav-toggle:focus,
+.calepin-nav-toggle:active {
+  border: 0;
+  background: color-mix(in srgb, var(--pico-primary) 10%, transparent);
+  box-shadow: none;
+  color: inherit;
+}
+
+[data-calepin-theme-toggle]:focus-visible,
+.calepin-nav-toggle:focus-visible {
+  outline: 2px solid var(--pico-primary-focus);
+  outline-offset: 2px;
 }
 
 [data-calepin-theme-toggle] svg {
@@ -389,6 +668,85 @@ a:has(.calepin-nav-icon) {
   gap: 0.35rem;
 }
 
+.calepin-site-topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--calepin-topbar-z);
+  min-height: var(--calepin-topbar-height);
+  border-bottom: 1px solid var(--pico-muted-border-color);
+  background: color-mix(in srgb, var(--pico-background-color) 94%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.calepin-site-nav {
+  min-height: var(--calepin-topbar-height);
+  gap: 1rem;
+}
+
+.calepin-site-brand {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  color: inherit;
+  font-family: "GFS Didot", Didot, Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.calepin-site-logo {
+  display: block;
+  width: auto;
+  max-height: 1.8rem;
+}
+
+.calepin-site-topbar a,
+.calepin-site-topbar a:hover,
+.calepin-site-topbar a:focus,
+.calepin-site-topbar a:focus-visible,
+.calepin-site-topbar a:active,
+.calepin-site-topbar a:visited,
+.calepin-site-topbar a.active,
+.calepin-site-topbar a[aria-current] {
+  color: inherit;
+  text-decoration: none;
+}
+
+.calepin-site-menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.2rem;
+  padding: 0.1rem 0;
+  border-bottom: 1px solid transparent;
+  color: inherit;
+  font-size: 0.92rem;
+}
+
+.calepin-site-menu a:hover,
+.calepin-site-menu a:focus-visible,
+.calepin-site-menu a.active,
+.calepin-site-menu a[aria-current] {
+  border-bottom-color: var(--pico-primary);
+  color: inherit;
+}
+
+.calepin-nav-toggle {
+  display: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  gap: 0.22rem;
+}
+
+.calepin-nav-toggle span {
+  display: block;
+  width: 1.05rem;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
 .calepin-language-picker.dropdown {
   margin: 0;
   width: max-content;
@@ -401,8 +759,21 @@ a:has(.calepin-nav-icon) {
   width: 100%;
   min-width: max-content;
   max-width: none;
+  border: 0;
   padding-inline: 0.65rem;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
   white-space: nowrap;
+}
+
+.calepin-language-picker-button:hover,
+.calepin-language-picker-button:focus,
+.calepin-language-picker-button:active {
+  border: 0;
+  background: color-mix(in srgb, var(--pico-muted-color) 10%, transparent);
+  box-shadow: none;
+  color: inherit;
 }
 
 .calepin-language-picker-button::after {
@@ -437,58 +808,39 @@ a:has(.calepin-nav-icon) {
     </style>
 <style>
 :root {
-  --academic-text-width: 48rem;
-  --academic-wide-width: 68rem;
-  --academic-radius: var(--calepin-radius-sm);
+  --academic-text-width: var(--calepin-content-width);
+  --academic-margin-width: 11.5rem;
+  --academic-gap: 2rem;
+  --academic-page-width: calc(var(--academic-text-width) + var(--academic-gap) + var(--academic-margin-width));
   --academic-topbar-height: var(--calepin-topbar-height);
+  --calepin-page-width: var(--academic-page-width);
 }
 
-.academic-topbar {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  min-height: var(--academic-topbar-height);
-  border-bottom: 1px solid var(--pico-muted-border-color);
-  background: color-mix(in srgb, var(--pico-background-color) 94%, transparent);
-  backdrop-filter: blur(12px);
+.academic-document-topbar {
+  display: flex;
+  justify-content: flex-end;
+  width: min(100% - 2rem, var(--academic-page-width));
+  margin-inline: auto;
+  border-bottom: 0;
 }
 
 .academic-nav {
-  width: min(100% - 2rem, var(--academic-wide-width));
-  min-height: var(--academic-topbar-height);
-  margin-inline: auto;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  justify-content: space-evenly;
+  width: min(100% - 2rem, var(--academic-page-width));
+  margin-inline: auto;
 }
 
 .academic-brand {
-  display: inline-flex;
-  align-items: center;
-  min-width: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.05rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.academic-logo {
-  display: block;
-  max-height: 1.7rem;
-  width: auto;
+  font-size: 1.2rem;
 }
 
 .academic-menu {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.9rem;
-  margin-left: auto;
+  display: contents;
 }
 
-.academic-language-picker,
-.academic-view-mode {
+.academic-language-picker {
   width: auto;
   min-width: 7rem;
   margin: 0;
@@ -496,229 +848,123 @@ a:has(.calepin-nav-icon) {
   font-size: 0.85rem;
 }
 
-.academic-menu a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.2rem;
-  padding: 0.15rem 0;
-  border-bottom: 2px solid transparent;
-  color: inherit;
-  font-size: 0.92rem;
-  text-decoration: none;
-}
-
-.academic-menu a:hover,
-.academic-menu a:focus-visible,
-.academic-menu a.active,
-.academic-menu a[aria-current] {
-  border-bottom-color: var(--pico-primary);
-  color: inherit;
-}
-
-.academic-theme-toggle,
-.academic-nav-toggle {
-  min-width: 0;
-  margin: 0;
-  border: 0;
-  border-radius: var(--academic-radius);
-  background: transparent;
-  box-shadow: none;
-  color: inherit;
-  font-size: 0.82rem;
-}
-
-.academic-theme-toggle:hover,
-.academic-theme-toggle:focus,
-.academic-theme-toggle:active,
-.academic-nav-toggle:hover,
-.academic-nav-toggle:focus,
-.academic-nav-toggle:active {
-  border: 0;
-  background: color-mix(in srgb, var(--pico-primary) 10%, transparent);
-  box-shadow: none;
-  color: inherit;
-}
-
-.academic-theme-toggle:focus-visible,
-.academic-nav-toggle:focus-visible {
-  outline: 2px solid var(--pico-primary-focus);
-  outline-offset: 2px;
-}
-
-.academic-nav-toggle {
-  display: none;
-  width: 2.25rem;
-  height: 2.25rem;
-  padding: 0;
-  place-items: center;
-  gap: 0.22rem;
-}
-
-.academic-nav-toggle span {
-  display: block;
-  width: 1.05rem;
-  height: 2px;
-  border-radius: 999px;
-  background: currentColor;
+.academic-page {
+  width: min(100% - 2rem, var(--academic-text-width));
+  margin-inline: auto;
+  padding-block: 3.2rem 4rem;
 }
 
 .academic-main {
-  width: min(100% - 2rem, var(--academic-text-width));
-  margin: 0 auto;
-  padding: 2.6rem 0 4rem;
+  width: min(100%, var(--academic-text-width));
 }
 
-.academic-main > :first-child {
-  margin-top: 0;
+.academic-document-main {
+  width: min(100% - 2rem, var(--academic-page-width));
+  margin-inline: auto;
+  padding-block: 2.4rem 4rem;
 }
 
-.academic-main h1 {
-  margin-bottom: 1.1rem;
+.academic-document-main > :not(.fullwidth):not(.full-width):not(.calepin-figure-grid) {
+  max-width: var(--academic-text-width);
 }
 
-.academic-main h2 {
-  margin-top: 2.3rem;
-  padding-top: 0.25rem;
-  border-top: 1px solid var(--pico-muted-border-color);
-  font-size: 1.45rem;
-}
-
-.academic-main > h2:first-child {
-  padding-top: 0;
-  border-top: 0;
-}
-
-.academic-main h3 {
-  font-size: 1.13rem;
-}
-
-.academic-profile {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 10rem;
-  gap: 1.5rem;
-  align-items: start;
-  margin-bottom: 2.2rem;
-}
-
-.academic-profile h1 {
-  margin: 0;
-}
-
-.academic-profile-title {
-  margin: 0.35rem 0 0.2rem;
+.marginnote,
+.sidenote,
+.margin-note,
+.side-note,
+.academic-footnote {
+  float: right;
+  clear: right;
+  width: var(--academic-margin-width);
+  margin: 0.25rem calc(-1 * (var(--academic-margin-width) + var(--academic-gap))) 1rem var(--academic-gap);
   color: var(--pico-muted-color);
-  font-size: 1.05rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  scroll-margin-top: calc(var(--academic-topbar-height) + 1rem);
 }
 
-.academic-profile-affiliation {
-  margin: 0;
-  color: var(--pico-muted-color);
+.marginnote p,
+.sidenote p,
+.margin-note p,
+.side-note p,
+.academic-footnote p {
+  margin: 0 0 0.7rem;
+  line-height: inherit;
 }
 
-.academic-profile-photo {
-  width: 10rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid var(--pico-muted-border-color);
-}
-
-.academic-link-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin: 1rem 0 0;
-}
-
-.academic-button {
-  min-height: 2rem;
-  margin: 0;
-  padding-block: 0.18rem;
-  padding-inline: 0.55rem;
-  font-size: 0.86rem;
-}
-
-.academic-section {
-  margin: 2rem 0;
-}
-
-.academic-section-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.7rem;
-  border-bottom: 1px solid var(--pico-muted-border-color);
-}
-
-.academic-section-header h2 {
-  margin: 0;
-  padding: 0 0 0.4rem;
-  border: 0;
-}
-
-.academic-section-header a {
-  white-space: nowrap;
-  font-size: 0.9rem;
-}
-
-.academic-list {
-  display: grid;
-  gap: 0.85rem;
-}
-
-.academic-entry {
-  padding-bottom: 0.85rem;
-  border-bottom: 1px solid var(--pico-muted-border-color);
-}
-
-.academic-entry:last-child {
-  border-bottom: 0;
-}
-
-.academic-entry-title {
-  margin: 0;
-  font-size: 1rem;
+.academic-footnote-backref {
+  margin-right: 0.35rem;
+  color: var(--pico-color);
+  font-size: 0.78rem;
   font-weight: 700;
+  text-decoration: none;
 }
 
-.academic-entry-title a {
+.academic-page-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  width: min(100% - 2rem, var(--academic-page-width));
+  margin: 0 auto 4rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--pico-muted-border-color);
+}
+
+.academic-page-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
   color: inherit;
   text-decoration: none;
 }
 
-.academic-entry-title a:hover,
-.academic-entry-title a:focus-visible {
+.academic-page-nav-link-next {
+  grid-column: 2;
+  justify-self: end;
+  text-align: right;
+}
+
+.academic-page-nav-link:hover,
+.academic-page-nav-link:focus-visible {
   color: var(--pico-primary);
 }
 
-.academic-entry-meta,
-.academic-entry-summary {
-  margin: 0.2rem 0 0;
-  color: var(--pico-muted-color);
-  font-size: 0.92rem;
+.academic-landing {
+  width: min(100% - 2rem, var(--academic-page-width));
+  margin-inline: auto;
+  padding-block: 3rem 5rem;
 }
 
-.academic-entry-actions {
-  margin-top: 0.45rem;
-}
-
-.academic-two-column {
+.academic-landing .landing-hero {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.1rem;
+  align-content: center;
+  justify-items: start;
+  gap: 1rem;
+  max-width: var(--academic-text-width);
+  min-height: min(52vh, 32rem);
+  border-bottom: 1px solid var(--pico-muted-border-color);
 }
 
-.academic-panel {
+.academic-landing .landing-hero h1,
+.academic-landing .landing-hero h2 {
   margin: 0;
 }
 
-.academic-panel h3 {
-  margin: 0 0 0.45rem;
-}
-
-.academic-panel ul {
-  margin-bottom: 0;
+@media (max-width: 56rem) {
+  .marginnote,
+  .sidenote,
+  .margin-note,
+  .side-note,
+  .academic-footnote {
+    float: none;
+    width: auto;
+    margin: 0.75rem 0 1.2rem;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid var(--pico-muted-border-color);
+    border-radius: var(--calepin-radius-sm);
+    background: var(--pico-card-sectioning-background-color);
+  }
 }
 
 @media (max-width: 48rem) {
@@ -728,6 +974,7 @@ a:has(.calepin-nav-icon) {
 
   .academic-nav-toggle {
     display: inline-grid;
+    margin-left: auto;
   }
 
   .academic-menu {
@@ -736,9 +983,9 @@ a:has(.calepin-nav-icon) {
     display: none;
     width: max-content;
     max-width: calc(100vw - 2rem);
-    padding: 0.7rem;
+    padding: 0.75rem;
     border: 1px solid var(--pico-muted-border-color);
-    border-radius: var(--academic-radius);
+    border-radius: var(--calepin-radius-sm);
     background: var(--pico-background-color);
     box-shadow: var(--pico-card-box-shadow);
   }
@@ -751,19 +998,27 @@ a:has(.calepin-nav-icon) {
 
   .academic-menu a {
     display: flex;
-    min-height: 2.4rem;
+    min-height: 2.35rem;
     padding: 0.25rem 0.2rem;
     border-bottom: 0;
   }
 
-  .academic-profile,
-  .academic-two-column {
-    grid-template-columns: 1fr;
+  .academic-page,
+  .academic-document-main,
+  .academic-landing {
+    width: min(100% - 1.25rem, var(--academic-text-width));
+    padding-block: 2rem 3rem;
   }
 
-  .academic-profile-photo {
-    grid-row: 1;
-    width: 7rem;
+  .academic-page-nav {
+    grid-template-columns: 1fr;
+    width: min(100% - 1.25rem, var(--academic-text-width));
+  }
+
+  .academic-page-nav-link-next {
+    grid-column: 1;
+    justify-self: start;
+    text-align: left;
   }
 }
 
@@ -773,19 +1028,19 @@ a:has(.calepin-nav-icon) {
 
 <script id="calepin-website-source-data" type="application/json">"#import \"@preview/calepin:0.0.1\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Which `R` packages do scientists use?], author: \"Vincent Arel-Bundock\")\n#metadata((title: \"Which `R` packages do scientists use?\", author: \"Vincent Arel-Bundock\", date: \"2023-01-13\", kind: \"post\", hidden: true)) <website-metadata>\n\n= Which `R` packages do scientists use?\n```r\n#| echo: false\n#| results: hide\n#| warning: false\n#| message: false\npkgs = c(\n    \"renv\",\n    \"ggplot2\",\n    \"anytime\",\n    \"DT\",\n    \"here\",\n    \"parallel\",\n    \"patchwork\",\n    \"data.table\"\n)\nsapply(pkgs, require, character.only = TRUE)\ntheme_set(theme_minimal())\ndat = readRDS(\"usage.rds\")\nn_projects = 4539\nn_scripts = 19162\n# n_projects = length(Sys.glob(\"~/Dropbox/research/dataverse/archive/*\"))\n# n_scripts = length(Sys.glob(\"~/Dropbox/research/dataverse/archive/**/*R\"))\n```\n\nI downloaded `r n_scripts` `R` scripts from `r n_projects` projects\nhosted by the #link(\"https://dataverse.org/\")[The Dataverse Project.]\nThis notebook reports usage statistics for `R` packages in this large\nsample of real-life scientific applications.\n\nTo download data from Dataverse, I adapted a script from Trisovic et\nal.~(2022) and wrote original Python code. Then, I used the\n#link(\"https://rstudio.github.io/renv/reference/dependencies.html\")[`renv::dependencies()` function]\nfrom the `renv` package for `R` (Ushey, 2022) to extract the names of\n`R` packages used in each script.#footnote[`renv` was not able to parse\nevery script.]\n\nWARNING: This was a very quick job and I did very little quality control\non the data. Please take all this with a grain of salt.\n\n#quote(block: true)[\nTrisovic, A., Lau, M.K., Pasquier, T. et al.~A large-scale study on\nresearch code quality and execution. Sci Data 9, 60 (2022).\nhttps:/\\/doi.org/10.1038/s41597-022-01143-6\n]\n\n#quote(block: true)[\nUshey K (2022). #emph[renv: Project Environments]. R package version\n0.16.0, #link(\"https://rstudio.github.io/renv/\").\n]\n\n= Number of projects and packages over time\n<number-of-projects-and-packages-over-time>\n```r\n#| fig-caption: Number of projects uploaded to Dataverse and number of packages used in those projects, by month.\ndat = dat[date > anytime(\"2013-12-31 UTC\")]\ndat[, month := anytime(format(date, \"%Y-%m-15\"))]\n\nprojects = dat[, .(N = length(unique(dataset_id))), by = \"month\"]\npackages = dat[, .N, by = \"month\"]\n\np1 = ggplot(projects, aes(month, N)) + \n    geom_line() +\n    labs(x = \"\", y = \"\", title = \"Projects\")\np2 = ggplot(packages, aes(month, N)) + \n    geom_line() +\n    labs(x = \"\", y = \"\", title = \"Packages\")\np1 + p2\n```\n\n= Usage statistics for `R` packages loaded at least twice\n<usage-statistics-for-r-packages-loaded-at-least-twice>\n```r\n# count only one use per project\ndat_count = dat[, .(date = min(date)), by = c(\"dataset_id\", \"Package\")]\n\ndat_count = dat_count[, .(`Number of times loaded` = .N), by = \"Package\"]\ndat_count = dat_count[order(-`Number of times loaded`)]\ndat_count = dat_count[`Number of times loaded` > 1]\n\nDT::datatable(dat_count, options = list(pageLength = 50), rownames = FALSE, width = 300)\n```\n"</script>
 </head><body>
-    <header class="academic-topbar">
-        <nav class="academic-nav" aria-label="Site">
-            <a class="academic-brand contrast" href="../../index.html">
+    <header class="academic-topbar calepin-site-topbar">
+        <nav class="academic-nav calepin-site-nav" aria-label="Site">
+            <a class="academic-brand calepin-site-brand contrast" href="../../index.html">
                 
                 <span>Vincent Arel-Bundock</span>
                 
             </a>
-            <a class="academic-nav-toggle outline secondary" href="#academic-menu" aria-controls="academic-menu" aria-expanded="false" aria-label="Toggle navigation">
+            <button class="academic-nav-toggle calepin-nav-toggle" type="button" aria-controls="academic-menu" aria-expanded="false" aria-label="Toggle navigation">
                 <span aria-hidden="true"></span>
                 <span aria-hidden="true"></span>
                 <span aria-hidden="true"></span>
-            </a>
-            <div id="academic-menu" class="academic-menu">
+            </button>
+            <div id="academic-menu" class="academic-menu calepin-site-menu">
                 
                                 <a href="../../research.html" aria-label="Research">Research</a>
                 
@@ -808,7 +1063,9 @@ a:has(.calepin-nav-icon) {
                                 <a href="mailto:vincent.arel-bundock@umontreal.ca" aria-label="mailto:vincent.arel-bundock@umontreal.ca"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></svg></span></a>
                 
                 
-                <button class="academic-theme-toggle outline secondary" type="button" aria-label="Theme" title="Theme" data-calepin-theme-toggle data-calepin-theme-storage-key="calepin-academic-theme">Theme</button>
+                
+                
+                <button class="academic-theme-toggle" type="button" aria-label="Theme" title="Theme" data-calepin-theme-toggle data-calepin-theme-storage-key="calepin-academic-theme">Theme</button>
                 
                 <select class="academic-language-picker" aria-label="Language" data-calepin-language-picker>
                     
@@ -818,12 +1075,12 @@ a:has(.calepin-nav-icon) {
                     
                 </select>
                 
-                
             </div>
         </nav>
     </header>
-    <main class="academic-main" data-pagefind-body>
-        <h2 id="which-r-packages-do-scientists-use">Which <code>R</code> packages do scientists use?</h2><div class="sourceCode" data-lang="R"><pre><code data-lang="r">pkgs <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">c</span>(
+    <div class="academic-page calepin-reading-page">
+        <main class="academic-main calepin-content" data-pagefind-body>
+            <h2 id="which-r-packages-do-scientists-use">Which <code>R</code> packages do scientists use?</h2><div class="sourceCode" data-lang="R"><pre><code data-lang="r">pkgs <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">c</span>(
     <span class="calepin-syntax-t3">"</span>renv<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span>
     <span class="calepin-syntax-t3">"</span>ggplot2<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span>
     <span class="calepin-syntax-t3">"</span>anytime<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span>
@@ -897,7 +1154,9 @@ dat_count <span class="calepin-syntax-t4">=</span> dat_count[<span class="calepi
 dat_count <span class="calepin-syntax-t4">=</span> dat_count[`Number of times loaded` <span class="calepin-syntax-t3">></span> <span class="calepin-syntax-t2">1</span>]
 
 DT::<span class="calepin-syntax-t1">datatable</span>(dat_count<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">options</span> <span class="calepin-syntax-t4">=</span> list(<span class="calepin-syntax-t5">pageLength</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">50</span>)<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">rownames</span> <span class="calepin-syntax-t4">=</span> FALSE<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">width</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">300</span>)</code></pre></div><section role="doc-endnotes"><ol style="list-style-type: none"><li id="loc-2"><sup role="doc-backlink"><a href="#loc-1">1</a></sup><code>renv</code> was not able to parse every script.</li></ol></section>
-    </main>
+        </main>
+    </div>
+    
 
 
 <script>
@@ -1053,7 +1312,7 @@ DT::<span class="calepin-syntax-t1">datatable</span>(dat_count<span class="calep
     picker.className = "calepin-language-picker dropdown";
 
     const summary = document.createElement("summary");
-    summary.className = "calepin-language-picker-button outline secondary";
+    summary.className = "calepin-language-picker-button";
     summary.setAttribute("role", "button");
     summary.setAttribute("aria-haspopup", "menu");
     summary.setAttribute("aria-expanded", "false");
@@ -1530,29 +1789,103 @@ DT::<span class="calepin-syntax-t1">datatable</span>(dat_count<span class="calep
 (() => {
   "use strict";
 
-  function initMenu() {
-    const button = document.querySelector(".academic-nav-toggle");
-    const menu = document.getElementById("academic-menu");
-    if (!button || !menu) return;
-
-    function setOpen(open) {
-      menu.classList.toggle("is-open", open);
-      button.setAttribute("aria-expanded", open ? "true" : "false");
-    }
-
-    button.addEventListener("click", (event) => {
-      event.preventDefault();
-      setOpen(!menu.classList.contains("is-open"));
-    });
-    menu.addEventListener("click", (event) => {
-      if (event.target.closest("a")) setOpen(false);
-    });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") setOpen(false);
-    });
+  function topbarOffset() {
+    const topbar = document.querySelector(".academic-topbar");
+    return (topbar ? topbar.getBoundingClientRect().height : 0) + 16;
   }
 
-  initMenu();
+  function scrollToElement(target) {
+    const top = target.getBoundingClientRect().top + window.scrollY - topbarOffset();
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    if (typeof target.focus === "function") target.focus({ preventScroll: true });
+  }
+
+  function updateHash(id) {
+    if (!id) return;
+    if (history.pushState) {
+      history.pushState(null, "", `#${id}`);
+    } else {
+      window.location.hash = id;
+    }
+  }
+
+  function enhanceFootnotes() {
+    const section = document.querySelector('section[role="doc-endnotes"]');
+    if (!section) return;
+
+    const notes = Array.from(section.querySelectorAll("li[id]"));
+    let moved = 0;
+
+    notes.forEach((note, index) => {
+      const backlink = note.querySelector('sup[role="doc-backlink"] a[href^="#"]');
+      const backref = backlink ? backlink.closest('sup[role="doc-backlink"]') : null;
+      const refId = backlink ? backlink.getAttribute("href").slice(1) : "";
+      const reference = refId ? document.getElementById(refId) : null;
+      if (!backref || !reference) return;
+
+      const sidenote = document.createElement("span");
+      sidenote.className = "sidenote academic-footnote";
+      sidenote.id = note.id;
+      sidenote.tabIndex = -1;
+      sidenote.setAttribute("role", "note");
+
+      const number = document.createElement("a");
+      number.className = "academic-footnote-backref";
+      number.href = `#${reference.id}`;
+      number.textContent =
+        backlink.textContent.trim() || reference.textContent.trim() || String(index + 1);
+      number.setAttribute("aria-label", "Back to footnote reference");
+      sidenote.append(number);
+
+      backref.remove();
+      while (note.firstChild) sidenote.append(note.firstChild);
+
+      reference.insertAdjacentElement("afterend", sidenote);
+
+      const referenceLink = reference.querySelector('a[href^="#"]');
+      if (referenceLink) {
+        referenceLink.addEventListener("click", (event) => {
+          event.preventDefault();
+          updateHash(sidenote.id);
+          scrollToElement(sidenote);
+        });
+      }
+
+      number.addEventListener("click", (event) => {
+        event.preventDefault();
+        updateHash(reference.id);
+        scrollToElement(reference);
+      });
+
+      note.remove();
+      moved += 1;
+    });
+
+    if (moved > 0 && !section.querySelector("li")) section.remove();
+  }
+
+  enhanceFootnotes();
+
+  const button = document.querySelector(".academic-nav-toggle");
+  const menu = document.getElementById("academic-menu");
+  if (!button || !menu) return;
+
+  function setOpen(open) {
+    menu.classList.toggle("is-open", open);
+    button.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  button.addEventListener("click", () => {
+    setOpen(!menu.classList.contains("is-open"));
+  });
+
+  menu.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setOpen(false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setOpen(false);
+  });
 })();
 
     </script>

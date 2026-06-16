@@ -64,10 +64,39 @@
 @import url('https://fonts.googleapis.com/css2?family=GFS+Didot&display=swap');
 
 :root {
+  --pico-font-size: 100%;
   --calepin-accent: #1c9bad;
   --calepin-accent-hover: #16808f;
   --calepin-radius-sm: 4px;
+  --calepin-radius-md: 0.5rem;
   --calepin-topbar-height: 3.5rem;
+  --calepin-topbar-z: 20;
+  --calepin-content-width: 39rem;
+  --calepin-wide-width: 68rem;
+  --calepin-page-width: var(--calepin-wide-width);
+  --calepin-surface: color-mix(in srgb, var(--pico-background-color) 94%, #ffffff);
+  --calepin-muted-surface: color-mix(in srgb, var(--pico-muted-border-color) 28%, var(--calepin-surface));
+  --calepin-card-shadow: 0 10px 30px color-mix(in srgb, var(--pico-color) 8%, transparent);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --pico-font-size: 106.25%;
+  }
+}
+
+html[data-theme="dark"] {
+  --calepin-surface: color-mix(in srgb, var(--pico-background-color) 86%, #17202a);
+  --calepin-muted-surface: color-mix(in srgb, var(--pico-muted-border-color) 24%, var(--calepin-surface));
+  --calepin-card-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    --calepin-surface: color-mix(in srgb, var(--pico-background-color) 86%, #17202a);
+    --calepin-muted-surface: color-mix(in srgb, var(--pico-muted-border-color) 24%, var(--calepin-surface));
+    --calepin-card-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+  }
 }
 
 :root:not([data-theme="dark"]),
@@ -75,11 +104,11 @@
   --pico-primary: var(--calepin-accent);
   --pico-primary-background: var(--calepin-accent);
   --pico-primary-border: var(--calepin-accent);
-  --pico-primary-underline: rgba(28, 155, 173, 0.5);
+  --pico-primary-underline: transparent;
   --pico-primary-hover: var(--calepin-accent-hover);
   --pico-primary-hover-background: var(--calepin-accent-hover);
   --pico-primary-hover-border: var(--calepin-accent-hover);
-  --pico-primary-hover-underline: var(--calepin-accent-hover);
+  --pico-primary-hover-underline: transparent;
   --pico-primary-focus: rgba(28, 155, 173, 0.4);
   --pico-primary-inverse: #fff;
 }
@@ -92,6 +121,15 @@ body {
   font-variant-numeric: oldstyle-nums;
 }
 
+a,
+a:hover,
+a:focus,
+a:focus-visible,
+a:active,
+a:visited {
+  text-decoration: none;
+}
+
 h1,
 h2,
 h3,
@@ -102,9 +140,39 @@ h6 {
 }
 
 h1 {
-  font-size: 1.9rem;
-  line-height: 1.2;
-  margin-bottom: 1rem;
+  font-size: 2rem;
+  line-height: 1.12;
+  margin-bottom: 1.15rem;
+}
+
+h2 {
+  margin-top: 2.4rem;
+  font-size: 1.55rem;
+}
+
+h3 {
+  margin-top: 1.8rem;
+  font-size: 1.2rem;
+}
+
+.calepin-content :where(p, li, dd) {
+  line-height: 1.65;
+}
+
+.calepin-content {
+  min-width: 0;
+}
+
+.calepin-content > :first-child {
+  margin-top: 0;
+}
+
+.calepin-content img,
+.calepin-content svg,
+.calepin-content video,
+.calepin-content canvas {
+  max-width: 100%;
+  height: auto;
 }
 
 figure {
@@ -115,6 +183,188 @@ figure > img {
   display: block;
   max-width: 100%;
   margin-inline: auto;
+}
+
+.calepin-content figure {
+  margin: 1.6rem 0;
+}
+
+.calepin-content figcaption {
+  max-width: 34rem;
+  margin-top: 0.6rem;
+  color: var(--pico-muted-color);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.calepin-content .fullwidth,
+.calepin-content .full-width,
+.calepin-content figure.fullwidth,
+.calepin-content figure.full-width,
+.calepin-content .calepin-figure-grid {
+  width: min(100vw - 2rem, var(--calepin-page-width));
+  max-width: var(--calepin-page-width);
+}
+
+.calepin-content blockquote {
+  margin: 1.6rem 0;
+  padding: 0.15rem 0 0.15rem 1.1rem;
+  border-left: 2px solid var(--pico-primary);
+  color: var(--pico-muted-color);
+}
+
+.calepin-content .calepin-float-right {
+  float: right;
+  width: min(32%, 12rem);
+  height: auto;
+  margin: 0.25rem 0 1rem 1.25rem;
+  border-radius: var(--calepin-radius-md);
+}
+
+.calepin-content table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin-block: 1.6rem;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.calepin-content th,
+.calepin-content td {
+  padding: 0.45rem 0.65rem;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+  vertical-align: top;
+}
+
+.calepin-content th {
+  font-weight: 700;
+}
+
+.calepin-landing,
+.calepin-landing-page {
+  width: 100%;
+  margin: 0;
+}
+
+.calepin-landing > :first-child,
+.calepin-landing-page > :first-child {
+  margin-top: 0;
+}
+
+.landing-button,
+.landing-button:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2.35rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--calepin-radius-md);
+  color: inherit;
+  font-weight: 650;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.landing-button-primary,
+.landing-button-primary:visited {
+  border-color: var(--pico-primary);
+  background: var(--pico-primary);
+  color: var(--pico-primary-inverse);
+}
+
+.landing-button-primary:hover,
+.landing-button-primary:focus-visible {
+  border-color: var(--pico-primary-hover);
+  background: var(--pico-primary-hover);
+  color: var(--pico-primary-inverse);
+}
+
+.landing-button-secondary,
+.landing-button-secondary:visited {
+  border-color: var(--pico-muted-border-color);
+  background: var(--calepin-surface);
+  color: inherit;
+}
+
+.landing-button-secondary:hover,
+.landing-button-secondary:focus-visible {
+  border-color: color-mix(in srgb, var(--pico-primary) 50%, var(--pico-muted-border-color));
+  color: var(--pico-primary-hover);
+}
+
+.landing-command-row,
+.landing-cta-row,
+.landing-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.landing-command-row code {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.35rem;
+  margin: 0;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--calepin-radius-md);
+  background: var(--calepin-muted-surface);
+  color: var(--pico-color);
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+.landing-primary-features,
+.landing-editor-integration,
+.landing-two-column {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-block: 2.2rem;
+}
+
+.landing-feature-card,
+.landing-panel {
+  padding-block: 1rem;
+  border-top: 1px solid var(--pico-muted-border-color);
+}
+
+.landing-feature-card footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  color: var(--pico-muted-color);
+  font-size: 0.9rem;
+}
+
+.landing-checklist {
+  padding-left: 1.1rem;
+}
+
+@media (max-width: 48rem) {
+  h1 {
+    font-size: 1.9rem;
+  }
+
+  .landing-primary-features,
+  .landing-editor-integration,
+  .landing-two-column {
+    grid-template-columns: 1fr;
+  }
+
+  .calepin-content .calepin-float-right {
+    float: none;
+    display: block;
+    width: min(100%, 16rem);
+    margin: 0.75rem auto 1.2rem;
+  }
 }
 
     </style>
@@ -349,6 +599,17 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 
     </style>
 <style>
+[data-calepin-theme-toggle],
+.calepin-nav-toggle {
+  min-width: 0;
+  border: 0;
+  border-radius: var(--calepin-radius-sm);
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font-size: 0.82rem;
+}
+
 [data-calepin-theme-toggle] {
   display: inline-grid;
   width: 2.2rem;
@@ -357,6 +618,24 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   padding: 0;
   place-items: center;
   line-height: 1;
+}
+
+[data-calepin-theme-toggle]:hover,
+[data-calepin-theme-toggle]:focus,
+[data-calepin-theme-toggle]:active,
+.calepin-nav-toggle:hover,
+.calepin-nav-toggle:focus,
+.calepin-nav-toggle:active {
+  border: 0;
+  background: color-mix(in srgb, var(--pico-primary) 10%, transparent);
+  box-shadow: none;
+  color: inherit;
+}
+
+[data-calepin-theme-toggle]:focus-visible,
+.calepin-nav-toggle:focus-visible {
+  outline: 2px solid var(--pico-primary-focus);
+  outline-offset: 2px;
 }
 
 [data-calepin-theme-toggle] svg {
@@ -391,6 +670,85 @@ a:has(.calepin-nav-icon) {
   gap: 0.35rem;
 }
 
+.calepin-site-topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--calepin-topbar-z);
+  min-height: var(--calepin-topbar-height);
+  border-bottom: 1px solid var(--pico-muted-border-color);
+  background: color-mix(in srgb, var(--pico-background-color) 94%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.calepin-site-nav {
+  min-height: var(--calepin-topbar-height);
+  gap: 1rem;
+}
+
+.calepin-site-brand {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  color: inherit;
+  font-family: "GFS Didot", Didot, Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.calepin-site-logo {
+  display: block;
+  width: auto;
+  max-height: 1.8rem;
+}
+
+.calepin-site-topbar a,
+.calepin-site-topbar a:hover,
+.calepin-site-topbar a:focus,
+.calepin-site-topbar a:focus-visible,
+.calepin-site-topbar a:active,
+.calepin-site-topbar a:visited,
+.calepin-site-topbar a.active,
+.calepin-site-topbar a[aria-current] {
+  color: inherit;
+  text-decoration: none;
+}
+
+.calepin-site-menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.2rem;
+  padding: 0.1rem 0;
+  border-bottom: 1px solid transparent;
+  color: inherit;
+  font-size: 0.92rem;
+}
+
+.calepin-site-menu a:hover,
+.calepin-site-menu a:focus-visible,
+.calepin-site-menu a.active,
+.calepin-site-menu a[aria-current] {
+  border-bottom-color: var(--pico-primary);
+  color: inherit;
+}
+
+.calepin-nav-toggle {
+  display: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  gap: 0.22rem;
+}
+
+.calepin-nav-toggle span {
+  display: block;
+  width: 1.05rem;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
 .calepin-language-picker.dropdown {
   margin: 0;
   width: max-content;
@@ -403,8 +761,21 @@ a:has(.calepin-nav-icon) {
   width: 100%;
   min-width: max-content;
   max-width: none;
+  border: 0;
   padding-inline: 0.65rem;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
   white-space: nowrap;
+}
+
+.calepin-language-picker-button:hover,
+.calepin-language-picker-button:focus,
+.calepin-language-picker-button:active {
+  border: 0;
+  background: color-mix(in srgb, var(--pico-muted-color) 10%, transparent);
+  box-shadow: none;
+  color: inherit;
 }
 
 .calepin-language-picker-button::after {
@@ -439,58 +810,39 @@ a:has(.calepin-nav-icon) {
     </style>
 <style>
 :root {
-  --academic-text-width: 48rem;
-  --academic-wide-width: 68rem;
-  --academic-radius: var(--calepin-radius-sm);
+  --academic-text-width: var(--calepin-content-width);
+  --academic-margin-width: 11.5rem;
+  --academic-gap: 2rem;
+  --academic-page-width: calc(var(--academic-text-width) + var(--academic-gap) + var(--academic-margin-width));
   --academic-topbar-height: var(--calepin-topbar-height);
+  --calepin-page-width: var(--academic-page-width);
 }
 
-.academic-topbar {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  min-height: var(--academic-topbar-height);
-  border-bottom: 1px solid var(--pico-muted-border-color);
-  background: color-mix(in srgb, var(--pico-background-color) 94%, transparent);
-  backdrop-filter: blur(12px);
+.academic-document-topbar {
+  display: flex;
+  justify-content: flex-end;
+  width: min(100% - 2rem, var(--academic-page-width));
+  margin-inline: auto;
+  border-bottom: 0;
 }
 
 .academic-nav {
-  width: min(100% - 2rem, var(--academic-wide-width));
-  min-height: var(--academic-topbar-height);
-  margin-inline: auto;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  justify-content: space-evenly;
+  width: min(100% - 2rem, var(--academic-page-width));
+  margin-inline: auto;
 }
 
 .academic-brand {
-  display: inline-flex;
-  align-items: center;
-  min-width: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.05rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.academic-logo {
-  display: block;
-  max-height: 1.7rem;
-  width: auto;
+  font-size: 1.2rem;
 }
 
 .academic-menu {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.9rem;
-  margin-left: auto;
+  display: contents;
 }
 
-.academic-language-picker,
-.academic-view-mode {
+.academic-language-picker {
   width: auto;
   min-width: 7rem;
   margin: 0;
@@ -498,229 +850,123 @@ a:has(.calepin-nav-icon) {
   font-size: 0.85rem;
 }
 
-.academic-menu a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.2rem;
-  padding: 0.15rem 0;
-  border-bottom: 2px solid transparent;
-  color: inherit;
-  font-size: 0.92rem;
-  text-decoration: none;
-}
-
-.academic-menu a:hover,
-.academic-menu a:focus-visible,
-.academic-menu a.active,
-.academic-menu a[aria-current] {
-  border-bottom-color: var(--pico-primary);
-  color: inherit;
-}
-
-.academic-theme-toggle,
-.academic-nav-toggle {
-  min-width: 0;
-  margin: 0;
-  border: 0;
-  border-radius: var(--academic-radius);
-  background: transparent;
-  box-shadow: none;
-  color: inherit;
-  font-size: 0.82rem;
-}
-
-.academic-theme-toggle:hover,
-.academic-theme-toggle:focus,
-.academic-theme-toggle:active,
-.academic-nav-toggle:hover,
-.academic-nav-toggle:focus,
-.academic-nav-toggle:active {
-  border: 0;
-  background: color-mix(in srgb, var(--pico-primary) 10%, transparent);
-  box-shadow: none;
-  color: inherit;
-}
-
-.academic-theme-toggle:focus-visible,
-.academic-nav-toggle:focus-visible {
-  outline: 2px solid var(--pico-primary-focus);
-  outline-offset: 2px;
-}
-
-.academic-nav-toggle {
-  display: none;
-  width: 2.25rem;
-  height: 2.25rem;
-  padding: 0;
-  place-items: center;
-  gap: 0.22rem;
-}
-
-.academic-nav-toggle span {
-  display: block;
-  width: 1.05rem;
-  height: 2px;
-  border-radius: 999px;
-  background: currentColor;
+.academic-page {
+  width: min(100% - 2rem, var(--academic-text-width));
+  margin-inline: auto;
+  padding-block: 3.2rem 4rem;
 }
 
 .academic-main {
-  width: min(100% - 2rem, var(--academic-text-width));
-  margin: 0 auto;
-  padding: 2.6rem 0 4rem;
+  width: min(100%, var(--academic-text-width));
 }
 
-.academic-main > :first-child {
-  margin-top: 0;
+.academic-document-main {
+  width: min(100% - 2rem, var(--academic-page-width));
+  margin-inline: auto;
+  padding-block: 2.4rem 4rem;
 }
 
-.academic-main h1 {
-  margin-bottom: 1.1rem;
+.academic-document-main > :not(.fullwidth):not(.full-width):not(.calepin-figure-grid) {
+  max-width: var(--academic-text-width);
 }
 
-.academic-main h2 {
-  margin-top: 2.3rem;
-  padding-top: 0.25rem;
-  border-top: 1px solid var(--pico-muted-border-color);
-  font-size: 1.45rem;
-}
-
-.academic-main > h2:first-child {
-  padding-top: 0;
-  border-top: 0;
-}
-
-.academic-main h3 {
-  font-size: 1.13rem;
-}
-
-.academic-profile {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 10rem;
-  gap: 1.5rem;
-  align-items: start;
-  margin-bottom: 2.2rem;
-}
-
-.academic-profile h1 {
-  margin: 0;
-}
-
-.academic-profile-title {
-  margin: 0.35rem 0 0.2rem;
+.marginnote,
+.sidenote,
+.margin-note,
+.side-note,
+.academic-footnote {
+  float: right;
+  clear: right;
+  width: var(--academic-margin-width);
+  margin: 0.25rem calc(-1 * (var(--academic-margin-width) + var(--academic-gap))) 1rem var(--academic-gap);
   color: var(--pico-muted-color);
-  font-size: 1.05rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  scroll-margin-top: calc(var(--academic-topbar-height) + 1rem);
 }
 
-.academic-profile-affiliation {
-  margin: 0;
-  color: var(--pico-muted-color);
+.marginnote p,
+.sidenote p,
+.margin-note p,
+.side-note p,
+.academic-footnote p {
+  margin: 0 0 0.7rem;
+  line-height: inherit;
 }
 
-.academic-profile-photo {
-  width: 10rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid var(--pico-muted-border-color);
-}
-
-.academic-link-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin: 1rem 0 0;
-}
-
-.academic-button {
-  min-height: 2rem;
-  margin: 0;
-  padding-block: 0.18rem;
-  padding-inline: 0.55rem;
-  font-size: 0.86rem;
-}
-
-.academic-section {
-  margin: 2rem 0;
-}
-
-.academic-section-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.7rem;
-  border-bottom: 1px solid var(--pico-muted-border-color);
-}
-
-.academic-section-header h2 {
-  margin: 0;
-  padding: 0 0 0.4rem;
-  border: 0;
-}
-
-.academic-section-header a {
-  white-space: nowrap;
-  font-size: 0.9rem;
-}
-
-.academic-list {
-  display: grid;
-  gap: 0.85rem;
-}
-
-.academic-entry {
-  padding-bottom: 0.85rem;
-  border-bottom: 1px solid var(--pico-muted-border-color);
-}
-
-.academic-entry:last-child {
-  border-bottom: 0;
-}
-
-.academic-entry-title {
-  margin: 0;
-  font-size: 1rem;
+.academic-footnote-backref {
+  margin-right: 0.35rem;
+  color: var(--pico-color);
+  font-size: 0.78rem;
   font-weight: 700;
+  text-decoration: none;
 }
 
-.academic-entry-title a {
+.academic-page-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  width: min(100% - 2rem, var(--academic-page-width));
+  margin: 0 auto 4rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--pico-muted-border-color);
+}
+
+.academic-page-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
   color: inherit;
   text-decoration: none;
 }
 
-.academic-entry-title a:hover,
-.academic-entry-title a:focus-visible {
+.academic-page-nav-link-next {
+  grid-column: 2;
+  justify-self: end;
+  text-align: right;
+}
+
+.academic-page-nav-link:hover,
+.academic-page-nav-link:focus-visible {
   color: var(--pico-primary);
 }
 
-.academic-entry-meta,
-.academic-entry-summary {
-  margin: 0.2rem 0 0;
-  color: var(--pico-muted-color);
-  font-size: 0.92rem;
+.academic-landing {
+  width: min(100% - 2rem, var(--academic-page-width));
+  margin-inline: auto;
+  padding-block: 3rem 5rem;
 }
 
-.academic-entry-actions {
-  margin-top: 0.45rem;
-}
-
-.academic-two-column {
+.academic-landing .landing-hero {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.1rem;
+  align-content: center;
+  justify-items: start;
+  gap: 1rem;
+  max-width: var(--academic-text-width);
+  min-height: min(52vh, 32rem);
+  border-bottom: 1px solid var(--pico-muted-border-color);
 }
 
-.academic-panel {
+.academic-landing .landing-hero h1,
+.academic-landing .landing-hero h2 {
   margin: 0;
 }
 
-.academic-panel h3 {
-  margin: 0 0 0.45rem;
-}
-
-.academic-panel ul {
-  margin-bottom: 0;
+@media (max-width: 56rem) {
+  .marginnote,
+  .sidenote,
+  .margin-note,
+  .side-note,
+  .academic-footnote {
+    float: none;
+    width: auto;
+    margin: 0.75rem 0 1.2rem;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid var(--pico-muted-border-color);
+    border-radius: var(--calepin-radius-sm);
+    background: var(--pico-card-sectioning-background-color);
+  }
 }
 
 @media (max-width: 48rem) {
@@ -730,6 +976,7 @@ a:has(.calepin-nav-icon) {
 
   .academic-nav-toggle {
     display: inline-grid;
+    margin-left: auto;
   }
 
   .academic-menu {
@@ -738,9 +985,9 @@ a:has(.calepin-nav-icon) {
     display: none;
     width: max-content;
     max-width: calc(100vw - 2rem);
-    padding: 0.7rem;
+    padding: 0.75rem;
     border: 1px solid var(--pico-muted-border-color);
-    border-radius: var(--academic-radius);
+    border-radius: var(--calepin-radius-sm);
     background: var(--pico-background-color);
     box-shadow: var(--pico-card-box-shadow);
   }
@@ -753,19 +1000,27 @@ a:has(.calepin-nav-icon) {
 
   .academic-menu a {
     display: flex;
-    min-height: 2.4rem;
+    min-height: 2.35rem;
     padding: 0.25rem 0.2rem;
     border-bottom: 0;
   }
 
-  .academic-profile,
-  .academic-two-column {
-    grid-template-columns: 1fr;
+  .academic-page,
+  .academic-document-main,
+  .academic-landing {
+    width: min(100% - 1.25rem, var(--academic-text-width));
+    padding-block: 2rem 3rem;
   }
 
-  .academic-profile-photo {
-    grid-row: 1;
-    width: 7rem;
+  .academic-page-nav {
+    grid-template-columns: 1fr;
+    width: min(100% - 1.25rem, var(--academic-text-width));
+  }
+
+  .academic-page-nav-link-next {
+    grid-column: 1;
+    justify-self: start;
+    text-align: left;
   }
 }
 
@@ -775,19 +1030,19 @@ a:has(.calepin-nav-icon) {
 
 <script id="calepin-website-source-data" type="application/json">"#import \"@preview/calepin:0.0.1\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Research])\n#metadata((title: \"Research\", lang: \"en\", translation_key: \"research\")) <website-metadata>\n\n= Research\nThe data and code used in my research are usually archived by the\n#link(\"https://osf.io/w3kf4/\")[Open Science Foundation.]\n\n== Books\n<books>\n- Arel-Bundock, Vincent. 2026. #emph[Model to Meaning: How to Interpret\n  Statistical Models with `marginaleffects` for R and Python. CRC\n  Press.]\n  - #link(\"https://marginaleffects.com\")[Free online version]\n  - #link(\"https://routledge.com/9781032908724\")[Paper copy] available\n    from Routledge.\n  - #link(\"https://doi.org/10.1080/01621459.2026.2626478\")[Book review]\n    by Professor Betancourt in the #emph[Journal of the American\n    Statistical Association.]\n- Arel-Bundock. 2021.\n  #link(\"/research/arel-bundock_2021_analyse_causale_et_methodes_quantitatives.pdf\")[Analyse Causale et Methodes Quantitatives.]\n  Presses de l'Universite de Montreal.\n\n== Articles\n<articles>\n- Arel-Bundock, Briggs, Doucouliagos, Avina Mendoza, and Stanley. 2026\n  #link(\"/research/arel-bundock_briggs_doucouliagos_avina_stanley_2025_quantitative_political_science_research_is_greatly_underpowered.pdf\")[Quantitative political science research is greatly underpowered.]\n  #emph[Journal of Politics]\n- Arel-Bundock, Pelc. 2026\n  #link(\"/research/arel-bundock_pelc_2025_buy_in_for_buyouts_attitudes_toward_compensation_for_reforms.pdf\")[Buy-in for buyouts: attitudes toward compensation for reforms.]\n  #emph[Journal of Politics.]\n- Rohrer, Arel-Bundock. 2026.\n  #link(\"/research/rohrer_arel-bundock_2025_models_as_prediction_machines_how_to_convert_confusing_coefficients_into_clear_quantities.pdf\")[Models as prediction machines: How to convert confusing coefficients into clear quantities].\n  #emph[Advances in Methods and Practices in Psychological Science.]\n- Fraccaroli, Arel-Bundock, Blyth. 2026.\n  #link(\"https://doi.org/10.1080/13563467.2025.2504392\")[What do central bankers talk about when they talk about inflation? The rise and fall of inflation narratives.]\n  #emph[New Political Economy.]\n- Roland, Arel-Bundock, Crasnic, Romgens. 2025.\n  #link(\"/research/roland_arel-bundock_crasnic_romgens_2025_what_do_citizens_in_tax_havens_think.pdf\")[What do citizens in tax havens think? The EU blacklist and public opinion in Switzerland].\n  #emph[Journal of European Integration.]\n- Arel-Bundock, Greifer, Heiss. 2024.\n  #link(\"/research/arel-bundock_greifer_heiss_2024_how_to_interpret_statistical_models_using_marginaleffects_in_r_and_python.pdf\")[How to interpret statistical models using marginaleffects in R and Python.]\n  #emph[Journal of Statistical Software.]\n- Arel-Bundock, McCrain. 2024.\n  #link(\"/research/arel-bundock_mccrain_2023_software_citations_in_political_science.pdf\")[Software citations in political science.]\n  #emph[PS: Political Science.]\n- Arel-Bundock, Lechner. 2024.\n  #link(\"/research/arel-bundock_lechner_2024_the_power_of_boilerplate_bilateralism_plurilateralism_and_the_international_tax_system.pdf\")[The power of boilerplate: bilateralism, plurilateralism, and the international tax system.]\n  #emph[International Interactions.]\n- Avina, Arel-Bundock, Blais, De la Feria, Harell. 2023.\n  #link(\"/research/avina_arel-bundock_blais_de_la_feria_harell_2023_outgroup_bias_and_the_unacceptability_of_tax_fraud.pdf\")[Outgroup bias and the unacceptability of tax fraud.]\n  #emph[Political Studies Review.]\n- Arel-Bundock, Blais. 2023.\n  #link(\"/research/arel-bundock_blais_2023_where_should_multinationals_pay_taxes.pdf\")[Where Should Multinationals Pay Taxes?]\n  #emph[International Studies Quarterly.]\n- St-Georges, Arel-Bundock, Blais, Avina. 2023.\n  #link(\"/research/st_georges_arel-bundock_blais_avina_2023_jobs_and_punishment_public_opinion_on_leniency_for_white_collar_crime.pdf\")[Jobs and punishment: public opinion on leniency for white-collar crime.]\n  #emph[Political Research Quarterly.]\n- Arel-Bundock. 2022.\n  #link(\"/research/arel-bundock_2022_the_double_bind_of_qualitative_comparative_analysis.pdf\")[The double bind of qualitative comparative analysis.]\n  #emph[Sociological Methods and Research.]\n- Arel-Bundock. 2022.\n  #link(\"/research/arel-bundock_2022_modelsummary_data_and_model_summaries_in_r.pdf\")[modelsummary: data and model summaries in R.]\n  #emph[Journal of Statistical Software.]\n- Blais, Guntermann, Arel-Bundock, Dassonneville, Laslier,\n  Peloquin-Skulski. 2022.\n  #link(\"/research/blais_guntermann_arel-bundock_dassonneville_laslier_péloquin_skulski_2022_party_preference_representation.pdf\")[Party preference representation.]\n  #emph[Party Politics.]\n- Nadeau, Daoust, Arel-Bundock. 2020.\n  #link(\"/research/nadeau_daoust_arel-bundock_2020_the_market_the_state_and_satisfaction_with_democracy.pdf\")[The market, the state, and satisfaction with democracy.]\n  #emph[West European Politics.]\n- Arel-Bundock, Peinhardt, Pond. 2020.\n  #link(\"/research/arel-bundock_peinhardt_pond_2020_political_risk_insurance_a_new_firm_level_dataset.pdf\")[Political risk insurance: a new firm-level dataset.]\n  #emph[Journal of Conflict Resolution.]\n- Sevi, Avina, Peloquin-Skulski, Heisbourg, Vegas, Coulombe,\n  Arel-Bundock, Loewen, Blais. 2020.\n  #link(\"/research/sevi_avina_peloquin-skulski_heisbourg_vegas_coulombe_arel-bundock_loewen_blais_2020_logarithmic_vs_linear_visualizations_of_covid_19_cases_do_not_affect_citizens_support_for_confinement.pdf\")[Logarithmic vs.~linear visualizations of COVID-19 cases do not affect citizens' support for confinement.]\n  #emph[Canadian Journal of Political Science.]\n- Arel-Bundock, Pelc. 2019.\n  #link(\"/research/arel-bundock_pelc_2018_when_can_multiple_imputation_improve_regression_estimates.pdf\")[When Can Multiple Imputation Improve Regression Estimates?]\n  #emph[Political Analysis.]\n- Johnson, Arel-Bundock, Portniaguine. 2019.\n  #link(\"/research/johnson_arel-bundock_portniaguine_2019_adding_rooms_onto_a_house_we_love_central_banking_after_the_global_financial_crisis.pdf\")[Adding rooms onto a house we love: central banking after the global financial crisis.]\n  #emph[Public Administration.]\n- Nadeau, Arel-Bundock, Daoust. 2019.\n  #link(\"/research/nadeau_arel-bundock_daoust_2019_satisfaction_with_democracy_and_the_american_dream.pdf\")[Satisfaction with democracy and the American dream.]\n  #emph[Journal of Politics.]\n- Arel-Bundock, Blais, Dassonneville. 2019.\n  #link(\"/research/arel-bundock_blais_dassonneville_2019_do_voters_benchmark_economic_performance.pdf\")[Do voters benchmark economic performance?]\n  #emph[British Journal of Political Science]\n- Sevi, Arel-Bundock, Blais. 2018.\n  #link(\"/research/sevi_arel-bundock_blais_2018_do_women_get_fewer_votes_no.pdf\")[Do women get fewer votes? No.]\n  #emph[Canadian Journal of Political Science.]\n- Arel-Bundock, Parinandi. 2018.\n  #link(\"/research/arel-bundock_parinandi_2018_conditional_tax_competition_in_the_american_states.pdf\")[Conditional tax competition in the American States.]\n  #emph[Journal of Public Policy.]\n- Arel-Bundock, Enevoldsen, Yetman. 2018.\n  #link(\"/research/arel-bundock_enevoldsen_yetman_2018_countrycode_an_r_package_to_convert_country_names_and_country_codes.pdf\")[Countrycode: an R package to convert country names and country codes.]\n  #emph[The Journal of Open Source Software.]\n- Arel-Bundock. 2017.\n  #link(\"/research/arel-bundock_2017_the_unintended_consequences_of_bilateralism_treaty_shopping_and_international_tax_policy.pdf\")[The Unintended Consequences of Bilateralism: Treaty Shopping and International Tax Policy.]\n  #emph[International Organization.]\n- Arel-Bundock. 2017.\n  #link(\"/research/arel-bundock_2017_the_political_determinants_of_foreign_direct_investment_a_firm_level_analysis.pdf\")[The political determinants of foreign direct investment: a firm-level analysis.]\n  #emph[International Interactions.]\n- Arel-Bundock, Atkinson, Potter. 2015.\n  #link(\"/research/arel-bundock_atkinson_potter_2015_the_limits_of_foreign_aid_diplomacy_how_bureaucratic_design_shapes_aid_distribution.pdf\")[The limits of foreign aid diplomacy: how bureaucratic design shapes aid distribution.]\n  #emph[International Studies Quarterly.]\n- Clark, Arel-Bundock. 2013.\n  #link(\"/research/clark_arel-bundock_2013_independent_but_not_indifferent_partisan_bias_in_monetary_policy_at_the_fed.pdf\")[Independent but not indifferent: partisan bias in monetary policy at the Fed.]\n  #emph[Economics & Politics.]\n\n== Chapters and Book Reviews\n<chapters-and-book-reviews>\n- Heitmüller, Hearson, Arel-Bundock. 2023.\n  #link(\"/research/heitmuller_hearson_arel-bundock_2023_tax_treaty_norms_among_lower-income_countries_and_the_role_of_the_un_model_past_present_and_potential.pdf\")[Tax treaty norms among lower-income countries and the role of the UN model: past, present and potential.]\n  #emph[International Center for Tax & Development.]\n- Arel-Bundock, Worthington. 2020.\n  #link(\"/research/arel-bundock_worthington_2020_merging_interests_when_domestic_firms_shapes_FDI_policy.pdf\")[\\(Book Review) Merging interests: When domestic firms shape FDI policy.]\n  #emph[Perspectives on Politics.]\n"</script>
 </head><body>
-    <header class="academic-topbar">
-        <nav class="academic-nav" aria-label="Site">
-            <a class="academic-brand contrast" href="index.html">
+    <header class="academic-topbar calepin-site-topbar">
+        <nav class="academic-nav calepin-site-nav" aria-label="Site">
+            <a class="academic-brand calepin-site-brand contrast" href="index.html">
                 
                 <span>Vincent Arel-Bundock</span>
                 
             </a>
-            <a class="academic-nav-toggle outline secondary" href="#academic-menu" aria-controls="academic-menu" aria-expanded="false" aria-label="Toggle navigation">
+            <button class="academic-nav-toggle calepin-nav-toggle" type="button" aria-controls="academic-menu" aria-expanded="false" aria-label="Toggle navigation">
                 <span aria-hidden="true"></span>
                 <span aria-hidden="true"></span>
                 <span aria-hidden="true"></span>
-            </a>
-            <div id="academic-menu" class="academic-menu">
+            </button>
+            <div id="academic-menu" class="academic-menu calepin-site-menu">
                 
                                 <a href="research.html" aria-label="Research" class="active" aria-current="page">Research</a>
                 
@@ -810,7 +1065,9 @@ a:has(.calepin-nav-icon) {
                                 <a href="mailto:vincent.arel-bundock@umontreal.ca" aria-label="mailto:vincent.arel-bundock@umontreal.ca"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></svg></span></a>
                 
                 
-                <button class="academic-theme-toggle outline secondary" type="button" aria-label="Theme" title="Theme" data-calepin-theme-toggle data-calepin-theme-storage-key="calepin-academic-theme">Theme</button>
+                
+                
+                <button class="academic-theme-toggle" type="button" aria-label="Theme" title="Theme" data-calepin-theme-toggle data-calepin-theme-storage-key="calepin-academic-theme">Theme</button>
                 
                 <select class="academic-language-picker" aria-label="Language" data-calepin-language-picker>
                     
@@ -820,13 +1077,15 @@ a:has(.calepin-nav-icon) {
                     
                 </select>
                 
-                
             </div>
         </nav>
     </header>
-    <main class="academic-main" data-pagefind-body>
-        <h2 id="research">Research</h2><p>The data and code used in my research are usually archived by the <a href="https://osf.io/w3kf4/">Open Science Foundation.</a></p><h3 id="books">Books</h3><ul><li><p>Arel-Bundock, Vincent. 2026. <em>Model to Meaning: How to Interpret Statistical Models with <code>marginaleffects</code> for R and Python. CRC Press.</em></p><ul><li><a href="https://marginaleffects.com">Free online version</a></li><li><a href="https://routledge.com/9781032908724">Paper copy</a> available from Routledge.</li><li><a href="https://doi.org/10.1080/01621459.2026.2626478">Book review</a> by Professor Betancourt in the <em>Journal of the American Statistical Association.</em></li></ul></li><li>Arel-Bundock. 2021. <a href="/research/arel-bundock_2021_analyse_causale_et_methodes_quantitatives.pdf">Analyse Causale et Methodes Quantitatives.</a> Presses de l’Universite de Montreal.</li></ul><h3 id="articles">Articles</h3><ul><li>Arel-Bundock, Briggs, Doucouliagos, Avina Mendoza, and Stanley. 2026 <a href="/research/arel-bundock_briggs_doucouliagos_avina_stanley_2025_quantitative_political_science_research_is_greatly_underpowered.pdf">Quantitative political science research is greatly underpowered.</a> <em>Journal of Politics</em></li><li>Arel-Bundock, Pelc. 2026 <a href="/research/arel-bundock_pelc_2025_buy_in_for_buyouts_attitudes_toward_compensation_for_reforms.pdf">Buy-in for buyouts: attitudes toward compensation for reforms.</a> <em>Journal of Politics.</em></li><li>Rohrer, Arel-Bundock. 2026. <a href="/research/rohrer_arel-bundock_2025_models_as_prediction_machines_how_to_convert_confusing_coefficients_into_clear_quantities.pdf">Models as prediction machines: How to convert confusing coefficients into clear quantities</a>. <em>Advances in Methods and Practices in Psychological Science.</em></li><li>Fraccaroli, Arel-Bundock, Blyth. 2026. <a href="https://doi.org/10.1080/13563467.2025.2504392">What do central bankers talk about when they talk about inflation? The rise and fall of inflation narratives.</a> <em>New Political Economy.</em></li><li>Roland, Arel-Bundock, Crasnic, Romgens. 2025. <a href="/research/roland_arel-bundock_crasnic_romgens_2025_what_do_citizens_in_tax_havens_think.pdf">What do citizens in tax havens think? The EU blacklist and public opinion in Switzerland</a>. <em>Journal of European Integration.</em></li><li>Arel-Bundock, Greifer, Heiss. 2024. <a href="/research/arel-bundock_greifer_heiss_2024_how_to_interpret_statistical_models_using_marginaleffects_in_r_and_python.pdf">How to interpret statistical models using marginaleffects in R and Python.</a> <em>Journal of Statistical Software.</em></li><li>Arel-Bundock, McCrain. 2024. <a href="/research/arel-bundock_mccrain_2023_software_citations_in_political_science.pdf">Software citations in political science.</a> <em>PS: Political Science.</em></li><li>Arel-Bundock, Lechner. 2024. <a href="/research/arel-bundock_lechner_2024_the_power_of_boilerplate_bilateralism_plurilateralism_and_the_international_tax_system.pdf">The power of boilerplate: bilateralism, plurilateralism, and the international tax system.</a> <em>International Interactions.</em></li><li>Avina, Arel-Bundock, Blais, De la Feria, Harell. 2023. <a href="/research/avina_arel-bundock_blais_de_la_feria_harell_2023_outgroup_bias_and_the_unacceptability_of_tax_fraud.pdf">Outgroup bias and the unacceptability of tax fraud.</a> <em>Political Studies Review.</em></li><li>Arel-Bundock, Blais. 2023. <a href="/research/arel-bundock_blais_2023_where_should_multinationals_pay_taxes.pdf">Where Should Multinationals Pay Taxes?</a> <em>International Studies Quarterly.</em></li><li>St-Georges, Arel-Bundock, Blais, Avina. 2023. <a href="/research/st_georges_arel-bundock_blais_avina_2023_jobs_and_punishment_public_opinion_on_leniency_for_white_collar_crime.pdf">Jobs and punishment: public opinion on leniency for white-collar crime.</a> <em>Political Research Quarterly.</em></li><li>Arel-Bundock. 2022. <a href="/research/arel-bundock_2022_the_double_bind_of_qualitative_comparative_analysis.pdf">The double bind of qualitative comparative analysis.</a> <em>Sociological Methods and Research.</em></li><li>Arel-Bundock. 2022. <a href="/research/arel-bundock_2022_modelsummary_data_and_model_summaries_in_r.pdf">modelsummary: data and model summaries in R.</a> <em>Journal of Statistical Software.</em></li><li>Blais, Guntermann, Arel-Bundock, Dassonneville, Laslier, Peloquin-Skulski. 2022. <a href="/research/blais_guntermann_arel-bundock_dassonneville_laslier_péloquin_skulski_2022_party_preference_representation.pdf">Party preference representation.</a> <em>Party Politics.</em></li><li>Nadeau, Daoust, Arel-Bundock. 2020. <a href="/research/nadeau_daoust_arel-bundock_2020_the_market_the_state_and_satisfaction_with_democracy.pdf">The market, the state, and satisfaction with democracy.</a> <em>West European Politics.</em></li><li>Arel-Bundock, Peinhardt, Pond. 2020. <a href="/research/arel-bundock_peinhardt_pond_2020_political_risk_insurance_a_new_firm_level_dataset.pdf">Political risk insurance: a new firm-level dataset.</a> <em>Journal of Conflict Resolution.</em></li><li>Sevi, Avina, Peloquin-Skulski, Heisbourg, Vegas, Coulombe, Arel-Bundock, Loewen, Blais. 2020. <a href="/research/sevi_avina_peloquin-skulski_heisbourg_vegas_coulombe_arel-bundock_loewen_blais_2020_logarithmic_vs_linear_visualizations_of_covid_19_cases_do_not_affect_citizens_support_for_confinement.pdf">Logarithmic vs. linear visualizations of COVID-19 cases do not affect citizens’ support for confinement.</a> <em>Canadian Journal of Political Science.</em></li><li>Arel-Bundock, Pelc. 2019. <a href="/research/arel-bundock_pelc_2018_when_can_multiple_imputation_improve_regression_estimates.pdf">When Can Multiple Imputation Improve Regression Estimates?</a> <em>Political Analysis.</em></li><li>Johnson, Arel-Bundock, Portniaguine. 2019. <a href="/research/johnson_arel-bundock_portniaguine_2019_adding_rooms_onto_a_house_we_love_central_banking_after_the_global_financial_crisis.pdf">Adding rooms onto a house we love: central banking after the global financial crisis.</a> <em>Public Administration.</em></li><li>Nadeau, Arel-Bundock, Daoust. 2019. <a href="/research/nadeau_arel-bundock_daoust_2019_satisfaction_with_democracy_and_the_american_dream.pdf">Satisfaction with democracy and the American dream.</a> <em>Journal of Politics.</em></li><li>Arel-Bundock, Blais, Dassonneville. 2019. <a href="/research/arel-bundock_blais_dassonneville_2019_do_voters_benchmark_economic_performance.pdf">Do voters benchmark economic performance?</a> <em>British Journal of Political Science</em></li><li>Sevi, Arel-Bundock, Blais. 2018. <a href="/research/sevi_arel-bundock_blais_2018_do_women_get_fewer_votes_no.pdf">Do women get fewer votes? No.</a> <em>Canadian Journal of Political Science.</em></li><li>Arel-Bundock, Parinandi. 2018. <a href="/research/arel-bundock_parinandi_2018_conditional_tax_competition_in_the_american_states.pdf">Conditional tax competition in the American States.</a> <em>Journal of Public Policy.</em></li><li>Arel-Bundock, Enevoldsen, Yetman. 2018. <a href="/research/arel-bundock_enevoldsen_yetman_2018_countrycode_an_r_package_to_convert_country_names_and_country_codes.pdf">Countrycode: an R package to convert country names and country codes.</a> <em>The Journal of Open Source Software.</em></li><li>Arel-Bundock. 2017. <a href="/research/arel-bundock_2017_the_unintended_consequences_of_bilateralism_treaty_shopping_and_international_tax_policy.pdf">The Unintended Consequences of Bilateralism: Treaty Shopping and International Tax Policy.</a> <em>International Organization.</em></li><li>Arel-Bundock. 2017. <a href="/research/arel-bundock_2017_the_political_determinants_of_foreign_direct_investment_a_firm_level_analysis.pdf">The political determinants of foreign direct investment: a firm-level analysis.</a> <em>International Interactions.</em></li><li>Arel-Bundock, Atkinson, Potter. 2015. <a href="/research/arel-bundock_atkinson_potter_2015_the_limits_of_foreign_aid_diplomacy_how_bureaucratic_design_shapes_aid_distribution.pdf">The limits of foreign aid diplomacy: how bureaucratic design shapes aid distribution.</a> <em>International Studies Quarterly.</em></li><li>Clark, Arel-Bundock. 2013. <a href="/research/clark_arel-bundock_2013_independent_but_not_indifferent_partisan_bias_in_monetary_policy_at_the_fed.pdf">Independent but not indifferent: partisan bias in monetary policy at the Fed.</a> <em>Economics &amp; Politics.</em></li></ul><h3 id="chapters-and-book-reviews">Chapters and Book Reviews</h3><ul><li>Heitmüller, Hearson, Arel-Bundock. 2023. <a href="/research/heitmuller_hearson_arel-bundock_2023_tax_treaty_norms_among_lower-income_countries_and_the_role_of_the_un_model_past_present_and_potential.pdf">Tax treaty norms among lower-income countries and the role of the UN model: past, present and potential.</a> <em>International Center for Tax &amp; Development.</em></li><li>Arel-Bundock, Worthington. 2020. <a href="/research/arel-bundock_worthington_2020_merging_interests_when_domestic_firms_shapes_FDI_policy.pdf">(Book Review) Merging interests: When domestic firms shape FDI policy.</a> <em>Perspectives on Politics.</em></li></ul>
-    </main>
+    <div class="academic-page calepin-reading-page">
+        <main class="academic-main calepin-content" data-pagefind-body>
+            <h2 id="research">Research</h2><p>The data and code used in my research are usually archived by the <a href="https://osf.io/w3kf4/">Open Science Foundation.</a></p><h3 id="books">Books</h3><ul><li><p>Arel-Bundock, Vincent. 2026. <em>Model to Meaning: How to Interpret Statistical Models with <code>marginaleffects</code> for R and Python. CRC Press.</em></p><ul><li><a href="https://marginaleffects.com">Free online version</a></li><li><a href="https://routledge.com/9781032908724">Paper copy</a> available from Routledge.</li><li><a href="https://doi.org/10.1080/01621459.2026.2626478">Book review</a> by Professor Betancourt in the <em>Journal of the American Statistical Association.</em></li></ul></li><li>Arel-Bundock. 2021. <a href="/research/arel-bundock_2021_analyse_causale_et_methodes_quantitatives.pdf">Analyse Causale et Methodes Quantitatives.</a> Presses de l’Universite de Montreal.</li></ul><h3 id="articles">Articles</h3><ul><li>Arel-Bundock, Briggs, Doucouliagos, Avina Mendoza, and Stanley. 2026 <a href="/research/arel-bundock_briggs_doucouliagos_avina_stanley_2025_quantitative_political_science_research_is_greatly_underpowered.pdf">Quantitative political science research is greatly underpowered.</a> <em>Journal of Politics</em></li><li>Arel-Bundock, Pelc. 2026 <a href="/research/arel-bundock_pelc_2025_buy_in_for_buyouts_attitudes_toward_compensation_for_reforms.pdf">Buy-in for buyouts: attitudes toward compensation for reforms.</a> <em>Journal of Politics.</em></li><li>Rohrer, Arel-Bundock. 2026. <a href="/research/rohrer_arel-bundock_2025_models_as_prediction_machines_how_to_convert_confusing_coefficients_into_clear_quantities.pdf">Models as prediction machines: How to convert confusing coefficients into clear quantities</a>. <em>Advances in Methods and Practices in Psychological Science.</em></li><li>Fraccaroli, Arel-Bundock, Blyth. 2026. <a href="https://doi.org/10.1080/13563467.2025.2504392">What do central bankers talk about when they talk about inflation? The rise and fall of inflation narratives.</a> <em>New Political Economy.</em></li><li>Roland, Arel-Bundock, Crasnic, Romgens. 2025. <a href="/research/roland_arel-bundock_crasnic_romgens_2025_what_do_citizens_in_tax_havens_think.pdf">What do citizens in tax havens think? The EU blacklist and public opinion in Switzerland</a>. <em>Journal of European Integration.</em></li><li>Arel-Bundock, Greifer, Heiss. 2024. <a href="/research/arel-bundock_greifer_heiss_2024_how_to_interpret_statistical_models_using_marginaleffects_in_r_and_python.pdf">How to interpret statistical models using marginaleffects in R and Python.</a> <em>Journal of Statistical Software.</em></li><li>Arel-Bundock, McCrain. 2024. <a href="/research/arel-bundock_mccrain_2023_software_citations_in_political_science.pdf">Software citations in political science.</a> <em>PS: Political Science.</em></li><li>Arel-Bundock, Lechner. 2024. <a href="/research/arel-bundock_lechner_2024_the_power_of_boilerplate_bilateralism_plurilateralism_and_the_international_tax_system.pdf">The power of boilerplate: bilateralism, plurilateralism, and the international tax system.</a> <em>International Interactions.</em></li><li>Avina, Arel-Bundock, Blais, De la Feria, Harell. 2023. <a href="/research/avina_arel-bundock_blais_de_la_feria_harell_2023_outgroup_bias_and_the_unacceptability_of_tax_fraud.pdf">Outgroup bias and the unacceptability of tax fraud.</a> <em>Political Studies Review.</em></li><li>Arel-Bundock, Blais. 2023. <a href="/research/arel-bundock_blais_2023_where_should_multinationals_pay_taxes.pdf">Where Should Multinationals Pay Taxes?</a> <em>International Studies Quarterly.</em></li><li>St-Georges, Arel-Bundock, Blais, Avina. 2023. <a href="/research/st_georges_arel-bundock_blais_avina_2023_jobs_and_punishment_public_opinion_on_leniency_for_white_collar_crime.pdf">Jobs and punishment: public opinion on leniency for white-collar crime.</a> <em>Political Research Quarterly.</em></li><li>Arel-Bundock. 2022. <a href="/research/arel-bundock_2022_the_double_bind_of_qualitative_comparative_analysis.pdf">The double bind of qualitative comparative analysis.</a> <em>Sociological Methods and Research.</em></li><li>Arel-Bundock. 2022. <a href="/research/arel-bundock_2022_modelsummary_data_and_model_summaries_in_r.pdf">modelsummary: data and model summaries in R.</a> <em>Journal of Statistical Software.</em></li><li>Blais, Guntermann, Arel-Bundock, Dassonneville, Laslier, Peloquin-Skulski. 2022. <a href="/research/blais_guntermann_arel-bundock_dassonneville_laslier_péloquin_skulski_2022_party_preference_representation.pdf">Party preference representation.</a> <em>Party Politics.</em></li><li>Nadeau, Daoust, Arel-Bundock. 2020. <a href="/research/nadeau_daoust_arel-bundock_2020_the_market_the_state_and_satisfaction_with_democracy.pdf">The market, the state, and satisfaction with democracy.</a> <em>West European Politics.</em></li><li>Arel-Bundock, Peinhardt, Pond. 2020. <a href="/research/arel-bundock_peinhardt_pond_2020_political_risk_insurance_a_new_firm_level_dataset.pdf">Political risk insurance: a new firm-level dataset.</a> <em>Journal of Conflict Resolution.</em></li><li>Sevi, Avina, Peloquin-Skulski, Heisbourg, Vegas, Coulombe, Arel-Bundock, Loewen, Blais. 2020. <a href="/research/sevi_avina_peloquin-skulski_heisbourg_vegas_coulombe_arel-bundock_loewen_blais_2020_logarithmic_vs_linear_visualizations_of_covid_19_cases_do_not_affect_citizens_support_for_confinement.pdf">Logarithmic vs. linear visualizations of COVID-19 cases do not affect citizens’ support for confinement.</a> <em>Canadian Journal of Political Science.</em></li><li>Arel-Bundock, Pelc. 2019. <a href="/research/arel-bundock_pelc_2018_when_can_multiple_imputation_improve_regression_estimates.pdf">When Can Multiple Imputation Improve Regression Estimates?</a> <em>Political Analysis.</em></li><li>Johnson, Arel-Bundock, Portniaguine. 2019. <a href="/research/johnson_arel-bundock_portniaguine_2019_adding_rooms_onto_a_house_we_love_central_banking_after_the_global_financial_crisis.pdf">Adding rooms onto a house we love: central banking after the global financial crisis.</a> <em>Public Administration.</em></li><li>Nadeau, Arel-Bundock, Daoust. 2019. <a href="/research/nadeau_arel-bundock_daoust_2019_satisfaction_with_democracy_and_the_american_dream.pdf">Satisfaction with democracy and the American dream.</a> <em>Journal of Politics.</em></li><li>Arel-Bundock, Blais, Dassonneville. 2019. <a href="/research/arel-bundock_blais_dassonneville_2019_do_voters_benchmark_economic_performance.pdf">Do voters benchmark economic performance?</a> <em>British Journal of Political Science</em></li><li>Sevi, Arel-Bundock, Blais. 2018. <a href="/research/sevi_arel-bundock_blais_2018_do_women_get_fewer_votes_no.pdf">Do women get fewer votes? No.</a> <em>Canadian Journal of Political Science.</em></li><li>Arel-Bundock, Parinandi. 2018. <a href="/research/arel-bundock_parinandi_2018_conditional_tax_competition_in_the_american_states.pdf">Conditional tax competition in the American States.</a> <em>Journal of Public Policy.</em></li><li>Arel-Bundock, Enevoldsen, Yetman. 2018. <a href="/research/arel-bundock_enevoldsen_yetman_2018_countrycode_an_r_package_to_convert_country_names_and_country_codes.pdf">Countrycode: an R package to convert country names and country codes.</a> <em>The Journal of Open Source Software.</em></li><li>Arel-Bundock. 2017. <a href="/research/arel-bundock_2017_the_unintended_consequences_of_bilateralism_treaty_shopping_and_international_tax_policy.pdf">The Unintended Consequences of Bilateralism: Treaty Shopping and International Tax Policy.</a> <em>International Organization.</em></li><li>Arel-Bundock. 2017. <a href="/research/arel-bundock_2017_the_political_determinants_of_foreign_direct_investment_a_firm_level_analysis.pdf">The political determinants of foreign direct investment: a firm-level analysis.</a> <em>International Interactions.</em></li><li>Arel-Bundock, Atkinson, Potter. 2015. <a href="/research/arel-bundock_atkinson_potter_2015_the_limits_of_foreign_aid_diplomacy_how_bureaucratic_design_shapes_aid_distribution.pdf">The limits of foreign aid diplomacy: how bureaucratic design shapes aid distribution.</a> <em>International Studies Quarterly.</em></li><li>Clark, Arel-Bundock. 2013. <a href="/research/clark_arel-bundock_2013_independent_but_not_indifferent_partisan_bias_in_monetary_policy_at_the_fed.pdf">Independent but not indifferent: partisan bias in monetary policy at the Fed.</a> <em>Economics &amp; Politics.</em></li></ul><h3 id="chapters-and-book-reviews">Chapters and Book Reviews</h3><ul><li>Heitmüller, Hearson, Arel-Bundock. 2023. <a href="/research/heitmuller_hearson_arel-bundock_2023_tax_treaty_norms_among_lower-income_countries_and_the_role_of_the_un_model_past_present_and_potential.pdf">Tax treaty norms among lower-income countries and the role of the UN model: past, present and potential.</a> <em>International Center for Tax &amp; Development.</em></li><li>Arel-Bundock, Worthington. 2020. <a href="/research/arel-bundock_worthington_2020_merging_interests_when_domestic_firms_shapes_FDI_policy.pdf">(Book Review) Merging interests: When domestic firms shape FDI policy.</a> <em>Perspectives on Politics.</em></li></ul>
+        </main>
+    </div>
+    
 
 
 <script>
@@ -982,7 +1241,7 @@ a:has(.calepin-nav-icon) {
     picker.className = "calepin-language-picker dropdown";
 
     const summary = document.createElement("summary");
-    summary.className = "calepin-language-picker-button outline secondary";
+    summary.className = "calepin-language-picker-button";
     summary.setAttribute("role", "button");
     summary.setAttribute("aria-haspopup", "menu");
     summary.setAttribute("aria-expanded", "false");
@@ -1459,29 +1718,103 @@ a:has(.calepin-nav-icon) {
 (() => {
   "use strict";
 
-  function initMenu() {
-    const button = document.querySelector(".academic-nav-toggle");
-    const menu = document.getElementById("academic-menu");
-    if (!button || !menu) return;
-
-    function setOpen(open) {
-      menu.classList.toggle("is-open", open);
-      button.setAttribute("aria-expanded", open ? "true" : "false");
-    }
-
-    button.addEventListener("click", (event) => {
-      event.preventDefault();
-      setOpen(!menu.classList.contains("is-open"));
-    });
-    menu.addEventListener("click", (event) => {
-      if (event.target.closest("a")) setOpen(false);
-    });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") setOpen(false);
-    });
+  function topbarOffset() {
+    const topbar = document.querySelector(".academic-topbar");
+    return (topbar ? topbar.getBoundingClientRect().height : 0) + 16;
   }
 
-  initMenu();
+  function scrollToElement(target) {
+    const top = target.getBoundingClientRect().top + window.scrollY - topbarOffset();
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    if (typeof target.focus === "function") target.focus({ preventScroll: true });
+  }
+
+  function updateHash(id) {
+    if (!id) return;
+    if (history.pushState) {
+      history.pushState(null, "", `#${id}`);
+    } else {
+      window.location.hash = id;
+    }
+  }
+
+  function enhanceFootnotes() {
+    const section = document.querySelector('section[role="doc-endnotes"]');
+    if (!section) return;
+
+    const notes = Array.from(section.querySelectorAll("li[id]"));
+    let moved = 0;
+
+    notes.forEach((note, index) => {
+      const backlink = note.querySelector('sup[role="doc-backlink"] a[href^="#"]');
+      const backref = backlink ? backlink.closest('sup[role="doc-backlink"]') : null;
+      const refId = backlink ? backlink.getAttribute("href").slice(1) : "";
+      const reference = refId ? document.getElementById(refId) : null;
+      if (!backref || !reference) return;
+
+      const sidenote = document.createElement("span");
+      sidenote.className = "sidenote academic-footnote";
+      sidenote.id = note.id;
+      sidenote.tabIndex = -1;
+      sidenote.setAttribute("role", "note");
+
+      const number = document.createElement("a");
+      number.className = "academic-footnote-backref";
+      number.href = `#${reference.id}`;
+      number.textContent =
+        backlink.textContent.trim() || reference.textContent.trim() || String(index + 1);
+      number.setAttribute("aria-label", "Back to footnote reference");
+      sidenote.append(number);
+
+      backref.remove();
+      while (note.firstChild) sidenote.append(note.firstChild);
+
+      reference.insertAdjacentElement("afterend", sidenote);
+
+      const referenceLink = reference.querySelector('a[href^="#"]');
+      if (referenceLink) {
+        referenceLink.addEventListener("click", (event) => {
+          event.preventDefault();
+          updateHash(sidenote.id);
+          scrollToElement(sidenote);
+        });
+      }
+
+      number.addEventListener("click", (event) => {
+        event.preventDefault();
+        updateHash(reference.id);
+        scrollToElement(reference);
+      });
+
+      note.remove();
+      moved += 1;
+    });
+
+    if (moved > 0 && !section.querySelector("li")) section.remove();
+  }
+
+  enhanceFootnotes();
+
+  const button = document.querySelector(".academic-nav-toggle");
+  const menu = document.getElementById("academic-menu");
+  if (!button || !menu) return;
+
+  function setOpen(open) {
+    menu.classList.toggle("is-open", open);
+    button.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  button.addEventListener("click", () => {
+    setOpen(!menu.classList.contains("is-open"));
+  });
+
+  menu.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setOpen(false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setOpen(false);
+  });
 })();
 
     </script>

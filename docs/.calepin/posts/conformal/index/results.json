@@ -94,17 +94,17 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] -1.512517  1.419678"
+          "text": "[1] -2.253941  2.199277"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1]  7.833922 12.005667"
+          "text": "[1]  8.09022 12.23870"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] -29.67323  27.13116"
+          "text": "[1] -16.89005  19.69506"
         }
       ]
     },
@@ -136,22 +136,22 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.949692"
+          "text": "[1] 0.950513"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.950604"
+          "text": "[1] 0.949847"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.950438"
+          "text": "[1] 0.949974"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.900218"
+          "text": "[1] 0.900909"
         }
       ]
     },

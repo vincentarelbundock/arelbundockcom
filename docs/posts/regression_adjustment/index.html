@@ -136,10 +136,39 @@ mover[accent="true" i] > :not(:first-child) {
 @import url('https://fonts.googleapis.com/css2?family=GFS+Didot&display=swap');
 
 :root {
+  --pico-font-size: 100%;
   --calepin-accent: #1c9bad;
   --calepin-accent-hover: #16808f;
   --calepin-radius-sm: 4px;
+  --calepin-radius-md: 0.5rem;
   --calepin-topbar-height: 3.5rem;
+  --calepin-topbar-z: 20;
+  --calepin-content-width: 39rem;
+  --calepin-wide-width: 68rem;
+  --calepin-page-width: var(--calepin-wide-width);
+  --calepin-surface: color-mix(in srgb, var(--pico-background-color) 94%, #ffffff);
+  --calepin-muted-surface: color-mix(in srgb, var(--pico-muted-border-color) 28%, var(--calepin-surface));
+  --calepin-card-shadow: 0 10px 30px color-mix(in srgb, var(--pico-color) 8%, transparent);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --pico-font-size: 106.25%;
+  }
+}
+
+html[data-theme="dark"] {
+  --calepin-surface: color-mix(in srgb, var(--pico-background-color) 86%, #17202a);
+  --calepin-muted-surface: color-mix(in srgb, var(--pico-muted-border-color) 24%, var(--calepin-surface));
+  --calepin-card-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    --calepin-surface: color-mix(in srgb, var(--pico-background-color) 86%, #17202a);
+    --calepin-muted-surface: color-mix(in srgb, var(--pico-muted-border-color) 24%, var(--calepin-surface));
+    --calepin-card-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+  }
 }
 
 :root:not([data-theme="dark"]),
@@ -147,11 +176,11 @@ mover[accent="true" i] > :not(:first-child) {
   --pico-primary: var(--calepin-accent);
   --pico-primary-background: var(--calepin-accent);
   --pico-primary-border: var(--calepin-accent);
-  --pico-primary-underline: rgba(28, 155, 173, 0.5);
+  --pico-primary-underline: transparent;
   --pico-primary-hover: var(--calepin-accent-hover);
   --pico-primary-hover-background: var(--calepin-accent-hover);
   --pico-primary-hover-border: var(--calepin-accent-hover);
-  --pico-primary-hover-underline: var(--calepin-accent-hover);
+  --pico-primary-hover-underline: transparent;
   --pico-primary-focus: rgba(28, 155, 173, 0.4);
   --pico-primary-inverse: #fff;
 }
@@ -164,6 +193,15 @@ body {
   font-variant-numeric: oldstyle-nums;
 }
 
+a,
+a:hover,
+a:focus,
+a:focus-visible,
+a:active,
+a:visited {
+  text-decoration: none;
+}
+
 h1,
 h2,
 h3,
@@ -174,9 +212,39 @@ h6 {
 }
 
 h1 {
-  font-size: 1.9rem;
-  line-height: 1.2;
-  margin-bottom: 1rem;
+  font-size: 2rem;
+  line-height: 1.12;
+  margin-bottom: 1.15rem;
+}
+
+h2 {
+  margin-top: 2.4rem;
+  font-size: 1.55rem;
+}
+
+h3 {
+  margin-top: 1.8rem;
+  font-size: 1.2rem;
+}
+
+.calepin-content :where(p, li, dd) {
+  line-height: 1.65;
+}
+
+.calepin-content {
+  min-width: 0;
+}
+
+.calepin-content > :first-child {
+  margin-top: 0;
+}
+
+.calepin-content img,
+.calepin-content svg,
+.calepin-content video,
+.calepin-content canvas {
+  max-width: 100%;
+  height: auto;
 }
 
 figure {
@@ -187,6 +255,188 @@ figure > img {
   display: block;
   max-width: 100%;
   margin-inline: auto;
+}
+
+.calepin-content figure {
+  margin: 1.6rem 0;
+}
+
+.calepin-content figcaption {
+  max-width: 34rem;
+  margin-top: 0.6rem;
+  color: var(--pico-muted-color);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.calepin-content .fullwidth,
+.calepin-content .full-width,
+.calepin-content figure.fullwidth,
+.calepin-content figure.full-width,
+.calepin-content .calepin-figure-grid {
+  width: min(100vw - 2rem, var(--calepin-page-width));
+  max-width: var(--calepin-page-width);
+}
+
+.calepin-content blockquote {
+  margin: 1.6rem 0;
+  padding: 0.15rem 0 0.15rem 1.1rem;
+  border-left: 2px solid var(--pico-primary);
+  color: var(--pico-muted-color);
+}
+
+.calepin-content .calepin-float-right {
+  float: right;
+  width: min(32%, 12rem);
+  height: auto;
+  margin: 0.25rem 0 1rem 1.25rem;
+  border-radius: var(--calepin-radius-md);
+}
+
+.calepin-content table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin-block: 1.6rem;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.calepin-content th,
+.calepin-content td {
+  padding: 0.45rem 0.65rem;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+  vertical-align: top;
+}
+
+.calepin-content th {
+  font-weight: 700;
+}
+
+.calepin-landing,
+.calepin-landing-page {
+  width: 100%;
+  margin: 0;
+}
+
+.calepin-landing > :first-child,
+.calepin-landing-page > :first-child {
+  margin-top: 0;
+}
+
+.landing-button,
+.landing-button:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2.35rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--calepin-radius-md);
+  color: inherit;
+  font-weight: 650;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.landing-button-primary,
+.landing-button-primary:visited {
+  border-color: var(--pico-primary);
+  background: var(--pico-primary);
+  color: var(--pico-primary-inverse);
+}
+
+.landing-button-primary:hover,
+.landing-button-primary:focus-visible {
+  border-color: var(--pico-primary-hover);
+  background: var(--pico-primary-hover);
+  color: var(--pico-primary-inverse);
+}
+
+.landing-button-secondary,
+.landing-button-secondary:visited {
+  border-color: var(--pico-muted-border-color);
+  background: var(--calepin-surface);
+  color: inherit;
+}
+
+.landing-button-secondary:hover,
+.landing-button-secondary:focus-visible {
+  border-color: color-mix(in srgb, var(--pico-primary) 50%, var(--pico-muted-border-color));
+  color: var(--pico-primary-hover);
+}
+
+.landing-command-row,
+.landing-cta-row,
+.landing-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.landing-command-row code {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.35rem;
+  margin: 0;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--calepin-radius-md);
+  background: var(--calepin-muted-surface);
+  color: var(--pico-color);
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+.landing-primary-features,
+.landing-editor-integration,
+.landing-two-column {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-block: 2.2rem;
+}
+
+.landing-feature-card,
+.landing-panel {
+  padding-block: 1rem;
+  border-top: 1px solid var(--pico-muted-border-color);
+}
+
+.landing-feature-card footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  color: var(--pico-muted-color);
+  font-size: 0.9rem;
+}
+
+.landing-checklist {
+  padding-left: 1.1rem;
+}
+
+@media (max-width: 48rem) {
+  h1 {
+    font-size: 1.9rem;
+  }
+
+  .landing-primary-features,
+  .landing-editor-integration,
+  .landing-two-column {
+    grid-template-columns: 1fr;
+  }
+
+  .calepin-content .calepin-float-right {
+    float: none;
+    display: block;
+    width: min(100%, 16rem);
+    margin: 0.75rem auto 1.2rem;
+  }
 }
 
     </style>
@@ -421,6 +671,17 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 
     </style>
 <style>
+[data-calepin-theme-toggle],
+.calepin-nav-toggle {
+  min-width: 0;
+  border: 0;
+  border-radius: var(--calepin-radius-sm);
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font-size: 0.82rem;
+}
+
 [data-calepin-theme-toggle] {
   display: inline-grid;
   width: 2.2rem;
@@ -429,6 +690,24 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   padding: 0;
   place-items: center;
   line-height: 1;
+}
+
+[data-calepin-theme-toggle]:hover,
+[data-calepin-theme-toggle]:focus,
+[data-calepin-theme-toggle]:active,
+.calepin-nav-toggle:hover,
+.calepin-nav-toggle:focus,
+.calepin-nav-toggle:active {
+  border: 0;
+  background: color-mix(in srgb, var(--pico-primary) 10%, transparent);
+  box-shadow: none;
+  color: inherit;
+}
+
+[data-calepin-theme-toggle]:focus-visible,
+.calepin-nav-toggle:focus-visible {
+  outline: 2px solid var(--pico-primary-focus);
+  outline-offset: 2px;
 }
 
 [data-calepin-theme-toggle] svg {
@@ -463,6 +742,85 @@ a:has(.calepin-nav-icon) {
   gap: 0.35rem;
 }
 
+.calepin-site-topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--calepin-topbar-z);
+  min-height: var(--calepin-topbar-height);
+  border-bottom: 1px solid var(--pico-muted-border-color);
+  background: color-mix(in srgb, var(--pico-background-color) 94%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.calepin-site-nav {
+  min-height: var(--calepin-topbar-height);
+  gap: 1rem;
+}
+
+.calepin-site-brand {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  color: inherit;
+  font-family: "GFS Didot", Didot, Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.calepin-site-logo {
+  display: block;
+  width: auto;
+  max-height: 1.8rem;
+}
+
+.calepin-site-topbar a,
+.calepin-site-topbar a:hover,
+.calepin-site-topbar a:focus,
+.calepin-site-topbar a:focus-visible,
+.calepin-site-topbar a:active,
+.calepin-site-topbar a:visited,
+.calepin-site-topbar a.active,
+.calepin-site-topbar a[aria-current] {
+  color: inherit;
+  text-decoration: none;
+}
+
+.calepin-site-menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.2rem;
+  padding: 0.1rem 0;
+  border-bottom: 1px solid transparent;
+  color: inherit;
+  font-size: 0.92rem;
+}
+
+.calepin-site-menu a:hover,
+.calepin-site-menu a:focus-visible,
+.calepin-site-menu a.active,
+.calepin-site-menu a[aria-current] {
+  border-bottom-color: var(--pico-primary);
+  color: inherit;
+}
+
+.calepin-nav-toggle {
+  display: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  gap: 0.22rem;
+}
+
+.calepin-nav-toggle span {
+  display: block;
+  width: 1.05rem;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
 .calepin-language-picker.dropdown {
   margin: 0;
   width: max-content;
@@ -475,8 +833,21 @@ a:has(.calepin-nav-icon) {
   width: 100%;
   min-width: max-content;
   max-width: none;
+  border: 0;
   padding-inline: 0.65rem;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
   white-space: nowrap;
+}
+
+.calepin-language-picker-button:hover,
+.calepin-language-picker-button:focus,
+.calepin-language-picker-button:active {
+  border: 0;
+  background: color-mix(in srgb, var(--pico-muted-color) 10%, transparent);
+  box-shadow: none;
+  color: inherit;
 }
 
 .calepin-language-picker-button::after {
@@ -511,58 +882,39 @@ a:has(.calepin-nav-icon) {
     </style>
 <style>
 :root {
-  --academic-text-width: 48rem;
-  --academic-wide-width: 68rem;
-  --academic-radius: var(--calepin-radius-sm);
+  --academic-text-width: var(--calepin-content-width);
+  --academic-margin-width: 11.5rem;
+  --academic-gap: 2rem;
+  --academic-page-width: calc(var(--academic-text-width) + var(--academic-gap) + var(--academic-margin-width));
   --academic-topbar-height: var(--calepin-topbar-height);
+  --calepin-page-width: var(--academic-page-width);
 }
 
-.academic-topbar {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  min-height: var(--academic-topbar-height);
-  border-bottom: 1px solid var(--pico-muted-border-color);
-  background: color-mix(in srgb, var(--pico-background-color) 94%, transparent);
-  backdrop-filter: blur(12px);
+.academic-document-topbar {
+  display: flex;
+  justify-content: flex-end;
+  width: min(100% - 2rem, var(--academic-page-width));
+  margin-inline: auto;
+  border-bottom: 0;
 }
 
 .academic-nav {
-  width: min(100% - 2rem, var(--academic-wide-width));
-  min-height: var(--academic-topbar-height);
-  margin-inline: auto;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  justify-content: space-evenly;
+  width: min(100% - 2rem, var(--academic-page-width));
+  margin-inline: auto;
 }
 
 .academic-brand {
-  display: inline-flex;
-  align-items: center;
-  min-width: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.05rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.academic-logo {
-  display: block;
-  max-height: 1.7rem;
-  width: auto;
+  font-size: 1.2rem;
 }
 
 .academic-menu {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.9rem;
-  margin-left: auto;
+  display: contents;
 }
 
-.academic-language-picker,
-.academic-view-mode {
+.academic-language-picker {
   width: auto;
   min-width: 7rem;
   margin: 0;
@@ -570,229 +922,123 @@ a:has(.calepin-nav-icon) {
   font-size: 0.85rem;
 }
 
-.academic-menu a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.2rem;
-  padding: 0.15rem 0;
-  border-bottom: 2px solid transparent;
-  color: inherit;
-  font-size: 0.92rem;
-  text-decoration: none;
-}
-
-.academic-menu a:hover,
-.academic-menu a:focus-visible,
-.academic-menu a.active,
-.academic-menu a[aria-current] {
-  border-bottom-color: var(--pico-primary);
-  color: inherit;
-}
-
-.academic-theme-toggle,
-.academic-nav-toggle {
-  min-width: 0;
-  margin: 0;
-  border: 0;
-  border-radius: var(--academic-radius);
-  background: transparent;
-  box-shadow: none;
-  color: inherit;
-  font-size: 0.82rem;
-}
-
-.academic-theme-toggle:hover,
-.academic-theme-toggle:focus,
-.academic-theme-toggle:active,
-.academic-nav-toggle:hover,
-.academic-nav-toggle:focus,
-.academic-nav-toggle:active {
-  border: 0;
-  background: color-mix(in srgb, var(--pico-primary) 10%, transparent);
-  box-shadow: none;
-  color: inherit;
-}
-
-.academic-theme-toggle:focus-visible,
-.academic-nav-toggle:focus-visible {
-  outline: 2px solid var(--pico-primary-focus);
-  outline-offset: 2px;
-}
-
-.academic-nav-toggle {
-  display: none;
-  width: 2.25rem;
-  height: 2.25rem;
-  padding: 0;
-  place-items: center;
-  gap: 0.22rem;
-}
-
-.academic-nav-toggle span {
-  display: block;
-  width: 1.05rem;
-  height: 2px;
-  border-radius: 999px;
-  background: currentColor;
+.academic-page {
+  width: min(100% - 2rem, var(--academic-text-width));
+  margin-inline: auto;
+  padding-block: 3.2rem 4rem;
 }
 
 .academic-main {
-  width: min(100% - 2rem, var(--academic-text-width));
-  margin: 0 auto;
-  padding: 2.6rem 0 4rem;
+  width: min(100%, var(--academic-text-width));
 }
 
-.academic-main > :first-child {
-  margin-top: 0;
+.academic-document-main {
+  width: min(100% - 2rem, var(--academic-page-width));
+  margin-inline: auto;
+  padding-block: 2.4rem 4rem;
 }
 
-.academic-main h1 {
-  margin-bottom: 1.1rem;
+.academic-document-main > :not(.fullwidth):not(.full-width):not(.calepin-figure-grid) {
+  max-width: var(--academic-text-width);
 }
 
-.academic-main h2 {
-  margin-top: 2.3rem;
-  padding-top: 0.25rem;
-  border-top: 1px solid var(--pico-muted-border-color);
-  font-size: 1.45rem;
-}
-
-.academic-main > h2:first-child {
-  padding-top: 0;
-  border-top: 0;
-}
-
-.academic-main h3 {
-  font-size: 1.13rem;
-}
-
-.academic-profile {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 10rem;
-  gap: 1.5rem;
-  align-items: start;
-  margin-bottom: 2.2rem;
-}
-
-.academic-profile h1 {
-  margin: 0;
-}
-
-.academic-profile-title {
-  margin: 0.35rem 0 0.2rem;
+.marginnote,
+.sidenote,
+.margin-note,
+.side-note,
+.academic-footnote {
+  float: right;
+  clear: right;
+  width: var(--academic-margin-width);
+  margin: 0.25rem calc(-1 * (var(--academic-margin-width) + var(--academic-gap))) 1rem var(--academic-gap);
   color: var(--pico-muted-color);
-  font-size: 1.05rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  scroll-margin-top: calc(var(--academic-topbar-height) + 1rem);
 }
 
-.academic-profile-affiliation {
-  margin: 0;
-  color: var(--pico-muted-color);
+.marginnote p,
+.sidenote p,
+.margin-note p,
+.side-note p,
+.academic-footnote p {
+  margin: 0 0 0.7rem;
+  line-height: inherit;
 }
 
-.academic-profile-photo {
-  width: 10rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid var(--pico-muted-border-color);
-}
-
-.academic-link-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin: 1rem 0 0;
-}
-
-.academic-button {
-  min-height: 2rem;
-  margin: 0;
-  padding-block: 0.18rem;
-  padding-inline: 0.55rem;
-  font-size: 0.86rem;
-}
-
-.academic-section {
-  margin: 2rem 0;
-}
-
-.academic-section-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.7rem;
-  border-bottom: 1px solid var(--pico-muted-border-color);
-}
-
-.academic-section-header h2 {
-  margin: 0;
-  padding: 0 0 0.4rem;
-  border: 0;
-}
-
-.academic-section-header a {
-  white-space: nowrap;
-  font-size: 0.9rem;
-}
-
-.academic-list {
-  display: grid;
-  gap: 0.85rem;
-}
-
-.academic-entry {
-  padding-bottom: 0.85rem;
-  border-bottom: 1px solid var(--pico-muted-border-color);
-}
-
-.academic-entry:last-child {
-  border-bottom: 0;
-}
-
-.academic-entry-title {
-  margin: 0;
-  font-size: 1rem;
+.academic-footnote-backref {
+  margin-right: 0.35rem;
+  color: var(--pico-color);
+  font-size: 0.78rem;
   font-weight: 700;
+  text-decoration: none;
 }
 
-.academic-entry-title a {
+.academic-page-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  width: min(100% - 2rem, var(--academic-page-width));
+  margin: 0 auto 4rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--pico-muted-border-color);
+}
+
+.academic-page-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
   color: inherit;
   text-decoration: none;
 }
 
-.academic-entry-title a:hover,
-.academic-entry-title a:focus-visible {
+.academic-page-nav-link-next {
+  grid-column: 2;
+  justify-self: end;
+  text-align: right;
+}
+
+.academic-page-nav-link:hover,
+.academic-page-nav-link:focus-visible {
   color: var(--pico-primary);
 }
 
-.academic-entry-meta,
-.academic-entry-summary {
-  margin: 0.2rem 0 0;
-  color: var(--pico-muted-color);
-  font-size: 0.92rem;
+.academic-landing {
+  width: min(100% - 2rem, var(--academic-page-width));
+  margin-inline: auto;
+  padding-block: 3rem 5rem;
 }
 
-.academic-entry-actions {
-  margin-top: 0.45rem;
-}
-
-.academic-two-column {
+.academic-landing .landing-hero {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.1rem;
+  align-content: center;
+  justify-items: start;
+  gap: 1rem;
+  max-width: var(--academic-text-width);
+  min-height: min(52vh, 32rem);
+  border-bottom: 1px solid var(--pico-muted-border-color);
 }
 
-.academic-panel {
+.academic-landing .landing-hero h1,
+.academic-landing .landing-hero h2 {
   margin: 0;
 }
 
-.academic-panel h3 {
-  margin: 0 0 0.45rem;
-}
-
-.academic-panel ul {
-  margin-bottom: 0;
+@media (max-width: 56rem) {
+  .marginnote,
+  .sidenote,
+  .margin-note,
+  .side-note,
+  .academic-footnote {
+    float: none;
+    width: auto;
+    margin: 0.75rem 0 1.2rem;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid var(--pico-muted-border-color);
+    border-radius: var(--calepin-radius-sm);
+    background: var(--pico-card-sectioning-background-color);
+  }
 }
 
 @media (max-width: 48rem) {
@@ -802,6 +1048,7 @@ a:has(.calepin-nav-icon) {
 
   .academic-nav-toggle {
     display: inline-grid;
+    margin-left: auto;
   }
 
   .academic-menu {
@@ -810,9 +1057,9 @@ a:has(.calepin-nav-icon) {
     display: none;
     width: max-content;
     max-width: calc(100vw - 2rem);
-    padding: 0.7rem;
+    padding: 0.75rem;
     border: 1px solid var(--pico-muted-border-color);
-    border-radius: var(--academic-radius);
+    border-radius: var(--calepin-radius-sm);
     background: var(--pico-background-color);
     box-shadow: var(--pico-card-box-shadow);
   }
@@ -825,19 +1072,27 @@ a:has(.calepin-nav-icon) {
 
   .academic-menu a {
     display: flex;
-    min-height: 2.4rem;
+    min-height: 2.35rem;
     padding: 0.25rem 0.2rem;
     border-bottom: 0;
   }
 
-  .academic-profile,
-  .academic-two-column {
-    grid-template-columns: 1fr;
+  .academic-page,
+  .academic-document-main,
+  .academic-landing {
+    width: min(100% - 1.25rem, var(--academic-text-width));
+    padding-block: 2rem 3rem;
   }
 
-  .academic-profile-photo {
-    grid-row: 1;
-    width: 7rem;
+  .academic-page-nav {
+    grid-template-columns: 1fr;
+    width: min(100% - 1.25rem, var(--academic-text-width));
+  }
+
+  .academic-page-nav-link-next {
+    grid-column: 1;
+    justify-self: start;
+    text-align: left;
   }
 }
 
@@ -847,19 +1102,19 @@ a:has(.calepin-nav-icon) {
 
 <script id="calepin-website-source-data" type="application/json">"#import \"@preview/calepin:0.0.1\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Regression adjustment in experiments], author: \"Vincent Arel-Bundock\")\n#metadata((title: \"Regression adjustment in experiments\", author: \"Vincent Arel-Bundock\", date: \"2021-02-07\", kind: \"post\", hidden: true)) <website-metadata>\n\n= Regression adjustment in experiments\nThe other day,\n#link(\"https://twitter.com/jondr44/status/1357766518021345282\")[Jonathan Roth]\nasked why the interacted regression adjustement strategy advocated by\n\\@Lin\\_2013 was not more popular in experimental settings. In that\nthread, #link(\"https://lihualei71.github.io/\")[Lihua Lei] pointed\nreaders to an interesting new paper on the topic by\n\\@Negi\\_Wooldridge\\_2020. The present notebook has three objectives:\n\n+ Briefly summarize the headline claims from \\@Freedman\\_2008a,\n  \\@Freedman\\_2008b, \\@Lin\\_2013, \\@Negi\\_Wooldridge\\_2020\n+ Show how to estimate the interacted regression adjustement model\n  advocated by Lin and N&W using `R`.\n+ Replicate a Monte Carlo simulation from N&W to illustrate the finite\n  sample properties of the estimator in question.\n\n= Three estimators\n<three-estimators>\nIn the simulations below, we will consider a case with an outcome $Y$\nand two covariates $X_1\\,X_2$. The treatment $W$ is a Bernoulli random\nvariable, so it is independent of the covariates and potential outcomes:\n$W perp { X_1\\,X_2\\,Y\\(0\\)\\,Y\\(1\\)}$. We want to estimate the Average\nTreatment Effect of $W$ on $Y$ using linear regression. The questions\nare:\n\n#quote(block: true)[\nShould our linear regression model adjust for $X_1$ and $X_2$? If so,\nhow?\n]\n\nThe primary goal of regression adjustment in experimental settings is to\nimprove the precision of our estimate of the treatment effect. However,\nin a pair of widely read papers, David Freedman argued that regression\nadjustment can be unwise \\[\\@Freedman\\_2008a; \\@Freedman\\_2008b\\]. His\nabstracts are rather brutal:\n\n#quote(block: true)[\n\"Regression adjustments are often made in experimental data. Since\nrandomization does not justify the models, bias is likely; nor are the\nusual variance estimates to be trusted\" \\[…\\] \"Adjustment may improve\nprecision, or make precision worse; standard errors computed according\nto usual procedures may overstate the precision, or understate, by quite\nlarge factors.\"\n]\n\n\\@Negi\\_Wooldridge\\_2020 summarize the two main issues raised by\nFreedman as follows:\n\n+ With randomization, the simple difference in means estimator is\n  unbiased, as long as there are some units in both the control and\n  treatment groups. In contrast, regression adjusted estimators are only\n  guaranteed to be consistent, and they can be biased in small samples\n  unless the conditional expectation function is correctly specified and\n  linear in parameters.\n+ The regression adjusted estimator may not always improve over the\n  simple difference in means in terms of asymptotic efficiency.\n\nIn practice, these problems are likely to be worse when the number of\nsubjects in the treatment and control groups differ, when treatment\neffects are heterogenous at different levels of the covariates, and if\nthe linear model is misspecified.\n\n\\@Lin\\_2013 acknowledges the possibility of small sample bias (problem\n\\#1), but argues that the problem \"diminishes rapidly with the number of\nrandomly assigned units\" (order 1/n). According to Lin, problem \\#2 is\nno big deal either: regression adjustment cannot hurt asymptotic\nefficiency, as long as the model includes a full set of\ntreatment-covariates interactions (with de-meaned covariates). Moreover,\nLin also argues that Huber-White sandwich standard errors allow us to\nconstruct confidence intervals with adequate coverage.\n\n\\@Negi\\_Wooldridge\\_2020 revisit the interacted model advocated by Lin\nin a context with heterogenous treatment effects, and assess its\nasymptotic properties. They conclude that the interacted model is no\nless efficient than the simple difference-in-means or standard linear\nregression adjustment, and that including interactions is usually\nstrictly more efficient with heterogenous treatment effects.\n\nPutting this all together, and going back to our example with two\ncovariates and a randomized treatment, we can consider three strategies.\n\nSimple difference in means:\n\n$ Y = alpha_0 + alpha_1 W + epsilon $\n\nConventional regression adjustment:\n\n$ Y = beta_0 + beta_1 W + beta_2 X_1 + beta_3 X_2 + nu $\n\nRegression adjustment with demeaned interactions:\n\n$ Y = gamma_0 + gamma_1 W + gamma_2 X_1 + gamma_3 W dot.op\\(X_1 - macron(X)_1\\)+ gamma_4 X_2 + gamma_5 W dot.op\\(X_2 - macron(X)_2\\)+ eta\\, $\n\nwhere $macron(X)_1\\,macron(X)_2$ are the covariates' means. All of these\nmodels are very easy to estimate in `R`:\n\n```r\n#| eval: false\nlm(Y ~ W)\nlm(Y ~ W + X1 + X2)\nlm(Y ~ W * I(X1 - mean(X1)) + W * I(X2 - mean(X2)))\n```\n\nPackages like `estimatr` allow users to estimate the interacted and\ndemeaned specification even more easily:\n\n```r\n#| eval: false\nlibrary(estimatr)\nlm_lin(Y ~ W, ~X1 + X2)\n```\n\n= Simulation replication\n<simulation-replication>\nTo illustrate the benefits of regression adjustment with interactions,\nwe can replicate (and extend slightly) the Monte Carlo simulation in\n\\@Negi\\_Wooldridge\\_2020. Treatment $Z$ is drawn from a Bernoulli\ndistribution with probability $rho$. Covariates $X_1$ and $X_2$ are\ndrawn from a bivariate normal distribution and are correlated at about\n$r = 0.2$. The main parameters that we manipulate across simulations\nare:\n\n+ Sample size: $N in { 100\\,500\\,1000 }$\n+ Proportion of subjects in the treatment group: $rho in\\[0.1\\,0.9\\]$\n+ Degree of heterogeneity in treatment effects: None, Mild, Strong.\n\nThe degree of heterogeneity is determined by the potential outcome\nequations. In the \"Strong\" heterogeneity case, potential outcomes are\ndefined as:\n\n\\$\\$\nY(0) = 0 + 1 X\\_1 - 1 X\\_2 -.05 X\\_1^2 + .02 X\\_2^2 + .6 X\\_1X\\_2 \\\\\\\\\nY(1) = 1 - 1 X\\_1 - 1.5 X\\_2 + .03 X\\_1^2 - .02 X\\_2^2 - .6 X\\_1X\\_2\n\\$\\$\n\nThe coefficient values in the \"None\" and \"Mild\" cases are given in code\nbelow.\n\nFigure 1 shows the results of this simulation. For nearly all parameter\nconfigurations, the interacted regression adjustment performs best in\nterms of Root Mean Squared Error. With low levels of heterogeneity, the\nstandard regression adjustment tends to outperform the simple difference\nin means, but the situation is reversed when there is strong\nheterogeneity.\n\n```r\n#| label: fig-negiwooldridge\n#| fig-device-aspect: 1.3\n#| echo: false\n#| fig-width: 100%\n#| fig-caption: Replication of the Monte Carlo simulation in Negi and Wooldridge (2020).\nlibrary(data.table)\nlibrary(ggplot2)\nlibrary(wesanderson)\n\ndat = fread(\"regression_adjustment.csv\")[\n  , N := factor(paste0(\"N = \", N), \n                c(\"N = 100\", \"N = 500\", \"N = 1000\"))][\n  , heterogeneity := factor(heterogeneity, \n                            c(\"None\", \"Mild\", \"Strong\"))][\n  , model := fcase(model == \"sdim\", \"Difference in Means\",\n                   model == \"ra\", \"Regression Adjustment\",\n                   model == \"lin\", \"Lin (2013)\")]\n\nggplot(dat, aes(rho, rmse, color = model)) +\n  geom_line() +\n  facet_grid(heterogeneity ~ N, scales = \"free_y\") +\n  labs(x = \"ρ\", y = \"RMSE\", color = \"\") +\n  theme_minimal() +\n  theme(legend.position = \"top\") +\n  scale_color_manual(values = wes_palette(\"BottleRocket2\"))\n```\n\n= Simulation code\n<simulation-code>\n```r\n#| eval: false\nlibrary('MASS')\nlibrary('estimatr')\nlibrary('data.table')\nlibrary('future.apply')\nplan(multicore, workers = 5)\n\nsimulate = function(\n  N = 100,\n  rho = 0.1,\n  heterogeneity = \"Strong\") {\n\n  # coefficient heterogeneity\n  gamma = list(\n    None = list(\n      Y0 = c(2, 2, -2, -.05, -.02, .3),\n      Y1 = c(3, 2, -2, -.05, -.02, .3)),\n    Mild = list(\n      Y0 = c(2, 2, -2, -.05, -.02, .3),\n      Y1 = c(3, 1, -1, -.05, -.03, -.6)),\n    Strong = list(\n      Y0 = c(0, 1, -1, -.05, .02, .6),\n      Y1 = c(1, -1, 1.5, .03, -.02, -.6)))\n\n  g0 = gamma[[heterogeneity]]$Y0\n  g1 = gamma[[heterogeneity]]$Y1\n\n  # correlated covariates\n  dat = data.table(mvrnorm(\n    n = N, \n    mu = c(1, 2), \n    Sigma = matrix(c(2, .5, .5, 3), ncol = 2)))\n  colnames(dat) = c(\"X1\", \"X2\")\n\n  # treatment \n  dat[, W := rbinom(N, 1, prob = rho)]\n\n  # outcome\n  Z = model.matrix(~X1 + X2 + I(X1^2) + I(X2^2) + X1:X2, dat)\n  dat[, Y0 := Z %*% g0 + rnorm(N)][\n      , Y1 := Z %*% g1 + rnorm(N)][\n      , Y  := W * Y1 + (1 - W) * Y0]\n\n  return(dat)\n}\n\n\nfit = function(dat) {\n  out = data.table(\n    sdim = dat[, mean(Y[W == 1]) - mean(Y[W == 0])],\n    ra = coef(lm(Y ~ W + X1 + X2, dat))[\"W\"],\n    lin = coef(lm_lin(Y ~ W, ~X1 + X2, dat))[\"W\"]\n  )\n  return(out)\n}\n\n\nmontecarlo = function(\n  nsims = 1000,\n  N = 100,\n  rho = 0.1,\n  heterogeneity = \"Strong\") {\n\n  results = list()\n\n  for (i in 1:nsims) {\n    dat = simulate(\n      N = N,\n      rho = rho, \n      heterogeneity = heterogeneity)\n\n    out = fit(dat)\n\n    out$idx = i\n    out$N = N\n    out$rho = rho\n    out$heterogeneity = heterogeneity\n\n    results[[i]] = out\n  }\n\n  results = rbindlist(results)\n\n  return(results)\n}\n\nparams = CJ(\n  N = c(100, 500, 1000),\n  rho = seq(.1, .9, length.out = 20),\n  heterogeneity = c(\"Strong\", \"Mild\", \"None\"))\n\nresults = future_Map(\n  montecarlo,\n  nsims = 1000,\n  N = params$N,\n  rho = params$rho,\n  heterogeneity = params$heterogeneity,\n  future.seed = TRUE)\n\nresults = rbindlist(results)\n\nresults = melt(results,\n  id.vars = c(\"idx\", \"N\", \"rho\", \"heterogeneity\"),\n  variable.name = \"model\")\n\nresults = results[!value %in% c(-Inf, Inf), .(\n  rmse = sqrt(mean((value - 1)^2)),\n  bias = mean(value - 1),\n  sd = sd(value)),\n  by = .(model, N, rho, heterogeneity)]\n\nresults[\n  , rmse_relative := rmse / min(rmse),\n  by = .(N, rho, heterogeneity)]\n```\n"</script>
 </head><body>
-    <header class="academic-topbar">
-        <nav class="academic-nav" aria-label="Site">
-            <a class="academic-brand contrast" href="../../index.html">
+    <header class="academic-topbar calepin-site-topbar">
+        <nav class="academic-nav calepin-site-nav" aria-label="Site">
+            <a class="academic-brand calepin-site-brand contrast" href="../../index.html">
                 
                 <span>Vincent Arel-Bundock</span>
                 
             </a>
-            <a class="academic-nav-toggle outline secondary" href="#academic-menu" aria-controls="academic-menu" aria-expanded="false" aria-label="Toggle navigation">
+            <button class="academic-nav-toggle calepin-nav-toggle" type="button" aria-controls="academic-menu" aria-expanded="false" aria-label="Toggle navigation">
                 <span aria-hidden="true"></span>
                 <span aria-hidden="true"></span>
                 <span aria-hidden="true"></span>
-            </a>
-            <div id="academic-menu" class="academic-menu">
+            </button>
+            <div id="academic-menu" class="academic-menu calepin-site-menu">
                 
                                 <a href="../../research.html" aria-label="Research">Research</a>
                 
@@ -882,7 +1137,9 @@ a:has(.calepin-nav-icon) {
                                 <a href="mailto:vincent.arel-bundock@umontreal.ca" aria-label="mailto:vincent.arel-bundock@umontreal.ca"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></svg></span></a>
                 
                 
-                <button class="academic-theme-toggle outline secondary" type="button" aria-label="Theme" title="Theme" data-calepin-theme-toggle data-calepin-theme-storage-key="calepin-academic-theme">Theme</button>
+                
+                
+                <button class="academic-theme-toggle" type="button" aria-label="Theme" title="Theme" data-calepin-theme-toggle data-calepin-theme-storage-key="calepin-academic-theme">Theme</button>
                 
                 <select class="academic-language-picker" aria-label="Language" data-calepin-language-picker>
                     
@@ -892,12 +1149,12 @@ a:has(.calepin-nav-icon) {
                     
                 </select>
                 
-                
             </div>
         </nav>
     </header>
-    <main class="academic-main" data-pagefind-body>
-        <h2 id="regression-adjustment-in-experiments">Regression adjustment in experiments</h2><p>The other day, <a href="https://twitter.com/jondr44/status/1357766518021345282">Jonathan Roth</a> asked why the interacted regression adjustement strategy advocated by @Lin_2013 was not more popular in experimental settings. In that thread, <a href="https://lihualei71.github.io/">Lihua Lei</a> pointed readers to an interesting new paper on the topic by @Negi_Wooldridge_2020. The present notebook has three objectives:</p><ol><li>Briefly summarize the headline claims from @Freedman_2008a, @Freedman_2008b, @Lin_2013, @Negi_Wooldridge_2020</li><li>Show how to estimate the interacted regression adjustement model advocated by Lin and N&amp;W using <code>R</code>.</li><li>Replicate a Monte Carlo simulation from N&amp;W to illustrate the finite sample properties of the estimator in question.</li></ol><h2 id="three-estimators">Three estimators</h2><p>In the simulations below, we will consider a case with an outcome <math><mi>𝑌</mi></math> and two covariates <math><msub><mi>𝑋</mi><mn>1</mn></msub><mo>,</mo><msub><mi>𝑋</mi><mn>2</mn></msub></math>. The treatment <math><mi>𝑊</mi></math> is a Bernoulli random variable, so it is independent of the covariates and potential outcomes: <math><mi>𝑊</mi><mo>⟂</mo><mrow><mo>{</mo><mrow><msub><mi>𝑋</mi><mn>1</mn></msub><mo>,</mo><msub><mi>𝑋</mi><mn>2</mn></msub><mo>,</mo><mi>𝑌</mi><mo form="prefix" stretchy="false">(</mo><mn>0</mn><mo form="postfix" stretchy="false">)</mo><mo>,</mo><mi>𝑌</mi><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mo>}</mo></mrow></math>. We want to estimate the Average Treatment Effect of <math><mi>𝑊</mi></math> on <math><mi>𝑌</mi></math> using linear regression. The questions are:</p><blockquote>Should our linear regression model adjust for <math><msub><mi>𝑋</mi><mn>1</mn></msub></math> and <math><msub><mi>𝑋</mi><mn>2</mn></msub></math>? If so, how?</blockquote><p>The primary goal of regression adjustment in experimental settings is to improve the precision of our estimate of the treatment effect. However, in a pair of widely read papers, David Freedman argued that regression adjustment can be unwise [@Freedman_2008a; @Freedman_2008b]. His abstracts are rather brutal:</p><blockquote>“Regression adjustments are often made in experimental data. Since randomization does not justify the models, bias is likely; nor are the usual variance estimates to be trusted” […] “Adjustment may improve precision, or make precision worse; standard errors computed according to usual procedures may overstate the precision, or understate, by quite large factors.”</blockquote><p>@Negi_Wooldridge_2020 summarize the two main issues raised by Freedman as follows:</p><ol><li>With randomization, the simple difference in means estimator is unbiased, as long as there are some units in both the control and treatment groups. In contrast, regression adjusted estimators are only guaranteed to be consistent, and they can be biased in small samples unless the conditional expectation function is correctly specified and linear in parameters.</li><li>The regression adjusted estimator may not always improve over the simple difference in means in terms of asymptotic efficiency.</li></ol><p>In practice, these problems are likely to be worse when the number of subjects in the treatment and control groups differ, when treatment effects are heterogenous at different levels of the covariates, and if the linear model is misspecified.</p><p>@Lin_2013 acknowledges the possibility of small sample bias (problem #1), but argues that the problem “diminishes rapidly with the number of randomly assigned units” (order 1/n). According to Lin, problem #2 is no big deal either: regression adjustment cannot hurt asymptotic efficiency, as long as the model includes a full set of treatment-covariates interactions (with de-meaned covariates). Moreover, Lin also argues that Huber-White sandwich standard errors allow us to construct confidence intervals with adequate coverage.</p><p>@Negi_Wooldridge_2020 revisit the interacted model advocated by Lin in a context with heterogenous treatment effects, and assess its asymptotic properties. They conclude that the interacted model is no less efficient than the simple difference-in-means or standard linear regression adjustment, and that including interactions is usually strictly more efficient with heterogenous treatment effects.</p><p>Putting this all together, and going back to our example with two covariates and a randomized treatment, we can consider three strategies.</p><p>Simple difference in means:</p><math display="block"><mi>𝑌</mi><mo>=</mo><msub><mi>𝛼</mi><mn>0</mn></msub><mo>+</mo><msub><mi>𝛼</mi><mn>1</mn></msub><mi>𝑊</mi><mo>+</mo><mi>𝜀</mi></math><p>Conventional regression adjustment:</p><math display="block"><mi>𝑌</mi><mo>=</mo><msub><mi>𝛽</mi><mn>0</mn></msub><mo>+</mo><msub><mi>𝛽</mi><mn>1</mn></msub><mi>𝑊</mi><mo>+</mo><msub><mi>𝛽</mi><mn>2</mn></msub><msub><mi>𝑋</mi><mn>1</mn></msub><mo>+</mo><msub><mi>𝛽</mi><mn>3</mn></msub><msub><mi>𝑋</mi><mn>2</mn></msub><mo>+</mo><mi>𝜈</mi></math><p>Regression adjustment with demeaned interactions:</p><math display="block"><mi>𝑌</mi><mo>=</mo><msub><mi>𝛾</mi><mn>0</mn></msub><mo>+</mo><msub><mi>𝛾</mi><mn>1</mn></msub><mi>𝑊</mi><mo>+</mo><msub><mi>𝛾</mi><mn>2</mn></msub><msub><mi>𝑋</mi><mn>1</mn></msub><mo>+</mo><msub><mi>𝛾</mi><mn>3</mn></msub><mi>𝑊</mi><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mo form="prefix" stretchy="false">(</mo><msub><mi>𝑋</mi><mn>1</mn></msub><mo>−</mo><msub><mover accent="true"><mi>𝑋</mi><mo>̄</mo></mover><mn>1</mn></msub><mo form="postfix" stretchy="false">)</mo><mo>+</mo><msub><mi>𝛾</mi><mn>4</mn></msub><msub><mi>𝑋</mi><mn>2</mn></msub><mo>+</mo><msub><mi>𝛾</mi><mn>5</mn></msub><mi>𝑊</mi><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mo form="prefix" stretchy="false">(</mo><msub><mi>𝑋</mi><mn>2</mn></msub><mo>−</mo><msub><mover accent="true"><mi>𝑋</mi><mo>̄</mo></mover><mn>2</mn></msub><mo form="postfix" stretchy="false">)</mo><mo>+</mo><mi>𝜂</mi><mo rspace="0em">,</mo></math><p>where <math><msub><mover accent="true"><mi>𝑋</mi><mo>̄</mo></mover><mn>1</mn></msub><mo>,</mo><msub><mover accent="true"><mi>𝑋</mi><mo>̄</mo></mover><mn>2</mn></msub></math> are the covariates’ means. All of these models are very easy to estimate in <code>R</code>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">lm</span>(Y ~ W)
+    <div class="academic-page calepin-reading-page">
+        <main class="academic-main calepin-content" data-pagefind-body>
+            <h2 id="regression-adjustment-in-experiments">Regression adjustment in experiments</h2><p>The other day, <a href="https://twitter.com/jondr44/status/1357766518021345282">Jonathan Roth</a> asked why the interacted regression adjustement strategy advocated by @Lin_2013 was not more popular in experimental settings. In that thread, <a href="https://lihualei71.github.io/">Lihua Lei</a> pointed readers to an interesting new paper on the topic by @Negi_Wooldridge_2020. The present notebook has three objectives:</p><ol><li>Briefly summarize the headline claims from @Freedman_2008a, @Freedman_2008b, @Lin_2013, @Negi_Wooldridge_2020</li><li>Show how to estimate the interacted regression adjustement model advocated by Lin and N&amp;W using <code>R</code>.</li><li>Replicate a Monte Carlo simulation from N&amp;W to illustrate the finite sample properties of the estimator in question.</li></ol><h2 id="three-estimators">Three estimators</h2><p>In the simulations below, we will consider a case with an outcome <math><mi>𝑌</mi></math> and two covariates <math><msub><mi>𝑋</mi><mn>1</mn></msub><mo>,</mo><msub><mi>𝑋</mi><mn>2</mn></msub></math>. The treatment <math><mi>𝑊</mi></math> is a Bernoulli random variable, so it is independent of the covariates and potential outcomes: <math><mi>𝑊</mi><mo>⟂</mo><mrow><mo>{</mo><mrow><msub><mi>𝑋</mi><mn>1</mn></msub><mo>,</mo><msub><mi>𝑋</mi><mn>2</mn></msub><mo>,</mo><mi>𝑌</mi><mo form="prefix" stretchy="false">(</mo><mn>0</mn><mo form="postfix" stretchy="false">)</mo><mo>,</mo><mi>𝑌</mi><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mo>}</mo></mrow></math>. We want to estimate the Average Treatment Effect of <math><mi>𝑊</mi></math> on <math><mi>𝑌</mi></math> using linear regression. The questions are:</p><blockquote>Should our linear regression model adjust for <math><msub><mi>𝑋</mi><mn>1</mn></msub></math> and <math><msub><mi>𝑋</mi><mn>2</mn></msub></math>? If so, how?</blockquote><p>The primary goal of regression adjustment in experimental settings is to improve the precision of our estimate of the treatment effect. However, in a pair of widely read papers, David Freedman argued that regression adjustment can be unwise [@Freedman_2008a; @Freedman_2008b]. His abstracts are rather brutal:</p><blockquote>“Regression adjustments are often made in experimental data. Since randomization does not justify the models, bias is likely; nor are the usual variance estimates to be trusted” […] “Adjustment may improve precision, or make precision worse; standard errors computed according to usual procedures may overstate the precision, or understate, by quite large factors.”</blockquote><p>@Negi_Wooldridge_2020 summarize the two main issues raised by Freedman as follows:</p><ol><li>With randomization, the simple difference in means estimator is unbiased, as long as there are some units in both the control and treatment groups. In contrast, regression adjusted estimators are only guaranteed to be consistent, and they can be biased in small samples unless the conditional expectation function is correctly specified and linear in parameters.</li><li>The regression adjusted estimator may not always improve over the simple difference in means in terms of asymptotic efficiency.</li></ol><p>In practice, these problems are likely to be worse when the number of subjects in the treatment and control groups differ, when treatment effects are heterogenous at different levels of the covariates, and if the linear model is misspecified.</p><p>@Lin_2013 acknowledges the possibility of small sample bias (problem #1), but argues that the problem “diminishes rapidly with the number of randomly assigned units” (order 1/n). According to Lin, problem #2 is no big deal either: regression adjustment cannot hurt asymptotic efficiency, as long as the model includes a full set of treatment-covariates interactions (with de-meaned covariates). Moreover, Lin also argues that Huber-White sandwich standard errors allow us to construct confidence intervals with adequate coverage.</p><p>@Negi_Wooldridge_2020 revisit the interacted model advocated by Lin in a context with heterogenous treatment effects, and assess its asymptotic properties. They conclude that the interacted model is no less efficient than the simple difference-in-means or standard linear regression adjustment, and that including interactions is usually strictly more efficient with heterogenous treatment effects.</p><p>Putting this all together, and going back to our example with two covariates and a randomized treatment, we can consider three strategies.</p><p>Simple difference in means:</p><math display="block"><mi>𝑌</mi><mo>=</mo><msub><mi>𝛼</mi><mn>0</mn></msub><mo>+</mo><msub><mi>𝛼</mi><mn>1</mn></msub><mi>𝑊</mi><mo>+</mo><mi>𝜀</mi></math><p>Conventional regression adjustment:</p><math display="block"><mi>𝑌</mi><mo>=</mo><msub><mi>𝛽</mi><mn>0</mn></msub><mo>+</mo><msub><mi>𝛽</mi><mn>1</mn></msub><mi>𝑊</mi><mo>+</mo><msub><mi>𝛽</mi><mn>2</mn></msub><msub><mi>𝑋</mi><mn>1</mn></msub><mo>+</mo><msub><mi>𝛽</mi><mn>3</mn></msub><msub><mi>𝑋</mi><mn>2</mn></msub><mo>+</mo><mi>𝜈</mi></math><p>Regression adjustment with demeaned interactions:</p><math display="block"><mi>𝑌</mi><mo>=</mo><msub><mi>𝛾</mi><mn>0</mn></msub><mo>+</mo><msub><mi>𝛾</mi><mn>1</mn></msub><mi>𝑊</mi><mo>+</mo><msub><mi>𝛾</mi><mn>2</mn></msub><msub><mi>𝑋</mi><mn>1</mn></msub><mo>+</mo><msub><mi>𝛾</mi><mn>3</mn></msub><mi>𝑊</mi><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mo form="prefix" stretchy="false">(</mo><msub><mi>𝑋</mi><mn>1</mn></msub><mo>−</mo><msub><mover accent="true"><mi>𝑋</mi><mo>̄</mo></mover><mn>1</mn></msub><mo form="postfix" stretchy="false">)</mo><mo>+</mo><msub><mi>𝛾</mi><mn>4</mn></msub><msub><mi>𝑋</mi><mn>2</mn></msub><mo>+</mo><msub><mi>𝛾</mi><mn>5</mn></msub><mi>𝑊</mi><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mo form="prefix" stretchy="false">(</mo><msub><mi>𝑋</mi><mn>2</mn></msub><mo>−</mo><msub><mover accent="true"><mi>𝑋</mi><mo>̄</mo></mover><mn>2</mn></msub><mo form="postfix" stretchy="false">)</mo><mo>+</mo><mi>𝜂</mi><mo rspace="0em">,</mo></math><p>where <math><msub><mover accent="true"><mi>𝑋</mi><mo>̄</mo></mover><mn>1</mn></msub><mo>,</mo><msub><mover accent="true"><mi>𝑋</mi><mo>̄</mo></mover><mn>2</mn></msub></math> are the covariates’ means. All of these models are very easy to estimate in <code>R</code>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">lm</span>(Y ~ W)
 <span class="calepin-syntax-t1">lm</span>(Y ~ W <span class="calepin-syntax-t3">+</span> X1 <span class="calepin-syntax-t3">+</span> X2)
 <span class="calepin-syntax-t1">lm</span>(Y ~ W <span class="calepin-syntax-t3">*</span> <span class="calepin-syntax-t1">I</span>(X1 <span class="calepin-syntax-t3">-</span> <span class="calepin-syntax-t1">mean</span>(X1)) <span class="calepin-syntax-t3">+</span> W <span class="calepin-syntax-t3">*</span> <span class="calepin-syntax-t1">I</span>(X2 <span class="calepin-syntax-t3">-</span> <span class="calepin-syntax-t1">mean</span>(X2)))</code></pre></div><p>Packages like <code>estimatr</code> allow users to estimate the interacted and demeaned specification even more easily:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">library</span>(estimatr)
 <span class="calepin-syntax-t1">lm_lin</span>(Y ~ W<span class="calepin-syntax-t3">,</span> ~X1 <span class="calepin-syntax-t3">+</span> X2)</code></pre></div><h2 id="simulation-replication">Simulation replication</h2><p>To illustrate the benefits of regression adjustment with interactions, we can replicate (and extend slightly) the Monte Carlo simulation in @Negi_Wooldridge_2020. Treatment <math><mi>𝑍</mi></math> is drawn from a Bernoulli distribution with probability <math><mi>𝜌</mi></math>. Covariates <math><msub><mi>𝑋</mi><mn>1</mn></msub></math> and <math><msub><mi>𝑋</mi><mn>2</mn></msub></math> are drawn from a bivariate normal distribution and are correlated at about <math><mi>𝑟</mi><mo>=</mo><mn>0.2</mn></math>. The main parameters that we manipulate across simulations are:</p><ol><li>Sample size: <math><mi>𝑁</mi><mo>∈</mo><mrow><mo>{</mo><mrow><mn>100</mn><mo>,</mo><mn>500</mn><mo>,</mo><mn>1000</mn></mrow><mo>}</mo></mrow></math></li><li>Proportion of subjects in the treatment group: <math><mi>𝜌</mi><mo>∈</mo><mo form="prefix" stretchy="false">[</mo><mn>0.1</mn><mo>,</mo><mn>0.9</mn><mo stretchy="false">]</mo></math></li><li>Degree of heterogeneity in treatment effects: None, Mild, Strong.</li></ol><p>The degree of heterogeneity is determined by the potential outcome equations. In the “Strong” heterogeneity case, potential outcomes are defined as:</p><p>$$ Y(0) = 0 + 1 X_1 - 1 X_2 -.05 X_1^2 + .02 X_2^2 + .6 X_1X_2 \\ Y(1) = 1 - 1 X_1 - 1.5 X_2 + .03 X_1^2 - .02 X_2^2 - .6 X_1X_2 $$</p><p>The coefficient values in the “None” and “Mild” cases are given in code below.</p><p>Figure 1 shows the results of this simulation. For nearly all parameter configurations, the interacted regression adjustment performs best in terms of Root Mean Squared Error. With low levels of heterogeneity, the standard regression adjustment tends to outperform the simple difference in means, but the situation is reversed when there is strong heterogeneity.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">library</span>(data.table)
@@ -1035,7 +1292,9 @@ results <span class="calepin-syntax-t4">=</span> results[<span class="calepin-sy
 results[
   <span class="calepin-syntax-t3">,</span> rmse_relative <span class="calepin-syntax-t3">:=</span> rmse <span class="calepin-syntax-t3">/</span> <span class="calepin-syntax-t1">min</span>(rmse)<span class="calepin-syntax-t3">,</span>
   by <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">.</span>(N<span class="calepin-syntax-t3">,</span> rho<span class="calepin-syntax-t3">,</span> heterogeneity)]</code></pre></div>
-    </main>
+        </main>
+    </div>
+    
 
 
 <script>
@@ -1191,7 +1450,7 @@ results[
     picker.className = "calepin-language-picker dropdown";
 
     const summary = document.createElement("summary");
-    summary.className = "calepin-language-picker-button outline secondary";
+    summary.className = "calepin-language-picker-button";
     summary.setAttribute("role", "button");
     summary.setAttribute("aria-haspopup", "menu");
     summary.setAttribute("aria-expanded", "false");
@@ -1668,29 +1927,103 @@ results[
 (() => {
   "use strict";
 
-  function initMenu() {
-    const button = document.querySelector(".academic-nav-toggle");
-    const menu = document.getElementById("academic-menu");
-    if (!button || !menu) return;
-
-    function setOpen(open) {
-      menu.classList.toggle("is-open", open);
-      button.setAttribute("aria-expanded", open ? "true" : "false");
-    }
-
-    button.addEventListener("click", (event) => {
-      event.preventDefault();
-      setOpen(!menu.classList.contains("is-open"));
-    });
-    menu.addEventListener("click", (event) => {
-      if (event.target.closest("a")) setOpen(false);
-    });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") setOpen(false);
-    });
+  function topbarOffset() {
+    const topbar = document.querySelector(".academic-topbar");
+    return (topbar ? topbar.getBoundingClientRect().height : 0) + 16;
   }
 
-  initMenu();
+  function scrollToElement(target) {
+    const top = target.getBoundingClientRect().top + window.scrollY - topbarOffset();
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    if (typeof target.focus === "function") target.focus({ preventScroll: true });
+  }
+
+  function updateHash(id) {
+    if (!id) return;
+    if (history.pushState) {
+      history.pushState(null, "", `#${id}`);
+    } else {
+      window.location.hash = id;
+    }
+  }
+
+  function enhanceFootnotes() {
+    const section = document.querySelector('section[role="doc-endnotes"]');
+    if (!section) return;
+
+    const notes = Array.from(section.querySelectorAll("li[id]"));
+    let moved = 0;
+
+    notes.forEach((note, index) => {
+      const backlink = note.querySelector('sup[role="doc-backlink"] a[href^="#"]');
+      const backref = backlink ? backlink.closest('sup[role="doc-backlink"]') : null;
+      const refId = backlink ? backlink.getAttribute("href").slice(1) : "";
+      const reference = refId ? document.getElementById(refId) : null;
+      if (!backref || !reference) return;
+
+      const sidenote = document.createElement("span");
+      sidenote.className = "sidenote academic-footnote";
+      sidenote.id = note.id;
+      sidenote.tabIndex = -1;
+      sidenote.setAttribute("role", "note");
+
+      const number = document.createElement("a");
+      number.className = "academic-footnote-backref";
+      number.href = `#${reference.id}`;
+      number.textContent =
+        backlink.textContent.trim() || reference.textContent.trim() || String(index + 1);
+      number.setAttribute("aria-label", "Back to footnote reference");
+      sidenote.append(number);
+
+      backref.remove();
+      while (note.firstChild) sidenote.append(note.firstChild);
+
+      reference.insertAdjacentElement("afterend", sidenote);
+
+      const referenceLink = reference.querySelector('a[href^="#"]');
+      if (referenceLink) {
+        referenceLink.addEventListener("click", (event) => {
+          event.preventDefault();
+          updateHash(sidenote.id);
+          scrollToElement(sidenote);
+        });
+      }
+
+      number.addEventListener("click", (event) => {
+        event.preventDefault();
+        updateHash(reference.id);
+        scrollToElement(reference);
+      });
+
+      note.remove();
+      moved += 1;
+    });
+
+    if (moved > 0 && !section.querySelector("li")) section.remove();
+  }
+
+  enhanceFootnotes();
+
+  const button = document.querySelector(".academic-nav-toggle");
+  const menu = document.getElementById("academic-menu");
+  if (!button || !menu) return;
+
+  function setOpen(open) {
+    menu.classList.toggle("is-open", open);
+    button.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  button.addEventListener("click", () => {
+    setOpen(!menu.classList.contains("is-open"));
+  });
+
+  menu.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setOpen(false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setOpen(false);
+  });
 })();
 
     </script>

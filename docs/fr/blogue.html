@@ -64,10 +64,39 @@
 @import url('https://fonts.googleapis.com/css2?family=GFS+Didot&display=swap');
 
 :root {
+  --pico-font-size: 100%;
   --calepin-accent: #1c9bad;
   --calepin-accent-hover: #16808f;
   --calepin-radius-sm: 4px;
+  --calepin-radius-md: 0.5rem;
   --calepin-topbar-height: 3.5rem;
+  --calepin-topbar-z: 20;
+  --calepin-content-width: 39rem;
+  --calepin-wide-width: 68rem;
+  --calepin-page-width: var(--calepin-wide-width);
+  --calepin-surface: color-mix(in srgb, var(--pico-background-color) 94%, #ffffff);
+  --calepin-muted-surface: color-mix(in srgb, var(--pico-muted-border-color) 28%, var(--calepin-surface));
+  --calepin-card-shadow: 0 10px 30px color-mix(in srgb, var(--pico-color) 8%, transparent);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --pico-font-size: 106.25%;
+  }
+}
+
+html[data-theme="dark"] {
+  --calepin-surface: color-mix(in srgb, var(--pico-background-color) 86%, #17202a);
+  --calepin-muted-surface: color-mix(in srgb, var(--pico-muted-border-color) 24%, var(--calepin-surface));
+  --calepin-card-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    --calepin-surface: color-mix(in srgb, var(--pico-background-color) 86%, #17202a);
+    --calepin-muted-surface: color-mix(in srgb, var(--pico-muted-border-color) 24%, var(--calepin-surface));
+    --calepin-card-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+  }
 }
 
 :root:not([data-theme="dark"]),
@@ -75,11 +104,11 @@
   --pico-primary: var(--calepin-accent);
   --pico-primary-background: var(--calepin-accent);
   --pico-primary-border: var(--calepin-accent);
-  --pico-primary-underline: rgba(28, 155, 173, 0.5);
+  --pico-primary-underline: transparent;
   --pico-primary-hover: var(--calepin-accent-hover);
   --pico-primary-hover-background: var(--calepin-accent-hover);
   --pico-primary-hover-border: var(--calepin-accent-hover);
-  --pico-primary-hover-underline: var(--calepin-accent-hover);
+  --pico-primary-hover-underline: transparent;
   --pico-primary-focus: rgba(28, 155, 173, 0.4);
   --pico-primary-inverse: #fff;
 }
@@ -92,6 +121,15 @@ body {
   font-variant-numeric: oldstyle-nums;
 }
 
+a,
+a:hover,
+a:focus,
+a:focus-visible,
+a:active,
+a:visited {
+  text-decoration: none;
+}
+
 h1,
 h2,
 h3,
@@ -102,9 +140,39 @@ h6 {
 }
 
 h1 {
-  font-size: 1.9rem;
-  line-height: 1.2;
-  margin-bottom: 1rem;
+  font-size: 2rem;
+  line-height: 1.12;
+  margin-bottom: 1.15rem;
+}
+
+h2 {
+  margin-top: 2.4rem;
+  font-size: 1.55rem;
+}
+
+h3 {
+  margin-top: 1.8rem;
+  font-size: 1.2rem;
+}
+
+.calepin-content :where(p, li, dd) {
+  line-height: 1.65;
+}
+
+.calepin-content {
+  min-width: 0;
+}
+
+.calepin-content > :first-child {
+  margin-top: 0;
+}
+
+.calepin-content img,
+.calepin-content svg,
+.calepin-content video,
+.calepin-content canvas {
+  max-width: 100%;
+  height: auto;
 }
 
 figure {
@@ -115,6 +183,188 @@ figure > img {
   display: block;
   max-width: 100%;
   margin-inline: auto;
+}
+
+.calepin-content figure {
+  margin: 1.6rem 0;
+}
+
+.calepin-content figcaption {
+  max-width: 34rem;
+  margin-top: 0.6rem;
+  color: var(--pico-muted-color);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.calepin-content .fullwidth,
+.calepin-content .full-width,
+.calepin-content figure.fullwidth,
+.calepin-content figure.full-width,
+.calepin-content .calepin-figure-grid {
+  width: min(100vw - 2rem, var(--calepin-page-width));
+  max-width: var(--calepin-page-width);
+}
+
+.calepin-content blockquote {
+  margin: 1.6rem 0;
+  padding: 0.15rem 0 0.15rem 1.1rem;
+  border-left: 2px solid var(--pico-primary);
+  color: var(--pico-muted-color);
+}
+
+.calepin-content .calepin-float-right {
+  float: right;
+  width: min(32%, 12rem);
+  height: auto;
+  margin: 0.25rem 0 1rem 1.25rem;
+  border-radius: var(--calepin-radius-md);
+}
+
+.calepin-content table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin-block: 1.6rem;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.calepin-content th,
+.calepin-content td {
+  padding: 0.45rem 0.65rem;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+  vertical-align: top;
+}
+
+.calepin-content th {
+  font-weight: 700;
+}
+
+.calepin-landing,
+.calepin-landing-page {
+  width: 100%;
+  margin: 0;
+}
+
+.calepin-landing > :first-child,
+.calepin-landing-page > :first-child {
+  margin-top: 0;
+}
+
+.landing-button,
+.landing-button:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2.35rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--calepin-radius-md);
+  color: inherit;
+  font-weight: 650;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.landing-button-primary,
+.landing-button-primary:visited {
+  border-color: var(--pico-primary);
+  background: var(--pico-primary);
+  color: var(--pico-primary-inverse);
+}
+
+.landing-button-primary:hover,
+.landing-button-primary:focus-visible {
+  border-color: var(--pico-primary-hover);
+  background: var(--pico-primary-hover);
+  color: var(--pico-primary-inverse);
+}
+
+.landing-button-secondary,
+.landing-button-secondary:visited {
+  border-color: var(--pico-muted-border-color);
+  background: var(--calepin-surface);
+  color: inherit;
+}
+
+.landing-button-secondary:hover,
+.landing-button-secondary:focus-visible {
+  border-color: color-mix(in srgb, var(--pico-primary) 50%, var(--pico-muted-border-color));
+  color: var(--pico-primary-hover);
+}
+
+.landing-command-row,
+.landing-cta-row,
+.landing-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.landing-command-row code {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.35rem;
+  margin: 0;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--calepin-radius-md);
+  background: var(--calepin-muted-surface);
+  color: var(--pico-color);
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+.landing-primary-features,
+.landing-editor-integration,
+.landing-two-column {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-block: 2.2rem;
+}
+
+.landing-feature-card,
+.landing-panel {
+  padding-block: 1rem;
+  border-top: 1px solid var(--pico-muted-border-color);
+}
+
+.landing-feature-card footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  color: var(--pico-muted-color);
+  font-size: 0.9rem;
+}
+
+.landing-checklist {
+  padding-left: 1.1rem;
+}
+
+@media (max-width: 48rem) {
+  h1 {
+    font-size: 1.9rem;
+  }
+
+  .landing-primary-features,
+  .landing-editor-integration,
+  .landing-two-column {
+    grid-template-columns: 1fr;
+  }
+
+  .calepin-content .calepin-float-right {
+    float: none;
+    display: block;
+    width: min(100%, 16rem);
+    margin: 0.75rem auto 1.2rem;
+  }
 }
 
     </style>
@@ -349,6 +599,17 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 
     </style>
 <style>
+[data-calepin-theme-toggle],
+.calepin-nav-toggle {
+  min-width: 0;
+  border: 0;
+  border-radius: var(--calepin-radius-sm);
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font-size: 0.82rem;
+}
+
 [data-calepin-theme-toggle] {
   display: inline-grid;
   width: 2.2rem;
@@ -357,6 +618,24 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   padding: 0;
   place-items: center;
   line-height: 1;
+}
+
+[data-calepin-theme-toggle]:hover,
+[data-calepin-theme-toggle]:focus,
+[data-calepin-theme-toggle]:active,
+.calepin-nav-toggle:hover,
+.calepin-nav-toggle:focus,
+.calepin-nav-toggle:active {
+  border: 0;
+  background: color-mix(in srgb, var(--pico-primary) 10%, transparent);
+  box-shadow: none;
+  color: inherit;
+}
+
+[data-calepin-theme-toggle]:focus-visible,
+.calepin-nav-toggle:focus-visible {
+  outline: 2px solid var(--pico-primary-focus);
+  outline-offset: 2px;
 }
 
 [data-calepin-theme-toggle] svg {
@@ -391,6 +670,85 @@ a:has(.calepin-nav-icon) {
   gap: 0.35rem;
 }
 
+.calepin-site-topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--calepin-topbar-z);
+  min-height: var(--calepin-topbar-height);
+  border-bottom: 1px solid var(--pico-muted-border-color);
+  background: color-mix(in srgb, var(--pico-background-color) 94%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.calepin-site-nav {
+  min-height: var(--calepin-topbar-height);
+  gap: 1rem;
+}
+
+.calepin-site-brand {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  color: inherit;
+  font-family: "GFS Didot", Didot, Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.calepin-site-logo {
+  display: block;
+  width: auto;
+  max-height: 1.8rem;
+}
+
+.calepin-site-topbar a,
+.calepin-site-topbar a:hover,
+.calepin-site-topbar a:focus,
+.calepin-site-topbar a:focus-visible,
+.calepin-site-topbar a:active,
+.calepin-site-topbar a:visited,
+.calepin-site-topbar a.active,
+.calepin-site-topbar a[aria-current] {
+  color: inherit;
+  text-decoration: none;
+}
+
+.calepin-site-menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.2rem;
+  padding: 0.1rem 0;
+  border-bottom: 1px solid transparent;
+  color: inherit;
+  font-size: 0.92rem;
+}
+
+.calepin-site-menu a:hover,
+.calepin-site-menu a:focus-visible,
+.calepin-site-menu a.active,
+.calepin-site-menu a[aria-current] {
+  border-bottom-color: var(--pico-primary);
+  color: inherit;
+}
+
+.calepin-nav-toggle {
+  display: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  gap: 0.22rem;
+}
+
+.calepin-nav-toggle span {
+  display: block;
+  width: 1.05rem;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
 .calepin-language-picker.dropdown {
   margin: 0;
   width: max-content;
@@ -403,8 +761,21 @@ a:has(.calepin-nav-icon) {
   width: 100%;
   min-width: max-content;
   max-width: none;
+  border: 0;
   padding-inline: 0.65rem;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
   white-space: nowrap;
+}
+
+.calepin-language-picker-button:hover,
+.calepin-language-picker-button:focus,
+.calepin-language-picker-button:active {
+  border: 0;
+  background: color-mix(in srgb, var(--pico-muted-color) 10%, transparent);
+  box-shadow: none;
+  color: inherit;
 }
 
 .calepin-language-picker-button::after {
@@ -439,58 +810,39 @@ a:has(.calepin-nav-icon) {
     </style>
 <style>
 :root {
-  --academic-text-width: 48rem;
-  --academic-wide-width: 68rem;
-  --academic-radius: var(--calepin-radius-sm);
+  --academic-text-width: var(--calepin-content-width);
+  --academic-margin-width: 11.5rem;
+  --academic-gap: 2rem;
+  --academic-page-width: calc(var(--academic-text-width) + var(--academic-gap) + var(--academic-margin-width));
   --academic-topbar-height: var(--calepin-topbar-height);
+  --calepin-page-width: var(--academic-page-width);
 }
 
-.academic-topbar {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  min-height: var(--academic-topbar-height);
-  border-bottom: 1px solid var(--pico-muted-border-color);
-  background: color-mix(in srgb, var(--pico-background-color) 94%, transparent);
-  backdrop-filter: blur(12px);
+.academic-document-topbar {
+  display: flex;
+  justify-content: flex-end;
+  width: min(100% - 2rem, var(--academic-page-width));
+  margin-inline: auto;
+  border-bottom: 0;
 }
 
 .academic-nav {
-  width: min(100% - 2rem, var(--academic-wide-width));
-  min-height: var(--academic-topbar-height);
-  margin-inline: auto;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  justify-content: space-evenly;
+  width: min(100% - 2rem, var(--academic-page-width));
+  margin-inline: auto;
 }
 
 .academic-brand {
-  display: inline-flex;
-  align-items: center;
-  min-width: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.05rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.academic-logo {
-  display: block;
-  max-height: 1.7rem;
-  width: auto;
+  font-size: 1.2rem;
 }
 
 .academic-menu {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.9rem;
-  margin-left: auto;
+  display: contents;
 }
 
-.academic-language-picker,
-.academic-view-mode {
+.academic-language-picker {
   width: auto;
   min-width: 7rem;
   margin: 0;
@@ -498,229 +850,123 @@ a:has(.calepin-nav-icon) {
   font-size: 0.85rem;
 }
 
-.academic-menu a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.2rem;
-  padding: 0.15rem 0;
-  border-bottom: 2px solid transparent;
-  color: inherit;
-  font-size: 0.92rem;
-  text-decoration: none;
-}
-
-.academic-menu a:hover,
-.academic-menu a:focus-visible,
-.academic-menu a.active,
-.academic-menu a[aria-current] {
-  border-bottom-color: var(--pico-primary);
-  color: inherit;
-}
-
-.academic-theme-toggle,
-.academic-nav-toggle {
-  min-width: 0;
-  margin: 0;
-  border: 0;
-  border-radius: var(--academic-radius);
-  background: transparent;
-  box-shadow: none;
-  color: inherit;
-  font-size: 0.82rem;
-}
-
-.academic-theme-toggle:hover,
-.academic-theme-toggle:focus,
-.academic-theme-toggle:active,
-.academic-nav-toggle:hover,
-.academic-nav-toggle:focus,
-.academic-nav-toggle:active {
-  border: 0;
-  background: color-mix(in srgb, var(--pico-primary) 10%, transparent);
-  box-shadow: none;
-  color: inherit;
-}
-
-.academic-theme-toggle:focus-visible,
-.academic-nav-toggle:focus-visible {
-  outline: 2px solid var(--pico-primary-focus);
-  outline-offset: 2px;
-}
-
-.academic-nav-toggle {
-  display: none;
-  width: 2.25rem;
-  height: 2.25rem;
-  padding: 0;
-  place-items: center;
-  gap: 0.22rem;
-}
-
-.academic-nav-toggle span {
-  display: block;
-  width: 1.05rem;
-  height: 2px;
-  border-radius: 999px;
-  background: currentColor;
+.academic-page {
+  width: min(100% - 2rem, var(--academic-text-width));
+  margin-inline: auto;
+  padding-block: 3.2rem 4rem;
 }
 
 .academic-main {
-  width: min(100% - 2rem, var(--academic-text-width));
-  margin: 0 auto;
-  padding: 2.6rem 0 4rem;
+  width: min(100%, var(--academic-text-width));
 }
 
-.academic-main > :first-child {
-  margin-top: 0;
+.academic-document-main {
+  width: min(100% - 2rem, var(--academic-page-width));
+  margin-inline: auto;
+  padding-block: 2.4rem 4rem;
 }
 
-.academic-main h1 {
-  margin-bottom: 1.1rem;
+.academic-document-main > :not(.fullwidth):not(.full-width):not(.calepin-figure-grid) {
+  max-width: var(--academic-text-width);
 }
 
-.academic-main h2 {
-  margin-top: 2.3rem;
-  padding-top: 0.25rem;
-  border-top: 1px solid var(--pico-muted-border-color);
-  font-size: 1.45rem;
-}
-
-.academic-main > h2:first-child {
-  padding-top: 0;
-  border-top: 0;
-}
-
-.academic-main h3 {
-  font-size: 1.13rem;
-}
-
-.academic-profile {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 10rem;
-  gap: 1.5rem;
-  align-items: start;
-  margin-bottom: 2.2rem;
-}
-
-.academic-profile h1 {
-  margin: 0;
-}
-
-.academic-profile-title {
-  margin: 0.35rem 0 0.2rem;
+.marginnote,
+.sidenote,
+.margin-note,
+.side-note,
+.academic-footnote {
+  float: right;
+  clear: right;
+  width: var(--academic-margin-width);
+  margin: 0.25rem calc(-1 * (var(--academic-margin-width) + var(--academic-gap))) 1rem var(--academic-gap);
   color: var(--pico-muted-color);
-  font-size: 1.05rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  scroll-margin-top: calc(var(--academic-topbar-height) + 1rem);
 }
 
-.academic-profile-affiliation {
-  margin: 0;
-  color: var(--pico-muted-color);
+.marginnote p,
+.sidenote p,
+.margin-note p,
+.side-note p,
+.academic-footnote p {
+  margin: 0 0 0.7rem;
+  line-height: inherit;
 }
 
-.academic-profile-photo {
-  width: 10rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid var(--pico-muted-border-color);
-}
-
-.academic-link-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin: 1rem 0 0;
-}
-
-.academic-button {
-  min-height: 2rem;
-  margin: 0;
-  padding-block: 0.18rem;
-  padding-inline: 0.55rem;
-  font-size: 0.86rem;
-}
-
-.academic-section {
-  margin: 2rem 0;
-}
-
-.academic-section-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.7rem;
-  border-bottom: 1px solid var(--pico-muted-border-color);
-}
-
-.academic-section-header h2 {
-  margin: 0;
-  padding: 0 0 0.4rem;
-  border: 0;
-}
-
-.academic-section-header a {
-  white-space: nowrap;
-  font-size: 0.9rem;
-}
-
-.academic-list {
-  display: grid;
-  gap: 0.85rem;
-}
-
-.academic-entry {
-  padding-bottom: 0.85rem;
-  border-bottom: 1px solid var(--pico-muted-border-color);
-}
-
-.academic-entry:last-child {
-  border-bottom: 0;
-}
-
-.academic-entry-title {
-  margin: 0;
-  font-size: 1rem;
+.academic-footnote-backref {
+  margin-right: 0.35rem;
+  color: var(--pico-color);
+  font-size: 0.78rem;
   font-weight: 700;
+  text-decoration: none;
 }
 
-.academic-entry-title a {
+.academic-page-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  width: min(100% - 2rem, var(--academic-page-width));
+  margin: 0 auto 4rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--pico-muted-border-color);
+}
+
+.academic-page-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
   color: inherit;
   text-decoration: none;
 }
 
-.academic-entry-title a:hover,
-.academic-entry-title a:focus-visible {
+.academic-page-nav-link-next {
+  grid-column: 2;
+  justify-self: end;
+  text-align: right;
+}
+
+.academic-page-nav-link:hover,
+.academic-page-nav-link:focus-visible {
   color: var(--pico-primary);
 }
 
-.academic-entry-meta,
-.academic-entry-summary {
-  margin: 0.2rem 0 0;
-  color: var(--pico-muted-color);
-  font-size: 0.92rem;
+.academic-landing {
+  width: min(100% - 2rem, var(--academic-page-width));
+  margin-inline: auto;
+  padding-block: 3rem 5rem;
 }
 
-.academic-entry-actions {
-  margin-top: 0.45rem;
-}
-
-.academic-two-column {
+.academic-landing .landing-hero {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.1rem;
+  align-content: center;
+  justify-items: start;
+  gap: 1rem;
+  max-width: var(--academic-text-width);
+  min-height: min(52vh, 32rem);
+  border-bottom: 1px solid var(--pico-muted-border-color);
 }
 
-.academic-panel {
+.academic-landing .landing-hero h1,
+.academic-landing .landing-hero h2 {
   margin: 0;
 }
 
-.academic-panel h3 {
-  margin: 0 0 0.45rem;
-}
-
-.academic-panel ul {
-  margin-bottom: 0;
+@media (max-width: 56rem) {
+  .marginnote,
+  .sidenote,
+  .margin-note,
+  .side-note,
+  .academic-footnote {
+    float: none;
+    width: auto;
+    margin: 0.75rem 0 1.2rem;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid var(--pico-muted-border-color);
+    border-radius: var(--calepin-radius-sm);
+    background: var(--pico-card-sectioning-background-color);
+  }
 }
 
 @media (max-width: 48rem) {
@@ -730,6 +976,7 @@ a:has(.calepin-nav-icon) {
 
   .academic-nav-toggle {
     display: inline-grid;
+    margin-left: auto;
   }
 
   .academic-menu {
@@ -738,9 +985,9 @@ a:has(.calepin-nav-icon) {
     display: none;
     width: max-content;
     max-width: calc(100vw - 2rem);
-    padding: 0.7rem;
+    padding: 0.75rem;
     border: 1px solid var(--pico-muted-border-color);
-    border-radius: var(--academic-radius);
+    border-radius: var(--calepin-radius-sm);
     background: var(--pico-background-color);
     box-shadow: var(--pico-card-box-shadow);
   }
@@ -753,19 +1000,27 @@ a:has(.calepin-nav-icon) {
 
   .academic-menu a {
     display: flex;
-    min-height: 2.4rem;
+    min-height: 2.35rem;
     padding: 0.25rem 0.2rem;
     border-bottom: 0;
   }
 
-  .academic-profile,
-  .academic-two-column {
-    grid-template-columns: 1fr;
+  .academic-page,
+  .academic-document-main,
+  .academic-landing {
+    width: min(100% - 1.25rem, var(--academic-text-width));
+    padding-block: 2rem 3rem;
   }
 
-  .academic-profile-photo {
-    grid-row: 1;
-    width: 7rem;
+  .academic-page-nav {
+    grid-template-columns: 1fr;
+    width: min(100% - 1.25rem, var(--academic-text-width));
+  }
+
+  .academic-page-nav-link-next {
+    grid-column: 1;
+    justify-self: start;
+    text-align: left;
   }
 }
 
@@ -773,21 +1028,21 @@ a:has(.calepin-nav-icon) {
 
 
 
-<script id="calepin-website-source-data" type="application/json">"#import \"@preview/calepin:0.0.1\" as calepin\n#import \"/assets/academic.typ\" as site\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Blogue])\n#metadata((title: \"Blogue\", lang: \"fr\", translation_key: \"blog\", slug: \"blogue\")) <website-metadata>\n\n= Blogue\n\nTous les billets, du plus recent au plus ancien.\n\n#site.listing(\"Billets\", kind: \"post\")\n"</script>
+<script id="calepin-website-source-data" type="application/json">"#import \"@preview/calepin:0.0.1\" as calepin\n\n#let _meta(page, key, default: none) = {\n  let meta = page.at(\"meta\", default: (:))\n  if type(meta) == dictionary {\n    meta.at(key, default: default)\n  } else {\n    default\n  }\n}\n\n#let _date(page) = _meta(page, \"date\", default: \"\")\n\n#let entries(source, kind: none, language: none) = {\n  source\n    .filter(page => kind == none or _meta(page, \"kind\") == kind)\n    .filter(page => language == none or page.at(\"language\", default: none) == language)\n    .filter(page => _meta(page, \"draft\", default: false) != true)\n    .sorted(key: _date)\n    .rev()\n}\n\n#let listing(title, source, kind: \"post\", language: none) = {\n  let items = entries(source, kind: kind, language: language)\n  if title != none {\n    heading(level: 2)[#title]\n  }\n  if items.len() == 0 {\n    [Aucun billet.]\n  } else {\n    let cells = ()\n    for (index, page) in items.enumerate() {\n      let date = _meta(page, \"date\", default: \"\")\n      cells.push(text(size: 0.9em, fill: luma(45%))[#date])\n      cells.push(link(page.href)[#page.title])\n      if index < items.len() - 1 {\n        cells.push(table.hline(stroke: 0.5pt + luma(80%)))\n      }\n    }\n    table(\n      columns: (auto, 1fr),\n      stroke: none,\n      inset: (x: 0pt, y: 0.45em),\n      ..cells,\n    )\n  }\n}\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Blogue])\n#metadata((title: \"Blogue\", lang: \"fr\", translation_key: \"blog\", slug: \"blogue\")) <website-metadata>\n\n= Blogue\n\nTous les billets, du plus recent au plus ancien.\n\n#listing(\"Billets\", calepin.pages(), kind: \"post\")\n"</script>
 </head><body>
-    <header class="academic-topbar">
-        <nav class="academic-nav" aria-label="Site">
-            <a class="academic-brand contrast" href="../index.html">
+    <header class="academic-topbar calepin-site-topbar">
+        <nav class="academic-nav calepin-site-nav" aria-label="Site">
+            <a class="academic-brand calepin-site-brand contrast" href="../index.html">
                 
                 <span>Vincent Arel-Bundock</span>
                 
             </a>
-            <a class="academic-nav-toggle outline secondary" href="#academic-menu" aria-controls="academic-menu" aria-expanded="false" aria-label="Toggle navigation">
+            <button class="academic-nav-toggle calepin-nav-toggle" type="button" aria-controls="academic-menu" aria-expanded="false" aria-label="Toggle navigation">
                 <span aria-hidden="true"></span>
                 <span aria-hidden="true"></span>
                 <span aria-hidden="true"></span>
-            </a>
-            <div id="academic-menu" class="academic-menu">
+            </button>
+            <div id="academic-menu" class="academic-menu calepin-site-menu">
                 
                                 <a href="/files/arel-bundock_cv.pdf" aria-label="CV">CV</a>
                 
@@ -810,7 +1065,9 @@ a:has(.calepin-nav-icon) {
                                 <a href="mailto:vincent.arel-bundock@umontreal.ca" aria-label="mailto:vincent.arel-bundock@umontreal.ca"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></svg></span></a>
                 
                 
-                <button class="academic-theme-toggle outline secondary" type="button" aria-label="Theme" title="Theme" data-calepin-theme-toggle data-calepin-theme-storage-key="calepin-academic-theme">Theme</button>
+                
+                
+                <button class="academic-theme-toggle" type="button" aria-label="Theme" title="Theme" data-calepin-theme-toggle data-calepin-theme-storage-key="calepin-academic-theme">Theme</button>
                 
                 <select class="academic-language-picker" aria-label="Language" data-calepin-language-picker>
                     
@@ -820,13 +1077,15 @@ a:has(.calepin-nav-icon) {
                     
                 </select>
                 
-                
             </div>
         </nav>
     </header>
-    <main class="academic-main" data-pagefind-body>
-        <h2 id="blogue">Blogue</h2><p>Tous les billets, du plus recent au plus ancien.</p><div class="academic-widget"><div class="academic-widget-header"><h2 id="billets">Billets</h2></div><div class="academic-list"><div class="academic-entry"><p class="academic-entry-title"><a href="../posts/dt_tb_df/index.html">`data.table` vs. `base` vs. `dplyr`</a></p><p class="academic-entry-meta">Vincent Arel-Bundock · 2025-05-23</p><div class="academic-entry-actions"></div></div><div class="academic-entry"><p class="academic-entry-title"><a href="../posts/money_and_power/index.html">Sample Size Calculations in `R`: Money vs. Power</a></p><p class="academic-entry-meta">Vincent Arel-Bundock · 2024-11-29</p><div class="academic-entry-actions"></div></div><div class="academic-entry"><p class="academic-entry-title"><a href="../posts/quarto_figures/index.html">Consistent figures in Quarto</a></p><p class="academic-entry-meta">Vincent Arel-Bundock · 2024-07-23</p><div class="academic-entry-actions"></div></div><div class="academic-entry"><p class="academic-entry-title"><a href="../posts/age_linear_discrete/index.html">What to do with age? Linear, Discrete, Both, or Spline</a></p><p class="academic-entry-meta">Vincent Arel-Bundock · 2024-06-19</p><div class="academic-entry-actions"></div></div><div class="academic-entry"><p class="academic-entry-title"><a href="../posts/acmq_en_06_dag/index.html">Directed Acyclic Graphs</a></p><p class="academic-entry-meta">Vincent Arel-Bundock · 2023-08-05</p><div class="academic-entry-actions"></div></div><div class="academic-entry"><p class="academic-entry-title"><a href="../posts/marginaleffects_priors/index.html">Prior Predictive Checks with `marginaleffects` and `brms`</a></p><p class="academic-entry-meta">Vincent Arel-Bundock · 2023-05-01</p><div class="academic-entry-actions"></div></div><div class="academic-entry"><p class="academic-entry-title"><a href="../posts/distribution_regression/index.html">Distribution regression in R</a></p><p class="academic-entry-meta">Vincent Arel-Bundock · 2023-03-04</p><div class="academic-entry-actions"></div></div><div class="academic-entry"><p class="academic-entry-title"><a href="../posts/non_linear_interactions/index.html">Notes on Hainmueller, Mummolo &amp; Xu: How Much Should we Trust Estimates from Multiplicative Interaction Models?</a></p><p class="academic-entry-meta">Vincent Arel-Bundock · 2023-01-24</p><div class="academic-entry-actions"></div></div><div class="academic-entry"><p class="academic-entry-title"><a href="../posts/dataverse_r/index.html">Which `R` packages do scientists use?</a></p><p class="academic-entry-meta">Vincent Arel-Bundock · 2023-01-13</p><div class="academic-entry-actions"></div></div><div class="academic-entry"><p class="academic-entry-title"><a href="../posts/conformal/index.html">Distribution-Free Prediction Intervals with Conformal Inference using `R`</a></p><p class="academic-entry-meta">Vincent Arel-Bundock · 2022-09-09</p><div class="academic-entry-actions"></div></div><div class="academic-entry"><p class="academic-entry-title"><a href="../posts/extendedtwfe/index.html">Staggered Difference-in-Differences with Two-Way Fixed Effects and Interactions</a></p><p class="academic-entry-meta">Vincent Arel-Bundock · 2021-09-30</p><div class="academic-entry-actions"></div></div><div class="academic-entry"><p class="academic-entry-title"><a href="../posts/vimbyobu/index.html">Analyzing data in the terminal with vim and byobu</a></p><p class="academic-entry-meta">Vincent Arel-Bundock · 2021-09-05</p><div class="academic-entry-actions"></div></div><div class="academic-entry"><p class="academic-entry-title"><a href="../posts/regression_adjustment/index.html">Regression adjustment in experiments</a></p><p class="academic-entry-meta">Vincent Arel-Bundock · 2021-02-07</p><div class="academic-entry-actions"></div></div><div class="academic-entry"><p class="academic-entry-title"><a href="../posts/declare_design/index.html">Simulation-based power calculations and model assessment with R and DeclareDesign</a></p><p class="academic-entry-meta">Vincent Arel-Bundock · 2021-02-04</p><div class="academic-entry-actions"></div></div><div class="academic-entry"><p class="academic-entry-title"><a href="../posts/frontdoor/index.html">Frontdoor adjustment for causal inference: A primer with examples in `R`</a></p><p class="academic-entry-meta">Vincent Arel-Bundock · 2021-01-24</p><div class="academic-entry-actions"></div></div><div class="academic-entry"><p class="academic-entry-title"><a href="../posts/robustness_values/index.html">Making Sense of Sensitivity: Extending Omitted Variable Bias</a></p><p class="academic-entry-meta">Vincent Arel-Bundock · 2021-01-22</p><div class="academic-entry-actions"></div></div><div class="academic-entry"><p class="academic-entry-title"><a href="../posts/marginal_structural_models/index.html">Marginal Structural Models: A Simulation With `R` and `data.table`</a></p><p class="academic-entry-meta">Vincent Arel-Bundock · 2021-01-15</p><div class="academic-entry-actions"></div></div><div class="academic-entry"><p class="academic-entry-title"><a href="../posts/dunning_kruger/index.html">Is Dunning-Kruger a statistical artefact?</a></p><p class="academic-entry-meta">Vincent Arel-Bundock · 2020-12-27</p><div class="academic-entry-actions"></div></div><div class="academic-entry"><p class="academic-entry-title"><a href="../posts/datatable_rowwise/index.html">Rowwise operations with data.table</a></p><p class="academic-entry-meta">Vincent Arel-Bundock · 2020-08-23</p><div class="academic-entry-actions"></div></div><div class="academic-entry"><p class="academic-entry-title"><a href="../posts/datatable_nesting/index.html">Nesting with data.table and tidyverse</a></p><p class="academic-entry-meta">Vincent Arel-Bundock · 2020-08-17</p><div class="academic-entry-actions"></div></div><div class="academic-entry"><p class="academic-entry-title"><a href="../posts/rethinking2/index.html">Statistical Rethinking 2 with Stan and the tidyverse</a></p><p class="academic-entry-meta">Vincent Arel-Bundock · 2020-08-02</p><div class="academic-entry-actions"></div></div><div class="academic-entry"><p class="academic-entry-title"><a href="../posts/dind/index.html">Event-study DiD with staggered treatment design</a></p><p class="academic-entry-meta">Vincent Arel-Bundock · 2020-08-02</p><div class="academic-entry-actions"></div></div></div></div>
-    </main>
+    <div class="academic-page calepin-reading-page">
+        <main class="academic-main calepin-content" data-pagefind-body>
+            <h2 id="blogue">Blogue</h2><p>Tous les billets, du plus recent au plus ancien.</p><h3 id="billets">Billets</h3><table><tr><td>2025-05-23</td><td><a href="../posts/dt_tb_df/index.html">`data.table` vs. `base` vs. `dplyr`</a></td></tr><tr><td>2024-11-29</td><td><a href="../posts/money_and_power/index.html">Sample Size Calculations in `R`: Money vs. Power</a></td></tr><tr><td>2024-07-23</td><td><a href="../posts/quarto_figures/index.html">Consistent figures in Quarto</a></td></tr><tr><td>2024-06-19</td><td><a href="../posts/age_linear_discrete/index.html">What to do with age? Linear, Discrete, Both, or Spline</a></td></tr><tr><td>2023-08-05</td><td><a href="../posts/acmq_en_06_dag/index.html">Directed Acyclic Graphs</a></td></tr><tr><td>2023-05-01</td><td><a href="../posts/marginaleffects_priors/index.html">Prior Predictive Checks with `marginaleffects` and `brms`</a></td></tr><tr><td>2023-03-04</td><td><a href="../posts/distribution_regression/index.html">Distribution regression in R</a></td></tr><tr><td>2023-01-24</td><td><a href="../posts/non_linear_interactions/index.html">Notes on Hainmueller, Mummolo &amp; Xu: How Much Should we Trust Estimates from Multiplicative Interaction Models?</a></td></tr><tr><td>2023-01-13</td><td><a href="../posts/dataverse_r/index.html">Which `R` packages do scientists use?</a></td></tr><tr><td>2022-09-09</td><td><a href="../posts/conformal/index.html">Distribution-Free Prediction Intervals with Conformal Inference using `R`</a></td></tr><tr><td>2021-09-30</td><td><a href="../posts/extendedtwfe/index.html">Staggered Difference-in-Differences with Two-Way Fixed Effects and Interactions</a></td></tr><tr><td>2021-09-05</td><td><a href="../posts/vimbyobu/index.html">Analyzing data in the terminal with vim and byobu</a></td></tr><tr><td>2021-02-07</td><td><a href="../posts/regression_adjustment/index.html">Regression adjustment in experiments</a></td></tr><tr><td>2021-02-04</td><td><a href="../posts/declare_design/index.html">Simulation-based power calculations and model assessment with R and DeclareDesign</a></td></tr><tr><td>2021-01-24</td><td><a href="../posts/frontdoor/index.html">Frontdoor adjustment for causal inference: A primer with examples in `R`</a></td></tr><tr><td>2021-01-22</td><td><a href="../posts/robustness_values/index.html">Making Sense of Sensitivity: Extending Omitted Variable Bias</a></td></tr><tr><td>2021-01-15</td><td><a href="../posts/marginal_structural_models/index.html">Marginal Structural Models: A Simulation With `R` and `data.table`</a></td></tr><tr><td>2020-12-27</td><td><a href="../posts/dunning_kruger/index.html">Is Dunning-Kruger a statistical artefact?</a></td></tr><tr><td>2020-08-23</td><td><a href="../posts/datatable_rowwise/index.html">Rowwise operations with data.table</a></td></tr><tr><td>2020-08-17</td><td><a href="../posts/datatable_nesting/index.html">Nesting with data.table and tidyverse</a></td></tr><tr><td>2020-08-02</td><td><a href="../posts/rethinking2/index.html">Statistical Rethinking 2 with Stan and the tidyverse</a></td></tr><tr><td>2020-08-02</td><td><a href="../posts/dind/index.html">Event-study DiD with staggered treatment design</a></td></tr></table>
+        </main>
+    </div>
+    
 
 
 <script>
@@ -982,7 +1241,7 @@ a:has(.calepin-nav-icon) {
     picker.className = "calepin-language-picker dropdown";
 
     const summary = document.createElement("summary");
-    summary.className = "calepin-language-picker-button outline secondary";
+    summary.className = "calepin-language-picker-button";
     summary.setAttribute("role", "button");
     summary.setAttribute("aria-haspopup", "menu");
     summary.setAttribute("aria-expanded", "false");
@@ -1459,29 +1718,103 @@ a:has(.calepin-nav-icon) {
 (() => {
   "use strict";
 
-  function initMenu() {
-    const button = document.querySelector(".academic-nav-toggle");
-    const menu = document.getElementById("academic-menu");
-    if (!button || !menu) return;
-
-    function setOpen(open) {
-      menu.classList.toggle("is-open", open);
-      button.setAttribute("aria-expanded", open ? "true" : "false");
-    }
-
-    button.addEventListener("click", (event) => {
-      event.preventDefault();
-      setOpen(!menu.classList.contains("is-open"));
-    });
-    menu.addEventListener("click", (event) => {
-      if (event.target.closest("a")) setOpen(false);
-    });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") setOpen(false);
-    });
+  function topbarOffset() {
+    const topbar = document.querySelector(".academic-topbar");
+    return (topbar ? topbar.getBoundingClientRect().height : 0) + 16;
   }
 
-  initMenu();
+  function scrollToElement(target) {
+    const top = target.getBoundingClientRect().top + window.scrollY - topbarOffset();
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    if (typeof target.focus === "function") target.focus({ preventScroll: true });
+  }
+
+  function updateHash(id) {
+    if (!id) return;
+    if (history.pushState) {
+      history.pushState(null, "", `#${id}`);
+    } else {
+      window.location.hash = id;
+    }
+  }
+
+  function enhanceFootnotes() {
+    const section = document.querySelector('section[role="doc-endnotes"]');
+    if (!section) return;
+
+    const notes = Array.from(section.querySelectorAll("li[id]"));
+    let moved = 0;
+
+    notes.forEach((note, index) => {
+      const backlink = note.querySelector('sup[role="doc-backlink"] a[href^="#"]');
+      const backref = backlink ? backlink.closest('sup[role="doc-backlink"]') : null;
+      const refId = backlink ? backlink.getAttribute("href").slice(1) : "";
+      const reference = refId ? document.getElementById(refId) : null;
+      if (!backref || !reference) return;
+
+      const sidenote = document.createElement("span");
+      sidenote.className = "sidenote academic-footnote";
+      sidenote.id = note.id;
+      sidenote.tabIndex = -1;
+      sidenote.setAttribute("role", "note");
+
+      const number = document.createElement("a");
+      number.className = "academic-footnote-backref";
+      number.href = `#${reference.id}`;
+      number.textContent =
+        backlink.textContent.trim() || reference.textContent.trim() || String(index + 1);
+      number.setAttribute("aria-label", "Back to footnote reference");
+      sidenote.append(number);
+
+      backref.remove();
+      while (note.firstChild) sidenote.append(note.firstChild);
+
+      reference.insertAdjacentElement("afterend", sidenote);
+
+      const referenceLink = reference.querySelector('a[href^="#"]');
+      if (referenceLink) {
+        referenceLink.addEventListener("click", (event) => {
+          event.preventDefault();
+          updateHash(sidenote.id);
+          scrollToElement(sidenote);
+        });
+      }
+
+      number.addEventListener("click", (event) => {
+        event.preventDefault();
+        updateHash(reference.id);
+        scrollToElement(reference);
+      });
+
+      note.remove();
+      moved += 1;
+    });
+
+    if (moved > 0 && !section.querySelector("li")) section.remove();
+  }
+
+  enhanceFootnotes();
+
+  const button = document.querySelector(".academic-nav-toggle");
+  const menu = document.getElementById("academic-menu");
+  if (!button || !menu) return;
+
+  function setOpen(open) {
+    menu.classList.toggle("is-open", open);
+    button.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  button.addEventListener("click", () => {
+    setOpen(!menu.classList.contains("is-open"));
+  });
+
+  menu.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setOpen(false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setOpen(false);
+  });
 })();
 
     </script>
