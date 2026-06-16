@@ -465,28 +465,43 @@ a:has(.calepin-nav-icon) {
 
 .calepin-language-picker.dropdown {
   margin: 0;
+  width: max-content;
 }
 
 .calepin-language-picker-button {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: max-content;
+  max-width: none;
+  padding-inline: 0.65rem;
   white-space: nowrap;
 }
 
-.calepin-language-picker-icon {
-  width: 1rem;
-  height: 1rem;
-  flex: 0 0 auto;
+.calepin-language-picker-button::after {
+  display: none;
+}
+
+.calepin-language-picker-button span,
+.calepin-language-picker-menu a span {
+  overflow: visible;
+  text-overflow: clip;
 }
 
 .calepin-language-picker-menu a {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  justify-content: flex-start;
   width: 100%;
+  min-width: max-content;
   color: inherit;
   white-space: nowrap;
+}
+
+.calepin-language-picker-menu {
+  min-width: 100%;
+  width: max-content;
 }
 
 .calepin-language-picker-menu a[aria-current="true"] {
@@ -907,7 +922,7 @@ a:has(.calepin-nav-icon) {
     return(out)
 }</code></pre></div><h5 id="prediction-sets">Prediction sets</h5><p>Now we can call the <code>conform()</code> function to compute prediction sets for arbitrary <math><mi>𝑋</mi></math> vectors. Of course, the results will differ based on the mean and standard deviation of our datasets:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">conformal</span>(<span class="calepin-syntax-t1">rnorm</span>(<span class="calepin-syntax-t2">100</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">mean</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">sd</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">1</span>))
 <span class="calepin-syntax-t1">conformal</span>(<span class="calepin-syntax-t1">rnorm</span>(<span class="calepin-syntax-t2">100</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">mean</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">10</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">sd</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">1</span>))
-<span class="calepin-syntax-t1">conformal</span>(<span class="calepin-syntax-t1">rnorm</span>(<span class="calepin-syntax-t2">100</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">mean</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">sd</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">10</span>))</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] -1.760369  1.738763</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1]  7.788824 12.135834</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] -24.67892  24.59010</code></pre></div><h5 id="coverage">Coverage</h5><p>We can check the coverage of those bounds by running some simulations. The next function generates two separate samples: <math><mi>𝑋</mi></math> and <math><mi>𝑍</mi></math>. Then, it builds prediction sets using <math><mi>𝑋</mi></math>, and checks if the values in <math><mi>𝑍</mi></math> fall within the bounds of that set. Finally, we report the mean covedrage across 1000 simulations. We repeat the experiment a few times with different parameters of the data generation function, and with :</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">simulate</span> <span class="calepin-syntax-t4">&lt;-</span> function(<span class="calepin-syntax-t5">mean</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">sd</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">N</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">1000</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">alpha</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">05</span>) {
+<span class="calepin-syntax-t1">conformal</span>(<span class="calepin-syntax-t1">rnorm</span>(<span class="calepin-syntax-t2">100</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">mean</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">sd</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">10</span>))</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] -1.512517  1.419678</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1]  7.833922 12.005667</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] -29.67323  27.13116</code></pre></div><h5 id="coverage">Coverage</h5><p>We can check the coverage of those bounds by running some simulations. The next function generates two separate samples: <math><mi>𝑋</mi></math> and <math><mi>𝑍</mi></math>. Then, it builds prediction sets using <math><mi>𝑋</mi></math>, and checks if the values in <math><mi>𝑍</mi></math> fall within the bounds of that set. Finally, we report the mean covedrage across 1000 simulations. We repeat the experiment a few times with different parameters of the data generation function, and with :</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">simulate</span> <span class="calepin-syntax-t4">&lt;-</span> function(<span class="calepin-syntax-t5">mean</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">sd</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">N</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">1000</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">alpha</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">05</span>) {
     X <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">rnorm</span>(N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">mean</span> <span class="calepin-syntax-t4">=</span> mean<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">sd</span> <span class="calepin-syntax-t4">=</span> sd)
     Z <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">rnorm</span>(N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">mean</span> <span class="calepin-syntax-t4">=</span> mean<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">sd</span> <span class="calepin-syntax-t4">=</span> sd)
     bounds <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">conformal</span>(X<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">alpha</span> <span class="calepin-syntax-t4">=</span> alpha)
@@ -923,7 +938,7 @@ a:has(.calepin-nav-icon) {
 <span class="calepin-syntax-t1">mean</span>(<span class="calepin-syntax-t1">replicate</span>(<span class="calepin-syntax-t2">1000</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">simulate</span>(<span class="calepin-syntax-t5">mean</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">sd</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">10</span>)))
 
 <span class="calepin-syntax-t3">#</span> Different error rate
-<span class="calepin-syntax-t1">mean</span>(<span class="calepin-syntax-t1">replicate</span>(<span class="calepin-syntax-t2">1000</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">simulate</span>(<span class="calepin-syntax-t5">alpha</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">1</span>)))</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 0.949968</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 0.949647</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 0.950044</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 0.900529</code></pre></div><p>In all cases, the average coverage hovers around <math><mn>1</mn><mo>−</mo><mi>𝛼</mi></math>.</p><h2 id="linear-regression">Linear regression</h2><p>To build prediction sets for a linear regression model, we proceed in the same was as above. Fit a model in the training set, and use quantiles of the residuals in the calibration set to construct bounds.</p><h5 id="code-2">Code</h5><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">conformal</span> <span class="calepin-syntax-t4">&lt;-</span> function(<span class="calepin-syntax-t5">model</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">newdata</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">alpha</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">05</span>) {
+<span class="calepin-syntax-t1">mean</span>(<span class="calepin-syntax-t1">replicate</span>(<span class="calepin-syntax-t2">1000</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">simulate</span>(<span class="calepin-syntax-t5">alpha</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">1</span>)))</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 0.949692</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 0.950604</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 0.950438</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 0.900218</code></pre></div><p>In all cases, the average coverage hovers around <math><mn>1</mn><mo>−</mo><mi>𝛼</mi></math>.</p><h2 id="linear-regression">Linear regression</h2><p>To build prediction sets for a linear regression model, we proceed in the same was as above. Fit a model in the training set, and use quantiles of the residuals in the calibration set to construct bounds.</p><h5 id="code-2">Code</h5><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">conformal</span> <span class="calepin-syntax-t4">&lt;-</span> function(<span class="calepin-syntax-t5">model</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">newdata</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">alpha</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">05</span>) {
     <span class="calepin-syntax-t3">#</span> compute bounds using the original data and model
     dat <span class="calepin-syntax-t4">&lt;-</span> insight::<span class="calepin-syntax-t1">get_data</span>(model)
     response <span class="calepin-syntax-t4">&lt;-</span> insight::<span class="calepin-syntax-t1">find_response</span>(model)
@@ -1276,10 +1291,6 @@ conf <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1
       .replace(/"/g, "&quot;");
   }
 
-  function languageIcon() {
-    return `<svg class="calepin-language-picker-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a13.5 13.5 0 0 1 0 18"></path><path d="M12 3a13.5 13.5 0 0 0 0 18"></path></svg>`;
-  }
-
   function closeAll(except) {
     document.querySelectorAll(".calepin-language-picker.is-open").forEach((picker) => {
       if (picker === except) return;
@@ -1307,7 +1318,7 @@ conf <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1
     summary.setAttribute("aria-haspopup", "menu");
     summary.setAttribute("aria-expanded", "false");
     summary.setAttribute("aria-label", select.getAttribute("aria-label") || "Language");
-    summary.innerHTML = `${languageIcon()}<span>${escapeHtml(selected.textContent)}</span>`;
+    summary.innerHTML = `<span>${escapeHtml(selected.textContent)}</span>`;
 
     const menu = document.createElement("ul");
     menu.className = "calepin-language-picker-menu";
@@ -1318,7 +1329,7 @@ conf <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1
       const item = document.createElement("a");
       item.href = option.value;
       item.setAttribute("role", "menuitem");
-      item.innerHTML = `${languageIcon()}<span>${escapeHtml(option.textContent)}</span>`;
+      item.innerHTML = `<span>${escapeHtml(option.textContent)}</span>`;
       if (option.selected) item.setAttribute("aria-current", "true");
       li.appendChild(item);
       menu.appendChild(li);

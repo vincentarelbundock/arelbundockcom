@@ -391,28 +391,43 @@ a:has(.calepin-nav-icon) {
 
 .calepin-language-picker.dropdown {
   margin: 0;
+  width: max-content;
 }
 
 .calepin-language-picker-button {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: max-content;
+  max-width: none;
+  padding-inline: 0.65rem;
   white-space: nowrap;
 }
 
-.calepin-language-picker-icon {
-  width: 1rem;
-  height: 1rem;
-  flex: 0 0 auto;
+.calepin-language-picker-button::after {
+  display: none;
+}
+
+.calepin-language-picker-button span,
+.calepin-language-picker-menu a span {
+  overflow: visible;
+  text-overflow: clip;
 }
 
 .calepin-language-picker-menu a {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  justify-content: flex-start;
   width: 100%;
+  min-width: max-content;
   color: inherit;
   white-space: nowrap;
+}
+
+.calepin-language-picker-menu {
+  min-width: 100%;
+  width: max-content;
 }
 
 .calepin-language-picker-menu a[aria-current="true"] {
@@ -1020,9 +1035,9 @@ dat_tb <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">
 }
 
 <span class="calepin-syntax-t1">microbenchmark</span>(<span class="calepin-syntax-t1">unnest_dt</span>()<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">unnest_tb</span>()<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">times</span><span class="calepin-syntax-t4">=</span><span class="calepin-syntax-t2">5</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Unit: milliseconds
-        expr      min       lq     mean   median       uq      max neval cld
- unnest_dt() 10.95581 27.42773 39.26501 40.00173 47.42310 70.51668     5   a
- unnest_tb() 20.95936 26.70752 35.35709 27.72223 49.49651 51.89981     5   a</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>less accurate nanosecond times to avoid potential integer overflows</code></pre></div><p>Note that in the code above, I merged the original dataset back into data.table for a fairer comparison (<code>tidyr::unnest</code> returns all the original data).</p>
+        expr       min       lq     mean   median       uq      max neval cld
+ unnest_dt()  6.964998 12.67876 13.93934 14.21761 14.37046 21.46489     5  a 
+ unnest_tb() 20.595612 28.69229 33.74918 28.90963 33.69454 56.85384     5   b</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>less accurate nanosecond times to avoid potential integer overflows</code></pre></div><p>Note that in the code above, I merged the original dataset back into data.table for a fairer comparison (<code>tidyr::unnest</code> returns all the original data).</p>
     </main>
 
 
@@ -1157,10 +1172,6 @@ dat_tb <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">
       .replace(/"/g, "&quot;");
   }
 
-  function languageIcon() {
-    return `<svg class="calepin-language-picker-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a13.5 13.5 0 0 1 0 18"></path><path d="M12 3a13.5 13.5 0 0 0 0 18"></path></svg>`;
-  }
-
   function closeAll(except) {
     document.querySelectorAll(".calepin-language-picker.is-open").forEach((picker) => {
       if (picker === except) return;
@@ -1188,7 +1199,7 @@ dat_tb <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">
     summary.setAttribute("aria-haspopup", "menu");
     summary.setAttribute("aria-expanded", "false");
     summary.setAttribute("aria-label", select.getAttribute("aria-label") || "Language");
-    summary.innerHTML = `${languageIcon()}<span>${escapeHtml(selected.textContent)}</span>`;
+    summary.innerHTML = `<span>${escapeHtml(selected.textContent)}</span>`;
 
     const menu = document.createElement("ul");
     menu.className = "calepin-language-picker-menu";
@@ -1199,7 +1210,7 @@ dat_tb <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">
       const item = document.createElement("a");
       item.href = option.value;
       item.setAttribute("role", "menuitem");
-      item.innerHTML = `${languageIcon()}<span>${escapeHtml(option.textContent)}</span>`;
+      item.innerHTML = `<span>${escapeHtml(option.textContent)}</span>`;
       if (option.selected) item.setAttribute("aria-current", "true");
       li.appendChild(item);
       menu.appendChild(li);

@@ -465,28 +465,43 @@ a:has(.calepin-nav-icon) {
 
 .calepin-language-picker.dropdown {
   margin: 0;
+  width: max-content;
 }
 
 .calepin-language-picker-button {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: max-content;
+  max-width: none;
+  padding-inline: 0.65rem;
   white-space: nowrap;
 }
 
-.calepin-language-picker-icon {
-  width: 1rem;
-  height: 1rem;
-  flex: 0 0 auto;
+.calepin-language-picker-button::after {
+  display: none;
+}
+
+.calepin-language-picker-button span,
+.calepin-language-picker-menu a span {
+  overflow: visible;
+  text-overflow: clip;
 }
 
 .calepin-language-picker-menu a {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  justify-content: flex-start;
   width: 100%;
+  min-width: max-content;
   color: inherit;
   white-space: nowrap;
+}
+
+.calepin-language-picker-menu {
+  min-width: 100%;
+  width: max-content;
 }
 
 .calepin-language-picker-menu a[aria-current="true"] {
@@ -1020,9 +1035,9 @@ params <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-
 }
 
 <span class="calepin-syntax-t1">microbenchmark</span>(<span class="calepin-syntax-t1">f_map</span>()<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">f_by</span>()<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">times</span><span class="calepin-syntax-t4">=</span><span class="calepin-syntax-t2">3</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Unit: milliseconds
-    expr      min       lq     mean   median       uq      max neval cld
- f_map() 812.2836 1051.973 1134.605 1291.663 1295.765 1299.867     3   a
-  f_by() 867.6686 1007.656 1103.145 1147.643 1220.884 1294.124     3   a</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>less accurate nanosecond times to avoid potential integer overflows</code></pre></div>
+    expr       min       lq     mean   median       uq      max neval cld
+ f_map()  872.3814 1022.736 1107.530 1173.090 1225.104 1277.118     3   a
+  f_by() 1020.1588 1108.136 1212.986 1196.112 1309.400 1422.687     3   a</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>less accurate nanosecond times to avoid potential integer overflows</code></pre></div>
     </main>
 
 
@@ -1157,10 +1172,6 @@ params <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-
       .replace(/"/g, "&quot;");
   }
 
-  function languageIcon() {
-    return `<svg class="calepin-language-picker-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a13.5 13.5 0 0 1 0 18"></path><path d="M12 3a13.5 13.5 0 0 0 0 18"></path></svg>`;
-  }
-
   function closeAll(except) {
     document.querySelectorAll(".calepin-language-picker.is-open").forEach((picker) => {
       if (picker === except) return;
@@ -1188,7 +1199,7 @@ params <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-
     summary.setAttribute("aria-haspopup", "menu");
     summary.setAttribute("aria-expanded", "false");
     summary.setAttribute("aria-label", select.getAttribute("aria-label") || "Language");
-    summary.innerHTML = `${languageIcon()}<span>${escapeHtml(selected.textContent)}</span>`;
+    summary.innerHTML = `<span>${escapeHtml(selected.textContent)}</span>`;
 
     const menu = document.createElement("ul");
     menu.className = "calepin-language-picker-menu";
@@ -1199,7 +1210,7 @@ params <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-
       const item = document.createElement("a");
       item.href = option.value;
       item.setAttribute("role", "menuitem");
-      item.innerHTML = `${languageIcon()}<span>${escapeHtml(option.textContent)}</span>`;
+      item.innerHTML = `<span>${escapeHtml(option.textContent)}</span>`;
       if (option.selected) item.setAttribute("aria-current", "true");
       li.appendChild(item);
       menu.appendChild(li);

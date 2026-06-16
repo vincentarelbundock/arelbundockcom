@@ -465,28 +465,43 @@ a:has(.calepin-nav-icon) {
 
 .calepin-language-picker.dropdown {
   margin: 0;
+  width: max-content;
 }
 
 .calepin-language-picker-button {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: max-content;
+  max-width: none;
+  padding-inline: 0.65rem;
   white-space: nowrap;
 }
 
-.calepin-language-picker-icon {
-  width: 1rem;
-  height: 1rem;
-  flex: 0 0 auto;
+.calepin-language-picker-button::after {
+  display: none;
+}
+
+.calepin-language-picker-button span,
+.calepin-language-picker-menu a span {
+  overflow: visible;
+  text-overflow: clip;
 }
 
 .calepin-language-picker-menu a {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  justify-content: flex-start;
   width: 100%;
+  min-width: max-content;
   color: inherit;
   white-space: nowrap;
+}
+
+.calepin-language-picker-menu {
+  min-width: 100%;
+  width: max-content;
 }
 
 .calepin-language-picker-menu a[aria-current="true"] {
@@ -1095,8 +1110,8 @@ a:has(.calepin-nav-icon) {
 \end{tikzpicture}</code></pre></div><p>To create synthetic data that conforms to this model, we use the <code>rnorm(n)</code> function, which draws <math><mi>𝑛</mi></math> random numbers from a normal distribution. Since <math><mi>𝑋</mi></math> has no ancestors, this variable is purely random. <math><mi>𝑌</mi></math>, on the other hand, is equal to <math><mn>1.7</mn><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mi>𝑋</mi></math>, plus a random component:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">n <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t2">100000</span>
 X <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">rnorm</span>(n)
 Y <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">7</span> <span class="calepin-syntax-t3">*</span> X <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">rnorm</span>(n)</code></pre></div><p>Un bon modèle statistique devrait estimer que l’effet causal de <math><mi>𝑋</mi></math> sur <math><mi>𝑌</mi></math> est (approximativement) égal à 1,7. Comme prévu, le modèle de régression linéaire estime le bon coefficient:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">mod <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">lm</span>(Y ~ X)
-<span class="calepin-syntax-t1">coef</span>(mod)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>  (Intercept)             X 
--7.833501e-05  1.701967e+00</code></pre></div><h3 id="simulation-2-chain">Simulation 2: Chain</h3><p>The previous example consisted of a single causal relationship. When we study a chain of causal relationships, where each component of the chain is linear, the causal effect is equal to the product of the individual effects. For example, the true effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math> in this DAG is <math><mn>3</mn><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mn>0.5</mn><mo>=</mo><mn>1.5</mn></math>:</p><div class="sourceCode" data-lang="tikz"><pre><code data-lang="tikz">\tikzset{pil/.style={->,thick,shorten &lt;=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}
+<span class="calepin-syntax-t1">coef</span>(mod)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>(Intercept)           X 
+-0.00142832  1.70141426</code></pre></div><h3 id="simulation-2-chain">Simulation 2: Chain</h3><p>The previous example consisted of a single causal relationship. When we study a chain of causal relationships, where each component of the chain is linear, the causal effect is equal to the product of the individual effects. For example, the true effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math> in this DAG is <math><mn>3</mn><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mn>0.5</mn><mo>=</mo><mn>1.5</mn></math>:</p><div class="sourceCode" data-lang="tikz"><pre><code data-lang="tikz">\tikzset{pil/.style={->,thick,shorten &lt;=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}
 \begin{tikzpicture}[->]
 \node (X) at (0,0) {$X$};
 \node (Z) at (2,0) {$Z$};
@@ -1109,7 +1124,7 @@ Y <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t2">0
 mod <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">lm</span>(Y ~ X)
 
 <span class="calepin-syntax-t1">coef</span>(mod)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code> (Intercept)            X 
--0.001028533  1.497237101</code></pre></div><h3 id="simulation-3-collider">Simulation 3: Collider</h3><p>Now, consider a DAG with a collider:</p><div class="sourceCode" data-lang="tikz"><pre><code data-lang="tikz">\tikzset{pil/.style={->,thick,shorten &lt;=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}
+-0.002561188  1.496302161</code></pre></div><h3 id="simulation-3-collider">Simulation 3: Collider</h3><p>Now, consider a DAG with a collider:</p><div class="sourceCode" data-lang="tikz"><pre><code data-lang="tikz">\tikzset{pil/.style={->,thick,shorten &lt;=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}
 \begin{tikzpicture}[->]
 \node (X) at (0,0) {$X$};
 \node (Y) at (4,0) {$Y$};
@@ -1121,9 +1136,9 @@ mod <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1"
 Y <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">7</span> <span class="calepin-syntax-t3">*</span> X <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">rnorm</span>(n)
 Z <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">2</span> <span class="calepin-syntax-t3">*</span> X <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">8</span> <span class="calepin-syntax-t3">*</span> Y <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">rnorm</span>(n)</code></pre></div><p>In this model, there is no backdoor path. Therefore, we do not need to control for anything. In fact, since <math><mi>𝑍</mi></math> is a descendant of <math><mi>𝑋</mi></math>, it is important not to control for this variable. The model without a control variable produces a good estimate of the causal effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math>, which is about 1.7:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">mod <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">lm</span>(Y ~ X)
 <span class="calepin-syntax-t1">coef</span>(mod)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code> (Intercept)            X 
--0.005582851  1.699615685</code></pre></div><p>The model with the control variable produces a biased estimate of the causal effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math>, which is about 0.45:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">mod <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">lm</span>(Y ~ X <span class="calepin-syntax-t3">+</span> Z)
-<span class="calepin-syntax-t1">coef</span>(mod)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code> (Intercept)            X            Z 
--0.002186592  0.445336215  0.490447639</code></pre></div><h3 id="simulation-4-fork">Simulation 4: Fork</h3><p>This DAG encodes relations between 4 variables:</p><div class="sourceCode" data-lang="tikz"><pre><code data-lang="tikz">\tikzset{pil/.style={->,thick,shorten &lt;=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}
+-0.001192779  1.696897199</code></pre></div><p>The model with the control variable produces a biased estimate of the causal effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math>, which is about 0.45:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">mod <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">lm</span>(Y ~ X <span class="calepin-syntax-t3">+</span> Z)
+<span class="calepin-syntax-t1">coef</span>(mod)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>  (Intercept)             X             Z 
+-0.0006072941  0.4519667529  0.4868569531</code></pre></div><h3 id="simulation-4-fork">Simulation 4: Fork</h3><p>This DAG encodes relations between 4 variables:</p><div class="sourceCode" data-lang="tikz"><pre><code data-lang="tikz">\tikzset{pil/.style={->,thick,shorten &lt;=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}
 \begin{tikzpicture}[->]
 \node (X) at (0,0) {$X$};
 \node (Z1) at (2,0) {$Z_1$};
@@ -1138,7 +1153,7 @@ X <span class="calepin-syntax-t4">&lt;-</span> Z2 <span class="calepin-syntax-t3
 Z1 <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t2">2</span> <span class="calepin-syntax-t3">*</span> X <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">rnorm</span>(n)
 Y <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">25</span> <span class="calepin-syntax-t3">*</span> Z1 <span class="calepin-syntax-t3">+</span> Z2 <span class="calepin-syntax-t3">+</span> <span class="calepin-syntax-t1">rnorm</span>(n)</code></pre></div><p>In this DAG, we need to close the backdoor path by controlling for <math><msub><mi>𝑍</mi><mn>2</mn></msub></math> and avoid controlling for the descendant <math><msub><mi>𝑍</mi><mn>1</mn></msub></math>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">mod <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">lm</span>(Y ~ X <span class="calepin-syntax-t3">+</span> Z2)
 <span class="calepin-syntax-t1">coef</span>(mod)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code> (Intercept)            X           Z2 
-3.217915e-05 4.942672e-01 1.003022e+00</code></pre></div><h3 id="simulation-5-complex-model">Simulation 5: Complex Model</h3><p>The following DAG reproduces the structure studied in panel (G).</p><div class="sourceCode" data-lang="tikz"><pre><code data-lang="tikz">\tikzset{pil/.style={->,thick,shorten &lt;=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}
+-0.001659692  0.497405815  1.000966346</code></pre></div><h3 id="simulation-5-complex-model">Simulation 5: Complex Model</h3><p>The following DAG reproduces the structure studied in panel (G).</p><div class="sourceCode" data-lang="tikz"><pre><code data-lang="tikz">\tikzset{pil/.style={->,thick,shorten &lt;=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}
 \begin{tikzpicture}[->]
 \node (X) at (0,0) {$X$};
 \node (Y) at (4,0) {$Y$};
@@ -1178,13 +1193,13 @@ knitr::<span class="calepin-syntax-t1">kable</span>(tab<span class="calepin-synt
 
 Table: Results of eight linear regression models in a dataset where the true coefficient associated with variable $X$ is equal to 1.
 
-|Coefficients |M1   |M2   |M3   |M4   |M5   |M6   |M7   |M8   |
-|:------------|:----|:----|:----|:----|:----|:----|:----|:----|
-|Constant     |-0.0 |-0.0 |-0.0 |-0.0 |-0.0 |0.0  |-0.0 |0.0  |
-|$X$          |1.0  |1.5  |0.5  |-0.2 |-0.0 |-0.2 |0.2  |-0.0 |
-|$Z_1$        |1.0  |     |     |     |1.0  |0.6  |     |0.5  |
-|$Z_2$        |     |     |0.5  |     |0.5  |     |-0.4 |-0.2 |
-|$Z_3$        |     |     |     |0.5  |     |0.4  |0.6  |0.5  |</code></pre></div><h2 id="references">References</h2><section role="doc-endnotes"><ol style="list-style-type: none"><li id="loc-8"><sup role="doc-backlink"><a href="#loc-1">1</a></sup>A later chapter discusses bidirectional causality.</li><li id="loc-9"><sup role="doc-backlink"><a href="#loc-2">2</a></sup>More formally, we say that statistical information flows between two variables <math><mi>𝐴</mi></math> and <math><mi>𝐶</mi></math> if observing the value of <math><mi>𝐴</mi></math> changes our estimate of <math><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝐶</mi><mo>=</mo><mi>𝑐</mi><mo stretchy="false">)</mo></math>, and if observing the value of <math><mi>𝐶</mi></math> changes our estimate of <math><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝐴</mi><mo>=</mo><mi>𝑎</mi><mo stretchy="false">)</mo></math>.</li><li id="loc-10"><sup role="doc-backlink"><a href="#loc-3">3</a></sup>This requires that referees do not systematically try to help winning or losing teams.</li><li id="loc-11"><sup role="doc-backlink"><a href="#loc-4">4</a></sup>Sometimes, when a descendant is <em>not</em> on a path that connects cause <math><mi>𝑋</mi></math> to effect <math><mi>𝑌</mi></math>, controlling for this variable will not affect the estimates produced by our model. This control would then be harmless but unnecessary.</li><li id="loc-12"><sup role="doc-backlink"><a href="#loc-5">5</a></sup>In a later chapter, we will see how to study “partial” effects, which we will then call “direct” and “indirect” effects.</li><li id="loc-13"><sup role="doc-backlink"><a href="#loc-6">6</a></sup>Since <math><mi>𝑋</mi><mo stretchy="false">→</mo><mi>𝑍</mi><mo stretchy="false">←</mo><mi>𝑌</mi></math> is a collider, controlling <math><mi>𝑍</mi></math> would open the flow of information on this non-causal path and bias our results.</li><li id="loc-14"><sup role="doc-backlink"><a href="#loc-7">7</a></sup>For more details on the concept of “total” effect, see the chapter on mediation analysis.</li></ol></section>
+|Coefficients |M1  |M2  |M3   |M4   |M5   |M6   |M7   |M8   |
+|:------------|:---|:---|:----|:----|:----|:----|:----|:----|
+|Constant     |0.0 |0.0 |-0.0 |-0.0 |0.0  |-0.0 |-0.0 |-0.0 |
+|$X$          |1.0 |1.5 |0.5  |-0.2 |-0.0 |-0.2 |0.2  |-0.0 |
+|$Z_1$        |1.0 |    |     |     |1.0  |0.6  |     |0.5  |
+|$Z_2$        |    |    |0.5  |     |0.5  |     |-0.4 |-0.2 |
+|$Z_3$        |    |    |     |0.5  |     |0.4  |0.6  |0.5  |</code></pre></div><h2 id="references">References</h2><section role="doc-endnotes"><ol style="list-style-type: none"><li id="loc-8"><sup role="doc-backlink"><a href="#loc-1">1</a></sup>A later chapter discusses bidirectional causality.</li><li id="loc-9"><sup role="doc-backlink"><a href="#loc-2">2</a></sup>More formally, we say that statistical information flows between two variables <math><mi>𝐴</mi></math> and <math><mi>𝐶</mi></math> if observing the value of <math><mi>𝐴</mi></math> changes our estimate of <math><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝐶</mi><mo>=</mo><mi>𝑐</mi><mo stretchy="false">)</mo></math>, and if observing the value of <math><mi>𝐶</mi></math> changes our estimate of <math><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝐴</mi><mo>=</mo><mi>𝑎</mi><mo stretchy="false">)</mo></math>.</li><li id="loc-10"><sup role="doc-backlink"><a href="#loc-3">3</a></sup>This requires that referees do not systematically try to help winning or losing teams.</li><li id="loc-11"><sup role="doc-backlink"><a href="#loc-4">4</a></sup>Sometimes, when a descendant is <em>not</em> on a path that connects cause <math><mi>𝑋</mi></math> to effect <math><mi>𝑌</mi></math>, controlling for this variable will not affect the estimates produced by our model. This control would then be harmless but unnecessary.</li><li id="loc-12"><sup role="doc-backlink"><a href="#loc-5">5</a></sup>In a later chapter, we will see how to study “partial” effects, which we will then call “direct” and “indirect” effects.</li><li id="loc-13"><sup role="doc-backlink"><a href="#loc-6">6</a></sup>Since <math><mi>𝑋</mi><mo stretchy="false">→</mo><mi>𝑍</mi><mo stretchy="false">←</mo><mi>𝑌</mi></math> is a collider, controlling <math><mi>𝑍</mi></math> would open the flow of information on this non-causal path and bias our results.</li><li id="loc-14"><sup role="doc-backlink"><a href="#loc-7">7</a></sup>For more details on the concept of “total” effect, see the chapter on mediation analysis.</li></ol></section>
     </main>
 
 
@@ -1319,10 +1334,6 @@ Table: Results of eight linear regression models in a dataset where the true coe
       .replace(/"/g, "&quot;");
   }
 
-  function languageIcon() {
-    return `<svg class="calepin-language-picker-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a13.5 13.5 0 0 1 0 18"></path><path d="M12 3a13.5 13.5 0 0 0 0 18"></path></svg>`;
-  }
-
   function closeAll(except) {
     document.querySelectorAll(".calepin-language-picker.is-open").forEach((picker) => {
       if (picker === except) return;
@@ -1350,7 +1361,7 @@ Table: Results of eight linear regression models in a dataset where the true coe
     summary.setAttribute("aria-haspopup", "menu");
     summary.setAttribute("aria-expanded", "false");
     summary.setAttribute("aria-label", select.getAttribute("aria-label") || "Language");
-    summary.innerHTML = `${languageIcon()}<span>${escapeHtml(selected.textContent)}</span>`;
+    summary.innerHTML = `<span>${escapeHtml(selected.textContent)}</span>`;
 
     const menu = document.createElement("ul");
     menu.className = "calepin-language-picker-menu";
@@ -1361,7 +1372,7 @@ Table: Results of eight linear regression models in a dataset where the true coe
       const item = document.createElement("a");
       item.href = option.value;
       item.setAttribute("role", "menuitem");
-      item.innerHTML = `${languageIcon()}<span>${escapeHtml(option.textContent)}</span>`;
+      item.innerHTML = `<span>${escapeHtml(option.textContent)}</span>`;
       if (option.selected) item.setAttribute("aria-current", "true");
       li.appendChild(item);
       menu.appendChild(li);

@@ -422,7 +422,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "Unit: milliseconds\n    expr      min       lq     mean   median       uq      max neval cld\n f_map() 812.2836 1051.973 1134.605 1291.663 1295.765 1299.867     3   a\n  f_by() 867.6686 1007.656 1103.145 1147.643 1220.884 1294.124     3   a"
+          "text": "Unit: milliseconds\n    expr       min       lq     mean   median       uq      max neval cld\n f_map()  872.3814 1022.736 1107.530 1173.090 1225.104 1277.118     3   a\n  f_by() 1020.1588 1108.136 1212.986 1196.112 1309.400 1422.687     3   a"
         },
         {
           "type": "diagnostic",

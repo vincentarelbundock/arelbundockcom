@@ -1,4 +1,4 @@
-theme = "themes/academic"
+theme = "academic"
 title = "Vincent Arel-Bundock"
 description = "Academic website and blog of Vincent Arel-Bundock."
 base_url = "https://arelbundock.com"

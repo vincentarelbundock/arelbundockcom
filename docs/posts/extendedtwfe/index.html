@@ -391,28 +391,43 @@ a:has(.calepin-nav-icon) {
 
 .calepin-language-picker.dropdown {
   margin: 0;
+  width: max-content;
 }
 
 .calepin-language-picker-button {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: max-content;
+  max-width: none;
+  padding-inline: 0.65rem;
   white-space: nowrap;
 }
 
-.calepin-language-picker-icon {
-  width: 1rem;
-  height: 1rem;
-  flex: 0 0 auto;
+.calepin-language-picker-button::after {
+  display: none;
+}
+
+.calepin-language-picker-button span,
+.calepin-language-picker-menu a span {
+  overflow: visible;
+  text-overflow: clip;
 }
 
 .calepin-language-picker-menu a {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  justify-content: flex-start;
   width: 100%;
+  min-width: max-content;
   color: inherit;
   white-space: nowrap;
+}
+
+.calepin-language-picker-menu {
+  min-width: 100%;
+  width: max-content;
 }
 
 .calepin-language-picker-menu a[aria-current="true"] {
@@ -878,33 +893,33 @@ dat_plot <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1
   <span class="calepin-syntax-t1">theme_minimal</span>() <span class="calepin-syntax-t3">+</span>
   <span class="calepin-syntax-t1">labs</span>(<span class="calepin-syntax-t5">x</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>Year<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">y</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>ATT<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">color</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>Estimator<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">linetype</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>Cohort<span class="calepin-syntax-t3">"</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>    Cohort  Year TWFE w/ interactions CSA (2021)
     &lt;fctr> &lt;int>                &lt;num>      &lt;num>
- 1:   1989  1989            0.5168366  0.5083074
- 2:   1989  1990            0.9794149  0.9708857
- 3:   1989  1991            1.5073958  1.4988666
- 4:   1989  1992            2.0427928  2.0342637
- 5:   1989  1993            2.4672808  2.4587516
- 6:   1989  1994            2.9725610  2.9640319
- 7:   1989  1995            3.4907599  3.4822307
- 8:   1989  1996            4.0030461  3.9945169
- 9:   1989  1997            4.4675614  4.4590322
-10:   1989  1998            5.0168353  4.9841394
-11:   1989  1999            5.4218332  5.3891374
-12:   1989  2000            5.9788692  5.9461734
-13:   1989  2001            6.5502496  6.5175538
-14:   1989  2002            7.0381734  7.0054776
-15:   1989  2003            7.5432048  7.5105090
-16:   1989  2004            8.0290301  7.9963343
-17:   1989  2005            8.5664901  8.5337942
-18:   1989  2006            9.0901269  9.0574310
-19:   1998  1998            0.3409203  0.2784440
-20:   1998  1999            0.6092057  0.5467293
-21:   1998  2000            0.9360230  0.8735466
-22:   1998  2001            1.2412986  1.1788222
-23:   1998  2002            1.5473370  1.4848607
-24:   1998  2003            1.8340542  1.7715779
-25:   1998  2004            2.1071189  2.0446425
-26:   1998  2005            2.4161505  2.3536742
-27:   1998  2006            2.7288184  2.6663421
+ 1:   1989  1989            0.5351418  0.5276564
+ 2:   1989  1990            0.9972522  0.9897669
+ 3:   1989  1991            1.5407461  1.5332607
+ 4:   1989  1992            2.0006052  1.9931198
+ 5:   1989  1993            2.4759437  2.4684583
+ 6:   1989  1994            2.9795784  2.9720930
+ 7:   1989  1995            3.5028901  3.4954047
+ 8:   1989  1996            3.9384689  3.9309835
+ 9:   1989  1997            4.4786005  4.4711151
+10:   1989  1998            5.0152068  5.0273104
+11:   1989  1999            5.5367902  5.5488937
+12:   1989  2000            5.9313572  5.9434608
+13:   1989  2001            6.4208274  6.4329310
+14:   1989  2002            6.9484139  6.9605174
+15:   1989  2003            7.4278031  7.4399067
+16:   1989  2004            7.9005760  7.9126795
+17:   1989  2005            8.4140698  8.4261734
+18:   1989  2006            8.9352002  8.9473037
+19:   1998  1998            0.2504819  0.2932376
+20:   1998  1999            0.5455353  0.5882909
+21:   1998  2000            0.8837076  0.9264633
+22:   1998  2001            1.1057219  1.1484775
+23:   1998  2002            1.4958618  1.5386175
+24:   1998  2003            1.8002165  1.8429721
+25:   1998  2004            2.0546523  2.0974079
+26:   1998  2005            2.4410237  2.4837793
+27:   1998  2006            2.7042997  2.7470553
     Cohort  Year TWFE w/ interactions CSA (2021)
     &lt;fctr> &lt;int>                &lt;num>      &lt;num></code></pre></div><div class="cell-output cell-output-stderr"><pre><code>Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
 ℹ Please use `linewidth` instead.</code></pre></div><p>The estimates are so similar that lines are hard to distinguish visually. But we can see how close the two sets of results really are by plotting them against each other:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">ggplot</span>(results<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">aes</span>(`TWFE w/ interactions`<span class="calepin-syntax-t3">,</span> `CSA (2021)`<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">color</span> <span class="calepin-syntax-t4">=</span> Cohort)) <span class="calepin-syntax-t3">+</span>
@@ -1129,10 +1144,6 @@ res <span class="calepin-syntax-t4">&lt;-</span> mod <span class="calepin-syntax
       .replace(/"/g, "&quot;");
   }
 
-  function languageIcon() {
-    return `<svg class="calepin-language-picker-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a13.5 13.5 0 0 1 0 18"></path><path d="M12 3a13.5 13.5 0 0 0 0 18"></path></svg>`;
-  }
-
   function closeAll(except) {
     document.querySelectorAll(".calepin-language-picker.is-open").forEach((picker) => {
       if (picker === except) return;
@@ -1160,7 +1171,7 @@ res <span class="calepin-syntax-t4">&lt;-</span> mod <span class="calepin-syntax
     summary.setAttribute("aria-haspopup", "menu");
     summary.setAttribute("aria-expanded", "false");
     summary.setAttribute("aria-label", select.getAttribute("aria-label") || "Language");
-    summary.innerHTML = `${languageIcon()}<span>${escapeHtml(selected.textContent)}</span>`;
+    summary.innerHTML = `<span>${escapeHtml(selected.textContent)}</span>`;
 
     const menu = document.createElement("ul");
     menu.className = "calepin-language-picker-menu";
@@ -1171,7 +1182,7 @@ res <span class="calepin-syntax-t4">&lt;-</span> mod <span class="calepin-syntax
       const item = document.createElement("a");
       item.href = option.value;
       item.setAttribute("role", "menuitem");
-      item.innerHTML = `${languageIcon()}<span>${escapeHtml(option.textContent)}</span>`;
+      item.innerHTML = `<span>${escapeHtml(option.textContent)}</span>`;
       if (option.selected) item.setAttribute("aria-current", "true");
       li.appendChild(item);
       menu.appendChild(li);

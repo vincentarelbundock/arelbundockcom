@@ -369,7 +369,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "Unit: milliseconds\n        expr      min       lq     mean   median       uq      max neval cld\n unnest_dt() 10.95581 27.42773 39.26501 40.00173 47.42310 70.51668     5   a\n unnest_tb() 20.95936 26.70752 35.35709 27.72223 49.49651 51.89981     5   a"
+          "text": "Unit: milliseconds\n        expr       min       lq     mean   median       uq      max neval cld\n unnest_dt()  6.964998 12.67876 13.93934 14.21761 14.37046 21.46489     5  a \n unnest_tb() 20.595612 28.69229 33.74918 28.90963 33.69454 56.85384     5   b"
         },
         {
           "type": "diagnostic",
