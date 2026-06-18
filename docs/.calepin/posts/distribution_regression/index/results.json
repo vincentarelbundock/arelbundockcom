@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.14",
+  "calepin_version": "0.0.19",
   "input": "posts/distribution_regression/index.typ",
   "chunks": {
     "chunk-1": {
@@ -117,7 +117,16 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/distribution_regression/index/figures/chunk-4.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-5": {
       "label": "chunk-5",
@@ -554,6 +563,14 @@
       },
       "items": [
         {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/distribution_regression/index/figures/chunk-18.svg"
+            }
+          }
+        },
+        {
           "type": "diagnostic",
           "text": "glm.fit: fitted probabilities numerically 0 or 1 occurred\nglm.fit: fitted probabilities numerically 0 or 1 occurred",
           "level": "warning"
@@ -598,6 +615,14 @@
           "data": {
             "image/svg+xml": {
               "path": "/.calepin/posts/distribution_regression/index/figures/chunk-19-2.svg"
+            }
+          }
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/distribution_regression/index/figures/chunk-19-3.svg"
             }
           }
         },

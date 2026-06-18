@@ -1,5 +1,4 @@
-#import "/.calepin/query-html.typ" as html
-
+#import "/.calepin/calepin.typ" as calepin_runtime
 #import "/.calepin/calepin.typ" as calepin
 
 #calepin.setup(
@@ -11,24 +10,7 @@
 
 #set document(title: [Statistical Rethinking 2 with Stan and the tidyverse], author: "Vincent Arel-Bundock")
 #metadata((title: "Statistical Rethinking 2 with Stan and the tidyverse", author: "Vincent Arel-Bundock", date: "2020-08-02", kind: "post", hidden: true)) <website-metadata>
-```r
-#| echo: false
-noalign <- function(x) {
-    x <- tinytable::theme_tinytable(x)
-    fn <- function(table) {
-        if (table@output != "typst") {
-            return(table)
-        }
-        tab <- unlist(strsplit(table@table_string, "\\n"))
-        idx <- grepl("^\\s*#align\\(center, \\[\\s*$|^\\s*\\]\\) // end align\\s*$", tab)
-        table@table_string <- paste(tab[!idx], collapse = "\n")
-        return(table)
-    }
-    x <- tinytable::style_tt(x, finalize = fn)
-    return(x)
-}
-options(tinytable_tt_theme = noalign)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: false\nnoalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n", block: true, lang: "r"))
 
 = Statistical Rethinking 2 with Stan and the tidyverse
 I've been trying to replicate (nearly) all the models in Richard

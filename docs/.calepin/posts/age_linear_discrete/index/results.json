@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.14",
+  "calepin_version": "0.0.19",
   "input": "posts/age_linear_discrete/index.typ",
   "chunks": {
     "chunk-1": {
@@ -174,7 +174,16 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/age_linear_discrete/index/figures/chunk-6.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-7": {
       "label": "chunk-7",

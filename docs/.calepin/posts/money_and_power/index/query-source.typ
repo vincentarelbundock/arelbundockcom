@@ -1,5 +1,4 @@
-#import "/.calepin/query-html.typ" as html
-
+#import "/.calepin/calepin.typ" as calepin_runtime
 #import "/.calepin/calepin.typ" as calepin
 
 #calepin.setup(
@@ -11,43 +10,10 @@
 
 #set document(title: [Sample Size Calculations in `R`: Money vs. Power], author: "Vincent Arel-Bundock")
 #metadata((title: "Sample Size Calculations in `R`: Money vs. Power", author: "Vincent Arel-Bundock", date: "2024-11-29", kind: "post", hidden: true)) <website-metadata>
-```r
-#| echo: false
-noalign <- function(x) {
-    x <- tinytable::theme_tinytable(x)
-    fn <- function(table) {
-        if (table@output != "typst") {
-            return(table)
-        }
-        tab <- unlist(strsplit(table@table_string, "\\n"))
-        idx <- grepl("^\\s*#align\\(center, \\[\\s*$|^\\s*\\]\\) // end align\\s*$", tab)
-        table@table_string <- paste(tab[!idx], collapse = "\n")
-        return(table)
-    }
-    x <- tinytable::style_tt(x, finalize = fn)
-    return(x)
-}
-options(tinytable_tt_theme = noalign)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: false\nnoalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n", block: true, lang: "r"))
 
 = Sample Size Calculations in `R`: Money vs. Power
-```r
-#| echo: false
-#| results: hide
-#| warning: false
-#| message: false
-knitr::opts_chunk$set(warning = FALSE)
-options(marginaleffects_print_style = "data.frame")
-options(width = 200)
-library(future)
-library(DeclareDesign)
-library(ggplot2)
-plan(multisession)
-diagnose_design = function(...) {
-  DeclareDesign::diagnose_design(..., sims = 500, bootstrap_sims = 0)
-}
-theme_set(theme_bw())
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: false\n#| results: hide\n#| warning: false\n#| message: false\nknitr::opts_chunk$set(warning = FALSE)\noptions(marginaleffects_print_style = \"data.frame\")\noptions(width = 200)\nlibrary(future)\nlibrary(DeclareDesign)\nlibrary(ggplot2)\nplan(multisession)\ndiagnose_design = function(...) {\n  DeclareDesign::diagnose_design(..., sims = 500, bootstrap_sims = 0)\n}\ntheme_set(theme_bw())\n", block: true, lang: "r"))
 
 My colleagues and I have argued that
 #link("https://doi.org/10.31219/osf.io/7vy2f")[Quantitative Research in Political Science is Greatly Underpowered].
@@ -84,16 +50,7 @@ the trade-off between money and power in research design.
 
 Before jumping in, we load some `R` packages.
 
-```r
-#| warning: false
-#| message: false
-library(MASS)
-library(ggplot2)
-library(fabricatr)
-library(patchwork)
-library(DeclareDesign)
-library(marginaleffects)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| warning: false\n#| message: false\nlibrary(MASS)\nlibrary(ggplot2)\nlibrary(fabricatr)\nlibrary(patchwork)\nlibrary(DeclareDesign)\nlibrary(marginaleffects)\n", block: true, lang: "r"))
 
 == Two-Arm Randomized Controlled Trial
 <two-arm-randomized-controlled-trial>
@@ -116,26 +73,7 @@ hierarchical structures, weird sampling strategies, and complex
 treatment assignment schemes (e.g., blocks and/or clusters). In our
 case, the DGP is so simple that the code below is self-explanatory.
 
-```r
-sample_size = 100
-treatment_effect = 0.2
-
-dgp = declare_model(
-  N = sample_size,
-
-  # standard normal noise
-  e = rnorm(N, mean = 0, sd = 1),
-
-  # random dummy treatment with equal probability of treatment and control
-  D = rbinom(N, size = 1, prob = 0.5),
-
-  # intercept
-  b0 = 0,
-
-  # outcome equation
-  Y = b0 + treatment_effect * D + e
-)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("sample_size = 100\ntreatment_effect = 0.2\n\ndgp = declare_model(\n  N = sample_size,\n\n  # standard normal noise\n  e = rnorm(N, mean = 0, sd = 1),\n\n  # random dummy treatment with equal probability of treatment and control\n  D = rbinom(N, size = 1, prob = 0.5),\n\n  # intercept\n  b0 = 0,\n\n  # outcome equation\n  Y = b0 + treatment_effect * D + e\n)\n", block: true, lang: "r"))
 
 Our ultimate goal is to study how the statistical power of the research
 design varies when the sample size and treatment effect change. In
@@ -151,17 +89,11 @@ DGP.
 
 Three rows from one simulation:
 
-```r
-d = dgp()
-head(d, 3)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("d = dgp()\nhead(d, 3)\n", block: true, lang: "r"))
 
 Three different rows from another simulation:
 
-```r
-d = dgp()
-head(d, 3)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("d = dgp()\nhead(d, 3)\n", block: true, lang: "r"))
 
 Now, we define a `fit()` function:
 
@@ -176,22 +108,7 @@ Now, we define a `fit()` function:
 The `fit()` function defined below accepts a data frame, fits a linear
 regression model, and return a 1-row data frame as results.
 
-```r
-fit = function(data) {
-  model = lm(Y ~ D, data = data)
-  out = data.frame(
-    "term" = "OLS",
-    "estimate" = coef(model)["D"]
-  )
-  return(out)
-}
-
-# simulate
-d = dgp()
-
-# estimate
-fit(d)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("fit = function(data) {\n  model = lm(Y ~ D, data = data)\n  out = data.frame(\n    \"term\" = \"OLS\",\n    \"estimate\" = coef(model)[\"D\"]\n  )\n  return(out)\n}\n\n# simulate\nd = dgp()\n\n# estimate\nfit(d)\n", block: true, lang: "r"))
 
 Instead of extracting the estimates from the `lm()` model manually, we
 can use the `avg_comparisons()` function from the `marginaleffects`
@@ -202,15 +119,7 @@ In more complex models, with interactions or non-linear components,
 treatment effect (ATE), and to return results in the "tidy" format
 required by `DeclareDesign`.
 
-```r
-fit = function(data) {
-  model = lm(Y ~ D, data = data)
-  out = marginaleffects::avg_comparisons(model, variables = "D")
-  return(out)
-}
-
-fit(d)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("fit = function(data) {\n  model = lm(Y ~ D, data = data)\n  out = marginaleffects::avg_comparisons(model, variables = \"D\")\n  return(out)\n}\n\nfit(d)\n", block: true, lang: "r"))
 
 Now, we use `DeclareDesign` to create an `R` object that represents a
 complete "research design". This object is created by "adding" or
@@ -231,34 +140,7 @@ bias, etc.
 
 Putting it all together:
 
-```r
-library(DeclareDesign)
-library(marginaleffects)
-
-sample_size = 100
-treatment_effect = 0.2
-
-dgp = declare_model(
-  N = sample_size,
-  e = rnorm(N, mean = 0, sd = 1),
-  D = rbinom(N, size = 1, prob = 0.5),
-  Y = treatment_effect * D + e
-)
-
-estimator = declare_estimator(handler = 
-  function(data) {
-    model = lm(Y ~ D, data = data)
-    out = marginaleffects::avg_comparisons(model, variables = "D")
-    return(out)
-  }
-)
-
-truth = declare_inquiry(ATE = treatment_effect)
-
-design = dgp + estimator + truth
-
-diagnose_design(design)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("library(DeclareDesign)\nlibrary(marginaleffects)\n\nsample_size = 100\ntreatment_effect = 0.2\n\ndgp = declare_model(\n  N = sample_size,\n  e = rnorm(N, mean = 0, sd = 1),\n  D = rbinom(N, size = 1, prob = 0.5),\n  Y = treatment_effect * D + e\n)\n\nestimator = declare_estimator(handler = \n  function(data) {\n    model = lm(Y ~ D, data = data)\n    out = marginaleffects::avg_comparisons(model, variables = \"D\")\n    return(out)\n  }\n)\n\ntruth = declare_inquiry(ATE = treatment_effect)\n\ndesign = dgp + estimator + truth\n\ndiagnose_design(design)\n", block: true, lang: "r"))
 
 These simulation results suggest that our estimation strategy yields
 unbiased estimates. Unfortunately, the statistical power of our research
@@ -275,14 +157,7 @@ create a list of new research designs, with different combinations of
 effect and sample sizes. We then call the `diagnose_design()` function
 to compare the power of the different research designs.
 
-```r
-design_list = redesign(design,
-  sample_size = c(100, 500),
-  treatment_effect = c(0.2, 0.5)
-)
-
-diagnose_design(design_list)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("design_list = redesign(design,\n  sample_size = c(100, 500),\n  treatment_effect = c(0.2, 0.5)\n)\n\ndiagnose_design(design_list)\n", block: true, lang: "r"))
 
 Clearly, designs with larger effect and/or sample sizes are better
 powered.
@@ -297,59 +172,17 @@ where $Y$ is the outcome, $D$ a randomized binary treatment, $X_1$ and
 $X_2$ are covariates drawn from a multivariate normal distribution, and
 $epsilon$ is a standard normal noise term.
 
-```r
-sample_size = 100
-treatment_effect = 0.2
+#calepin_runtime.chunk_from_raw_plain("r", raw("sample_size = 100\ntreatment_effect = 0.2\n\ndgp = declare_model(\n  N = sample_size,\n  e = rnorm(N, mean = 0, sd = 1),\n  D = rbinom(N, size = 1, prob = 0.5),\n\n  # random normal covariates\n  fabricatr::draw_multivariate(c(X1, X2) ~ MASS::mvrnorm(\n    n = N,\n    mu = c(0, 0),\n    Sigma = matrix(c(1, 0.5, 0.5, 1), 2, 2)\n  )),\n\n  Y = 1 + treatment_effect * D + 1 * X1 + 1 * X2 + e\n)\n", block: true, lang: "r"))
 
-dgp = declare_model(
-  N = sample_size,
-  e = rnorm(N, mean = 0, sd = 1),
-  D = rbinom(N, size = 1, prob = 0.5),
-
-  # random normal covariates
-  fabricatr::draw_multivariate(c(X1, X2) ~ MASS::mvrnorm(
-    n = N,
-    mu = c(0, 0),
-    Sigma = matrix(c(1, 0.5, 0.5, 1), 2, 2)
-  )),
-
-  Y = 1 + treatment_effect * D + 1 * X1 + 1 * X2 + e
-)
-```
-
-```r
-fit = function(data) {
-  # Linear model with regression adjustement for covariates
-  adjusted =  lm(Y ~ D * (X1 + X2), data = data)
-  adjusted = marginaleffects::avg_comparisons(adjusted, variables = "D", vcov = "HC3")
-
-  # Linear model with a single binary predictor
-  unadjusted =  lm(Y ~ D, data = data)
-  unadjusted = marginaleffects::avg_comparisons(unadjusted, variables = "D", vcov = "HC3")
-
-  # Combine the results
-  out = rbind(adjusted, unadjusted)
-
-  # Label the results
-  out$term = c("Adjusted", "Unadjusted")
-  return(out)
-}
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("fit = function(data) {\n  # Linear model with regression adjustement for covariates\n  adjusted =  lm(Y ~ D * (X1 + X2), data = data)\n  adjusted = marginaleffects::avg_comparisons(adjusted, variables = \"D\", vcov = \"HC3\")\n\n  # Linear model with a single binary predictor\n  unadjusted =  lm(Y ~ D, data = data)\n  unadjusted = marginaleffects::avg_comparisons(unadjusted, variables = \"D\", vcov = \"HC3\")\n\n  # Combine the results\n  out = rbind(adjusted, unadjusted)\n\n  # Label the results\n  out$term = c(\"Adjusted\", \"Unadjusted\")\n  return(out)\n}\n", block: true, lang: "r"))
 
 We can fit this model directly to the output of `dgp()`:
 
-```r
-dgp() |> fit()
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("dgp() |> fit()\n", block: true, lang: "r"))
 
 And we can diagnose the research design as before:
 
-```r
-truth = declare_inquiry(ATE = treatment_effect)
-estimators = declare_estimator(handler = fit)
-design = dgp + truth + estimators
-diagnose_design(design)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("truth = declare_inquiry(ATE = treatment_effect)\nestimators = declare_estimator(handler = fit)\ndesign = dgp + truth + estimators\ndiagnose_design(design)\n", block: true, lang: "r"))
 
 == Cost (\$) vs.~Power
 <cost-vs.-power>
@@ -357,20 +190,7 @@ In practice, the main constraint on research design is often the budget.
 To assess the trade-off between statistical power and cost, we start
 with the same data generating process as before:
 
-```r
-library(DeclareDesign)
-library(marginaleffects)
-
-sample_size = 100
-treatment_effect = 0.2
-
-dgp = declare_model(
-  N = sample_size,
-  e = rnorm(N, mean = 0, sd = 1),
-  D = rbinom(N, size = 1, prob = 0.5),
-  Y = treatment_effect * D + e
-)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("library(DeclareDesign)\nlibrary(marginaleffects)\n\nsample_size = 100\ntreatment_effect = 0.2\n\ndgp = declare_model(\n  N = sample_size,\n  e = rnorm(N, mean = 0, sd = 1),\n  D = rbinom(N, size = 1, prob = 0.5),\n  Y = treatment_effect * D + e\n)\n", block: true, lang: "r"))
 
 Now, we modify the `declare_estimator()` call used above, by adding a
 new column called `cost` to the output data frame. For each simulated
@@ -385,27 +205,7 @@ The cost of data collection will vary from dataset to dataset, depending
 on the number of units assigned to the treatment and control groups, and
 depending on the size of the datset we collect.
 
-```r
-estimator = declare_estimator(handler = 
-  function(data) {
-    # average treatment effect
-    model = lm(Y ~ D, data = data)
-    out = marginaleffects::avg_comparisons(model, variables = "D")
-
-    # fixed cost
-    fixed = 1000
-
-    # marginal cost
-    marginal_0 = 5
-    marginal_1 = 10
-
-    # total cost
-    out$cost = fixed + sum(ifelse(data$D == 1, marginal_1, marginal_0))
-
-    return(out)
-  }
-)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("estimator = declare_estimator(handler = \n  function(data) {\n    # average treatment effect\n    model = lm(Y ~ D, data = data)\n    out = marginaleffects::avg_comparisons(model, variables = \"D\")\n\n    # fixed cost\n    fixed = 1000\n\n    # marginal cost\n    marginal_0 = 5\n    marginal_1 = 10\n\n    # total cost\n    out$cost = fixed + sum(ifelse(data$D == 1, marginal_1, marginal_0))\n\n    return(out)\n  }\n)\n", block: true, lang: "r"))
 
 Our goal is to contrast the statistical power of a design, to the
 maximum cost of dataset collection, for a range of potential sample
@@ -416,34 +216,12 @@ we wish to diagnose.
 
 To define diagnosands, we use the `declare_diagnosands()` function.
 
-```r
-diagnosands = declare_diagnosands(
-  power = mean(p.value <= 0.05),
-  cost = max(cost)
-)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("diagnosands = declare_diagnosands(\n  power = mean(p.value <= 0.05),\n  cost = max(cost)\n)\n", block: true, lang: "r"))
 
 Finally, we build the design as before, and run simulations for many
 sample sizes.
 
-```r
-truth = declare_inquiry(ATE = treatment_effect)
-
-design = dgp + estimator + truth
-
-design_list = redesign(
-  design, 
-  sample_size = round(seq(100, 3000, length.out = 25))
-)
-
-results = diagnose_design(design_list, diagnosands = diagnosands)
-
-p = results$diagnosands_df
-
-par(mfrow = 1:2)
-plot(power ~ sample_size, data = p, type = "l")
-plot(cost ~ sample_size, data = p, type = "l")
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("truth = declare_inquiry(ATE = treatment_effect)\n\ndesign = dgp + estimator + truth\n\ndesign_list = redesign(\n  design, \n  sample_size = round(seq(100, 3000, length.out = 25))\n)\n\nresults = diagnose_design(design_list, diagnosands = diagnosands)\n\np = results$diagnosands_df\n\npar(mfrow = 1:2)\nplot(power ~ sample_size, data = p, type = \"l\")\nplot(cost ~ sample_size, data = p, type = \"l\")\n", block: true, lang: "r"))
 
 This graph shows that the costs increase linearly in sample size, but
 that the gains in terms of statistical power flatten out. After about

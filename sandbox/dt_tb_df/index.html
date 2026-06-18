@@ -135,6 +135,7 @@ h4,
 h5,
 h6 {
   font-family: "GFS Didot", Didot, Georgia, "Times New Roman", serif;
+  margin-top: 2rem;
 }
 
 h1 {
@@ -144,12 +145,12 @@ h1 {
 }
 
 h2 {
-  margin-top: 2.4rem;
+  margin-top: 2.8rem;
   font-size: 1.55rem;
 }
 
 h3 {
-  margin-top: 1.8rem;
+  margin-top: 2.1rem;
   font-size: 1.2rem;
 }
 
@@ -171,6 +172,10 @@ h3 {
 .calepin-content canvas {
   max-width: 100%;
   height: auto;
+}
+
+.calepin-content math[display="block"] {
+  margin-block: 1.6rem;
 }
 
 figure {
@@ -198,8 +203,7 @@ figure > img {
 .calepin-content .fullwidth,
 .calepin-content .full-width,
 .calepin-content figure.fullwidth,
-.calepin-content figure.full-width,
-.calepin-content .calepin-figure-grid {
+.calepin-content figure.full-width {
   width: min(100vw - 2rem, var(--calepin-page-width));
   max-width: var(--calepin-page-width);
 }
@@ -318,8 +322,6 @@ figure > img {
   white-space: nowrap;
 }
 
-.landing-primary-features,
-.landing-editor-integration,
 .landing-two-column {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -327,19 +329,9 @@ figure > img {
   margin-block: 2.2rem;
 }
 
-.landing-feature-card,
 .landing-panel {
   padding-block: 1rem;
   border-top: 1px solid var(--pico-muted-border-color);
-}
-
-.landing-feature-card footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 1rem;
-  color: var(--pico-muted-color);
-  font-size: 0.9rem;
 }
 
 .landing-checklist {
@@ -351,8 +343,6 @@ figure > img {
     font-size: 1.9rem;
   }
 
-  .landing-primary-features,
-  .landing-editor-integration,
   .landing-two-column {
     grid-template-columns: 1fr;
   }
@@ -1026,7 +1016,7 @@ a:has(.calepin-nav-icon) {
 
 
 
-<script id="calepin-website-source-data" type="application/json">"#import \"@preview/calepin:0.0.1\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [`data.table` vs. `base` vs. `dplyr`], author: \"Vincent Arel-Bundock\")\n#metadata((title: \"`data.table` vs. `base` vs. `dplyr`\", author: \"Vincent Arel-Bundock\", date: \"2025-05-23\", kind: \"post\", hidden: true)) <website-metadata>\n```r\n#| echo: false\nnoalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n```\n\n= `data.table` vs. `base` vs. `dplyr`\n```r\n#| echo: false\n#| results: hide\n#| warning: false\n#| message: false\nknitr::opts_chunk$set(echo = TRUE)\nlibrary(knitr)\nlibrary(tinytable)\ncode = knitr::read_chunk(\"dt_df_tb.R\")\n# for some reason, knitr seems to require a second read, sometimes\nif (is.null(code[[1]])) {\n  code = knitr::read_chunk(\"dt_df_tb.R\")\n}\n\nget_table = function(label) {\n  ca = code[[paste0(label, \".caption\")]]\n  dt = paste(code[[paste0(label, \".datatable\")]], collapse = \"\\n\")\n  ba = paste(code[[paste0(label, \".base\")]], collapse = \"\\n\")\n  dp = paste(code[[paste0(label, \".dplyr\")]], collapse = \"\\n\")\n  out = sprintf(\"\n%s\n\n\n## `data.table`\n\n\\`\\`\\`r\n%s\n\\`\\`\\`\n## `base`\n\\`\\`\\`r\n%s\n\\`\\`\\`\n## `dplyr`\n\\`\\`\\`r\n%s\n\\`\\`\\`\n\", ca, dt, ba, dp)\n  return(knitr::asis_output(out))\n}\n```\n\nThis page presents a side-by-side comparison of common data manipulation\noperations in R in three idioms: `data.table`, `base`, and `dplyr`. This\nallows you to compare syntax and understand how to accomplish tasks\nacross these popular frameworks.\n\nThis reference guide covers everything from basic filtering and sorting\nto advanced operations like joins and reshaping data. Many of these\nexamples were originally\n#link(\"https://atrebas.github.io/post/2019-03-03-datatable-dplyr/\")[crafted by Atrebas].\nThey were then reorganized and augmented with `base` examples by a team\nof contributors.\n\nTo begin, we create example data. The base `R` data frame is called\n`DF`, the `data.table` table is called `DT`, and the `dplyr` tibble is\ncalled `TB`. Data creation is wrapped in a `refresh_data()` function,\nwhich is called periodically throughout the document to ensure that the\ndata is reset after modifications.\n\n```r\n#| warning: false\n#| message: false\nlibrary(data.table)\nlibrary(dplyr)\n\nrefresh_data = function() {\n    DT <<- data.table(\n        V1 = rep(1:2, 5)[-10],\n        V2 = 1:9,\n        V3 = c(0.5, 1.0, 1.5),\n        V4 = rep(LETTERS[1:3], 3)\n    )\n\n    DF <<- data.frame(\n        V1 = rep(1:2, 5)[-10],\n        V2 = 1:9,\n        V3 = c(0.5, 1.0, 1.5),\n        V4 = rep(LETTERS[1:3], 3)\n    )\n\n    TB <<- tibble(\n        V1 = rep(1:2, 5)[-10],\n        V2 = 1:9,\n        V3 = rep(c(0.5, 1.0, 1.5), 3),\n        V4 = rep(LETTERS[1:3], 3)\n    )\n}\n\nrefresh_data()\n```\n\nWhen using the `let()` and `set*()` functions or `:=` operator modifies\na `data.table` \"in place,\" which means that it does not copy the object\nat all. This is more efficient than re-assigning the entire data set.\nHowever, when modified in place, the data table will not be printed\nimmediately to the console after modification. You must call the object\nagain to see the changes.\n\n{% include \"posts/dt\\_tb\\_df/side\\_by\\_side\\_sections/filter.kmd\" %} {%\ninclude \"posts/dt\\_tb\\_df/side\\_by\\_side\\_sections/sort.kmd\" %} {%\ninclude \"posts/dt\\_tb\\_df/side\\_by\\_side\\_sections/select.kmd\" %} {%\ninclude \"posts/dt\\_tb\\_df/side\\_by\\_side\\_sections/summarize.kmd\" %} {%\ninclude \"posts/dt\\_tb\\_df/side\\_by\\_side\\_sections/modify.kmd\" %} {%\ninclude \"posts/dt\\_tb\\_df/side\\_by\\_side\\_sections/chain.kmd\" %} {%\ninclude \"posts/dt\\_tb\\_df/side\\_by\\_side\\_sections/join.kmd\" %} {%\ninclude \"posts/dt\\_tb\\_df/side\\_by\\_side\\_sections/reshape.kmd\" %} {%\ninclude \"posts/dt\\_tb\\_df/side\\_by\\_side\\_sections/set\\_operations.kmd\"\n%} {% include\n\"posts/dt\\_tb\\_df/side\\_by\\_side\\_sections/read\\_write.kmd\" %}\n"</script>
+<script id="calepin-website-source-data" type="application/json">"#import \"/.calepin/calepin.typ\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [`data.table` vs. `base` vs. `dplyr`], author: \"Vincent Arel-Bundock\")\n#metadata((title: \"`data.table` vs. `base` vs. `dplyr`\", author: \"Vincent Arel-Bundock\", date: \"2025-05-23\", kind: \"post\", hidden: true)) <website-metadata>\n```r\n#| echo: false\nnoalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n```\n\n= `data.table` vs. `base` vs. `dplyr`\n```r\n#| echo: false\n#| results: hide\n#| warning: false\n#| message: false\nknitr::opts_chunk$set(echo = TRUE)\nlibrary(knitr)\nlibrary(tinytable)\ncode = knitr::read_chunk(\"dt_df_tb.R\")\n# for some reason, knitr seems to require a second read, sometimes\nif (is.null(code[[1]])) {\n  code = knitr::read_chunk(\"dt_df_tb.R\")\n}\n\nget_table = function(label) {\n  ca = code[[paste0(label, \".caption\")]]\n  dt = paste(code[[paste0(label, \".datatable\")]], collapse = \"\\n\")\n  ba = paste(code[[paste0(label, \".base\")]], collapse = \"\\n\")\n  dp = paste(code[[paste0(label, \".dplyr\")]], collapse = \"\\n\")\n  out = sprintf(\"\n%s\n\n\n## `data.table`\n\n\\`\\`\\`r\n%s\n\\`\\`\\`\n## `base`\n\\`\\`\\`r\n%s\n\\`\\`\\`\n## `dplyr`\n\\`\\`\\`r\n%s\n\\`\\`\\`\n\", ca, dt, ba, dp)\n  return(knitr::asis_output(out))\n}\n```\n\nThis page presents a side-by-side comparison of common data manipulation\noperations in R in three idioms: `data.table`, `base`, and `dplyr`. This\nallows you to compare syntax and understand how to accomplish tasks\nacross these popular frameworks.\n\nThis reference guide covers everything from basic filtering and sorting\nto advanced operations like joins and reshaping data. Many of these\nexamples were originally\n#link(\"https://atrebas.github.io/post/2019-03-03-datatable-dplyr/\")[crafted by Atrebas].\nThey were then reorganized and augmented with `base` examples by a team\nof contributors.\n\nTo begin, we create example data. The base `R` data frame is called\n`DF`, the `data.table` table is called `DT`, and the `dplyr` tibble is\ncalled `TB`. Data creation is wrapped in a `refresh_data()` function,\nwhich is called periodically throughout the document to ensure that the\ndata is reset after modifications.\n\n```r\n#| warning: false\n#| message: false\nlibrary(data.table)\nlibrary(dplyr)\n\nrefresh_data = function() {\n    DT <<- data.table(\n        V1 = rep(1:2, 5)[-10],\n        V2 = 1:9,\n        V3 = c(0.5, 1.0, 1.5),\n        V4 = rep(LETTERS[1:3], 3)\n    )\n\n    DF <<- data.frame(\n        V1 = rep(1:2, 5)[-10],\n        V2 = 1:9,\n        V3 = c(0.5, 1.0, 1.5),\n        V4 = rep(LETTERS[1:3], 3)\n    )\n\n    TB <<- tibble(\n        V1 = rep(1:2, 5)[-10],\n        V2 = 1:9,\n        V3 = rep(c(0.5, 1.0, 1.5), 3),\n        V4 = rep(LETTERS[1:3], 3)\n    )\n}\n\nrefresh_data()\n```\n\nWhen using the `let()` and `set*()` functions or `:=` operator modifies\na `data.table` \"in place,\" which means that it does not copy the object\nat all. This is more efficient than re-assigning the entire data set.\nHowever, when modified in place, the data table will not be printed\nimmediately to the console after modification. You must call the object\nagain to see the changes.\n\n{% include \"posts/dt\\_tb\\_df/side\\_by\\_side\\_sections/filter.kmd\" %} {%\ninclude \"posts/dt\\_tb\\_df/side\\_by\\_side\\_sections/sort.kmd\" %} {%\ninclude \"posts/dt\\_tb\\_df/side\\_by\\_side\\_sections/select.kmd\" %} {%\ninclude \"posts/dt\\_tb\\_df/side\\_by\\_side\\_sections/summarize.kmd\" %} {%\ninclude \"posts/dt\\_tb\\_df/side\\_by\\_side\\_sections/modify.kmd\" %} {%\ninclude \"posts/dt\\_tb\\_df/side\\_by\\_side\\_sections/chain.kmd\" %} {%\ninclude \"posts/dt\\_tb\\_df/side\\_by\\_side\\_sections/join.kmd\" %} {%\ninclude \"posts/dt\\_tb\\_df/side\\_by\\_side\\_sections/reshape.kmd\" %} {%\ninclude \"posts/dt\\_tb\\_df/side\\_by\\_side\\_sections/set\\_operations.kmd\"\n%} {% include\n\"posts/dt\\_tb\\_df/side\\_by\\_side\\_sections/read\\_write.kmd\" %}\n"</script>
 </head><body>
     <header class="academic-topbar calepin-site-topbar">
         <nav class="academic-nav calepin-site-nav" aria-label="Site">
@@ -1054,13 +1044,12 @@ a:has(.calepin-nav-icon) {
                 
                                 <a href="../../blog.html" aria-label="Blog">Blog</a>
                 
-                
-                
                                 <a href="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en" aria-label="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M5.242 13.769L0 9.5L12 0l12 9.5l-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269M12 10a7 7 0 1 0 0 14a7 7 0 0 0 0-14"/></svg></span></a>
                 
                                 <a href="https://www.github.com/vincentarelbundock" aria-label="https://www.github.com/vincentarelbundock"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span></a>
                 
                                 <a href="mailto:vincent.arel-bundock@umontreal.ca" aria-label="mailto:vincent.arel-bundock@umontreal.ca"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></svg></span></a>
+                
                 
                 
                 
@@ -1080,54 +1069,7 @@ a:has(.calepin-nav-icon) {
     </header>
     <div class="academic-page calepin-reading-page">
         <main class="academic-main calepin-content" data-pagefind-body>
-            <div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">noalign</span> <span class="calepin-syntax-t4">&lt;-</span> function(<span class="calepin-syntax-t5">x</span>) {
-    x <span class="calepin-syntax-t4">&lt;-</span> tinytable::<span class="calepin-syntax-t1">theme_tinytable</span>(x)
-    <span class="calepin-syntax-t1">fn</span> <span class="calepin-syntax-t4">&lt;-</span> function(<span class="calepin-syntax-t5">table</span>) {
-        if (table@output <span class="calepin-syntax-t3">!=</span> <span class="calepin-syntax-t3">"</span>typst<span class="calepin-syntax-t3">"</span>) {
-            return(table)
-        }
-        tab <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">unlist</span>(<span class="calepin-syntax-t1">strsplit</span>(table@table_string<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">"</span>\\n<span class="calepin-syntax-t3">"</span>))
-        idx <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">grepl</span>(<span class="calepin-syntax-t3">"</span>^\\s*#align\\(center, \\[\\s*$|^\\s*\\]\\) // end align\\s*$<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> tab)
-        table@table_string <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">paste</span>(tab[<span class="calepin-syntax-t3">!</span>idx]<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">collapse</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>\n<span class="calepin-syntax-t3">"</span>)
-        return(table)
-    }
-    x <span class="calepin-syntax-t4">&lt;-</span> tinytable::<span class="calepin-syntax-t1">style_tt</span>(x<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">finalize</span> <span class="calepin-syntax-t4">=</span> fn)
-    return(x)
-}
-<span class="calepin-syntax-t1">options</span>(<span class="calepin-syntax-t5">tinytable_tt_theme</span> <span class="calepin-syntax-t4">=</span> noalign)</code></pre></div><h2 id="data-table-vs-base-vs-dplyr"><code>data.table</code> vs. <code>base</code> vs. <code>dplyr</code></h2><div class="sourceCode" data-lang="R"><pre><code data-lang="r">knitr::opts_chunk$<span class="calepin-syntax-t1">set</span>(<span class="calepin-syntax-t5">echo</span> <span class="calepin-syntax-t4">=</span> TRUE)
-<span class="calepin-syntax-t1">library</span>(knitr)
-<span class="calepin-syntax-t1">library</span>(tinytable)
-code <span class="calepin-syntax-t4">=</span> knitr::<span class="calepin-syntax-t1">read_chunk</span>(<span class="calepin-syntax-t3">"</span>dt_df_tb.R<span class="calepin-syntax-t3">"</span>)
-<span class="calepin-syntax-t3">#</span> for some reason, knitr seems to require a second read, sometimes
-if (<span class="calepin-syntax-t1">is.null</span>(code[[<span class="calepin-syntax-t2">1</span>]])) {
-  code <span class="calepin-syntax-t4">=</span> knitr::<span class="calepin-syntax-t1">read_chunk</span>(<span class="calepin-syntax-t3">"</span>dt_df_tb.R<span class="calepin-syntax-t3">"</span>)
-}
-
-<span class="calepin-syntax-t1">get_table</span> <span class="calepin-syntax-t4">=</span> function(<span class="calepin-syntax-t5">label</span>) {
-  ca <span class="calepin-syntax-t4">=</span> code[[<span class="calepin-syntax-t1">paste0</span>(label<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">"</span>.caption<span class="calepin-syntax-t3">"</span>)]]
-  dt <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">paste</span>(code[[<span class="calepin-syntax-t1">paste0</span>(label<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">"</span>.datatable<span class="calepin-syntax-t3">"</span>)]]<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">collapse</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>\n<span class="calepin-syntax-t3">"</span>)
-  ba <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">paste</span>(code[[<span class="calepin-syntax-t1">paste0</span>(label<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">"</span>.base<span class="calepin-syntax-t3">"</span>)]]<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">collapse</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>\n<span class="calepin-syntax-t3">"</span>)
-  dp <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">paste</span>(code[[<span class="calepin-syntax-t1">paste0</span>(label<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">"</span>.dplyr<span class="calepin-syntax-t3">"</span>)]]<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">collapse</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>\n<span class="calepin-syntax-t3">"</span>)
-  out <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">sprintf</span>(<span class="calepin-syntax-t3">"</span>
-%s
-
-
-## `data.table`
-
-\`\`\`r
-%s
-\`\`\`
-## `base`
-\`\`\`r
-%s
-\`\`\`
-## `dplyr`
-\`\`\`r
-%s
-\`\`\`
-<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> ca<span class="calepin-syntax-t3">,</span> dt<span class="calepin-syntax-t3">,</span> ba<span class="calepin-syntax-t3">,</span> dp)
-  return(knitr::<span class="calepin-syntax-t1">asis_output</span>(out))
-}</code></pre></div><p>This page presents a side-by-side comparison of common data manipulation operations in R in three idioms: <code>data.table</code>, <code>base</code>, and <code>dplyr</code>. This allows you to compare syntax and understand how to accomplish tasks across these popular frameworks.</p><p>This reference guide covers everything from basic filtering and sorting to advanced operations like joins and reshaping data. Many of these examples were originally <a href="https://atrebas.github.io/post/2019-03-03-datatable-dplyr/">crafted by Atrebas</a>. They were then reorganized and augmented with <code>base</code> examples by a team of contributors.</p><p>To begin, we create example data. The base <code>R</code> data frame is called <code>DF</code>, the <code>data.table</code> table is called <code>DT</code>, and the <code>dplyr</code> tibble is called <code>TB</code>. Data creation is wrapped in a <code>refresh_data()</code> function, which is called periodically throughout the document to ensure that the data is reset after modifications.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">library</span>(data.table)
+            <h2 id="data-table-vs-base-vs-dplyr"><code>data.table</code> vs. <code>base</code> vs. <code>dplyr</code></h2><p>This page presents a side-by-side comparison of common data manipulation operations in R in three idioms: <code>data.table</code>, <code>base</code>, and <code>dplyr</code>. This allows you to compare syntax and understand how to accomplish tasks across these popular frameworks.</p><p>This reference guide covers everything from basic filtering and sorting to advanced operations like joins and reshaping data. Many of these examples were originally <a href="https://atrebas.github.io/post/2019-03-03-datatable-dplyr/">crafted by Atrebas</a>. They were then reorganized and augmented with <code>base</code> examples by a team of contributors.</p><p>To begin, we create example data. The base <code>R</code> data frame is called <code>DF</code>, the <code>data.table</code> table is called <code>DT</code>, and the <code>dplyr</code> tibble is called <code>TB</code>. Data creation is wrapped in a <code>refresh_data()</code> function, which is called periodically throughout the document to ensure that the data is reset after modifications.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">library</span>(data.table)
 <span class="calepin-syntax-t1">library</span>(dplyr)
 
 <span class="calepin-syntax-t1">refresh_data</span> <span class="calepin-syntax-t4">=</span> function() {
@@ -1153,7 +1095,8 @@ if (<span class="calepin-syntax-t1">is.null</span>(code[[<span class="calepin-sy
     )
 }
 
-<span class="calepin-syntax-t1">refresh_data</span>()</code></pre></div><p>When using the <code>let()</code> and <code>set*()</code> functions or <code>:=</code> operator modifies a <code>data.table</code> “in place,” which means that it does not copy the object at all. This is more efficient than re-assigning the entire data set. However, when modified in place, the data table will not be printed immediately to the console after modification. You must call the object again to see the changes.</p><p>{% include “posts/dt_tb_df/side_by_side_sections/filter.kmd” %} {% include “posts/dt_tb_df/side_by_side_sections/sort.kmd” %} {% include “posts/dt_tb_df/side_by_side_sections/select.kmd” %} {% include “posts/dt_tb_df/side_by_side_sections/summarize.kmd” %} {% include “posts/dt_tb_df/side_by_side_sections/modify.kmd” %} {% include “posts/dt_tb_df/side_by_side_sections/chain.kmd” %} {% include “posts/dt_tb_df/side_by_side_sections/join.kmd” %} {% include “posts/dt_tb_df/side_by_side_sections/reshape.kmd” %} {% include “posts/dt_tb_df/side_by_side_sections/set_operations.kmd” %} {% include “posts/dt_tb_df/side_by_side_sections/read_write.kmd” %}</p>
+<span class="calepin-syntax-t1">refresh_data</span>()
+</code></pre></div><p>When using the <code>let()</code> and <code>set*()</code> functions or <code>:=</code> operator modifies a <code>data.table</code> “in place,” which means that it does not copy the object at all. This is more efficient than re-assigning the entire data set. However, when modified in place, the data table will not be printed immediately to the console after modification. You must call the object again to see the changes.</p><p>{% include “posts/dt_tb_df/side_by_side_sections/filter.kmd” %} {% include “posts/dt_tb_df/side_by_side_sections/sort.kmd” %} {% include “posts/dt_tb_df/side_by_side_sections/select.kmd” %} {% include “posts/dt_tb_df/side_by_side_sections/summarize.kmd” %} {% include “posts/dt_tb_df/side_by_side_sections/modify.kmd” %} {% include “posts/dt_tb_df/side_by_side_sections/chain.kmd” %} {% include “posts/dt_tb_df/side_by_side_sections/join.kmd” %} {% include “posts/dt_tb_df/side_by_side_sections/reshape.kmd” %} {% include “posts/dt_tb_df/side_by_side_sections/set_operations.kmd” %} {% include “posts/dt_tb_df/side_by_side_sections/read_write.kmd” %}</p>
         </main>
     </div>
     

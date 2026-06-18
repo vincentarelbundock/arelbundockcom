@@ -20,45 +20,36 @@ content_dir = "."
 label = "Français"
 content_dir = "fr"
 
-[navbar]
+[menus]
 
-[[navbar.item]]
-position = "left"
+[[menus.main]]
 target = "research.typ"
 
-[[navbar.item]]
-position = "left"
+[[menus.main]]
 target = "/files/arel-bundock_cv.pdf"
 label = "CV"
 
-[[navbar.item]]
-position = "left"
+[[menus.main]]
 target = "books.typ"
 
-[[navbar.item]]
-position = "left"
+[[menus.main]]
 target = "code.typ"
 
-[[navbar.item]]
-position = "left"
+[[menus.main]]
 target = "data.typ"
 
-[[navbar.item]]
-position = "left"
+[[menus.main]]
 target = "blog.typ"
 
-[[navbar.item]]
-position = "right"
+[[menus.main]]
 target = "https://scholar.google.com/citations?user=eFtJoKkAAAAJ&hl=en"
 label = "{icon:simple-icons:googlescholar}"
 
-[[navbar.item]]
-position = "right"
+[[menus.main]]
 target = "https://www.github.com/vincentarelbundock"
 label = "{icon:simple-icons:github}"
 
-[[navbar.item]]
-position = "right"
+[[menus.main]]
 target = "mailto:vincent.arel-bundock@umontreal.ca"
 label = "{icon:lucide:mail}"
 

@@ -137,6 +137,7 @@ h4,
 h5,
 h6 {
   font-family: "GFS Didot", Didot, Georgia, "Times New Roman", serif;
+  margin-top: 2rem;
 }
 
 h1 {
@@ -146,12 +147,12 @@ h1 {
 }
 
 h2 {
-  margin-top: 2.4rem;
+  margin-top: 2.8rem;
   font-size: 1.55rem;
 }
 
 h3 {
-  margin-top: 1.8rem;
+  margin-top: 2.1rem;
   font-size: 1.2rem;
 }
 
@@ -173,6 +174,10 @@ h3 {
 .calepin-content canvas {
   max-width: 100%;
   height: auto;
+}
+
+.calepin-content math[display="block"] {
+  margin-block: 1.6rem;
 }
 
 figure {
@@ -200,8 +205,7 @@ figure > img {
 .calepin-content .fullwidth,
 .calepin-content .full-width,
 .calepin-content figure.fullwidth,
-.calepin-content figure.full-width,
-.calepin-content .calepin-figure-grid {
+.calepin-content figure.full-width {
   width: min(100vw - 2rem, var(--calepin-page-width));
   max-width: var(--calepin-page-width);
 }
@@ -320,8 +324,6 @@ figure > img {
   white-space: nowrap;
 }
 
-.landing-primary-features,
-.landing-editor-integration,
 .landing-two-column {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -329,19 +331,9 @@ figure > img {
   margin-block: 2.2rem;
 }
 
-.landing-feature-card,
 .landing-panel {
   padding-block: 1rem;
   border-top: 1px solid var(--pico-muted-border-color);
-}
-
-.landing-feature-card footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 1rem;
-  color: var(--pico-muted-color);
-  font-size: 0.9rem;
 }
 
 .landing-checklist {
@@ -353,8 +345,6 @@ figure > img {
     font-size: 1.9rem;
   }
 
-  .landing-primary-features,
-  .landing-editor-integration,
   .landing-two-column {
     grid-template-columns: 1fr;
   }
@@ -1028,7 +1018,7 @@ a:has(.calepin-nav-icon) {
 
 
 
-<script id="calepin-website-source-data" type="application/json">"#import \"@preview/calepin:0.0.1\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Livres])\n#metadata((title: \"Livres\", lang: \"fr\", translation_key: \"books\", slug: \"livres\")) <website-metadata>\n\n= Livres\n== Model to Meaning\n<model-to-meaning>\n#figure(image(\"/files/model_to_meaning_cover.png\", width: 14em, alt: \"Model to Meaning cover\"),\n  caption: [\n    Model to Meaning cover\n  ]\n)\n\n#emph[How to Interpret Statistical Models in R and Python]\n\nArel-Bundock, Vincent. 2026. CRC Press.\n#link(\"https://www.routledge.com/9781032908724\")[Version papier chez Routledge.]\n\n#link(\"https://marginaleffects.com\")[Version HTML gratuite sur marginaleffects.com]\n\nCe livre propose un cadre conceptuel simple mais puissant pour donner un\nsens aux modèles complexes. Il offre des tutoriels détaillés sur\n`marginaleffects`, un progiciel libre pour R et Python qui permet de\ncalculer et de visualiser des prédictions, des comparaisons (contrastes,\nrapports de risque, etc.), des pentes, et de réaliser des tests\nd'hypothèses et d'équivalence pour\n#link(\"https://marginaleffects.com/bonus/supported_models.html\")[plus de 100 types de modèles].\n\n- #link(\"https://marginaleffects.com/data/model_to_meaning_r_scripts.zip\")[Scripts R complets]\n- #link(\"https://marginaleffects.com/chapters/python.html\")[Code Python]\n- #link(\"https://marginaleffects.com/bonus/get_started.html\")[Démarrage rapide]\n- #link(\"https://www.jstatsoft.org/article/view/v111i09\")[Article dans le Journal of Statistical Software (libre accès)]\n\nLes redevances sont versées au\n#link(\"https://www.nwsm.info/\")[Foyer pour femmes autochtones de Montréal]\net à\n#link(\"https://www.againstmalaria.com/\")[Against Malaria Foundation].\n\n== Analyse Causale et Méthodes Quantitatives\n<analyse-causale-et-méthodes-quantitatives>\n#figure(image(\"/files/acmq_couverture.png\", width: 14em, alt: \"ACMQ cover\"),\n  caption: [\n    ACMQ cover\n  ]\n)\n\n#emph[Une introduction avec R, Stata et SPSS]\n\n- #link(\"https://www.pum.umontreal.ca/catalogue/analyse_causale_et_methodes_quantitatives\")[Version électronique #emph[gratuite] en libre accès]\n- #link(\"https://www.leslibraires.ca/livres/analyse-causale-et-methodes-quantitatives-une-vincent-arel-bundock-9782760643215.html\")[Version papier à prix raisonnable]\n  (redevances versées à une #link(\"http://www.nwsm.info/\")[OSBL])\n- #link(\"/files/acmq_ch1.pdf\")[Chapitre 1 en format PDF]\n- #link(\"https://youtube.com/playlist?list=PLwV5Cyu4EJ1BviLt-nWJFSTjW30Tawv2R\")[Capsules vidéo sur Youtube (13 heures)]\n- #link(\"https://github.com/vincentarelbundock/ACMQ\")[Diapositives sous licence \"Creative Commons\"]\n- #link(\"https://github.com/vincentarelbundock/ACMQ\")[Exercices]\n- #link(\"https://github.com/vincentarelbundock/ACMQ\")[Tutoriel R interactif]\n\n=== Les Presses de l'Université de Montréal écrivent:\n<les-presses-de-luniversité-de-montréal-écrivent>\n#quote(block: true)[\nCe livre offre une introduction intégrée à la théorie de l'analyse\ncausale et aux méthodes quantitatives qui permettent d'évaluer les\nrelations de cause à effet en sciences sociales. Il présente les outils\nclassiques de l'analyse descriptive (visualisation, probabilités,\nstatistiques descriptives, inférence statistique et régression\nlinéaire), les cadres théoriques qui facilitent le saut entre\ndescription et causalité (modèle Neyman-Rubin et graphes orientés\nacycliques), les défis de l'inférence causale (biais par variable omise,\nde sélection, de mesure et de simultanéité) ainsi que les stratégies\npour les déjouer. Les exemples tirés de plusieurs disciplines en\nsciences sociales sont accompagnés de syntaxes informatiques complètes\npour R, Stata et SPSS, et des annexes de mathématiques et de\nstatistiques viennent ici soutenir les explications données.\n]\n\n=== Table des matières\n<table-des-matières>\n==== Partie I: Analyse descriptive\n<partie-i-analyse-descriptive>\n+ Visualisation\n+ Probabilités\n+ Statistiques descriptives\n+ Inférence statistique\n+ Régression linéaire\n\n==== Partie II: Analyse causale\n<partie-ii-analyse-causale>\n#block[\n#set enum(numbering: \"1.\", start: 6)\n+ Graphes orientés acycliques\n+ Problème fondamental de l'inférence causale (modèle Neyman-Rubin)\n]\n\n==== Partie III: Problèmes\n<partie-iii-problèmes>\n#block[\n#set enum(numbering: \"1.\", start: 8)\n+ Biais par variable omise\n+ Biais de sélection\n+ Biais de mesure\n+ Biais de simultanéité\n]\n\n==== Partie IV: Solutions\n<partie-iv-solutions>\n#block[\n#set enum(numbering: \"1.\", start: 12)\n+ Expériences\n+ Expériences naturelles\n+ Variables instrumentales\n+ Observations répétées ou hiérarchiques\n+ Modèle linéaire généralisé\n+ Modération: effets hétérogènes\n+ Médiation: mécanisme causal\n]\n\n==== Partie V: Annexes\n<partie-v-annexes>\n#block[\n#set enum(numbering: \"1.\", start: 19)\n+ Mathématiques\n+ Statistiques\n+ R\n+ Stata\n+ SPSS\n]\n\n=== Errata\n<errata>\n- p.65 Tableau 4.1: La variance entre échantillon devrait être égale à\n  6.68. Dans `R` nous avons: `var(c(96.6, 98.4, 102.6, 98))` Par défaut,\n  `R` applique\n  #link(\"https://en.wikipedia.org/wiki/Bessel%27s_correction\")[la correction de Bessel]\n  au calcul de la variance. Sans cette correction, l'estimé de la\n  variance échantillonale serait 5.\n- Dans la version papier je recommande un livre de Monogan. L'auteur a\n  depuis plaidé coupable d'un crime grave. Je ne recommande #emph[pas]\n  d'acheter ou de consulter son livre.\n"</script>
+<script id="calepin-website-source-data" type="application/json">"#import \"/.calepin/calepin.typ\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Livres])\n#metadata((title: \"Livres\", lang: \"fr\", translation_key: \"books\", slug: \"livres\")) <website-metadata>\n\n= Livres\n== Model to Meaning\n<model-to-meaning>\n#figure(image(\"/files/model_to_meaning_cover.png\", width: 14em, alt: \"Model to Meaning cover\"),\n  caption: [\n    Model to Meaning cover\n  ]\n)\n\n#emph[How to Interpret Statistical Models in R and Python]\n\nArel-Bundock, Vincent. 2026. CRC Press.\n#link(\"https://www.routledge.com/9781032908724\")[Version papier chez Routledge.]\n\n#link(\"https://marginaleffects.com\")[Version HTML gratuite sur marginaleffects.com]\n\nCe livre propose un cadre conceptuel simple mais puissant pour donner un\nsens aux modèles complexes. Il offre des tutoriels détaillés sur\n`marginaleffects`, un progiciel libre pour R et Python qui permet de\ncalculer et de visualiser des prédictions, des comparaisons (contrastes,\nrapports de risque, etc.), des pentes, et de réaliser des tests\nd'hypothèses et d'équivalence pour\n#link(\"https://marginaleffects.com/bonus/supported_models.html\")[plus de 100 types de modèles].\n\n- #link(\"https://marginaleffects.com/data/model_to_meaning_r_scripts.zip\")[Scripts R complets]\n- #link(\"https://marginaleffects.com/chapters/python.html\")[Code Python]\n- #link(\"https://marginaleffects.com/bonus/get_started.html\")[Démarrage rapide]\n- #link(\"https://www.jstatsoft.org/article/view/v111i09\")[Article dans le Journal of Statistical Software (libre accès)]\n\nLes redevances sont versées au\n#link(\"https://www.nwsm.info/\")[Foyer pour femmes autochtones de Montréal]\net à\n#link(\"https://www.againstmalaria.com/\")[Against Malaria Foundation].\n\n== Analyse Causale et Méthodes Quantitatives\n<analyse-causale-et-méthodes-quantitatives>\n#figure(image(\"/files/acmq_couverture.png\", width: 14em, alt: \"ACMQ cover\"),\n  caption: [\n    ACMQ cover\n  ]\n)\n\n#emph[Une introduction avec R, Stata et SPSS]\n\n- #link(\"https://www.pum.umontreal.ca/catalogue/analyse_causale_et_methodes_quantitatives\")[Version électronique #emph[gratuite] en libre accès]\n- #link(\"https://www.leslibraires.ca/livres/analyse-causale-et-methodes-quantitatives-une-vincent-arel-bundock-9782760643215.html\")[Version papier à prix raisonnable]\n  (redevances versées à une #link(\"http://www.nwsm.info/\")[OSBL])\n- #link(\"/files/acmq_ch1.pdf\")[Chapitre 1 en format PDF]\n- #link(\"https://youtube.com/playlist?list=PLwV5Cyu4EJ1BviLt-nWJFSTjW30Tawv2R\")[Capsules vidéo sur Youtube (13 heures)]\n- #link(\"https://github.com/vincentarelbundock/ACMQ\")[Diapositives sous licence \"Creative Commons\"]\n- #link(\"https://github.com/vincentarelbundock/ACMQ\")[Exercices]\n- #link(\"https://github.com/vincentarelbundock/ACMQ\")[Tutoriel R interactif]\n\n=== Les Presses de l'Université de Montréal écrivent:\n<les-presses-de-luniversité-de-montréal-écrivent>\n#quote(block: true)[\nCe livre offre une introduction intégrée à la théorie de l'analyse\ncausale et aux méthodes quantitatives qui permettent d'évaluer les\nrelations de cause à effet en sciences sociales. Il présente les outils\nclassiques de l'analyse descriptive (visualisation, probabilités,\nstatistiques descriptives, inférence statistique et régression\nlinéaire), les cadres théoriques qui facilitent le saut entre\ndescription et causalité (modèle Neyman-Rubin et graphes orientés\nacycliques), les défis de l'inférence causale (biais par variable omise,\nde sélection, de mesure et de simultanéité) ainsi que les stratégies\npour les déjouer. Les exemples tirés de plusieurs disciplines en\nsciences sociales sont accompagnés de syntaxes informatiques complètes\npour R, Stata et SPSS, et des annexes de mathématiques et de\nstatistiques viennent ici soutenir les explications données.\n]\n\n=== Table des matières\n<table-des-matières>\n==== Partie I: Analyse descriptive\n<partie-i-analyse-descriptive>\n+ Visualisation\n+ Probabilités\n+ Statistiques descriptives\n+ Inférence statistique\n+ Régression linéaire\n\n==== Partie II: Analyse causale\n<partie-ii-analyse-causale>\n#block[\n#set enum(numbering: \"1.\", start: 6)\n+ Graphes orientés acycliques\n+ Problème fondamental de l'inférence causale (modèle Neyman-Rubin)\n]\n\n==== Partie III: Problèmes\n<partie-iii-problèmes>\n#block[\n#set enum(numbering: \"1.\", start: 8)\n+ Biais par variable omise\n+ Biais de sélection\n+ Biais de mesure\n+ Biais de simultanéité\n]\n\n==== Partie IV: Solutions\n<partie-iv-solutions>\n#block[\n#set enum(numbering: \"1.\", start: 12)\n+ Expériences\n+ Expériences naturelles\n+ Variables instrumentales\n+ Observations répétées ou hiérarchiques\n+ Modèle linéaire généralisé\n+ Modération: effets hétérogènes\n+ Médiation: mécanisme causal\n]\n\n==== Partie V: Annexes\n<partie-v-annexes>\n#block[\n#set enum(numbering: \"1.\", start: 19)\n+ Mathématiques\n+ Statistiques\n+ R\n+ Stata\n+ SPSS\n]\n\n=== Errata\n<errata>\n- p.65 Tableau 4.1: La variance entre échantillon devrait être égale à\n  6.68. Dans `R` nous avons: `var(c(96.6, 98.4, 102.6, 98))` Par défaut,\n  `R` applique\n  #link(\"https://en.wikipedia.org/wiki/Bessel%27s_correction\")[la correction de Bessel]\n  au calcul de la variance. Sans cette correction, l'estimé de la\n  variance échantillonale serait 5.\n- Dans la version papier je recommande un livre de Monogan. L'auteur a\n  depuis plaidé coupable d'un crime grave. Je ne recommande #emph[pas]\n  d'acheter ou de consulter son livre.\n"</script>
 </head><body>
     <header class="academic-topbar calepin-site-topbar">
         <nav class="academic-nav calepin-site-nav" aria-label="Site">
@@ -1046,6 +1036,12 @@ a:has(.calepin-nav-icon) {
                 
                                 <a href="/files/arel-bundock_cv.pdf" aria-label="CV">CV</a>
                 
+                                <a href="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en" aria-label="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M5.242 13.769L0 9.5L12 0l12 9.5l-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269M12 10a7 7 0 1 0 0 14a7 7 0 0 0 0-14"/></svg></span></a>
+                
+                                <a href="https://www.github.com/vincentarelbundock" aria-label="https://www.github.com/vincentarelbundock"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span></a>
+                
+                                <a href="mailto:vincent.arel-bundock@umontreal.ca" aria-label="mailto:vincent.arel-bundock@umontreal.ca"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></svg></span></a>
+                
                                 <a href="recherche.html" aria-label="Recherche">Recherche</a>
                 
                                 <a href="livres.html" aria-label="Livres" class="active" aria-current="page">Livres</a>
@@ -1056,13 +1052,6 @@ a:has(.calepin-nav-icon) {
                 
                                 <a href="blogue.html" aria-label="Blogue">Blogue</a>
                 
-                
-                
-                                <a href="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en" aria-label="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M5.242 13.769L0 9.5L12 0l12 9.5l-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269M12 10a7 7 0 1 0 0 14a7 7 0 0 0 0-14"/></svg></span></a>
-                
-                                <a href="https://www.github.com/vincentarelbundock" aria-label="https://www.github.com/vincentarelbundock"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span></a>
-                
-                                <a href="mailto:vincent.arel-bundock@umontreal.ca" aria-label="mailto:vincent.arel-bundock@umontreal.ca"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></svg></span></a>
                 
                 
                 

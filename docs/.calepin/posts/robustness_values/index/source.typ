@@ -1,3 +1,4 @@
+#import "/.calepin/calepin.typ" as calepin_runtime
 #import "/.calepin/calepin.typ" as calepin
 
 #calepin.setup(
@@ -9,24 +10,7 @@
 
 #set document(title: [Making Sense of Sensitivity: Extending Omitted Variable Bias], author: "Vincent Arel-Bundock")
 #metadata((title: "Making Sense of Sensitivity: Extending Omitted Variable Bias", author: "Vincent Arel-Bundock", date: "2021-01-22", kind: "post", hidden: true)) <website-metadata>
-```r
-#| echo: false
-noalign <- function(x) {
-    x <- tinytable::theme_tinytable(x)
-    fn <- function(table) {
-        if (table@output != "typst") {
-            return(table)
-        }
-        tab <- unlist(strsplit(table@table_string, "\\n"))
-        idx <- grepl("^\\s*#align\\(center, \\[\\s*$|^\\s*\\]\\) // end align\\s*$", tab)
-        table@table_string <- paste(tab[!idx], collapse = "\n")
-        return(table)
-    }
-    x <- tinytable::style_tt(x, finalize = fn)
-    return(x)
-}
-options(tinytable_tt_theme = noalign)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: false\nnoalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n", block: true, lang: "r"))
 
 = Making Sense of Sensitivity: Extending Omitted Variable Bias
 \@CinHaz2020 ask: How strong do omitted confounders have to be in order
@@ -49,28 +33,9 @@ association between the omitted $Z$ and the treatment $D$ ("imbalance").
 
 The equivalence above can be seen in a simple simulation:
 
-```r
-library(modelsummary)
+#calepin_runtime.chunk_from_raw_plain("r", raw("library(modelsummary)\n\nN = 10000\nZ = rbinom(N, 1, prob = .5)\nD = rbinom(N, 1, prob = .8 - .6 * Z)\nY = 1 * D + 3 * Z + rnorm(N)\n\nmod = list(\n  \"Correct\" = lm(Y ~ D + Z),\n  \"Confounded\" = lm(Y ~ D),\n  \"Auxiliary\" = lm(Z ~ D))\n\ncoef(mod$Confounded)[\"D\"] \n\ncoef(mod$Correct)[\"D\"] + coef(mod$Correct)[\"Z\"] * coef(mod$Auxiliary)[\"D\"]\n", block: true, lang: "r"))
 
-N = 10000
-Z = rbinom(N, 1, prob = .5)
-D = rbinom(N, 1, prob = .8 - .6 * Z)
-Y = 1 * D + 3 * Z + rnorm(N)
-
-mod = list(
-  "Correct" = lm(Y ~ D + Z),
-  "Confounded" = lm(Y ~ D),
-  "Auxiliary" = lm(Z ~ D))
-
-coef(mod$Confounded)["D"] 
-
-coef(mod$Correct)["D"] + coef(mod$Correct)["Z"] * coef(mod$Auxiliary)["D"]
-```
-
-```r
-#| results: "typst"
-modelsummary(mod, gof_omit = ".*")
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| results: \"typst\"\nmodelsummary(mod, gof_omit = \".*\")\n", block: true, lang: "r"))
 
 Knowing the signs of the bias components can be useful, but the
 #emph[magnitudes] of $gamma$ and $delta$ obviously matter as well.
@@ -119,35 +84,14 @@ then our estimate cannot sustain confounding.
 
 In `R`, we can calculate $R V_q$ like this:
 
-```r
-library(broom)
+#calepin_runtime.chunk_from_raw_plain("r", raw("library(broom)\n\nget_RV = function(mod, treatment = \"D\", q = 1) {\n  ti = tidy(mod)\n  gl = glance(mod)\n  tvalue = ti$statistic[ti$term == treatment]\n  df = gl$df.residual\n  fq = abs(tvalue / sqrt(df)) * q\n  RV = 1/2 * (sqrt(fq^4 + 4 * fq^2) - fq^2)\n  RV\n}\n", block: true, lang: "r"))
 
-get_RV = function(mod, treatment = "D", q = 1) {
-  ti = tidy(mod)
-  gl = glance(mod)
-  tvalue = ti$statistic[ti$term == treatment]
-  df = gl$df.residual
-  fq = abs(tvalue / sqrt(df)) * q
-  RV = 1/2 * (sqrt(fq^4 + 4 * fq^2) - fq^2)
-  RV
-}
-```
-
-```r
-#| echo: false
-#| results: hide
-#| warning: false
-#| message: false
-RV100 = get_RV(mod$Confounded, treatment = "D", q = 1) * 100
-RV25 = get_RV(mod$Confounded, treatment = "D", q = .25) * 100
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: false\n#| results: hide\n#| warning: false\n#| message: false\nRV100 = get_RV(mod$Confounded, treatment = \"D\", q = 1) * 100\nRV25 = get_RV(mod$Confounded, treatment = \"D\", q = .25) * 100\n", block: true, lang: "r"))
 
 For example, the $R V_1$ for the confounded model that we estimated at
 the top of this notebook is:
 
-```r
-get_RV(mod$Confounded, treatment = "D", q = 1)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("get_RV(mod$Confounded, treatment = \"D\", q = 1)\n", block: true, lang: "r"))
 
 Confounders which explain `r sprintf("%.0f%%", RV100)` of both $X$ and
 $Z$ are sufficiently strong to change the estimated treatment effect by
@@ -155,9 +99,7 @@ $Z$ are sufficiently strong to change the estimated treatment effect by
 
 The $R V_(1\/4)$ is:
 
-```r
-get_RV(mod$Confounded, treatment = "D", q = .25)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("get_RV(mod$Confounded, treatment = \"D\", q = .25)\n", block: true, lang: "r"))
 
 Confounders which explain `r sprintf("%.0f%%", RV25)` of both $X$ and
 $Z$ are sufficiently strong to change the estimated treatment effect by
@@ -166,14 +108,7 @@ $Z$ are sufficiently strong to change the estimated treatment effect by
 The `sensemakr` package allows us to compute $R V_q$ easily, without
 having to cook up our own functions:
 
-```r
-#| message: false
-library(sensemakr)
-
-s = sensemakr(mod$Confounded, treatment = "D", q = .25)
-
-s
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| message: false\nlibrary(sensemakr)\n\ns = sensemakr(mod$Confounded, treatment = \"D\", q = .25)\n\ns\n", block: true, lang: "r"))
 
 As stated above, $R V_q$ characterizes the special, critical case where
 the impact and imbalance are equal. To see what happens for different
@@ -182,6 +117,4 @@ to draw nice contour plots. The red line shows us the combinations of
 confounding magnitude that would allow a change of 25% in the estimate
 (as determined by the `q` argument in the `sensemakr` call above).
 
-```r
-plot(s)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("plot(s)\n", block: true, lang: "r"))

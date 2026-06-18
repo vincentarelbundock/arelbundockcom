@@ -1,5 +1,4 @@
-#import "/.calepin/query-html.typ" as html
-
+#import "/.calepin/calepin.typ" as calepin_runtime
 #import "/.calepin/calepin.typ" as calepin
 
 #calepin.setup(
@@ -11,24 +10,7 @@
 
 #set document(title: [Rowwise operations with data.table], author: "Vincent Arel-Bundock")
 #metadata((title: "Rowwise operations with data.table", author: "Vincent Arel-Bundock", date: "2020-08-23", kind: "post", hidden: true)) <website-metadata>
-```r
-#| echo: false
-noalign <- function(x) {
-    x <- tinytable::theme_tinytable(x)
-    fn <- function(table) {
-        if (table@output != "typst") {
-            return(table)
-        }
-        tab <- unlist(strsplit(table@table_string, "\\n"))
-        idx <- grepl("^\\s*#align\\(center, \\[\\s*$|^\\s*\\]\\) // end align\\s*$", tab)
-        table@table_string <- paste(tab[!idx], collapse = "\n")
-        return(table)
-    }
-    x <- tinytable::style_tt(x, finalize = fn)
-    return(x)
-}
-options(tinytable_tt_theme = noalign)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: false\nnoalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n", block: true, lang: "r"))
 
 = Rowwise operations with data.table
 This notebook illustrates how one can apply a function to every
@@ -39,44 +21,23 @@ trivial example, and continue with a slightly less trivial one.
 <trivial-example>
 Say you want to apply this function:
 
-```r
-f <- function(x, y) {
-  if (x > y) {
-    return(x)
-  } else {
-    return(y)
-  }
-}
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("f <- function(x, y) {\n  if (x > y) {\n    return(x)\n  } else {\n    return(y)\n  }\n}\n", block: true, lang: "r"))
 
 to every row of this dataset:
 
-```r
-library(data.table)
-set.seed(6913)
-
-dat <- data.table(x = sample(1:10, 4), 
-                  y = sample(1:10, 4))
-dat
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("library(data.table)\nset.seed(6913)\n\ndat <- data.table(x = sample(1:10, 4), \n                  y = sample(1:10, 4))\ndat\n", block: true, lang: "r"))
 
 Since `f()` is not #emph[vectorized], you can't simply pass the `x` and
 `y` vectors to `f()`. This would produce a warning and the #emph[wrong]
 answer:
 
-```r
-#dat[, z := f(x, y)][]
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#dat[, z := f(x, y)][]\n", block: true, lang: "r"))
 
 Instead, we will explore 2 alternatives for #emph[rowwise] operations in
 #emph[data.table], using the `by` argument or `Map` function. In the
 end, our code will look like this:
 
-```r
-dat[, z1 := f(x, y), by=1:nrow(dat)]
-dat[, z2 := Map(f, x, y)]
-dat
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("dat[, z1 := f(x, y), by=1:nrow(dat)]\ndat[, z2 := Map(f, x, y)]\ndat\n", block: true, lang: "r"))
 
 In the code above, `by=1:nrow(dat)` tells #emph[data.table] that it
 should treat every row as a distinct group, and that it should apply the
@@ -102,18 +63,7 @@ control variable, `lm(y ~ x + z)`, our estimates are likely to be
 biased, because #emph[z] is "post-treatment" with respect to #emph[x].
 In DAG-world, they call this "collider bias".
 
-```r
-#| echo: false
-#| message: false
-#| warning: false
-#| fig-width: 50%
-library(ggdag)
-dag<- dagify(y ~ x,
-             z ~ x + y,
-             exposure = "x",
-             outcome = "y")
-ggdag(dag)+theme_dag()
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: false\n#| message: false\n#| warning: false\n#| fig-width: 50%\nlibrary(ggdag)\ndag<- dagify(y ~ x,\n             z ~ x + y,\n             exposure = \"x\",\n             outcome = \"y\")\nggdag(dag)+theme_dag()\n", block: true, lang: "r"))
 
 Our task will be to estimate the magnitude of this collider bias for
 different values of $beta_(y z)$ and $beta_(x z)$ using rowwise
@@ -124,17 +74,7 @@ operations in `data.table`.
 First, we define a function to simulate datasets which conform to the
 data generating process described above:
 
-```r
-simulation <- function(b_zx, b_zy) {
-  N <- 100                                   # 100 observations
-  x <- rnorm(N)                              # x has no ancestors
-  y <- 1 * x + rnorm(N)                      # x causes y
-  z <- b_zx * x + b_zy * y + rnorm(N)        # x and y cause z
-  out <- list("Biased"=coef(lm(y~x+z))["x"], # collider bias
-              "Unbiased"=coef(lm(y~x))["x"]) # unbiased model
-  out
-}
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("simulation <- function(b_zx, b_zy) {\n  N <- 100                                   # 100 observations\n  x <- rnorm(N)                              # x has no ancestors\n  y <- 1 * x + rnorm(N)                      # x causes y\n  z <- b_zx * x + b_zy * y + rnorm(N)        # x and y cause z\n  out <- list(\"Biased\"=coef(lm(y~x+z))[\"x\"], # collider bias\n              \"Unbiased\"=coef(lm(y~x))[\"x\"]) # unbiased model\n  out\n}\n", block: true, lang: "r"))
 
 Note that this function returns two "x" coefficients in a #emph[list].
 This is important because `data.table` treats elements of lists as
@@ -147,13 +87,7 @@ experiment 100 times. To achieve this, we use the `CJ` function to
 create a dataset with every combination of `b_xz`, `b_yz`, and a
 `replication` index:
 
-```r
-params <- CJ(replication = 1:100,
-             b_xz = -1:1,
-             b_yz = -1:1)
-dim(params)
-tail(params)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("params <- CJ(replication = 1:100,\n             b_xz = -1:1,\n             b_yz = -1:1)\ndim(params)\ntail(params)\n", block: true, lang: "r"))
 
 The `simulation` function is not #emph[vectorized], which means that it
 only accepts 2 numerical values as arguments; we can't simply give it
@@ -163,10 +97,7 @@ dataset. To achieve this, we use `data.table`'s `by` argument.
 Typically, `by` is used to apply an operation to a "group" or "subset"
 of the data. Here, we assign each row to its own group:
 
-```r
-results <- params[, simulation(b_xz, b_yz), by=1:nrow(params)]
-head(results)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("results <- params[, simulation(b_xz, b_yz), by=1:nrow(params)]\nhead(results)\n", block: true, lang: "r"))
 
 Great! Now we know that the unbiased estimate for row 1 is equal to
 `r results$Biased[1]`, and that the unbiased estimate for row 1 is equal
@@ -178,17 +109,12 @@ not very informative. We lost relevant information about the values of
 <a-better-solution>
 A better way to leverage the `by` argument would be:
 
-```r
-results <- params[, simulation(b_xz, b_yz), by=list(replication, b_xz, b_yz)]
-head(results)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("results <- params[, simulation(b_xz, b_yz), by=list(replication, b_xz, b_yz)]\nhead(results)\n", block: true, lang: "r"))
 
 Now we can find the mean biased and unbiased estimates using normal
 #emph[data.table] operations:
 
-```r
-results[, list(Biased=mean(Biased), Unbiased=mean(Unbiased)), by=list(b_xz, b_yz)][]
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("results[, list(Biased=mean(Biased), Unbiased=mean(Unbiased)), by=list(b_xz, b_yz)][]\n", block: true, lang: "r"))
 
 Recall that the true value of the coefficient is 1. There appears to be
 no collider bias (a) x does not cause z, (b) y does not cause z, or (b)
@@ -204,17 +130,12 @@ An alternative approach is to use the `Map` function from base `R`. The
 list can be used as
 #link("http://arelbundock.com/blog/2020-08-17-nesting-datatable.html")[a list-column in a "nesting" / "unnesting" programming pattern]:
 
-```r
-params[, coefs := Map(simulation, b_xz, b_yz)]
-head(params)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("params[, coefs := Map(simulation, b_xz, b_yz)]\nhead(params)\n", block: true, lang: "r"))
 
 Notice that each entry in the `coefs` column is itself a list of
 coefficients. We can "unnest" that list:
 
-```r
-params[, coefs[[1]], by=list(replication, b_xz, b_yz)]
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("params[, coefs[[1]], by=list(replication, b_xz, b_yz)]\n", block: true, lang: "r"))
 
 = Benchmarking
 <benchmarking>
@@ -228,23 +149,4 @@ two approaches outlined above is likely to dwarfed by the cost of
 computation #emph[inside] the function you apply rowwise. My advice is
 to just use the approach you think is easier to read and understand.
 
-```r
-library(microbenchmark)
-
-params <- CJ(replication = 1:100,
-                         b_xz = -1:1,
-                         b_yz = -1:1)
-
-f_map <- function() {
-  out <- params[, coefs := Map(simulation, b_xz, b_yz)]
-  out <- out[, coefs[[1]], by=list(b_xz, b_yz)]
-  out
-}
-
-f_by <- function() {
-  out <- params[, simulation(b_xz, b_yz), by=list(replication, b_xz, b_yz)]
-  out
-}
-
-microbenchmark(f_map(), f_by(), times=3)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("library(microbenchmark)\n\nparams <- CJ(replication = 1:100,\n                         b_xz = -1:1,\n                         b_yz = -1:1)\n\nf_map <- function() {\n  out <- params[, coefs := Map(simulation, b_xz, b_yz)]\n  out <- out[, coefs[[1]], by=list(b_xz, b_yz)]\n  out\n}\n\nf_by <- function() {\n  out <- params[, simulation(b_xz, b_yz), by=list(replication, b_xz, b_yz)]\n  out\n}\n\nmicrobenchmark(f_map(), f_by(), times=3)\n", block: true, lang: "r"))

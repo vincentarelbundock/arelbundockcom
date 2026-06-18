@@ -135,6 +135,7 @@ h4,
 h5,
 h6 {
   font-family: "GFS Didot", Didot, Georgia, "Times New Roman", serif;
+  margin-top: 2rem;
 }
 
 h1 {
@@ -144,12 +145,12 @@ h1 {
 }
 
 h2 {
-  margin-top: 2.4rem;
+  margin-top: 2.8rem;
   font-size: 1.55rem;
 }
 
 h3 {
-  margin-top: 1.8rem;
+  margin-top: 2.1rem;
   font-size: 1.2rem;
 }
 
@@ -171,6 +172,10 @@ h3 {
 .calepin-content canvas {
   max-width: 100%;
   height: auto;
+}
+
+.calepin-content math[display="block"] {
+  margin-block: 1.6rem;
 }
 
 figure {
@@ -198,8 +203,7 @@ figure > img {
 .calepin-content .fullwidth,
 .calepin-content .full-width,
 .calepin-content figure.fullwidth,
-.calepin-content figure.full-width,
-.calepin-content .calepin-figure-grid {
+.calepin-content figure.full-width {
   width: min(100vw - 2rem, var(--calepin-page-width));
   max-width: var(--calepin-page-width);
 }
@@ -318,8 +322,6 @@ figure > img {
   white-space: nowrap;
 }
 
-.landing-primary-features,
-.landing-editor-integration,
 .landing-two-column {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -327,19 +329,9 @@ figure > img {
   margin-block: 2.2rem;
 }
 
-.landing-feature-card,
 .landing-panel {
   padding-block: 1rem;
   border-top: 1px solid var(--pico-muted-border-color);
-}
-
-.landing-feature-card footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 1rem;
-  color: var(--pico-muted-color);
-  font-size: 0.9rem;
 }
 
 .landing-checklist {
@@ -351,8 +343,6 @@ figure > img {
     font-size: 1.9rem;
   }
 
-  .landing-primary-features,
-  .landing-editor-integration,
   .landing-two-column {
     grid-template-columns: 1fr;
   }
@@ -1026,7 +1016,7 @@ a:has(.calepin-nav-icon) {
 
 
 
-<script id="calepin-website-source-data" type="application/json">"#import \"@preview/calepin:0.0.1\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Consistent figures in Quarto], author: \"Vincent Arel-Bundock\")\n#metadata((title: \"Consistent figures in Quarto\", author: \"Vincent Arel-Bundock\", date: \"2024-07-23\", kind: \"post\", hidden: true)) <website-metadata>\n```r\n#| echo: false\nnoalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n```\n\n= Consistent figures in Quarto\nI've been struggling to correctly size my `ggplot2` or `base` plots in\nQuarto documents. The main problem I encounter is that when I change the\nwidth or size of a figure, the text in figures also changes in size,\nwhich makes the document look very inconsistent.\n\nThis post documents\n#link(\"https://r4ds.had.co.nz/graphics-for-communication.html#figure-sizing\")[the (awesome) solution]\nI stumbled upon and settled on. There is no explanation, just a series\nof steps. For discussion, see the links at the bottom of the post.\n\n= Step 1: Defaults\n<step-1-defaults>\nSet reasonable document-wide defaults:\n\n```r\n#| eval: false\nknitr::opts_chunk$set(\n    out.width = \"70%\", # enough room to breath\n    fig.width = 6,     # reasonable size\n    fig.asp = 0.618,   # golden ratio\n    fig.align = \"center\" # mostly what I want\n)\n```\n\n= Step 2: Aspect ratio\n<step-2-aspect-ratio>\nFor each figure, adjust the `fig-asp` code chunk as appropriate. For\nexample:\n\n#raw(\"{verbatim} ```r #| fig-device-aspect: .7 plot(hp ~ mpg, data = mtcars) ```\")\n\n`fig-asp` is a \"free\" parameter. You can adjust it as you please without\na second thought.\n\n= Step 3: Width\n<step-3-width>\nFinally, set the width of your figure. This is a two step process:\n\n+ Set `out-width`\n+ Set `fig-width` based on the value of `out-width`\n\nFirst, you decide what percentage of the horizontal space you want the\nfigure to take. This is defined in terms of percentage by the\n`out-width` chunk option.\n\nSecond, use the `out2fig()` calculator to figure out what value of\n`fig-width` to select:\n\n```r\nout2fig = function(out.width, out.width.default = 0.7, fig.width.default = 6) {\n    fig.width.default * out.width / out.width.default \n}\n```\n\nFor example, if you use the same defaults as me and want a figure to\ntake up 95% of horizontal space in your document, set the `fig-width`\nchunk option to:\n\n```r\nout2fig(0.95)\n```\n\n#raw(\"{verbatim} ```r #| fig-device-aspect: .7 #| fig-width: 95% #| fig-device-width: 8.142857 plot(hp ~ mpg, data = mtcars) ```\")\n\n= References\n<references>\n- #link(\"https://r4ds.had.co.nz/graphics-for-communication.html#figure-sizing\")[Figure sizing in R for Data Science]\n- #link(\"https://www.tidyverse.org/blog/2020/08/taking-control-of-plot-scaling/\")[Taking control of plot scaling]\n"</script>
+<script id="calepin-website-source-data" type="application/json">"#import \"/.calepin/calepin.typ\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Consistent figures in Quarto], author: \"Vincent Arel-Bundock\")\n#metadata((title: \"Consistent figures in Quarto\", author: \"Vincent Arel-Bundock\", date: \"2024-07-23\", kind: \"post\", hidden: true)) <website-metadata>\n```r\n#| echo: false\nnoalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n```\n\n= Consistent figures in Quarto\nI've been struggling to correctly size my `ggplot2` or `base` plots in\nQuarto documents. The main problem I encounter is that when I change the\nwidth or size of a figure, the text in figures also changes in size,\nwhich makes the document look very inconsistent.\n\nThis post documents\n#link(\"https://r4ds.had.co.nz/graphics-for-communication.html#figure-sizing\")[the (awesome) solution]\nI stumbled upon and settled on. There is no explanation, just a series\nof steps. For discussion, see the links at the bottom of the post.\n\n= Step 1: Defaults\n<step-1-defaults>\nSet reasonable document-wide defaults:\n\n```r\n#| eval: false\nknitr::opts_chunk$set(\n    out.width = \"70%\", # enough room to breath\n    fig.width = 6,     # reasonable size\n    fig.asp = 0.618,   # golden ratio\n    fig.align = \"center\" # mostly what I want\n)\n```\n\n= Step 2: Aspect ratio\n<step-2-aspect-ratio>\nFor each figure, adjust the `fig-asp` code chunk as appropriate. For\nexample:\n\n#raw(\"{verbatim} ```r #| fig-device-aspect: .7 plot(hp ~ mpg, data = mtcars) ```\")\n\n`fig-asp` is a \"free\" parameter. You can adjust it as you please without\na second thought.\n\n= Step 3: Width\n<step-3-width>\nFinally, set the width of your figure. This is a two step process:\n\n+ Set `out-width`\n+ Set `fig-width` based on the value of `out-width`\n\nFirst, you decide what percentage of the horizontal space you want the\nfigure to take. This is defined in terms of percentage by the\n`out-width` chunk option.\n\nSecond, use the `out2fig()` calculator to figure out what value of\n`fig-width` to select:\n\n```r\nout2fig = function(out.width, out.width.default = 0.7, fig.width.default = 6) {\n    fig.width.default * out.width / out.width.default \n}\n```\n\nFor example, if you use the same defaults as me and want a figure to\ntake up 95% of horizontal space in your document, set the `fig-width`\nchunk option to:\n\n```r\nout2fig(0.95)\n```\n\n#raw(\"{verbatim} ```r #| fig-device-aspect: .7 #| fig-width: 95% #| fig-device-width: 8.142857 plot(hp ~ mpg, data = mtcars) ```\")\n\n= References\n<references>\n- #link(\"https://r4ds.had.co.nz/graphics-for-communication.html#figure-sizing\")[Figure sizing in R for Data Science]\n- #link(\"https://www.tidyverse.org/blog/2020/08/taking-control-of-plot-scaling/\")[Taking control of plot scaling]\n"</script>
 </head><body>
     <header class="academic-topbar calepin-site-topbar">
         <nav class="academic-nav calepin-site-nav" aria-label="Site">
@@ -1054,13 +1044,12 @@ a:has(.calepin-nav-icon) {
                 
                                 <a href="../../blog.html" aria-label="Blog">Blog</a>
                 
-                
-                
                                 <a href="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en" aria-label="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M5.242 13.769L0 9.5L12 0l12 9.5l-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269M12 10a7 7 0 1 0 0 14a7 7 0 0 0 0-14"/></svg></span></a>
                 
                                 <a href="https://www.github.com/vincentarelbundock" aria-label="https://www.github.com/vincentarelbundock"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span></a>
                 
                                 <a href="mailto:vincent.arel-bundock@umontreal.ca" aria-label="mailto:vincent.arel-bundock@umontreal.ca"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></svg></span></a>
+                
                 
                 
                 
@@ -1080,28 +1069,17 @@ a:has(.calepin-nav-icon) {
     </header>
     <div class="academic-page calepin-reading-page">
         <main class="academic-main calepin-content" data-pagefind-body>
-            <div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">noalign</span> <span class="calepin-syntax-t4">&lt;-</span> function(<span class="calepin-syntax-t5">x</span>) {
-    x <span class="calepin-syntax-t4">&lt;-</span> tinytable::<span class="calepin-syntax-t1">theme_tinytable</span>(x)
-    <span class="calepin-syntax-t1">fn</span> <span class="calepin-syntax-t4">&lt;-</span> function(<span class="calepin-syntax-t5">table</span>) {
-        if (table@output <span class="calepin-syntax-t3">!=</span> <span class="calepin-syntax-t3">"</span>typst<span class="calepin-syntax-t3">"</span>) {
-            return(table)
-        }
-        tab <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">unlist</span>(<span class="calepin-syntax-t1">strsplit</span>(table@table_string<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">"</span>\\n<span class="calepin-syntax-t3">"</span>))
-        idx <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">grepl</span>(<span class="calepin-syntax-t3">"</span>^\\s*#align\\(center, \\[\\s*$|^\\s*\\]\\) // end align\\s*$<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> tab)
-        table@table_string <span class="calepin-syntax-t4">&lt;-</span> <span class="calepin-syntax-t1">paste</span>(tab[<span class="calepin-syntax-t3">!</span>idx]<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">collapse</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>\n<span class="calepin-syntax-t3">"</span>)
-        return(table)
-    }
-    x <span class="calepin-syntax-t4">&lt;-</span> tinytable::<span class="calepin-syntax-t1">style_tt</span>(x<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">finalize</span> <span class="calepin-syntax-t4">=</span> fn)
-    return(x)
-}
-<span class="calepin-syntax-t1">options</span>(<span class="calepin-syntax-t5">tinytable_tt_theme</span> <span class="calepin-syntax-t4">=</span> noalign)</code></pre></div><h2 id="consistent-figures-in-quarto">Consistent figures in Quarto</h2><p>I’ve been struggling to correctly size my <code>ggplot2</code> or <code>base</code> plots in Quarto documents. The main problem I encounter is that when I change the width or size of a figure, the text in figures also changes in size, which makes the document look very inconsistent.</p><p>This post documents <a href="https://r4ds.had.co.nz/graphics-for-communication.html#figure-sizing">the (awesome) solution</a> I stumbled upon and settled on. There is no explanation, just a series of steps. For discussion, see the links at the bottom of the post.</p><h2 id="step-1-defaults">Step 1: Defaults</h2><p>Set reasonable document-wide defaults:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">knitr::opts_chunk$<span class="calepin-syntax-t1">set</span>(
+            <h2 id="consistent-figures-in-quarto">Consistent figures in Quarto</h2><p>I’ve been struggling to correctly size my <code>ggplot2</code> or <code>base</code> plots in Quarto documents. The main problem I encounter is that when I change the width or size of a figure, the text in figures also changes in size, which makes the document look very inconsistent.</p><p>This post documents <a href="https://r4ds.had.co.nz/graphics-for-communication.html#figure-sizing">the (awesome) solution</a> I stumbled upon and settled on. There is no explanation, just a series of steps. For discussion, see the links at the bottom of the post.</p><h2 id="step-1-defaults">Step 1: Defaults</h2><p>Set reasonable document-wide defaults:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">knitr::opts_chunk$<span class="calepin-syntax-t1">set</span>(
     <span class="calepin-syntax-t5">out.width</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>70%<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">#</span> enough room to breath
     <span class="calepin-syntax-t5">fig.width</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">6</span><span class="calepin-syntax-t3">,</span>     <span class="calepin-syntax-t3">#</span> reasonable size
     <span class="calepin-syntax-t5">fig.asp</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">618</span><span class="calepin-syntax-t3">,</span>   <span class="calepin-syntax-t3">#</span> golden ratio
     <span class="calepin-syntax-t5">fig.align</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>center<span class="calepin-syntax-t3">"</span> <span class="calepin-syntax-t3">#</span> mostly what I want
-)</code></pre></div><h2 id="step-2-aspect-ratio">Step 2: Aspect ratio</h2><p>For each figure, adjust the <code>fig-asp</code> code chunk as appropriate. For example:</p><p><code>{verbatim} ```r #| fig-device-aspect: .7 plot(hp ~ mpg, data = mtcars) ```</code></p><p><code>fig-asp</code> is a “free” parameter. You can adjust it as you please without a second thought.</p><h2 id="step-3-width">Step 3: Width</h2><p>Finally, set the width of your figure. This is a two step process:</p><ol><li>Set <code>out-width</code></li><li>Set <code>fig-width</code> based on the value of <code>out-width</code></li></ol><p>First, you decide what percentage of the horizontal space you want the figure to take. This is defined in terms of percentage by the <code>out-width</code> chunk option.</p><p>Second, use the <code>out2fig()</code> calculator to figure out what value of <code>fig-width</code> to select:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">out2fig</span> <span class="calepin-syntax-t4">=</span> function(<span class="calepin-syntax-t5">out.width</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">out.width.default</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">7</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">fig.width.default</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">6</span>) {
+)
+</code></pre></div><h2 id="step-2-aspect-ratio">Step 2: Aspect ratio</h2><p>For each figure, adjust the <code>fig-asp</code> code chunk as appropriate. For example:</p><p><code>{verbatim} ```r #| fig-device-aspect: .7 plot(hp ~ mpg, data = mtcars) ```</code></p><p><code>fig-asp</code> is a “free” parameter. You can adjust it as you please without a second thought.</p><h2 id="step-3-width">Step 3: Width</h2><p>Finally, set the width of your figure. This is a two step process:</p><ol><li>Set <code>out-width</code></li><li>Set <code>fig-width</code> based on the value of <code>out-width</code></li></ol><p>First, you decide what percentage of the horizontal space you want the figure to take. This is defined in terms of percentage by the <code>out-width</code> chunk option.</p><p>Second, use the <code>out2fig()</code> calculator to figure out what value of <code>fig-width</code> to select:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">out2fig</span> <span class="calepin-syntax-t4">=</span> function(<span class="calepin-syntax-t5">out.width</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">out.width.default</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">7</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">fig.width.default</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">6</span>) {
     fig.width.default <span class="calepin-syntax-t3">*</span> out.width <span class="calepin-syntax-t3">/</span> out.width.default 
-}</code></pre></div><p>For example, if you use the same defaults as me and want a figure to take up 95% of horizontal space in your document, set the <code>fig-width</code> chunk option to:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">out2fig</span>(<span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">95</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 8.142857</code></pre></div><p><code>{verbatim} ```r #| fig-device-aspect: .7 #| fig-width: 95% #| fig-device-width: 8.142857 plot(hp ~ mpg, data = mtcars) ```</code></p><h2 id="references">References</h2><ul><li><a href="https://r4ds.had.co.nz/graphics-for-communication.html#figure-sizing">Figure sizing in R for Data Science</a></li><li><a href="https://www.tidyverse.org/blog/2020/08/taking-control-of-plot-scaling/">Taking control of plot scaling</a></li></ul>
+}
+</code></pre></div><p>For example, if you use the same defaults as me and want a figure to take up 95% of horizontal space in your document, set the <code>fig-width</code> chunk option to:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">out2fig</span>(<span class="calepin-syntax-t2">0</span><span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">95</span>)
+</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 8.142857</code></pre></div><p><code>{verbatim} ```r #| fig-device-aspect: .7 #| fig-width: 95% #| fig-device-width: 8.142857 plot(hp ~ mpg, data = mtcars) ```</code></p><h2 id="references">References</h2><ul><li><a href="https://r4ds.had.co.nz/graphics-for-communication.html#figure-sizing">Figure sizing in R for Data Science</a></li><li><a href="https://www.tidyverse.org/blog/2020/08/taking-control-of-plot-scaling/">Taking control of plot scaling</a></li></ul>
         </main>
     </div>
     

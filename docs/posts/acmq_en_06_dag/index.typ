@@ -1,7 +1,7 @@
-#import "@preview/calepin:0.0.1" as calepin
+#import "/.calepin/calepin.typ" as calepin
 
 #calepin.setup(
-  echo: true,
+  echo: false,
   eval: true,
   results: "verbatim",
   fenced-chunks: true,
@@ -9,6 +9,7 @@
 
 #set document(title: [Directed Acyclic Graphs], author: "Vincent Arel-Bundock")
 #metadata((title: "Directed Acyclic Graphs", author: "Vincent Arel-Bundock", date: "2023-08-05", kind: "post", hidden: true)) <website-metadata>
+
 ```r
 #| echo: false
 noalign <- function(x) {
@@ -103,8 +104,6 @@ income increases their children's income.
 These causal relationships can be represented by the following DAG:
 
 ```tikz
-#| eval: false
-#| echo: false
 \usetikzlibrary{graphs,arrows,positioning}
 \tikzset{main node/.style={circle,draw,minimum size=1cm,inner sep=0pt}}
 \tikzset{
@@ -197,8 +196,6 @@ arrows point in the same direction.
 For example, this graph is a valid DAG, as it does not include a cycle:
 
 ```tikz
-#| eval: false
-#| echo: false
 \begin{tikzpicture}[->, x=1cm, y=1cm]
 \node (X) at (0,0) {$A$};
 \node (Z1) at (1,0) {$B$};
@@ -213,8 +210,6 @@ For example, this graph is a valid DAG, as it does not include a cycle:
 This graph is #emph[not] a valid DAG, as it includes a cycle:
 
 ```tikz
-#| eval: false
-#| echo: false
 \begin{tikzpicture}[->, x=1cm, y=1cm]
 \node (X) at (0,0) {$A$};
 \node (Z1) at (1,0) {$B$};
@@ -249,8 +244,6 @@ our estimate of $P\(A = a\)$.]
 Consider the following DAG:
 
 ```tikz
-#| eval: false
-#| echo: false
 \begin{tikzpicture}[->, x=3cm]
 \node (X) at (0,0) {Rain};
 \node (Y) at (1,0) {Soil Moisture};
@@ -273,8 +266,6 @@ contract a sexually transmitted infection (STI) and experience a burning
 sensation during urination:
 
 ```tikz
-#| eval: false
-#| echo: false
 \begin{tikzpicture}[->, x=3cm]
 \node (X) at (0,0) [align=center] {Risky\\Behavior};
 \node (Y) at (1,0) {Infection};
@@ -329,8 +320,6 @@ example, a heatwave has two consequences: it raises the mercury level in
 the thermometer and increases ice cream sales.
 
 ```tikz
-#| eval: false
-#| echo: false
 \begin{tikzpicture}[->, x=3cm]
 \node (X) at (0,0) {Mercury};
 \node (Y) at (1,0) {Temperature};
@@ -373,8 +362,6 @@ contracting an STI, and an infection increases the risk of feeling a
 burning sensation during urination.
 
 ```tikz
-#| eval: false
-#| echo: false
 \begin{tikzpicture}[->, x=3cm]
 \node (X) at (0,0) [align=center] {Risky behavior};
 \node (Y) at (1,0) {Infection};
@@ -416,8 +403,6 @@ causing the same effect $B$. For example, a hockey team is more likely
 to win if it plays well and if the referee is biased in its favor.
 
 ```tikz
-#| eval: false
-#| echo: false
 \begin{tikzpicture}[->, x=3cm]
 \node (X) at (0,0)  [align=center] {Team\\Performance};
 \node (Y) at (1,0)  [align=center] {Victory};
@@ -470,8 +455,6 @@ of information is reversed, and the path between $A$ and $C$ becomes
 open:
 
 ```tikz
-#| eval: false
-#| echo: false
 \begin{tikzpicture}[->, x=1cm, y=1cm]
 \node (X) at (0,0) {$A$};
 \node (Y) at (1,0) {$B$};
@@ -507,8 +490,6 @@ Since controlling the descendant of a collision reverses the flow of
 information, this path is open:
 
 ```tikz
-#| eval: false
-#| echo: false
 \begin{tikzpicture}[->, x=1cm, y=1cm]
 \node (V) at (0,0) {$A$};
 \node (W) at (1,0) {$B$};
@@ -554,8 +535,6 @@ To understand the intuition behind this rule, consider a DAG
 representing a theoretical model of wage determination based on gender:
 
 ```tikz
-#| eval: false
-#| echo: false
 \begin{tikzpicture}[->]
 \node (G) at (0,0) {Gender};
 \node (O) at (1,-1) {Occupation};
@@ -607,8 +586,6 @@ family breakdown (e.g., divorce) on the likelihood of a person becoming
 homeless:
 
 ```tikz
-#| eval: false
-#| echo: false
 \begin{tikzpicture}[->, x=2cm]
 \node (X) at (0,0) [align=center] {Family Breakdown};
 \node (Y) at (2,0) [align=center] {Homelessness};
@@ -640,8 +617,6 @@ To illustrate how the rules of causal identification can be deployed in
 practice, we revisit the DAG with which we opened the chapter:
 
 ```tikz
-#| eval: false
-#| echo: false
 \begin{tikzpicture}[->, x=3cm, y=2cm]
 \node (E) at (0,0) {Education};
 \node (R) at (1,0) [align=center] {Individual\\ Income};
@@ -665,8 +640,6 @@ Rule \#2 of causal identification tells us to close all backdoor paths.
 In this case, there is a backdoor path between the cause and effect:
 
 ```tikz
-#| eval: false
-#| echo: false
 \begin{tikzpicture}[->, x=2.8cm]
 \node (E) at (0,0) {Education};
 \node (P) at (1,0) [align=center] {Parents'\\ Income};
@@ -694,8 +667,6 @@ the framed variables need to be controlled if we want to estimate the
 causal effect of $X$ on $Y$.
 
 ```tikz
-#| eval: false
-#| echo: false
 \begin{tikzpicture}[->]
 \node (X) at (0,0) {$X$};
 \node (Y) at (1,0) {$Y$};
@@ -706,8 +677,6 @@ causal effect of $X$ on $Y$.
 ```
 
 ```tikz
-#| eval: false
-#| echo: false
 \begin{tikzpicture}[->]
 \node (X) at (0,0) {$X$};
 \node (Y) at (1,0) {$Y$};
@@ -718,8 +687,6 @@ causal effect of $X$ on $Y$.
 ```
 
 ```tikz
-#| eval: false
-#| echo: false
 \begin{tikzpicture}[->]
 \node (X) at (0,0) {$X$};
 \node (Y) at (1,0) {$Y$};
@@ -731,8 +698,6 @@ causal effect of $X$ on $Y$.
 ```
 
 ```tikz
-#| eval: false
-#| echo: false
 \begin{tikzpicture}[->]
 \node (X) at (0,0) {$X$};
 \node (Y) at (1,0) {$Y$};
@@ -744,8 +709,6 @@ causal effect of $X$ on $Y$.
 ```
 
 ```tikz
-#| eval: false
-#| echo: false
 \begin{tikzpicture}[->]
 \node (X) at (0,0) {$X$};
 \node (Y) at (2,0) {$Y$};
@@ -759,8 +722,6 @@ causal effect of $X$ on $Y$.
 ```
 
 ```tikz
-#| eval: false
-#| echo: false
 \begin{tikzpicture}[->]
 \node (X) at (0,0) {$X$};
 \node (Y) at (2,0) {$Y$};
@@ -774,8 +735,6 @@ causal effect of $X$ on $Y$.
 ```
 
 ```tikz
-#| eval: false
-#| echo: false
 \begin{tikzpicture}[->]
 \node (X) at (0,0) {$X$};
 \node (Y) at (2,0) {$Y$};
@@ -869,8 +828,6 @@ The first form of post-treatment bias is illustrated by this causal
 graph:
 
 ```tikz
-#| eval: false
-#| echo: false
 \begin{tikzpicture}[->]
 \node (X) at (0,0) {$X$};
 \node (Y) at (1,0) {$Y$};
@@ -895,8 +852,6 @@ The second form of post-treatment bias is illustrated by this causal
 graph:
 
 ```tikz
-#| eval: false
-#| echo: false
 \begin{tikzpicture}[->]
 \node (X) at (0,0) {$X$};
 \node (Y) at (1,0) {$Y$};
@@ -931,8 +886,6 @@ general, these coefficients do not estimate causal relationships. The
 following causal graph illustrates the problem well:
 
 ```tikz
-#| eval: false
-#| echo: false
 \begin{tikzpicture}[->]
 \node (X) at (0,0) {$X$};
 \node (Y) at (1,0) {$Y$};
@@ -977,8 +930,6 @@ In the following model, an increase of one unit in $X$ causes an
 increase of 1.7 units in $Y$:
 
 ```tikz
-#| eval: false
-#| echo: false
 \tikzset{pil/.style={->,thick,shorten <=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}
 \begin{tikzpicture}[->]
 \node (X) at (0,0) {$X$};
@@ -1017,8 +968,6 @@ effects. For example, the true effect of $X$ on $Y$ in this DAG is
 $3 dot.op 0.5 = 1.5$:
 
 ```tikz
-#| eval: false
-#| echo: false
 \tikzset{pil/.style={->,thick,shorten <=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}
 \begin{tikzpicture}[->]
 \node (X) at (0,0) {$X$};
@@ -1045,8 +994,6 @@ coef(mod)
 Now, consider a DAG with a collider:
 
 ```tikz
-#| eval: false
-#| echo: false
 \tikzset{pil/.style={->,thick,shorten <=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}
 \begin{tikzpicture}[->]
 \node (X) at (0,0) {$X$};
@@ -1090,8 +1037,6 @@ coef(mod)
 This DAG encodes relations between 4 variables:
 
 ```tikz
-#| eval: false
-#| echo: false
 \tikzset{pil/.style={->,thick,shorten <=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}
 \begin{tikzpicture}[->]
 \node (X) at (0,0) {$X$};
@@ -1127,8 +1072,6 @@ coef(mod)
 The following DAG reproduces the structure studied in panel (G).
 
 ```tikz
-#| eval: false
-#| echo: false
 \tikzset{pil/.style={->,thick,shorten <=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}
 \begin{tikzpicture}[->]
 \node (X) at (0,0) {$X$};

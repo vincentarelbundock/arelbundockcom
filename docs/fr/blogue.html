@@ -137,6 +137,7 @@ h4,
 h5,
 h6 {
   font-family: "GFS Didot", Didot, Georgia, "Times New Roman", serif;
+  margin-top: 2rem;
 }
 
 h1 {
@@ -146,12 +147,12 @@ h1 {
 }
 
 h2 {
-  margin-top: 2.4rem;
+  margin-top: 2.8rem;
   font-size: 1.55rem;
 }
 
 h3 {
-  margin-top: 1.8rem;
+  margin-top: 2.1rem;
   font-size: 1.2rem;
 }
 
@@ -173,6 +174,10 @@ h3 {
 .calepin-content canvas {
   max-width: 100%;
   height: auto;
+}
+
+.calepin-content math[display="block"] {
+  margin-block: 1.6rem;
 }
 
 figure {
@@ -200,8 +205,7 @@ figure > img {
 .calepin-content .fullwidth,
 .calepin-content .full-width,
 .calepin-content figure.fullwidth,
-.calepin-content figure.full-width,
-.calepin-content .calepin-figure-grid {
+.calepin-content figure.full-width {
   width: min(100vw - 2rem, var(--calepin-page-width));
   max-width: var(--calepin-page-width);
 }
@@ -320,8 +324,6 @@ figure > img {
   white-space: nowrap;
 }
 
-.landing-primary-features,
-.landing-editor-integration,
 .landing-two-column {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -329,19 +331,9 @@ figure > img {
   margin-block: 2.2rem;
 }
 
-.landing-feature-card,
 .landing-panel {
   padding-block: 1rem;
   border-top: 1px solid var(--pico-muted-border-color);
-}
-
-.landing-feature-card footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 1rem;
-  color: var(--pico-muted-color);
-  font-size: 0.9rem;
 }
 
 .landing-checklist {
@@ -353,8 +345,6 @@ figure > img {
     font-size: 1.9rem;
   }
 
-  .landing-primary-features,
-  .landing-editor-integration,
   .landing-two-column {
     grid-template-columns: 1fr;
   }
@@ -1028,7 +1018,7 @@ a:has(.calepin-nav-icon) {
 
 
 
-<script id="calepin-website-source-data" type="application/json">"#import \"@preview/calepin:0.0.1\" as calepin\n\n#let _meta(page, key, default: none) = {\n  let meta = page.at(\"meta\", default: (:))\n  if type(meta) == dictionary {\n    meta.at(key, default: default)\n  } else {\n    default\n  }\n}\n\n#let _date(page) = _meta(page, \"date\", default: \"\")\n\n#let entries(source, kind: none, language: none) = {\n  source\n    .filter(page => kind == none or _meta(page, \"kind\") == kind)\n    .filter(page => language == none or page.at(\"language\", default: none) == language)\n    .filter(page => _meta(page, \"draft\", default: false) != true)\n    .sorted(key: _date)\n    .rev()\n}\n\n#let listing(title, source, kind: \"post\", language: none) = {\n  let items = entries(source, kind: kind, language: language)\n  if title != none {\n    heading(level: 2)[#title]\n  }\n  if items.len() == 0 {\n    [Aucun billet.]\n  } else {\n    let cells = ()\n    for (index, page) in items.enumerate() {\n      let date = _meta(page, \"date\", default: \"\")\n      cells.push(html.elem(\"span\", attrs: (style: \"white-space: nowrap\"))[\n        #text(size: 0.9em, fill: luma(45%))[#date]\n      ])\n      cells.push(link(page.href)[#page.title])\n      if index < items.len() - 1 {\n        cells.push(table.hline(stroke: 0.5pt + luma(80%)))\n      }\n    }\n    table(\n      columns: (auto, 1fr),\n      stroke: none,\n      inset: (x: 0pt, y: 0.45em),\n      ..cells,\n    )\n  }\n}\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Blogue])\n#metadata((title: \"Blogue\", lang: \"fr\", translation_key: \"blog\", slug: \"blogue\")) <website-metadata>\n\n= Blogue\n\nTous les billets, du plus recent au plus ancien.\n\n#listing(\"Billets\", calepin.pages(), kind: \"post\")\n"</script>
+<script id="calepin-website-source-data" type="application/json">"#import \"/.calepin/calepin.typ\" as calepin\n\n#let _meta(page, key, default: none) = {\n  let meta = page.at(\"meta\", default: (:))\n  if type(meta) == dictionary {\n    meta.at(key, default: default)\n  } else {\n    default\n  }\n}\n\n#let _date(page) = _meta(page, \"date\", default: \"\")\n\n#let entries(source, kind: none, language: none) = {\n  source\n    .filter(page => kind == none or _meta(page, \"kind\") == kind)\n    .filter(page => language == none or page.at(\"language\", default: none) == language)\n    .filter(page => _meta(page, \"draft\", default: false) != true)\n    .sorted(key: _date)\n    .rev()\n}\n\n#let listing(title, source, kind: \"post\", language: none) = {\n  let items = entries(source, kind: kind, language: language)\n  if title != none {\n    heading(level: 2)[#title]\n  }\n  if items.len() == 0 {\n    [Aucun billet.]\n  } else {\n    let cells = ()\n    for (index, page) in items.enumerate() {\n      let date = _meta(page, \"date\", default: \"\")\n      cells.push(html.elem(\"span\", attrs: (style: \"white-space: nowrap\"))[\n        #text(size: 0.9em, fill: luma(45%))[#date]\n      ])\n      cells.push(link(page.href)[#page.title])\n      if index < items.len() - 1 {\n        cells.push(table.hline(stroke: 0.5pt + luma(80%)))\n      }\n    }\n    table(\n      columns: (auto, 1fr),\n      stroke: none,\n      inset: (x: 0pt, y: 0.45em),\n      ..cells,\n    )\n  }\n}\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Blogue])\n#metadata((title: \"Blogue\", lang: \"fr\", translation_key: \"blog\", slug: \"blogue\")) <website-metadata>\n\n= Blogue\n\nTous les billets, du plus recent au plus ancien.\n\n#listing(\"Billets\", calepin.pages(), kind: \"post\")\n"</script>
 </head><body>
     <header class="academic-topbar calepin-site-topbar">
         <nav class="academic-nav calepin-site-nav" aria-label="Site">
@@ -1046,6 +1036,12 @@ a:has(.calepin-nav-icon) {
                 
                                 <a href="/files/arel-bundock_cv.pdf" aria-label="CV">CV</a>
                 
+                                <a href="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en" aria-label="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M5.242 13.769L0 9.5L12 0l12 9.5l-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269M12 10a7 7 0 1 0 0 14a7 7 0 0 0 0-14"/></svg></span></a>
+                
+                                <a href="https://www.github.com/vincentarelbundock" aria-label="https://www.github.com/vincentarelbundock"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span></a>
+                
+                                <a href="mailto:vincent.arel-bundock@umontreal.ca" aria-label="mailto:vincent.arel-bundock@umontreal.ca"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></svg></span></a>
+                
                                 <a href="recherche.html" aria-label="Recherche">Recherche</a>
                 
                                 <a href="livres.html" aria-label="Livres">Livres</a>
@@ -1056,13 +1052,6 @@ a:has(.calepin-nav-icon) {
                 
                                 <a href="blogue.html" aria-label="Blogue" class="active" aria-current="page">Blogue</a>
                 
-                
-                
-                                <a href="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en" aria-label="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M5.242 13.769L0 9.5L12 0l12 9.5l-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269M12 10a7 7 0 1 0 0 14a7 7 0 0 0 0-14"/></svg></span></a>
-                
-                                <a href="https://www.github.com/vincentarelbundock" aria-label="https://www.github.com/vincentarelbundock"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span></a>
-                
-                                <a href="mailto:vincent.arel-bundock@umontreal.ca" aria-label="mailto:vincent.arel-bundock@umontreal.ca"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></svg></span></a>
                 
                 
                 
@@ -1082,7 +1071,7 @@ a:has(.calepin-nav-icon) {
     </header>
     <div class="academic-page calepin-reading-page">
         <main class="academic-main calepin-content" data-pagefind-body>
-            <h2 id="blogue">Blogue</h2><p>Tous les billets, du plus recent au plus ancien.</p><h3 id="billets">Billets</h3><table><tr><td><span style="white-space: nowrap">2025-05-23</span></td><td><a href="../posts/dt_tb_df/index.html">`data.table` vs. `base` vs. `dplyr`</a></td></tr><tr><td><span style="white-space: nowrap">2024-11-29</span></td><td><a href="../posts/money_and_power/index.html">Sample Size Calculations in `R`: Money vs. Power</a></td></tr><tr><td><span style="white-space: nowrap">2024-07-23</span></td><td><a href="../posts/quarto_figures/index.html">Consistent figures in Quarto</a></td></tr><tr><td><span style="white-space: nowrap">2024-06-19</span></td><td><a href="../posts/age_linear_discrete/index.html">What to do with age? Linear, Discrete, Both, or Spline</a></td></tr><tr><td><span style="white-space: nowrap">2023-08-05</span></td><td><a href="../posts/acmq_en_06_dag/index.html">Directed Acyclic Graphs</a></td></tr><tr><td><span style="white-space: nowrap">2023-05-01</span></td><td><a href="../posts/marginaleffects_priors/index.html">Prior Predictive Checks with `marginaleffects` and `brms`</a></td></tr><tr><td><span style="white-space: nowrap">2023-03-04</span></td><td><a href="../posts/distribution_regression/index.html">Distribution regression in R</a></td></tr><tr><td><span style="white-space: nowrap">2023-01-24</span></td><td><a href="../posts/non_linear_interactions/index.html">Notes on Hainmueller, Mummolo &amp; Xu: How Much Should we Trust Estimates from Multiplicative Interaction Models?</a></td></tr><tr><td><span style="white-space: nowrap">2023-01-13</span></td><td><a href="../posts/dataverse_r/index.html">Which `R` packages do scientists use?</a></td></tr><tr><td><span style="white-space: nowrap">2022-09-09</span></td><td><a href="../posts/conformal/index.html">Distribution-Free Prediction Intervals with Conformal Inference using `R`</a></td></tr><tr><td><span style="white-space: nowrap">2021-09-30</span></td><td><a href="../posts/extendedtwfe/index.html">Staggered Difference-in-Differences with Two-Way Fixed Effects and Interactions</a></td></tr><tr><td><span style="white-space: nowrap">2021-09-05</span></td><td><a href="../posts/vimbyobu/index.html">Analyzing data in the terminal with vim and byobu</a></td></tr><tr><td><span style="white-space: nowrap">2021-02-07</span></td><td><a href="../posts/regression_adjustment/index.html">Regression adjustment in experiments</a></td></tr><tr><td><span style="white-space: nowrap">2021-02-04</span></td><td><a href="../posts/declare_design/index.html">Simulation-based power calculations and model assessment with R and DeclareDesign</a></td></tr><tr><td><span style="white-space: nowrap">2021-01-24</span></td><td><a href="../posts/frontdoor/index.html">Frontdoor adjustment for causal inference: A primer with examples in `R`</a></td></tr><tr><td><span style="white-space: nowrap">2021-01-22</span></td><td><a href="../posts/robustness_values/index.html">Making Sense of Sensitivity: Extending Omitted Variable Bias</a></td></tr><tr><td><span style="white-space: nowrap">2021-01-15</span></td><td><a href="../posts/marginal_structural_models/index.html">Marginal Structural Models: A Simulation With `R` and `data.table`</a></td></tr><tr><td><span style="white-space: nowrap">2020-12-27</span></td><td><a href="../posts/dunning_kruger/index.html">Is Dunning-Kruger a statistical artefact?</a></td></tr><tr><td><span style="white-space: nowrap">2020-08-23</span></td><td><a href="../posts/datatable_rowwise/index.html">Rowwise operations with data.table</a></td></tr><tr><td><span style="white-space: nowrap">2020-08-17</span></td><td><a href="../posts/datatable_nesting/index.html">Nesting with data.table and tidyverse</a></td></tr><tr><td><span style="white-space: nowrap">2020-08-02</span></td><td><a href="../posts/rethinking2/index.html">Statistical Rethinking 2 with Stan and the tidyverse</a></td></tr><tr><td><span style="white-space: nowrap">2020-08-02</span></td><td><a href="../posts/dind/index.html">Event-study DiD with staggered treatment design</a></td></tr></table>
+            <h2 id="blogue">Blogue</h2><p>Tous les billets, du plus recent au plus ancien.</p><h3 id="billets">Billets</h3><table><tr><td><span style="white-space: nowrap">2024-11-29</span></td><td><a href="../posts/money_and_power/index.html">Sample Size Calculations in `R`: Money vs. Power</a></td></tr><tr><td><span style="white-space: nowrap">2024-07-23</span></td><td><a href="../posts/quarto_figures/index.html">Consistent figures in Quarto</a></td></tr><tr><td><span style="white-space: nowrap">2024-06-19</span></td><td><a href="../posts/age_linear_discrete/index.html">What to do with age? Linear, Discrete, Both, or Spline</a></td></tr><tr><td><span style="white-space: nowrap">2023-08-05</span></td><td><a href="../posts/acmq_en_06_dag/index.html">Directed Acyclic Graphs</a></td></tr><tr><td><span style="white-space: nowrap">2023-05-01</span></td><td><a href="../posts/marginaleffects_priors/index.html">Prior Predictive Checks with `marginaleffects` and `brms`</a></td></tr><tr><td><span style="white-space: nowrap">2023-03-04</span></td><td><a href="../posts/distribution_regression/index.html">Distribution regression in R</a></td></tr><tr><td><span style="white-space: nowrap">2023-01-24</span></td><td><a href="../posts/non_linear_interactions/index.html">Notes on Hainmueller, Mummolo &amp; Xu: How Much Should we Trust Estimates from Multiplicative Interaction Models?</a></td></tr><tr><td><span style="white-space: nowrap">2023-01-13</span></td><td><a href="../posts/dataverse_r/index.html">Which `R` packages do scientists use?</a></td></tr><tr><td><span style="white-space: nowrap">2022-09-09</span></td><td><a href="../posts/conformal/index.html">Distribution-Free Prediction Intervals with Conformal Inference using `R`</a></td></tr><tr><td><span style="white-space: nowrap">2021-09-30</span></td><td><a href="../posts/extendedtwfe/index.html">Staggered Difference-in-Differences with Two-Way Fixed Effects and Interactions</a></td></tr><tr><td><span style="white-space: nowrap">2021-09-05</span></td><td><a href="../posts/vimbyobu/index.html">Analyzing data in the terminal with vim and byobu</a></td></tr><tr><td><span style="white-space: nowrap">2021-02-07</span></td><td><a href="../posts/regression_adjustment/index.html">Regression adjustment in experiments</a></td></tr><tr><td><span style="white-space: nowrap">2021-02-04</span></td><td><a href="../posts/declare_design/index.html">Simulation-based power calculations and model assessment with R and DeclareDesign</a></td></tr><tr><td><span style="white-space: nowrap">2021-01-24</span></td><td><a href="../posts/frontdoor/index.html">Frontdoor adjustment for causal inference: A primer with examples in `R`</a></td></tr><tr><td><span style="white-space: nowrap">2021-01-22</span></td><td><a href="../posts/robustness_values/index.html">Making Sense of Sensitivity: Extending Omitted Variable Bias</a></td></tr><tr><td><span style="white-space: nowrap">2021-01-15</span></td><td><a href="../posts/marginal_structural_models/index.html">Marginal Structural Models: A Simulation With `R` and `data.table`</a></td></tr><tr><td><span style="white-space: nowrap">2020-12-27</span></td><td><a href="../posts/dunning_kruger/index.html">Is Dunning-Kruger a statistical artefact?</a></td></tr><tr><td><span style="white-space: nowrap">2020-08-23</span></td><td><a href="../posts/datatable_rowwise/index.html">Rowwise operations with data.table</a></td></tr><tr><td><span style="white-space: nowrap">2020-08-17</span></td><td><a href="../posts/datatable_nesting/index.html">Nesting with data.table and tidyverse</a></td></tr><tr><td><span style="white-space: nowrap">2020-08-02</span></td><td><a href="../posts/rethinking2/index.html">Statistical Rethinking 2 with Stan and the tidyverse</a></td></tr><tr><td><span style="white-space: nowrap">2020-08-02</span></td><td><a href="../posts/dind/index.html">Event-study DiD with staggered treatment design</a></td></tr></table>
         </main>
     </div>
     

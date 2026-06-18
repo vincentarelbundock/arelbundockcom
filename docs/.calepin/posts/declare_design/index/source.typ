@@ -1,3 +1,4 @@
+#import "/.calepin/calepin.typ" as calepin_runtime
 #import "/.calepin/calepin.typ" as calepin
 
 #calepin.setup(
@@ -9,34 +10,10 @@
 
 #set document(title: [Simulation-based power calculations and model assessment with R and DeclareDesign], author: "Vincent Arel-Bundock")
 #metadata((title: "Simulation-based power calculations and model assessment with R and DeclareDesign", author: "Vincent Arel-Bundock", date: "2021-02-04", kind: "post", hidden: true)) <website-metadata>
-```r
-#| echo: false
-noalign <- function(x) {
-    x <- tinytable::theme_tinytable(x)
-    fn <- function(table) {
-        if (table@output != "typst") {
-            return(table)
-        }
-        tab <- unlist(strsplit(table@table_string, "\\n"))
-        idx <- grepl("^\\s*#align\\(center, \\[\\s*$|^\\s*\\]\\) // end align\\s*$", tab)
-        table@table_string <- paste(tab[!idx], collapse = "\n")
-        return(table)
-    }
-    x <- tinytable::style_tt(x, finalize = fn)
-    return(x)
-}
-options(tinytable_tt_theme = noalign)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: false\nnoalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n", block: true, lang: "r"))
 
 = Simulation-based power calculations and model assessment with R and DeclareDesign
-```r
-#| echo: false
-#| results: hide
-#| warning: false
-#| message: false
-library(future.apply)
-plan(multicore, workers = 7)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: false\n#| results: hide\n#| warning: false\n#| message: false\nlibrary(future.apply)\nplan(multicore, workers = 7)\n", block: true, lang: "r"))
 
 The `DeclareDesign` package for `R` is a flexible tool to
 #emph[describe] the elements of a research design, and to #emph[assess]
@@ -96,17 +73,7 @@ structure of the dataset, and to generate exogenous variables. The
 in counties, or time in unit), but here we build a flat dataset with 100
 observations:
 
-```r
-#| message: false
-library(DeclareDesign)
-library(tidyverse)
-set.seed(924033)
-
-population = declare_population(
-  N = 100, 
-  e = rnorm(N),
-  W = rnorm(N))
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| message: false\nlibrary(DeclareDesign)\nlibrary(tidyverse)\nset.seed(924033)\n\npopulation = declare_population(\n  N = 100, \n  e = rnorm(N),\n  W = rnorm(N))\n", block: true, lang: "r"))
 
 The code above called the `declare_population` function and assigned the
 result to a new object called `population`. This new object is itself a
@@ -114,10 +81,7 @@ function that can be used to simulate data. Every time we call
 `population()`, we get a new simulated dataset of 100 observations with
 different numerical values for $e$ and $W$:
 
-```r
-population() %>% 
-  head()
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("population() %>% \n  head()\n", block: true, lang: "r"))
 
 The next step is to assign units to different treatment conditions using
 `declare_assignment`. This function can randomize treatment in a variety
@@ -125,19 +89,13 @@ of ways, with blocks, clusters, factorial, or multi-arm designs. Here,
 we use simple random assignment with a 45% probability of receiving
 treatment $Z = 1$:
 
-```r
-assignment = declare_assignment(Z = conduct_ra(N = N, prob = 0.45))
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("assignment = declare_assignment(Z = conduct_ra(N = N, prob = 0.45))\n", block: true, lang: "r"))
 
 We have now defined a new function called `assignment`. Every time we
 call it, we obtain a new simulated dataset with randomly assigned $Z$
 treatment:
 
-```r
-population() %>% 
-  assignment() %>%
-  head()
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("population() %>% \n  assignment() %>%\n  head()\n", block: true, lang: "r"))
 
 To define the potential outcomes, we use `declare_potential_outcomes`.
 This function takes two main arguments: (1) a formula to link treatment,
@@ -149,17 +107,7 @@ generating process:
 
 $ Y = 0.31416 dot.op X + W + e\, $
 
-```r
-potential_outcomes = declare_potential_outcomes(
-  Y ~ 0.31416 * Z + W + e,
-  conditions = list(Z = 0:1)
-)
-
-population() %>% 
-  assignment() %>%
-  potential_outcomes() %>%
-  head()
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("potential_outcomes = declare_potential_outcomes(\n  Y ~ 0.31416 * Z + W + e,\n  conditions = list(Z = 0:1)\n)\n\npopulation() %>% \n  assignment() %>%\n  potential_outcomes() %>%\n  head()\n", block: true, lang: "r"))
 
 Our data generation process is now fully specified. Now, we need to
 declare the estimand, that is, the quantity that we are trying to
@@ -169,57 +117,26 @@ Technical note: `declare_inquiry` evaluates in the scope of an input
 data frame called `data`, so we can take the average difference without
 having to use `$`.
 
-```r
-inquiry = declare_inquiry(
-  mean(Y_Z_1 - Y_Z_0)) 
-
-population() %>% 
-  assignment() %>%
-  potential_outcomes() %>% 
-  inquiry()
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("inquiry = declare_inquiry(\n  mean(Y_Z_1 - Y_Z_0)) \n\npopulation() %>% \n  assignment() %>%\n  potential_outcomes() %>% \n  inquiry()\n", block: true, lang: "r"))
 
 The last thing we need to define is the estimation strategy using
 `declare_estimator`. This function is flexible enough to accomodate
 pretty much any estimator (see the last section of this notebook). Here,
 we will use the `lm` model from Base `R`:
 
-```r
-estimator = declare_estimator(
-  formula = Y ~ Z, 
-  model = lm)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("estimator = declare_estimator(\n  formula = Y ~ Z, \n  model = lm)\n", block: true, lang: "r"))
 
 It's now time for the big payoff! We can chain all our functions to run
 a simulation, power analysis, and model assessment automatically:
 
-```r
-design = population +
-         assignment +
-         potential_outcomes +
-         declare_reveal(Y, Z) +
-         inquiry +
-         estimator
-
-diagnose_design(design)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("design = population +\n         assignment +\n         potential_outcomes +\n         declare_reveal(Y, Z) +\n         inquiry +\n         estimator\n\ndiagnose_design(design)\n", block: true, lang: "r"))
 
 Our simulation suggests power and coverage of about 0.20 and 0.95 (for
 $alpha = 0.05$).
 
 Here's a compact version of what we have done so far:
 
-```r
-#| eval: false
-design = 
-  declare_population(N = 100, e = rnorm(N), W = rnorm(N)) +
-  declare_assignment(assignment_variable = "Z", prob = 0.45) +
-  declare_potential_outcomes(Y ~ 0.31416 * Z + W + e) +
-  declare_inquiry(mean(Y_Z_1 - Y_Z_0)) +
-  declare_estimator(formula = Y ~ Z, model = lm)
-
-diagnose_design(design)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| eval: false\ndesign = \n  declare_population(N = 100, e = rnorm(N), W = rnorm(N)) +\n  declare_assignment(assignment_variable = \"Z\", prob = 0.45) +\n  declare_potential_outcomes(Y ~ 0.31416 * Z + W + e) +\n  declare_inquiry(mean(Y_Z_1 - Y_Z_0)) +\n  declare_estimator(formula = Y ~ Z, model = lm)\n\ndiagnose_design(design)\n", block: true, lang: "r"))
 
 = Comparing estimators
 <comparing-estimators>
@@ -228,27 +145,7 @@ easily compare different estimators. For instance, to see what happens
 when I adjust for $W$ (a cause of outcome $Y$), I define a new estimator
 and simply add it to the chain:
 
-```r
-estimator = declare_estimator(
-  formula = Y ~ Z, 
-  model = lm, 
-  label = "LM")
-
-estimator_w = declare_estimator(
-  formula = Y ~ Z + W, 
-  model = lm, 
-  label = "LM w/ W")
-
-design = population +
-         assignment +
-         potential_outcomes +
-         declare_reveal(Y, Z) +
-         inquiry +
-         estimator +
-         estimator_w
-
-diagnose_design(design)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("estimator = declare_estimator(\n  formula = Y ~ Z, \n  model = lm, \n  label = \"LM\")\n\nestimator_w = declare_estimator(\n  formula = Y ~ Z + W, \n  model = lm, \n  label = \"LM w/ W\")\n\ndesign = population +\n         assignment +\n         potential_outcomes +\n         declare_reveal(Y, Z) +\n         inquiry +\n         estimator +\n         estimator_w\n\ndiagnose_design(design)\n", block: true, lang: "r"))
 
 Controlling for $W$ increases power and decreases RMSE.
 
@@ -263,82 +160,31 @@ $W in { 0\,1 }$ and noise $e$.
 
 First, we declare the data generation mechanism and estimand:
 
-```r
-population = declare_population(
-  N = 1000,
-  W = rbinom(N, 1, .5),
-  e = rnorm(N))
-
-
-potential_outcomes = declare_potential_outcomes(
-  Y ~ 0.31416 * Z + 2 * W + e)
-
-estimand = declare_inquiry(
-  mean(Y_Z_1 - Y_Z_0))
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("population = declare_population(\n  N = 1000,\n  W = rbinom(N, 1, .5),\n  e = rnorm(N))\n\n\npotential_outcomes = declare_potential_outcomes(\n  Y ~ 0.31416 * Z + 2 * W + e)\n\nestimand = declare_inquiry(\n  mean(Y_Z_1 - Y_Z_0))\n", block: true, lang: "r"))
 
 Second, we declare two alternative assignment mechanisms: blocking
 vs.~no blocking.
 
-```r
-assignment = declare_assignment(
-  Z = conduct_ra(N = N, prob = .5))
-
-assignment_block = declare_assignment(
-  Z = block_ra(blocks = W, prob = .5))
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("assignment = declare_assignment(\n  Z = conduct_ra(N = N, prob = .5))\n\nassignment_block = declare_assignment(\n  Z = block_ra(blocks = W, prob = .5))\n", block: true, lang: "r"))
 
 Third, we declare two alternative estimators: linear regression models
 with or without control for $W$.
 
-```r
-estimator = declare_estimator(
-  formula = Y ~ Z, 
-  model = lm, 
-  label = "LM")
-
-estimator_control = declare_estimator(
-  formula = Y ~ Z + W, 
-  model = lm, 
-  term = "Z", 
-  label = "LM + control")
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("estimator = declare_estimator(\n  formula = Y ~ Z, \n  model = lm, \n  label = \"LM\")\n\nestimator_control = declare_estimator(\n  formula = Y ~ Z + W, \n  model = lm, \n  term = \"Z\", \n  label = \"LM + control\")\n", block: true, lang: "r"))
 
 Finally, we combine all the steps to create two distinct designs:
 `design` and `design_block`. Since the two designs are identical except
 for one "step," we use the `replace_step` function to avoid code
 duplication:
 
-```r
-design = population +
-         assignment + 
-         potential_outcomes +
-         declare_reveal(Y, Z) +
-         estimand +
-         estimator +
-         estimator_control
-
-design_block = replace_step(
-  design, assignment, assignment_block)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("design = population +\n         assignment + \n         potential_outcomes +\n         declare_reveal(Y, Z) +\n         estimand +\n         estimator +\n         estimator_control\n\ndesign_block = replace_step(\n  design, assignment, assignment_block)\n", block: true, lang: "r"))
 
 At this stage, we could use the `diagnose_design` function to compare
 power, coverage and other diagnostics. A useful alternative is to run
 the simulations with `simulate_design`, and to plot the results with
 `ggplot2`:
 
-```r
-#| message: false
-#| fig-width: 100%
-#| fig-device-aspect: .3
-sims = simulate_design(design, design_block) 
-
-ggplot(sims, aes(estimate)) +
-  geom_histogram() +
-  geom_vline(xintercept = 0.31416, color = "red") +
-  facet_grid(~design + estimator) +
-  theme_minimal()
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| message: false\n#| fig-width: 100%\n#| fig-device-aspect: .3\nsims = simulate_design(design, design_block) \n\nggplot(sims, aes(estimate)) +\n  geom_histogram() +\n  geom_vline(xintercept = 0.31416, color = \"red\") +\n  facet_grid(~design + estimator) +\n  theme_minimal()\n", block: true, lang: "r"))
 
 The histograms show that simulations are more spread-out (i.e., less
 precise) in the left-most panel, which is the design with linear
@@ -366,21 +212,7 @@ to create a latent outcome variable with intra-cluster correlation, and
 `draw_ordered` to convert the latent into an ordinal variable. We also
 use the `add_level` function to create a nested data structure.
 
-```r
-population_total = declare_population(
-  block = add_level(N = 1),
-  cluster = add_level(N = 1000),
-  subject = add_level(
-    N = 50,
-    latent = draw_normal_icc(mean = 0, N = N, clusters = cluster, ICC = 0.5),
-    Y = draw_ordered(x = latent, breaks = qnorm(seq(0, 1, length.out = 10)))))
-
-population_total() %>% 
-  head
-
-population_total() %>%
-  nrow
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("population_total = declare_population(\n  block = add_level(N = 1),\n  cluster = add_level(N = 1000),\n  subject = add_level(\n    N = 50,\n    latent = draw_normal_icc(mean = 0, N = N, clusters = cluster, ICC = 0.5),\n    Y = draw_ordered(x = latent, breaks = qnorm(seq(0, 1, length.out = 10)))))\n\npopulation_total() %>% \n  head\n\npopulation_total() %>%\n  nrow\n", block: true, lang: "r"))
 
 Our total population has 50000 observations: 1000 clusters of 50
 individuals.
@@ -391,82 +223,23 @@ sampled. To do this, we create a single data.frame to hold
 population-level information. Then, we tell the `declare_population`
 function to draw from that fixed population:
 
-```r
-population_fixed = population_total()
-
-population = declare_population(
-  data = population_fixed)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("population_fixed = population_total()\n\npopulation = declare_population(\n  data = population_fixed)\n", block: true, lang: "r"))
 
 We declare the two stages of our sampling strategy using the
 `declare_sampling` function. When we apply those two stages to a
 simulated data, we obtain a dataset with 600 observations (30 clusters
 and 20 subjects per cluster):
 
-```r
-sampling_stage1 <- declare_sampling(
-  Population = draw_rs(N = N, strata = block, clusters = cluster, n = 30),
-  filter = Population == 1)
-
-sampling_stage2 <- declare_sampling(
-  Cluster = draw_rs(N = N, strata = cluster, n = 20),
-  filter = Cluster == 1)
-
-population() %>%
-  sampling_stage1 %>%
-  sampling_stage2 %>%
-  nrow
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("sampling_stage1 <- declare_sampling(\n  Population = draw_rs(N = N, strata = block, clusters = cluster, n = 30),\n  filter = Population == 1)\n\nsampling_stage2 <- declare_sampling(\n  Cluster = draw_rs(N = N, strata = cluster, n = 20),\n  filter = Cluster == 1)\n\npopulation() %>%\n  sampling_stage1 %>%\n  sampling_stage2 %>%\n  nrow\n", block: true, lang: "r"))
 
 We wish to estimate the mean of outcome $Y$:
 
-```r
-estimand = declare_inquiry(
-  mean(Y), label = "Ybar")
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("estimand = declare_inquiry(\n  mean(Y), label = \"Ybar\")\n", block: true, lang: "r"))
 
 Finally, we check the coverage of confidence intervals computed using
 classical or clustered standard errors.
 
-```r
-#| fig-width: 100%
-#| fig-device-aspect: .5
-estimator_cluster = declare_estimator(
-  formula = Y ~ 1, 
-  model = lm_robust, 
-  clusters = cluster,
-  label = "Clustered")
-
-estimator_classical = declare_estimator(
-  formula = Y ~ 1, 
-  model = lm,
-  label = "Classical")
-
-design = 
-  population + 
-  sampling_stage1 + 
-  sampling_stage2 + 
-  estimand + 
-  estimator_classical + 
-  estimator_cluster
-
-sim = simulate_design(design)
-
-sim %>%
-  mutate(Covered = conf.low < 5 & conf.high > 5) %>%
-  arrange(estimator, conf.low) %>%
-  mutate(sim_ID = factor(sim_ID, unique(sim_ID))) %>%
-  ggplot(aes(x = sim_ID, ymin = conf.low, ymax = conf.high, color = Covered)) +
-    geom_linerange() +
-    geom_hline(yintercept = 5, color = "red") +
-    facet_wrap(~estimator) +
-    theme_minimal() +
-    theme(axis.text.x = element_blank(),
-          axis.ticks.x = element_blank(),
-          panel.grid = element_blank()) +
-    scale_colour_grey() +
-    xlab("500 Simulations")
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| fig-width: 100%\n#| fig-device-aspect: .5\nestimator_cluster = declare_estimator(\n  formula = Y ~ 1, \n  model = lm_robust, \n  clusters = cluster,\n  label = \"Clustered\")\n\nestimator_classical = declare_estimator(\n  formula = Y ~ 1, \n  model = lm,\n  label = \"Classical\")\n\ndesign = \n  population + \n  sampling_stage1 + \n  sampling_stage2 + \n  estimand + \n  estimator_classical + \n  estimator_cluster\n\nsim = simulate_design(design)\n\nsim %>%\n  mutate(Covered = conf.low < 5 & conf.high > 5) %>%\n  arrange(estimator, conf.low) %>%\n  mutate(sim_ID = factor(sim_ID, unique(sim_ID))) %>%\n  ggplot(aes(x = sim_ID, ymin = conf.low, ymax = conf.high, color = Covered)) +\n    geom_linerange() +\n    geom_hline(yintercept = 5, color = \"red\") +\n    facet_wrap(~estimator) +\n    theme_minimal() +\n    theme(axis.text.x = element_blank(),\n          axis.ticks.x = element_blank(),\n          panel.grid = element_blank()) +\n    scale_colour_grey() +\n    xlab(\"500 Simulations\")\n", block: true, lang: "r"))
 
 = Custom estimands and estimators
 <custom-estimands-and-estimators>
@@ -484,17 +257,7 @@ Here, the "handler" takes `data` and calcualtes the average of the
 difference between potential outcomes. This is the average treatment
 effect that we ultimately want to estimate:
 
-```r
-#| eval: false
-estimand = declare_inquiry(
-  handler = function(data) {
-    data.frame(
-      estimand_label = "ATE",
-      estimand = mean(data$Y_Z_1 - data$Y_Z_0)
-    )
-  },
-  label = "ATE")
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| eval: false\nestimand = declare_inquiry(\n  handler = function(data) {\n    data.frame(\n      estimand_label = \"ATE\",\n      estimand = mean(data$Y_Z_1 - data$Y_Z_0)\n    )\n  },\n  label = \"ATE\")\n", block: true, lang: "r"))
 
 The "handler" argument of the `declare_estimator` function accepts a
 simulated dataset, and returns a `data.frame` that conforms to the
@@ -502,16 +265,7 @@ simulated dataset, and returns a `data.frame` that conforms to the
 This is nice, because it means that `DeclareDesign` can easily
 accomodate pretty much any estimation strategy.
 
-```r
-#| eval: false
-estimator = declare_estimator(
-  handler = label_estimator(function(data) {
-    mod = lm(Y ~ Z, data)
-    out = broom::tidy(mod, conf.int = TRUE)
-    out[out$term == "Z",]
-  }),
-  label = "LM")
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| eval: false\nestimator = declare_estimator(\n  handler = label_estimator(function(data) {\n    mod = lm(Y ~ Z, data)\n    out = broom::tidy(mod, conf.int = TRUE)\n    out[out$term == \"Z\",]\n  }),\n  label = \"LM\")\n", block: true, lang: "r"))
 
 These functions can be plugged in to any of the workflows described
 above and should work immediately. I hope these examples make clear that

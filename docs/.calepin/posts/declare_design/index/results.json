@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.14",
+  "calepin_version": "0.0.19",
   "input": "posts/declare_design/index.typ",
   "chunks": {
     "chunk-1": {
@@ -503,6 +503,14 @@
       },
       "items": [
         {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/declare_design/index/figures/chunk-17.svg"
+            }
+          }
+        },
+        {
           "type": "diagnostic",
           "text": "`stat_bin()` using `bins = 30`. Pick better value `binwidth`.",
           "level": "message"
@@ -654,7 +662,16 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/declare_design/index/figures/chunk-22.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-23": {
       "label": "chunk-23",

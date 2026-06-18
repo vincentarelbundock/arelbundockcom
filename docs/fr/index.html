@@ -137,6 +137,7 @@ h4,
 h5,
 h6 {
   font-family: "GFS Didot", Didot, Georgia, "Times New Roman", serif;
+  margin-top: 2rem;
 }
 
 h1 {
@@ -146,12 +147,12 @@ h1 {
 }
 
 h2 {
-  margin-top: 2.4rem;
+  margin-top: 2.8rem;
   font-size: 1.55rem;
 }
 
 h3 {
-  margin-top: 1.8rem;
+  margin-top: 2.1rem;
   font-size: 1.2rem;
 }
 
@@ -173,6 +174,10 @@ h3 {
 .calepin-content canvas {
   max-width: 100%;
   height: auto;
+}
+
+.calepin-content math[display="block"] {
+  margin-block: 1.6rem;
 }
 
 figure {
@@ -200,8 +205,7 @@ figure > img {
 .calepin-content .fullwidth,
 .calepin-content .full-width,
 .calepin-content figure.fullwidth,
-.calepin-content figure.full-width,
-.calepin-content .calepin-figure-grid {
+.calepin-content figure.full-width {
   width: min(100vw - 2rem, var(--calepin-page-width));
   max-width: var(--calepin-page-width);
 }
@@ -320,8 +324,6 @@ figure > img {
   white-space: nowrap;
 }
 
-.landing-primary-features,
-.landing-editor-integration,
 .landing-two-column {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -329,19 +331,9 @@ figure > img {
   margin-block: 2.2rem;
 }
 
-.landing-feature-card,
 .landing-panel {
   padding-block: 1rem;
   border-top: 1px solid var(--pico-muted-border-color);
-}
-
-.landing-feature-card footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 1rem;
-  color: var(--pico-muted-color);
-  font-size: 0.9rem;
 }
 
 .landing-checklist {
@@ -353,8 +345,6 @@ figure > img {
     font-size: 1.9rem;
   }
 
-  .landing-primary-features,
-  .landing-editor-integration,
   .landing-two-column {
     grid-template-columns: 1fr;
   }
@@ -1028,7 +1018,7 @@ a:has(.calepin-nav-icon) {
 
 
 
-<script id="calepin-website-source-data" type="application/json">"#import \"@preview/calepin:0.0.1\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Vincent Arel-Bundock])\n#metadata((title: \"Vincent Arel-Bundock\", lang: \"fr\", translation_key: \"home\")) <website-metadata>\n\n= Vincent Arel-Bundock\nJe suis professeur à l'Université de Montréal, où j'enseigne l'économie\npolitique comparée et internationale. Je m'intéresse particulièrement à\nla politique de la fiscalité internationale et de l'investissement\ndirect à l'étranger, mais j'ai aussi travaillé sur la politique\nmonétaire, l'aide internationale, le vote économique et les méthodes de\nrecherche.\n\nVoici une photo officielle approuvée par l'université, utile si vous\ndevez me repérer dans le hall d'un hôtel pendant un congrès:\n#link(\"/files/vincent.jpg\")[vincent.jpg]. Et voici comment je prononce\nmon nom de famille à trait d'union:\n#link(\"/files/arel-bundock.mp3\")[arel-bundock.mp3] (\"Arel\" comme dans\n\"barrel\"\\; \"Bundock\" comme dans \"bun\" + \"duck\").\n\n== Code\n<code>\nJ'écris #link(\"code.html\")[beaucoup de code,] je suis un adepte du\nlogiciel libre et je crois que les chercheurs devraient\n#link(\"https://doi.org/10.1017/S1049096523000239\")[citer les logiciels qu'ils utilisent.]\n\n== Balados\n<balados>\nRyan et moi sommes récemment apparus dans un balado pour\n#link(\"https://www.youtube.com/watch?v=ayjjiGXkpCo\")[parler de puissance statistique],\net le même projet a été discuté dans\n#link(\"https://open.spotify.com/episode/7frDpbqwOpbpl4CYd5lKwE\")[Not Another Political Podcast].\nJ'ai aussi discuté avec Ellie et Lucy\n#link(\"https://casualinfer.libsyn.com/from-model-to-meaning-with-vincent-arel-bundock-season-6-episode-4\")[de l'interprétation des modèles statistiques avec `marginaleffects`]\n\n== Points saillants de ma recherche\n<points-saillants-de-ma-recherche>\nMes articles et livres sont disponibles sur\n#link(\"recherche.html\")[la page de recherche] et dans\n#link(\"/files/arel-bundock_cv.pdf\")[mon CV.] Voici quelques publications\nrécentes:\n\n- Arel-Bundock, Briggs, Doucouliagos, Avina Mendoza, and Stanley. 2026.\n  #link(\"/research/arel-bundock_briggs_doucouliagos_avina_stanley_2025_quantitative_political_science_research_is_greatly_underpowered.pdf\")[Quantitative political science research is greatly underpowered.]\n  #emph[Journal of Politics]\n- Arel-Bundock, Pelc. 2026.\n  #link(\"/research/arel-bundock_pelc_2025_buy_in_for_buyouts_attitudes_toward_compensation_for_reforms.pdf\")[Buy-in for buyouts: attitudes toward compensation for reforms.]\n  #emph[Journal of Politics.]\n- Arel-Bundock, Blais. 2023.\n  #link(\"/research/arel-bundock_blais_2023_where_should_multinationals_pay_taxes.pdf\")[Where Should Multinationals Pay Taxes?]\n  #emph[International Studies Quarterly.]\n- Arel-Bundock, Greifer, Heiss. 2024.\n  #link(\"/research/arel-bundock_greifer_heiss_2024_how_to_interpret_statistical_models_using_marginaleffects_in_r_and_python.pdf\")[How to interpret statistical models using marginal effects in R and Python.]\n  #emph[Journal of Statistical Software.]\n\nQuelques articles plus anciens que je trouve toujours utiles:\n\n- Arel-Bundock. 2017.\n  #link(\"/research/arel-bundock_2017_the_unintended_consequences_of_bilateralism_treaty_shopping_and_international_tax_policy.pdf\")[The Unintended Consequences of Bilateralism: Treaty Shopping and International Tax Policy.]\n  #emph[International Organization.]\n- Arel-Bundock, Pelc. 2019.\n  #link(\"/research/arel-bundock_pelc_2018_when_can_multiple_imputation_improve_regression_estimates.pdf\")[When Can Multiple Imputation Improve Regression Estimates?]\n  #emph[Political Analysis.]\n- Arel-Bundock, Peinhardt, Pond. 2020.\n  #link(\"/research/arel-bundock_peinhardt_pond_2020_political_risk_insurance_a_new_firm_level_dataset.pdf\")[Political risk insurance: a new firm-level dataset.]\n  #emph[Journal of Conflict Resolution.]\n\nGo blue!\n"</script>
+<script id="calepin-website-source-data" type="application/json">"#import \"/.calepin/calepin.typ\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Vincent Arel-Bundock])\n#metadata((title: \"Vincent Arel-Bundock\", lang: \"fr\", translation_key: \"home\")) <website-metadata>\n\n= Vincent Arel-Bundock\nJe suis professeur à l'Université de Montréal, où j'enseigne l'économie\npolitique comparée et internationale. Je m'intéresse particulièrement à\nla politique de la fiscalité internationale et de l'investissement\ndirect à l'étranger, mais j'ai aussi travaillé sur la politique\nmonétaire, l'aide internationale, le vote économique et les méthodes de\nrecherche.\n\nVoici une photo officielle approuvée par l'université, utile si vous\ndevez me repérer dans le hall d'un hôtel pendant un congrès:\n#link(\"/files/vincent.jpg\")[vincent.jpg]. Et voici comment je prononce\nmon nom de famille à trait d'union:\n#link(\"/files/arel-bundock.mp3\")[arel-bundock.mp3] (\"Arel\" comme dans\n\"barrel\"\\; \"Bundock\" comme dans \"bun\" + \"duck\").\n\n== Code\n<code>\nJ'écris #link(\"code.html\")[beaucoup de code,] je suis un adepte du\nlogiciel libre et je crois que les chercheurs devraient\n#link(\"https://doi.org/10.1017/S1049096523000239\")[citer les logiciels qu'ils utilisent.]\n\n== Balados\n<balados>\nRyan et moi sommes récemment apparus dans un balado pour\n#link(\"https://www.youtube.com/watch?v=ayjjiGXkpCo\")[parler de puissance statistique],\net le même projet a été discuté dans\n#link(\"https://open.spotify.com/episode/7frDpbqwOpbpl4CYd5lKwE\")[Not Another Political Podcast].\nJ'ai aussi discuté avec Ellie et Lucy\n#link(\"https://casualinfer.libsyn.com/from-model-to-meaning-with-vincent-arel-bundock-season-6-episode-4\")[de l'interprétation des modèles statistiques avec `marginaleffects`]\n\n== Points saillants de ma recherche\n<points-saillants-de-ma-recherche>\nMes articles et livres sont disponibles sur\n#link(\"recherche.html\")[la page de recherche] et dans\n#link(\"/files/arel-bundock_cv.pdf\")[mon CV.] Voici quelques publications\nrécentes:\n\n- Arel-Bundock, Briggs, Doucouliagos, Avina Mendoza, and Stanley. 2026.\n  #link(\"/research/arel-bundock_briggs_doucouliagos_avina_stanley_2025_quantitative_political_science_research_is_greatly_underpowered.pdf\")[Quantitative political science research is greatly underpowered.]\n  #emph[Journal of Politics]\n- Arel-Bundock, Pelc. 2026.\n  #link(\"/research/arel-bundock_pelc_2025_buy_in_for_buyouts_attitudes_toward_compensation_for_reforms.pdf\")[Buy-in for buyouts: attitudes toward compensation for reforms.]\n  #emph[Journal of Politics.]\n- Arel-Bundock, Blais. 2023.\n  #link(\"/research/arel-bundock_blais_2023_where_should_multinationals_pay_taxes.pdf\")[Where Should Multinationals Pay Taxes?]\n  #emph[International Studies Quarterly.]\n- Arel-Bundock, Greifer, Heiss. 2024.\n  #link(\"/research/arel-bundock_greifer_heiss_2024_how_to_interpret_statistical_models_using_marginaleffects_in_r_and_python.pdf\")[How to interpret statistical models using marginal effects in R and Python.]\n  #emph[Journal of Statistical Software.]\n\nQuelques articles plus anciens que je trouve toujours utiles:\n\n- Arel-Bundock. 2017.\n  #link(\"/research/arel-bundock_2017_the_unintended_consequences_of_bilateralism_treaty_shopping_and_international_tax_policy.pdf\")[The Unintended Consequences of Bilateralism: Treaty Shopping and International Tax Policy.]\n  #emph[International Organization.]\n- Arel-Bundock, Pelc. 2019.\n  #link(\"/research/arel-bundock_pelc_2018_when_can_multiple_imputation_improve_regression_estimates.pdf\")[When Can Multiple Imputation Improve Regression Estimates?]\n  #emph[Political Analysis.]\n- Arel-Bundock, Peinhardt, Pond. 2020.\n  #link(\"/research/arel-bundock_peinhardt_pond_2020_political_risk_insurance_a_new_firm_level_dataset.pdf\")[Political risk insurance: a new firm-level dataset.]\n  #emph[Journal of Conflict Resolution.]\n\nGo blue!\n"</script>
 </head><body>
     <header class="academic-topbar calepin-site-topbar">
         <nav class="academic-nav calepin-site-nav" aria-label="Site">
@@ -1046,6 +1036,12 @@ a:has(.calepin-nav-icon) {
                 
                                 <a href="/files/arel-bundock_cv.pdf" aria-label="CV">CV</a>
                 
+                                <a href="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en" aria-label="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M5.242 13.769L0 9.5L12 0l12 9.5l-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269M12 10a7 7 0 1 0 0 14a7 7 0 0 0 0-14"/></svg></span></a>
+                
+                                <a href="https://www.github.com/vincentarelbundock" aria-label="https://www.github.com/vincentarelbundock"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span></a>
+                
+                                <a href="mailto:vincent.arel-bundock@umontreal.ca" aria-label="mailto:vincent.arel-bundock@umontreal.ca"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></svg></span></a>
+                
                                 <a href="recherche.html" aria-label="Recherche">Recherche</a>
                 
                                 <a href="livres.html" aria-label="Livres">Livres</a>
@@ -1056,13 +1052,6 @@ a:has(.calepin-nav-icon) {
                 
                                 <a href="blogue.html" aria-label="Blogue">Blogue</a>
                 
-                
-                
-                                <a href="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en" aria-label="https://scholar.google.com/citations?user=eFtJoKkAAAAJ&amp;hl=en"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M5.242 13.769L0 9.5L12 0l12 9.5l-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269M12 10a7 7 0 1 0 0 14a7 7 0 0 0 0-14"/></svg></span></a>
-                
-                                <a href="https://www.github.com/vincentarelbundock" aria-label="https://www.github.com/vincentarelbundock"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span></a>
-                
-                                <a href="mailto:vincent.arel-bundock@umontreal.ca" aria-label="mailto:vincent.arel-bundock@umontreal.ca"><span class="calepin-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></svg></span></a>
                 
                 
                 

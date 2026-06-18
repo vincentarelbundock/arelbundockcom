@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.14",
+  "calepin_version": "0.0.19",
   "input": "posts/robustness_values/index.typ",
   "chunks": {
     "chunk-1": {
@@ -57,12 +57,12 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "         D \n-0.8058697"
+          "text": "        D \n-0.795237"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "         D \n-0.8058697"
+          "text": "        D \n-0.795237"
         }
       ]
     },
@@ -187,7 +187,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.2275115"
+          "text": "[1] 0.2237811"
         }
       ]
     },
@@ -219,7 +219,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.06265379"
+          "text": "[1] 0.06151553"
         }
       ]
     },
@@ -251,7 +251,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "Sensitivity Analysis to Unobserved Confounding\n\nModel Formula: Y ~ D\n\nNull hypothesis: q = 0.25 and reduce = TRUE \n\nUnadjusted Estimates of ' D ':\n  Coef. estimate: -0.80587 \n  Standard Error: 0.03114 \n  t-value: -6.47074 \n\nSensitivity Statistics:\n  Partial R2 of treatment with outcome: 0.0628 \n  Robustness Value, q = 0.25 : 0.06265 \n  Robustness Value, q = 0.25 alpha = 0.05 : 0.0441 \n\nFor more information, check summary."
+          "text": "Sensitivity Analysis to Unobserved Confounding\n\nModel Formula: Y ~ D\n\nNull hypothesis: q = 0.25 and reduce = TRUE \n\nUnadjusted Estimates of ' D ':\n  Coef. estimate: -0.79524 \n  Standard Error: 0.03131 \n  t-value: -6.34933 \n\nSensitivity Statistics:\n  Partial R2 of treatment with outcome: 0.06061 \n  Robustness Value, q = 0.25 : 0.06152 \n  Robustness Value, q = 0.25 alpha = 0.05 : 0.04294 \n\nFor more information, check summary."
         },
         {
           "type": "diagnostic",

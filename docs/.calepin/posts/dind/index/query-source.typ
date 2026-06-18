@@ -1,5 +1,4 @@
-#import "/.calepin/query-html.typ" as html
-
+#import "/.calepin/calepin.typ" as calepin_runtime
 #import "/.calepin/calepin.typ" as calepin
 
 #calepin.setup(
@@ -11,24 +10,8 @@
 
 #set document(title: [Event-study DiD with staggered treatment design], author: "Vincent Arel-Bundock")
 #metadata((title: "Event-study DiD with staggered treatment design", author: "Vincent Arel-Bundock", date: "2020-08-02", kind: "post", hidden: true)) <website-metadata>
-```r
-#| echo: false
-noalign <- function(x) {
-    x <- tinytable::theme_tinytable(x)
-    fn <- function(table) {
-        if (table@output != "typst") {
-            return(table)
-        }
-        tab <- unlist(strsplit(table@table_string, "\\n"))
-        idx <- grepl("^\\s*#align\\(center, \\[\\s*$|^\\s*\\]\\) // end align\\s*$", tab)
-        table@table_string <- paste(tab[!idx], collapse = "\n")
-        return(table)
-    }
-    x <- tinytable::style_tt(x, finalize = fn)
-    return(x)
-}
-options(tinytable_tt_theme = noalign)
-```
+
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: false\nnoalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n", block: true, lang: "r"))
 
 = Event-study DiD with staggered treatment design
 This is another post in my series of attempts to learn the `data.table`
@@ -41,11 +24,7 @@ I also strongly recommend watching Andrew's talk on
 
 For this exercise, we will only use two libraries:
 
-```r
-#| echo: true
-library(data.table)
-library(fixest)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: true\nlibrary(data.table)\nlibrary(fixest)\n", block: true, lang: "r"))
 
 As in the original post, the data generating process includes unit and
 time fixed effects, as well as unit-specific treatment effects.
@@ -61,141 +40,14 @@ since the start of the treatment period.
 We have 1000 firms split into 4 cohorts which receive treatment in 1986,
 1992, 1998, and 2004.
 
-```r
-make_data = function() {
-
-  # unit fixed effects
-  unit = data.table(
-    unit    = 1:1000,
-    unit_fe = rnorm(1000, 0, 1),                # unit fe
-    state   = sample(1:40, 1000, replace=TRUE), # state id
-    mu      = rnorm(1000, .3, .2)               # treatment effect
-  )                
-
-  # year fixed effects
-  year = data.table(
-    year    = 1980:2010,
-    year_fe = rnorm(31, 0, 1)
-  )
-
-  # treatment groups by state
-  treat_taus = data.table(
-    state       = sample(1:40, 40),
-    cohort_year = sort(rep(c(1986, 1992, 1998, 2004), 10))
-  )
-
-  # full interaction of unit X year
-  out = CJ(
-    unit = 1:1000,
-    year = 1980:2010
-  )
-  out = merge(out, unit, by="unit")
-  out = merge(out, year, by="year")
-  out = merge(out, treat_taus, by="state")
-
-  # error term, treatment indicator, and treatment effects
-  out[, error := rnorm(31000, 0, .5)][
-      , treat := fifelse(year >= cohort_year, 1, 0)][
-      , tau   := fifelse(treat == 1, mu, 0)]
-
-  # cumulative treatment effects
-  setkey(out, unit, year)
-  out[, tau_cum := cumsum(tau), by="unit"]
-
-  # dependent variable
-  out[, dep_var := unit_fe + year_fe + tau_cum + error]
-
-  return(out)
-
-}
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("make_data = function() {\n\n  # unit fixed effects\n  unit = data.table(\n    unit    = 1:1000,\n    unit_fe = rnorm(1000, 0, 1),                # unit fe\n    state   = sample(1:40, 1000, replace=TRUE), # state id\n    mu      = rnorm(1000, .3, .2)               # treatment effect\n  )                \n\n  # year fixed effects\n  year = data.table(\n    year    = 1980:2010,\n    year_fe = rnorm(31, 0, 1)\n  )\n\n  # treatment groups by state\n  treat_taus = data.table(\n    state       = sample(1:40, 40),\n    cohort_year = sort(rep(c(1986, 1992, 1998, 2004), 10))\n  )\n\n  # full interaction of unit X year\n  out = CJ(\n    unit = 1:1000,\n    year = 1980:2010\n  )\n  out = merge(out, unit, by=\"unit\")\n  out = merge(out, year, by=\"year\")\n  out = merge(out, treat_taus, by=\"state\")\n\n  # error term, treatment indicator, and treatment effects\n  out[, error := rnorm(31000, 0, .5)][\n      , treat := fifelse(year >= cohort_year, 1, 0)][\n      , tau   := fifelse(treat == 1, mu, 0)]\n\n  # cumulative treatment effects\n  setkey(out, unit, year)\n  out[, tau_cum := cumsum(tau), by=\"unit\"]\n\n  # dependent variable\n  out[, dep_var := unit_fe + year_fe + tau_cum + error]\n\n  return(out)\n\n}\n", block: true, lang: "r"))
 
 = Plot data from a single simulation
 <plot-data-from-a-single-simulation>
-```r
-dat = make_data()
+#calepin_runtime.chunk_from_raw_plain("r", raw("dat = make_data()\n\n# empty plot window\nplot(0,\n     type = \"n\",\n     ylim = c(-8, 20),\n     xlim = c(1980, 2010),\n     xlab = \"\",\n     ylab = \"Outcome variable\")\n\n# one line per firm\nfor (i in 1:1000) {\n  lines(x   = dat[unit==i]$year,\n        y   = dat[unit==i]$dep_var,\n        col = adjustcolor(\"grey\", alpha=.1))\n}\n\n# means by treatment cohort\ncohorts = dat[, .(dep_var = mean(dep_var)), by=.(cohort_year, year)]\n\nyears <- c(\n  \"#CC6677\" = 1986,\n  \"#332288\" = 1992,\n  \"#DDCC77\" = 1998,\n  \"#117733\" = 2004\n) \n\nfor (y in years) {\n  abline(v   = y,\n         col = names(years)[years==y],\n         lwd = 3)\n  lines(x   = cohorts[cohort_year==y]$year,\n        y   = cohorts[cohort_year==y]$dep_var,\n        col = names(years)[years==y],\n        lwd = 3)\n}\n", block: true, lang: "r"))
 
-# empty plot window
-plot(0,
-     type = "n",
-     ylim = c(-8, 20),
-     xlim = c(1980, 2010),
-     xlab = "",
-     ylab = "Outcome variable")
-
-# one line per firm
-for (i in 1:1000) {
-  lines(x   = dat[unit==i]$year,
-        y   = dat[unit==i]$dep_var,
-        col = adjustcolor("grey", alpha=.1))
-}
-
-# means by treatment cohort
-cohorts = dat[, .(dep_var = mean(dep_var)), by=.(cohort_year, year)]
-
-years <- c(
-  "#CC6677" = 1986,
-  "#332288" = 1992,
-  "#DDCC77" = 1998,
-  "#117733" = 2004
-) 
-
-for (y in years) {
-  abline(v   = y,
-         col = names(years)[years==y],
-         lwd = 3)
-  lines(x   = cohorts[cohort_year==y]$year,
-        y   = cohorts[cohort_year==y]$dep_var,
-        col = names(years)[years==y],
-        lwd = 3)
-}
-```
-
-```r
-# simulate data
-dat = make_data()
-
-# drop 2004 treatment
-dat = dat[year <= 2003]
-
-# years since/to treatment
-dat[, rel_year := year - cohort_year]
-min_year = dat[cohort_year==2004, min(rel_year)]
-max_year = dat[cohort_year==2004, max(rel_year)]
-
-# identification requires dropping two dummies
-# dat[, rel_year := fifelse(!rel_year %in% c(min_year, -1), as.character(rel_year), "omitted")][
-    # , rel_year := factor(rel_year)][
-    # , rel_year := relevel(rel_year, ref=c("omitted")]
-dat[, rel_year := factor(rel_year, sort(unique(rel_year)))]
-
-# regression model
-f = dep_var ~ rel_year | unit + year
-mod = feols(f, data=dat)
-
-# clean results
-out = data.table("term" = names(coef(mod)), "estimate" = coef(mod))
-out = out[ , term := as.numeric(gsub(".*year", "", term))]
-out = out[term %in% -5:5]
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("# simulate data\ndat = make_data()\n\n# drop 2004 treatment\ndat = dat[year <= 2003]\n\n# years since/to treatment\ndat[, rel_year := year - cohort_year]\nmin_year = dat[cohort_year==2004, min(rel_year)]\nmax_year = dat[cohort_year==2004, max(rel_year)]\n\n# identification requires dropping two dummies\n# dat[, rel_year := fifelse(!rel_year %in% c(min_year, -1), as.character(rel_year), \"omitted\")][\n    # , rel_year := factor(rel_year)][\n    # , rel_year := relevel(rel_year, ref=c(\"omitted\")]\ndat[, rel_year := factor(rel_year, sort(unique(rel_year)))]\n\n# regression model\nf = dep_var ~ rel_year | unit + year\nmod = feols(f, data=dat)\n\n# clean results\nout = data.table(\"term\" = names(coef(mod)), \"estimate\" = coef(mod))\nout = out[ , term := as.numeric(gsub(\".*year\", \"\", term))]\nout = out[term %in% -5:5]\n", block: true, lang: "r"))
 
 = Plot results
 <plot-results>
-```r
-# event study estimates
-plot(x    = out$term,
-     y    = out$estimate, 
-     pch=20,
-     xlim = c(-5, 5),
-     ylim = c(-.5, 1.5),
-     xlab = "Relative time",
-     ylab = "Estimate")
-
-# truth
-truth = data.table(term=-5:5)
-truth[, estimate := fifelse(term >= 0, (term + 1) * .3, 0)]
-lines(x   = truth$term,
-      y   = truth$estimate,
-      col = "#CC6677",
-      lty = "dashed")
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("# event study estimates\nplot(x    = out$term,\n     y    = out$estimate, \n     pch=20,\n     xlim = c(-5, 5),\n     ylim = c(-.5, 1.5),\n     xlab = \"Relative time\",\n     ylab = \"Estimate\")\n\n# truth\ntruth = data.table(term=-5:5)\ntruth[, estimate := fifelse(term >= 0, (term + 1) * .3, 0)]\nlines(x   = truth$term,\n      y   = truth$estimate,\n      col = \"#CC6677\",\n      lty = \"dashed\")\n", block: true, lang: "r"))

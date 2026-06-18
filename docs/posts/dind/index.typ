@@ -1,4 +1,4 @@
-#import "@preview/calepin:0.0.1" as calepin
+#import "/.calepin/calepin.typ" as calepin
 
 #calepin.setup(
   echo: true,
@@ -9,6 +9,7 @@
 
 #set document(title: [Event-study DiD with staggered treatment design], author: "Vincent Arel-Bundock")
 #metadata((title: "Event-study DiD with staggered treatment design", author: "Vincent Arel-Bundock", date: "2020-08-02", kind: "post", hidden: true)) <website-metadata>
+
 ```r
 #| echo: false
 noalign <- function(x) {

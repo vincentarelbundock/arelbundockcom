@@ -1,3 +1,4 @@
+#import "/.calepin/calepin.typ" as calepin_runtime
 #import "/.calepin/calepin.typ" as calepin
 
 #calepin.setup(
@@ -9,24 +10,7 @@
 
 #set document(title: [Consistent figures in Quarto], author: "Vincent Arel-Bundock")
 #metadata((title: "Consistent figures in Quarto", author: "Vincent Arel-Bundock", date: "2024-07-23", kind: "post", hidden: true)) <website-metadata>
-```r
-#| echo: false
-noalign <- function(x) {
-    x <- tinytable::theme_tinytable(x)
-    fn <- function(table) {
-        if (table@output != "typst") {
-            return(table)
-        }
-        tab <- unlist(strsplit(table@table_string, "\\n"))
-        idx <- grepl("^\\s*#align\\(center, \\[\\s*$|^\\s*\\]\\) // end align\\s*$", tab)
-        table@table_string <- paste(tab[!idx], collapse = "\n")
-        return(table)
-    }
-    x <- tinytable::style_tt(x, finalize = fn)
-    return(x)
-}
-options(tinytable_tt_theme = noalign)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: false\nnoalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n", block: true, lang: "r"))
 
 = Consistent figures in Quarto
 I've been struggling to correctly size my `ggplot2` or `base` plots in
@@ -43,15 +27,7 @@ of steps. For discussion, see the links at the bottom of the post.
 <step-1-defaults>
 Set reasonable document-wide defaults:
 
-```r
-#| eval: false
-knitr::opts_chunk$set(
-    out.width = "70%", # enough room to breath
-    fig.width = 6,     # reasonable size
-    fig.asp = 0.618,   # golden ratio
-    fig.align = "center" # mostly what I want
-)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| eval: false\nknitr::opts_chunk$set(\n    out.width = \"70%\", # enough room to breath\n    fig.width = 6,     # reasonable size\n    fig.asp = 0.618,   # golden ratio\n    fig.align = \"center\" # mostly what I want\n)\n", block: true, lang: "r"))
 
 = Step 2: Aspect ratio
 <step-2-aspect-ratio>
@@ -77,19 +53,13 @@ figure to take. This is defined in terms of percentage by the
 Second, use the `out2fig()` calculator to figure out what value of
 `fig-width` to select:
 
-```r
-out2fig = function(out.width, out.width.default = 0.7, fig.width.default = 6) {
-    fig.width.default * out.width / out.width.default 
-}
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("out2fig = function(out.width, out.width.default = 0.7, fig.width.default = 6) {\n    fig.width.default * out.width / out.width.default \n}\n", block: true, lang: "r"))
 
 For example, if you use the same defaults as me and want a figure to
 take up 95% of horizontal space in your document, set the `fig-width`
 chunk option to:
 
-```r
-out2fig(0.95)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("out2fig(0.95)\n", block: true, lang: "r"))
 
 #raw("{verbatim} ```r #| fig-device-aspect: .7 #| fig-width: 95% #| fig-device-width: 8.142857 plot(hp ~ mpg, data = mtcars) ```")
 

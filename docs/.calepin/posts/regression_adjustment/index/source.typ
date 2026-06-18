@@ -1,3 +1,4 @@
+#import "/.calepin/calepin.typ" as calepin_runtime
 #import "/.calepin/calepin.typ" as calepin
 
 #calepin.setup(
@@ -9,24 +10,7 @@
 
 #set document(title: [Regression adjustment in experiments], author: "Vincent Arel-Bundock")
 #metadata((title: "Regression adjustment in experiments", author: "Vincent Arel-Bundock", date: "2021-02-07", kind: "post", hidden: true)) <website-metadata>
-```r
-#| echo: false
-noalign <- function(x) {
-    x <- tinytable::theme_tinytable(x)
-    fn <- function(table) {
-        if (table@output != "typst") {
-            return(table)
-        }
-        tab <- unlist(strsplit(table@table_string, "\\n"))
-        idx <- grepl("^\\s*#align\\(center, \\[\\s*$|^\\s*\\]\\) // end align\\s*$", tab)
-        table@table_string <- paste(tab[!idx], collapse = "\n")
-        return(table)
-    }
-    x <- tinytable::style_tt(x, finalize = fn)
-    return(x)
-}
-options(tinytable_tt_theme = noalign)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: false\nnoalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n", block: true, lang: "r"))
 
 = Regression adjustment in experiments
 The other day,
@@ -124,21 +108,12 @@ $ Y = gamma_0 + gamma_1 W + gamma_2 X_1 + gamma_3 W dot.op\(X_1 - macron(X)_1\)+
 where $macron(X)_1\,macron(X)_2$ are the covariates' means. All of these
 models are very easy to estimate in `R`:
 
-```r
-#| eval: false
-lm(Y ~ W)
-lm(Y ~ W + X1 + X2)
-lm(Y ~ W * I(X1 - mean(X1)) + W * I(X2 - mean(X2)))
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| eval: false\nlm(Y ~ W)\nlm(Y ~ W + X1 + X2)\nlm(Y ~ W * I(X1 - mean(X1)) + W * I(X2 - mean(X2)))\n", block: true, lang: "r"))
 
 Packages like `estimatr` allow users to estimate the interacted and
 demeaned specification even more easily:
 
-```r
-#| eval: false
-library(estimatr)
-lm_lin(Y ~ W, ~X1 + X2)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| eval: false\nlibrary(estimatr)\nlm_lin(Y ~ W, ~X1 + X2)\n", block: true, lang: "r"))
 
 = Simulation replication
 <simulation-replication>
@@ -173,149 +148,8 @@ standard regression adjustment tends to outperform the simple difference
 in means, but the situation is reversed when there is strong
 heterogeneity.
 
-```r
-#| label: fig-negiwooldridge
-#| fig-device-aspect: 1.3
-#| echo: false
-#| fig-width: 100%
-#| fig-caption: Replication of the Monte Carlo simulation in Negi and Wooldridge (2020).
-library(data.table)
-library(ggplot2)
-library(wesanderson)
-
-dat = fread("regression_adjustment.csv")[
-  , N := factor(paste0("N = ", N), 
-                c("N = 100", "N = 500", "N = 1000"))][
-  , heterogeneity := factor(heterogeneity, 
-                            c("None", "Mild", "Strong"))][
-  , model := fcase(model == "sdim", "Difference in Means",
-                   model == "ra", "Regression Adjustment",
-                   model == "lin", "Lin (2013)")]
-
-ggplot(dat, aes(rho, rmse, color = model)) +
-  geom_line() +
-  facet_grid(heterogeneity ~ N, scales = "free_y") +
-  labs(x = "ρ", y = "RMSE", color = "") +
-  theme_minimal() +
-  theme(legend.position = "top") +
-  scale_color_manual(values = wes_palette("BottleRocket2"))
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| label: fig-negiwooldridge\n#| fig-device-aspect: 1.3\n#| echo: false\n#| fig-width: 100%\n#| fig-caption: Replication of the Monte Carlo simulation in Negi and Wooldridge (2020).\nlibrary(data.table)\nlibrary(ggplot2)\nlibrary(wesanderson)\n\ndat = fread(\"regression_adjustment.csv\")[\n  , N := factor(paste0(\"N = \", N), \n                c(\"N = 100\", \"N = 500\", \"N = 1000\"))][\n  , heterogeneity := factor(heterogeneity, \n                            c(\"None\", \"Mild\", \"Strong\"))][\n  , model := fcase(model == \"sdim\", \"Difference in Means\",\n                   model == \"ra\", \"Regression Adjustment\",\n                   model == \"lin\", \"Lin (2013)\")]\n\nggplot(dat, aes(rho, rmse, color = model)) +\n  geom_line() +\n  facet_grid(heterogeneity ~ N, scales = \"free_y\") +\n  labs(x = \"ρ\", y = \"RMSE\", color = \"\") +\n  theme_minimal() +\n  theme(legend.position = \"top\") +\n  scale_color_manual(values = wes_palette(\"BottleRocket2\"))\n", block: true, lang: "r"))
 
 = Simulation code
 <simulation-code>
-```r
-#| eval: false
-library('MASS')
-library('estimatr')
-library('data.table')
-library('future.apply')
-plan(multicore, workers = 5)
-
-simulate = function(
-  N = 100,
-  rho = 0.1,
-  heterogeneity = "Strong") {
-
-  # coefficient heterogeneity
-  gamma = list(
-    None = list(
-      Y0 = c(2, 2, -2, -.05, -.02, .3),
-      Y1 = c(3, 2, -2, -.05, -.02, .3)),
-    Mild = list(
-      Y0 = c(2, 2, -2, -.05, -.02, .3),
-      Y1 = c(3, 1, -1, -.05, -.03, -.6)),
-    Strong = list(
-      Y0 = c(0, 1, -1, -.05, .02, .6),
-      Y1 = c(1, -1, 1.5, .03, -.02, -.6)))
-
-  g0 = gamma[[heterogeneity]]$Y0
-  g1 = gamma[[heterogeneity]]$Y1
-
-  # correlated covariates
-  dat = data.table(mvrnorm(
-    n = N, 
-    mu = c(1, 2), 
-    Sigma = matrix(c(2, .5, .5, 3), ncol = 2)))
-  colnames(dat) = c("X1", "X2")
-
-  # treatment 
-  dat[, W := rbinom(N, 1, prob = rho)]
-
-  # outcome
-  Z = model.matrix(~X1 + X2 + I(X1^2) + I(X2^2) + X1:X2, dat)
-  dat[, Y0 := Z %*% g0 + rnorm(N)][
-      , Y1 := Z %*% g1 + rnorm(N)][
-      , Y  := W * Y1 + (1 - W) * Y0]
-
-  return(dat)
-}
-
-
-fit = function(dat) {
-  out = data.table(
-    sdim = dat[, mean(Y[W == 1]) - mean(Y[W == 0])],
-    ra = coef(lm(Y ~ W + X1 + X2, dat))["W"],
-    lin = coef(lm_lin(Y ~ W, ~X1 + X2, dat))["W"]
-  )
-  return(out)
-}
-
-
-montecarlo = function(
-  nsims = 1000,
-  N = 100,
-  rho = 0.1,
-  heterogeneity = "Strong") {
-
-  results = list()
-
-  for (i in 1:nsims) {
-    dat = simulate(
-      N = N,
-      rho = rho, 
-      heterogeneity = heterogeneity)
-
-    out = fit(dat)
-
-    out$idx = i
-    out$N = N
-    out$rho = rho
-    out$heterogeneity = heterogeneity
-
-    results[[i]] = out
-  }
-
-  results = rbindlist(results)
-
-  return(results)
-}
-
-params = CJ(
-  N = c(100, 500, 1000),
-  rho = seq(.1, .9, length.out = 20),
-  heterogeneity = c("Strong", "Mild", "None"))
-
-results = future_Map(
-  montecarlo,
-  nsims = 1000,
-  N = params$N,
-  rho = params$rho,
-  heterogeneity = params$heterogeneity,
-  future.seed = TRUE)
-
-results = rbindlist(results)
-
-results = melt(results,
-  id.vars = c("idx", "N", "rho", "heterogeneity"),
-  variable.name = "model")
-
-results = results[!value %in% c(-Inf, Inf), .(
-  rmse = sqrt(mean((value - 1)^2)),
-  bias = mean(value - 1),
-  sd = sd(value)),
-  by = .(model, N, rho, heterogeneity)]
-
-results[
-  , rmse_relative := rmse / min(rmse),
-  by = .(N, rho, heterogeneity)]
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| eval: false\nlibrary('MASS')\nlibrary('estimatr')\nlibrary('data.table')\nlibrary('future.apply')\nplan(multicore, workers = 5)\n\nsimulate = function(\n  N = 100,\n  rho = 0.1,\n  heterogeneity = \"Strong\") {\n\n  # coefficient heterogeneity\n  gamma = list(\n    None = list(\n      Y0 = c(2, 2, -2, -.05, -.02, .3),\n      Y1 = c(3, 2, -2, -.05, -.02, .3)),\n    Mild = list(\n      Y0 = c(2, 2, -2, -.05, -.02, .3),\n      Y1 = c(3, 1, -1, -.05, -.03, -.6)),\n    Strong = list(\n      Y0 = c(0, 1, -1, -.05, .02, .6),\n      Y1 = c(1, -1, 1.5, .03, -.02, -.6)))\n\n  g0 = gamma[[heterogeneity]]$Y0\n  g1 = gamma[[heterogeneity]]$Y1\n\n  # correlated covariates\n  dat = data.table(mvrnorm(\n    n = N, \n    mu = c(1, 2), \n    Sigma = matrix(c(2, .5, .5, 3), ncol = 2)))\n  colnames(dat) = c(\"X1\", \"X2\")\n\n  # treatment \n  dat[, W := rbinom(N, 1, prob = rho)]\n\n  # outcome\n  Z = model.matrix(~X1 + X2 + I(X1^2) + I(X2^2) + X1:X2, dat)\n  dat[, Y0 := Z %*% g0 + rnorm(N)][\n      , Y1 := Z %*% g1 + rnorm(N)][\n      , Y  := W * Y1 + (1 - W) * Y0]\n\n  return(dat)\n}\n\n\nfit = function(dat) {\n  out = data.table(\n    sdim = dat[, mean(Y[W == 1]) - mean(Y[W == 0])],\n    ra = coef(lm(Y ~ W + X1 + X2, dat))[\"W\"],\n    lin = coef(lm_lin(Y ~ W, ~X1 + X2, dat))[\"W\"]\n  )\n  return(out)\n}\n\n\nmontecarlo = function(\n  nsims = 1000,\n  N = 100,\n  rho = 0.1,\n  heterogeneity = \"Strong\") {\n\n  results = list()\n\n  for (i in 1:nsims) {\n    dat = simulate(\n      N = N,\n      rho = rho, \n      heterogeneity = heterogeneity)\n\n    out = fit(dat)\n\n    out$idx = i\n    out$N = N\n    out$rho = rho\n    out$heterogeneity = heterogeneity\n\n    results[[i]] = out\n  }\n\n  results = rbindlist(results)\n\n  return(results)\n}\n\nparams = CJ(\n  N = c(100, 500, 1000),\n  rho = seq(.1, .9, length.out = 20),\n  heterogeneity = c(\"Strong\", \"Mild\", \"None\"))\n\nresults = future_Map(\n  montecarlo,\n  nsims = 1000,\n  N = params$N,\n  rho = params$rho,\n  heterogeneity = params$heterogeneity,\n  future.seed = TRUE)\n\nresults = rbindlist(results)\n\nresults = melt(results,\n  id.vars = c(\"idx\", \"N\", \"rho\", \"heterogeneity\"),\n  variable.name = \"model\")\n\nresults = results[!value %in% c(-Inf, Inf), .(\n  rmse = sqrt(mean((value - 1)^2)),\n  bias = mean(value - 1),\n  sd = sd(value)),\n  by = .(model, N, rho, heterogeneity)]\n\nresults[\n  , rmse_relative := rmse / min(rmse),\n  by = .(N, rho, heterogeneity)]\n", block: true, lang: "r"))

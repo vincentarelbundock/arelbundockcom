@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.14",
+  "calepin_version": "0.0.19",
   "input": "posts/regression_adjustment/index.typ",
   "chunks": {
     "chunk-1": {
@@ -106,6 +106,14 @@
         "kind": null
       },
       "items": [
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/regression_adjustment/index/figures/fig-negiwooldridge.svg"
+            }
+          }
+        },
         {
           "type": "diagnostic",
           "text": "package ‘data.table’ was built under R version 4.5.2\npackage ‘ggplot2’ was built under R version 4.5.2\nRemoved 7 rows containing missing values or values outside the scale range\n(`geom_line()`).",

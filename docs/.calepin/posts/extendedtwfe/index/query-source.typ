@@ -1,5 +1,4 @@
-#import "/.calepin/query-html.typ" as html
-
+#import "/.calepin/calepin.typ" as calepin_runtime
 #import "/.calepin/calepin.typ" as calepin
 
 #calepin.setup(
@@ -11,24 +10,7 @@
 
 #set document(title: [Staggered Difference-in-Differences with Two-Way Fixed Effects and Interactions], author: "Vincent Arel-Bundock")
 #metadata((title: "Staggered Difference-in-Differences with Two-Way Fixed Effects and Interactions", author: "Vincent Arel-Bundock", date: "2021-09-30", kind: "post", hidden: true)) <website-metadata>
-```r
-#| echo: false
-noalign <- function(x) {
-    x <- tinytable::theme_tinytable(x)
-    fn <- function(table) {
-        if (table@output != "typst") {
-            return(table)
-        }
-        tab <- unlist(strsplit(table@table_string, "\\n"))
-        idx <- grepl("^\\s*#align\\(center, \\[\\s*$|^\\s*\\]\\) // end align\\s*$", tab)
-        table@table_string <- paste(tab[!idx], collapse = "\n")
-        return(table)
-    }
-    x <- tinytable::style_tt(x, finalize = fn)
-    return(x)
-}
-options(tinytable_tt_theme = noalign)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: false\nnoalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n", block: true, lang: "r"))
 
 = Staggered Difference-in-Differences with Two-Way Fixed Effects and Interactions
 Recently, Wooldridge shared a working paper titled
@@ -92,42 +74,7 @@ have a few interesting features:
   cumulatively from the year of treatment (see `cumsum` in the code
   below).
 
-```r
-#| message: false
-library("did")
-library("broom")
-library("fixest")
-library("ggplot2")
-library("data.table")
-
-simulation6 = function() {
-  dat = CJ(firm = 1:1000, year = 1980:2015)     [
-    , time_fe := rnorm(1, sd = .5), by = "year"][
-    , unit_fe := rnorm(1, sd = .5), by = "firm"][
-    , state := sample(1:50, 1), by = "firm"    ]
-
-  setkey(dat, state, firm, year)
-
-  treatment_groups = data.table(
-    state = c(1, 18, 35),
-    cohort = c(1989, 1998, 2007),
-    hat_gamma = c(.5, .3, .1))
-  dat = treatment_groups[dat, roll = TRUE, on = "state"]
-
-  dat                                                [
-    , treat  := as.numeric(year >= cohort)          ][
-    , gamma  := rnorm(.N, mean = hat_gamma, sd = .2)][
-    , tau    := fifelse(treat == 1, gamma, 0)       ][
-    , cumtau := cumsum(tau), by = "firm"            ][
-    , error  := rnorm(.N, 0, .5)                    ][
-    , y := unit_fe + time_fe + cumtau + error       ][
-    , time_to_treat := year - cohort                ]
-
-  return(dat)
-}
-
-dat = simulation6()
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| message: false\nlibrary(\"did\")\nlibrary(\"broom\")\nlibrary(\"fixest\")\nlibrary(\"ggplot2\")\nlibrary(\"data.table\")\n\nsimulation6 = function() {\n  dat = CJ(firm = 1:1000, year = 1980:2015)     [\n    , time_fe := rnorm(1, sd = .5), by = \"year\"][\n    , unit_fe := rnorm(1, sd = .5), by = \"firm\"][\n    , state := sample(1:50, 1), by = \"firm\"    ]\n\n  setkey(dat, state, firm, year)\n\n  treatment_groups = data.table(\n    state = c(1, 18, 35),\n    cohort = c(1989, 1998, 2007),\n    hat_gamma = c(.5, .3, .1))\n  dat = treatment_groups[dat, roll = TRUE, on = \"state\"]\n\n  dat                                                [\n    , treat  := as.numeric(year >= cohort)          ][\n    , gamma  := rnorm(.N, mean = hat_gamma, sd = .2)][\n    , tau    := fifelse(treat == 1, gamma, 0)       ][\n    , cumtau := cumsum(tau), by = \"firm\"            ][\n    , error  := rnorm(.N, 0, .5)                    ][\n    , y := unit_fe + time_fe + cumtau + error       ][\n    , time_to_treat := year - cohort                ]\n\n  return(dat)\n}\n\ndat = simulation6()\n", block: true, lang: "r"))
 
 = Estimation
 <estimation>
@@ -135,61 +82,23 @@ With the dataset in hand, we use the `fixest` package to estimate a TWFE
 model in which the treatment indicator is interacted with both
 time-to-treatment dummies and cohort dummies:
 
-```r
-etwfe = feols(y ~ treat : factor(time_to_treat) : factor(cohort) | firm + year, data = dat)
-
-# Clean the results
-etwfe = as.data.table(tidy(etwfe))
-etwfe = etwfe[
-    , .(term = term, etwfe = estimate)][
-    , group := as.numeric(gsub(".*cohort.", "", term))][
-    , year := as.numeric(gsub(".*time_to_treat.(\\d+).*", "\\1", term)) + group][
-    , .(group, year, etwfe)]
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("etwfe = feols(y ~ treat : factor(time_to_treat) : factor(cohort) | firm + year, data = dat)\n\n# Clean the results\netwfe = as.data.table(tidy(etwfe))\netwfe = etwfe[\n    , .(term = term, etwfe = estimate)][\n    , group := as.numeric(gsub(\".*cohort.\", \"\", term))][\n    , year := as.numeric(gsub(\".*time_to_treat.(\\\\d+).*\", \"\\\\1\", term)) + group][\n    , .(group, year, etwfe)]\n", block: true, lang: "r"))
 
 We use the `did` package to apply the Callaway and Sant'Anna (2021)
 strategy to estimate group-time ATT:
 
-```r
-csa = att_gt(
-    yname = "y",
-    gname = "cohort",
-    idname = "firm",
-    tname = "year",
-    control_group = "notyettreated",
-    data = dat)
-
-# Clean the results
-csa = data.table(group = csa$group, year = csa$t, csa = csa$att)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("csa = att_gt(\n    yname = \"y\",\n    gname = \"cohort\",\n    idname = \"firm\",\n    tname = \"year\",\n    control_group = \"notyettreated\",\n    data = dat)\n\n# Clean the results\ncsa = data.table(group = csa$group, year = csa$t, csa = csa$att)\n", block: true, lang: "r"))
 
 Finally, we merge the results from those two strategies and plot
 group-time ATT estimates across time for two cohorts:
 
-```r
-# merge the TWFE and CSA results
-results = merge(etwfe, csa, by = c("group", "year"))
-colnames(results) = c("Cohort", "Year", "TWFE w/ interactions", "CSA (2021)")
-results[, Cohort := factor(Cohort)]
-
-dat_plot = melt(results, id.vars = c("Cohort", "Year"))
-ggplot(dat_plot, aes(Year, value, color = variable, linetype = Cohort)) +
-  geom_line(size = 1.4) +
-  theme_minimal() +
-  labs(x = "Year", y = "ATT", color = "Estimator", linetype = "Cohort")
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("# merge the TWFE and CSA results\nresults = merge(etwfe, csa, by = c(\"group\", \"year\"))\ncolnames(results) = c(\"Cohort\", \"Year\", \"TWFE w/ interactions\", \"CSA (2021)\")\nresults[, Cohort := factor(Cohort)]\n\ndat_plot = melt(results, id.vars = c(\"Cohort\", \"Year\"))\nggplot(dat_plot, aes(Year, value, color = variable, linetype = Cohort)) +\n  geom_line(size = 1.4) +\n  theme_minimal() +\n  labs(x = \"Year\", y = \"ATT\", color = \"Estimator\", linetype = \"Cohort\")\n", block: true, lang: "r"))
 
 The estimates are so similar that lines are hard to distinguish
 visually. But we can see how close the two sets of results really are by
 plotting them against each other:
 
-```r
-ggplot(results, aes(`TWFE w/ interactions`, `CSA (2021)`, color = Cohort)) +
-  geom_point(size = 2) +
-  geom_abline(intercept = 0, slope = 1) +
-  labs(title = "On the 45 degree line, estimates of the group-time ATT\nare identical under the two strategies.") +
-  theme_minimal()
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("ggplot(results, aes(`TWFE w/ interactions`, `CSA (2021)`, color = Cohort)) +\n  geom_point(size = 2) +\n  geom_abline(intercept = 0, slope = 1) +\n  labs(title = \"On the 45 degree line, estimates of the group-time ATT\\nare identical under the two strategies.\") +\n  theme_minimal()\n", block: true, lang: "r"))
 
 That's all I have to show you today. To reiterate, there is a bunch more
 stuff in the Wooldridge paper and, frankly, I haven't digested all of it
@@ -205,112 +114,17 @@ Adapted from Baker via Chabé-Ferret:
 
 \/https:/\/chabefer.github.io/STCI/NE.html\#difference-in-differences-with-instrumental-variables
 
-```r
-#| message: false
-#| warning: false
-library(fixest)
-library(broom)
-library(tidyverse)
-library(ggokabeito)
-theme_set(theme_minimal())
-scale_colour_discrete <- scale_colour_okabe_ito
-scale_fill_discrete <- scale_fill_okabe_ito
-
-# set seed
-set.seed(20200403)
-# Fixed Effects ------------------------------------------------
-# unit fixed effects
-unit <- tibble(
-unit = 1:1000, 
-unit_fe = rnorm(1000, 0, 1),
-# generate state
-state = sample(1:40, 1000, replace = TRUE),
-# generate treatment effect
-mu = rnorm(1000, 0.3, 0.2))
-
-# year fixed effects 
-year <- tibble(
-year = 1980:2010,
-year_fe = rnorm(31, 0, 1))
-
-# Trend Break -------------------------------------------------------------
-# Put the states into treatment groups
-treat_taus <- tibble(
-  # sample the states randomly
-  state = sample(1:40, 40, replace = FALSE),
-  # place the randomly sampled states into five treatment groups G_g
-  cohort_year = sort(rep(c(1982, 1991, 1998, 2004), 10)))
-
-# make main dataset
-# full interaction of unit X year 
-dat <- expand_grid(unit = 1:1000, year = 1980:2010) %>% 
-  left_join(., unit, by = "unit") %>% 
-  left_join(., year, by = "year") %>% 
-  left_join(., treat_taus, by = "state") %>% 
-  # make error term and get treatment indicators and treatment effects
-  mutate(error = rnorm(31000, 0, 0.5),
-         treat = ifelse(year >= cohort_year, 1, 0),
-         tau = ifelse(treat == 1, mu, 0)) %>% 
-  # calculate cumulative treatment effects
-  group_by(unit) %>% 
-  mutate(tau_cum = cumsum(tau)) %>% 
-  ungroup() %>% 
-  # calculate the dep variable
-  mutate(dep_var = unit_fe + year_fe + tau_cum + error,
-         w = as.numeric(year >= cohort_year))
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| message: false\n#| warning: false\nlibrary(fixest)\nlibrary(broom)\nlibrary(tidyverse)\nlibrary(ggokabeito)\ntheme_set(theme_minimal())\nscale_colour_discrete <- scale_colour_okabe_ito\nscale_fill_discrete <- scale_fill_okabe_ito\n\n# set seed\nset.seed(20200403)\n# Fixed Effects ------------------------------------------------\n# unit fixed effects\nunit <- tibble(\nunit = 1:1000, \nunit_fe = rnorm(1000, 0, 1),\n# generate state\nstate = sample(1:40, 1000, replace = TRUE),\n# generate treatment effect\nmu = rnorm(1000, 0.3, 0.2))\n\n# year fixed effects \nyear <- tibble(\nyear = 1980:2010,\nyear_fe = rnorm(31, 0, 1))\n\n# Trend Break -------------------------------------------------------------\n# Put the states into treatment groups\ntreat_taus <- tibble(\n  # sample the states randomly\n  state = sample(1:40, 40, replace = FALSE),\n  # place the randomly sampled states into five treatment groups G_g\n  cohort_year = sort(rep(c(1982, 1991, 1998, 2004), 10)))\n\n# make main dataset\n# full interaction of unit X year \ndat <- expand_grid(unit = 1:1000, year = 1980:2010) %>% \n  left_join(., unit, by = \"unit\") %>% \n  left_join(., year, by = \"year\") %>% \n  left_join(., treat_taus, by = \"state\") %>% \n  # make error term and get treatment indicators and treatment effects\n  mutate(error = rnorm(31000, 0, 0.5),\n         treat = ifelse(year >= cohort_year, 1, 0),\n         tau = ifelse(treat == 1, mu, 0)) %>% \n  # calculate cumulative treatment effects\n  group_by(unit) %>% \n  mutate(tau_cum = cumsum(tau)) %>% \n  ungroup() %>% \n  # calculate the dep variable\n  mutate(dep_var = unit_fe + year_fe + tau_cum + error,\n         w = as.numeric(year >= cohort_year))\n", block: true, lang: "r"))
 
 == Model
 <model>
 Adapted from Wooldridge (2021)
 
-```r
-#| message: false
-#| warning: false
-mod <- feols(dep_var ~
-             w : i(cohort_year, i.year) +
-             i(year) |
-             unit,
-             data = dat)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| message: false\n#| warning: false\nmod <- feols(dep_var ~\n             w : i(cohort_year, i.year) +\n             i(year) |\n             unit,\n             data = dat)\n", block: true, lang: "r"))
 
 == Results
 <results>
-```r
-#| message: false
-#| warning: false
-cohorts <- c(as.character(sort(unique(dat$cohort_year))), NA)
-
-res <- mod %>%
-    # extract
-    tidy(conf.int = TRUE) %>%
-    # ignore year dummies
-    filter(grepl("^w", term)) %>%
-    # cleanup
-    separate(term, sep = "::", into = c(NA, "cohort", "year")) %>%
-    mutate(cohort = gsub(":.*", "", cohort),
-           year = as.numeric(year),
-           time_to_treatment = year - as.numeric(cohort)) %>%
-    # ATTs are available for a cohort only until the next cohort gets treated
-    mutate(cohort_next = as.numeric(cohorts[match(cohort, cohorts) + 1])) %>%
-    filter(year < cohort_next)
-
-ggplot(res, aes(x = time_to_treatment,
-                y = estimate,
-                ymin = conf.low,
-                ymax = conf.high,
-                color = cohort)) +
-    # Baker simulation:
-    # tau is a random variable equal with mean 0.3
-    # cumsum(tau) = ATT
-    geom_abline(intercept = .3, slope = .3) +
-    geom_pointrange() +
-    labs(x = "Time to treatment",
-         y = "ATT",
-         color = "Cohort",
-         title = "Group-Time ATTs estimated using TWFE & Interactions.",
-         subtitle = "The black line shows the truth.")
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| message: false\n#| warning: false\ncohorts <- c(as.character(sort(unique(dat$cohort_year))), NA)\n\nres <- mod %>%\n    # extract\n    tidy(conf.int = TRUE) %>%\n    # ignore year dummies\n    filter(grepl(\"^w\", term)) %>%\n    # cleanup\n    separate(term, sep = \"::\", into = c(NA, \"cohort\", \"year\")) %>%\n    mutate(cohort = gsub(\":.*\", \"\", cohort),\n           year = as.numeric(year),\n           time_to_treatment = year - as.numeric(cohort)) %>%\n    # ATTs are available for a cohort only until the next cohort gets treated\n    mutate(cohort_next = as.numeric(cohorts[match(cohort, cohorts) + 1])) %>%\n    filter(year < cohort_next)\n\nggplot(res, aes(x = time_to_treatment,\n                y = estimate,\n                ymin = conf.low,\n                ymax = conf.high,\n                color = cohort)) +\n    # Baker simulation:\n    # tau is a random variable equal with mean 0.3\n    # cumsum(tau) = ATT\n    geom_abline(intercept = .3, slope = .3) +\n    geom_pointrange() +\n    labs(x = \"Time to treatment\",\n         y = \"ATT\",\n         color = \"Cohort\",\n         title = \"Group-Time ATTs estimated using TWFE & Interactions.\",\n         subtitle = \"The black line shows the truth.\")\n", block: true, lang: "r"))
 
 Notes:
 

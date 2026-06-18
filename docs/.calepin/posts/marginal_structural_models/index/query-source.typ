@@ -1,5 +1,4 @@
-#import "/.calepin/query-html.typ" as html
-
+#import "/.calepin/calepin.typ" as calepin_runtime
 #import "/.calepin/calepin.typ" as calepin
 
 #calepin.setup(
@@ -11,24 +10,7 @@
 
 #set document(title: [Marginal Structural Models: A Simulation With `R` and `data.table`], author: "Vincent Arel-Bundock")
 #metadata((title: "Marginal Structural Models: A Simulation With `R` and `data.table`", author: "Vincent Arel-Bundock", date: "2021-01-15", kind: "post", hidden: true)) <website-metadata>
-```r
-#| echo: false
-noalign <- function(x) {
-    x <- tinytable::theme_tinytable(x)
-    fn <- function(table) {
-        if (table@output != "typst") {
-            return(table)
-        }
-        tab <- unlist(strsplit(table@table_string, "\\n"))
-        idx <- grepl("^\\s*#align\\(center, \\[\\s*$|^\\s*\\]\\) // end align\\s*$", tab)
-        table@table_string <- paste(tab[!idx], collapse = "\n")
-        return(table)
-    }
-    x <- tinytable::style_tt(x, finalize = fn)
-    return(x)
-}
-options(tinytable_tt_theme = noalign)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: false\nnoalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n", block: true, lang: "r"))
 
 = Marginal Structural Models: A Simulation With `R` and `data.table`
 Andrew Heiss recently published a series of
@@ -49,12 +31,7 @@ notebook has four objectives:
 This image is taken from \@BlaGly2018 and describes the data generating
 process that the authors consider in their simulations:
 
-```r
-#| echo: false
-#| fig-width: 85%
-#| fig-align: center
-knitr::include_graphics("BlaGly_dag.png")
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: false\n#| fig-width: 85%\n#| fig-align: center\nknitr::include_graphics(\"BlaGly_dag.png\")\n", block: true, lang: "r"))
 
 In this DAG, $Y$ is the dependent variable, $X$ is the explanator, $Z$
 is a time-varying confounder, and $U$ is a time-invariant unit-specific
@@ -99,109 +76,16 @@ replications and many different data generating processes.
 
 We will use only two packages for this:
 
-```r
-#| echo: true
-library(data.table)
-library(ggplot2)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: true\nlibrary(data.table)\nlibrary(ggplot2)\n", block: true, lang: "r"))
 
 = Data simulation
 <data-simulation>
 The data generating process follows these rules:#footnote[This is a
 screenshot from the supplementary materials available at DataVerse.]
 
-```r
-#| echo: false
-#| fig-width: 70%
-#| fig-align: center
-knitr::include_graphics("BlaGly_equations.png")
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: false\n#| fig-width: 70%\n#| fig-align: center\nknitr::include_graphics(\"BlaGly_equations.png\")\n", block: true, lang: "r"))
 
-```r
-#| echo: true
-#| fig-width: 100%
-#| fig-align: center
-sim = function(
-  N       = 10,     # number of units
-  T       = 10,     # number of time periods
-  gamma   = -0.5) { # effect of X on Z
-
-  # hardcoded values from Blackwell and Glynn's replication file
-  mu_1_1   = 0               # effect of X_l1 on Y
-  mu_2_01  = -0.1            # effect of X on Y
-  mu_2_11  = -0.1            # effect of X * X_l1 on Y
-  alpha1 = c(-0.23, 2.5)     # initial value of X
-  alpha2 = c(-1.3, 2.5, 1.5) # subsequent values of X
-
-  # store panel data as a bunch of NxT matrices
-  Y = X = Z = matrix(NA_real_, nrow = N, ncol = T)
-
-  # time invariant unit effects
-  U = rnorm(N, sd = .1)
-  eps1 = .8 + .9 * U
-
-  # first time period of each unit
-  Y_00 = eps1 + rnorm(N, sd = .1)
-  Y_01 = eps1 + mu_2_01 + rnorm(N, sd = .1)
-  Y_10 = Y_11 = Y_00
-  Z[, 1] = 1.7 * U + rnorm(N, .4, .1)
-  X_p = boot::inv.logit(alpha1[1] + alpha1[2] * Z)
-  X[, 1] = rbinom(N, 1, prob = X_p)
-  Y[, 1] = Y_01 * X[, 1] + Y_00 * (1 - X[, 1])
-
-  # recursive data generating process
-  for (i in 2:T) {
-
-    # potential outcomes
-    Y_11 = eps1 + mu_1_1 + mu_2_11 + rnorm(N, sd = .1)
-    Y_10 = eps1 + mu_1_1 + rnorm(N, sd = .1)
-    Y_01 = eps1 + mu_2_01 + rnorm(N, sd = .1)
-    Y_00 = eps1 + rnorm(N, sd = .1)
-
-    # potential confounders
-    Z_1 = 1 * gamma + 0.5 + 0.7 * U + rnorm(N, sd = .1)
-    Z_0 = 0 * gamma + 0.5 + 0.7 * U + rnorm(N, sd = .1)
-    Z[, i] = X[, i - 1] * Z_1 + (1 - X[, i - 1]) * Z_0
-    
-    # treatment
-    X_pr = alpha2[1] + alpha2[2] * Z[, i] + alpha2[3] * Y[, i - 1] + rnorm(N)
-    X[, i] = 1 * (X_pr > 0)
-
-    # outcome
-    Y[, i] = # control
-             Y_00 +
-             # effect of lagged X
-             X[, i - 1] * (Y_10 - Y_00) +
-             # effect of contemporaneous X
-             X[, i] * (Y_01 - Y_00) + 
-             # effect of both (TODO: why is it "-"?)
-             X[, i - 1] * X[, i] * ((Y_11 - Y_01) - (Y_10 - Y_00)) 
-  }
-
-  # reshape and combine matrices
-  out = list(X, Y, Z)
-  for (i in 1:3) {
-    out[[i]] = as.data.table(out[[i]])
-    out[[i]][, unit := 1:.N]
-    out[[i]] = melt(out[[i]], id.vars = "unit", variable.name = "time")
-    out[[i]] = out[[i]][, time := as.numeric(gsub("V", "", time))]
-  }
-  colnames(out[[1]])[3] = "X"
-  colnames(out[[2]])[3] = "Y"
-  colnames(out[[3]])[3] = "Z"
-  out = Reduce(function(x, y) merge(x, y, by = c("unit", "time")), out)
-
-  # lags
-  out[, `:=` (
-    Y_l1 = shift(Y),
-    Y_l2 = shift(Y, 2),
-    X_l1 = shift(X),
-    Z_l1 = shift(Z))]
-
-  return(out)
-
-}
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: true\n#| fig-width: 100%\n#| fig-align: center\nsim = function(\n  N       = 10,     # number of units\n  T       = 10,     # number of time periods\n  gamma   = -0.5) { # effect of X on Z\n\n  # hardcoded values from Blackwell and Glynn's replication file\n  mu_1_1   = 0               # effect of X_l1 on Y\n  mu_2_01  = -0.1            # effect of X on Y\n  mu_2_11  = -0.1            # effect of X * X_l1 on Y\n  alpha1 = c(-0.23, 2.5)     # initial value of X\n  alpha2 = c(-1.3, 2.5, 1.5) # subsequent values of X\n\n  # store panel data as a bunch of NxT matrices\n  Y = X = Z = matrix(NA_real_, nrow = N, ncol = T)\n\n  # time invariant unit effects\n  U = rnorm(N, sd = .1)\n  eps1 = .8 + .9 * U\n\n  # first time period of each unit\n  Y_00 = eps1 + rnorm(N, sd = .1)\n  Y_01 = eps1 + mu_2_01 + rnorm(N, sd = .1)\n  Y_10 = Y_11 = Y_00\n  Z[, 1] = 1.7 * U + rnorm(N, .4, .1)\n  X_p = boot::inv.logit(alpha1[1] + alpha1[2] * Z)\n  X[, 1] = rbinom(N, 1, prob = X_p)\n  Y[, 1] = Y_01 * X[, 1] + Y_00 * (1 - X[, 1])\n\n  # recursive data generating process\n  for (i in 2:T) {\n\n    # potential outcomes\n    Y_11 = eps1 + mu_1_1 + mu_2_11 + rnorm(N, sd = .1)\n    Y_10 = eps1 + mu_1_1 + rnorm(N, sd = .1)\n    Y_01 = eps1 + mu_2_01 + rnorm(N, sd = .1)\n    Y_00 = eps1 + rnorm(N, sd = .1)\n\n    # potential confounders\n    Z_1 = 1 * gamma + 0.5 + 0.7 * U + rnorm(N, sd = .1)\n    Z_0 = 0 * gamma + 0.5 + 0.7 * U + rnorm(N, sd = .1)\n    Z[, i] = X[, i - 1] * Z_1 + (1 - X[, i - 1]) * Z_0\n    \n    # treatment\n    X_pr = alpha2[1] + alpha2[2] * Z[, i] + alpha2[3] * Y[, i - 1] + rnorm(N)\n    X[, i] = 1 * (X_pr > 0)\n\n    # outcome\n    Y[, i] = # control\n             Y_00 +\n             # effect of lagged X\n             X[, i - 1] * (Y_10 - Y_00) +\n             # effect of contemporaneous X\n             X[, i] * (Y_01 - Y_00) + \n             # effect of both (TODO: why is it \"-\"?)\n             X[, i - 1] * X[, i] * ((Y_11 - Y_01) - (Y_10 - Y_00)) \n  }\n\n  # reshape and combine matrices\n  out = list(X, Y, Z)\n  for (i in 1:3) {\n    out[[i]] = as.data.table(out[[i]])\n    out[[i]][, unit := 1:.N]\n    out[[i]] = melt(out[[i]], id.vars = \"unit\", variable.name = \"time\")\n    out[[i]] = out[[i]][, time := as.numeric(gsub(\"V\", \"\", time))]\n  }\n  colnames(out[[1]])[3] = \"X\"\n  colnames(out[[2]])[3] = \"Y\"\n  colnames(out[[3]])[3] = \"Z\"\n  out = Reduce(function(x, y) merge(x, y, by = c(\"unit\", \"time\")), out)\n\n  # lags\n  out[, `:=` (\n    Y_l1 = shift(Y),\n    Y_l2 = shift(Y, 2),\n    X_l1 = shift(X),\n    Z_l1 = shift(Z))]\n\n  return(out)\n\n}\n", block: true, lang: "r"))
 
 = Fit function
 <fit-function>
@@ -210,46 +94,7 @@ the original paper. The last is a simple fixed effects model with a
 dummy variable for each unit. In principle, adjusting for unit fixed
 effects should close the backdoor through $U$ and reduce bias.
 
-```r
-#| echo: true
-fit = function(dat) {
-
-  results = list()
-
-  # 1. ADL (t-1)
-  pols = lm(Y ~ X + X_l1 + Y_l1 + Y_l2 + Z + Z_l1, data = dat)
-  co = coef(pols)
-  results[["ADL (t-1)"]] = co["X_l1"] + co["Y_l1"] * co["X"]
-
-  # 2. SNMM (t-1)
-  dat$Ytil = dat$Y - dat$X * coef(pols)["X"]
-  pols2 = lm(Ytil ~ Y_l2 + X_l1 + Z_l1, data = dat) 
-  results[["SNMM (t-1)"]] = coef(pols2)["X_l1"]
-
-  # 3. MSM (t-1)
-  ps.mod = glm(X ~ Y_l1 + Z + X_l1, data = dat, 
-               na.action = na.exclude, family = binomial())
-  num.mod = glm(X ~ X_l1, data = dat, 
-                na.action = na.exclude, family = binomial())
-  pscores = fitted(ps.mod) * dat$X + (1 - fitted(ps.mod)) * (1 - dat$X)
-  nscores = fitted(num.mod) * dat$X + (1 - fitted(num.mod)) * (1 - dat$X)
-  dat[, ws := nscores / pscores][
-      , cws := cumprod(ws), by = unit]
-  msm = lm(Y ~ X + X_l1, data = dat, weights = cws)
-  results[["MSM (t-1)"]] = coef(msm)["X_l1"]
-
-  # 4. Raw (t-1)
-  mod.raw = lm(Y ~ X + X_l1, data = dat)
-  results[["Raw (t-1)"]] = coef(mod.raw)["X_l1"]
-
-  # Extension: Fixed effects
-  mod.fe = lm(Y ~ X + X_l1 + factor(unit), data = dat, warn = FALSE)
-  results[["FE (t-1)"]] = coef(mod.fe)["X_l1"]
-
-  return(results)
-
-}
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: true\nfit = function(dat) {\n\n  results = list()\n\n  # 1. ADL (t-1)\n  pols = lm(Y ~ X + X_l1 + Y_l1 + Y_l2 + Z + Z_l1, data = dat)\n  co = coef(pols)\n  results[[\"ADL (t-1)\"]] = co[\"X_l1\"] + co[\"Y_l1\"] * co[\"X\"]\n\n  # 2. SNMM (t-1)\n  dat$Ytil = dat$Y - dat$X * coef(pols)[\"X\"]\n  pols2 = lm(Ytil ~ Y_l2 + X_l1 + Z_l1, data = dat) \n  results[[\"SNMM (t-1)\"]] = coef(pols2)[\"X_l1\"]\n\n  # 3. MSM (t-1)\n  ps.mod = glm(X ~ Y_l1 + Z + X_l1, data = dat, \n               na.action = na.exclude, family = binomial())\n  num.mod = glm(X ~ X_l1, data = dat, \n                na.action = na.exclude, family = binomial())\n  pscores = fitted(ps.mod) * dat$X + (1 - fitted(ps.mod)) * (1 - dat$X)\n  nscores = fitted(num.mod) * dat$X + (1 - fitted(num.mod)) * (1 - dat$X)\n  dat[, ws := nscores / pscores][\n      , cws := cumprod(ws), by = unit]\n  msm = lm(Y ~ X + X_l1, data = dat, weights = cws)\n  results[[\"MSM (t-1)\"]] = coef(msm)[\"X_l1\"]\n\n  # 4. Raw (t-1)\n  mod.raw = lm(Y ~ X + X_l1, data = dat)\n  results[[\"Raw (t-1)\"]] = coef(mod.raw)[\"X_l1\"]\n\n  # Extension: Fixed effects\n  mod.fe = lm(Y ~ X + X_l1 + factor(unit), data = dat, warn = FALSE)\n  results[[\"FE (t-1)\"]] = coef(mod.fe)[\"X_l1\"]\n\n  return(results)\n\n}\n", block: true, lang: "r"))
 
 = Run the simulation
 <run-the-simulation>
@@ -260,61 +105,17 @@ experiment 5000 times, we would simply change that variable.
 `expand.grid` create a `data.frame` with all the possible combinations
 of the supplied arguments:
 
-```r
-#| echo: true
-# simulation parameters
-params <- expand.grid(
-  ID = 1:100,
-  N = c(20, 30, 50, 100),
-  T = c(20, 50),
-  gamma = c(0, -.5))
-
-head(params)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: true\n# simulation parameters\nparams <- expand.grid(\n  ID = 1:100,\n  N = c(20, 30, 50, 100),\n  T = c(20, 50),\n  gamma = c(0, -.5))\n\nhead(params)\n", block: true, lang: "r"))
 
 Then we define a wrapper function to do all the steps for us and record
 the DGP parameters for each simulation:
 
-```r
-#| echo: true
-montecarlo = function(N, T, gamma) {
-  dat = sim(N = N, T = T, gamma = gamma)
-  res = fit(dat)
-  res[["N"]] = N
-  res[["T"]] = T
-  res[["gamma"]] = ifelse(gamma == 0, 
-                          "Z exogenous", 
-                          "Z endogenous")
-  res
-}
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: true\nmontecarlo = function(N, T, gamma) {\n  dat = sim(N = N, T = T, gamma = gamma)\n  res = fit(dat)\n  res[[\"N\"]] = N\n  res[[\"T\"]] = T\n  res[[\"gamma\"]] = ifelse(gamma == 0, \n                          \"Z exogenous\", \n                          \"Z endogenous\")\n  res\n}\n", block: true, lang: "r"))
 
 Finally, we use the `mcMap` function from the `parallel` package (part
 of base `R`) to run the simulation using 8 cores:
 
-```r
-#| echo: true
-results = parallel::mcMap(
-  montecarlo, 
-  N = params$N, 
-  T = params$T, 
-  gamma = params$gamma, 
-  mc.cores = 8)
-
-# combine and reshape results
-results = rbindlist(results)
-
-results = melt(
-  results, 
-  id.vars = c("N", "T", "gamma"), 
-  variable.name = "Model")
-
-# calculate RMSE
-truth = 0
-results = results[
-  , .(rmse = sqrt(mean((value - truth)^2))), by = .(N, T, gamma, Model)][
-  , T := paste("T =", T)]
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: true\nresults = parallel::mcMap(\n  montecarlo, \n  N = params$N, \n  T = params$T, \n  gamma = params$gamma, \n  mc.cores = 8)\n\n# combine and reshape results\nresults = rbindlist(results)\n\nresults = melt(\n  results, \n  id.vars = c(\"N\", \"T\", \"gamma\"), \n  variable.name = \"Model\")\n\n# calculate RMSE\ntruth = 0\nresults = results[\n  , .(rmse = sqrt(mean((value - truth)^2))), by = .(N, T, gamma, Model)][\n  , T := paste(\"T =\", T)]\n", block: true, lang: "r"))
 
 = Results
 <results>
@@ -323,26 +124,6 @@ close to those in the original article. Success!
 
 Also, as expected, the fixed effects model seems to perform well.
 
-```r
-#| echo: true
-#| fig-caption: New simulation results.
-# plot results
-ggplot(results, aes(N, rmse, color = Model)) +
-  geom_line() +
-  geom_point() +
-  facet_grid(T ~ gamma, scales = "free") + 
-  theme_classic() +
-  labs(y = "RMSE", x = "Number of units") +
-  scale_y_continuous(breaks = c(0, .05, .1, .15), limits = c(0, .15)) +
-  scale_color_manual(values = c("#CC6677", "#332288", "#DDCC77", "#117733",
-                                "#88CCEE", "#882255", "#44AA99", "#999933",
-                                "#AA4499", "#DDDDDD"))
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: true\n#| fig-caption: New simulation results.\n# plot results\nggplot(results, aes(N, rmse, color = Model)) +\n  geom_line() +\n  geom_point() +\n  facet_grid(T ~ gamma, scales = \"free\") + \n  theme_classic() +\n  labs(y = \"RMSE\", x = \"Number of units\") +\n  scale_y_continuous(breaks = c(0, .05, .1, .15), limits = c(0, .15)) +\n  scale_color_manual(values = c(\"#CC6677\", \"#332288\", \"#DDCC77\", \"#117733\",\n                                \"#88CCEE\", \"#882255\", \"#44AA99\", \"#999933\",\n                                \"#AA4499\", \"#DDDDDD\"))\n", block: true, lang: "r"))
 
-```r
-#| echo: false
-#| fig-width: 100%
-#| fig-align: center
-#| fig-caption: Original simulation reported by Blackwell and Glynn (2018)
-knitr::include_graphics("BlaGly_replication.png")
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: false\n#| fig-width: 100%\n#| fig-align: center\n#| fig-caption: Original simulation reported by Blackwell and Glynn (2018)\nknitr::include_graphics(\"BlaGly_replication.png\")\n", block: true, lang: "r"))

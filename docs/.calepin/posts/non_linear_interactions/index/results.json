@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.14",
+  "calepin_version": "0.0.19",
   "input": "posts/non_linear_interactions/index.typ",
   "chunks": {
     "chunk-1": {
@@ -155,6 +155,14 @@
         "kind": null
       },
       "items": [
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/non_linear_interactions/index/figures/chunk-5.svg"
+            }
+          }
+        },
         {
           "type": "diagnostic",
           "text": "`geom_smooth()` using formula = 'y ~ x'\n`geom_smooth()` using method = 'loess' and formula = 'y ~ x'",
@@ -387,7 +395,16 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/non_linear_interactions/index/figures/chunk-12.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-13": {
       "label": "chunk-13",
@@ -413,7 +430,16 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/non_linear_interactions/index/figures/chunk-13.svg"
+            }
+          }
+        }
+      ]
     }
   }
 }

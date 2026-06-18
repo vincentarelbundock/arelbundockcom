@@ -1,9 +1,8 @@
-#import "/.calepin/query-html.typ" as html
-
+#import "/.calepin/calepin.typ" as calepin_runtime
 #import "/.calepin/calepin.typ" as calepin
 
 #calepin.setup(
-  echo: true,
+  echo: false,
   eval: true,
   results: "verbatim",
   fenced-chunks: true,
@@ -11,24 +10,8 @@
 
 #set document(title: [Directed Acyclic Graphs], author: "Vincent Arel-Bundock")
 #metadata((title: "Directed Acyclic Graphs", author: "Vincent Arel-Bundock", date: "2023-08-05", kind: "post", hidden: true)) <website-metadata>
-```r
-#| echo: false
-noalign <- function(x) {
-    x <- tinytable::theme_tinytable(x)
-    fn <- function(table) {
-        if (table@output != "typst") {
-            return(table)
-        }
-        tab <- unlist(strsplit(table@table_string, "\\n"))
-        idx <- grepl("^\\s*#align\\(center, \\[\\s*$|^\\s*\\]\\) // end align\\s*$", tab)
-        table@table_string <- paste(tab[!idx], collapse = "\n")
-        return(table)
-    }
-    x <- tinytable::style_tt(x, finalize = fn)
-    return(x)
-}
-options(tinytable_tt_theme = noalign)
-```
+
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: false\nnoalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n", block: true, lang: "r"))
 
 = Directed Acyclic Graphs
 This notebook offers an ultra-simple overview of Directed Acyclic Graphs
@@ -104,42 +87,7 @@ income increases their children's income.
 
 These causal relationships can be represented by the following DAG:
 
-```tikz
-#| eval: false
-#| echo: false
-\usetikzlibrary{graphs,arrows,positioning}
-\tikzset{main node/.style={circle,draw,minimum size=1cm,inner sep=0pt}}
-\tikzset{
-    >=stealth',
-    punkt/.style={
-           rectangle,
-           rounded corners,
-           draw=black, very thick,
-           text width=6.5em,
-           minimum height=2em,
-           text centered},
-    pil/.style={
-           ->,
-           thick,
-           shorten <=2pt,
-           shorten >=2pt,
-           sloped,
-           anchor=south,
-           auto=false}
-}
-
-\begin{tikzpicture}[->, x=3cm, y=2cm]
-\node (E) at (0,0) {Education};
-\node (R) at (1,0) [align=center] {Individual\\ income};
-\node (P) at (0,-1) [align=center] {Parental\\ income};
-\node (G) at (2,0) [align=center] {Political\\ ideology};
-\path (E) edge (R);
-\path (R) edge (G);
-\path (P) edge (E);
-\path (P) edge (R);
-\path (E) edge [bend left=25] (G);
-\end{tikzpicture}
-```
+#calepin_runtime.chunk_from_raw_plain("tikz", raw("\\usetikzlibrary{graphs,arrows,positioning}\n\\tikzset{main node/.style={circle,draw,minimum size=1cm,inner sep=0pt}}\n\\tikzset{\n    >=stealth',\n    punkt/.style={\n           rectangle,\n           rounded corners,\n           draw=black, very thick,\n           text width=6.5em,\n           minimum height=2em,\n           text centered},\n    pil/.style={\n           ->,\n           thick,\n           shorten <=2pt,\n           shorten >=2pt,\n           sloped,\n           anchor=south,\n           auto=false}\n}\n\n\\begin{tikzpicture}[->, x=3cm, y=2cm]\n\\node (E) at (0,0) {Education};\n\\node (R) at (1,0) [align=center] {Individual\\\\ income};\n\\node (P) at (0,-1) [align=center] {Parental\\\\ income};\n\\node (G) at (2,0) [align=center] {Political\\\\ ideology};\n\\path (E) edge (R);\n\\path (R) edge (G);\n\\path (P) edge (E);\n\\path (P) edge (R);\n\\path (E) edge [bend left=25] (G);\n\\end{tikzpicture}\n", block: true, lang: "tikz"))
 
 Drawing a DAG serves three main functions. First, any causal analysis
 necessarily relies on theoretical assumptions, not just mathematical or
@@ -198,36 +146,11 @@ arrows point in the same direction.
 
 For example, this graph is a valid DAG, as it does not include a cycle:
 
-```tikz
-#| eval: false
-#| echo: false
-\begin{tikzpicture}[->, x=1cm, y=1cm]
-\node (X) at (0,0) {$A$};
-\node (Z1) at (1,0) {$B$};
-\node (Z2) at (1,-1) {$C$};
-\node (Y) at (2,0) {$D$};
-\path (X) edge (Z1);
-\path (Z1) edge (Y);
-\path (Z1) edge (Z2);
-\end{tikzpicture}
-```
+#calepin_runtime.chunk_from_raw_plain("tikz", raw("\\begin{tikzpicture}[->, x=1cm, y=1cm]\n\\node (X) at (0,0) {$A$};\n\\node (Z1) at (1,0) {$B$};\n\\node (Z2) at (1,-1) {$C$};\n\\node (Y) at (2,0) {$D$};\n\\path (X) edge (Z1);\n\\path (Z1) edge (Y);\n\\path (Z1) edge (Z2);\n\\end{tikzpicture}\n", block: true, lang: "tikz"))
 
 This graph is #emph[not] a valid DAG, as it includes a cycle:
 
-```tikz
-#| eval: false
-#| echo: false
-\begin{tikzpicture}[->, x=1cm, y=1cm]
-\node (X) at (0,0) {$A$};
-\node (Z1) at (1,0) {$B$};
-\node (Z2) at (1,-1) {$C$};
-\node (Y) at (2,0) {$D$};
-\path (X) edge (Z1);
-\path (Z1) edge (Y);
-\path (Z1) edge (Z2);
-\path (Z2) edge (X);
-\end{tikzpicture}
-```
+#calepin_runtime.chunk_from_raw_plain("tikz", raw("\\begin{tikzpicture}[->, x=1cm, y=1cm]\n\\node (X) at (0,0) {$A$};\n\\node (Z1) at (1,0) {$B$};\n\\node (Z2) at (1,-1) {$C$};\n\\node (Y) at (2,0) {$D$};\n\\path (X) edge (Z1);\n\\path (Z1) edge (Y);\n\\path (Z1) edge (Z2);\n\\path (Z2) edge (X);\n\\end{tikzpicture}\n", block: true, lang: "tikz"))
 
 This characteristic of the DAG is important because the theoretical
 results that we will introduce later have only been mathematically
@@ -250,15 +173,7 @@ our estimate of $P\(A = a\)$.]
 
 Consider the following DAG:
 
-```tikz
-#| eval: false
-#| echo: false
-\begin{tikzpicture}[->, x=3cm]
-\node (X) at (0,0) {Rain};
-\node (Y) at (1,0) {Soil Moisture};
-\path (X) edge (Y);
-\end{tikzpicture}
-```
+#calepin_runtime.chunk_from_raw_plain("tikz", raw("\\begin{tikzpicture}[->, x=3cm]\n\\node (X) at (0,0) {Rain};\n\\node (Y) at (1,0) {Soil Moisture};\n\\path (X) edge (Y);\n\\end{tikzpicture}\n", block: true, lang: "tikz"))
 
 When it rains, the soil becomes moist. In this example, rain causes soil
 moisture and not the other way around. The causal relationship is
@@ -274,17 +189,7 @@ example, individuals with risky sexual behaviors are more likely to
 contract a sexually transmitted infection (STI) and experience a burning
 sensation during urination:
 
-```tikz
-#| eval: false
-#| echo: false
-\begin{tikzpicture}[->, x=3cm]
-\node (X) at (0,0) [align=center] {Risky\\Behavior};
-\node (Y) at (1,0) {Infection};
-\node (Z) at (2,0) {Burning};
-\path (X) edge (Y);
-\path (Y) edge (Z);
-\end{tikzpicture}
-```
+#calepin_runtime.chunk_from_raw_plain("tikz", raw("\\begin{tikzpicture}[->, x=3cm]\n\\node (X) at (0,0) [align=center] {Risky\\\\Behavior};\n\\node (Y) at (1,0) {Infection};\n\\node (Z) at (2,0) {Burning};\n\\path (X) edge (Y);\n\\path (Y) edge (Z);\n\\end{tikzpicture}\n", block: true, lang: "tikz"))
 
 In this DAG, the relationship is unidirectional, going from "Risky
 Behavior" to "Infection" to "Burning", in that order. However,
@@ -330,17 +235,7 @@ A fork is composed of a cause $B$ and two effects $A$ and $C$. For
 example, a heatwave has two consequences: it raises the mercury level in
 the thermometer and increases ice cream sales.
 
-```tikz
-#| eval: false
-#| echo: false
-\begin{tikzpicture}[->, x=3cm]
-\node (X) at (0,0) {Mercury};
-\node (Y) at (1,0) {Temperature};
-\node (Z) at (2,0) {Ice cream};
-\path (Y) edge (X);
-\path (Y) edge (Z);
-\end{tikzpicture}
-```
+#calepin_runtime.chunk_from_raw_plain("tikz", raw("\\begin{tikzpicture}[->, x=3cm]\n\\node (X) at (0,0) {Mercury};\n\\node (Y) at (1,0) {Temperature};\n\\node (Z) at (2,0) {Ice cream};\n\\path (Y) edge (X);\n\\path (Y) edge (Z);\n\\end{tikzpicture}\n", block: true, lang: "tikz"))
 
 #emph[A fork is open] because statistical information flows between its
 two endpoints: the left endpoint of the fork allows us to better predict
@@ -374,17 +269,7 @@ previous section: risky sexual behaviors increase the likelihood of
 contracting an STI, and an infection increases the risk of feeling a
 burning sensation during urination.
 
-```tikz
-#| eval: false
-#| echo: false
-\begin{tikzpicture}[->, x=3cm]
-\node (X) at (0,0) [align=center] {Risky behavior};
-\node (Y) at (1,0) {Infection};
-\node (Z) at (2,0) {Burning sensation};
-\path (X) edge (Y);
-\path (Y) edge (Z);
-\end{tikzpicture}
-```
+#calepin_runtime.chunk_from_raw_plain("tikz", raw("\\begin{tikzpicture}[->, x=3cm]\n\\node (X) at (0,0) [align=center] {Risky behavior};\n\\node (Y) at (1,0) {Infection};\n\\node (Z) at (2,0) {Burning sensation};\n\\path (X) edge (Y);\n\\path (Y) edge (Z);\n\\end{tikzpicture}\n", block: true, lang: "tikz"))
 
 #emph[A chain is open] because statistical information flows between its
 two endpoints: knowing the cause gives us relevant information to
@@ -417,17 +302,7 @@ A collider is composed of two variables $A$ and $C$ that contribute to
 causing the same effect $B$. For example, a hockey team is more likely
 to win if it plays well and if the referee is biased in its favor.
 
-```tikz
-#| eval: false
-#| echo: false
-\begin{tikzpicture}[->, x=3cm]
-\node (X) at (0,0)  [align=center] {Team\\Performance};
-\node (Y) at (1,0)  [align=center] {Victory};
-\node (Z) at (2,0)  [align=center] {Referee\\Bias};
-\path (X) edge (Y);
-\path (Z) edge (Y);
-\end{tikzpicture}
-```
+#calepin_runtime.chunk_from_raw_plain("tikz", raw("\\begin{tikzpicture}[->, x=3cm]\n\\node (X) at (0,0)  [align=center] {Team\\\\Performance};\n\\node (Y) at (1,0)  [align=center] {Victory};\n\\node (Z) at (2,0)  [align=center] {Referee\\\\Bias};\n\\path (X) edge (Y);\n\\path (Z) edge (Y);\n\\end{tikzpicture}\n", block: true, lang: "tikz"))
 
 #emph[A collider is closed] because statistical information does not
 flow between its two endpoints. The fact that a referee is biased in
@@ -471,19 +346,7 @@ collision $A arrow.r B arrow.l C$. However, if we control $D$, the flow
 of information is reversed, and the path between $A$ and $C$ becomes
 open:
 
-```tikz
-#| eval: false
-#| echo: false
-\begin{tikzpicture}[->, x=1cm, y=1cm]
-\node (X) at (0,0) {$A$};
-\node (Y) at (1,0) {$B$};
-\node (Z) at (2,0) {$C$};
-\node[draw,rectangle] (W) at (1,-1) {$D$};
-\path (X) edge (Y);
-\path (Z) edge (Y);
-\path (Y) edge (W);
-\end{tikzpicture}
-```
+#calepin_runtime.chunk_from_raw_plain("tikz", raw("\\begin{tikzpicture}[->, x=1cm, y=1cm]\n\\node (X) at (0,0) {$A$};\n\\node (Y) at (1,0) {$B$};\n\\node (Z) at (2,0) {$C$};\n\\node[draw,rectangle] (W) at (1,-1) {$D$};\n\\path (X) edge (Y);\n\\path (Z) edge (Y);\n\\path (Y) edge (W);\n\\end{tikzpicture}\n", block: true, lang: "tikz"))
 
 == Combinations of forks, chains, and collisions
 <combinations-of-forks-chains-and-collisions>
@@ -508,23 +371,7 @@ A arrow.r #box(stroke: black, inset: 3pt, [$ B $]) arrow.l C arrow.r D arrow.r E
 Since controlling the descendant of a collision reverses the flow of
 information, this path is open:
 
-```tikz
-#| eval: false
-#| echo: false
-\begin{tikzpicture}[->, x=1cm, y=1cm]
-\node (V) at (0,0) {$A$};
-\node (W) at (1,0) {$B$};
-\node (X) at (2,0) {$C$};
-\node (Y) at (3,0) {$D$};
-\node (Z) at (4,0) {$E$};
-\node [draw,rectangle] (K) at (1,-1) {$F$};
-\path (V) edge (W);
-\path (X) edge (W);
-\path (X) edge (Y);
-\path (Y) edge (Z);
-\path (W) edge (K);
-\end{tikzpicture}
-```
+#calepin_runtime.chunk_from_raw_plain("tikz", raw("\\begin{tikzpicture}[->, x=1cm, y=1cm]\n\\node (V) at (0,0) {$A$};\n\\node (W) at (1,0) {$B$};\n\\node (X) at (2,0) {$C$};\n\\node (Y) at (3,0) {$D$};\n\\node (Z) at (4,0) {$E$};\n\\node [draw,rectangle] (K) at (1,-1) {$F$};\n\\path (V) edge (W);\n\\path (X) edge (W);\n\\path (X) edge (Y);\n\\path (Y) edge (Z);\n\\path (W) edge (K);\n\\end{tikzpicture}\n", block: true, lang: "tikz"))
 
 = Causal Identification
 <causal-identification>
@@ -555,18 +402,7 @@ harmless but unnecessary.]
 To understand the intuition behind this rule, consider a DAG
 representing a theoretical model of wage determination based on gender:
 
-```tikz
-#| eval: false
-#| echo: false
-\begin{tikzpicture}[->]
-\node (G) at (0,0) {Gender};
-\node (O) at (1,-1) {Occupation};
-\node (S) at (2,0) {Wage};
-\path (G) edge (O);
-\path (G) edge (S);
-\path (O) edge (S);
-\end{tikzpicture}
-```
+#calepin_runtime.chunk_from_raw_plain("tikz", raw("\\begin{tikzpicture}[->]\n\\node (G) at (0,0) {Gender};\n\\node (O) at (1,-1) {Occupation};\n\\node (S) at (2,0) {Wage};\n\\path (G) edge (O);\n\\path (G) edge (S);\n\\path (O) edge (S);\n\\end{tikzpicture}\n", block: true, lang: "tikz"))
 
 In this DAG, gender can have an effect on wages through two paths.
 First, there could be direct discrimination in wage determination.
@@ -608,18 +444,7 @@ For example, imagine a researcher is interested in the causal effect of
 family breakdown (e.g., divorce) on the likelihood of a person becoming
 homeless:
 
-```tikz
-#| eval: false
-#| echo: false
-\begin{tikzpicture}[->, x=2cm]
-\node (X) at (0,0) [align=center] {Family Breakdown};
-\node (Y) at (2,0) [align=center] {Homelessness};
-\node (Z) at (0,-1) [align=center] {Mental Health};
-\path (X) edge (Y);
-\path (Z) edge (Y);
-\path (Z) edge (X);
-\end{tikzpicture}
-```
+#calepin_runtime.chunk_from_raw_plain("tikz", raw("\\begin{tikzpicture}[->, x=2cm]\n\\node (X) at (0,0) [align=center] {Family Breakdown};\n\\node (Y) at (2,0) [align=center] {Homelessness};\n\\node (Z) at (0,-1) [align=center] {Mental Health};\n\\path (X) edge (Y);\n\\path (Z) edge (Y);\n\\path (Z) edge (X);\n\\end{tikzpicture}\n", block: true, lang: "tikz"))
 
 This DAG posits that family breakdown causes homelessness. It also
 suggests that a mental health disorder could be a common cause of the
@@ -641,21 +466,7 @@ spurious relationships or other possible explanations.
 To illustrate how the rules of causal identification can be deployed in
 practice, we revisit the DAG with which we opened the chapter:
 
-```tikz
-#| eval: false
-#| echo: false
-\begin{tikzpicture}[->, x=3cm, y=2cm]
-\node (E) at (0,0) {Education};
-\node (R) at (1,0) [align=center] {Individual\\ Income};
-\node (P) at (0,-1) [align=center] {Parents'\\ Income};
-\node (G) at (2,0) [align=center] {Political\\ Ideology};
-\path (E) edge (R);
-\path (R) edge (G);
-\path (P) edge (E);
-\path (P) edge (R);
-\path (E) edge [bend left=25] (G);
-\end{tikzpicture}
-```
+#calepin_runtime.chunk_from_raw_plain("tikz", raw("\\begin{tikzpicture}[->, x=3cm, y=2cm]\n\\node (E) at (0,0) {Education};\n\\node (R) at (1,0) [align=center] {Individual\\\\ Income};\n\\node (P) at (0,-1) [align=center] {Parents'\\\\ Income};\n\\node (G) at (2,0) [align=center] {Political\\\\ Ideology};\n\\path (E) edge (R);\n\\path (R) edge (G);\n\\path (P) edge (E);\n\\path (P) edge (R);\n\\path (E) edge [bend left=25] (G);\n\\end{tikzpicture}\n", block: true, lang: "tikz"))
 
 In this example, the researcher is trying to estimate the causal effect
 of "Education" on "Political Ideology". Rule 1 of causal identification
@@ -666,19 +477,7 @@ Therefore, our statistical model should #emph[not] control the variable
 Rule \#2 of causal identification tells us to close all backdoor paths.
 In this case, there is a backdoor path between the cause and effect:
 
-```tikz
-#| eval: false
-#| echo: false
-\begin{tikzpicture}[->, x=2.8cm]
-\node (E) at (0,0) {Education};
-\node (P) at (1,0) [align=center] {Parents'\\ Income};
-\node (R) at (2,0) [align=center] {Individual\\ Income};
-\node (G) at (3,0) [align=center] {Political\\ Ideology};
-\path (R) edge (G);
-\path (P) edge (E);
-\path (P) edge (R);
-\end{tikzpicture}
-```
+#calepin_runtime.chunk_from_raw_plain("tikz", raw("\\begin{tikzpicture}[->, x=2.8cm]\n\\node (E) at (0,0) {Education};\n\\node (P) at (1,0) [align=center] {Parents'\\\\ Income};\n\\node (R) at (2,0) [align=center] {Individual\\\\ Income};\n\\node (G) at (3,0) [align=center] {Political\\\\ Ideology};\n\\path (R) edge (G);\n\\path (P) edge (E);\n\\path (P) edge (R);\n\\end{tikzpicture}\n", block: true, lang: "tikz"))
 
 To close this path, we could control the variable "Parents' Income" or
 the variable "Individual Income." However, since "Individual Income" is
@@ -695,103 +494,19 @@ The next figure shows six additional examples. In each of these GOAs,
 the framed variables need to be controlled if we want to estimate the
 causal effect of $X$ on $Y$.
 
-```tikz
-#| eval: false
-#| echo: false
-\begin{tikzpicture}[->]
-\node (X) at (0,0) {$X$};
-\node (Y) at (1,0) {$Y$};
-\node (Z) at (0,-1) {$Z$};
-\path (X) edge (Y);
-\path (Z) edge (X);
-\end{tikzpicture}
-```
+#calepin_runtime.chunk_from_raw_plain("tikz", raw("\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (1,0) {$Y$};\n\\node (Z) at (0,-1) {$Z$};\n\\path (X) edge (Y);\n\\path (Z) edge (X);\n\\end{tikzpicture}\n", block: true, lang: "tikz"))
 
-```tikz
-#| eval: false
-#| echo: false
-\begin{tikzpicture}[->]
-\node (X) at (0,0) {$X$};
-\node (Y) at (1,0) {$Y$};
-\node (Z) at (0,-1) {$Z$};
-\path (X) edge (Y);
-\path (Z) edge (Y);
-\end{tikzpicture}
-```
+#calepin_runtime.chunk_from_raw_plain("tikz", raw("\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (1,0) {$Y$};\n\\node (Z) at (0,-1) {$Z$};\n\\path (X) edge (Y);\n\\path (Z) edge (Y);\n\\end{tikzpicture}\n", block: true, lang: "tikz"))
 
-```tikz
-#| eval: false
-#| echo: false
-\begin{tikzpicture}[->]
-\node (X) at (0,0) {$X$};
-\node (Y) at (1,0) {$Y$};
-\node (Z) at (0,-1) {$Z$};
-\path (X) edge (Y);
-\path (X) edge (Z);
-\path (Y) edge (Z);
-\end{tikzpicture}
-```
+#calepin_runtime.chunk_from_raw_plain("tikz", raw("\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (1,0) {$Y$};\n\\node (Z) at (0,-1) {$Z$};\n\\path (X) edge (Y);\n\\path (X) edge (Z);\n\\path (Y) edge (Z);\n\\end{tikzpicture}\n", block: true, lang: "tikz"))
 
-```tikz
-#| eval: false
-#| echo: false
-\begin{tikzpicture}[->]
-\node (X) at (0,0) {$X$};
-\node (Y) at (1,0) {$Y$};
-\node (Z) at (0,-1) {$\boxed{Z}$};
-\path (X) edge (Y);
-\path (Z) edge (X);
-\path (Z) edge (Y);
-\end{tikzpicture}
-```
+#calepin_runtime.chunk_from_raw_plain("tikz", raw("\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (1,0) {$Y$};\n\\node (Z) at (0,-1) {$\\boxed{Z}$};\n\\path (X) edge (Y);\n\\path (Z) edge (X);\n\\path (Z) edge (Y);\n\\end{tikzpicture}\n", block: true, lang: "tikz"))
 
-```tikz
-#| eval: false
-#| echo: false
-\begin{tikzpicture}[->]
-\node (X) at (0,0) {$X$};
-\node (Y) at (2,0) {$Y$};
-\node (Z1) at (1,0) {$Z_1$};
-\node (Z2) at (0,-1) {$\boxed{Z_2}$};
-\path (X) edge (Z1);
-\path (Z1) edge (Y);
-\path (Z2) edge (X);
-\path (Z2) edge (Y);
-\end{tikzpicture}
-```
+#calepin_runtime.chunk_from_raw_plain("tikz", raw("\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (2,0) {$Y$};\n\\node (Z1) at (1,0) {$Z_1$};\n\\node (Z2) at (0,-1) {$\\boxed{Z_2}$};\n\\path (X) edge (Z1);\n\\path (Z1) edge (Y);\n\\path (Z2) edge (X);\n\\path (Z2) edge (Y);\n\\end{tikzpicture}\n", block: true, lang: "tikz"))
 
-```tikz
-#| eval: false
-#| echo: false
-\begin{tikzpicture}[->]
-\node (X) at (0,0) {$X$};
-\node (Y) at (2,0) {$Y$};
-\node (Z1) at (1,0) {$Z_1$};
-\node (Z2) at (1,-1) {$Z_2$};
-\path (X) edge (Z1);
-\path (Z1) edge (Y);
-\path (Z2) edge (Z1);
-\path (Z2) edge (Y);
-\end{tikzpicture}
-```
+#calepin_runtime.chunk_from_raw_plain("tikz", raw("\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (2,0) {$Y$};\n\\node (Z1) at (1,0) {$Z_1$};\n\\node (Z2) at (1,-1) {$Z_2$};\n\\path (X) edge (Z1);\n\\path (Z1) edge (Y);\n\\path (Z2) edge (Z1);\n\\path (Z2) edge (Y);\n\\end{tikzpicture}\n", block: true, lang: "tikz"))
 
-```tikz
-#| eval: false
-#| echo: false
-\begin{tikzpicture}[->]
-\node (X) at (0,0) {$X$};
-\node (Y) at (2,0) {$Y$};
-\node (Z1) at (1,1) {$\boxed{Z_1}$};
-\node (Z2) at (1,0) {$Z_2$};
-\node (Z3) at (1,-1) {$Z_3$};
-\path (X) edge (Z2);
-\path (Z1) edge (X);
-\path (Z1) edge (Y);
-\path (Z2) edge (Y);
-\path (Z2) edge (Z3);
-\path (Y) edge (Z3);
-\end{tikzpicture}
-```
+#calepin_runtime.chunk_from_raw_plain("tikz", raw("\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (2,0) {$Y$};\n\\node (Z1) at (1,1) {$\\boxed{Z_1}$};\n\\node (Z2) at (1,0) {$Z_2$};\n\\node (Z3) at (1,-1) {$Z_3$};\n\\path (X) edge (Z2);\n\\path (Z1) edge (X);\n\\path (Z1) edge (Y);\n\\path (Z2) edge (Y);\n\\path (Z2) edge (Z3);\n\\path (Y) edge (Z3);\n\\end{tikzpicture}\n", block: true, lang: "tikz"))
 
 In panel (A), there is no backdoor path, so we don't need to control
 anything. In order to estimate the causal effect of $X$ on $Y$, it is
@@ -870,18 +585,7 @@ closing a causal path and opening a non-causal path.
 The first form of post-treatment bias is illustrated by this causal
 graph:
 
-```tikz
-#| eval: false
-#| echo: false
-\begin{tikzpicture}[->]
-\node (X) at (0,0) {$X$};
-\node (Y) at (1,0) {$Y$};
-\node (Z) at (0.5,-1) {$\boxed{Z}$};
-\path (X) edge (Y);
-\path (X) edge (Z);
-\path (Z) edge (Y);
-\end{tikzpicture}
-```
+#calepin_runtime.chunk_from_raw_plain("tikz", raw("\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (1,0) {$Y$};\n\\node (Z) at (0.5,-1) {$\\boxed{Z}$};\n\\path (X) edge (Y);\n\\path (X) edge (Z);\n\\path (Z) edge (Y);\n\\end{tikzpicture}\n", block: true, lang: "tikz"))
 
 In this case, there are two causal paths through which variable $X$
 influences $Y$: $X arrow.r Y$ and $X arrow.r Z arrow.r Y$. The variable
@@ -896,18 +600,7 @@ effect of $X$ on $Y$.#footnote[For more details on the concept of
 The second form of post-treatment bias is illustrated by this causal
 graph:
 
-```tikz
-#| eval: false
-#| echo: false
-\begin{tikzpicture}[->]
-\node (X) at (0,0) {$X$};
-\node (Y) at (1,0) {$Y$};
-\node (Z) at (0.5,-1) {$\boxed{Z}$};
-\path (X) edge (Y);
-\path (Y) edge (Z);
-\path (X) edge (Z);
-\end{tikzpicture}
-```
+#calepin_runtime.chunk_from_raw_plain("tikz", raw("\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (1,0) {$Y$};\n\\node (Z) at (0.5,-1) {$\\boxed{Z}$};\n\\path (X) edge (Y);\n\\path (Y) edge (Z);\n\\path (X) edge (Z);\n\\end{tikzpicture}\n", block: true, lang: "tikz"))
 
 In this case, there is only one causal path between the two variables of
 interest: $X arrow.r Y$. The second path linking $X$ and $Y$ is
@@ -932,18 +625,7 @@ interpret the coefficients associated with control variables. In
 general, these coefficients do not estimate causal relationships. The
 following causal graph illustrates the problem well:
 
-```tikz
-#| eval: false
-#| echo: false
-\begin{tikzpicture}[->]
-\node (X) at (0,0) {$X$};
-\node (Y) at (1,0) {$Y$};
-\node (Z) at (0,-1) {$Z$};
-\path (X) edge (Y);
-\path (Z) edge (X);
-\path (Z) edge (Y);
-\end{tikzpicture}
-```
+#calepin_runtime.chunk_from_raw_plain("tikz", raw("\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (1,0) {$Y$};\n\\node (Z) at (0,-1) {$Z$};\n\\path (X) edge (Y);\n\\path (Z) edge (X);\n\\path (Z) edge (Y);\n\\end{tikzpicture}\n", block: true, lang: "tikz"))
 
 To identify the causal effect of $X$ on $Y$, we must close the backdoor
 path by controlling for $Z$ (identification condition 2). To estimate
@@ -978,16 +660,7 @@ of different empirical approaches.
 In the following model, an increase of one unit in $X$ causes an
 increase of 1.7 units in $Y$:
 
-```tikz
-#| eval: false
-#| echo: false
-\tikzset{pil/.style={->,thick,shorten <=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}
-\begin{tikzpicture}[->]
-\node (X) at (0,0) {$X$};
-\node (Y) at (2,0) {$Y$};
-\path (X) edge node[pil] {1.7} (Y);
-\end{tikzpicture}
-```
+#calepin_runtime.chunk_from_raw_plain("tikz", raw("\\tikzset{pil/.style={->,thick,shorten <=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}\n\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (2,0) {$Y$};\n\\path (X) edge node[pil] {1.7} (Y);\n\\end{tikzpicture}\n", block: true, lang: "tikz"))
 
 To create synthetic data that conforms to this model, we use the
 `rnorm(n)` function, which draws $n$ random numbers from a normal
@@ -995,20 +668,13 @@ distribution. Since $X$ has no ancestors, this variable is purely
 random. $Y$, on the other hand, is equal to $1.7 dot.op X$, plus a
 random component:
 
-```r
-n <- 100000
-X <- rnorm(n)
-Y <- 1.7 * X + rnorm(n)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("n <- 100000\nX <- rnorm(n)\nY <- 1.7 * X + rnorm(n)\n", block: true, lang: "r"))
 
 Un bon modèle statistique devrait estimer que l'effet causal de $X$ sur
 $Y$ est (approximativement) égal à 1,7. Comme prévu, le modèle de
 régression linéaire estime le bon coefficient:
 
-```r
-mod <- lm(Y ~ X)
-coef(mod)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("mod <- lm(Y ~ X)\ncoef(mod)\n", block: true, lang: "r"))
 
 == Simulation 2: Chain
 <simulation-2-chain>
@@ -1018,55 +684,21 @@ is linear, the causal effect is equal to the product of the individual
 effects. For example, the true effect of $X$ on $Y$ in this DAG is
 $3 dot.op 0.5 = 1.5$:
 
-```tikz
-#| eval: false
-#| echo: false
-\tikzset{pil/.style={->,thick,shorten <=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}
-\begin{tikzpicture}[->]
-\node (X) at (0,0) {$X$};
-\node (Z) at (2,0) {$Z$};
-\node (Y) at (4,0) {$Y$};
-\path (X) edge node[pil] {3} (Z);
-\path (Z) edge node[pil] {0.5} (Y);
-\end{tikzpicture}
-```
+#calepin_runtime.chunk_from_raw_plain("tikz", raw("\\tikzset{pil/.style={->,thick,shorten <=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}\n\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Z) at (2,0) {$Z$};\n\\node (Y) at (4,0) {$Y$};\n\\path (X) edge node[pil] {3} (Z);\n\\path (Z) edge node[pil] {0.5} (Y);\n\\end{tikzpicture}\n", block: true, lang: "tikz"))
 
 It is easy to verify this result by simulation:
 
-```r
-X <- rnorm(n)
-Z <- 3 * X + rnorm(n)
-Y <- 0.5 * Z + rnorm(n)
-mod <- lm(Y ~ X)
-
-coef(mod)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("X <- rnorm(n)\nZ <- 3 * X + rnorm(n)\nY <- 0.5 * Z + rnorm(n)\nmod <- lm(Y ~ X)\n\ncoef(mod)\n", block: true, lang: "r"))
 
 == Simulation 3: Collider
 <simulation-3-collider>
 Now, consider a DAG with a collider:
 
-```tikz
-#| eval: false
-#| echo: false
-\tikzset{pil/.style={->,thick,shorten <=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}
-\begin{tikzpicture}[->]
-\node (X) at (0,0) {$X$};
-\node (Y) at (4,0) {$Y$};
-\node (Z) at (2,-2) {$Z$};
-\path (X) edge node[pil] {1.7} (Y);
-\path (X) edge node[pil] {1.2} (Z);
-\path (Y) edge node[pil] {0.8} (Z);
-\end{tikzpicture}
-```
+#calepin_runtime.chunk_from_raw_plain("tikz", raw("\\tikzset{pil/.style={->,thick,shorten <=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}\n\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (4,0) {$Y$};\n\\node (Z) at (2,-2) {$Z$};\n\\path (X) edge node[pil] {1.7} (Y);\n\\path (X) edge node[pil] {1.2} (Z);\n\\path (Y) edge node[pil] {0.8} (Z);\n\\end{tikzpicture}\n", block: true, lang: "tikz"))
 
 We can simulate data that conforms to this DAG as follows:
 
-```r
-X <- rnorm(n)
-Y <- 1.7 * X + rnorm(n)
-Z <- 1.2 * X + 0.8 * Y + rnorm(n)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("X <- rnorm(n)\nY <- 1.7 * X + rnorm(n)\nZ <- 1.2 * X + 0.8 * Y + rnorm(n)\n", block: true, lang: "r"))
 
 In this model, there is no backdoor path. Therefore, we do not need to
 control for anything. In fact, since $Z$ is a descendant of $X$, it is
@@ -1074,88 +706,37 @@ important not to control for this variable. The model without a control
 variable produces a good estimate of the causal effect of $X$ on $Y$,
 which is about 1.7:
 
-```r
-mod <- lm(Y ~ X)
-coef(mod)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("mod <- lm(Y ~ X)\ncoef(mod)\n", block: true, lang: "r"))
 
 The model with the control variable produces a biased estimate of the
 causal effect of $X$ on $Y$, which is about 0.45:
 
-```r
-mod <- lm(Y ~ X + Z)
-coef(mod)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("mod <- lm(Y ~ X + Z)\ncoef(mod)\n", block: true, lang: "r"))
 
 == Simulation 4: Fork
 <simulation-4-fork>
 This DAG encodes relations between 4 variables:
 
-```tikz
-#| eval: false
-#| echo: false
-\tikzset{pil/.style={->,thick,shorten <=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}
-\begin{tikzpicture}[->]
-\node (X) at (0,0) {$X$};
-\node (Z1) at (2,0) {$Z_1$};
-\node (Y) at (4,0) {$Y$};
-\node (Z2) at (0,-2) {$Z_2$};
-\path (X) edge node[pil] {2} (Z1);
-\path (Z1) edge node[pil] {0,25} (Y);
-\path (Z2) edge node[pil] {1} (X);
-\path (Z2) edge node[pil] {1} (Y);
-\end{tikzpicture}
-```
+#calepin_runtime.chunk_from_raw_plain("tikz", raw("\\tikzset{pil/.style={->,thick,shorten <=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}\n\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Z1) at (2,0) {$Z_1$};\n\\node (Y) at (4,0) {$Y$};\n\\node (Z2) at (0,-2) {$Z_2$};\n\\path (X) edge node[pil] {2} (Z1);\n\\path (Z1) edge node[pil] {0,25} (Y);\n\\path (Z2) edge node[pil] {1} (X);\n\\path (Z2) edge node[pil] {1} (Y);\n\\end{tikzpicture}\n", block: true, lang: "tikz"))
 
 These commands simulate data which conform to the DAG above:
 
-```r
-Z2 <- rnorm(n)
-X <- Z2 + rnorm(n)
-Z1 <- 2 * X + rnorm(n)
-Y <- 0.25 * Z1 + Z2 + rnorm(n)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("Z2 <- rnorm(n)\nX <- Z2 + rnorm(n)\nZ1 <- 2 * X + rnorm(n)\nY <- 0.25 * Z1 + Z2 + rnorm(n)\n", block: true, lang: "r"))
 
 In this DAG, we need to close the backdoor path by controlling for $Z_2$
 and avoid controlling for the descendant $Z_1$:
 
-```r
-mod <- lm(Y ~ X + Z2)
-coef(mod)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("mod <- lm(Y ~ X + Z2)\ncoef(mod)\n", block: true, lang: "r"))
 
 == Simulation 5: Complex Model
 <simulation-5-complex-model>
 The following DAG reproduces the structure studied in panel (G).
 
-```tikz
-#| eval: false
-#| echo: false
-\tikzset{pil/.style={->,thick,shorten <=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}
-\begin{tikzpicture}[->]
-\node (X) at (0,0) {$X$};
-\node (Y) at (4,0) {$Y$};
-\node (Z1) at (2,2) {$Z_1$};
-\node (Z2) at (2,0) {$Z_2$};
-\node (Z3) at (2,-2) {$Z_3$};
-\path (X) edge node[pil] {2} (Z2);
-\path (Z1) edge node[pil] {1} (X);
-\path (Z1) edge node[pil] {1} (Y);
-\path (Z2) edge node[pil] {0.5} (Y);
-\path (Z2) edge node[pil] {1} (Z3);
-\path (Y) edge node[pil] {1} (Z3);
-\end{tikzpicture}
-```
+#calepin_runtime.chunk_from_raw_plain("tikz", raw("\\tikzset{pil/.style={->,thick,shorten <=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}\n\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (4,0) {$Y$};\n\\node (Z1) at (2,2) {$Z_1$};\n\\node (Z2) at (2,0) {$Z_2$};\n\\node (Z3) at (2,-2) {$Z_3$};\n\\path (X) edge node[pil] {2} (Z2);\n\\path (Z1) edge node[pil] {1} (X);\n\\path (Z1) edge node[pil] {1} (Y);\n\\path (Z2) edge node[pil] {0.5} (Y);\n\\path (Z2) edge node[pil] {1} (Z3);\n\\path (Y) edge node[pil] {1} (Z3);\n\\end{tikzpicture}\n", block: true, lang: "tikz"))
 
 This code simulates data that conforms to the theoretical model:
 
-```r
-Z1 <- rnorm(n)
-X <- Z1 + rnorm(n)
-Z2 <- 2 * X + rnorm(n)
-Y <- 0.5 * Z2 + Z1 + rnorm(n)
-Z3 <- Z2 + Y + rnorm(n)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("Z1 <- rnorm(n)\nX <- Z1 + rnorm(n)\nZ2 <- 2 * X + rnorm(n)\nY <- 0.5 * Z2 + Z1 + rnorm(n)\nZ3 <- Z2 + Y + rnorm(n)\n", block: true, lang: "r"))
 
 Since we created this dataset ourselves, following exactly the
 relationships encoded in the DAG, we know that the true causal effect of
@@ -1168,16 +749,7 @@ To verify the conclusion of our theoretical analysis, we estimate eight
 models with different combinations of the three control variables $Z_1$,
 $Z_2$, and $Z_3$:
 
-```r
-M1 <- lm(Y ~ X + Z1)
-M2 <- lm(Y ~ X)
-M3 <- lm(Y ~ X + Z2)
-M4 <- lm(Y ~ X + Z3)
-M5 <- lm(Y ~ X + Z1 + Z2)
-M6 <- lm(Y ~ X + Z1 + Z3)
-M7 <- lm(Y ~ X + Z2 + Z3)
-M8 <- lm(Y ~ X + Z1 + Z2 + Z3)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("M1 <- lm(Y ~ X + Z1)\nM2 <- lm(Y ~ X)\nM3 <- lm(Y ~ X + Z2)\nM4 <- lm(Y ~ X + Z3)\nM5 <- lm(Y ~ X + Z1 + Z2)\nM6 <- lm(Y ~ X + Z1 + Z3)\nM7 <- lm(Y ~ X + Z2 + Z3)\nM8 <- lm(Y ~ X + Z1 + Z2 + Z3)\n", block: true, lang: "r"))
 
 The next table shows the results of these eight models. As expected, the
 model with control over the variable $Z_1$ only is accurate (coefficient
@@ -1185,25 +757,7 @@ of 1 for the variable $X$). On the other hand, #emph[the other seven
 models produce incorrect results.] Choosing the right variables to
 include and exclude from our statistical model is crucial.
 
-```r
-#| label: tbl-gao-complex
-#| message: false
-#| echo: false
-#| warning: false
-library(tidyverse)
-library(broom)
-models <- list(M1, M2, M3, M4, M5, M6, M7, M8)
-tab <- models %>% map(~ tidy(.)[, 1:2])
-for (i in seq_along(tab)) {
-    tab[[i]][[2]] = sprintf('%.1f', tab[[i]][[2]])
-    colnames(tab[[i]])[2] = i
-}
-tab <- tab %>% reduce(full_join, by='term')
-tab$term <- c('Constant', '$X$', '$Z_1$', '$Z_2$', '$Z_3$')
-colnames(tab) <- c('Coefficients', paste0('M', 1:8))
-options(knitr.kable.NA = '')
-knitr::kable(tab, digits = 2, booktabs=TRUE, escape=FALSE, caption="Results of eight linear regression models in a dataset where the true coefficient associated with variable $X$ is equal to 1.")
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| label: tbl-gao-complex\n#| message: false\n#| echo: false\n#| warning: false\nlibrary(tidyverse)\nlibrary(broom)\nmodels <- list(M1, M2, M3, M4, M5, M6, M7, M8)\ntab <- models %>% map(~ tidy(.)[, 1:2])\nfor (i in seq_along(tab)) {\n    tab[[i]][[2]] = sprintf('%.1f', tab[[i]][[2]])\n    colnames(tab[[i]])[2] = i\n}\ntab <- tab %>% reduce(full_join, by='term')\ntab$term <- c('Constant', '$X$', '$Z_1$', '$Z_2$', '$Z_3$')\ncolnames(tab) <- c('Coefficients', paste0('M', 1:8))\noptions(knitr.kable.NA = '')\nknitr::kable(tab, digits = 2, booktabs=TRUE, escape=FALSE, caption=\"Results of eight linear regression models in a dataset where the true coefficient associated with variable $X$ is equal to 1.\")\n", block: true, lang: "r"))
 
 = References
 <references>

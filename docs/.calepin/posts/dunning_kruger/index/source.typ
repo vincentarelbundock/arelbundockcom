@@ -1,3 +1,4 @@
+#import "/.calepin/calepin.typ" as calepin_runtime
 #import "/.calepin/calepin.typ" as calepin
 
 #calepin.setup(
@@ -9,24 +10,7 @@
 
 #set document(title: [Is Dunning-Kruger a statistical artefact?], author: "Vincent Arel-Bundock")
 #metadata((title: "Is Dunning-Kruger a statistical artefact?", author: "Vincent Arel-Bundock", date: "2020-12-27", kind: "post", hidden: true)) <website-metadata>
-```r
-#| echo: false
-noalign <- function(x) {
-    x <- tinytable::theme_tinytable(x)
-    fn <- function(table) {
-        if (table@output != "typst") {
-            return(table)
-        }
-        tab <- unlist(strsplit(table@table_string, "\\n"))
-        idx <- grepl("^\\s*#align\\(center, \\[\\s*$|^\\s*\\]\\) // end align\\s*$", tab)
-        table@table_string <- paste(tab[!idx], collapse = "\n")
-        return(table)
-    }
-    x <- tinytable::style_tt(x, finalize = fn)
-    return(x)
-}
-options(tinytable_tt_theme = noalign)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: false\nnoalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n", block: true, lang: "r"))
 
 = Is Dunning-Kruger a statistical artefact?
 In a seminal study, \@Kruger\_Dunning\_1999 found that:
@@ -40,11 +24,7 @@ The key result from this paper is illustrated by this graph, which shows
 a large gap between the perceived and actual skills in people from the
 lowest skill quartiles.
 
-```r
-#| echo: false
-#| fig-width: 50%
-knitr::include_graphics("dunning_kruger.png")
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: false\n#| fig-width: 50%\nknitr::include_graphics(\"dunning_kruger.png\")\n", block: true, lang: "r"))
 
 In a
 #link("https://www.mcgill.ca/oss/article/critical-thinking/dunning-kruger-effect-probably-not-real")[recent article from McGill University's Office for Science and Society],
@@ -73,65 +53,19 @@ perceived skills:
 To begin, we load the `data.table` library, define the sample size, and
 create a convenience function to assign quantile labels.
 
-```r
-library(data.table)
-
-set.seed(1024)
-
-# utility function to assign quantile labels
-get_quantiles = function(x, ngroups) {
-  cut(x, quantile(x, probs=seq(0, 1, length.out=ngroups+1)), 
-      include.lowest=TRUE, labels=FALSE)
-}
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("library(data.table)\n\nset.seed(1024)\n\n# utility function to assign quantile labels\nget_quantiles = function(x, ngroups) {\n  cut(x, quantile(x, probs=seq(0, 1, length.out=ngroups+1)), \n      include.lowest=TRUE, labels=FALSE)\n}\n", block: true, lang: "r"))
 
 Then, we simulate 1000 data points and plot them:
 
-```r
-#| fig-device-aspect: .7
-N = 1000
-Skill = rnorm(N)
-groups = get_quantiles(Skill, 50)
-Perception = rnorm(N, 
-                    mean = Skill,                   
-                    sd = .3 * (max(groups)-groups+3))
-
-plot(Skill, Perception, 
-     main = sprintf("Correlation between actual and perceived skills: %s", 
-                    round(cor(Skill, Perception), 2)))
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| fig-device-aspect: .7\nN = 1000\nSkill = rnorm(N)\ngroups = get_quantiles(Skill, 50)\nPerception = rnorm(N, \n                    mean = Skill,                   \n                    sd = .3 * (max(groups)-groups+3))\n\nplot(Skill, Perception, \n     main = sprintf(\"Correlation between actual and perceived skills: %s\", \n                    round(cor(Skill, Perception), 2)))\n", block: true, lang: "r"))
 
 Using these data, we compute group averages:
 
-```r
-cols = c("Skill", "Perception")
-dat = data.table(Skill, Perception)                         [
-  , x := get_quantiles(Skill, 4)                            ][
-  , (cols) := lapply(.SD, get_quantiles, 100), .SDcols=cols ][
-  , lapply(.SD, mean), by = .(x)                            ][
-  order(x)                                                  ]
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("cols = c(\"Skill\", \"Perception\")\ndat = data.table(Skill, Perception)                         [\n  , x := get_quantiles(Skill, 4)                            ][\n  , (cols) := lapply(.SD, get_quantiles, 100), .SDcols=cols ][\n  , lapply(.SD, mean), by = .(x)                            ][\n  order(x)                                                  ]\n", block: true, lang: "r"))
 
 Finally, we plot the results:
 
-```r
-#| fig-device-aspect: .7
-plot(
-  x    = dat$x,
-  y    = dat$Skill,
-  type = "b",
-  xaxt = "n",
-  xlab = "Skill",
-  ylab = "Percentiles")
-lines(
-  x    = dat$x,
-  y    = dat$Perception,
-  type = "b",
-  col  = "red")
-axis(1, at=c(1, 2, 3, 4), labels=c("Q1", "Q2", "Q3", "Q4"), las=1) 
-text(3, 70, labels="Actual")
-text(3.5, 58, labels="Perceived", col="red")
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| fig-device-aspect: .7\nplot(\n  x    = dat$x,\n  y    = dat$Skill,\n  type = \"b\",\n  xaxt = \"n\",\n  xlab = \"Skill\",\n  ylab = \"Percentiles\")\nlines(\n  x    = dat$x,\n  y    = dat$Perception,\n  type = \"b\",\n  col  = \"red\")\naxis(1, at=c(1, 2, 3, 4), labels=c(\"Q1\", \"Q2\", \"Q3\", \"Q4\"), las=1) \ntext(3, 70, labels=\"Actual\")\ntext(3.5, 58, labels=\"Perceived\", col=\"red\")\n", block: true, lang: "r"))
 
 === Conclusion
 <conclusion>

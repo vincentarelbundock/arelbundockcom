@@ -1,5 +1,4 @@
-#import "/.calepin/query-html.typ" as html
-
+#import "/.calepin/calepin.typ" as calepin_runtime
 #import "/.calepin/calepin.typ" as calepin
 
 #calepin.setup(
@@ -11,24 +10,7 @@
 
 #set document(title: [Frontdoor adjustment for causal inference: A primer with examples in `R`], author: "Vincent Arel-Bundock")
 #metadata((title: "Frontdoor adjustment for causal inference: A primer with examples in `R`", author: "Vincent Arel-Bundock", date: "2021-01-24", kind: "post", hidden: true)) <website-metadata>
-```r
-#| echo: false
-noalign <- function(x) {
-    x <- tinytable::theme_tinytable(x)
-    fn <- function(table) {
-        if (table@output != "typst") {
-            return(table)
-        }
-        tab <- unlist(strsplit(table@table_string, "\\n"))
-        idx <- grepl("^\\s*#align\\(center, \\[\\s*$|^\\s*\\]\\) // end align\\s*$", tab)
-        table@table_string <- paste(tab[!idx], collapse = "\n")
-        return(table)
-    }
-    x <- tinytable::style_tt(x, finalize = fn)
-    return(x)
-}
-options(tinytable_tt_theme = noalign)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: false\nnoalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n", block: true, lang: "r"))
 
 = Frontdoor adjustment for causal inference: A primer with examples in `R`
 This notebook has 3 objectives:
@@ -48,29 +30,7 @@ The data I will consider follows this data generating process, with a
 cause $X$, a mediator $Z$, an outcome $Y$, and an unobserved confounder
 $U$:
 
-```r
-#| fig-device-width: 5
-#| fig-device-aspect: .7
-#| fig-width: 80%
-#| message: false
-#| echo: false
-#| fig-align: center
-library(ggdag)
-#theme_set(theme_dag_blank())
-co = read.table(header = TRUE, text = "
-  x y name
-  0 0 X
-  1 0 Z
-  2 0 Y
-  1 1 U")
-d = dagify(
-  X ~ U,
-  Z ~ X,
-  Y ~ Z,
-  Y ~ U,
-  coords = co)
-ggdag(d)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| fig-device-width: 5\n#| fig-device-aspect: .7\n#| fig-width: 80%\n#| message: false\n#| echo: false\n#| fig-align: center\nlibrary(ggdag)\n#theme_set(theme_dag_blank())\nco = read.table(header = TRUE, text = \"\n  x y name\n  0 0 X\n  1 0 Z\n  2 0 Y\n  1 1 U\")\nd = dagify(\n  X ~ U,\n  Z ~ X,\n  Y ~ Z,\n  Y ~ U,\n  coords = co)\nggdag(d)\n", block: true, lang: "r"))
 
 \@Pea2009 uses the $d o\(\)$ operator to represent variables on which we
 intervene or that we manipulate.#footnote[The manipulation could be
@@ -103,18 +63,7 @@ To illustrate these steps, I will use a simulated dataset that conforms
 to the DAG above, and where the true effect of $X$ on $Y$ is equal to
 0.25:
 
-```r
-#| message: false
-library(data.table)
-set.seed(731460)
-
-N = 1e5
-U = rbinom(N, 1, prob = .2)
-X = rbinom(N, 1, prob = .1 + U * .6)
-Z = rbinom(N, 1, prob = .3 + X * .5)
-Y = rbinom(N, 1, prob = .1 + U * .3 + Z * .5)
-dat = data.table(X, Z, Y)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| message: false\nlibrary(data.table)\nset.seed(731460)\n\nN = 1e5\nU = rbinom(N, 1, prob = .2)\nX = rbinom(N, 1, prob = .1 + U * .6)\nZ = rbinom(N, 1, prob = .3 + X * .5)\nY = rbinom(N, 1, prob = .1 + U * .3 + Z * .5)\ndat = data.table(X, Z, Y)\n", block: true, lang: "r"))
 
 In the simplest case, we can estimate the effect of $X$ on $Y$ by
 multiplying two linear regression coefficients.
@@ -122,22 +71,16 @@ multiplying two linear regression coefficients.
 Frist we estimate the effect of $Z$ on $X$. Since there is no open
 backdoor, we do not need to control for other variables:
 
-```r
-step1 = lm(Z ~ X, dat)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("step1 = lm(Z ~ X, dat)\n", block: true, lang: "r"))
 
 Then, we estimate the effect of $Z$ on $Y$, controlling for $X$ to close
 the backdoor:
 
-```r
-step2 = lm(Y ~ Z + X, dat)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("step2 = lm(Y ~ Z + X, dat)\n", block: true, lang: "r"))
 
 Finally, we combine the two estimates by multiplication:
 
-```r
-coef(step1)["X"] * coef(step2)["Z"] 
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("coef(step1)[\"X\"] * coef(step2)[\"Z\"] \n", block: true, lang: "r"))
 
 Why did this produce the correct result (0.25)? To answer this question,
 we can use do-calculus to derive a frontdoor adjustment formula, or we
@@ -201,27 +144,7 @@ adjustment formulas. Instead of manipulating equations ourselves like we
 did above, we can simply call the `dosearch` function to obtain the
 frontdoor adjustment formula automatically:
 
-```r
-#| results: typst
-library('dosearch')
-
-data1 = "P(X, Y, Z)"
-
-query1 = "P(Y | do(X))"
-
-graph1 = "
-U -> X
-U -> Y
-X -> Z
-Z -> Y
-"
-
-# compute
-frontdoor = dosearch(data1, query1, graph1)
-
-# convert to Rmarkdown equation
-cat(paste("$$", frontdoor$formula, "$$"))
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| results: typst\nlibrary('dosearch')\n\ndata1 = \"P(X, Y, Z)\"\n\nquery1 = \"P(Y | do(X))\"\n\ngraph1 = \"\nU -> X\nU -> Y\nX -> Z\nZ -> Y\n\"\n\n# compute\nfrontdoor = dosearch(data1, query1, graph1)\n\n# convert to Rmarkdown equation\ncat(paste(\"$$\", frontdoor$formula, \"$$\"))\n", block: true, lang: "r"))
 
 Which is equivalent to the formula we obtained above.
 
@@ -233,43 +156,14 @@ version fo the formula:
 
 $ P\(Y\|d o\(X\)\)= sum_Z P\(Z\|X\)sum_X P\(Y\|X\,Z\)P\(X\) $
 
-```r
-
-dat[, `P(X)`     := fifelse(X == 1, mean(X), 1 - mean(X)) ][
-    , `P(Z|X)`   := mean(Z), by = X                       ][
-    , `P(Y|Z,X)` := mean(Y), by = .(Z, X)                 ][
-    , `P(Z|X)`   := mean(Z), by = X                       ][
-    , Y := NULL                                           ]
-dat = unique(dat)
-dat[, `P(Y|do(Z))` := sum(`P(Y|Z,X)` * `P(X)`), by = Z]
-
-`P(Y|do(X=0))` = with(dat[X == 0], 
-  `P(Z|X)`           [Z == 1] * 
-  `P(Y|do(Z))`       [Z == 1] +
-  (1 - `P(Z|X)`)     [Z == 0] * 
-  `P(Y|do(Z))`       [Z == 0]
-)
-
-`P(Y|do(X=1))` = with(dat[X == 1], {
-  `P(Z|X)`           [Z == 1] * 
-  `P(Y|do(Z))`       [Z == 1] +
-  (1 - `P(Z|X)`)     [Z == 0] * 
-  `P(Y|do(Z))`       [Z == 0]
-})
-
-`P(Y|do(X=1))` - `P(Y|do(X=0))`
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("\ndat[, `P(X)`     := fifelse(X == 1, mean(X), 1 - mean(X)) ][\n    , `P(Z|X)`   := mean(Z), by = X                       ][\n    , `P(Y|Z,X)` := mean(Y), by = .(Z, X)                 ][\n    , `P(Z|X)`   := mean(Z), by = X                       ][\n    , Y := NULL                                           ]\ndat = unique(dat)\ndat[, `P(Y|do(Z))` := sum(`P(Y|Z,X)` * `P(X)`), by = Z]\n\n`P(Y|do(X=0))` = with(dat[X == 0], \n  `P(Z|X)`           [Z == 1] * \n  `P(Y|do(Z))`       [Z == 1] +\n  (1 - `P(Z|X)`)     [Z == 0] * \n  `P(Y|do(Z))`       [Z == 0]\n)\n\n`P(Y|do(X=1))` = with(dat[X == 1], {\n  `P(Z|X)`           [Z == 1] * \n  `P(Y|do(Z))`       [Z == 1] +\n  (1 - `P(Z|X)`)     [Z == 0] * \n  `P(Y|do(Z))`       [Z == 0]\n})\n\n`P(Y|do(X=1))` - `P(Y|do(X=0))`\n", block: true, lang: "r"))
 
 As shown above, we can get essentially the same result using regression
 and multiplication:
 
-```r
-coef(lm(Y ~ Z + X))["Z"] * coef(lm(Z ~ X))["X"]
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("coef(lm(Y ~ Z + X))[\"Z\"] * coef(lm(Z ~ X))[\"X\"]\n", block: true, lang: "r"))
 
 Or by estimating an impossible model (remember that $U$ is
 unobservable):
 
-```r
-coef(lm(Y ~ X + U))["X"]
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("coef(lm(Y ~ X + U))[\"X\"]\n", block: true, lang: "r"))

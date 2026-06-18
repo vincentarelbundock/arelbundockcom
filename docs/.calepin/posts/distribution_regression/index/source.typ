@@ -1,3 +1,4 @@
+#import "/.calepin/calepin.typ" as calepin_runtime
 #import "/.calepin/calepin.typ" as calepin
 
 #calepin.setup(
@@ -9,38 +10,10 @@
 
 #set document(title: [Distribution regression in R], author: "Vincent Arel-Bundock")
 #metadata((title: "Distribution regression in R", author: "Vincent Arel-Bundock", date: "2023-03-04", kind: "post", hidden: true)) <website-metadata>
-```r
-#| echo: false
-noalign <- function(x) {
-    x <- tinytable::theme_tinytable(x)
-    fn <- function(table) {
-        if (table@output != "typst") {
-            return(table)
-        }
-        tab <- unlist(strsplit(table@table_string, "\\n"))
-        idx <- grepl("^\\s*#align\\(center, \\[\\s*$|^\\s*\\]\\) // end align\\s*$", tab)
-        table@table_string <- paste(tab[!idx], collapse = "\n")
-        return(table)
-    }
-    x <- tinytable::style_tt(x, finalize = fn)
-    return(x)
-}
-options(tinytable_tt_theme = noalign)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: false\nnoalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n", block: true, lang: "r"))
 
 = Distribution regression in R
-```r
-#| echo: false
-#| results: hide
-#| warning: false
-#| message: false
-okabeito <- c('#E69F00', '#56B4E9', '#009E73', '#F0E442', '#0072B2', '#D55E00', '#CC79A7', '#999999', '#000000')
-options(ggplot2.discrete.fill = okabeito)
-options(ggplot2.discrete.colour = okabeito)
-# hrbrthemes::import_roboto_condensed()
-library(ggplot2)
-ggplot2::theme_set(ggplot2::theme_bw())
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| echo: false\n#| results: hide\n#| warning: false\n#| message: false\nokabeito <- c('#E69F00', '#56B4E9', '#009E73', '#F0E442', '#0072B2', '#D55E00', '#CC79A7', '#999999', '#000000')\noptions(ggplot2.discrete.fill = okabeito)\noptions(ggplot2.discrete.colour = okabeito)\n# hrbrthemes::import_roboto_condensed()\nlibrary(ggplot2)\nggplot2::theme_set(ggplot2::theme_bw())\n", block: true, lang: "r"))
 
 This notebook introduces "Distribution Regression", an alternative to
 quantile regression which can be used to explore treatment effect
@@ -57,15 +30,7 @@ To illustrate, we will use the restaurant inspections data used in
 or in the
 #link("https://vincentarelbundock.github.io/Rdatasets/")[`Rdatasets` archive].
 
-```r
-#| message: false
-library(ggplot2)
-library(marginaleffects)
-library(modelsummary)
-
-dat <- read.csv("https://vincentarelbundock.github.io/Rdatasets/csv/causaldata/restaurant_inspections.csv")
-head(dat)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| message: false\nlibrary(ggplot2)\nlibrary(marginaleffects)\nlibrary(modelsummary)\n\ndat <- read.csv(\"https://vincentarelbundock.github.io/Rdatasets/csv/causaldata/restaurant_inspections.csv\")\nhead(dat)\n", block: true, lang: "r"))
 
 Our goal is to check if there is a difference in the inspection scores
 when the inspection is conducted on a weekday or during the weekend,
@@ -75,9 +40,7 @@ the restaurant chain.
 A first step can be to plot the empirical cumulative distribution
 function for those two groups:
 
-```r
-ggplot(dat, aes(inspection_score, color = Weekend)) + stat_ecdf()
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("ggplot(dat, aes(inspection_score, color = Weekend)) + stat_ecdf()\n", block: true, lang: "r"))
 
 The graph above suggests that restaurants inspected during the weekend
 tend to obtain higher scores than restaurants inspected during the week.
@@ -87,11 +50,7 @@ linear regression model with an interaction term to allow the
 coefficients on year and number of locations to vary between weekdays
 and weekends:
 
-```r
-#| results: "typst"
-mod <- lm(inspection_score ~ Weekend * (Year + NumberofLocations), data = dat)
-modelsummary(mod)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| results: \"typst\"\nmod <- lm(inspection_score ~ Weekend * (Year + NumberofLocations), data = dat)\nmodelsummary(mod)\n", block: true, lang: "r"))
 
 = Average predictions and contrasts
 <average-predictions-and-contrasts>
@@ -102,9 +61,7 @@ quantities.
 To begin, we estimate average predicted scores for restaurants
 inspected, by subgroups of our variable of interest:
 
-```r
-avg_predictions(mod, by = "Weekend")
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("avg_predictions(mod, by = \"Weekend\")\n", block: true, lang: "r"))
 
 Under the hood, `avg_predictions()` computed the predicted value for
 each of the observations in the original dataset, and took the average
@@ -127,9 +84,7 @@ predictions. We proceed in 3 steps:
 To do this, we can simply add a `variables` argument to the previous
 call:
 
-```r
-avg_predictions(mod, variables = "Weekend", by = "Weekend")
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("avg_predictions(mod, variables = \"Weekend\", by = \"Weekend\")\n", block: true, lang: "r"))
 
 Notice that the average counterfactual predictions are slightly
 different from our initial estimates. This is because we have now
@@ -138,18 +93,11 @@ weekday and weekend counterfactual groups.
 
 We can compute these average predictions:
 
-```r
-avg_predictions(mod,
-  variables = "Weekend",
-  by = "Weekend",
-  hypothesis = ~revpairwise)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("avg_predictions(mod,\n  variables = \"Weekend\",\n  by = \"Weekend\",\n  hypothesis = ~revpairwise)\n", block: true, lang: "r"))
 
 Equivalently,
 
-```r
-avg_comparisons(mod, variables = "Weekend")
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("avg_comparisons(mod, variables = \"Weekend\")\n", block: true, lang: "r"))
 
 = Regression on a quantile of the outcome
 <regression-on-a-quantile-of-the-outcome>
@@ -159,40 +107,26 @@ model the probability that the outcome for a given observation lies
 below some quantile threshold. For example, the 30th percentile of
 `inspection_score` is:
 
-```r
-qtile <- quantile(dat$inspection_score, prob = .30)
-qtile
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("qtile <- quantile(dat$inspection_score, prob = .30)\nqtile\n", block: true, lang: "r"))
 
 We can predict the probability that any given observation will fall
 below that threshold using a logit model:
 
-```r
-mod <- glm(inspection_score < qtile ~ Weekend * (Year + NumberofLocations), data = dat, family = binomial)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("mod <- glm(inspection_score < qtile ~ Weekend * (Year + NumberofLocations), data = dat, family = binomial)\n", block: true, lang: "r"))
 
-```r
-#| results: "typst"
-modelsummary(mod)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| results: \"typst\"\nmodelsummary(mod)\n", block: true, lang: "r"))
 
-```r
-predictions(mod)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("predictions(mod)\n", block: true, lang: "r"))
 
 And we can estimate the average probability that inspection scores fall
 below `r qtile`:
 
-```r
-avg_predictions(mod, by = "Weekend", type = "response")
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("avg_predictions(mod, by = \"Weekend\", type = \"response\")\n", block: true, lang: "r"))
 
 The average effect of `Weekend` on the probability that
 `inspection_score` falls below its 30th percentile value is:
 
-```r
-avg_comparisons(mod, variables = "Weekend")
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("avg_comparisons(mod, variables = \"Weekend\")\n", block: true, lang: "r"))
 
 Notice that this is very different from the contrast that we computed in
 the previous section.
@@ -213,55 +147,14 @@ identification assumptions.
 For example, we could define 4 distinct quantities of interest using
 `marginaleffects` function:
 
-```r
-# Average predictions for Weekend=TRUE and Weekend=FALSE
-# Covariates held at their subgroup-specific observed values
-FUN_pred_observed <- function(x) avg_predictions(x, by = "Weekend")
-
-# Average predictions for Weekend=TRUE and Weekend=FALSE
-# Covariates held at counterfactual values, identical in both subgroups
-FUN_pred_counterfactual <- function(x) avg_predictions(x, variables = "Weekend", by = "Weekend")
-
-# Average predictions for Weekend=TRUE and Weekend=FALSE
-# Covariates held at Year=2010 and NumberofLocations=30
-FUN_pred_fixed <- function(x) avg_predictions(x,
-  by = "Weekend",
-  newdata = datagrid(Weekend = c(TRUE, FALSE), NumberofLocations = 30, Year = 2010))
-
-# Average contrast between Weekend=TRUE and Weekend=FALSE
-FUN_comp <- function(x) avg_comparisons(x, variables = "Weekend")
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("# Average predictions for Weekend=TRUE and Weekend=FALSE\n# Covariates held at their subgroup-specific observed values\nFUN_pred_observed <- function(x) avg_predictions(x, by = \"Weekend\")\n\n# Average predictions for Weekend=TRUE and Weekend=FALSE\n# Covariates held at counterfactual values, identical in both subgroups\nFUN_pred_counterfactual <- function(x) avg_predictions(x, variables = \"Weekend\", by = \"Weekend\")\n\n# Average predictions for Weekend=TRUE and Weekend=FALSE\n# Covariates held at Year=2010 and NumberofLocations=30\nFUN_pred_fixed <- function(x) avg_predictions(x,\n  by = \"Weekend\",\n  newdata = datagrid(Weekend = c(TRUE, FALSE), NumberofLocations = 30, Year = 2010))\n\n# Average contrast between Weekend=TRUE and Weekend=FALSE\nFUN_comp <- function(x) avg_comparisons(x, variables = \"Weekend\")\n", block: true, lang: "r"))
 
 Now we can apply these functions to a series of regression models with
 quantiles of `inspection_score` and plot the results:
 
-```r
-#| warning: false
-distreg <- function(FUN) {
-  out <- NULL
-  for (qtile in 1:9 / 10) {
-    # find quantile value
-    threshold <- quantile(dat$inspection_score, prob = qtile, na.rm = TRUE)
-    # model with binary dependent variable
-    f <- inspection_score < threshold ~ Weekend * (Year + NumberofLocations)
-    model <- glm(f, data = dat, family = binomial)
-    # quantity of interest
-    tmp <- FUN(model) 
-    # save quantile for plotting
-    tmp$quantiles <- qtile
-    out <- rbind(out, tmp)
-  }
-  if (!"Weekend" %in% colnames(out)) out[["Weekend"]] <- "Difference"
-  ggplot(out, aes(x = quantiles, y = estimate, ymin = conf.low, ymax = conf.high, fill = Weekend)) +
-    geom_ribbon(alpha = .3) +
-    geom_line()
-}
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| warning: false\ndistreg <- function(FUN) {\n  out <- NULL\n  for (qtile in 1:9 / 10) {\n    # find quantile value\n    threshold <- quantile(dat$inspection_score, prob = qtile, na.rm = TRUE)\n    # model with binary dependent variable\n    f <- inspection_score < threshold ~ Weekend * (Year + NumberofLocations)\n    model <- glm(f, data = dat, family = binomial)\n    # quantity of interest\n    tmp <- FUN(model) \n    # save quantile for plotting\n    tmp$quantiles <- qtile\n    out <- rbind(out, tmp)\n  }\n  if (!\"Weekend\" %in% colnames(out)) out[[\"Weekend\"]] <- \"Difference\"\n  ggplot(out, aes(x = quantiles, y = estimate, ymin = conf.low, ymax = conf.high, fill = Weekend)) +\n    geom_ribbon(alpha = .3) +\n    geom_line()\n}\n", block: true, lang: "r"))
 
-```r
-#| warning: false
-distreg(FUN_pred_observed)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| warning: false\ndistreg(FUN_pred_observed)\n", block: true, lang: "r"))
 
 The curves above can be interpreted as CDFs. They suggest that when we
 hold covariates at subgroup-specific observed values, the probability of
@@ -273,14 +166,7 @@ inspection does not appear to make a difference.
 Note that the CDFs do vary quite a bit depending on the quantity of
 interest:
 
-```r
-#| warning: false
-distreg(FUN_pred_counterfactual)
-
-distreg(FUN_pred_fixed)
-
-distreg(FUN_comp)
-```
+#calepin_runtime.chunk_from_raw_plain("r", raw("#| warning: false\ndistreg(FUN_pred_counterfactual)\n\ndistreg(FUN_pred_fixed)\n\ndistreg(FUN_comp)\n", block: true, lang: "r"))
 
 = Going further
 <going-further>

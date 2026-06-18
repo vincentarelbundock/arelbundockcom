@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.14",
+  "calepin_version": "0.0.19",
   "input": "posts/conformal/index.typ",
   "chunks": {
     "chunk-1": {
@@ -120,17 +120,17 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] -2.367778  2.019993"
+          "text": "[1] -2.113539  2.057233"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1]  7.165001 12.393458"
+          "text": "[1]  7.602007 12.584993"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] -21.11270  23.37984"
+          "text": "[1] -26.36531  23.84601"
         }
       ]
     },
@@ -162,22 +162,22 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.949978"
+          "text": "[1] 0.950267"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.95"
+          "text": "[1] 0.949994"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.950204"
+          "text": "[1] 0.950566"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.900716"
+          "text": "[1] 0.899958"
         }
       ]
     },
@@ -258,6 +258,14 @@
         "kind": null
       },
       "items": [
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/conformal/index/figures/chunk-8.svg"
+            }
+          }
+        },
         {
           "type": "diagnostic",
           "text": "Removed 5 rows containing missing values or values outside the scale range\n(`geom_ribbon()`).\nRemoved 5 rows containing missing values or values outside the scale range\n(`geom_ribbon()`).\nRemoved 5 rows containing missing values or values outside the scale range\n(`geom_point()`).\nRemoved 5 rows containing missing values or values outside the scale range\n(`geom_line()`).",
@@ -352,7 +360,16 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/conformal/index/figures/chunk-11.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-12": {
       "label": "chunk-12",
@@ -383,6 +400,14 @@
           "type": "stream",
           "name": "stdout",
           "text": "[1] 0.95"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/conformal/index/figures/chunk-12.svg"
+            }
+          }
         }
       ]
     }
