@@ -136,19 +136,129 @@ mover[accent="true" i] > :not(:first-child) {
 @import url('https://fonts.googleapis.com/css2?family=GFS+Didot&display=swap');
 
 :root {
-  --pico-font-size: 100%;
-  --calepin-accent: #1c9bad;
-  --calepin-accent-hover: #16808f;
-  --calepin-radius-sm: 4px;
-  --calepin-radius-md: 0.5rem;
-  --calepin-topbar-height: 3.5rem;
-  --calepin-topbar-z: 20;
+  color-scheme: light;
+
+  /* Color */
+  --calepin-color-background: #ffffff;
+  --calepin-color-text: #1f2933;
+  --calepin-color-muted: #5f6b7a;
+  --calepin-color-border: #d8dee6;
+  --calepin-color-accent: #1c9bad;
+  --calepin-color-accent-hover: #16808f;
+  --calepin-color-accent-soft: rgba(28, 155, 173, 0.12);
+  --calepin-color-accent-soft: color-mix(in srgb, var(--calepin-color-accent) 12%, transparent);
+  --calepin-color-accent-contrast: #ffffff;
+  --calepin-color-link: var(--calepin-color-accent);
+  --calepin-color-link-hover: var(--calepin-color-accent-hover);
+  --calepin-color-focus: var(--calepin-color-accent);
+  --calepin-color-selection: rgba(28, 155, 173, 0.24);
+  --calepin-color-selection: color-mix(in srgb, var(--calepin-color-accent) 24%, transparent);
+  --calepin-color-info: #1c7ed6;
+  --calepin-color-success: #2e7d32;
+  --calepin-color-warning: #b26a00;
+  --calepin-color-danger: #b3261e;
+  --calepin-color-important: #7c3aed;
+  --calepin-color-info-soft: rgba(28, 126, 214, 0.12);
+  --calepin-color-info-soft: color-mix(in srgb, var(--calepin-color-info) 12%, transparent);
+  --calepin-color-success-soft: rgba(46, 125, 50, 0.12);
+  --calepin-color-success-soft: color-mix(in srgb, var(--calepin-color-success) 12%, transparent);
+  --calepin-color-warning-soft: rgba(178, 106, 0, 0.14);
+  --calepin-color-warning-soft: color-mix(in srgb, var(--calepin-color-warning) 14%, transparent);
+  --calepin-color-danger-soft: rgba(179, 38, 30, 0.12);
+  --calepin-color-danger-soft: color-mix(in srgb, var(--calepin-color-danger) 12%, transparent);
+  --calepin-color-important-soft: rgba(124, 58, 237, 0.12);
+  --calepin-color-important-soft: color-mix(in srgb, var(--calepin-color-important) 12%, transparent);
+
+  /* Callouts */
+  --calepin-callout-note-color: var(--calepin-color-info);
+  --calepin-callout-tip-color: var(--calepin-color-success);
+  --calepin-callout-warning-color: var(--calepin-color-warning);
+  --calepin-callout-caution-color: var(--calepin-color-danger);
+  --calepin-callout-important-color: var(--calepin-color-important);
+
+  /* Surfaces */
+  --calepin-surface: #ffffff;
+  --calepin-surface-muted: #f4f7f9;
+  --calepin-surface-raised: #ffffff;
+  --calepin-surface-inset: #eef3f6;
+  --calepin-surface-code: #f7f7f5;
+  --calepin-surface-output: var(--calepin-surface-muted);
+
+  /* Typography */
+  --calepin-font-body: var(--pico-font-family);
+  --calepin-font-heading: "GFS Didot", Didot, Georgia, "Times New Roman", serif;
+  --calepin-font-mono: var(--pico-font-family-monospace);
+  --calepin-font-size: 100%;
+  --calepin-font-size-sm: 0.875rem;
+  --calepin-font-size-aside: 0.84rem;
+  --calepin-line-height: 1.65;
+  --calepin-line-height-tight: 1.25;
+  --calepin-heading-weight: 700;
+  --calepin-code-font-size: 0.92em;
+
+  /* Spacing */
+  --calepin-space-xs: 0.5rem;
+  --calepin-space-sm: 0.75rem;
+  --calepin-space-md: 1rem;
+  --calepin-space-lg: 1.5rem;
+  --calepin-space-xl: 2rem;
+  --calepin-space-2xl: 3rem;
+  --calepin-block-gap: var(--calepin-space-lg);
+  --calepin-inline-gap: var(--calepin-space-md);
+  --calepin-section-gap: var(--calepin-space-2xl);
+
+  /* Layout */
   --calepin-content-width: 39rem;
   --calepin-wide-width: 68rem;
   --calepin-page-width: var(--calepin-wide-width);
-  --calepin-surface: color-mix(in srgb, var(--pico-background-color) 94%, #ffffff);
-  --calepin-muted-surface: color-mix(in srgb, var(--pico-muted-border-color) 28%, var(--calepin-surface));
-  --calepin-card-shadow: 0 10px 30px color-mix(in srgb, var(--pico-color) 8%, transparent);
+  --calepin-margin-width: 11.5rem;
+  --calepin-margin-gap: 2rem;
+  --calepin-page-padding-inline: clamp(1rem, 4vw, 2rem);
+  --pico-font-size: 100%;
+  --calepin-radius-sm: 0.25rem;
+  --calepin-radius-md: 0.5rem;
+  --calepin-radius-lg: 0.75rem;
+  --calepin-border-width: 1px;
+  --calepin-border: var(--calepin-border-width) solid var(--calepin-color-border);
+  --calepin-topbar-height: 3.5rem;
+  --calepin-sidebar-width: 12rem;
+  --calepin-shell-gap: 1.5rem;
+  --calepin-shadow-card: 0 10px 30px color-mix(in srgb, var(--calepin-color-text) 8%, transparent);
+  --calepin-focus-ring: 0 0 0 3px color-mix(in srgb, var(--calepin-color-focus) 28%, transparent);
+
+  /* Layers */
+  --calepin-z-topbar: 20;
+  --calepin-z-backdrop: 25;
+  --calepin-z-drawer: 30;
+  --calepin-z-popover: 40;
+  --calepin-z-modal: 50;
+
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --calepin-color-background: #111820;
+  --calepin-color-text: #d8dee9;
+  --calepin-color-muted: #9aa7b6;
+  --calepin-color-border: #344252;
+  --calepin-color-accent: #67d4df;
+  --calepin-color-accent-hover: #8be4ec;
+  --calepin-color-accent-contrast: #071316;
+  --calepin-color-link: var(--calepin-color-accent);
+  --calepin-color-link-hover: var(--calepin-color-accent-hover);
+  --calepin-color-focus: var(--calepin-color-accent);
+  --calepin-color-info: #74c0fc;
+  --calepin-color-success: #8ce99a;
+  --calepin-color-warning: #ffd43b;
+  --calepin-color-danger: #ff8787;
+  --calepin-color-important: #b197fc;
+  --calepin-surface: #17202a;
+  --calepin-surface-muted: #202b36;
+  --calepin-surface-raised: #1d2833;
+  --calepin-surface-inset: #101820;
+  --calepin-surface-code: #151d26;
+  --calepin-surface-output: var(--calepin-surface-muted);
+  --calepin-shadow-card: 0 10px 30px rgba(0, 0, 0, 0.22);
 }
 
 @media (min-width: 48rem) {
@@ -157,39 +267,68 @@ mover[accent="true" i] > :not(:first-child) {
   }
 }
 
-html[data-theme="dark"] {
-  --calepin-surface: color-mix(in srgb, var(--pico-background-color) 86%, #17202a);
-  --calepin-muted-surface: color-mix(in srgb, var(--pico-muted-border-color) 24%, var(--calepin-surface));
-  --calepin-card-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
-}
-
 @media (prefers-color-scheme: dark) {
   html:not([data-theme]) {
-    --calepin-surface: color-mix(in srgb, var(--pico-background-color) 86%, #17202a);
-    --calepin-muted-surface: color-mix(in srgb, var(--pico-muted-border-color) 24%, var(--calepin-surface));
-    --calepin-card-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+    color-scheme: dark;
+    --calepin-color-background: #111820;
+    --calepin-color-text: #d8dee9;
+    --calepin-color-muted: #9aa7b6;
+    --calepin-color-border: #344252;
+    --calepin-color-accent: #67d4df;
+    --calepin-color-accent-hover: #8be4ec;
+    --calepin-color-accent-contrast: #071316;
+    --calepin-color-link: var(--calepin-color-accent);
+    --calepin-color-link-hover: var(--calepin-color-accent-hover);
+    --calepin-color-focus: var(--calepin-color-accent);
+    --calepin-color-info: #74c0fc;
+    --calepin-color-success: #8ce99a;
+    --calepin-color-warning: #ffd43b;
+    --calepin-color-danger: #ff8787;
+    --calepin-color-important: #b197fc;
+    --calepin-surface: #17202a;
+    --calepin-surface-muted: #202b36;
+    --calepin-surface-raised: #1d2833;
+    --calepin-surface-inset: #101820;
+    --calepin-surface-code: #151d26;
+    --calepin-surface-output: var(--calepin-surface-muted);
+    --calepin-shadow-card: 0 10px 30px rgba(0, 0, 0, 0.22);
   }
 }
 
-:root:not([data-theme="dark"]),
-[data-theme="dark"] {
-  --pico-primary: var(--calepin-accent);
-  --pico-primary-background: var(--calepin-accent);
-  --pico-primary-border: var(--calepin-accent);
+:root,
+html[data-theme="light"],
+html[data-theme="dark"] {
+  --pico-background-color: var(--calepin-color-background);
+  --pico-color: var(--calepin-color-text);
+  --pico-muted-color: var(--calepin-color-muted);
+  --pico-muted-border-color: var(--calepin-color-border);
+  --pico-card-background-color: var(--calepin-surface-raised);
+  --pico-card-sectioning-background-color: var(--calepin-surface-muted);
+  --pico-code-background-color: var(--calepin-surface-code);
+  --pico-code-color: var(--calepin-color-text);
+  --pico-primary: var(--calepin-color-accent);
+  --pico-primary-background: var(--calepin-color-accent);
+  --pico-primary-border: var(--calepin-color-accent);
   --pico-primary-underline: transparent;
-  --pico-primary-hover: var(--calepin-accent-hover);
-  --pico-primary-hover-background: var(--calepin-accent-hover);
-  --pico-primary-hover-border: var(--calepin-accent-hover);
+  --pico-primary-hover: var(--calepin-color-accent-hover);
+  --pico-primary-hover-background: var(--calepin-color-accent-hover);
+  --pico-primary-hover-border: var(--calepin-color-accent-hover);
   --pico-primary-hover-underline: transparent;
-  --pico-primary-focus: rgba(28, 155, 173, 0.4);
-  --pico-primary-inverse: #fff;
+  --pico-primary-focus: color-mix(in srgb, var(--calepin-color-focus) 40%, transparent);
+  --pico-primary-inverse: var(--calepin-color-accent-contrast);
 }
 
 html {
   scroll-behavior: smooth;
+  background: var(--calepin-color-background);
+  color: var(--calepin-color-text);
+  font-family: var(--calepin-font-body);
 }
 
 body {
+  background: var(--calepin-color-background);
+  color: var(--calepin-color-text);
+  font-family: var(--calepin-font-body);
   font-variant-numeric: oldstyle-nums;
 }
 
@@ -199,7 +338,15 @@ a:focus,
 a:focus-visible,
 a:active,
 a:visited {
+  color: var(--calepin-color-link);
   text-decoration: none;
+}
+
+a:hover,
+a:focus,
+a:focus-visible,
+a:active {
+  color: var(--calepin-color-link-hover);
 }
 
 h1,
@@ -208,13 +355,14 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "GFS Didot", Didot, Georgia, "Times New Roman", serif;
+  font-family: var(--calepin-font-heading);
+  font-weight: var(--calepin-heading-weight);
   margin-top: 2rem;
 }
 
 h1 {
   font-size: 2rem;
-  line-height: 1.12;
+  line-height: var(--calepin-line-height-tight);
   margin-bottom: 1.15rem;
 }
 
@@ -229,11 +377,16 @@ h3 {
 }
 
 .calepin-content :where(p, li, dd) {
-  line-height: 1.65;
+  line-height: var(--calepin-line-height);
 }
 
 .calepin-content {
   min-width: 0;
+}
+
+.calepin-document-main {
+  width: min(100% - 2rem, var(--calepin-content-width));
+  margin-inline: auto;
 }
 
 .calepin-content > :first-child {
@@ -249,7 +402,7 @@ h3 {
 }
 
 .calepin-content math[display="block"] {
-  margin-block: 1.6rem;
+  margin-block: var(--calepin-block-gap);
 }
 
 figure {
@@ -263,14 +416,14 @@ figure > img {
 }
 
 .calepin-content figure {
-  margin: 1.6rem 0;
+  margin: var(--calepin-block-gap) 0;
 }
 
 .calepin-content figcaption {
   max-width: 34rem;
   margin-top: 0.6rem;
-  color: var(--pico-muted-color);
-  font-size: 0.88rem;
+  color: var(--calepin-color-muted);
+  font-size: var(--calepin-font-size-sm);
   line-height: 1.45;
 }
 
@@ -283,10 +436,10 @@ figure > img {
 }
 
 .calepin-content blockquote {
-  margin: 1.6rem 0;
+  margin: var(--calepin-block-gap) 0;
   padding: 0.15rem 0 0.15rem 1.1rem;
-  border-left: 2px solid var(--pico-primary);
-  color: var(--pico-muted-color);
+  border-left: 2px solid var(--calepin-color-accent);
+  color: var(--calepin-color-muted);
 }
 
 .calepin-content .calepin-float-right {
@@ -301,7 +454,7 @@ figure > img {
   display: block;
   width: max-content;
   max-width: 100%;
-  margin-block: 1.6rem;
+  margin-block: var(--calepin-block-gap);
   overflow-x: auto;
   border-collapse: collapse;
   font-size: 0.92rem;
@@ -310,7 +463,7 @@ figure > img {
 .calepin-content th,
 .calepin-content td {
   padding: 0.45rem 0.65rem;
-  border-bottom: 1px solid var(--pico-muted-border-color);
+  border-bottom: var(--calepin-border-width) solid var(--calepin-color-border);
   vertical-align: top;
 }
 
@@ -337,7 +490,7 @@ figure > img {
   gap: 0.35rem;
   min-height: 2.35rem;
   padding: 0.55rem 0.9rem;
-  border: 1px solid var(--pico-muted-border-color);
+  border: var(--calepin-border);
   border-radius: var(--calepin-radius-md);
   color: inherit;
   font-weight: 650;
@@ -348,29 +501,29 @@ figure > img {
 
 .landing-button-primary,
 .landing-button-primary:visited {
-  border-color: var(--pico-primary);
-  background: var(--pico-primary);
-  color: var(--pico-primary-inverse);
+  border-color: var(--calepin-color-accent);
+  background: var(--calepin-color-accent);
+  color: var(--calepin-color-accent-contrast);
 }
 
 .landing-button-primary:hover,
 .landing-button-primary:focus-visible {
-  border-color: var(--pico-primary-hover);
-  background: var(--pico-primary-hover);
-  color: var(--pico-primary-inverse);
+  border-color: var(--calepin-color-accent-hover);
+  background: var(--calepin-color-accent-hover);
+  color: var(--calepin-color-accent-contrast);
 }
 
 .landing-button-secondary,
 .landing-button-secondary:visited {
-  border-color: var(--pico-muted-border-color);
+  border-color: var(--calepin-color-border);
   background: var(--calepin-surface);
   color: inherit;
 }
 
 .landing-button-secondary:hover,
 .landing-button-secondary:focus-visible {
-  border-color: color-mix(in srgb, var(--pico-primary) 50%, var(--pico-muted-border-color));
-  color: var(--pico-primary-hover);
+  border-color: color-mix(in srgb, var(--calepin-color-accent) 50%, var(--calepin-color-border));
+  color: var(--calepin-color-accent-hover);
 }
 
 .landing-command-row,
@@ -378,7 +531,7 @@ figure > img {
 .landing-link-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: var(--calepin-space-sm);
   align-items: center;
 }
 
@@ -388,10 +541,10 @@ figure > img {
   min-height: 2.35rem;
   margin: 0;
   padding: 0.45rem 0.75rem;
-  border: 1px solid var(--pico-muted-border-color);
+  border: var(--calepin-border);
   border-radius: var(--calepin-radius-md);
-  background: var(--calepin-muted-surface);
-  color: var(--pico-color);
+  background: var(--calepin-surface-muted);
+  color: var(--calepin-color-text);
   font-size: 0.88rem;
   white-space: nowrap;
 }
@@ -399,13 +552,13 @@ figure > img {
 .landing-two-column {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
-  margin-block: 2.2rem;
+  gap: var(--calepin-space-lg);
+  margin-block: var(--calepin-section-gap);
 }
 
 .landing-panel {
-  padding-block: 1rem;
-  border-top: 1px solid var(--pico-muted-border-color);
+  padding-block: var(--calepin-space-md);
+  border-top: var(--calepin-border);
 }
 
 .landing-checklist {
@@ -435,19 +588,19 @@ figure > img {
   --calepin-syntax-foreground: #003b4f;
   --calepin-syntax-background: #f7f7f5;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --calepin-syntax-t1-foreground: #4759ab;
-  --calepin-syntax-t2-foreground: #ad0000;
-  --calepin-syntax-t3-foreground: #5e5e5e;
-  --calepin-syntax-t4-foreground: #5e5e5e;
-  --calepin-syntax-t5-foreground: #667321;
-  --calepin-syntax-t6-foreground: #003b4f;
-  --calepin-syntax-t6-font-weight: 700;
-  --calepin-syntax-f7-foreground: #003b4f;
-  --calepin-syntax-f8-foreground: #003b4f;
-  --calepin-syntax-f9-foreground: #ad0000;
-  --calepin-syntax-f10-foreground: #003b4f;
-  --calepin-syntax-f11-foreground: #5e5e5e;
-  --calepin-syntax-f12-foreground: #667321;
+  --scope-1-foreground: #4759ab;
+  --scope-2-foreground: #ad0000;
+  --scope-3-foreground: #5e5e5e;
+  --scope-4-foreground: #5e5e5e;
+  --scope-5-foreground: #667321;
+  --scope-6-foreground: #003b4f;
+  --scope-6-font-weight: 700;
+  --fallback-7-foreground: #003b4f;
+  --fallback-8-foreground: #003b4f;
+  --fallback-9-foreground: #ad0000;
+  --fallback-10-foreground: #003b4f;
+  --fallback-11-foreground: #5e5e5e;
+  --fallback-12-foreground: #667321;
 
 }
 
@@ -461,11 +614,11 @@ pre.sourceCode,
 }
 
 pre {
-  background: var(--pico-code-background-color, var(--pico-card-sectioning-background-color));
-  border-radius: var(--pico-border-radius);
-  color: var(--pico-code-color, var(--pico-color));
+  background: var(--calepin-surface-code);
+  border-radius: var(--calepin-radius-sm);
+  color: var(--calepin-color-text);
   overflow: auto;
-  padding: var(--pico-spacing);
+  padding: var(--calepin-space-md);
 }
 
 pre > code {
@@ -474,65 +627,65 @@ pre > code {
   padding: 0;
 }
 
-.sourceCode .calepin-syntax-t1,
-pre code .calepin-syntax-t1 {
-  color: var(--calepin-syntax-t1-foreground);
+.sourceCode .calepin-syntax-scope-1,
+pre code .calepin-syntax-scope-1 {
+  color: var(--scope-1-foreground);
 }
 
-.sourceCode .calepin-syntax-t2,
-pre code .calepin-syntax-t2 {
-  color: var(--calepin-syntax-t2-foreground);
+.sourceCode .calepin-syntax-scope-2,
+pre code .calepin-syntax-scope-2 {
+  color: var(--scope-2-foreground);
 }
 
-.sourceCode .calepin-syntax-t3,
-pre code .calepin-syntax-t3 {
-  color: var(--calepin-syntax-t3-foreground);
+.sourceCode .calepin-syntax-scope-3,
+pre code .calepin-syntax-scope-3 {
+  color: var(--scope-3-foreground);
 }
 
-.sourceCode .calepin-syntax-t4,
-pre code .calepin-syntax-t4 {
-  color: var(--calepin-syntax-t4-foreground);
+.sourceCode .calepin-syntax-scope-4,
+pre code .calepin-syntax-scope-4 {
+  color: var(--scope-4-foreground);
 }
 
-.sourceCode .calepin-syntax-t5,
-pre code .calepin-syntax-t5 {
-  color: var(--calepin-syntax-t5-foreground);
+.sourceCode .calepin-syntax-scope-5,
+pre code .calepin-syntax-scope-5 {
+  color: var(--scope-5-foreground);
 }
 
-.sourceCode .calepin-syntax-t6,
-pre code .calepin-syntax-t6 {
-  color: var(--calepin-syntax-t6-foreground);
-  font-weight: var(--calepin-syntax-t6-font-weight);
+.sourceCode .calepin-syntax-scope-6,
+pre code .calepin-syntax-scope-6 {
+  color: var(--scope-6-foreground);
+  font-weight: var(--scope-6-font-weight);
 }
 
-.sourceCode .calepin-syntax-f7,
-pre code .calepin-syntax-f7 {
-  color: var(--calepin-syntax-f7-foreground);
+.sourceCode .calepin-syntax-fallback-7,
+pre code .calepin-syntax-fallback-7 {
+  color: var(--fallback-7-foreground);
 }
 
-.sourceCode .calepin-syntax-f8,
-pre code .calepin-syntax-f8 {
-  color: var(--calepin-syntax-f8-foreground);
+.sourceCode .calepin-syntax-fallback-8,
+pre code .calepin-syntax-fallback-8 {
+  color: var(--fallback-8-foreground);
 }
 
-.sourceCode .calepin-syntax-f9,
-pre code .calepin-syntax-f9 {
-  color: var(--calepin-syntax-f9-foreground);
+.sourceCode .calepin-syntax-fallback-9,
+pre code .calepin-syntax-fallback-9 {
+  color: var(--fallback-9-foreground);
 }
 
-.sourceCode .calepin-syntax-f10,
-pre code .calepin-syntax-f10 {
-  color: var(--calepin-syntax-f10-foreground);
+.sourceCode .calepin-syntax-fallback-10,
+pre code .calepin-syntax-fallback-10 {
+  color: var(--fallback-10-foreground);
 }
 
-.sourceCode .calepin-syntax-f11,
-pre code .calepin-syntax-f11 {
-  color: var(--calepin-syntax-f11-foreground);
+.sourceCode .calepin-syntax-fallback-11,
+pre code .calepin-syntax-fallback-11 {
+  color: var(--fallback-11-foreground);
 }
 
-.sourceCode .calepin-syntax-f12,
-pre code .calepin-syntax-f12 {
-  color: var(--calepin-syntax-f12-foreground);
+.sourceCode .calepin-syntax-fallback-12,
+pre code .calepin-syntax-fallback-12 {
+  color: var(--fallback-12-foreground);
 }
 
 
@@ -543,7 +696,7 @@ pre.numberSource code > span > a:first-child::before {
 }
 
 :is(.cell-output, .cell-output-stdout, .cell-output-stderr) pre {
-  border-left: 1px solid var(--pico-muted-border-color);
+  border-left: var(--calepin-border-width) solid var(--calepin-color-border);
 }
 
 .calepin-copy-code {
@@ -559,7 +712,7 @@ pre.numberSource code > span > a:first-child::before {
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--pico-border-radius);
+  border-radius: var(--calepin-radius-sm);
   background: rgba(31, 41, 51, 0.07);
   color: rgba(31, 41, 51, 0.58);
   box-shadow: none;
@@ -593,19 +746,19 @@ html[data-theme="dark"] {
   --calepin-syntax-foreground: #d8e7ef;
   --calepin-syntax-background: #161b22;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --calepin-syntax-t1-foreground: #9db8ff;
-  --calepin-syntax-t2-foreground: #ffb3a7;
-  --calepin-syntax-t3-foreground: #b5bdc9;
-  --calepin-syntax-t4-foreground: #b5bdc9;
-  --calepin-syntax-t5-foreground: #c3d86c;
-  --calepin-syntax-t6-foreground: #d8e7ef;
-  --calepin-syntax-t6-font-weight: 700;
-  --calepin-syntax-f7-foreground: #d8e7ef;
-  --calepin-syntax-f8-foreground: #d8e7ef;
-  --calepin-syntax-f9-foreground: #ffb3a7;
-  --calepin-syntax-f10-foreground: #d8e7ef;
-  --calepin-syntax-f11-foreground: #b5bdc9;
-  --calepin-syntax-f12-foreground: #c3d86c;
+  --scope-1-foreground: #9db8ff;
+  --scope-2-foreground: #ffb3a7;
+  --scope-3-foreground: #b5bdc9;
+  --scope-4-foreground: #b5bdc9;
+  --scope-5-foreground: #c3d86c;
+  --scope-6-foreground: #d8e7ef;
+  --scope-6-font-weight: 700;
+  --fallback-7-foreground: #d8e7ef;
+  --fallback-8-foreground: #d8e7ef;
+  --fallback-9-foreground: #ffb3a7;
+  --fallback-10-foreground: #d8e7ef;
+  --fallback-11-foreground: #b5bdc9;
+  --fallback-12-foreground: #c3d86c;
 
 }
 
@@ -628,19 +781,19 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   --calepin-syntax-foreground: #d8e7ef;
   --calepin-syntax-background: #161b22;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --calepin-syntax-t1-foreground: #9db8ff;
-  --calepin-syntax-t2-foreground: #ffb3a7;
-  --calepin-syntax-t3-foreground: #b5bdc9;
-  --calepin-syntax-t4-foreground: #b5bdc9;
-  --calepin-syntax-t5-foreground: #c3d86c;
-  --calepin-syntax-t6-foreground: #d8e7ef;
-  --calepin-syntax-t6-font-weight: 700;
-  --calepin-syntax-f7-foreground: #d8e7ef;
-  --calepin-syntax-f8-foreground: #d8e7ef;
-  --calepin-syntax-f9-foreground: #ffb3a7;
-  --calepin-syntax-f10-foreground: #d8e7ef;
-  --calepin-syntax-f11-foreground: #b5bdc9;
-  --calepin-syntax-f12-foreground: #c3d86c;
+  --scope-1-foreground: #9db8ff;
+  --scope-2-foreground: #ffb3a7;
+  --scope-3-foreground: #b5bdc9;
+  --scope-4-foreground: #b5bdc9;
+  --scope-5-foreground: #c3d86c;
+  --scope-6-foreground: #d8e7ef;
+  --scope-6-font-weight: 700;
+  --fallback-7-foreground: #d8e7ef;
+  --fallback-8-foreground: #d8e7ef;
+  --fallback-9-foreground: #ffb3a7;
+  --fallback-10-foreground: #d8e7ef;
+  --fallback-11-foreground: #b5bdc9;
+  --fallback-12-foreground: #c3d86c;
 
   }
 
@@ -689,14 +842,14 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
 .calepin-nav-toggle:focus,
 .calepin-nav-toggle:active {
   border: 0;
-  background: color-mix(in srgb, var(--pico-primary) 10%, transparent);
+  background: var(--calepin-color-accent-soft);
   box-shadow: none;
   color: inherit;
 }
 
 [data-calepin-theme-toggle]:focus-visible,
 .calepin-nav-toggle:focus-visible {
-  outline: 2px solid var(--pico-primary-focus);
+  outline: 2px solid var(--calepin-color-focus);
   outline-offset: 2px;
 }
 
@@ -735,10 +888,10 @@ a:has(.calepin-nav-icon) {
 .calepin-site-topbar {
   position: sticky;
   top: 0;
-  z-index: var(--calepin-topbar-z);
+  z-index: var(--calepin-z-topbar);
   min-height: var(--calepin-topbar-height);
-  border-bottom: 1px solid var(--pico-muted-border-color);
-  background: color-mix(in srgb, var(--pico-background-color) 94%, transparent);
+  border-bottom: var(--calepin-border);
+  background: color-mix(in srgb, var(--calepin-color-background) 94%, transparent);
   backdrop-filter: blur(10px);
 }
 
@@ -752,8 +905,8 @@ a:has(.calepin-nav-icon) {
   align-items: center;
   min-width: 0;
   color: inherit;
-  font-family: "GFS Didot", Didot, Georgia, "Times New Roman", serif;
-  font-weight: 700;
+  font-family: var(--calepin-font-heading);
+  font-weight: var(--calepin-heading-weight);
   text-decoration: none;
 }
 
@@ -789,7 +942,7 @@ a:has(.calepin-nav-icon) {
 .calepin-site-menu a:focus-visible,
 .calepin-site-menu a.active,
 .calepin-site-menu a[aria-current] {
-  border-bottom-color: var(--pico-primary);
+  border-bottom-color: var(--calepin-color-accent);
   color: inherit;
 }
 
@@ -835,7 +988,7 @@ a:has(.calepin-nav-icon) {
 .calepin-language-picker-button:focus,
 .calepin-language-picker-button:active {
   border: 0;
-  background: color-mix(in srgb, var(--pico-muted-color) 10%, transparent);
+  background: color-mix(in srgb, var(--calepin-color-muted) 10%, transparent);
   box-shadow: none;
   color: inherit;
 }
@@ -866,33 +1019,37 @@ a:has(.calepin-nav-icon) {
 }
 
 .calepin-language-picker-menu a[aria-current="true"] {
-  background: var(--pico-muted-border-color);
+  background: var(--calepin-surface-muted);
 }
 
     </style>
 <style>
 :root {
-  --academic-text-width: var(--calepin-content-width);
-  --academic-margin-width: 11.5rem;
-  --academic-gap: 2rem;
-  --academic-page-width: calc(var(--academic-text-width) + var(--academic-gap) + var(--academic-margin-width));
-  --academic-topbar-height: var(--calepin-topbar-height);
-  --calepin-page-width: var(--academic-page-width);
+  --calepin-page-width: calc(var(--calepin-content-width) + var(--calepin-margin-gap) + var(--calepin-margin-width));
+  --calepin-margin-width: 16rem;
 }
 
-.academic-document-topbar {
+.academic-topbar {
+  transition: transform 180ms ease;
+  will-change: transform;
+}
+
+.academic-topbar.is-hidden {
+  transform: translateY(-100%);
+}
+
+.academic-document-controls {
   display: flex;
   justify-content: flex-end;
-  width: min(100% - 2rem, var(--academic-page-width));
-  margin-inline: auto;
-  border-bottom: 0;
+  width: min(100% - 2rem, var(--calepin-content-width));
+  margin: 1rem auto 0;
 }
 
 .academic-nav {
   display: flex;
   align-items: center;
   justify-content: space-evenly;
-  width: min(100% - 2rem, var(--academic-page-width));
+  width: min(100% - 2rem, var(--calepin-page-width));
   margin-inline: auto;
 }
 
@@ -913,65 +1070,103 @@ a:has(.calepin-nav-icon) {
 }
 
 .academic-page {
-  width: min(100% - 2rem, var(--academic-text-width));
+  width: min(100% - 2rem, var(--calepin-content-width));
   margin-inline: auto;
   padding-block: 3.2rem 4rem;
 }
 
 .academic-main {
-  width: min(100%, var(--academic-text-width));
+  width: min(100%, var(--calepin-content-width));
 }
 
 .academic-document-main {
-  width: min(100% - 2rem, var(--academic-page-width));
+  width: min(100% - 2rem, var(--calepin-content-width));
   margin-inline: auto;
   padding-block: 2.4rem 4rem;
 }
 
-.academic-document-main > :not(.fullwidth):not(.full-width):not(.calepin-figure-grid) {
-  max-width: var(--academic-text-width);
+body:has(.academic-document-main .calepin-sidenote) .academic-document-main,
+body:has(.academic-document-main .calepin-sidefigure) .academic-document-main {
+  width: min(100% - 2rem, var(--calepin-page-width));
 }
 
-.marginnote,
-.sidenote,
-.margin-note,
-.side-note,
-.academic-footnote {
+.academic-document-main > :not(.fullwidth):not(.full-width):not(.calepin-figure-grid) {
+  max-width: var(--calepin-content-width);
+}
+
+.academic-document-main > .calepin-figure-width {
+  margin-inline: 0 auto !important;
+  max-width: var(--calepin-content-width) !important;
+}
+
+.calepin-sidenote,
+.calepin-sidefigure {
+  display: block;
   float: right;
   clear: right;
-  width: var(--academic-margin-width);
-  margin: 0.25rem calc(-1 * (var(--academic-margin-width) + var(--academic-gap))) 1rem var(--academic-gap);
-  color: var(--pico-muted-color);
+  width: var(--calepin-margin-width);
+  color: var(--calepin-color-muted);
   font-size: 0.84rem;
   line-height: 1.45;
-  scroll-margin-top: calc(var(--academic-topbar-height) + 1rem);
+  scroll-margin-top: calc(var(--calepin-topbar-height) + 1rem);
 }
 
-.marginnote p,
-.sidenote p,
-.margin-note p,
-.side-note p,
-.academic-footnote p {
+.calepin-sidenote {
+  margin: 0.25rem calc(-1 * (var(--calepin-margin-width) + var(--calepin-margin-gap))) 1rem var(--calepin-margin-gap);
+}
+
+.calepin-sidenote p,
+.calepin-sidefigure figcaption {
   margin: 0 0 0.7rem;
   line-height: inherit;
 }
 
-.academic-footnote-backref {
-  margin-right: 0.35rem;
-  color: var(--pico-color);
-  font-size: 0.78rem;
-  font-weight: 700;
+.calepin-sidenote-numbered::before {
+  content: "[" attr(data-sidenote-number) "]";
+  display: inline-block;
+  margin-right: 0.28rem;
+  color: var(--calepin-color-accent);
+  font-size: 0.82em;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* In-text marker for a numbered sidenote. The number is emitted by the sidenote
+   element; CSS only renders it as a superscript. */
+[role="doc-noteref"] {
+  color: var(--calepin-color-accent);
+  font-size: 0.75em;
+  font-weight: 600;
+  vertical-align: super;
+  line-height: 0;
   text-decoration: none;
+}
+
+/* A figure, table, or code output placed in the margin. */
+.calepin-sidefigure {
+  margin: 0.4rem 0 1rem var(--calepin-margin-gap);
+}
+
+.calepin-sidefigure figure,
+.calepin-sidefigure img,
+.calepin-sidefigure svg,
+.calepin-sidefigure table {
+  width: 100%;
+  margin: 0;
+}
+
+.calepin-sidefigure table {
+  font-size: 0.8rem;
 }
 
 .academic-page-nav {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
-  width: min(100% - 2rem, var(--academic-page-width));
+  width: min(100% - 2rem, var(--calepin-page-width));
   margin: 0 auto 4rem;
   padding-top: 1.4rem;
-  border-top: 1px solid var(--pico-muted-border-color);
+  border-top: 1px solid var(--calepin-color-border);
 }
 
 .academic-page-nav-link {
@@ -991,11 +1186,11 @@ a:has(.calepin-nav-icon) {
 
 .academic-page-nav-link:hover,
 .academic-page-nav-link:focus-visible {
-  color: var(--pico-primary);
+  color: var(--calepin-color-accent);
 }
 
 .academic-landing {
-  width: min(100% - 2rem, var(--academic-page-width));
+  width: min(100% - 2rem, var(--calepin-page-width));
   margin-inline: auto;
   padding-block: 3rem 5rem;
 }
@@ -1005,9 +1200,9 @@ a:has(.calepin-nav-icon) {
   align-content: center;
   justify-items: start;
   gap: 1rem;
-  max-width: var(--academic-text-width);
+  max-width: var(--calepin-content-width);
   min-height: min(52vh, 32rem);
-  border-bottom: 1px solid var(--pico-muted-border-color);
+  border-bottom: 1px solid var(--calepin-color-border);
 }
 
 .academic-landing .landing-hero h1,
@@ -1015,19 +1210,17 @@ a:has(.calepin-nav-icon) {
   margin: 0;
 }
 
-@media (max-width: 56rem) {
-  .marginnote,
-  .sidenote,
-  .margin-note,
-  .side-note,
-  .academic-footnote {
+@media (max-width: calc(39rem + 16rem + 2rem + 2rem)) {
+  .calepin-sidenote,
+  .calepin-sidefigure {
+    display: block;
     float: none;
     width: auto;
     margin: 0.75rem 0 1.2rem;
     padding: 0.8rem 0.9rem;
-    border: 1px solid var(--pico-muted-border-color);
+    border: 1px solid var(--calepin-color-border);
     border-radius: var(--calepin-radius-sm);
-    background: var(--pico-card-sectioning-background-color);
+    background: var(--calepin-surface-muted);
   }
 }
 
@@ -1043,15 +1236,15 @@ a:has(.calepin-nav-icon) {
 
   .academic-menu {
     position: absolute;
-    inset: calc(var(--academic-topbar-height) - 0.35rem) 0 auto auto;
+    inset: calc(var(--calepin-topbar-height) - 0.35rem) 0 auto auto;
     display: none;
     width: max-content;
     max-width: calc(100vw - 2rem);
     padding: 0.75rem;
-    border: 1px solid var(--pico-muted-border-color);
+    border: 1px solid var(--calepin-color-border);
     border-radius: var(--calepin-radius-sm);
-    background: var(--pico-background-color);
-    box-shadow: var(--pico-card-box-shadow);
+    background: var(--calepin-color-background);
+    box-shadow: var(--calepin-shadow-card);
   }
 
   .academic-menu.is-open {
@@ -1068,21 +1261,33 @@ a:has(.calepin-nav-icon) {
   }
 
   .academic-page,
+  .academic-document-controls,
   .academic-document-main,
   .academic-landing {
-    width: min(100% - 1.25rem, var(--academic-text-width));
+    width: min(100% - 1.25rem, var(--calepin-content-width));
+  }
+
+  .academic-page,
+  .academic-document-main,
+  .academic-landing {
     padding-block: 2rem 3rem;
   }
 
   .academic-page-nav {
     grid-template-columns: 1fr;
-    width: min(100% - 1.25rem, var(--academic-text-width));
+    width: min(100% - 1.25rem, var(--calepin-content-width));
   }
 
   .academic-page-nav-link-next {
     grid-column: 1;
     justify-self: start;
     text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .academic-topbar {
+    transition: none;
   }
 }
 
@@ -1143,60 +1348,60 @@ a:has(.calepin-nav-icon) {
     </header>
     <div class="academic-page calepin-reading-page">
         <main class="academic-main calepin-content" data-pagefind-body>
-            <h2 id="frontdoor-adjustment-for-causal-inference-a-primer-with-examples-in-r">Frontdoor adjustment for causal inference: A primer with examples in <code>R</code></h2><p>This notebook has 3 objectives:</p><ol><li>Offer some intuition about the “frontdoor” criterion and adjustment formula for causal inference.</li><li>Show how to derive the frontdoor both algebraically and algorithmically using the <code>dosearch</code> package for <code>R</code>.</li><li>Show how to apply the frontdoor adjustment formula in simulated data.</li></ol><p>I assume that you know what a DAG and a backdoor path are.<sup id="loc-1" role="doc-noteref"><a href="#loc-4">1</a></sup> The data I will consider follows this data generating process, with a cause <math><mi>𝑋</mi></math>, a mediator <math><mi>𝑍</mi></math>, an outcome <math><mi>𝑌</mi></math>, and an unobserved confounder <math><mi>𝑈</mi></math>:</p><div style="text-align: center;"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjI1MiIgdmlld0JveD0iMCAwIDM2MCAyNTIiPgo8ZGVmcz4KPGc+CjxnIGlkPSJnbHlwaC0wLTAiPgo8cGF0aCBkPSJNIDAuODI4MTI1IC03Ljk1MzEyNSBMIDcuMjM0Mzc1IC03Ljk1MzEyNSBMIDcuMjM0Mzc1IDAgTCAwLjgyODEyNSAwIFogTSA2LjIzNDM3NSAtMSBMIDYuMjM0Mzc1IC02Ljk1MzEyNSBMIDEuODI4MTI1IC02Ljk1MzEyNSBMIDEuODI4MTI1IC0xIFogTSA2LjIzNDM3NSAtMSAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMC0xIj4KPHBhdGggZD0iTSA1LjU0Njg3NSAtMy4wNjI1IEwgNS41NDY4NzUgLTcuOTUzMTI1IEwgNy4yMzQzNzUgLTcuOTUzMTI1IEwgNy4yMzQzNzUgLTMuMDYyNSBDIDcuMjM0Mzc1IC0yLjIxODc1IDcuMTAxNTYyIC0xLjU2MjUgNi44NDM3NSAtMS4wOTM3NSBDIDYuMzUxNTYyIC0wLjIyNjU2MiA1LjQyMTg3NSAwLjIwMzEyNSA0LjA0Njg3NSAwLjIwMzEyNSBDIDIuNjYwMTU2IDAuMjAzMTI1IDEuNzIyNjU2IC0wLjIyNjU2MiAxLjIzNDM3NSAtMS4wOTM3NSBDIDAuOTcyNjU2IC0xLjU2MjUgMC44NDM3NSAtMi4yMTg3NSAwLjg0Mzc1IC0zLjA2MjUgTCAwLjg0Mzc1IC03Ljk1MzEyNSBMIDIuNTMxMjUgLTcuOTUzMTI1IEwgMi41MzEyNSAtMy4wNjI1IEMgMi41MzEyNSAtMi41MTk1MzEgMi41OTM3NSAtMi4xMTcxODggMi43MTg3NSAtMS44NTkzNzUgQyAyLjkyNTc4MSAtMS40MjE4NzUgMy4zNjcxODggLTEuMjAzMTI1IDQuMDQ2ODc1IC0xLjIwMzEyNSBDIDQuNzEwOTM4IC0xLjIwMzEyNSA1LjE0NDUzMSAtMS40MjE4NzUgNS4zNDM3NSAtMS44NTkzNzUgQyA1LjQ3NjU2MiAtMi4xMTcxODggNS41NDY4NzUgLTIuNTE5NTMxIDUuNTQ2ODc1IC0zLjA2MjUgWiBNIDUuNTQ2ODc1IC0zLjA2MjUgIi8+CjwvZz4KPGcgaWQ9ImdseXBoLTAtMiI+CjxwYXRoIGQ9Ik0gNy4yMzQzNzUgMCBMIDUuMjE4NzUgMCBMIDMuNzAzMTI1IC0yLjcwMzEyNSBMIDIuMTA5Mzc1IDAgTCAwLjE3MTg3NSAwIEwgMi43MzQzNzUgLTQuMDQ2ODc1IEwgMC4yOTY4NzUgLTcuOTUzMTI1IEwgMi4yODEyNSAtNy45NTMxMjUgTCAzLjcwMzEyNSAtNS4zNTkzNzUgTCA1LjE1NjI1IC03Ljk1MzEyNSBMIDcuMDc4MTI1IC03Ljk1MzEyNSBMIDQuNjU2MjUgLTQuMTA5Mzc1IFogTSA3LjIzNDM3NSAwICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0wLTMiPgo8cGF0aCBkPSJNIDcuMjY1NjI1IC03Ljk1MzEyNSBMIDQuNTkzNzUgLTIuOTg0Mzc1IEwgNC41OTM3NSAwIEwgMi45Mzc1IDAgTCAyLjkzNzUgLTIuOTg0Mzc1IEwgMC4xODc1IC03Ljk1MzEyNSBMIDIuMTQwNjI1IC03Ljk1MzEyNSBMIDMuNzk2ODc1IC00LjQ4NDM3NSBMIDUuMzc1IC03Ljk1MzEyNSBaIE0gNy4yNjU2MjUgLTcuOTUzMTI1ICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0wLTQiPgo8cGF0aCBkPSJNIDYuNDY4NzUgMCBMIDAuMjgxMjUgMCBMIDAuMjgxMjUgLTEuNDA2MjUgTCA0LjM5MDYyNSAtNi41NDY4NzUgTCAwLjM5MDYyNSAtNi41NDY4NzUgTCAwLjM5MDYyNSAtNy45NTMxMjUgTCA2LjQ1MzEyNSAtNy45NTMxMjUgTCA2LjQ1MzEyNSAtNi42MjUgTCAyLjI5Njg3NSAtMS40MDYyNSBMIDYuNDY4NzUgLTEuNDA2MjUgWiBNIDYuNDY4NzUgMCAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMS0wIj4KPHBhdGggZD0iTSAwLjI4MTI1IDAgTCAwLjI4MTI1IC02LjMxMjUgTCA1LjI5Njg3NSAtNi4zMTI1IEwgNS4yOTY4NzUgMCBaIE0gNC41IC0wLjc5Njg3NSBMIDQuNSAtNS41MTU2MjUgTCAxLjA3ODEyNSAtNS41MTU2MjUgTCAxLjA3ODEyNSAtMC43OTY4NzUgWiBNIDQuNSAtMC43OTY4NzUgIi8+CjwvZz4KPGcgaWQ9ImdseXBoLTEtMSI+CjxwYXRoIGQ9Ik0gMi4zNzUgLTYuMTU2MjUgQyAzLjE3NTc4MSAtNi4xNTYyNSAzLjc1MzkwNiAtNS44MjgxMjUgNC4xMDkzNzUgLTUuMTcxODc1IEMgNC4zNzg5MDYgLTQuNjYwMTU2IDQuNTE1NjI1IC0zLjk2MDkzOCA0LjUxNTYyNSAtMy4wNzgxMjUgQyA0LjUxNTYyNSAtMi4yNDIxODggNC4zOTA2MjUgLTEuNTU0Njg4IDQuMTQwNjI1IC0xLjAxNTYyNSBDIDMuNzg1MTU2IC0wLjIyMjY1NiAzLjE5NTMxMiAwLjE3MTg3NSAyLjM3NSAwLjE3MTg3NSBDIDEuNjMyODEyIDAuMTcxODc1IDEuMDgyMDMxIC0wLjE0ODQzOCAwLjcxODc1IC0wLjc5Njg3NSBDIDAuNDI1NzgxIC0xLjMyODEyNSAwLjI4MTI1IC0yLjA0Njg3NSAwLjI4MTI1IC0yLjk1MzEyNSBDIDAuMjgxMjUgLTMuNjQ4NDM4IDAuMzY3MTg4IC00LjI1IDAuNTQ2ODc1IC00Ljc1IEMgMC44Nzg5MDYgLTUuNjg3NSAxLjQ4ODI4MSAtNi4xNTYyNSAyLjM3NSAtNi4xNTYyNSBaIE0gMi4zNzUgLTAuNTMxMjUgQyAyLjc2OTUzMSAtMC41MzEyNSAzLjA4NTkzOCAtMC43MDcwMzEgMy4zMjgxMjUgLTEuMDYyNSBDIDMuNTY2NDA2IC0xLjQyNTc4MSAzLjY4NzUgLTIuMDg1OTM4IDMuNjg3NSAtMy4wNDY4NzUgQyAzLjY4NzUgLTMuNzUzOTA2IDMuNTk3NjU2IC00LjMzMjAzMSAzLjQyMTg3NSAtNC43ODEyNSBDIDMuMjUzOTA2IC01LjIyNjU2MiAyLjkyMTg3NSAtNS40NTMxMjUgMi40MjE4NzUgLTUuNDUzMTI1IEMgMS45NzI2NTYgLTUuNDUzMTI1IDEuNjQwNjI1IC01LjIzODI4MSAxLjQyMTg3NSAtNC44MTI1IEMgMS4yMTA5MzggLTQuMzgyODEyIDEuMTA5Mzc1IC0zLjc1MzkwNiAxLjEwOTM3NSAtMi45MjE4NzUgQyAxLjEwOTM3NSAtMi4yOTY4NzUgMS4xNzU3ODEgLTEuNzg5MDYyIDEuMzEyNSAtMS40MDYyNSBDIDEuNTE5NTMxIC0wLjgyMDMxMiAxLjg3NSAtMC41MzEyNSAyLjM3NSAtMC41MzEyNSBaIE0gMi4zNzUgLTAuNTMxMjUgIi8+CjwvZz4KPGcgaWQ9ImdseXBoLTEtMiI+CjxwYXRoIGQ9Ik0gMC43NSAtMC45Mzc1IEwgMS42NTYyNSAtMC45Mzc1IEwgMS42NTYyNSAwIEwgMC43NSAwIFogTSAwLjc1IC0wLjkzNzUgIi8+CjwvZz4KPGcgaWQ9ImdseXBoLTEtMyI+CjxwYXRoIGQ9Ik0gMC4yODEyNSAwIEMgMC4zMDA3ODEgLTAuNTMxMjUgMC40MDYyNSAtMC45ODgyODEgMC41OTM3NSAtMS4zNzUgQyAwLjc4OTA2MiAtMS43Njk1MzEgMS4xNjQwNjIgLTIuMTI4OTA2IDEuNzE4NzUgLTIuNDUzMTI1IEwgMi41NDY4NzUgLTIuOTIxODc1IEMgMi45MTAxNTYgLTMuMTQwNjI1IDMuMTY0MDYyIC0zLjMyODEyNSAzLjMxMjUgLTMuNDg0Mzc1IEMgMy41NTA3ODEgLTMuNzEwOTM4IDMuNjcxODc1IC0zLjk4NDM3NSAzLjY3MTg3NSAtNC4yOTY4NzUgQyAzLjY3MTg3NSAtNC42NDg0MzggMy41NjI1IC00LjkyOTY4OCAzLjM0Mzc1IC01LjE0MDYyNSBDIDMuMTMyODEyIC01LjM1OTM3NSAyLjg0NzY1NiAtNS40Njg3NSAyLjQ4NDM3NSAtNS40Njg3NSBDIDEuOTYwOTM4IC01LjQ2ODc1IDEuNTk3NjU2IC01LjI2NTYyNSAxLjM5MDYyNSAtNC44NTkzNzUgQyAxLjI4NTE1NiAtNC42NDg0MzggMS4yMjY1NjIgLTQuMzUxNTYyIDEuMjE4NzUgLTMuOTY4NzUgTCAwLjQyMTg3NSAtMy45Njg3NSBDIDAuNDI5Njg4IC00LjUgMC41MzEyNSAtNC45Mzc1IDAuNzE4NzUgLTUuMjgxMjUgQyAxLjA1MDc4MSAtNS44NzUgMS42NDQ1MzEgLTYuMTcxODc1IDIuNSAtNi4xNzE4NzUgQyAzLjE5NTMxMiAtNi4xNzE4NzUgMy43MDcwMzEgLTUuOTc2NTYyIDQuMDMxMjUgLTUuNTkzNzUgQyA0LjM2MzI4MSAtNS4yMTg3NSA0LjUzMTI1IC00Ljc5Njg3NSA0LjUzMTI1IC00LjMyODEyNSBDIDQuNTMxMjUgLTMuODM1OTM4IDQuMzUxNTYyIC0zLjQxNDA2MiA0IC0zLjA2MjUgQyAzLjgwMDc4MSAtMi44NjMyODEgMy40NDE0MDYgLTIuNjE3MTg4IDIuOTIxODc1IC0yLjMyODEyNSBMIDIuMzQzNzUgLTIgQyAyLjA2MjUgLTEuODQzNzUgMS44MzU5MzggLTEuNjk1MzEyIDEuNjcxODc1IC0xLjU2MjUgQyAxLjM5MDYyNSAtMS4zMTI1IDEuMjEwOTM4IC0xLjAzNTE1NiAxLjE0MDYyNSAtMC43MzQzNzUgTCA0LjUgLTAuNzM0Mzc1IEwgNC41IDAgWiBNIDAuMjgxMjUgMCAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMS00Ij4KPHBhdGggZD0iTSAxLjA5Mzc1IC0xLjU2MjUgQyAxLjEzMjgxMiAtMS4xMjUgMS4zMzU5MzggLTAuODIwMzEyIDEuNzAzMTI1IC0wLjY1NjI1IEMgMS44Nzg5MDYgLTAuNTcwMzEyIDIuMDkzNzUgLTAuNTMxMjUgMi4zNDM3NSAtMC41MzEyNSBDIDIuODAwNzgxIC0wLjUzMTI1IDMuMTQwNjI1IC0wLjY3NTc4MSAzLjM1OTM3NSAtMC45Njg3NSBDIDMuNTc4MTI1IC0xLjI1NzgxMiAzLjY4NzUgLTEuNTgyMDMxIDMuNjg3NSAtMS45Mzc1IEMgMy42ODc1IC0yLjM2MzI4MSAzLjU1NDY4OCAtMi42OTE0MDYgMy4yOTY4NzUgLTIuOTIxODc1IEMgMy4wMzUxNTYgLTMuMTYwMTU2IDIuNzE4NzUgLTMuMjgxMjUgMi4zNDM3NSAtMy4yODEyNSBDIDIuMDgyMDMxIC0zLjI4MTI1IDEuODUxNTYyIC0zLjIyNjU2MiAxLjY1NjI1IC0zLjEyNSBDIDEuNDY4NzUgLTMuMDE5NTMxIDEuMzA0Njg4IC0yLjg3ODkwNiAxLjE3MTg3NSAtMi43MDMxMjUgTCAwLjUgLTIuNzM0Mzc1IEwgMC45Njg3NSAtNi4wNDY4NzUgTCA0LjE3MTg3NSAtNi4wNDY4NzUgTCA0LjE3MTg3NSAtNS4yOTY4NzUgTCAxLjU2MjUgLTUuMjk2ODc1IEwgMS4yOTY4NzUgLTMuNTkzNzUgQyAxLjQyOTY4OCAtMy42OTUzMTIgMS41NjY0MDYgLTMuNzczNDM4IDEuNzAzMTI1IC0zLjgyODEyNSBDIDEuOTI5Njg4IC0zLjkyOTY4OCAyLjE5NTMxMiAtMy45ODQzNzUgMi41IC0zLjk4NDM3NSBDIDMuMDYyNSAtMy45ODQzNzUgMy41MzUxNTYgLTMuODAwNzgxIDMuOTIxODc1IC0zLjQzNzUgQyA0LjMxNjQwNiAtMy4wNzAzMTIgNC41MTU2MjUgLTIuNjA5Mzc1IDQuNTE1NjI1IC0yLjA0Njg3NSBDIDQuNTE1NjI1IC0xLjQ2MDkzOCA0LjMzMjAzMSAtMC45NDUzMTIgMy45Njg3NSAtMC41IEMgMy42MTMyODEgLTAuMDYyNSAzLjA0Njg3NSAwLjE1NjI1IDIuMjY1NjI1IDAuMTU2MjUgQyAxLjc1MzkwNiAwLjE1NjI1IDEuMzA0Njg4IDAuMDExNzE4OCAwLjkyMTg3NSAtMC4yNjU2MjUgQyAwLjU0Njg3NSAtMC41NDY4NzUgMC4zMzIwMzEgLTAuOTc2NTYyIDAuMjgxMjUgLTEuNTYyNSBaIE0gMS4wOTM3NSAtMS41NjI1ICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0xLTUiPgo8cGF0aCBkPSJNIDQuNTkzNzUgLTYuMDQ2ODc1IEwgNC41OTM3NSAtNS4zNzUgQyA0LjM5NDUzMSAtNS4xNzU3ODEgNC4xMjg5MDYgLTQuODM1OTM4IDMuNzk2ODc1IC00LjM1OTM3NSBDIDMuNDcyNjU2IC0zLjg5MDYyNSAzLjE4NzUgLTMuMzc4OTA2IDIuOTM3NSAtMi44MjgxMjUgQyAyLjY4NzUgLTIuMjk2ODc1IDIuNSAtMS44MTI1IDIuMzc1IC0xLjM3NSBDIDIuMjg5MDYyIC0xLjA4MjAzMSAyLjE3OTY4OCAtMC42MjUgMi4wNDY4NzUgMCBMIDEuMjAzMTI1IDAgQyAxLjM5MDYyNSAtMS4xNzU3ODEgMS44MTY0MDYgLTIuMzQzNzUgMi40ODQzNzUgLTMuNSBDIDIuODc4OTA2IC00LjE4NzUgMy4yODkwNjIgLTQuNzczNDM4IDMuNzE4NzUgLTUuMjY1NjI1IEwgMC4zMjgxMjUgLTUuMjY1NjI1IEwgMC4zMjgxMjUgLTYuMDQ2ODc1IFogTSA0LjU5Mzc1IC02LjA0Njg3NSAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMS02Ij4KPHBhdGggZD0iTSAwLjg0Mzc1IC00LjM1OTM3NSBMIDAuODQzNzUgLTQuOTUzMTI1IEMgMS4zOTQ1MzEgLTUuMDAzOTA2IDEuNzgxMjUgLTUuMDkzNzUgMiAtNS4yMTg3NSBDIDIuMjI2NTYyIC01LjM0Mzc1IDIuMzk0NTMxIC01LjY0NDUzMSAyLjUgLTYuMTI1IEwgMy4xMDkzNzUgLTYuMTI1IEwgMy4xMDkzNzUgMCBMIDIuMjk2ODc1IDAgTCAyLjI5Njg3NSAtNC4zNTkzNzUgWiBNIDAuODQzNzUgLTQuMzU5Mzc1ICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0yLTAiPgo8cGF0aCBkPSJNIDAuMzU5Mzc1IDAgTCAwLjM1OTM3NSAtNy44OTA2MjUgTCA2LjYyNSAtNy44OTA2MjUgTCA2LjYyNSAwIFogTSA1LjYyNSAtMC45ODQzNzUgTCA1LjYyNSAtNi45MDYyNSBMIDEuMzQzNzUgLTYuOTA2MjUgTCAxLjM0Mzc1IC0wLjk4NDM3NSBaIE0gNS42MjUgLTAuOTg0Mzc1ICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0yLTEiPgo8cGF0aCBkPSJNIDAuMTU2MjUgLTUuNzUgTCAxLjQwNjI1IC01Ljc1IEwgMi43MzQzNzUgLTMuNzM0Mzc1IEwgNC4wNzgxMjUgLTUuNzUgTCA1LjI1IC01LjcxODc1IEwgMy4zMTI1IC0yLjk1MzEyNSBMIDUuMzI4MTI1IDAgTCA0LjA5Mzc1IDAgTCAyLjY3MTg3NSAtMi4xNTYyNSBMIDEuMjgxMjUgMCBMIDAuMDYyNSAwIEwgMi4wNzgxMjUgLTIuOTUzMTI1IFogTSAwLjE1NjI1IC01Ljc1ICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0zLTAiPgo8cGF0aCBkPSJNIDAgLTAuMzU5Mzc1IEwgLTcuODkwNjI1IC0wLjM1OTM3NSBMIC03Ljg5MDYyNSAtNi42MjUgTCAwIC02LjYyNSBaIE0gLTAuOTg0Mzc1IC01LjYyNSBMIC02LjkwNjI1IC01LjYyNSBMIC02LjkwNjI1IC0xLjM0Mzc1IEwgLTAuOTg0Mzc1IC0xLjM0Mzc1IFogTSAtMC45ODQzNzUgLTUuNjI1ICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0zLTEiPgo8cGF0aCBkPSJNIC01Ljc1IC00LjI5Njg3NSBMIC01Ljc1IC01LjM3NSBDIC01LjM4MjgxMiAtNS4yMzgyODEgLTQuNTQ2ODc1IC00LjkzNzUgLTMuMjM0Mzc1IC00LjQ2ODc1IEMgLTIuMjQyMTg4IC00LjExMzI4MSAtMS40Mzc1IC0zLjgxNjQwNiAtMC44MTI1IC0zLjU3ODEyNSBDIDAuNjUyMzQ0IC0zLjAyMzQzOCAxLjU1MDc4MSAtMi42MzI4MTIgMS44NzUgLTIuNDA2MjUgQyAyLjE5NTMxMiAtMi4xNzU3ODEgMi4zNTkzNzUgLTEuNzgxMjUgMi4zNTkzNzUgLTEuMjE4NzUgQyAyLjM1OTM3NSAtMS4wODIwMzEgMi4zNTE1NjIgLTAuOTc2NTYyIDIuMzQzNzUgLTAuOTA2MjUgQyAyLjMzMjAzMSAtMC44MzIwMzEgMi4zMTI1IC0wLjc0MjE4OCAyLjI4MTI1IC0wLjY0MDYyNSBMIDEuNDA2MjUgLTAuNjQwNjI1IEMgMS40NDUzMTIgLTAuODA0Njg4IDEuNDcyNjU2IC0wLjkyNTc4MSAxLjQ4NDM3NSAtMSBDIDEuNDkyMTg4IC0xLjA3MDMxMiAxLjUgLTEuMTQwNjI1IDEuNSAtMS4yMDMxMjUgQyAxLjUgLTEuMzc4OTA2IDEuNDY4NzUgLTEuNTA3ODEyIDEuNDA2MjUgLTEuNTkzNzUgQyAxLjM1MTU2MiAtMS42NzU3ODEgMS4yODUxNTYgLTEuNzUgMS4yMDMxMjUgLTEuODEyNSBDIDEuMTcxODc1IC0xLjgyMDMxMiAxLjAxOTUzMSAtMS44ODI4MTIgMC43NSAtMiBDIDAuNDg4MjgxIC0yLjExMzI4MSAwLjI5Njg3NSAtMi4xOTE0MDYgMC4xNzE4NzUgLTIuMjM0Mzc1IEwgLTUuNzUgLTAuMTA5Mzc1IEwgLTUuNzUgLTEuMjAzMTI1IEwgLTEuMDYyNSAtMi43NSBaIE0gLTUuODkwNjI1IC0yLjc1IFogTSAtNS44OTA2MjUgLTIuNzUgIi8+CjwvZz4KPC9nPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMCI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSA0MS4xNTIzNDQgNS40ODA0NjkgTCAzNTQuNTIzNDM4IDUuNDgwNDY5IEwgMzU0LjUyMzQzOCAyMTguODUxNTYyIEwgNDEuMTUyMzQ0IDIxOC44NTE1NjIgWiBNIDQxLjE1MjM0NCA1LjQ4MDQ2OSAiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwLTEiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gNDEuMTUyMzQ0IDE3OCBMIDM1NC41MjM0MzggMTc4IEwgMzU0LjUyMzQzOCAxODAgTCA0MS4xNTIzNDQgMTgwIFogTSA0MS4xNTIzNDQgMTc4ICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMiI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSA0MS4xNTIzNDQgMTM0IEwgMzU0LjUyMzQzOCAxMzQgTCAzNTQuNTIzNDM4IDEzNSBMIDQxLjE1MjM0NCAxMzUgWiBNIDQxLjE1MjM0NCAxMzQgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC0zIj4KPHBhdGggY2xpcC1ydWxlPSJub256ZXJvIiBkPSJNIDQxLjE1MjM0NCA4OSBMIDM1NC41MjM0MzggODkgTCAzNTQuNTIzNDM4IDkxIEwgNDEuMTUyMzQ0IDkxIFogTSA0MS4xNTIzNDQgODkgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC00Ij4KPHBhdGggY2xpcC1ydWxlPSJub256ZXJvIiBkPSJNIDQxLjE1MjM0NCA0NSBMIDM1NC41MjM0MzggNDUgTCAzNTQuNTIzNDM4IDQ2IEwgNDEuMTUyMzQ0IDQ2IFogTSA0MS4xNTIzNDQgNDUgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC01Ij4KPHBhdGggY2xpcC1ydWxlPSJub256ZXJvIiBkPSJNIDk5IDUuNDgwNDY5IEwgMTAxIDUuNDgwNDY5IEwgMTAxIDIxOC44NTE1NjIgTCA5OSAyMTguODUxNTYyIFogTSA5OSA1LjQ4MDQ2OSAiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwLTYiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMTY0IDUuNDgwNDY5IEwgMTY2IDUuNDgwNDY5IEwgMTY2IDIxOC44NTE1NjIgTCAxNjQgMjE4Ljg1MTU2MiBaIE0gMTY0IDUuNDgwNDY5ICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtNyI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSAyMzAgNS40ODA0NjkgTCAyMzEgNS40ODA0NjkgTCAyMzEgMjE4Ljg1MTU2MiBMIDIzMCAyMTguODUxNTYyIFogTSAyMzAgNS40ODA0NjkgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC04Ij4KPHBhdGggY2xpcC1ydWxlPSJub256ZXJvIiBkPSJNIDI5NSA1LjQ4MDQ2OSBMIDI5NyA1LjQ4MDQ2OSBMIDI5NyAyMTguODUxNTYyIEwgMjk1IDIxOC44NTE1NjIgWiBNIDI5NSA1LjQ4MDQ2OSAiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwLTkiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gNDEuMTUyMzQ0IDIwMCBMIDM1NC41MjM0MzggMjAwIEwgMzU0LjUyMzQzOCAyMDIgTCA0MS4xNTIzNDQgMjAyIFogTSA0MS4xNTIzNDQgMjAwICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMTAiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gNDEuMTUyMzQ0IDE1NiBMIDM1NC41MjM0MzggMTU2IEwgMzU0LjUyMzQzOCAxNTggTCA0MS4xNTIzNDQgMTU4IFogTSA0MS4xNTIzNDQgMTU2ICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMTEiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gNDEuMTUyMzQ0IDExMSBMIDM1NC41MjM0MzggMTExIEwgMzU0LjUyMzQzOCAxMTMgTCA0MS4xNTIzNDQgMTEzIFogTSA0MS4xNTIzNDQgMTExICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMTIiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gNDEuMTUyMzQ0IDY3IEwgMzU0LjUyMzQzOCA2NyBMIDM1NC41MjM0MzggNjkgTCA0MS4xNTIzNDQgNjkgWiBNIDQxLjE1MjM0NCA2NyAiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwLTEzIj4KPHBhdGggY2xpcC1ydWxlPSJub256ZXJvIiBkPSJNIDQxLjE1MjM0NCAyMiBMIDM1NC41MjM0MzggMjIgTCAzNTQuNTIzNDM4IDI0IEwgNDEuMTUyMzQ0IDI0IFogTSA0MS4xNTIzNDQgMjIgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC0xNCI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSA2NiA1LjQ4MDQ2OSBMIDY4IDUuNDgwNDY5IEwgNjggMjE4Ljg1MTU2MiBMIDY2IDIxOC44NTE1NjIgWiBNIDY2IDUuNDgwNDY5ICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMTUiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMTMyIDUuNDgwNDY5IEwgMTM0IDUuNDgwNDY5IEwgMTM0IDIxOC44NTE1NjIgTCAxMzIgMjE4Ljg1MTU2MiBaIE0gMTMyIDUuNDgwNDY5ICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMTYiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMTk3IDUuNDgwNDY5IEwgMTk5IDUuNDgwNDY5IEwgMTk5IDIxOC44NTE1NjIgTCAxOTcgMjE4Ljg1MTU2MiBaIE0gMTk3IDUuNDgwNDY5ICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMTciPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMjYyIDUuNDgwNDY5IEwgMjY0IDUuNDgwNDY5IEwgMjY0IDIxOC44NTE1NjIgTCAyNjIgMjE4Ljg1MTU2MiBaIE0gMjYyIDUuNDgwNDY5ICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMTgiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMzI3IDUuNDgwNDY5IEwgMzI5IDUuNDgwNDY5IEwgMzI5IDIxOC44NTE1NjIgTCAzMjcgMjE4Ljg1MTU2MiBaIE0gMzI3IDUuNDgwNDY5ICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMTkiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMTgwIDUuNDgwNDY5IEwgMjE2IDUuNDgwNDY5IEwgMjE2IDQxIEwgMTgwIDQxIFogTSAxODAgNS40ODA0NjkgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC0yMCI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSAxODAgNS40ODA0NjkgTCAyMTYgNS40ODA0NjkgTCAyMTYgNDIgTCAxODAgNDIgWiBNIDE4MCA1LjQ4MDQ2OSAiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwLTIxIj4KPHBhdGggY2xpcC1ydWxlPSJub256ZXJvIiBkPSJNIDQ5IDE4MyBMIDg1IDE4MyBMIDg1IDIxOC44NTE1NjIgTCA0OSAyMTguODUxNTYyIFogTSA0OSAxODMgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC0yMiI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSA0OSAxODMgTCA4NiAxODMgTCA4NiAyMTguODUxNTYyIEwgNDkgMjE4Ljg1MTU2MiBaIE0gNDkgMTgzICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMjMiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMzEwIDE4MyBMIDM0NiAxODMgTCAzNDYgMjE4Ljg1MTU2MiBMIDMxMCAyMTguODUxNTYyIFogTSAzMTAgMTgzICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMjQiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMzEwIDE4MyBMIDM0NyAxODMgTCAzNDcgMjE4Ljg1MTU2MiBMIDMxMCAyMTguODUxNTYyIFogTSAzMTAgMTgzICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMjUiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMTgwIDE4MyBMIDIxNiAxODMgTCAyMTYgMjE4Ljg1MTU2MiBMIDE4MCAyMTguODUxNTYyIFogTSAxODAgMTgzICIvPgo8L2NsaXBQYXRoPgo8L2RlZnM+CjxyZWN0IHg9Ii0zNiIgeT0iLTI1LjIiIHdpZHRoPSI0MzIiIGhlaWdodD0iMzAyLjQiIGZpbGw9InJnYigxMDAlLCAxMDAlLCAxMDAlKSIgZmlsbC1vcGFjaXR5PSIxIi8+CjxyZWN0IHg9Ii0zNiIgeT0iLTI1LjIiIHdpZHRoPSI0MzIiIGhlaWdodD0iMzAyLjQiIGZpbGw9InJnYigxMDAlLCAxMDAlLCAxMDAlKSIgZmlsbC1vcGFjaXR5PSIxIi8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4wNjY5NzgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gMCAyNTIgTCAzNjAgMjUyIEwgMzYwIDAgTCAwIDAgWiBNIDAgMjUyICIvPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0wKSI+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUpIiBmaWxsLW9wYWNpdHk9IjEiIGQ9Ik0gNDEuMTUyMzQ0IDIxOC44NDc2NTYgTCAzNTQuNTIzNDM4IDIxOC44NDc2NTYgTCAzNTQuNTIzNDM4IDUuNDc2NTYyIEwgNDEuMTUyMzQ0IDUuNDc2NTYyIFogTSA0MS4xNTIzNDQgMjE4Ljg0NzY1NiAiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0xKSI+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMC41MzM0ODkiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigxMDAlLCAxMDAlLCAxMDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSA0MS4xNTIzNDQgMTc4Ljg0Mzc1IEwgMzU0LjUxOTUzMSAxNzguODQzNzUgIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMikiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjAuNTMzNDg5IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gNDEuMTUyMzQ0IDEzNC4zOTA2MjUgTCAzNTQuNTE5NTMxIDEzNC4zOTA2MjUgIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMykiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjAuNTMzNDg5IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gNDEuMTUyMzQ0IDg5LjkzNzUgTCAzNTQuNTE5NTMxIDg5LjkzNzUgIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtNCkiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjAuNTMzNDg5IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gNDEuMTUyMzQ0IDQ1LjQ4NDM3NSBMIDM1NC41MTk1MzEgNDUuNDg0Mzc1ICIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTUpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwLjUzMzQ4OSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDk5LjkwNjI1IDIxOC44NDc2NTYgTCA5OS45MDYyNSA1LjQ4MDQ2OSAiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC02KSI+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMC41MzM0ODkiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigxMDAlLCAxMDAlLCAxMDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAxNjUuMTkxNDA2IDIxOC44NDc2NTYgTCAxNjUuMTkxNDA2IDUuNDgwNDY5ICIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTcpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwLjUzMzQ4OSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDIzMC40NzY1NjIgMjE4Ljg0NzY1NiBMIDIzMC40NzY1NjIgNS40ODA0NjkgIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtOCkiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjAuNTMzNDg5IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gMjk1Ljc2NTYyNSAyMTguODQ3NjU2IEwgMjk1Ljc2NTYyNSA1LjQ4MDQ2OSAiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC05KSI+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4wNjY5NzgiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigxMDAlLCAxMDAlLCAxMDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSA0MS4xNTIzNDQgMjAxLjA3MDMxMiBMIDM1NC41MTk1MzEgMjAxLjA3MDMxMiAiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0xMCkiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMDY2OTc4IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gNDEuMTUyMzQ0IDE1Ni42MTcxODggTCAzNTQuNTE5NTMxIDE1Ni42MTcxODggIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMTEpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDQxLjE1MjM0NCAxMTIuMTY0MDYyIEwgMzU0LjUxOTUzMSAxMTIuMTY0MDYyICIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTEyKSI+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4wNjY5NzgiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigxMDAlLCAxMDAlLCAxMDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSA0MS4xNTIzNDQgNjcuNzEwOTM4IEwgMzU0LjUxOTUzMSA2Ny43MTA5MzggIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMTMpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDQxLjE1MjM0NCAyMy4yNjE3MTkgTCAzNTQuNTE5NTMxIDIzLjI2MTcxOSAiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0xNCkiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMDY2OTc4IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gNjcuMjY1NjI1IDIxOC44NDc2NTYgTCA2Ny4yNjU2MjUgNS40ODA0NjkgIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMTUpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDEzMi41NTA3ODEgMjE4Ljg0NzY1NiBMIDEzMi41NTA3ODEgNS40ODA0NjkgIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMTYpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDE5Ny44MzU5MzggMjE4Ljg0NzY1NiBMIDE5Ny44MzU5MzggNS40ODA0NjkgIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMTcpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDI2My4xMjEwOTQgMjE4Ljg0NzY1NiBMIDI2My4xMjEwOTQgNS40ODA0NjkgIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMTgpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDMyOC40MDYyNSAyMTguODQ3NjU2IEwgMzI4LjQwNjI1IDUuNDgwNDY5ICIvPgo8L2c+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4yODAzNzQiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigwJSwgMCUsIDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxIiBkPSJNIDE4NC40MTQwNjIgNDEuNTM5MDYyIEwgMTgzLjMyODEyNSA0My4wMTU2MjUgTCAxODIuMDA3ODEyIDQ0LjgxMjUgTCAxODAuNjkxNDA2IDQ2LjYwOTM3NSBMIDE3OS4zNzEwOTQgNDguNDA2MjUgTCAxNzguMDUwNzgxIDUwLjE5OTIxOSBMIDE3Ni43MzQzNzUgNTEuOTk2MDk0IEwgMTc0LjA5Mzc1IDU1LjU4OTg0NCBMIDE3Mi43NzczNDQgNTcuMzg2NzE5IEwgMTcxLjQ1NzAzMSA1OS4xNzk2ODggTCAxNzAuMTQwNjI1IDYwLjk3NjU2MiBMIDE2Ny41IDY0LjU3MDMxMiBMIDE2Ni4xODM1OTQgNjYuMzY3MTg4IEwgMTY0Ljg2MzI4MSA2OC4xNjAxNTYgTCAxNjMuNTQyOTY5IDY5Ljk1NzAzMSBMIDE2Mi4yMjY1NjIgNzEuNzUzOTA2IEwgMTYwLjkwNjI1IDczLjU1MDc4MSBMIDE1OS41ODU5MzggNzUuMzQzNzUgTCAxNTguMjY5NTMxIDc3LjE0MDYyNSBMIDE1Ni45NDkyMTkgNzguOTM3NSBMIDE1NS42MzI4MTIgODAuNzM0Mzc1IEwgMTU0LjMxMjUgODIuNTMxMjUgTCAxNTIuOTkyMTg4IDg0LjMyNDIxOSBMIDE1MS42NzU3ODEgODYuMTIxMDk0IEwgMTQ5LjAzNTE1NiA4OS43MTQ4NDQgTCAxNDcuNzE4NzUgOTEuNTExNzE5IEwgMTQ2LjM5ODQzOCA5My4zMDQ2ODggTCAxNDUuMDc4MTI1IDk1LjEwMTU2MiBMIDE0My43NjE3MTkgOTYuODk4NDM4IEwgMTQyLjQ0MTQwNiA5OC42OTUzMTIgTCAxNDEuMTI1IDEwMC40ODgyODEgTCAxMzguNDg0Mzc1IDEwNC4wODIwMzEgTCAxMzcuMTY3OTY5IDEwNS44Nzg5MDYgTCAxMzUuODQ3NjU2IDEwNy42NzU3ODEgTCAxMzQuNTI3MzQ0IDEwOS40Njg3NSBMIDEzMy4yMTA5MzggMTExLjI2NTYyNSBMIDEzMC41NzAzMTIgMTE0Ljg1OTM3NSBMIDEyOS4yNTM5MDYgMTE2LjY1NjI1IEwgMTI3LjkzMzU5NCAxMTguNDQ5MjE5IEwgMTI2LjYxMzI4MSAxMjAuMjQ2MDk0IEwgMTI1LjI5Njg3NSAxMjIuMDQyOTY5IEwgMTIzLjk3NjU2MiAxMjMuODM5ODQ0IEwgMTIyLjY2MDE1NiAxMjUuNjMyODEyIEwgMTIwLjAxOTUzMSAxMjkuMjI2NTYyIEwgMTE4LjcwMzEyNSAxMzEuMDIzNDM4IEwgMTE3LjM4MjgxMiAxMzIuODIwMzEyIEwgMTE2LjA2MjUgMTM0LjYxMzI4MSBMIDExNC43NDYwOTQgMTM2LjQxMDE1NiBMIDExMi4xMDU0NjkgMTQwLjAwMzkwNiBMIDExMC43ODkwNjIgMTQxLjgwMDc4MSBMIDEwOS40Njg3NSAxNDMuNTkzNzUgTCAxMDguMTUyMzQ0IDE0NS4zOTA2MjUgTCAxMDUuNTExNzE5IDE0OC45ODQzNzUgTCAxMDQuMTk1MzEyIDE1MC43ODEyNSBMIDEwMi44NzUgMTUyLjU3NDIxOSBMIDEwMS41NTQ2ODggMTU0LjM3MTA5NCBMIDEwMC4yMzgyODEgMTU2LjE2Nzk2OSBMIDk4LjkxNzk2OSAxNTcuOTY0ODQ0IEwgOTcuNTk3NjU2IDE1OS43NTc4MTIgTCA5Ni4yODEyNSAxNjEuNTU0Njg4IEwgOTQuOTYwOTM4IDE2My4zNTE1NjIgTCA5My42NDQ1MzEgMTY1LjE0ODQzOCBMIDkyLjMyNDIxOSAxNjYuOTQ1MzEyIEwgOTEuMDAzOTA2IDE2OC43MzgyODEgTCA4OS42ODc1IDE3MC41MzUxNTYgTCA4Ny4wNDY4NzUgMTc0LjEyODkwNiBMIDg1LjczMDQ2OSAxNzUuOTI1NzgxIEwgODQuNDEwMTU2IDE3Ny43MTg3NSBMIDgzLjA4OTg0NCAxNzkuNTE1NjI1IEwgODEuNzczNDM4IDE4MS4zMTI1IEwgODAuNjg3NSAxODIuNzg5MDYyICIvPgo8cGF0aCBmaWxsLXJ1bGU9Im5vbnplcm8iIGZpbGw9InJnYigwJSwgMCUsIDAlKSIgZmlsbC1vcGFjaXR5PSIxIiBzdHJva2Utd2lkdGg9IjEuMjgwMzc0IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMCUsIDAlLCAwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMSIgZD0iTSA4MS4yMzQzNzUgMTc3LjgzOTg0NCBMIDgwLjY4NzUgMTgyLjc4OTA2MiBMIDg1LjI1IDE4MC43ODkwNjIgWiBNIDgxLjIzNDM3NSAxNzcuODM5ODQ0ICIvPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMjgwMzc0IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMCUsIDAlLCAwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMSIgZD0iTSAyMTEuMjU3ODEyIDQxLjUzOTA2MiBMIDIxMi4zNDM3NSA0My4wMTU2MjUgTCAyMTMuNjY0MDYyIDQ0LjgxMjUgTCAyMTQuOTgwNDY5IDQ2LjYwOTM3NSBMIDIxNi4zMDA3ODEgNDguNDA2MjUgTCAyMTcuNjE3MTg4IDUwLjE5OTIxOSBMIDIyMC4yNTc4MTIgNTMuNzkyOTY5IEwgMjIxLjU3NDIxOSA1NS41ODk4NDQgTCAyMjIuODk0NTMxIDU3LjM4NjcxOSBMIDIyNC4yMTQ4NDQgNTkuMTc5Njg4IEwgMjI1LjUzMTI1IDYwLjk3NjU2MiBMIDIyOC4xNzE4NzUgNjQuNTcwMzEyIEwgMjI5LjQ4ODI4MSA2Ni4zNjcxODggTCAyMzAuODA4NTk0IDY4LjE2MDE1NiBMIDIzMi4xMjUgNjkuOTU3MDMxIEwgMjM0Ljc2NTYyNSA3My41NTA3ODEgTCAyMzYuMDgyMDMxIDc1LjM0Mzc1IEwgMjM4LjcyMjY1NiA3OC45Mzc1IEwgMjQwLjAzOTA2MiA4MC43MzQzNzUgTCAyNDEuMzU5Mzc1IDgyLjUzMTI1IEwgMjQyLjY3OTY4OCA4NC4zMjQyMTkgTCAyNDMuOTk2MDk0IDg2LjEyMTA5NCBMIDI0Ni42MzY3MTkgODkuNzE0ODQ0IEwgMjQ3Ljk1MzEyNSA5MS41MTE3MTkgTCAyNDkuMjczNDM4IDkzLjMwNDY4OCBMIDI1MC41ODk4NDQgOTUuMTAxNTYyIEwgMjUzLjIzMDQ2OSA5OC42OTUzMTIgTCAyNTQuNTQ2ODc1IDEwMC40ODgyODEgTCAyNTcuMTg3NSAxMDQuMDgyMDMxIEwgMjU4LjUwMzkwNiAxMDUuODc4OTA2IEwgMjU5LjgyNDIxOSAxMDcuNjc1NzgxIEwgMjYxLjE0NDUzMSAxMDkuNDY4NzUgTCAyNjIuNDYwOTM4IDExMS4yNjU2MjUgTCAyNjMuNzgxMjUgMTEzLjA2MjUgTCAyNjUuMDk3NjU2IDExNC44NTkzNzUgTCAyNjYuNDE3OTY5IDExNi42NTYyNSBMIDI2Ny43MzgyODEgMTE4LjQ0OTIxOSBMIDI2OS4wNTQ2ODggMTIwLjI0NjA5NCBMIDI3MS42OTUzMTIgMTIzLjgzOTg0NCBMIDI3My4wMTE3MTkgMTI1LjYzMjgxMiBMIDI3NS42NTIzNDQgMTI5LjIyNjU2MiBMIDI3Ni45Njg3NSAxMzEuMDIzNDM4IEwgMjc4LjI4OTA2MiAxMzIuODIwMzEyIEwgMjc5LjYwNTQ2OSAxMzQuNjEzMjgxIEwgMjgyLjI0NjA5NCAxMzguMjA3MDMxIEwgMjgzLjU2MjUgMTQwLjAwMzkwNiBMIDI4NC44ODI4MTIgMTQxLjgwMDc4MSBMIDI4Ni4yMDMxMjUgMTQzLjU5Mzc1IEwgMjg3LjUxOTUzMSAxNDUuMzkwNjI1IEwgMjkwLjE2MDE1NiAxNDguOTg0Mzc1IEwgMjkxLjQ3NjU2MiAxNTAuNzgxMjUgTCAyOTIuNzk2ODc1IDE1Mi41NzQyMTkgTCAyOTQuMTEzMjgxIDE1NC4zNzEwOTQgTCAyOTYuNzUzOTA2IDE1Ny45NjQ4NDQgTCAyOTguMDcwMzEyIDE1OS43NTc4MTIgTCAzMDAuNzEwOTM4IDE2My4zNTE1NjIgTCAzMDIuMDI3MzQ0IDE2NS4xNDg0MzggTCAzMDMuMzQ3NjU2IDE2Ni45NDUzMTIgTCAzMDQuNjY3OTY5IDE2OC43MzgyODEgTCAzMDUuOTg0Mzc1IDE3MC41MzUxNTYgTCAzMDcuMzA0Njg4IDE3Mi4zMzIwMzEgTCAzMDguNjIxMDk0IDE3NC4xMjg5MDYgTCAzMDkuOTQxNDA2IDE3NS45MjU3ODEgTCAzMTEuMjYxNzE5IDE3Ny43MTg3NSBMIDMxMi41NzgxMjUgMTc5LjUxNTYyNSBMIDMxMy44OTg0MzggMTgxLjMxMjUgTCAzMTQuOTg0Mzc1IDE4Mi43ODkwNjIgIi8+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDAlLCAwJSwgMCUpIiBmaWxsLW9wYWNpdHk9IjEiIHN0cm9rZS13aWR0aD0iMS4yODAzNzQiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigwJSwgMCUsIDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxIiBkPSJNIDMxMC40MjE4NzUgMTgwLjc4OTA2MiBMIDMxNC45ODQzNzUgMTgyLjc4OTA2MiBMIDMxNC40Mzc1IDE3Ny44Mzk4NDQgWiBNIDMxMC40MjE4NzUgMTgwLjc4OTA2MiAiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjI4MDM3NCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDAlLCAwJSwgMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEiIGQ9Ik0gODkuOTQxNDA2IDIwMS4wNzAzMTIgTCAxNzUuMTYwMTU2IDIwMS4wNzAzMTIgIi8+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDAlLCAwJSwgMCUpIiBmaWxsLW9wYWNpdHk9IjEiIHN0cm9rZS13aWR0aD0iMS4yODAzNzQiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigwJSwgMCUsIDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxIiBkPSJNIDE3MC44NDM3NSAyMDMuNTU4NTk0IEwgMTc1LjE2MDE1NiAyMDEuMDcwMzEyIEwgMTcwLjg0Mzc1IDE5OC41NzgxMjUgWiBNIDE3MC44NDM3NSAyMDMuNTU4NTk0ICIvPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMjgwMzc0IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMCUsIDAlLCAwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMSIgZD0iTSAyMjAuNTExNzE5IDIwMS4wNzAzMTIgTCAzMDUuNzMwNDY5IDIwMS4wNzAzMTIgIi8+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDAlLCAwJSwgMCUpIiBmaWxsLW9wYWNpdHk9IjEiIHN0cm9rZS13aWR0aD0iMS4yODAzNzQiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigwJSwgMCUsIDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxIiBkPSJNIDMwMS40MTQwNjIgMjAzLjU1ODU5NCBMIDMwNS43MzA0NjkgMjAxLjA3MDMxMiBMIDMwMS40MTQwNjIgMTk4LjU3ODEyNSBaIE0gMzAxLjQxNDA2MiAyMDMuNTU4NTk0ICIvPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0xOSkiPgo8cGF0aCBmaWxsLXJ1bGU9Im5vbnplcm8iIGZpbGw9InJnYigwJSwgMCUsIDAlKSIgZmlsbC1vcGFjaXR5PSIxIiBkPSJNIDIxNS4yNjE3MTkgMjMuMjYxNzE5IEMgMjE1LjI2MTcxOSAzMi44ODI4MTIgMjA3LjQ2MDkzOCA0MC42ODc1IDE5Ny44MzU5MzggNDAuNjg3NSBDIDE4OC4yMTA5MzggNDAuNjg3NSAxODAuNDEwMTU2IDMyLjg4MjgxMiAxODAuNDEwMTU2IDIzLjI2MTcxOSBDIDE4MC40MTAxNTYgMTMuNjM2NzE5IDE4OC4yMTA5MzggNS44MzU5MzggMTk3LjgzNTkzOCA1LjgzNTkzOCBDIDIwNy40NjA5MzggNS44MzU5MzggMjE1LjI2MTcxOSAxMy42MzY3MTkgMjE1LjI2MTcxOSAyMy4yNjE3MTkgIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMjApIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwLjcwODY2MSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigwJSwgMCUsIDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAyMTUuMjYxNzE5IDIzLjI2MTcxOSBDIDIxNS4yNjE3MTkgMzIuODgyODEyIDIwNy40NjA5MzggNDAuNjg3NSAxOTcuODM1OTM4IDQwLjY4NzUgQyAxODguMjEwOTM4IDQwLjY4NzUgMTgwLjQxMDE1NiAzMi44ODI4MTIgMTgwLjQxMDE1NiAyMy4yNjE3MTkgQyAxODAuNDEwMTU2IDEzLjYzNjcxOSAxODguMjEwOTM4IDUuODM1OTM4IDE5Ny44MzU5MzggNS44MzU5MzggQyAyMDcuNDYwOTM4IDUuODM1OTM4IDIxNS4yNjE3MTkgMTMuNjM2NzE5IDIxNS4yNjE3MTkgMjMuMjYxNzE5ICIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTIxKSI+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDAlLCAwJSwgMCUpIiBmaWxsLW9wYWNpdHk9IjEiIGQ9Ik0gODQuNjkxNDA2IDIwMS4wNzAzMTIgQyA4NC42OTE0MDYgMjEwLjY5MTQwNiA3Ni44OTA2MjUgMjE4LjQ5NjA5NCA2Ny4yNjU2MjUgMjE4LjQ5NjA5NCBDIDU3LjY0MDYyNSAyMTguNDk2MDk0IDQ5LjgzOTg0NCAyMTAuNjkxNDA2IDQ5LjgzOTg0NCAyMDEuMDcwMzEyIEMgNDkuODM5ODQ0IDE5MS40NDUzMTIgNTcuNjQwNjI1IDE4My42NDA2MjUgNjcuMjY1NjI1IDE4My42NDA2MjUgQyA3Ni44OTA2MjUgMTgzLjY0MDYyNSA4NC42OTE0MDYgMTkxLjQ0NTMxMiA4NC42OTE0MDYgMjAxLjA3MDMxMiAiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0yMikiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjAuNzA4NjYxIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDAlLCAwJSwgMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDg0LjY5MTQwNiAyMDEuMDcwMzEyIEMgODQuNjkxNDA2IDIxMC42OTE0MDYgNzYuODkwNjI1IDIxOC40OTYwOTQgNjcuMjY1NjI1IDIxOC40OTYwOTQgQyA1Ny42NDA2MjUgMjE4LjQ5NjA5NCA0OS44Mzk4NDQgMjEwLjY5MTQwNiA0OS44Mzk4NDQgMjAxLjA3MDMxMiBDIDQ5LjgzOTg0NCAxOTEuNDQ1MzEyIDU3LjY0MDYyNSAxODMuNjQwNjI1IDY3LjI2NTYyNSAxODMuNjQwNjI1IEMgNzYuODkwNjI1IDE4My42NDA2MjUgODQuNjkxNDA2IDE5MS40NDUzMTIgODQuNjkxNDA2IDIwMS4wNzAzMTIgIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMjMpIj4KPHBhdGggZmlsbC1ydWxlPSJub256ZXJvIiBmaWxsPSJyZ2IoMCUsIDAlLCAwJSkiIGZpbGwtb3BhY2l0eT0iMSIgZD0iTSAzNDUuODMyMDMxIDIwMS4wNzAzMTIgQyAzNDUuODMyMDMxIDIxMC42OTE0MDYgMzM4LjAzMTI1IDIxOC40OTYwOTQgMzI4LjQwNjI1IDIxOC40OTYwOTQgQyAzMTguNzgxMjUgMjE4LjQ5NjA5NCAzMTAuOTgwNDY5IDIxMC42OTE0MDYgMzEwLjk4MDQ2OSAyMDEuMDcwMzEyIEMgMzEwLjk4MDQ2OSAxOTEuNDQ1MzEyIDMxOC43ODEyNSAxODMuNjQwNjI1IDMyOC40MDYyNSAxODMuNjQwNjI1IEMgMzM4LjAzMTI1IDE4My42NDA2MjUgMzQ1LjgzMjAzMSAxOTEuNDQ1MzEyIDM0NS44MzIwMzEgMjAxLjA3MDMxMiAiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0yNCkiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjAuNzA4NjYxIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDAlLCAwJSwgMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDM0NS44MzIwMzEgMjAxLjA3MDMxMiBDIDM0NS44MzIwMzEgMjEwLjY5MTQwNiAzMzguMDMxMjUgMjE4LjQ5NjA5NCAzMjguNDA2MjUgMjE4LjQ5NjA5NCBDIDMxOC43ODEyNSAyMTguNDk2MDk0IDMxMC45ODA0NjkgMjEwLjY5MTQwNiAzMTAuOTgwNDY5IDIwMS4wNzAzMTIgQyAzMTAuOTgwNDY5IDE5MS40NDUzMTIgMzE4Ljc4MTI1IDE4My42NDA2MjUgMzI4LjQwNjI1IDE4My42NDA2MjUgQyAzMzguMDMxMjUgMTgzLjY0MDYyNSAzNDUuODMyMDMxIDE5MS40NDUzMTIgMzQ1LjgzMjAzMSAyMDEuMDcwMzEyICIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTI1KSI+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDAlLCAwJSwgMCUpIiBmaWxsLW9wYWNpdHk9IjEiIHN0cm9rZS13aWR0aD0iMC43MDg2NjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMCUsIDAlLCAwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gMjE1LjI2MTcxOSAyMDEuMDcwMzEyIEMgMjE1LjI2MTcxOSAyMTAuNjkxNDA2IDIwNy40NjA5MzggMjE4LjQ5NjA5NCAxOTcuODM1OTM4IDIxOC40OTYwOTQgQyAxODguMjEwOTM4IDIxOC40OTYwOTQgMTgwLjQxMDE1NiAyMTAuNjkxNDA2IDE4MC40MTAxNTYgMjAxLjA3MDMxMiBDIDE4MC40MTAxNTYgMTkxLjQ0NTMxMiAxODguMjEwOTM4IDE4My42NDA2MjUgMTk3LjgzNTkzOCAxODMuNjQwNjI1IEMgMjA3LjQ2MDkzOCAxODMuNjQwNjI1IDIxNS4yNjE3MTkgMTkxLjQ0NTMxMiAyMTUuMjYxNzE5IDIwMS4wNzAzMTIgIi8+CjwvZz4KPGcgZmlsbD0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBmaWxsLW9wYWNpdHk9IjEiPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTEiIHg9IjE5My44MzU5MzgiIHk9IjI2Ljc2MTcxOSIvPgo8L2c+CjxnIGZpbGw9InJnYigxMDAlLCAxMDAlLCAxMDAlKSIgZmlsbC1vcGFjaXR5PSIxIj4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0yIiB4PSI2My43NjU2MjUiIHk9IjIwNC41NzAzMTIiLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMyIgeD0iMzI0LjkwNjI1IiB5PSIyMDQuNTcwMzEyIi8+CjwvZz4KPGcgZmlsbD0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBmaWxsLW9wYWNpdHk9IjEiPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTQiIHg9IjE5NC4zMzU5MzgiIHk9IjIwNC41NzAzMTIiLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMSIgeD0iMTkuMjE4NzUiIHk9IjIwNC4zNDY2OCIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTIiIHg9IjI0LjIxODc1IiB5PSIyMDQuMzQ2NjgiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0xIiB4PSIyNi4yMTg3NSIgeT0iMjA0LjM0NjY4Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMSIgeD0iMzEuMjE4NzUiIHk9IjIwNC4zNDY2OCIvPgo8L2c+CjxnIGZpbGw9InJnYigzMC4xOTYwNzglLCAzMC4xOTYwNzglLCAzMC4xOTYwNzglKSIgZmlsbC1vcGFjaXR5PSIxIj4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0xIiB4PSIxOS4yMTg3NSIgeT0iMTU5Ljg5MzU1NSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTIiIHg9IjI0LjIxODc1IiB5PSIxNTkuODkzNTU1Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMyIgeD0iMjYuMjE4NzUiIHk9IjE1OS44OTM1NTUiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS00IiB4PSIzMS4yMTg3NSIgeT0iMTU5Ljg5MzU1NSIvPgo8L2c+CjxnIGZpbGw9InJnYigzMC4xOTYwNzglLCAzMC4xOTYwNzglLCAzMC4xOTYwNzglKSIgZmlsbC1vcGFjaXR5PSIxIj4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0xIiB4PSIxOS4yMTg3NSIgeT0iMTE1LjQ0MDQzIi8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMiIgeD0iMjQuMjE4NzUiIHk9IjExNS40NDA0MyIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTQiIHg9IjI2LjIxODc1IiB5PSIxMTUuNDQwNDMiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0xIiB4PSIzMS4yMTg3NSIgeT0iMTE1LjQ0MDQzIi8+CjwvZz4KPGcgZmlsbD0icmdiKDMwLjE5NjA3OCUsIDMwLjE5NjA3OCUsIDMwLjE5NjA3OCUpIiBmaWxsLW9wYWNpdHk9IjEiPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTEiIHg9IjE5LjIxODc1IiB5PSI3MC45ODczMDUiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0yIiB4PSIyNC4yMTg3NSIgeT0iNzAuOTg3MzA1Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtNSIgeD0iMjYuMjE4NzUiIHk9IjcwLjk4NzMwNSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTQiIHg9IjMxLjIxODc1IiB5PSI3MC45ODczMDUiLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtNiIgeD0iMTkuMjE4NzUiIHk9IjI2LjUzODA4NiIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTIiIHg9IjI0LjIxODc1IiB5PSIyNi41MzgwODYiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0xIiB4PSIyNi4yMTg3NSIgeT0iMjYuNTM4MDg2Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMSIgeD0iMzEuMjE4NzUiIHk9IjI2LjUzODA4NiIvPgo8L2c+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4wNjY5NzgiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigyMCUsIDIwJSwgMjAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAzOC40MTAxNTYgMjAxLjA3MDMxMiBMIDQxLjE1MjM0NCAyMDEuMDcwMzEyICIvPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMDY2OTc4IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMjAlLCAyMCUsIDIwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gMzguNDEwMTU2IDE1Ni42MTcxODggTCA0MS4xNTIzNDQgMTU2LjYxNzE4OCAiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDIwJSwgMjAlLCAyMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDM4LjQxMDE1NiAxMTIuMTY0MDYyIEwgNDEuMTUyMzQ0IDExMi4xNjQwNjIgIi8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4wNjY5NzgiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigyMCUsIDIwJSwgMjAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAzOC40MTAxNTYgNjcuNzEwOTM4IEwgNDEuMTUyMzQ0IDY3LjcxMDkzOCAiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDIwJSwgMjAlLCAyMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDM4LjQxMDE1NiAyMy4yNjE3MTkgTCA0MS4xNTIzNDQgMjMuMjYxNzE5ICIvPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMDY2OTc4IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMjAlLCAyMCUsIDIwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gNjcuMjY1NjI1IDIyMS41ODk4NDQgTCA2Ny4yNjU2MjUgMjE4Ljg0NzY1NiAiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDIwJSwgMjAlLCAyMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDEzMi41NTA3ODEgMjIxLjU4OTg0NCBMIDEzMi41NTA3ODEgMjE4Ljg0NzY1NiAiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDIwJSwgMjAlLCAyMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDE5Ny44MzU5MzggMjIxLjU4OTg0NCBMIDE5Ny44MzU5MzggMjE4Ljg0NzY1NiAiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDIwJSwgMjAlLCAyMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDI2My4xMjEwOTQgMjIxLjU4OTg0NCBMIDI2My4xMjEwOTQgMjE4Ljg0NzY1NiAiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDIwJSwgMjAlLCAyMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDMyOC40MDYyNSAyMjEuNTg5ODQ0IEwgMzI4LjQwNjI1IDIxOC44NDc2NTYgIi8+CjxnIGZpbGw9InJnYigzMC4xOTYwNzglLCAzMC4xOTYwNzglLCAzMC4xOTYwNzglKSIgZmlsbC1vcGFjaXR5PSIxIj4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0xIiB4PSI2MS4yNjU2MjUiIHk9IjIzMC41NTc2MTciLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0yIiB4PSI2Ni4yNjU2MjUiIHk9IjIzMC41NTc2MTciLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0xIiB4PSI2OC4yNjU2MjUiIHk9IjIzMC41NTc2MTciLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMSIgeD0iMTI2LjU1MDc4MSIgeT0iMjMwLjU1NzYxNyIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTIiIHg9IjEzMS41NTA3ODEiIHk9IjIzMC41NTc2MTciLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS00IiB4PSIxMzMuNTUwNzgxIiB5PSIyMzAuNTU3NjE3Ii8+CjwvZz4KPGcgZmlsbD0icmdiKDMwLjE5NjA3OCUsIDMwLjE5NjA3OCUsIDMwLjE5NjA3OCUpIiBmaWxsLW9wYWNpdHk9IjEiPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTYiIHg9IjE5MS44MzU5MzgiIHk9IjIzMC41NTc2MTciLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0yIiB4PSIxOTYuODM1OTM4IiB5PSIyMzAuNTU3NjE3Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMSIgeD0iMTk4LjgzNTkzOCIgeT0iMjMwLjU1NzYxNyIvPgo8L2c+CjxnIGZpbGw9InJnYigzMC4xOTYwNzglLCAzMC4xOTYwNzglLCAzMC4xOTYwNzglKSIgZmlsbC1vcGFjaXR5PSIxIj4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS02IiB4PSIyNTcuMTIxMDk0IiB5PSIyMzAuNTU3NjE3Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMiIgeD0iMjYyLjEyMTA5NCIgeT0iMjMwLjU1NzYxNyIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTQiIHg9IjI2NC4xMjEwOTQiIHk9IjIzMC41NTc2MTciLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMyIgeD0iMzIyLjQwNjI1IiB5PSIyMzAuNTU3NjE3Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMiIgeD0iMzI3LjQwNjI1IiB5PSIyMzAuNTU3NjE3Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMSIgeD0iMzI5LjQwNjI1IiB5PSIyMzAuNTU3NjE3Ii8+CjwvZz4KPGcgZmlsbD0icmdiKDAlLCAwJSwgMCUpIiBmaWxsLW9wYWNpdHk9IjEiPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0yLTEiIHg9IjE5NC44MzU5MzgiIHk9IjI0Mi45OTAyMzQiLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoMCUsIDAlLCAwJSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTMtMSIgeD0iMTIuOTUxMTcyIiB5PSIxMTUuMTY0MDYyIi8+CjwvZz4KPC9zdmc+Cg==" alt style="display: block; margin-inline: auto; width: 80%; max-width: 100%;"></div><p>@Pea2009 uses the <math><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mo stretchy="false">)</mo></math> operator to represent variables on which we intervene or that we manipulate.<sup id="loc-2" role="doc-noteref"><a href="#loc-5">2</a></sup> For instance, the expression <math><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo>=</mo><mi>𝑥</mi><mo form="postfix" stretchy="false">)</mo><mo stretchy="false">)</mo></math> represents the distribution of the <math><mi>𝑌</mi></math> when we manipulate the treatment variable <math><mi>𝑋</mi></math> to give it a specific value <math><mi>𝑥</mi></math>.</p><p>Our goal is to estimate <math><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo stretchy="false">)</mo></math>. Unfortunately, this relationship between <math><mi>𝑋</mi></math> and <math><mi>𝑌</mi></math> is confounded by the unobserved variable <math><mi>𝑈</mi></math>, via this backdoor path: <math><mi>𝑋</mi><mo stretchy="false">←</mo><mi>𝑈</mi><mo stretchy="false">→</mo><mi>𝑌</mi></math>. Therefore, we cannot estimate the causal quantity of interest directly.</p><p>Instead, we will estimate the effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math> <em>indirectly</em> via frontdoor adjustment. The key intuition behind this approach is this:</p><blockquote>In a causal chain with three nodes <math><mi>𝑋</mi><mo stretchy="false">→</mo><mi>𝑍</mi><mo stretchy="false">→</mo><mi>𝑌</mi></math>, we can estimate the effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math> indirectly by combining two distinct quantities: (1) an estimate of the effect of <math><mi>𝑋</mi></math> on <math><mi>𝑍</mi></math>, and (2) an estimate of the effect of <math><mi>𝑍</mi></math> on <math><mi>𝑌</mi></math>.</blockquote><p>Roughly speaking, frontdoor adjustment thus proceeds in 3 steps:</p><ol><li>Estimate <math><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo stretchy="false">)</mo></math></li><li>Estimate <math><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mo>,</mo><mi>𝑋</mi><mo stretchy="false">)</mo></math></li><li>Combine the two</li></ol><p>To illustrate these steps, I will use a simulated dataset that conforms to the DAG above, and where the true effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math> is equal to 0.25:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">library</span>(data.table)
-<span class="calepin-syntax-t1">set.seed</span>(<span class="calepin-syntax-t2">731460</span>)
+            <h2 id="frontdoor-adjustment-for-causal-inference-a-primer-with-examples-in-r">Frontdoor adjustment for causal inference: A primer with examples in <code>R</code></h2><p>This notebook has 3 objectives:</p><ol><li>Offer some intuition about the “frontdoor” criterion and adjustment formula for causal inference.</li><li>Show how to derive the frontdoor both algebraically and algorithmically using the <code>dosearch</code> package for <code>R</code>.</li><li>Show how to apply the frontdoor adjustment formula in simulated data.</li></ol><p>I assume that you know what a DAG and a backdoor path are.<sup id="loc-1" role="doc-noteref"><a href="#loc-4">1</a></sup> The data I will consider follows this data generating process, with a cause <math><mi>𝑋</mi></math>, a mediator <math><mi>𝑍</mi></math>, an outcome <math><mi>𝑌</mi></math>, and an unobserved confounder <math><mi>𝑈</mi></math>:</p><div style="text-align: center;"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjI1MiIgdmlld0JveD0iMCAwIDM2MCAyNTIiPgo8ZGVmcz4KPGc+CjxnIGlkPSJnbHlwaC0wLTAiPgo8cGF0aCBkPSJNIDAuODI4MTI1IC03Ljk1MzEyNSBMIDcuMjM0Mzc1IC03Ljk1MzEyNSBMIDcuMjM0Mzc1IDAgTCAwLjgyODEyNSAwIFogTSA2LjIzNDM3NSAtMSBMIDYuMjM0Mzc1IC02Ljk1MzEyNSBMIDEuODI4MTI1IC02Ljk1MzEyNSBMIDEuODI4MTI1IC0xIFogTSA2LjIzNDM3NSAtMSAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMC0xIj4KPHBhdGggZD0iTSA1LjU0Njg3NSAtMy4wNjI1IEwgNS41NDY4NzUgLTcuOTUzMTI1IEwgNy4yMzQzNzUgLTcuOTUzMTI1IEwgNy4yMzQzNzUgLTMuMDYyNSBDIDcuMjM0Mzc1IC0yLjIxODc1IDcuMTAxNTYyIC0xLjU2MjUgNi44NDM3NSAtMS4wOTM3NSBDIDYuMzUxNTYyIC0wLjIyNjU2MiA1LjQyMTg3NSAwLjIwMzEyNSA0LjA0Njg3NSAwLjIwMzEyNSBDIDIuNjYwMTU2IDAuMjAzMTI1IDEuNzIyNjU2IC0wLjIyNjU2MiAxLjIzNDM3NSAtMS4wOTM3NSBDIDAuOTcyNjU2IC0xLjU2MjUgMC44NDM3NSAtMi4yMTg3NSAwLjg0Mzc1IC0zLjA2MjUgTCAwLjg0Mzc1IC03Ljk1MzEyNSBMIDIuNTMxMjUgLTcuOTUzMTI1IEwgMi41MzEyNSAtMy4wNjI1IEMgMi41MzEyNSAtMi41MTk1MzEgMi41OTM3NSAtMi4xMTcxODggMi43MTg3NSAtMS44NTkzNzUgQyAyLjkyNTc4MSAtMS40MjE4NzUgMy4zNjcxODggLTEuMjAzMTI1IDQuMDQ2ODc1IC0xLjIwMzEyNSBDIDQuNzEwOTM4IC0xLjIwMzEyNSA1LjE0NDUzMSAtMS40MjE4NzUgNS4zNDM3NSAtMS44NTkzNzUgQyA1LjQ3NjU2MiAtMi4xMTcxODggNS41NDY4NzUgLTIuNTE5NTMxIDUuNTQ2ODc1IC0zLjA2MjUgWiBNIDUuNTQ2ODc1IC0zLjA2MjUgIi8+CjwvZz4KPGcgaWQ9ImdseXBoLTAtMiI+CjxwYXRoIGQ9Ik0gNy4yMzQzNzUgMCBMIDUuMjE4NzUgMCBMIDMuNzAzMTI1IC0yLjcwMzEyNSBMIDIuMTA5Mzc1IDAgTCAwLjE3MTg3NSAwIEwgMi43MzQzNzUgLTQuMDQ2ODc1IEwgMC4yOTY4NzUgLTcuOTUzMTI1IEwgMi4yODEyNSAtNy45NTMxMjUgTCAzLjcwMzEyNSAtNS4zNTkzNzUgTCA1LjE1NjI1IC03Ljk1MzEyNSBMIDcuMDc4MTI1IC03Ljk1MzEyNSBMIDQuNjU2MjUgLTQuMTA5Mzc1IFogTSA3LjIzNDM3NSAwICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0wLTMiPgo8cGF0aCBkPSJNIDcuMjY1NjI1IC03Ljk1MzEyNSBMIDQuNTkzNzUgLTIuOTg0Mzc1IEwgNC41OTM3NSAwIEwgMi45Mzc1IDAgTCAyLjkzNzUgLTIuOTg0Mzc1IEwgMC4xODc1IC03Ljk1MzEyNSBMIDIuMTQwNjI1IC03Ljk1MzEyNSBMIDMuNzk2ODc1IC00LjQ4NDM3NSBMIDUuMzc1IC03Ljk1MzEyNSBaIE0gNy4yNjU2MjUgLTcuOTUzMTI1ICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0wLTQiPgo8cGF0aCBkPSJNIDYuNDY4NzUgMCBMIDAuMjgxMjUgMCBMIDAuMjgxMjUgLTEuNDA2MjUgTCA0LjM5MDYyNSAtNi41NDY4NzUgTCAwLjM5MDYyNSAtNi41NDY4NzUgTCAwLjM5MDYyNSAtNy45NTMxMjUgTCA2LjQ1MzEyNSAtNy45NTMxMjUgTCA2LjQ1MzEyNSAtNi42MjUgTCAyLjI5Njg3NSAtMS40MDYyNSBMIDYuNDY4NzUgLTEuNDA2MjUgWiBNIDYuNDY4NzUgMCAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMS0wIj4KPHBhdGggZD0iTSAwLjI4MTI1IDAgTCAwLjI4MTI1IC02LjMxMjUgTCA1LjI5Njg3NSAtNi4zMTI1IEwgNS4yOTY4NzUgMCBaIE0gNC41IC0wLjc5Njg3NSBMIDQuNSAtNS41MTU2MjUgTCAxLjA3ODEyNSAtNS41MTU2MjUgTCAxLjA3ODEyNSAtMC43OTY4NzUgWiBNIDQuNSAtMC43OTY4NzUgIi8+CjwvZz4KPGcgaWQ9ImdseXBoLTEtMSI+CjxwYXRoIGQ9Ik0gMi4zNzUgLTYuMTU2MjUgQyAzLjE3NTc4MSAtNi4xNTYyNSAzLjc1MzkwNiAtNS44MjgxMjUgNC4xMDkzNzUgLTUuMTcxODc1IEMgNC4zNzg5MDYgLTQuNjYwMTU2IDQuNTE1NjI1IC0zLjk2MDkzOCA0LjUxNTYyNSAtMy4wNzgxMjUgQyA0LjUxNTYyNSAtMi4yNDIxODggNC4zOTA2MjUgLTEuNTU0Njg4IDQuMTQwNjI1IC0xLjAxNTYyNSBDIDMuNzg1MTU2IC0wLjIyMjY1NiAzLjE5NTMxMiAwLjE3MTg3NSAyLjM3NSAwLjE3MTg3NSBDIDEuNjMyODEyIDAuMTcxODc1IDEuMDgyMDMxIC0wLjE0ODQzOCAwLjcxODc1IC0wLjc5Njg3NSBDIDAuNDI1NzgxIC0xLjMyODEyNSAwLjI4MTI1IC0yLjA0Njg3NSAwLjI4MTI1IC0yLjk1MzEyNSBDIDAuMjgxMjUgLTMuNjQ4NDM4IDAuMzY3MTg4IC00LjI1IDAuNTQ2ODc1IC00Ljc1IEMgMC44Nzg5MDYgLTUuNjg3NSAxLjQ4ODI4MSAtNi4xNTYyNSAyLjM3NSAtNi4xNTYyNSBaIE0gMi4zNzUgLTAuNTMxMjUgQyAyLjc2OTUzMSAtMC41MzEyNSAzLjA4NTkzOCAtMC43MDcwMzEgMy4zMjgxMjUgLTEuMDYyNSBDIDMuNTY2NDA2IC0xLjQyNTc4MSAzLjY4NzUgLTIuMDg1OTM4IDMuNjg3NSAtMy4wNDY4NzUgQyAzLjY4NzUgLTMuNzUzOTA2IDMuNTk3NjU2IC00LjMzMjAzMSAzLjQyMTg3NSAtNC43ODEyNSBDIDMuMjUzOTA2IC01LjIyNjU2MiAyLjkyMTg3NSAtNS40NTMxMjUgMi40MjE4NzUgLTUuNDUzMTI1IEMgMS45NzI2NTYgLTUuNDUzMTI1IDEuNjQwNjI1IC01LjIzODI4MSAxLjQyMTg3NSAtNC44MTI1IEMgMS4yMTA5MzggLTQuMzgyODEyIDEuMTA5Mzc1IC0zLjc1MzkwNiAxLjEwOTM3NSAtMi45MjE4NzUgQyAxLjEwOTM3NSAtMi4yOTY4NzUgMS4xNzU3ODEgLTEuNzg5MDYyIDEuMzEyNSAtMS40MDYyNSBDIDEuNTE5NTMxIC0wLjgyMDMxMiAxLjg3NSAtMC41MzEyNSAyLjM3NSAtMC41MzEyNSBaIE0gMi4zNzUgLTAuNTMxMjUgIi8+CjwvZz4KPGcgaWQ9ImdseXBoLTEtMiI+CjxwYXRoIGQ9Ik0gMC43NSAtMC45Mzc1IEwgMS42NTYyNSAtMC45Mzc1IEwgMS42NTYyNSAwIEwgMC43NSAwIFogTSAwLjc1IC0wLjkzNzUgIi8+CjwvZz4KPGcgaWQ9ImdseXBoLTEtMyI+CjxwYXRoIGQ9Ik0gMC4yODEyNSAwIEMgMC4zMDA3ODEgLTAuNTMxMjUgMC40MDYyNSAtMC45ODgyODEgMC41OTM3NSAtMS4zNzUgQyAwLjc4OTA2MiAtMS43Njk1MzEgMS4xNjQwNjIgLTIuMTI4OTA2IDEuNzE4NzUgLTIuNDUzMTI1IEwgMi41NDY4NzUgLTIuOTIxODc1IEMgMi45MTAxNTYgLTMuMTQwNjI1IDMuMTY0MDYyIC0zLjMyODEyNSAzLjMxMjUgLTMuNDg0Mzc1IEMgMy41NTA3ODEgLTMuNzEwOTM4IDMuNjcxODc1IC0zLjk4NDM3NSAzLjY3MTg3NSAtNC4yOTY4NzUgQyAzLjY3MTg3NSAtNC42NDg0MzggMy41NjI1IC00LjkyOTY4OCAzLjM0Mzc1IC01LjE0MDYyNSBDIDMuMTMyODEyIC01LjM1OTM3NSAyLjg0NzY1NiAtNS40Njg3NSAyLjQ4NDM3NSAtNS40Njg3NSBDIDEuOTYwOTM4IC01LjQ2ODc1IDEuNTk3NjU2IC01LjI2NTYyNSAxLjM5MDYyNSAtNC44NTkzNzUgQyAxLjI4NTE1NiAtNC42NDg0MzggMS4yMjY1NjIgLTQuMzUxNTYyIDEuMjE4NzUgLTMuOTY4NzUgTCAwLjQyMTg3NSAtMy45Njg3NSBDIDAuNDI5Njg4IC00LjUgMC41MzEyNSAtNC45Mzc1IDAuNzE4NzUgLTUuMjgxMjUgQyAxLjA1MDc4MSAtNS44NzUgMS42NDQ1MzEgLTYuMTcxODc1IDIuNSAtNi4xNzE4NzUgQyAzLjE5NTMxMiAtNi4xNzE4NzUgMy43MDcwMzEgLTUuOTc2NTYyIDQuMDMxMjUgLTUuNTkzNzUgQyA0LjM2MzI4MSAtNS4yMTg3NSA0LjUzMTI1IC00Ljc5Njg3NSA0LjUzMTI1IC00LjMyODEyNSBDIDQuNTMxMjUgLTMuODM1OTM4IDQuMzUxNTYyIC0zLjQxNDA2MiA0IC0zLjA2MjUgQyAzLjgwMDc4MSAtMi44NjMyODEgMy40NDE0MDYgLTIuNjE3MTg4IDIuOTIxODc1IC0yLjMyODEyNSBMIDIuMzQzNzUgLTIgQyAyLjA2MjUgLTEuODQzNzUgMS44MzU5MzggLTEuNjk1MzEyIDEuNjcxODc1IC0xLjU2MjUgQyAxLjM5MDYyNSAtMS4zMTI1IDEuMjEwOTM4IC0xLjAzNTE1NiAxLjE0MDYyNSAtMC43MzQzNzUgTCA0LjUgLTAuNzM0Mzc1IEwgNC41IDAgWiBNIDAuMjgxMjUgMCAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMS00Ij4KPHBhdGggZD0iTSAxLjA5Mzc1IC0xLjU2MjUgQyAxLjEzMjgxMiAtMS4xMjUgMS4zMzU5MzggLTAuODIwMzEyIDEuNzAzMTI1IC0wLjY1NjI1IEMgMS44Nzg5MDYgLTAuNTcwMzEyIDIuMDkzNzUgLTAuNTMxMjUgMi4zNDM3NSAtMC41MzEyNSBDIDIuODAwNzgxIC0wLjUzMTI1IDMuMTQwNjI1IC0wLjY3NTc4MSAzLjM1OTM3NSAtMC45Njg3NSBDIDMuNTc4MTI1IC0xLjI1NzgxMiAzLjY4NzUgLTEuNTgyMDMxIDMuNjg3NSAtMS45Mzc1IEMgMy42ODc1IC0yLjM2MzI4MSAzLjU1NDY4OCAtMi42OTE0MDYgMy4yOTY4NzUgLTIuOTIxODc1IEMgMy4wMzUxNTYgLTMuMTYwMTU2IDIuNzE4NzUgLTMuMjgxMjUgMi4zNDM3NSAtMy4yODEyNSBDIDIuMDgyMDMxIC0zLjI4MTI1IDEuODUxNTYyIC0zLjIyNjU2MiAxLjY1NjI1IC0zLjEyNSBDIDEuNDY4NzUgLTMuMDE5NTMxIDEuMzA0Njg4IC0yLjg3ODkwNiAxLjE3MTg3NSAtMi43MDMxMjUgTCAwLjUgLTIuNzM0Mzc1IEwgMC45Njg3NSAtNi4wNDY4NzUgTCA0LjE3MTg3NSAtNi4wNDY4NzUgTCA0LjE3MTg3NSAtNS4yOTY4NzUgTCAxLjU2MjUgLTUuMjk2ODc1IEwgMS4yOTY4NzUgLTMuNTkzNzUgQyAxLjQyOTY4OCAtMy42OTUzMTIgMS41NjY0MDYgLTMuNzczNDM4IDEuNzAzMTI1IC0zLjgyODEyNSBDIDEuOTI5Njg4IC0zLjkyOTY4OCAyLjE5NTMxMiAtMy45ODQzNzUgMi41IC0zLjk4NDM3NSBDIDMuMDYyNSAtMy45ODQzNzUgMy41MzUxNTYgLTMuODAwNzgxIDMuOTIxODc1IC0zLjQzNzUgQyA0LjMxNjQwNiAtMy4wNzAzMTIgNC41MTU2MjUgLTIuNjA5Mzc1IDQuNTE1NjI1IC0yLjA0Njg3NSBDIDQuNTE1NjI1IC0xLjQ2MDkzOCA0LjMzMjAzMSAtMC45NDUzMTIgMy45Njg3NSAtMC41IEMgMy42MTMyODEgLTAuMDYyNSAzLjA0Njg3NSAwLjE1NjI1IDIuMjY1NjI1IDAuMTU2MjUgQyAxLjc1MzkwNiAwLjE1NjI1IDEuMzA0Njg4IDAuMDExNzE4OCAwLjkyMTg3NSAtMC4yNjU2MjUgQyAwLjU0Njg3NSAtMC41NDY4NzUgMC4zMzIwMzEgLTAuOTc2NTYyIDAuMjgxMjUgLTEuNTYyNSBaIE0gMS4wOTM3NSAtMS41NjI1ICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0xLTUiPgo8cGF0aCBkPSJNIDQuNTkzNzUgLTYuMDQ2ODc1IEwgNC41OTM3NSAtNS4zNzUgQyA0LjM5NDUzMSAtNS4xNzU3ODEgNC4xMjg5MDYgLTQuODM1OTM4IDMuNzk2ODc1IC00LjM1OTM3NSBDIDMuNDcyNjU2IC0zLjg5MDYyNSAzLjE4NzUgLTMuMzc4OTA2IDIuOTM3NSAtMi44MjgxMjUgQyAyLjY4NzUgLTIuMjk2ODc1IDIuNSAtMS44MTI1IDIuMzc1IC0xLjM3NSBDIDIuMjg5MDYyIC0xLjA4MjAzMSAyLjE3OTY4OCAtMC42MjUgMi4wNDY4NzUgMCBMIDEuMjAzMTI1IDAgQyAxLjM5MDYyNSAtMS4xNzU3ODEgMS44MTY0MDYgLTIuMzQzNzUgMi40ODQzNzUgLTMuNSBDIDIuODc4OTA2IC00LjE4NzUgMy4yODkwNjIgLTQuNzczNDM4IDMuNzE4NzUgLTUuMjY1NjI1IEwgMC4zMjgxMjUgLTUuMjY1NjI1IEwgMC4zMjgxMjUgLTYuMDQ2ODc1IFogTSA0LjU5Mzc1IC02LjA0Njg3NSAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMS02Ij4KPHBhdGggZD0iTSAwLjg0Mzc1IC00LjM1OTM3NSBMIDAuODQzNzUgLTQuOTUzMTI1IEMgMS4zOTQ1MzEgLTUuMDAzOTA2IDEuNzgxMjUgLTUuMDkzNzUgMiAtNS4yMTg3NSBDIDIuMjI2NTYyIC01LjM0Mzc1IDIuMzk0NTMxIC01LjY0NDUzMSAyLjUgLTYuMTI1IEwgMy4xMDkzNzUgLTYuMTI1IEwgMy4xMDkzNzUgMCBMIDIuMjk2ODc1IDAgTCAyLjI5Njg3NSAtNC4zNTkzNzUgWiBNIDAuODQzNzUgLTQuMzU5Mzc1ICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0yLTAiPgo8cGF0aCBkPSJNIDAuMzU5Mzc1IDAgTCAwLjM1OTM3NSAtNy44OTA2MjUgTCA2LjYyNSAtNy44OTA2MjUgTCA2LjYyNSAwIFogTSA1LjYyNSAtMC45ODQzNzUgTCA1LjYyNSAtNi45MDYyNSBMIDEuMzQzNzUgLTYuOTA2MjUgTCAxLjM0Mzc1IC0wLjk4NDM3NSBaIE0gNS42MjUgLTAuOTg0Mzc1ICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0yLTEiPgo8cGF0aCBkPSJNIDAuMTU2MjUgLTUuNzUgTCAxLjQwNjI1IC01Ljc1IEwgMi43MzQzNzUgLTMuNzM0Mzc1IEwgNC4wNzgxMjUgLTUuNzUgTCA1LjI1IC01LjcxODc1IEwgMy4zMTI1IC0yLjk1MzEyNSBMIDUuMzI4MTI1IDAgTCA0LjA5Mzc1IDAgTCAyLjY3MTg3NSAtMi4xNTYyNSBMIDEuMjgxMjUgMCBMIDAuMDYyNSAwIEwgMi4wNzgxMjUgLTIuOTUzMTI1IFogTSAwLjE1NjI1IC01Ljc1ICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0zLTAiPgo8cGF0aCBkPSJNIDAgLTAuMzU5Mzc1IEwgLTcuODkwNjI1IC0wLjM1OTM3NSBMIC03Ljg5MDYyNSAtNi42MjUgTCAwIC02LjYyNSBaIE0gLTAuOTg0Mzc1IC01LjYyNSBMIC02LjkwNjI1IC01LjYyNSBMIC02LjkwNjI1IC0xLjM0Mzc1IEwgLTAuOTg0Mzc1IC0xLjM0Mzc1IFogTSAtMC45ODQzNzUgLTUuNjI1ICIvPgo8L2c+CjxnIGlkPSJnbHlwaC0zLTEiPgo8cGF0aCBkPSJNIC01Ljc1IC00LjI5Njg3NSBMIC01Ljc1IC01LjM3NSBDIC01LjM4MjgxMiAtNS4yMzgyODEgLTQuNTQ2ODc1IC00LjkzNzUgLTMuMjM0Mzc1IC00LjQ2ODc1IEMgLTIuMjQyMTg4IC00LjExMzI4MSAtMS40Mzc1IC0zLjgxNjQwNiAtMC44MTI1IC0zLjU3ODEyNSBDIDAuNjUyMzQ0IC0zLjAyMzQzOCAxLjU1MDc4MSAtMi42MzI4MTIgMS44NzUgLTIuNDA2MjUgQyAyLjE5NTMxMiAtMi4xNzU3ODEgMi4zNTkzNzUgLTEuNzgxMjUgMi4zNTkzNzUgLTEuMjE4NzUgQyAyLjM1OTM3NSAtMS4wODIwMzEgMi4zNTE1NjIgLTAuOTc2NTYyIDIuMzQzNzUgLTAuOTA2MjUgQyAyLjMzMjAzMSAtMC44MzIwMzEgMi4zMTI1IC0wLjc0MjE4OCAyLjI4MTI1IC0wLjY0MDYyNSBMIDEuNDA2MjUgLTAuNjQwNjI1IEMgMS40NDUzMTIgLTAuODA0Njg4IDEuNDcyNjU2IC0wLjkyNTc4MSAxLjQ4NDM3NSAtMSBDIDEuNDkyMTg4IC0xLjA3MDMxMiAxLjUgLTEuMTQwNjI1IDEuNSAtMS4yMDMxMjUgQyAxLjUgLTEuMzc4OTA2IDEuNDY4NzUgLTEuNTA3ODEyIDEuNDA2MjUgLTEuNTkzNzUgQyAxLjM1MTU2MiAtMS42NzU3ODEgMS4yODUxNTYgLTEuNzUgMS4yMDMxMjUgLTEuODEyNSBDIDEuMTcxODc1IC0xLjgyMDMxMiAxLjAxOTUzMSAtMS44ODI4MTIgMC43NSAtMiBDIDAuNDg4MjgxIC0yLjExMzI4MSAwLjI5Njg3NSAtMi4xOTE0MDYgMC4xNzE4NzUgLTIuMjM0Mzc1IEwgLTUuNzUgLTAuMTA5Mzc1IEwgLTUuNzUgLTEuMjAzMTI1IEwgLTEuMDYyNSAtMi43NSBaIE0gLTUuODkwNjI1IC0yLjc1IFogTSAtNS44OTA2MjUgLTIuNzUgIi8+CjwvZz4KPC9nPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMCI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSA0MS4xNTIzNDQgNS40ODA0NjkgTCAzNTQuNTIzNDM4IDUuNDgwNDY5IEwgMzU0LjUyMzQzOCAyMTguODUxNTYyIEwgNDEuMTUyMzQ0IDIxOC44NTE1NjIgWiBNIDQxLjE1MjM0NCA1LjQ4MDQ2OSAiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwLTEiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gNDEuMTUyMzQ0IDE3OCBMIDM1NC41MjM0MzggMTc4IEwgMzU0LjUyMzQzOCAxODAgTCA0MS4xNTIzNDQgMTgwIFogTSA0MS4xNTIzNDQgMTc4ICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMiI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSA0MS4xNTIzNDQgMTM0IEwgMzU0LjUyMzQzOCAxMzQgTCAzNTQuNTIzNDM4IDEzNSBMIDQxLjE1MjM0NCAxMzUgWiBNIDQxLjE1MjM0NCAxMzQgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC0zIj4KPHBhdGggY2xpcC1ydWxlPSJub256ZXJvIiBkPSJNIDQxLjE1MjM0NCA4OSBMIDM1NC41MjM0MzggODkgTCAzNTQuNTIzNDM4IDkxIEwgNDEuMTUyMzQ0IDkxIFogTSA0MS4xNTIzNDQgODkgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC00Ij4KPHBhdGggY2xpcC1ydWxlPSJub256ZXJvIiBkPSJNIDQxLjE1MjM0NCA0NSBMIDM1NC41MjM0MzggNDUgTCAzNTQuNTIzNDM4IDQ2IEwgNDEuMTUyMzQ0IDQ2IFogTSA0MS4xNTIzNDQgNDUgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC01Ij4KPHBhdGggY2xpcC1ydWxlPSJub256ZXJvIiBkPSJNIDk5IDUuNDgwNDY5IEwgMTAxIDUuNDgwNDY5IEwgMTAxIDIxOC44NTE1NjIgTCA5OSAyMTguODUxNTYyIFogTSA5OSA1LjQ4MDQ2OSAiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwLTYiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMTY0IDUuNDgwNDY5IEwgMTY2IDUuNDgwNDY5IEwgMTY2IDIxOC44NTE1NjIgTCAxNjQgMjE4Ljg1MTU2MiBaIE0gMTY0IDUuNDgwNDY5ICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtNyI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSAyMzAgNS40ODA0NjkgTCAyMzEgNS40ODA0NjkgTCAyMzEgMjE4Ljg1MTU2MiBMIDIzMCAyMTguODUxNTYyIFogTSAyMzAgNS40ODA0NjkgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC04Ij4KPHBhdGggY2xpcC1ydWxlPSJub256ZXJvIiBkPSJNIDI5NSA1LjQ4MDQ2OSBMIDI5NyA1LjQ4MDQ2OSBMIDI5NyAyMTguODUxNTYyIEwgMjk1IDIxOC44NTE1NjIgWiBNIDI5NSA1LjQ4MDQ2OSAiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwLTkiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gNDEuMTUyMzQ0IDIwMCBMIDM1NC41MjM0MzggMjAwIEwgMzU0LjUyMzQzOCAyMDIgTCA0MS4xNTIzNDQgMjAyIFogTSA0MS4xNTIzNDQgMjAwICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMTAiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gNDEuMTUyMzQ0IDE1NiBMIDM1NC41MjM0MzggMTU2IEwgMzU0LjUyMzQzOCAxNTggTCA0MS4xNTIzNDQgMTU4IFogTSA0MS4xNTIzNDQgMTU2ICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMTEiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gNDEuMTUyMzQ0IDExMSBMIDM1NC41MjM0MzggMTExIEwgMzU0LjUyMzQzOCAxMTMgTCA0MS4xNTIzNDQgMTEzIFogTSA0MS4xNTIzNDQgMTExICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMTIiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gNDEuMTUyMzQ0IDY3IEwgMzU0LjUyMzQzOCA2NyBMIDM1NC41MjM0MzggNjkgTCA0MS4xNTIzNDQgNjkgWiBNIDQxLjE1MjM0NCA2NyAiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwLTEzIj4KPHBhdGggY2xpcC1ydWxlPSJub256ZXJvIiBkPSJNIDQxLjE1MjM0NCAyMiBMIDM1NC41MjM0MzggMjIgTCAzNTQuNTIzNDM4IDI0IEwgNDEuMTUyMzQ0IDI0IFogTSA0MS4xNTIzNDQgMjIgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC0xNCI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSA2NiA1LjQ4MDQ2OSBMIDY4IDUuNDgwNDY5IEwgNjggMjE4Ljg1MTU2MiBMIDY2IDIxOC44NTE1NjIgWiBNIDY2IDUuNDgwNDY5ICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMTUiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMTMyIDUuNDgwNDY5IEwgMTM0IDUuNDgwNDY5IEwgMTM0IDIxOC44NTE1NjIgTCAxMzIgMjE4Ljg1MTU2MiBaIE0gMTMyIDUuNDgwNDY5ICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMTYiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMTk3IDUuNDgwNDY5IEwgMTk5IDUuNDgwNDY5IEwgMTk5IDIxOC44NTE1NjIgTCAxOTcgMjE4Ljg1MTU2MiBaIE0gMTk3IDUuNDgwNDY5ICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMTciPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMjYyIDUuNDgwNDY5IEwgMjY0IDUuNDgwNDY5IEwgMjY0IDIxOC44NTE1NjIgTCAyNjIgMjE4Ljg1MTU2MiBaIE0gMjYyIDUuNDgwNDY5ICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMTgiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMzI3IDUuNDgwNDY5IEwgMzI5IDUuNDgwNDY5IEwgMzI5IDIxOC44NTE1NjIgTCAzMjcgMjE4Ljg1MTU2MiBaIE0gMzI3IDUuNDgwNDY5ICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMTkiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMTgwIDUuNDgwNDY5IEwgMjE2IDUuNDgwNDY5IEwgMjE2IDQxIEwgMTgwIDQxIFogTSAxODAgNS40ODA0NjkgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC0yMCI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSAxODAgNS40ODA0NjkgTCAyMTYgNS40ODA0NjkgTCAyMTYgNDIgTCAxODAgNDIgWiBNIDE4MCA1LjQ4MDQ2OSAiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwLTIxIj4KPHBhdGggY2xpcC1ydWxlPSJub256ZXJvIiBkPSJNIDQ5IDE4MyBMIDg1IDE4MyBMIDg1IDIxOC44NTE1NjIgTCA0OSAyMTguODUxNTYyIFogTSA0OSAxODMgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC0yMiI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSA0OSAxODMgTCA4NiAxODMgTCA4NiAyMTguODUxNTYyIEwgNDkgMjE4Ljg1MTU2MiBaIE0gNDkgMTgzICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMjMiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMzEwIDE4MyBMIDM0NiAxODMgTCAzNDYgMjE4Ljg1MTU2MiBMIDMxMCAyMTguODUxNTYyIFogTSAzMTAgMTgzICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMjQiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMzEwIDE4MyBMIDM0NyAxODMgTCAzNDcgMjE4Ljg1MTU2MiBMIDMxMCAyMTguODUxNTYyIFogTSAzMTAgMTgzICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMjUiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMTgwIDE4MyBMIDIxNiAxODMgTCAyMTYgMjE4Ljg1MTU2MiBMIDE4MCAyMTguODUxNTYyIFogTSAxODAgMTgzICIvPgo8L2NsaXBQYXRoPgo8L2RlZnM+CjxyZWN0IHg9Ii0zNiIgeT0iLTI1LjIiIHdpZHRoPSI0MzIiIGhlaWdodD0iMzAyLjQiIGZpbGw9InJnYigxMDAlLCAxMDAlLCAxMDAlKSIgZmlsbC1vcGFjaXR5PSIxIi8+CjxyZWN0IHg9Ii0zNiIgeT0iLTI1LjIiIHdpZHRoPSI0MzIiIGhlaWdodD0iMzAyLjQiIGZpbGw9InJnYigxMDAlLCAxMDAlLCAxMDAlKSIgZmlsbC1vcGFjaXR5PSIxIi8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4wNjY5NzgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gMCAyNTIgTCAzNjAgMjUyIEwgMzYwIDAgTCAwIDAgWiBNIDAgMjUyICIvPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0wKSI+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUsIDkyLjE1Njg2MyUpIiBmaWxsLW9wYWNpdHk9IjEiIGQ9Ik0gNDEuMTUyMzQ0IDIxOC44NDc2NTYgTCAzNTQuNTIzNDM4IDIxOC44NDc2NTYgTCAzNTQuNTIzNDM4IDUuNDc2NTYyIEwgNDEuMTUyMzQ0IDUuNDc2NTYyIFogTSA0MS4xNTIzNDQgMjE4Ljg0NzY1NiAiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0xKSI+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMC41MzM0ODkiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigxMDAlLCAxMDAlLCAxMDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSA0MS4xNTIzNDQgMTc4Ljg0Mzc1IEwgMzU0LjUxOTUzMSAxNzguODQzNzUgIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMikiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjAuNTMzNDg5IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gNDEuMTUyMzQ0IDEzNC4zOTA2MjUgTCAzNTQuNTE5NTMxIDEzNC4zOTA2MjUgIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMykiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjAuNTMzNDg5IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gNDEuMTUyMzQ0IDg5LjkzNzUgTCAzNTQuNTE5NTMxIDg5LjkzNzUgIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtNCkiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjAuNTMzNDg5IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gNDEuMTUyMzQ0IDQ1LjQ4NDM3NSBMIDM1NC41MTk1MzEgNDUuNDg0Mzc1ICIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTUpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwLjUzMzQ4OSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDk5LjkwNjI1IDIxOC44NDc2NTYgTCA5OS45MDYyNSA1LjQ4MDQ2OSAiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC02KSI+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMC41MzM0ODkiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigxMDAlLCAxMDAlLCAxMDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAxNjUuMTkxNDA2IDIxOC44NDc2NTYgTCAxNjUuMTkxNDA2IDUuNDgwNDY5ICIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTcpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwLjUzMzQ4OSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDIzMC40NzY1NjIgMjE4Ljg0NzY1NiBMIDIzMC40NzY1NjIgNS40ODA0NjkgIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtOCkiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjAuNTMzNDg5IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gMjk1Ljc2NTYyNSAyMTguODQ3NjU2IEwgMjk1Ljc2NTYyNSA1LjQ4MDQ2OSAiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC05KSI+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4wNjY5NzgiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigxMDAlLCAxMDAlLCAxMDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSA0MS4xNTIzNDQgMjAxLjA3MDMxMiBMIDM1NC41MTk1MzEgMjAxLjA3MDMxMiAiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0xMCkiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMDY2OTc4IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gNDEuMTUyMzQ0IDE1Ni42MTcxODggTCAzNTQuNTE5NTMxIDE1Ni42MTcxODggIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMTEpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDQxLjE1MjM0NCAxMTIuMTY0MDYyIEwgMzU0LjUxOTUzMSAxMTIuMTY0MDYyICIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTEyKSI+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4wNjY5NzgiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigxMDAlLCAxMDAlLCAxMDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSA0MS4xNTIzNDQgNjcuNzEwOTM4IEwgMzU0LjUxOTUzMSA2Ny43MTA5MzggIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMTMpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDQxLjE1MjM0NCAyMy4yNjE3MTkgTCAzNTQuNTE5NTMxIDIzLjI2MTcxOSAiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0xNCkiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMDY2OTc4IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gNjcuMjY1NjI1IDIxOC44NDc2NTYgTCA2Ny4yNjU2MjUgNS40ODA0NjkgIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMTUpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDEzMi41NTA3ODEgMjE4Ljg0NzY1NiBMIDEzMi41NTA3ODEgNS40ODA0NjkgIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMTYpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDE5Ny44MzU5MzggMjE4Ljg0NzY1NiBMIDE5Ny44MzU5MzggNS40ODA0NjkgIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMTcpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDI2My4xMjEwOTQgMjE4Ljg0NzY1NiBMIDI2My4xMjEwOTQgNS40ODA0NjkgIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMTgpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDMyOC40MDYyNSAyMTguODQ3NjU2IEwgMzI4LjQwNjI1IDUuNDgwNDY5ICIvPgo8L2c+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4yODAzNzQiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigwJSwgMCUsIDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxIiBkPSJNIDE4NC40MTQwNjIgNDEuNTM5MDYyIEwgMTgzLjMyODEyNSA0My4wMTU2MjUgTCAxODIuMDA3ODEyIDQ0LjgxMjUgTCAxODAuNjkxNDA2IDQ2LjYwOTM3NSBMIDE3OS4zNzEwOTQgNDguNDA2MjUgTCAxNzguMDUwNzgxIDUwLjE5OTIxOSBMIDE3Ni43MzQzNzUgNTEuOTk2MDk0IEwgMTc0LjA5Mzc1IDU1LjU4OTg0NCBMIDE3Mi43NzczNDQgNTcuMzg2NzE5IEwgMTcxLjQ1NzAzMSA1OS4xNzk2ODggTCAxNzAuMTQwNjI1IDYwLjk3NjU2MiBMIDE2Ny41IDY0LjU3MDMxMiBMIDE2Ni4xODM1OTQgNjYuMzY3MTg4IEwgMTY0Ljg2MzI4MSA2OC4xNjAxNTYgTCAxNjMuNTQyOTY5IDY5Ljk1NzAzMSBMIDE2Mi4yMjY1NjIgNzEuNzUzOTA2IEwgMTYwLjkwNjI1IDczLjU1MDc4MSBMIDE1OS41ODU5MzggNzUuMzQzNzUgTCAxNTguMjY5NTMxIDc3LjE0MDYyNSBMIDE1Ni45NDkyMTkgNzguOTM3NSBMIDE1NS42MzI4MTIgODAuNzM0Mzc1IEwgMTU0LjMxMjUgODIuNTMxMjUgTCAxNTIuOTkyMTg4IDg0LjMyNDIxOSBMIDE1MS42NzU3ODEgODYuMTIxMDk0IEwgMTQ5LjAzNTE1NiA4OS43MTQ4NDQgTCAxNDcuNzE4NzUgOTEuNTExNzE5IEwgMTQ2LjM5ODQzOCA5My4zMDQ2ODggTCAxNDUuMDc4MTI1IDk1LjEwMTU2MiBMIDE0My43NjE3MTkgOTYuODk4NDM4IEwgMTQyLjQ0MTQwNiA5OC42OTUzMTIgTCAxNDEuMTI1IDEwMC40ODgyODEgTCAxMzguNDg0Mzc1IDEwNC4wODIwMzEgTCAxMzcuMTY3OTY5IDEwNS44Nzg5MDYgTCAxMzUuODQ3NjU2IDEwNy42NzU3ODEgTCAxMzQuNTI3MzQ0IDEwOS40Njg3NSBMIDEzMy4yMTA5MzggMTExLjI2NTYyNSBMIDEzMC41NzAzMTIgMTE0Ljg1OTM3NSBMIDEyOS4yNTM5MDYgMTE2LjY1NjI1IEwgMTI3LjkzMzU5NCAxMTguNDQ5MjE5IEwgMTI2LjYxMzI4MSAxMjAuMjQ2MDk0IEwgMTI1LjI5Njg3NSAxMjIuMDQyOTY5IEwgMTIzLjk3NjU2MiAxMjMuODM5ODQ0IEwgMTIyLjY2MDE1NiAxMjUuNjMyODEyIEwgMTIwLjAxOTUzMSAxMjkuMjI2NTYyIEwgMTE4LjcwMzEyNSAxMzEuMDIzNDM4IEwgMTE3LjM4MjgxMiAxMzIuODIwMzEyIEwgMTE2LjA2MjUgMTM0LjYxMzI4MSBMIDExNC43NDYwOTQgMTM2LjQxMDE1NiBMIDExMi4xMDU0NjkgMTQwLjAwMzkwNiBMIDExMC43ODkwNjIgMTQxLjgwMDc4MSBMIDEwOS40Njg3NSAxNDMuNTkzNzUgTCAxMDguMTUyMzQ0IDE0NS4zOTA2MjUgTCAxMDUuNTExNzE5IDE0OC45ODQzNzUgTCAxMDQuMTk1MzEyIDE1MC43ODEyNSBMIDEwMi44NzUgMTUyLjU3NDIxOSBMIDEwMS41NTQ2ODggMTU0LjM3MTA5NCBMIDEwMC4yMzgyODEgMTU2LjE2Nzk2OSBMIDk4LjkxNzk2OSAxNTcuOTY0ODQ0IEwgOTcuNTk3NjU2IDE1OS43NTc4MTIgTCA5Ni4yODEyNSAxNjEuNTU0Njg4IEwgOTQuOTYwOTM4IDE2My4zNTE1NjIgTCA5My42NDQ1MzEgMTY1LjE0ODQzOCBMIDkyLjMyNDIxOSAxNjYuOTQ1MzEyIEwgOTEuMDAzOTA2IDE2OC43MzgyODEgTCA4OS42ODc1IDE3MC41MzUxNTYgTCA4Ny4wNDY4NzUgMTc0LjEyODkwNiBMIDg1LjczMDQ2OSAxNzUuOTI1NzgxIEwgODQuNDEwMTU2IDE3Ny43MTg3NSBMIDgzLjA4OTg0NCAxNzkuNTE1NjI1IEwgODEuNzczNDM4IDE4MS4zMTI1IEwgODAuNjg3NSAxODIuNzg5MDYyICIvPgo8cGF0aCBmaWxsLXJ1bGU9Im5vbnplcm8iIGZpbGw9InJnYigwJSwgMCUsIDAlKSIgZmlsbC1vcGFjaXR5PSIxIiBzdHJva2Utd2lkdGg9IjEuMjgwMzc0IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMCUsIDAlLCAwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMSIgZD0iTSA4MS4yMzQzNzUgMTc3LjgzOTg0NCBMIDgwLjY4NzUgMTgyLjc4OTA2MiBMIDg1LjI1IDE4MC43ODkwNjIgWiBNIDgxLjIzNDM3NSAxNzcuODM5ODQ0ICIvPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMjgwMzc0IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMCUsIDAlLCAwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMSIgZD0iTSAyMTEuMjU3ODEyIDQxLjUzOTA2MiBMIDIxMi4zNDM3NSA0My4wMTU2MjUgTCAyMTMuNjY0MDYyIDQ0LjgxMjUgTCAyMTQuOTgwNDY5IDQ2LjYwOTM3NSBMIDIxNi4zMDA3ODEgNDguNDA2MjUgTCAyMTcuNjE3MTg4IDUwLjE5OTIxOSBMIDIyMC4yNTc4MTIgNTMuNzkyOTY5IEwgMjIxLjU3NDIxOSA1NS41ODk4NDQgTCAyMjIuODk0NTMxIDU3LjM4NjcxOSBMIDIyNC4yMTQ4NDQgNTkuMTc5Njg4IEwgMjI1LjUzMTI1IDYwLjk3NjU2MiBMIDIyOC4xNzE4NzUgNjQuNTcwMzEyIEwgMjI5LjQ4ODI4MSA2Ni4zNjcxODggTCAyMzAuODA4NTk0IDY4LjE2MDE1NiBMIDIzMi4xMjUgNjkuOTU3MDMxIEwgMjM0Ljc2NTYyNSA3My41NTA3ODEgTCAyMzYuMDgyMDMxIDc1LjM0Mzc1IEwgMjM4LjcyMjY1NiA3OC45Mzc1IEwgMjQwLjAzOTA2MiA4MC43MzQzNzUgTCAyNDEuMzU5Mzc1IDgyLjUzMTI1IEwgMjQyLjY3OTY4OCA4NC4zMjQyMTkgTCAyNDMuOTk2MDk0IDg2LjEyMTA5NCBMIDI0Ni42MzY3MTkgODkuNzE0ODQ0IEwgMjQ3Ljk1MzEyNSA5MS41MTE3MTkgTCAyNDkuMjczNDM4IDkzLjMwNDY4OCBMIDI1MC41ODk4NDQgOTUuMTAxNTYyIEwgMjUzLjIzMDQ2OSA5OC42OTUzMTIgTCAyNTQuNTQ2ODc1IDEwMC40ODgyODEgTCAyNTcuMTg3NSAxMDQuMDgyMDMxIEwgMjU4LjUwMzkwNiAxMDUuODc4OTA2IEwgMjU5LjgyNDIxOSAxMDcuNjc1NzgxIEwgMjYxLjE0NDUzMSAxMDkuNDY4NzUgTCAyNjIuNDYwOTM4IDExMS4yNjU2MjUgTCAyNjMuNzgxMjUgMTEzLjA2MjUgTCAyNjUuMDk3NjU2IDExNC44NTkzNzUgTCAyNjYuNDE3OTY5IDExNi42NTYyNSBMIDI2Ny43MzgyODEgMTE4LjQ0OTIxOSBMIDI2OS4wNTQ2ODggMTIwLjI0NjA5NCBMIDI3MS42OTUzMTIgMTIzLjgzOTg0NCBMIDI3My4wMTE3MTkgMTI1LjYzMjgxMiBMIDI3NS42NTIzNDQgMTI5LjIyNjU2MiBMIDI3Ni45Njg3NSAxMzEuMDIzNDM4IEwgMjc4LjI4OTA2MiAxMzIuODIwMzEyIEwgMjc5LjYwNTQ2OSAxMzQuNjEzMjgxIEwgMjgyLjI0NjA5NCAxMzguMjA3MDMxIEwgMjgzLjU2MjUgMTQwLjAwMzkwNiBMIDI4NC44ODI4MTIgMTQxLjgwMDc4MSBMIDI4Ni4yMDMxMjUgMTQzLjU5Mzc1IEwgMjg3LjUxOTUzMSAxNDUuMzkwNjI1IEwgMjkwLjE2MDE1NiAxNDguOTg0Mzc1IEwgMjkxLjQ3NjU2MiAxNTAuNzgxMjUgTCAyOTIuNzk2ODc1IDE1Mi41NzQyMTkgTCAyOTQuMTEzMjgxIDE1NC4zNzEwOTQgTCAyOTYuNzUzOTA2IDE1Ny45NjQ4NDQgTCAyOTguMDcwMzEyIDE1OS43NTc4MTIgTCAzMDAuNzEwOTM4IDE2My4zNTE1NjIgTCAzMDIuMDI3MzQ0IDE2NS4xNDg0MzggTCAzMDMuMzQ3NjU2IDE2Ni45NDUzMTIgTCAzMDQuNjY3OTY5IDE2OC43MzgyODEgTCAzMDUuOTg0Mzc1IDE3MC41MzUxNTYgTCAzMDcuMzA0Njg4IDE3Mi4zMzIwMzEgTCAzMDguNjIxMDk0IDE3NC4xMjg5MDYgTCAzMDkuOTQxNDA2IDE3NS45MjU3ODEgTCAzMTEuMjYxNzE5IDE3Ny43MTg3NSBMIDMxMi41NzgxMjUgMTc5LjUxNTYyNSBMIDMxMy44OTg0MzggMTgxLjMxMjUgTCAzMTQuOTg0Mzc1IDE4Mi43ODkwNjIgIi8+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDAlLCAwJSwgMCUpIiBmaWxsLW9wYWNpdHk9IjEiIHN0cm9rZS13aWR0aD0iMS4yODAzNzQiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigwJSwgMCUsIDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxIiBkPSJNIDMxMC40MjE4NzUgMTgwLjc4OTA2MiBMIDMxNC45ODQzNzUgMTgyLjc4OTA2MiBMIDMxNC40Mzc1IDE3Ny44Mzk4NDQgWiBNIDMxMC40MjE4NzUgMTgwLjc4OTA2MiAiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjI4MDM3NCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDAlLCAwJSwgMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEiIGQ9Ik0gODkuOTQxNDA2IDIwMS4wNzAzMTIgTCAxNzUuMTYwMTU2IDIwMS4wNzAzMTIgIi8+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDAlLCAwJSwgMCUpIiBmaWxsLW9wYWNpdHk9IjEiIHN0cm9rZS13aWR0aD0iMS4yODAzNzQiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigwJSwgMCUsIDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxIiBkPSJNIDE3MC44NDM3NSAyMDMuNTU4NTk0IEwgMTc1LjE2MDE1NiAyMDEuMDcwMzEyIEwgMTcwLjg0Mzc1IDE5OC41NzgxMjUgWiBNIDE3MC44NDM3NSAyMDMuNTU4NTk0ICIvPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMjgwMzc0IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMCUsIDAlLCAwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMSIgZD0iTSAyMjAuNTExNzE5IDIwMS4wNzAzMTIgTCAzMDUuNzMwNDY5IDIwMS4wNzAzMTIgIi8+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDAlLCAwJSwgMCUpIiBmaWxsLW9wYWNpdHk9IjEiIHN0cm9rZS13aWR0aD0iMS4yODAzNzQiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigwJSwgMCUsIDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxIiBkPSJNIDMwMS40MTQwNjIgMjAzLjU1ODU5NCBMIDMwNS43MzA0NjkgMjAxLjA3MDMxMiBMIDMwMS40MTQwNjIgMTk4LjU3ODEyNSBaIE0gMzAxLjQxNDA2MiAyMDMuNTU4NTk0ICIvPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0xOSkiPgo8cGF0aCBmaWxsLXJ1bGU9Im5vbnplcm8iIGZpbGw9InJnYigwJSwgMCUsIDAlKSIgZmlsbC1vcGFjaXR5PSIxIiBkPSJNIDIxNS4yNjE3MTkgMjMuMjYxNzE5IEMgMjE1LjI2MTcxOSAzMi44ODI4MTIgMjA3LjQ2MDkzOCA0MC42ODc1IDE5Ny44MzU5MzggNDAuNjg3NSBDIDE4OC4yMTA5MzggNDAuNjg3NSAxODAuNDEwMTU2IDMyLjg4MjgxMiAxODAuNDEwMTU2IDIzLjI2MTcxOSBDIDE4MC40MTAxNTYgMTMuNjM2NzE5IDE4OC4yMTA5MzggNS44MzU5MzggMTk3LjgzNTkzOCA1LjgzNTkzOCBDIDIwNy40NjA5MzggNS44MzU5MzggMjE1LjI2MTcxOSAxMy42MzY3MTkgMjE1LjI2MTcxOSAyMy4yNjE3MTkgIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMjApIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwLjcwODY2MSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigwJSwgMCUsIDAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAyMTUuMjYxNzE5IDIzLjI2MTcxOSBDIDIxNS4yNjE3MTkgMzIuODgyODEyIDIwNy40NjA5MzggNDAuNjg3NSAxOTcuODM1OTM4IDQwLjY4NzUgQyAxODguMjEwOTM4IDQwLjY4NzUgMTgwLjQxMDE1NiAzMi44ODI4MTIgMTgwLjQxMDE1NiAyMy4yNjE3MTkgQyAxODAuNDEwMTU2IDEzLjYzNjcxOSAxODguMjEwOTM4IDUuODM1OTM4IDE5Ny44MzU5MzggNS44MzU5MzggQyAyMDcuNDYwOTM4IDUuODM1OTM4IDIxNS4yNjE3MTkgMTMuNjM2NzE5IDIxNS4yNjE3MTkgMjMuMjYxNzE5ICIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTIxKSI+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDAlLCAwJSwgMCUpIiBmaWxsLW9wYWNpdHk9IjEiIGQ9Ik0gODQuNjkxNDA2IDIwMS4wNzAzMTIgQyA4NC42OTE0MDYgMjEwLjY5MTQwNiA3Ni44OTA2MjUgMjE4LjQ5NjA5NCA2Ny4yNjU2MjUgMjE4LjQ5NjA5NCBDIDU3LjY0MDYyNSAyMTguNDk2MDk0IDQ5LjgzOTg0NCAyMTAuNjkxNDA2IDQ5LjgzOTg0NCAyMDEuMDcwMzEyIEMgNDkuODM5ODQ0IDE5MS40NDUzMTIgNTcuNjQwNjI1IDE4My42NDA2MjUgNjcuMjY1NjI1IDE4My42NDA2MjUgQyA3Ni44OTA2MjUgMTgzLjY0MDYyNSA4NC42OTE0MDYgMTkxLjQ0NTMxMiA4NC42OTE0MDYgMjAxLjA3MDMxMiAiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0yMikiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjAuNzA4NjYxIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDAlLCAwJSwgMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDg0LjY5MTQwNiAyMDEuMDcwMzEyIEMgODQuNjkxNDA2IDIxMC42OTE0MDYgNzYuODkwNjI1IDIxOC40OTYwOTQgNjcuMjY1NjI1IDIxOC40OTYwOTQgQyA1Ny42NDA2MjUgMjE4LjQ5NjA5NCA0OS44Mzk4NDQgMjEwLjY5MTQwNiA0OS44Mzk4NDQgMjAxLjA3MDMxMiBDIDQ5LjgzOTg0NCAxOTEuNDQ1MzEyIDU3LjY0MDYyNSAxODMuNjQwNjI1IDY3LjI2NTYyNSAxODMuNjQwNjI1IEMgNzYuODkwNjI1IDE4My42NDA2MjUgODQuNjkxNDA2IDE5MS40NDUzMTIgODQuNjkxNDA2IDIwMS4wNzAzMTIgIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMjMpIj4KPHBhdGggZmlsbC1ydWxlPSJub256ZXJvIiBmaWxsPSJyZ2IoMCUsIDAlLCAwJSkiIGZpbGwtb3BhY2l0eT0iMSIgZD0iTSAzNDUuODMyMDMxIDIwMS4wNzAzMTIgQyAzNDUuODMyMDMxIDIxMC42OTE0MDYgMzM4LjAzMTI1IDIxOC40OTYwOTQgMzI4LjQwNjI1IDIxOC40OTYwOTQgQyAzMTguNzgxMjUgMjE4LjQ5NjA5NCAzMTAuOTgwNDY5IDIxMC42OTE0MDYgMzEwLjk4MDQ2OSAyMDEuMDcwMzEyIEMgMzEwLjk4MDQ2OSAxOTEuNDQ1MzEyIDMxOC43ODEyNSAxODMuNjQwNjI1IDMyOC40MDYyNSAxODMuNjQwNjI1IEMgMzM4LjAzMTI1IDE4My42NDA2MjUgMzQ1LjgzMjAzMSAxOTEuNDQ1MzEyIDM0NS44MzIwMzEgMjAxLjA3MDMxMiAiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0yNCkiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjAuNzA4NjYxIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDAlLCAwJSwgMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDM0NS44MzIwMzEgMjAxLjA3MDMxMiBDIDM0NS44MzIwMzEgMjEwLjY5MTQwNiAzMzguMDMxMjUgMjE4LjQ5NjA5NCAzMjguNDA2MjUgMjE4LjQ5NjA5NCBDIDMxOC43ODEyNSAyMTguNDk2MDk0IDMxMC45ODA0NjkgMjEwLjY5MTQwNiAzMTAuOTgwNDY5IDIwMS4wNzAzMTIgQyAzMTAuOTgwNDY5IDE5MS40NDUzMTIgMzE4Ljc4MTI1IDE4My42NDA2MjUgMzI4LjQwNjI1IDE4My42NDA2MjUgQyAzMzguMDMxMjUgMTgzLjY0MDYyNSAzNDUuODMyMDMxIDE5MS40NDUzMTIgMzQ1LjgzMjAzMSAyMDEuMDcwMzEyICIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTI1KSI+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDAlLCAwJSwgMCUpIiBmaWxsLW9wYWNpdHk9IjEiIHN0cm9rZS13aWR0aD0iMC43MDg2NjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMCUsIDAlLCAwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gMjE1LjI2MTcxOSAyMDEuMDcwMzEyIEMgMjE1LjI2MTcxOSAyMTAuNjkxNDA2IDIwNy40NjA5MzggMjE4LjQ5NjA5NCAxOTcuODM1OTM4IDIxOC40OTYwOTQgQyAxODguMjEwOTM4IDIxOC40OTYwOTQgMTgwLjQxMDE1NiAyMTAuNjkxNDA2IDE4MC40MTAxNTYgMjAxLjA3MDMxMiBDIDE4MC40MTAxNTYgMTkxLjQ0NTMxMiAxODguMjEwOTM4IDE4My42NDA2MjUgMTk3LjgzNTkzOCAxODMuNjQwNjI1IEMgMjA3LjQ2MDkzOCAxODMuNjQwNjI1IDIxNS4yNjE3MTkgMTkxLjQ0NTMxMiAyMTUuMjYxNzE5IDIwMS4wNzAzMTIgIi8+CjwvZz4KPGcgZmlsbD0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBmaWxsLW9wYWNpdHk9IjEiPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTEiIHg9IjE5My44MzU5MzgiIHk9IjI2Ljc2MTcxOSIvPgo8L2c+CjxnIGZpbGw9InJnYigxMDAlLCAxMDAlLCAxMDAlKSIgZmlsbC1vcGFjaXR5PSIxIj4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0yIiB4PSI2My43NjU2MjUiIHk9IjIwNC41NzAzMTIiLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMyIgeD0iMzI0LjkwNjI1IiB5PSIyMDQuNTcwMzEyIi8+CjwvZz4KPGcgZmlsbD0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBmaWxsLW9wYWNpdHk9IjEiPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTQiIHg9IjE5NC4zMzU5MzgiIHk9IjIwNC41NzAzMTIiLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMSIgeD0iMTkuMjE4NzUiIHk9IjIwNC4zNDY2OCIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTIiIHg9IjI0LjIxODc1IiB5PSIyMDQuMzQ2NjgiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0xIiB4PSIyNi4yMTg3NSIgeT0iMjA0LjM0NjY4Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMSIgeD0iMzEuMjE4NzUiIHk9IjIwNC4zNDY2OCIvPgo8L2c+CjxnIGZpbGw9InJnYigzMC4xOTYwNzglLCAzMC4xOTYwNzglLCAzMC4xOTYwNzglKSIgZmlsbC1vcGFjaXR5PSIxIj4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0xIiB4PSIxOS4yMTg3NSIgeT0iMTU5Ljg5MzU1NSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTIiIHg9IjI0LjIxODc1IiB5PSIxNTkuODkzNTU1Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMyIgeD0iMjYuMjE4NzUiIHk9IjE1OS44OTM1NTUiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS00IiB4PSIzMS4yMTg3NSIgeT0iMTU5Ljg5MzU1NSIvPgo8L2c+CjxnIGZpbGw9InJnYigzMC4xOTYwNzglLCAzMC4xOTYwNzglLCAzMC4xOTYwNzglKSIgZmlsbC1vcGFjaXR5PSIxIj4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0xIiB4PSIxOS4yMTg3NSIgeT0iMTE1LjQ0MDQzIi8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMiIgeD0iMjQuMjE4NzUiIHk9IjExNS40NDA0MyIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTQiIHg9IjI2LjIxODc1IiB5PSIxMTUuNDQwNDMiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0xIiB4PSIzMS4yMTg3NSIgeT0iMTE1LjQ0MDQzIi8+CjwvZz4KPGcgZmlsbD0icmdiKDMwLjE5NjA3OCUsIDMwLjE5NjA3OCUsIDMwLjE5NjA3OCUpIiBmaWxsLW9wYWNpdHk9IjEiPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTEiIHg9IjE5LjIxODc1IiB5PSI3MC45ODczMDUiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0yIiB4PSIyNC4yMTg3NSIgeT0iNzAuOTg3MzA1Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtNSIgeD0iMjYuMjE4NzUiIHk9IjcwLjk4NzMwNSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTQiIHg9IjMxLjIxODc1IiB5PSI3MC45ODczMDUiLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtNiIgeD0iMTkuMjE4NzUiIHk9IjI2LjUzODA4NiIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTIiIHg9IjI0LjIxODc1IiB5PSIyNi41MzgwODYiLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0xIiB4PSIyNi4yMTg3NSIgeT0iMjYuNTM4MDg2Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMSIgeD0iMzEuMjE4NzUiIHk9IjI2LjUzODA4NiIvPgo8L2c+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4wNjY5NzgiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigyMCUsIDIwJSwgMjAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAzOC40MTAxNTYgMjAxLjA3MDMxMiBMIDQxLjE1MjM0NCAyMDEuMDcwMzEyICIvPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMDY2OTc4IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMjAlLCAyMCUsIDIwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gMzguNDEwMTU2IDE1Ni42MTcxODggTCA0MS4xNTIzNDQgMTU2LjYxNzE4OCAiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDIwJSwgMjAlLCAyMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDM4LjQxMDE1NiAxMTIuMTY0MDYyIEwgNDEuMTUyMzQ0IDExMi4xNjQwNjIgIi8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4wNjY5NzgiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9InJnYigyMCUsIDIwJSwgMjAlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAzOC40MTAxNTYgNjcuNzEwOTM4IEwgNDEuMTUyMzQ0IDY3LjcxMDkzOCAiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDIwJSwgMjAlLCAyMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDM4LjQxMDE1NiAyMy4yNjE3MTkgTCA0MS4xNTIzNDQgMjMuMjYxNzE5ICIvPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMDY2OTc4IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJyZ2IoMjAlLCAyMCUsIDIwJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gNjcuMjY1NjI1IDIyMS41ODk4NDQgTCA2Ny4yNjU2MjUgMjE4Ljg0NzY1NiAiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDIwJSwgMjAlLCAyMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDEzMi41NTA3ODEgMjIxLjU4OTg0NCBMIDEzMi41NTA3ODEgMjE4Ljg0NzY1NiAiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDIwJSwgMjAlLCAyMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDE5Ny44MzU5MzggMjIxLjU4OTg0NCBMIDE5Ny44MzU5MzggMjE4Ljg0NzY1NiAiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDIwJSwgMjAlLCAyMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDI2My4xMjEwOTQgMjIxLjU4OTg0NCBMIDI2My4xMjEwOTQgMjE4Ljg0NzY1NiAiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjA2Njk3OCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0icmdiKDIwJSwgMjAlLCAyMCUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDMyOC40MDYyNSAyMjEuNTg5ODQ0IEwgMzI4LjQwNjI1IDIxOC44NDc2NTYgIi8+CjxnIGZpbGw9InJnYigzMC4xOTYwNzglLCAzMC4xOTYwNzglLCAzMC4xOTYwNzglKSIgZmlsbC1vcGFjaXR5PSIxIj4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0xIiB4PSI2MS4yNjU2MjUiIHk9IjIzMC41NTc2MTciLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0yIiB4PSI2Ni4yNjU2MjUiIHk9IjIzMC41NTc2MTciLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0xIiB4PSI2OC4yNjU2MjUiIHk9IjIzMC41NTc2MTciLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMSIgeD0iMTI2LjU1MDc4MSIgeT0iMjMwLjU1NzYxNyIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTIiIHg9IjEzMS41NTA3ODEiIHk9IjIzMC41NTc2MTciLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS00IiB4PSIxMzMuNTUwNzgxIiB5PSIyMzAuNTU3NjE3Ii8+CjwvZz4KPGcgZmlsbD0icmdiKDMwLjE5NjA3OCUsIDMwLjE5NjA3OCUsIDMwLjE5NjA3OCUpIiBmaWxsLW9wYWNpdHk9IjEiPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTYiIHg9IjE5MS44MzU5MzgiIHk9IjIzMC41NTc2MTciLz4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS0yIiB4PSIxOTYuODM1OTM4IiB5PSIyMzAuNTU3NjE3Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMSIgeD0iMTk4LjgzNTkzOCIgeT0iMjMwLjU1NzYxNyIvPgo8L2c+CjxnIGZpbGw9InJnYigzMC4xOTYwNzglLCAzMC4xOTYwNzglLCAzMC4xOTYwNzglKSIgZmlsbC1vcGFjaXR5PSIxIj4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMS02IiB4PSIyNTcuMTIxMDk0IiB5PSIyMzAuNTU3NjE3Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMiIgeD0iMjYyLjEyMTA5NCIgeT0iMjMwLjU1NzYxNyIvPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTQiIHg9IjI2NC4xMjEwOTQiIHk9IjIzMC41NTc2MTciLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSwgMzAuMTk2MDc4JSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMyIgeD0iMzIyLjQwNjI1IiB5PSIyMzAuNTU3NjE3Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMiIgeD0iMzI3LjQwNjI1IiB5PSIyMzAuNTU3NjE3Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTEtMSIgeD0iMzI5LjQwNjI1IiB5PSIyMzAuNTU3NjE3Ii8+CjwvZz4KPGcgZmlsbD0icmdiKDAlLCAwJSwgMCUpIiBmaWxsLW9wYWNpdHk9IjEiPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0yLTEiIHg9IjE5NC44MzU5MzgiIHk9IjI0Mi45OTAyMzQiLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoMCUsIDAlLCAwJSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTMtMSIgeD0iMTIuOTUxMTcyIiB5PSIxMTUuMTY0MDYyIi8+CjwvZz4KPC9zdmc+Cg==" alt class="calepin-figure-width" style="display: block; margin-inline: auto; width: 80%; max-width: 100%;"></div><p>@Pea2009 uses the <math><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mo stretchy="false">)</mo></math> operator to represent variables on which we intervene or that we manipulate.<sup id="loc-2" role="doc-noteref"><a href="#loc-5">2</a></sup> For instance, the expression <math><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo>=</mo><mi>𝑥</mi><mo form="postfix" stretchy="false">)</mo><mo stretchy="false">)</mo></math> represents the distribution of the <math><mi>𝑌</mi></math> when we manipulate the treatment variable <math><mi>𝑋</mi></math> to give it a specific value <math><mi>𝑥</mi></math>.</p><p>Our goal is to estimate <math><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo stretchy="false">)</mo></math>. Unfortunately, this relationship between <math><mi>𝑋</mi></math> and <math><mi>𝑌</mi></math> is confounded by the unobserved variable <math><mi>𝑈</mi></math>, via this backdoor path: <math><mi>𝑋</mi><mo stretchy="false">←</mo><mi>𝑈</mi><mo stretchy="false">→</mo><mi>𝑌</mi></math>. Therefore, we cannot estimate the causal quantity of interest directly.</p><p>Instead, we will estimate the effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math> <em>indirectly</em> via frontdoor adjustment. The key intuition behind this approach is this:</p><blockquote>In a causal chain with three nodes <math><mi>𝑋</mi><mo stretchy="false">→</mo><mi>𝑍</mi><mo stretchy="false">→</mo><mi>𝑌</mi></math>, we can estimate the effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math> indirectly by combining two distinct quantities: (1) an estimate of the effect of <math><mi>𝑋</mi></math> on <math><mi>𝑍</mi></math>, and (2) an estimate of the effect of <math><mi>𝑍</mi></math> on <math><mi>𝑌</mi></math>.</blockquote><p>Roughly speaking, frontdoor adjustment thus proceeds in 3 steps:</p><ol><li>Estimate <math><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo stretchy="false">)</mo></math></li><li>Estimate <math><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mo>,</mo><mi>𝑋</mi><mo stretchy="false">)</mo></math></li><li>Combine the two</li></ol><p>To illustrate these steps, I will use a simulated dataset that conforms to the DAG above, and where the true effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math> is equal to 0.25:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-scope-1">library</span>(data.table)
+<span class="calepin-syntax-scope-1">set.seed</span>(<span class="calepin-syntax-scope-2">731460</span>)
 
-N <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t2">1e5</span>
-U <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">rbinom</span>(N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">prob</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">2</span>)
-X <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">rbinom</span>(N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">prob</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">1</span> <span class="calepin-syntax-t3">+</span> U <span class="calepin-syntax-t3">*</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">6</span>)
-Z <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">rbinom</span>(N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">prob</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">3</span> <span class="calepin-syntax-t3">+</span> X <span class="calepin-syntax-t3">*</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">5</span>)
-Y <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">rbinom</span>(N<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t5">prob</span> <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">1</span> <span class="calepin-syntax-t3">+</span> U <span class="calepin-syntax-t3">*</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">3</span> <span class="calepin-syntax-t3">+</span> Z <span class="calepin-syntax-t3">*</span> <span class="calepin-syntax-t3">.</span><span class="calepin-syntax-t2">5</span>)
-dat <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">data.table</span>(X<span class="calepin-syntax-t3">,</span> Z<span class="calepin-syntax-t3">,</span> Y)
-</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>package ‘data.table’ was built under R version 4.5.2</code></pre></div><p>In the simplest case, we can estimate the effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math> by multiplying two linear regression coefficients.</p><p>Frist we estimate the effect of <math><mi>𝑍</mi></math> on <math><mi>𝑋</mi></math>. Since there is no open backdoor, we do not need to control for other variables:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">step1 <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">lm</span>(Z ~ X<span class="calepin-syntax-t3">,</span> dat)
-</code></pre></div><p>Then, we estimate the effect of <math><mi>𝑍</mi></math> on <math><mi>𝑌</mi></math>, controlling for <math><mi>𝑋</mi></math> to close the backdoor:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">step2 <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">lm</span>(Y ~ Z <span class="calepin-syntax-t3">+</span> X<span class="calepin-syntax-t3">,</span> dat)
-</code></pre></div><p>Finally, we combine the two estimates by multiplication:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">coef</span>(step1)[<span class="calepin-syntax-t3">"</span>X<span class="calepin-syntax-t3">"</span>] <span class="calepin-syntax-t3">*</span> <span class="calepin-syntax-t1">coef</span>(step2)[<span class="calepin-syntax-t3">"</span>Z<span class="calepin-syntax-t3">"</span>] 
+N <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-2">1e5</span>
+U <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-1">rbinom</span>(N<span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">1</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-5">prob</span> <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-3">.</span><span class="calepin-syntax-scope-2">2</span>)
+X <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-1">rbinom</span>(N<span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">1</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-5">prob</span> <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-3">.</span><span class="calepin-syntax-scope-2">1</span> <span class="calepin-syntax-scope-3">+</span> U <span class="calepin-syntax-scope-3">*</span> <span class="calepin-syntax-scope-3">.</span><span class="calepin-syntax-scope-2">6</span>)
+Z <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-1">rbinom</span>(N<span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">1</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-5">prob</span> <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-3">.</span><span class="calepin-syntax-scope-2">3</span> <span class="calepin-syntax-scope-3">+</span> X <span class="calepin-syntax-scope-3">*</span> <span class="calepin-syntax-scope-3">.</span><span class="calepin-syntax-scope-2">5</span>)
+Y <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-1">rbinom</span>(N<span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">1</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-5">prob</span> <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-3">.</span><span class="calepin-syntax-scope-2">1</span> <span class="calepin-syntax-scope-3">+</span> U <span class="calepin-syntax-scope-3">*</span> <span class="calepin-syntax-scope-3">.</span><span class="calepin-syntax-scope-2">3</span> <span class="calepin-syntax-scope-3">+</span> Z <span class="calepin-syntax-scope-3">*</span> <span class="calepin-syntax-scope-3">.</span><span class="calepin-syntax-scope-2">5</span>)
+dat <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-1">data.table</span>(X<span class="calepin-syntax-scope-3">,</span> Z<span class="calepin-syntax-scope-3">,</span> Y)
+</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>package ‘data.table’ was built under R version 4.5.2</code></pre></div><p>In the simplest case, we can estimate the effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math> by multiplying two linear regression coefficients.</p><p>Frist we estimate the effect of <math><mi>𝑍</mi></math> on <math><mi>𝑋</mi></math>. Since there is no open backdoor, we do not need to control for other variables:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">step1 <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-1">lm</span>(Z ~ X<span class="calepin-syntax-scope-3">,</span> dat)
+</code></pre></div><p>Then, we estimate the effect of <math><mi>𝑍</mi></math> on <math><mi>𝑌</mi></math>, controlling for <math><mi>𝑋</mi></math> to close the backdoor:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">step2 <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-1">lm</span>(Y ~ Z <span class="calepin-syntax-scope-3">+</span> X<span class="calepin-syntax-scope-3">,</span> dat)
+</code></pre></div><p>Finally, we combine the two estimates by multiplication:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-scope-1">coef</span>(step1)[<span class="calepin-syntax-scope-3">"</span>X<span class="calepin-syntax-scope-3">"</span>] <span class="calepin-syntax-scope-3">*</span> <span class="calepin-syntax-scope-1">coef</span>(step2)[<span class="calepin-syntax-scope-3">"</span>Z<span class="calepin-syntax-scope-3">"</span>] 
 </code></pre></div><div class="cell-output cell-output-stdout"><pre><code>        X 
-0.2496002</code></pre></div><p>Why did this produce the correct result (0.25)? To answer this question, we can use do-calculus to derive a frontdoor adjustment formula, or we can use an <code>R</code> package called <code>dosearch</code> to derive the formula automatically. The algorithmic approach is very useful in more complicated cases, but the algebraic approach helps us understand the assumptions that underlie the method.</p><h2 id="algebraic-frontdoor">Algebraic frontdoor</h2><p>I borrow notation from <a href="https://stats.stackexchange.com/questions/312992/causal-effect-by-back-door-and-front-door-adjustments">a nice Cross Validated answer</a>, and make the following assumptions:</p><ol><li><em>Full mediation:</em> there is no directed path from <math><mi>𝑋</mi></math> to <math><mi>𝑌</mi></math>, except through <math><mi>𝑍</mi></math>.</li><li><em>Unconfoundedness 1:</em> There is no open backdoor from <math><mi>𝑋</mi></math> to <math><mi>𝑍</mi></math>.</li><li><em>Unconfoundedness 2:</em> All backdoors from Z to Y are blocked by X.</li></ol><p>The estimation proceeds in three steps.</p><p><em>Step 1:</em> Under assumption 2, the relationship between <math><mi>𝑋</mi></math> and <math><mi>𝑍</mi></math> <em>is not</em> confounded (see DAG at the top). As a result, we have:</p><math display="block"><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo stretchy="false">)</mo></math><p><em>Step 2:</em> In contrast, the relationship between <math><mi>𝑍</mi></math> and <math><mi>𝑌</mi></math> is confounded. Thankfully, adjusting for <math><mi>𝑋</mi></math> suffices to estimate the effect of <math><mi>𝑍</mi></math> on <math><mi>𝑌</mi></math>, because it blocks the backdoor path. As a result, we can use the backdoor adjustment formula<sup id="loc-3" role="doc-noteref"><a href="#loc-6">3</a></sup> to get:</p><math display="block"><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mo>=</mo><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑋</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo>,</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo stretchy="false">)</mo></math><p><em>Step 3:</em> Back out the effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math> by combining what we obtained above:</p><math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo stretchy="false">)</mo></mtd><mtd><mo form="infix">=</mo><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑍</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑍</mi><mo>,</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mspace width="0.2222em"/></mtd><mtd></mtd><mtd><mtext>(1)</mtext></mtd></mtr><mtr><mtd></mtd><mtd><mo form="infix">=</mo><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑍</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mspace width="0.2222em"/></mtd><mtd></mtd><mtd><mtext>(2)</mtext></mtd></mtr><mtr><mtd></mtd><mtd><mo form="infix">=</mo><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑍</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mspace width="0.2222em"/></mtd><mtd></mtd><mtd><mtext>(3)</mtext></mtd></mtr><mtr><mtd></mtd><mtd><mo form="infix">=</mo><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑍</mi></munder><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑋</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo>,</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mspace width="0.2222em"/></mtd><mtd></mtd><mtd><mtext>(4)</mtext></mtd></mtr><mtr><mtd></mtd><mtd><mo form="infix">=</mo><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑍</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><munder><mo form="prefix">∑</mo><mi>𝑋</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo>,</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mspace width="0.2222em"/></mtd><mtd></mtd><mtd><mtext>(5)</mtext></mtd></mtr></mtable></math><p>Equation (1) conditions on Z and sums over its values. Equation (2) is allowed because the effect of <math><mi>𝑋</mi></math> is entirely mediated by <math><mi>𝑍</mi></math>, and because <math><mi>𝑋</mi></math> blocks the backdoor path from <math><mi>𝑍</mi></math> to <math><mi>𝑌</mi></math>. Intuitively, if we manipulate <math><mi>𝑍</mi></math>, it no longer matters what happened to <math><mi>𝑋</mi></math>. Equation (3) is allowed because the relationship between <math><mi>𝑋</mi></math> and <math><mi>𝑍</mi></math> is unconfounded. Equation (4) applies the backdoor adjustment formula to estimate the effect of <math><mi>𝑍</mi></math> on <math><mi>𝑌</mi></math> by conditioning on <math><mi>𝑋</mi></math>.</p><p>Equation (5) is the frontdoor adjustment formula. The left part is the effect of <math><mi>𝑋</mi></math> on <math><mi>𝑍</mi></math>. The right part is the effect of <math><mi>𝑍</mi></math> on <math><mi>𝑌</mi></math>.</p><h2 id="algorithmic-frontdoor-r-amp-dosearch">Algorithmic frontdoor: <code>R</code> &amp; <code>dosearch</code></h2><p>The <code>dosearch</code> package for <code>R</code> includes an algorithm that can automatically apply the rules of do-calculus to convert DAGs to adjustment formulas. Instead of manipulating equations ourselves like we did above, we can simply call the <code>dosearch</code> function to obtain the frontdoor adjustment formula automatically:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">library</span>(<span class="calepin-syntax-t3">'</span>dosearch<span class="calepin-syntax-t3">'</span>)
+0.2496002</code></pre></div><p>Why did this produce the correct result (0.25)? To answer this question, we can use do-calculus to derive a frontdoor adjustment formula, or we can use an <code>R</code> package called <code>dosearch</code> to derive the formula automatically. The algorithmic approach is very useful in more complicated cases, but the algebraic approach helps us understand the assumptions that underlie the method.</p><h2 id="algebraic-frontdoor">Algebraic frontdoor</h2><p>I borrow notation from <a href="https://stats.stackexchange.com/questions/312992/causal-effect-by-back-door-and-front-door-adjustments">a nice Cross Validated answer</a>, and make the following assumptions:</p><ol><li><em>Full mediation:</em> there is no directed path from <math><mi>𝑋</mi></math> to <math><mi>𝑌</mi></math>, except through <math><mi>𝑍</mi></math>.</li><li><em>Unconfoundedness 1:</em> There is no open backdoor from <math><mi>𝑋</mi></math> to <math><mi>𝑍</mi></math>.</li><li><em>Unconfoundedness 2:</em> All backdoors from Z to Y are blocked by X.</li></ol><p>The estimation proceeds in three steps.</p><p><em>Step 1:</em> Under assumption 2, the relationship between <math><mi>𝑋</mi></math> and <math><mi>𝑍</mi></math> <em>is not</em> confounded (see DAG at the top). As a result, we have:</p><math display="block"><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo stretchy="false">)</mo></math><p><em>Step 2:</em> In contrast, the relationship between <math><mi>𝑍</mi></math> and <math><mi>𝑌</mi></math> is confounded. Thankfully, adjusting for <math><mi>𝑋</mi></math> suffices to estimate the effect of <math><mi>𝑍</mi></math> on <math><mi>𝑌</mi></math>, because it blocks the backdoor path. As a result, we can use the backdoor adjustment formula<sup id="loc-3" role="doc-noteref"><a href="#loc-6">3</a></sup> to get:</p><math display="block"><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mo>=</mo><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑋</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo>,</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo stretchy="false">)</mo></math><p><em>Step 3:</em> Back out the effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math> by combining what we obtained above:</p><math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo stretchy="false">)</mo></mtd><mtd><mo form="infix">=</mo><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑍</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑍</mi><mo>,</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mspace width="0.2222em"/></mtd><mtd></mtd><mtd><mtext>(1)</mtext></mtd></mtr><mtr><mtd></mtd><mtd><mo form="infix">=</mo><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑍</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mspace width="0.2222em"/></mtd><mtd></mtd><mtd><mtext>(2)</mtext></mtd></mtr><mtr><mtd></mtd><mtd><mo form="infix">=</mo><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑍</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mspace width="0.2222em"/></mtd><mtd></mtd><mtd><mtext>(3)</mtext></mtd></mtr><mtr><mtd></mtd><mtd><mo form="infix">=</mo><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑍</mi></munder><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑋</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo>,</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mspace width="0.2222em"/></mtd><mtd></mtd><mtd><mtext>(4)</mtext></mtd></mtr><mtr><mtd></mtd><mtd><mo form="infix">=</mo><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑍</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><munder><mo form="prefix">∑</mo><mi>𝑋</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo>,</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mspace width="0.2222em"/></mtd><mtd></mtd><mtd><mtext>(5)</mtext></mtd></mtr></mtable></math><p>Equation (1) conditions on Z and sums over its values. Equation (2) is allowed because the effect of <math><mi>𝑋</mi></math> is entirely mediated by <math><mi>𝑍</mi></math>, and because <math><mi>𝑋</mi></math> blocks the backdoor path from <math><mi>𝑍</mi></math> to <math><mi>𝑌</mi></math>. Intuitively, if we manipulate <math><mi>𝑍</mi></math>, it no longer matters what happened to <math><mi>𝑋</mi></math>. Equation (3) is allowed because the relationship between <math><mi>𝑋</mi></math> and <math><mi>𝑍</mi></math> is unconfounded. Equation (4) applies the backdoor adjustment formula to estimate the effect of <math><mi>𝑍</mi></math> on <math><mi>𝑌</mi></math> by conditioning on <math><mi>𝑋</mi></math>.</p><p>Equation (5) is the frontdoor adjustment formula. The left part is the effect of <math><mi>𝑋</mi></math> on <math><mi>𝑍</mi></math>. The right part is the effect of <math><mi>𝑍</mi></math> on <math><mi>𝑌</mi></math>.</p><h2 id="algorithmic-frontdoor-r-amp-dosearch">Algorithmic frontdoor: <code>R</code> &amp; <code>dosearch</code></h2><p>The <code>dosearch</code> package for <code>R</code> includes an algorithm that can automatically apply the rules of do-calculus to convert DAGs to adjustment formulas. Instead of manipulating equations ourselves like we did above, we can simply call the <code>dosearch</code> function to obtain the frontdoor adjustment formula automatically:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-scope-1">library</span>(<span class="calepin-syntax-scope-3">'</span>dosearch<span class="calepin-syntax-scope-3">'</span>)
 
-data1 <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>P(X, Y, Z)<span class="calepin-syntax-t3">"</span>
+data1 <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-3">"</span>P(X, Y, Z)<span class="calepin-syntax-scope-3">"</span>
 
-query1 <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>P(Y | do(X))<span class="calepin-syntax-t3">"</span>
+query1 <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-3">"</span>P(Y | do(X))<span class="calepin-syntax-scope-3">"</span>
 
-graph1 <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t3">"</span>
+graph1 <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-3">"</span>
 U -> X
 U -> Y
 X -> Z
 Z -> Y
-<span class="calepin-syntax-t3">"</span>
+<span class="calepin-syntax-scope-3">"</span>
 
-<span class="calepin-syntax-t3">#</span> compute
-frontdoor <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">dosearch</span>(data1<span class="calepin-syntax-t3">,</span> query1<span class="calepin-syntax-t3">,</span> graph1)
+<span class="calepin-syntax-scope-3">#</span> compute
+frontdoor <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-1">dosearch</span>(data1<span class="calepin-syntax-scope-3">,</span> query1<span class="calepin-syntax-scope-3">,</span> graph1)
 
-<span class="calepin-syntax-t3">#</span> convert to Rmarkdown equation
-<span class="calepin-syntax-t1">cat</span>(<span class="calepin-syntax-t1">paste</span>(<span class="calepin-syntax-t3">"</span>$$<span class="calepin-syntax-t3">"</span><span class="calepin-syntax-t3">,</span> frontdoor$formula<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t3">"</span>$$<span class="calepin-syntax-t3">"</span>))
-</code></pre></div><p><math></math><span style="white-space: pre-wrap">&#x20;</span>sum<em>{Z}left(p(Z|X)sum</em>{X}left(p(X)p(Y|X,Z)right)right)<span style="white-space: pre-wrap">&#x20;</span><math></math></p><p>Which is equivalent to the formula we obtained above.</p><h2 id="example-frontdoor-simulation">Example: Frontdoor simulation</h2><p>With the frontdoor adjustment formula in hand, we can finally estimate the causal effect of <math><mi>𝑋</mi></math> in our simulated data. We will work with this version fo the formula:</p><math display="block"><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mo>=</mo><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑍</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><munder><mo form="prefix">∑</mo><mi>𝑋</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo>,</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo stretchy="false">)</mo></math><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat[<span class="calepin-syntax-t3">,</span> `P(X)`     <span class="calepin-syntax-t3">:=</span> <span class="calepin-syntax-t1">fifelse</span>(X <span class="calepin-syntax-t3">==</span> <span class="calepin-syntax-t2">1</span><span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t1">mean</span>(X)<span class="calepin-syntax-t3">,</span> <span class="calepin-syntax-t2">1</span> <span class="calepin-syntax-t3">-</span> <span class="calepin-syntax-t1">mean</span>(X)) ][
-    <span class="calepin-syntax-t3">,</span> `P(Z|X)`   <span class="calepin-syntax-t3">:=</span> <span class="calepin-syntax-t1">mean</span>(Z)<span class="calepin-syntax-t3">,</span> by <span class="calepin-syntax-t4">=</span> X                       ][
-    <span class="calepin-syntax-t3">,</span> `P(Y|Z,X)` <span class="calepin-syntax-t3">:=</span> <span class="calepin-syntax-t1">mean</span>(Y)<span class="calepin-syntax-t3">,</span> by <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">.</span>(Z<span class="calepin-syntax-t3">,</span> X)                 ][
-    <span class="calepin-syntax-t3">,</span> `P(Z|X)`   <span class="calepin-syntax-t3">:=</span> <span class="calepin-syntax-t1">mean</span>(Z)<span class="calepin-syntax-t3">,</span> by <span class="calepin-syntax-t4">=</span> X                       ][
-    <span class="calepin-syntax-t3">,</span> Y <span class="calepin-syntax-t3">:=</span> NULL                                           ]
-dat <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">unique</span>(dat)
-dat[<span class="calepin-syntax-t3">,</span> `P(Y|do(Z))` <span class="calepin-syntax-t3">:=</span> <span class="calepin-syntax-t1">sum</span>(`P(Y|Z,X)` <span class="calepin-syntax-t3">*</span> `P(X)`)<span class="calepin-syntax-t3">,</span> by <span class="calepin-syntax-t4">=</span> Z]
+<span class="calepin-syntax-scope-3">#</span> convert to Rmarkdown equation
+<span class="calepin-syntax-scope-1">cat</span>(<span class="calepin-syntax-scope-1">paste</span>(<span class="calepin-syntax-scope-3">"</span>$$<span class="calepin-syntax-scope-3">"</span><span class="calepin-syntax-scope-3">,</span> frontdoor$formula<span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-3">"</span>$$<span class="calepin-syntax-scope-3">"</span>))
+</code></pre></div><p><math></math><span style="white-space: pre-wrap">&#x20;</span>sum<em>{Z}left(p(Z|X)sum</em>{X}left(p(X)p(Y|X,Z)right)right)<span style="white-space: pre-wrap">&#x20;</span><math></math></p><p>Which is equivalent to the formula we obtained above.</p><h2 id="example-frontdoor-simulation">Example: Frontdoor simulation</h2><p>With the frontdoor adjustment formula in hand, we can finally estimate the causal effect of <math><mi>𝑋</mi></math> in our simulated data. We will work with this version fo the formula:</p><math display="block"><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑑</mi><mi>𝑜</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mo>=</mo><munder><mo form="prefix" lspace="0em">∑</mo><mi>𝑍</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑍</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo form="postfix" stretchy="false">)</mo><munder><mo form="prefix">∑</mo><mi>𝑋</mi></munder><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑌</mi><mo lspace="0em" rspace="0em">|</mo><mi>𝑋</mi><mo>,</mo><mi>𝑍</mi><mo form="postfix" stretchy="false">)</mo><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑋</mi><mo stretchy="false">)</mo></math><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat[<span class="calepin-syntax-scope-3">,</span> `P(X)`     <span class="calepin-syntax-scope-3">:=</span> <span class="calepin-syntax-scope-1">fifelse</span>(X <span class="calepin-syntax-scope-3">==</span> <span class="calepin-syntax-scope-2">1</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-1">mean</span>(X)<span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">1</span> <span class="calepin-syntax-scope-3">-</span> <span class="calepin-syntax-scope-1">mean</span>(X)) ][
+    <span class="calepin-syntax-scope-3">,</span> `P(Z|X)`   <span class="calepin-syntax-scope-3">:=</span> <span class="calepin-syntax-scope-1">mean</span>(Z)<span class="calepin-syntax-scope-3">,</span> by <span class="calepin-syntax-scope-4">=</span> X                       ][
+    <span class="calepin-syntax-scope-3">,</span> `P(Y|Z,X)` <span class="calepin-syntax-scope-3">:=</span> <span class="calepin-syntax-scope-1">mean</span>(Y)<span class="calepin-syntax-scope-3">,</span> by <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-1">.</span>(Z<span class="calepin-syntax-scope-3">,</span> X)                 ][
+    <span class="calepin-syntax-scope-3">,</span> `P(Z|X)`   <span class="calepin-syntax-scope-3">:=</span> <span class="calepin-syntax-scope-1">mean</span>(Z)<span class="calepin-syntax-scope-3">,</span> by <span class="calepin-syntax-scope-4">=</span> X                       ][
+    <span class="calepin-syntax-scope-3">,</span> Y <span class="calepin-syntax-scope-3">:=</span> NULL                                           ]
+dat <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-1">unique</span>(dat)
+dat[<span class="calepin-syntax-scope-3">,</span> `P(Y|do(Z))` <span class="calepin-syntax-scope-3">:=</span> <span class="calepin-syntax-scope-1">sum</span>(`P(Y|Z,X)` <span class="calepin-syntax-scope-3">*</span> `P(X)`)<span class="calepin-syntax-scope-3">,</span> by <span class="calepin-syntax-scope-4">=</span> Z]
 
-`P(Y|do(X=0))` <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">with</span>(dat[X <span class="calepin-syntax-t3">==</span> <span class="calepin-syntax-t2">0</span>]<span class="calepin-syntax-t3">,</span> 
-  `P(Z|X)`           [Z <span class="calepin-syntax-t3">==</span> <span class="calepin-syntax-t2">1</span>] <span class="calepin-syntax-t3">*</span> 
-  `P(Y|do(Z))`       [Z <span class="calepin-syntax-t3">==</span> <span class="calepin-syntax-t2">1</span>] <span class="calepin-syntax-t3">+</span>
-  (<span class="calepin-syntax-t2">1</span> <span class="calepin-syntax-t3">-</span> `P(Z|X)`)     [Z <span class="calepin-syntax-t3">==</span> <span class="calepin-syntax-t2">0</span>] <span class="calepin-syntax-t3">*</span> 
-  `P(Y|do(Z))`       [Z <span class="calepin-syntax-t3">==</span> <span class="calepin-syntax-t2">0</span>]
+`P(Y|do(X=0))` <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-1">with</span>(dat[X <span class="calepin-syntax-scope-3">==</span> <span class="calepin-syntax-scope-2">0</span>]<span class="calepin-syntax-scope-3">,</span> 
+  `P(Z|X)`           [Z <span class="calepin-syntax-scope-3">==</span> <span class="calepin-syntax-scope-2">1</span>] <span class="calepin-syntax-scope-3">*</span> 
+  `P(Y|do(Z))`       [Z <span class="calepin-syntax-scope-3">==</span> <span class="calepin-syntax-scope-2">1</span>] <span class="calepin-syntax-scope-3">+</span>
+  (<span class="calepin-syntax-scope-2">1</span> <span class="calepin-syntax-scope-3">-</span> `P(Z|X)`)     [Z <span class="calepin-syntax-scope-3">==</span> <span class="calepin-syntax-scope-2">0</span>] <span class="calepin-syntax-scope-3">*</span> 
+  `P(Y|do(Z))`       [Z <span class="calepin-syntax-scope-3">==</span> <span class="calepin-syntax-scope-2">0</span>]
 )
 
-`P(Y|do(X=1))` <span class="calepin-syntax-t4">=</span> <span class="calepin-syntax-t1">with</span>(dat[X <span class="calepin-syntax-t3">==</span> <span class="calepin-syntax-t2">1</span>]<span class="calepin-syntax-t3">,</span> {
-  `P(Z|X)`           [Z <span class="calepin-syntax-t3">==</span> <span class="calepin-syntax-t2">1</span>] <span class="calepin-syntax-t3">*</span> 
-  `P(Y|do(Z))`       [Z <span class="calepin-syntax-t3">==</span> <span class="calepin-syntax-t2">1</span>] <span class="calepin-syntax-t3">+</span>
-  (<span class="calepin-syntax-t2">1</span> <span class="calepin-syntax-t3">-</span> `P(Z|X)`)     [Z <span class="calepin-syntax-t3">==</span> <span class="calepin-syntax-t2">0</span>] <span class="calepin-syntax-t3">*</span> 
-  `P(Y|do(Z))`       [Z <span class="calepin-syntax-t3">==</span> <span class="calepin-syntax-t2">0</span>]
+`P(Y|do(X=1))` <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-1">with</span>(dat[X <span class="calepin-syntax-scope-3">==</span> <span class="calepin-syntax-scope-2">1</span>]<span class="calepin-syntax-scope-3">,</span> {
+  `P(Z|X)`           [Z <span class="calepin-syntax-scope-3">==</span> <span class="calepin-syntax-scope-2">1</span>] <span class="calepin-syntax-scope-3">*</span> 
+  `P(Y|do(Z))`       [Z <span class="calepin-syntax-scope-3">==</span> <span class="calepin-syntax-scope-2">1</span>] <span class="calepin-syntax-scope-3">+</span>
+  (<span class="calepin-syntax-scope-2">1</span> <span class="calepin-syntax-scope-3">-</span> `P(Z|X)`)     [Z <span class="calepin-syntax-scope-3">==</span> <span class="calepin-syntax-scope-2">0</span>] <span class="calepin-syntax-scope-3">*</span> 
+  `P(Y|do(Z))`       [Z <span class="calepin-syntax-scope-3">==</span> <span class="calepin-syntax-scope-2">0</span>]
 })
 
-`P(Y|do(X=1))` <span class="calepin-syntax-t3">-</span> `P(Y|do(X=0))`
+`P(Y|do(X=1))` <span class="calepin-syntax-scope-3">-</span> `P(Y|do(X=0))`
 </code></pre></div><div class="cell-output cell-output-stdout"><pre><code>            X     Z    P(X)    P(Z|X)  P(Y|Z,X)
         &lt;int> &lt;int>   &lt;num>     &lt;num>     &lt;num>
      1:     0     0 0.78018 0.2993796 0.1245495
@@ -1214,9 +1419,9 @@ dat[<span class="calepin-syntax-t3">,</span> `P(Y|do(Z))` <span class="calepin-s
 1:     0     0 0.78018 0.2993796 0.1245495  0.1607537
 2:     1     1 0.21982 0.7977436 0.7966469  0.6619256
 3:     0     1 0.78018 0.2993796 0.6239671  0.6619256
-4:     1     0 0.21982 0.7977436 0.2892488  0.1607537</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 0.249766</code></pre></div><p>As shown above, we can get essentially the same result using regression and multiplication:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">coef</span>(<span class="calepin-syntax-t1">lm</span>(Y ~ Z <span class="calepin-syntax-t3">+</span> X))[<span class="calepin-syntax-t3">"</span>Z<span class="calepin-syntax-t3">"</span>] <span class="calepin-syntax-t3">*</span> <span class="calepin-syntax-t1">coef</span>(<span class="calepin-syntax-t1">lm</span>(Z ~ X))[<span class="calepin-syntax-t3">"</span>X<span class="calepin-syntax-t3">"</span>]
+4:     1     0 0.21982 0.7977436 0.2892488  0.1607537</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>[1] 0.249766</code></pre></div><p>As shown above, we can get essentially the same result using regression and multiplication:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-scope-1">coef</span>(<span class="calepin-syntax-scope-1">lm</span>(Y ~ Z <span class="calepin-syntax-scope-3">+</span> X))[<span class="calepin-syntax-scope-3">"</span>Z<span class="calepin-syntax-scope-3">"</span>] <span class="calepin-syntax-scope-3">*</span> <span class="calepin-syntax-scope-1">coef</span>(<span class="calepin-syntax-scope-1">lm</span>(Z ~ X))[<span class="calepin-syntax-scope-3">"</span>X<span class="calepin-syntax-scope-3">"</span>]
 </code></pre></div><div class="cell-output cell-output-stdout"><pre><code>        Z 
-0.2496002</code></pre></div><p>Or by estimating an impossible model (remember that <math><mi>𝑈</mi></math> is unobservable):</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-t1">coef</span>(<span class="calepin-syntax-t1">lm</span>(Y ~ X <span class="calepin-syntax-t3">+</span> U))[<span class="calepin-syntax-t3">"</span>X<span class="calepin-syntax-t3">"</span>]
+0.2496002</code></pre></div><p>Or by estimating an impossible model (remember that <math><mi>𝑈</mi></math> is unobservable):</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-scope-1">coef</span>(<span class="calepin-syntax-scope-1">lm</span>(Y ~ X <span class="calepin-syntax-scope-3">+</span> U))[<span class="calepin-syntax-scope-3">"</span>X<span class="calepin-syntax-scope-3">"</span>]
 </code></pre></div><div class="cell-output cell-output-stdout"><pre><code>        X 
 0.2549541</code></pre></div><section role="doc-endnotes"><ol style="list-style-type: none"><li id="loc-4"><sup role="doc-backlink"><a href="#loc-1">1</a></sup>Les lecteurs francophones peuvent se référer au chapitre 6 de mon livre “Analyse Causale et Méthodes Quantitatives”, disponible gratuitement en PDF: https://www.pum.umontreal.ca/catalogue/analyse_causale_et_methodes_quantitatives</li><li id="loc-5"><sup role="doc-backlink"><a href="#loc-2">2</a></sup>The manipulation could be hypothetical or counterfactual.</li><li id="loc-6"><sup role="doc-backlink"><a href="#loc-3">3</a></sup>See @Pea2009 for a detailed treatment of backdoor adjustment, and @Pea2016 for an accessible primer.</li></ol></section>
         </main>
@@ -1437,6 +1642,8 @@ dat[<span class="calepin-syntax-t3">,</span> `P(Y|do(Z))` <span class="calepin-s
   const copiedClass = window.CalepinCopyCode?.copiedClass || "copied";
   const icon = window.CalepinCopyCode?.icon ||
     `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
+  const copiedIcon = window.CalepinCopyCode?.copiedIcon ||
+    `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17 4 12"></path></svg>`;
 
   function copyText(text) {
     if (navigator.clipboard?.writeText) {
@@ -1476,15 +1683,26 @@ dat[<span class="calepin-syntax-t3">,</span> `P(Y|do(Z))` <span class="calepin-s
     button.setAttribute("aria-label", "Copy code");
     button.setAttribute("title", "Copy code");
     button.innerHTML = icon;
+    let restoreTimeout = null;
     button.addEventListener("click", async () => {
+      if (restoreTimeout !== null) {
+        window.clearTimeout(restoreTimeout);
+        restoreTimeout = null;
+      }
       const code = block.querySelector("pre code, code, pre");
       const text = codeText(code);
       try {
         await copyText(text);
         button.classList.add(copiedClass);
-        window.setTimeout(() => button.classList.remove(copiedClass), 900);
+        button.innerHTML = copiedIcon;
+        restoreTimeout = window.setTimeout(() => {
+          button.classList.remove(copiedClass);
+          button.innerHTML = icon;
+          restoreTimeout = null;
+        }, 900);
       } catch {
         button.classList.remove(copiedClass);
+        button.innerHTML = icon;
       }
     });
     block.prepend(button);
@@ -1854,103 +2072,79 @@ dat[<span class="calepin-syntax-t3">,</span> `P(Y|do(Z))` <span class="calepin-s
 (() => {
   "use strict";
 
-  function topbarOffset() {
+  function initScrollAwareTopbar() {
     const topbar = document.querySelector(".academic-topbar");
-    return (topbar ? topbar.getBoundingClientRect().height : 0) + 16;
-  }
+    if (!topbar) return;
 
-  function scrollToElement(target) {
-    const top = target.getBoundingClientRect().top + window.scrollY - topbarOffset();
-    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-    if (typeof target.focus === "function") target.focus({ preventScroll: true });
-  }
+    const menu = document.getElementById("academic-menu");
+    const scrollThreshold = Math.max(32, topbar.offsetHeight * 1.5);
+    let lastScrollY = window.scrollY;
+    let ticking = false;
 
-  function updateHash(id) {
-    if (!id) return;
-    if (history.pushState) {
-      history.pushState(null, "", `#${id}`);
-    } else {
-      window.location.hash = id;
+    function menuIsOpen() {
+      return menu?.classList.contains("is-open") ?? false;
     }
-  }
 
-  function enhanceFootnotes() {
-    const section = document.querySelector('section[role="doc-endnotes"]');
-    if (!section) return;
+    function setHidden(hidden) {
+      topbar.classList.toggle("is-hidden", hidden);
+    }
 
-    const notes = Array.from(section.querySelectorAll("li[id]"));
-    let moved = 0;
+    function update() {
+      const currentScrollY = Math.max(0, window.scrollY);
+      const delta = currentScrollY - lastScrollY;
+      const belowThreshold = currentScrollY > scrollThreshold;
+      const scrollingDown = delta > 6;
+      const scrollingUp = delta < -6;
 
-    notes.forEach((note, index) => {
-      const backlink = note.querySelector('sup[role="doc-backlink"] a[href^="#"]');
-      const backref = backlink ? backlink.closest('sup[role="doc-backlink"]') : null;
-      const refId = backlink ? backlink.getAttribute("href").slice(1) : "";
-      const reference = refId ? document.getElementById(refId) : null;
-      if (!backref || !reference) return;
-
-      const sidenote = document.createElement("span");
-      sidenote.className = "sidenote academic-footnote";
-      sidenote.id = note.id;
-      sidenote.tabIndex = -1;
-      sidenote.setAttribute("role", "note");
-
-      const number = document.createElement("a");
-      number.className = "academic-footnote-backref";
-      number.href = `#${reference.id}`;
-      number.textContent =
-        backlink.textContent.trim() || reference.textContent.trim() || String(index + 1);
-      number.setAttribute("aria-label", "Back to footnote reference");
-      sidenote.append(number);
-
-      backref.remove();
-      while (note.firstChild) sidenote.append(note.firstChild);
-
-      reference.insertAdjacentElement("afterend", sidenote);
-
-      const referenceLink = reference.querySelector('a[href^="#"]');
-      if (referenceLink) {
-        referenceLink.addEventListener("click", (event) => {
-          event.preventDefault();
-          updateHash(sidenote.id);
-          scrollToElement(sidenote);
-        });
+      if (!belowThreshold || scrollingUp || menuIsOpen() || topbar.matches(":focus-within")) {
+        setHidden(false);
+      } else if (scrollingDown) {
+        setHidden(true);
       }
 
-      number.addEventListener("click", (event) => {
-        event.preventDefault();
-        updateHash(reference.id);
-        scrollToElement(reference);
-      });
+      lastScrollY = currentScrollY;
+      ticking = false;
+    }
 
-      note.remove();
-      moved += 1;
+    function requestUpdate() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    topbar.addEventListener("focusin", () => setHidden(false));
+    topbar.addEventListener("focusout", requestUpdate);
+  }
+
+  function initMobileMenu() {
+    const button = document.querySelector(".academic-nav-toggle");
+    const menu = document.getElementById("academic-menu");
+    if (!button || !menu) return;
+
+    const topbar = button.closest(".academic-topbar");
+
+    function setOpen(open) {
+      menu.classList.toggle("is-open", open);
+      topbar?.classList.remove("is-hidden");
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    button.addEventListener("click", () => {
+      setOpen(!menu.classList.contains("is-open"));
     });
 
-    if (moved > 0 && !section.querySelector("li")) section.remove();
+    menu.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setOpen(false);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setOpen(false);
+    });
   }
 
-  enhanceFootnotes();
-
-  const button = document.querySelector(".academic-nav-toggle");
-  const menu = document.getElementById("academic-menu");
-  if (!button || !menu) return;
-
-  function setOpen(open) {
-    menu.classList.toggle("is-open", open);
-    button.setAttribute("aria-expanded", open ? "true" : "false");
-  }
-
-  button.addEventListener("click", () => {
-    setOpen(!menu.classList.contains("is-open"));
-  });
-
-  menu.addEventListener("click", (event) => {
-    if (event.target.closest("a")) setOpen(false);
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") setOpen(false);
-  });
+  initScrollAwareTopbar();
+  initMobileMenu();
 })();
 
     </script>

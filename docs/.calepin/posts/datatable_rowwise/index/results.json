@@ -456,7 +456,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "Unit: seconds\n    expr      min       lq     mean   median       uq      max neval cld\n f_map() 1.101572 1.124767 1.135704 1.147963 1.152770 1.157577     3   a\n  f_by() 1.068009 1.188002 1.268899 1.307996 1.369344 1.430692     3   a"
+          "text": "Unit: seconds\n    expr      min       lq     mean   median       uq      max neval cld\n f_map() 1.176395 1.176874 1.281736 1.177352 1.334406 1.491460     3   a\n  f_by() 1.068603 1.328879 1.496617 1.589155 1.710623 1.832092     3   a"
         },
         {
           "type": "diagnostic",

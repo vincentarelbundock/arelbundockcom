@@ -958,7 +958,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": " (Intercept)            X \n-0.002702598  1.704615811"
+          "text": "(Intercept)           X \n0.006377671 1.700599246"
         }
       ]
     },
@@ -1025,7 +1025,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "(Intercept)           X \n0.004697782 1.497783640"
+          "text": "(Intercept)           X \n0.005515537 1.501544313"
         }
       ]
     },
@@ -1118,7 +1118,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": " (Intercept)            X \n-0.005225631  1.695285420"
+          "text": "(Intercept)           X \n0.006644508 1.704187024"
         }
       ]
     },
@@ -1150,7 +1150,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": " (Intercept)            X            Z \n-0.002857669  0.444807138  0.488508827"
+          "text": "(Intercept)           X           Z \n0.008273956 0.450446778 0.487734632"
         }
       ]
     },
@@ -1243,7 +1243,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "(Intercept)           X          Z2 \n0.001369306 0.498447381 1.006166884"
+          "text": "(Intercept)           X          Z2 \n0.001497823 0.497826631 1.003736199"
         }
       ]
     },
@@ -1362,7 +1362,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "\n\nTable: Results of eight linear regression models in a dataset where the true coefficient associated with variable $X$ is equal to 1.\n\n|Coefficients |M1  |M2  |M3  |M4   |M5  |M6   |M7   |M8   |\n|:------------|:---|:---|:---|:----|:---|:----|:----|:----|\n|Constant     |0.0 |0.0 |0.0 |0.0  |0.0 |0.0  |-0.0 |0.0  |\n|$X$          |1.0 |1.5 |0.5 |-0.2 |0.0 |-0.2 |0.2  |0.0  |\n|$Z_1$        |1.0 |    |    |     |1.0 |0.6  |     |0.5  |\n|$Z_2$        |    |    |0.5 |     |0.5 |     |-0.4 |-0.3 |\n|$Z_3$        |    |    |    |0.5  |    |0.4  |0.6  |0.5  |"
+          "text": "\n\nTable: Results of eight linear regression models in a dataset where the true coefficient associated with variable $X$ is equal to 1.\n\n|Coefficients |M1   |M2   |M3   |M4   |M5   |M6   |M7   |M8   |\n|:------------|:----|:----|:----|:----|:----|:----|:----|:----|\n|Constant     |-0.0 |-0.0 |-0.0 |-0.0 |-0.0 |-0.0 |-0.0 |-0.0 |\n|$X$          |1.0  |1.5  |0.5  |-0.2 |-0.0 |-0.2 |0.2  |0.0  |\n|$Z_1$        |1.0  |     |     |     |1.0  |0.6  |     |0.5  |\n|$Z_2$        |     |     |0.5  |     |0.5  |     |-0.4 |-0.3 |\n|$Z_3$        |     |     |     |0.5  |     |0.4  |0.6  |0.5  |"
         },
         {
           "type": "diagnostic",
