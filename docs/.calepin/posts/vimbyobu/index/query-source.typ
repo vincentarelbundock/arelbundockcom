@@ -54,25 +54,14 @@ executed `wsl.exe`.
 
 To begin configuration, let's install the programs we need:
 
-```sh
-#| eval: false
-sudo apt install nvim byobu
-```
+#calepin_runtime.chunk_from_raw_plain("sh", raw("#| eval: false\nsudo apt install nvim byobu\n", block: true, lang: "sh"))
 
 Then, we install a few `vim` plugins. To do this, I use
 #link("https://github.com/junegunn/vim-plug")[`vim-plug`], which
 requires me to call `:PlugInstall` from inside `vim`, after placing the
 following instructions in my configuration file:
 
-```sh
-#| eval: false
-call plug#begin('$HOME/.config/nvim/plugged')
-Plug 'neovim/nvim-lspconfig'     " neovim-specific
-Plug 'nvim-lua/completion-nvim'
-Plug 'tpope/vim-tbone'           " tmux interaction
-Plug 'jpalardy/vim-slime'
-call plug#end()
-```
+#calepin_runtime.chunk_from_raw_plain("sh", raw("#| eval: false\ncall plug#begin('$HOME/.config/nvim/plugged')\nPlug 'neovim/nvim-lspconfig'     \" neovim-specific\nPlug 'nvim-lua/completion-nvim'\nPlug 'tpope/vim-tbone'           \" tmux interaction\nPlug 'jpalardy/vim-slime'\ncall plug#end()\n", block: true, lang: "sh"))
 
 The `nvim-lspconfig` and `completion-nvim` plugins are optional, and
 only needed if you want code completition, linting, and other IDE
@@ -80,14 +69,7 @@ features. These plugins only work for `neovim`, but strong alternatives
 like `coc` are available for `vim`. To activate code completition, I
 insert this code in my `vim` configuration file:
 
-```sh
-#| eval: false
-lua << EOF
-require'lspconfig'.r_language_server.setup{
-  on_attach=require'completion'.on_attach
-}
-EOF
-```
+#calepin_runtime.chunk_from_raw_plain("sh", raw("#| eval: false\nlua << EOF\nrequire'lspconfig'.r_language_server.setup{\n  on_attach=require'completion'.on_attach\n}\nEOF\n", block: true, lang: "sh"))
 
 I also need to install the `lspserver` package for `R`. In an `R`
 session, type:
@@ -108,11 +90,7 @@ tell `vim-slime` that it will interact with a `tmux` multiplexer. The
 second line of the code below saves me a few keystrokes the first time I
 execute a command with `vim-slime`:
 
-```sh
-#| eval: false
-let g:slime_target = "tmux"
-let g:slime_default_config = {"socket_name": "default", "target_pane": ":.1"}
-```
+#calepin_runtime.chunk_from_raw_plain("sh", raw("#| eval: false\nlet g:slime_target = \"tmux\"\nlet g:slime_default_config = {\"socket_name\": \"default\", \"target_pane\": \":.1\"}\n", block: true, lang: "sh"))
 
 Then, I define "comma" as my `vim` mapleader, I disable the default
 `vim-slime` keybindings, and I set my own. Typing `C-k` will send the
@@ -123,34 +101,12 @@ to. The sequence `,tr` will create ask `byobu` (via `tmux`) to open new
 terminal in a vertical split, and to launch a new instance of `R` in
 that terminal.
 
-```sh
-#| eval: false
-let mapleader = ","     
-
-" vim-slime
-let g:slime_no_mappings = 1
-xmap <C-k> <Plug>SlimeRegionSend
-nmap <C-k> <Plug>SlimeParagraphSend
-nmap <Space> <Plug>SlimeLineSend<CR>
-nmap ,t1 :let b:slime_config["target_pane"] = ":.1"<CR>
-nmap ,t2 :let b:slime_config["target_pane"] = ":.2"<CR>
-nmap ,t3 :let b:slime_config["target_pane"] = ":.3"<CR>
-nmap ,t4 :let b:slime_config["target_pane"] = ":.4"<CR>
-nmap ,t5 :let b:slime_config["target_pane"] = ":.5"<CR>
-
-" vim-tbone
-nmap ,tr :Tmux split-window -dh 'R'<CR>
-```
+#calepin_runtime.chunk_from_raw_plain("sh", raw("#| eval: false\nlet mapleader = \",\"     \n\n\" vim-slime\nlet g:slime_no_mappings = 1\nxmap <C-k> <Plug>SlimeRegionSend\nnmap <C-k> <Plug>SlimeParagraphSend\nnmap <Space> <Plug>SlimeLineSend<CR>\nnmap ,t1 :let b:slime_config[\"target_pane\"] = \":.1\"<CR>\nnmap ,t2 :let b:slime_config[\"target_pane\"] = \":.2\"<CR>\nnmap ,t3 :let b:slime_config[\"target_pane\"] = \":.3\"<CR>\nnmap ,t4 :let b:slime_config[\"target_pane\"] = \":.4\"<CR>\nnmap ,t5 :let b:slime_config[\"target_pane\"] = \":.5\"<CR>\n\n\" vim-tbone\nnmap ,tr :Tmux split-window -dh 'R'<CR>\n", block: true, lang: "sh"))
 
 Finally, to start the actual data analysis I launch `byobu`, open an
 `.R` script, and launch an `R` instance in a split window:
 
-```sh
-#| eval: false
-byobu
-vim tmp.R
-,tr
-```
+#calepin_runtime.chunk_from_raw_plain("sh", raw("#| eval: false\nbyobu\nvim tmp.R\n,tr\n", block: true, lang: "sh"))
 
 To take a line of `R` code from my script and execute it in the `R`
 instance, I press space bar (in `vim` normal mode). To send a paragraph

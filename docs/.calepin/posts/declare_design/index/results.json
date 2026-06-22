@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.19",
+  "calepin_version": "0.0.24",
   "input": "posts/declare_design/index.typ",
   "chunks": {
     "chunk-1": {
@@ -311,7 +311,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 1 secs. Diagnosand estimates with bootstrapped standard errors in parentheses (100 replicates).\n\n Design Inquiry Estimator Term N Sims Mean Estimand Mean Estimate   Bias\n design inquiry estimator    Z    500          0.31          0.31  -0.00\n                                             (0.00)        (0.02) (0.02)\n SD Estimate   RMSE  Power Coverage\n        0.30   0.30   0.19     0.94\n      (0.01) (0.01) (0.02)   (0.01)"
+          "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 2 secs. Diagnosand estimates with bootstrapped standard errors in parentheses (100 replicates).\n\n Design Inquiry Estimator Term N Sims Mean Estimand Mean Estimate   Bias\n design inquiry estimator    Z    500          0.31          0.31  -0.00\n                                             (0.00)        (0.02) (0.02)\n SD Estimate   RMSE  Power Coverage\n        0.30   0.30   0.19     0.94\n      (0.01) (0.01) (0.02)   (0.01)"
         }
       ]
     },

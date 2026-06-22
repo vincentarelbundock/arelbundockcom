@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.19",
+  "calepin_version": "0.0.24",
   "input": "posts/dunning_kruger/index.typ",
   "chunks": {
     "chunk-1": {

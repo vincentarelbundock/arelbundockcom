@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.19",
+  "calepin_version": "0.0.24",
   "input": "posts/money_and_power/index.typ",
   "chunks": {
     "chunk-1": {
@@ -152,7 +152,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "   ID          e D b0          Y\n1 001  0.6765509 1  0  0.8765509\n2 002 -0.9877024 1  0 -0.7877024\n3 003 -1.1012742 0  0 -1.1012742"
+          "text": "   ID         e D b0         Y\n1 001 0.3323035 1  0 0.5323035\n2 002 0.0503319 0  0 0.0503319\n3 003 0.9274351 1  0 1.1274351"
         }
       ]
     },
@@ -184,7 +184,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "   ID          e D b0          Y\n1 001  0.4479415 0  0  0.4479415\n2 002 -1.3989276 0  0 -1.3989276\n3 003 -0.8736523 1  0 -0.6736523"
+          "text": "   ID          e D b0          Y\n1 001 -0.6513971 1  0 -0.4513971\n2 002  1.9662324 0  0  1.9662324\n3 003  0.2143163 0  0  0.2143163"
         }
       ]
     },
@@ -216,7 +216,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "  term  estimate\nD  OLS 0.1336792"
+          "text": "  term  estimate\nD  OLS 0.2924146"
         }
       ]
     },
@@ -248,7 +248,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "  term contrast  estimate std.error statistic   p.value   s.value   conf.low conf.high\n1    D    1 - 0 0.1336792 0.1984128 0.6737429 0.5004748 0.9986307 -0.2552027 0.5225612"
+          "text": "  term contrast  estimate std.error statistic   p.value  s.value   conf.low conf.high\n1    D    1 - 0 0.2924146 0.2002994  1.459887 0.1443211 2.792646 -0.1001651 0.6849942"
         }
       ]
     },
@@ -280,7 +280,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 8 secs.\n\n Design Inquiry Term Mean Estimand Mean Estimate  Bias SD Estimate RMSE Power Coverage N Sims\n design     ATE    D          0.20          0.20 -0.00        0.20 0.20  0.18     0.96    500"
+          "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 7 secs.\n\n Design Inquiry Term Mean Estimand Mean Estimate Bias SD Estimate RMSE Power Coverage N Sims\n design     ATE    D          0.20          0.21 0.01        0.20 0.20  0.20     0.96    500"
         }
       ]
     },
@@ -312,7 +312,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 11 secs.\n\n   Design sample_size treatment_effect Inquiry Term Mean Estimand Mean Estimate  Bias SD Estimate RMSE Power Coverage N Sims\n design_1         100              0.2     ATE    D          0.20          0.19 -0.01        0.19 0.19  0.14     0.96    500\n design_2         500              0.2     ATE    D          0.20          0.21  0.01        0.09 0.09  0.63     0.95    500\n design_3         100              0.5     ATE    D          0.50          0.49 -0.01        0.20 0.20  0.67     0.95    500\n design_4         500              0.5     ATE    D          0.50          0.50 -0.00        0.09 0.09  1.00     0.95    500"
+          "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 12 secs.\n\n   Design sample_size treatment_effect Inquiry Term Mean Estimand Mean Estimate  Bias SD Estimate RMSE Power Coverage N Sims\n design_1         100              0.2     ATE    D          0.20          0.20 -0.00        0.20 0.20  0.17     0.95    500\n design_2         500              0.2     ATE    D          0.20          0.20  0.00        0.09 0.09  0.61     0.96    500\n design_3         100              0.5     ATE    D          0.50          0.51  0.01        0.21 0.21  0.69     0.95    500\n design_4         500              0.5     ATE    D          0.50          0.51  0.01        0.09 0.09  1.00     0.94    500"
         }
       ]
     },
@@ -396,7 +396,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "        term contrast    estimate std.error  statistic   p.value   s.value   conf.low conf.high\n1   Adjusted    1 - 0  0.02691421 0.2070952  0.1299605 0.8965976 0.1574674 -0.3789850 0.4328134\n2 Unadjusted    1 - 0 -0.17316507 0.4152226 -0.4170415 0.6766480 0.5635225 -0.9869864 0.6406563"
+          "text": "        term contrast   estimate std.error  statistic   p.value   s.value   conf.low conf.high\n1   Adjusted    1 - 0  0.0702313 0.2139610  0.3282434 0.7427276 0.4290949 -0.3491246 0.4895872\n2 Unadjusted    1 - 0 -0.4909460 0.3978519 -1.2339921 0.2172058 2.2028651 -1.2707214 0.2888293"
         }
       ]
     },
@@ -428,7 +428,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 5 secs.\n\n Design Inquiry       Term Mean Estimand Mean Estimate  Bias SD Estimate RMSE Power Coverage N Sims\n design     ATE   Adjusted          0.20          0.19 -0.01        0.19 0.19  0.14     0.97    500\n design     ATE Unadjusted          0.20          0.19 -0.01        0.39 0.39  0.05     0.96    500"
+          "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 5 secs.\n\n Design Inquiry       Term Mean Estimand Mean Estimate  Bias SD Estimate RMSE Power Coverage N Sims\n design     ATE   Adjusted          0.20          0.19 -0.01        0.21 0.21  0.15     0.93    500\n design     ATE Unadjusted          0.20          0.16 -0.04        0.41 0.41  0.08     0.94    500"
         }
       ]
     },
