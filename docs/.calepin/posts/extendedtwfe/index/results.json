@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.24",
+  "calepin_version": "0.0.32",
   "input": "posts/extendedtwfe/index.typ",
   "chunks": {
     "chunk-1": {
@@ -53,13 +53,7 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "diagnostic",
-          "text": "package ‘did’ was built under R version 4.5.2\npackage ‘broom’ was built under R version 4.5.2\npackage ‘fixest’ was built under R version 4.5.2\npackage ‘ggplot2’ was built under R version 4.5.2\npackage ‘data.table’ was built under R version 4.5.2",
-          "level": "warning"
-        }
-      ]
+      "items": []
     },
     "chunk-3": {
       "label": "chunk-3",
@@ -147,7 +141,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "    Cohort  Year TWFE w/ interactions CSA (2021)\n    <fctr> <int>                <num>      <num>\n 1:   1989  1989            0.5293078  0.5511624\n 2:   1989  1990            1.0160813  1.0379358\n 3:   1989  1991            1.4491945  1.4710490\n 4:   1989  1992            1.9907699  2.0126245\n 5:   1989  1993            2.4564979  2.4783525\n 6:   1989  1994            3.0100059  3.0318605\n 7:   1989  1995            3.4987311  3.5205857\n 8:   1989  1996            3.9828272  4.0046818\n 9:   1989  1997            4.4899940  4.5118485\n10:   1989  1998            4.9543754  4.9956416\n11:   1989  1999            5.4912067  5.5324728\n12:   1989  2000            6.0283270  6.0695932\n13:   1989  2001            6.5491769  6.5904430\n14:   1989  2002            7.0491686  7.0904347\n15:   1989  2003            7.5274683  7.5687344\n16:   1989  2004            7.9386758  7.9799419\n17:   1989  2005            8.4794747  8.5207408\n18:   1989  2006            8.9382499  8.9795160\n19:   1998  1998            0.3292167  0.4016634\n20:   1998  1999            0.6401692  0.7126159\n21:   1998  2000            0.9339301  1.0063767\n22:   1998  2001            1.2470185  1.3194652\n23:   1998  2002            1.5386799  1.6111265\n24:   1998  2003            1.8075737  1.8800204\n25:   1998  2004            2.1053551  2.1778018\n26:   1998  2005            2.4796714  2.5521181\n27:   1998  2006            2.6505867  2.7230334\n    Cohort  Year TWFE w/ interactions CSA (2021)\n    <fctr> <int>                <num>      <num>"
+          "text": "    Cohort  Year TWFE w/ interactions CSA (2021)\n    <fctr> <num>                <num>      <num>\n 1:   1989  1989            0.4130844  0.4556530\n 2:   1989  1990            0.9543347  0.9969033\n 3:   1989  1991            1.4616228  1.5041914\n 4:   1989  1992            1.9536041  1.9961727\n 5:   1989  1993            2.4441751  2.4867437\n 6:   1989  1994            2.9549903  2.9975589\n 7:   1989  1995            3.4417036  3.4842722\n 8:   1989  1996            3.9130004  3.9555690\n 9:   1989  1997            4.4045128  4.4470814\n10:   1989  1998            4.9159235  5.0133341\n11:   1989  1999            5.3677059  5.4651166\n12:   1989  2000            5.9456249  6.0430355\n13:   1989  2001            6.4590448  6.5564554\n14:   1989  2002            6.9153969  7.0128075\n15:   1989  2003            7.3664401  7.4638508\n16:   1989  2004            7.8802681  7.9776788\n17:   1989  2005            8.3770038  8.4744144\n18:   1989  2006            8.8279615  8.9253721\n19:   1998  1998            0.2674919  0.2290074\n20:   1998  1999            0.5871366  0.5486521\n21:   1998  2000            0.8440546  0.8055701\n22:   1998  2001            1.1731120  1.1346274\n23:   1998  2002            1.4635846  1.4251001\n24:   1998  2003            1.6482885  1.6098039\n25:   1998  2004            2.0001967  1.9617121\n26:   1998  2005            2.3434059  2.3049213\n27:   1998  2006            2.6064159  2.5679313\n    Cohort  Year TWFE w/ interactions CSA (2021)\n    <fctr> <num>                <num>      <num>"
         },
         {
           "type": "display",
@@ -224,11 +218,6 @@
         "kind": null
       },
       "items": [
-        {
-          "type": "diagnostic",
-          "text": "package ‘tibble’ was built under R version 4.5.2\npackage ‘tidyr’ was built under R version 4.5.2\npackage ‘readr’ was built under R version 4.5.2\npackage ‘purrr’ was built under R version 4.5.2\npackage ‘dplyr’ was built under R version 4.5.2\npackage ‘lubridate’ was built under R version 4.5.2",
-          "level": "warning"
-        },
         {
           "type": "diagnostic",
           "text": "── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──\n✔ dplyr     1.2.1     ✔ readr     2.2.0\n✔ forcats   1.0.1     ✔ stringr   1.6.0\n✔ lubridate 1.9.5     ✔ tibble    3.3.1\n✔ purrr     1.2.2     ✔ tidyr     1.3.2\n── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──\n✖ dplyr::between()     masks data.table::between()\n✖ dplyr::filter()      masks stats::filter()\n✖ dplyr::first()       masks data.table::first()\n✖ lubridate::hour()    masks data.table::hour()\n✖ lubridate::isoweek() masks data.table::isoweek()\n✖ lubridate::isoyear() masks data.table::isoyear()\n✖ dplyr::lag()         masks stats::lag()\n✖ dplyr::last()        masks data.table::last()\n✖ lubridate::mday()    masks data.table::mday()\n✖ lubridate::minute()  masks data.table::minute()\n✖ lubridate::month()   masks data.table::month()\n✖ lubridate::quarter() masks data.table::quarter()\n✖ lubridate::second()  masks data.table::second()\n✖ purrr::transpose()   masks data.table::transpose()\n✖ lubridate::wday()    masks data.table::wday()\n✖ lubridate::week()    masks data.table::week()\n✖ lubridate::yday()    masks data.table::yday()\n✖ lubridate::year()    masks data.table::year()\nℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors",

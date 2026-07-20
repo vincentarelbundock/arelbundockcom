@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.24",
+  "calepin_version": "0.0.32",
   "input": "posts/acmq_en_06_dag/index.typ",
   "chunks": {
     "chunk-1": {
@@ -32,9 +32,9 @@
     "chunk-2": {
       "label": "chunk-2",
       "engine": "tikz",
-      "status": "ok",
+      "status": "skipped",
       "options": {
-        "echo": false,
+        "echo": true,
         "output": true,
         "results": "verbatim",
         "warning": true,
@@ -53,23 +53,14 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-2.svg"
-            }
-          }
-        }
-      ]
+      "items": []
     },
     "chunk-3": {
       "label": "chunk-3",
       "engine": "tikz",
-      "status": "ok",
+      "status": "skipped",
       "options": {
-        "echo": false,
+        "echo": true,
         "output": true,
         "results": "verbatim",
         "warning": true,
@@ -88,23 +79,14 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-3.svg"
-            }
-          }
-        }
-      ]
+      "items": []
     },
     "chunk-4": {
       "label": "chunk-4",
       "engine": "tikz",
-      "status": "ok",
+      "status": "skipped",
       "options": {
-        "echo": false,
+        "echo": true,
         "output": true,
         "results": "verbatim",
         "warning": true,
@@ -123,23 +105,14 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-4.svg"
-            }
-          }
-        }
-      ]
+      "items": []
     },
     "chunk-5": {
       "label": "chunk-5",
       "engine": "tikz",
-      "status": "ok",
+      "status": "skipped",
       "options": {
-        "echo": false,
+        "echo": true,
         "output": true,
         "results": "verbatim",
         "warning": true,
@@ -158,23 +131,14 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-5.svg"
-            }
-          }
-        }
-      ]
+      "items": []
     },
     "chunk-6": {
       "label": "chunk-6",
       "engine": "tikz",
-      "status": "ok",
+      "status": "skipped",
       "options": {
-        "echo": false,
+        "echo": true,
         "output": true,
         "results": "verbatim",
         "warning": true,
@@ -193,23 +157,14 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-6.svg"
-            }
-          }
-        }
-      ]
+      "items": []
     },
     "chunk-7": {
       "label": "chunk-7",
       "engine": "tikz",
-      "status": "ok",
+      "status": "skipped",
       "options": {
-        "echo": false,
+        "echo": true,
         "output": true,
         "results": "verbatim",
         "warning": true,
@@ -228,23 +183,14 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-7.svg"
-            }
-          }
-        }
-      ]
+      "items": []
     },
     "chunk-8": {
       "label": "chunk-8",
       "engine": "tikz",
-      "status": "ok",
+      "status": "skipped",
       "options": {
-        "echo": false,
+        "echo": true,
         "output": true,
         "results": "verbatim",
         "warning": true,
@@ -263,23 +209,14 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-8.svg"
-            }
-          }
-        }
-      ]
+      "items": []
     },
     "chunk-9": {
       "label": "chunk-9",
       "engine": "tikz",
-      "status": "ok",
+      "status": "skipped",
       "options": {
-        "echo": false,
+        "echo": true,
         "output": true,
         "results": "verbatim",
         "warning": true,
@@ -298,23 +235,14 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-9.svg"
-            }
-          }
-        }
-      ]
+      "items": []
     },
     "chunk-10": {
       "label": "chunk-10",
       "engine": "tikz",
-      "status": "ok",
+      "status": "skipped",
       "options": {
-        "echo": false,
+        "echo": true,
         "output": true,
         "results": "verbatim",
         "warning": true,
@@ -333,23 +261,14 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-10.svg"
-            }
-          }
-        }
-      ]
+      "items": []
     },
     "chunk-11": {
       "label": "chunk-11",
       "engine": "tikz",
-      "status": "ok",
+      "status": "skipped",
       "options": {
-        "echo": false,
+        "echo": true,
         "output": true,
         "results": "verbatim",
         "warning": true,
@@ -368,23 +287,14 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-11.svg"
-            }
-          }
-        }
-      ]
+      "items": []
     },
     "chunk-12": {
       "label": "chunk-12",
       "engine": "tikz",
-      "status": "ok",
+      "status": "skipped",
       "options": {
-        "echo": false,
+        "echo": true,
         "output": true,
         "results": "verbatim",
         "warning": true,
@@ -403,23 +313,14 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-12.svg"
-            }
-          }
-        }
-      ]
+      "items": []
     },
     "chunk-13": {
       "label": "chunk-13",
       "engine": "tikz",
-      "status": "ok",
+      "status": "skipped",
       "options": {
-        "echo": false,
+        "echo": true,
         "output": true,
         "results": "verbatim",
         "warning": true,
@@ -438,23 +339,14 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-13.svg"
-            }
-          }
-        }
-      ]
+      "items": []
     },
     "chunk-14": {
       "label": "chunk-14",
       "engine": "tikz",
-      "status": "ok",
+      "status": "skipped",
       "options": {
-        "echo": false,
+        "echo": true,
         "output": true,
         "results": "verbatim",
         "warning": true,
@@ -473,23 +365,14 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-14.svg"
-            }
-          }
-        }
-      ]
+      "items": []
     },
     "chunk-15": {
       "label": "chunk-15",
       "engine": "tikz",
-      "status": "ok",
+      "status": "skipped",
       "options": {
-        "echo": false,
+        "echo": true,
         "output": true,
         "results": "verbatim",
         "warning": true,
@@ -508,23 +391,14 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-15.svg"
-            }
-          }
-        }
-      ]
+      "items": []
     },
     "chunk-16": {
       "label": "chunk-16",
       "engine": "tikz",
-      "status": "ok",
+      "status": "skipped",
       "options": {
-        "echo": false,
+        "echo": true,
         "output": true,
         "results": "verbatim",
         "warning": true,
@@ -543,23 +417,14 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-16.svg"
-            }
-          }
-        }
-      ]
+      "items": []
     },
     "chunk-17": {
       "label": "chunk-17",
       "engine": "tikz",
-      "status": "ok",
+      "status": "skipped",
       "options": {
-        "echo": false,
+        "echo": true,
         "output": true,
         "results": "verbatim",
         "warning": true,
@@ -578,23 +443,14 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-17.svg"
-            }
-          }
-        }
-      ]
+      "items": []
     },
     "chunk-18": {
       "label": "chunk-18",
       "engine": "tikz",
-      "status": "ok",
+      "status": "skipped",
       "options": {
-        "echo": false,
+        "echo": true,
         "output": true,
         "results": "verbatim",
         "warning": true,
@@ -613,23 +469,14 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-18.svg"
-            }
-          }
-        }
-      ]
+      "items": []
     },
     "chunk-19": {
       "label": "chunk-19",
       "engine": "tikz",
-      "status": "ok",
+      "status": "skipped",
       "options": {
-        "echo": false,
+        "echo": true,
         "output": true,
         "results": "verbatim",
         "warning": true,
@@ -648,23 +495,14 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-19.svg"
-            }
-          }
-        }
-      ]
+      "items": []
     },
     "chunk-20": {
       "label": "chunk-20",
       "engine": "tikz",
-      "status": "ok",
+      "status": "skipped",
       "options": {
-        "echo": false,
+        "echo": true,
         "output": true,
         "results": "verbatim",
         "warning": true,
@@ -683,23 +521,14 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-20.svg"
-            }
-          }
-        }
-      ]
+      "items": []
     },
     "chunk-21": {
       "label": "chunk-21",
       "engine": "tikz",
-      "status": "ok",
+      "status": "skipped",
       "options": {
-        "echo": false,
+        "echo": true,
         "output": true,
         "results": "verbatim",
         "warning": true,
@@ -718,23 +547,14 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-21.svg"
-            }
-          }
-        }
-      ]
+      "items": []
     },
     "chunk-22": {
       "label": "chunk-22",
       "engine": "tikz",
-      "status": "ok",
+      "status": "skipped",
       "options": {
-        "echo": false,
+        "echo": true,
         "output": true,
         "results": "verbatim",
         "warning": true,
@@ -753,23 +573,14 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-22.svg"
-            }
-          }
-        }
-      ]
+      "items": []
     },
     "chunk-23": {
       "label": "chunk-23",
       "engine": "tikz",
-      "status": "ok",
+      "status": "skipped",
       "options": {
-        "echo": false,
+        "echo": true,
         "output": true,
         "results": "verbatim",
         "warning": true,
@@ -788,23 +599,14 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-23.svg"
-            }
-          }
-        }
-      ]
+      "items": []
     },
     "chunk-24": {
       "label": "chunk-24",
       "engine": "tikz",
-      "status": "ok",
+      "status": "skipped",
       "options": {
-        "echo": false,
+        "echo": true,
         "output": true,
         "results": "verbatim",
         "warning": true,
@@ -823,23 +625,14 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-24.svg"
-            }
-          }
-        }
-      ]
+      "items": []
     },
     "chunk-25": {
       "label": "chunk-25",
       "engine": "tikz",
-      "status": "ok",
+      "status": "skipped",
       "options": {
-        "echo": false,
+        "echo": true,
         "output": true,
         "results": "verbatim",
         "warning": true,
@@ -858,23 +651,14 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-25.svg"
-            }
-          }
-        }
-      ]
+      "items": []
     },
     "chunk-26": {
       "label": "chunk-26",
       "engine": "tikz",
-      "status": "ok",
+      "status": "skipped",
       "options": {
-        "echo": false,
+        "echo": true,
         "output": true,
         "results": "verbatim",
         "warning": true,
@@ -893,16 +677,7 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-26.svg"
-            }
-          }
-        }
-      ]
+      "items": []
     },
     "chunk-27": {
       "label": "chunk-27",
@@ -958,16 +733,16 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": " (Intercept)            X \n-0.001956275  1.701925332"
+          "text": "(Intercept)           X \n0.001198811 1.700854823"
         }
       ]
     },
     "chunk-29": {
       "label": "chunk-29",
       "engine": "tikz",
-      "status": "ok",
+      "status": "skipped",
       "options": {
-        "echo": false,
+        "echo": true,
         "output": true,
         "results": "verbatim",
         "warning": true,
@@ -986,16 +761,7 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-29.svg"
-            }
-          }
-        }
-      ]
+      "items": []
     },
     "chunk-30": {
       "label": "chunk-30",
@@ -1025,16 +791,16 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "  (Intercept)             X \n-0.0007084591  1.4947636285"
+          "text": " (Intercept)            X \n-0.005598187  1.501850252"
         }
       ]
     },
     "chunk-31": {
       "label": "chunk-31",
       "engine": "tikz",
-      "status": "ok",
+      "status": "skipped",
       "options": {
-        "echo": false,
+        "echo": true,
         "output": true,
         "results": "verbatim",
         "warning": true,
@@ -1053,16 +819,7 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-31.svg"
-            }
-          }
-        }
-      ]
+      "items": []
     },
     "chunk-32": {
       "label": "chunk-32",
@@ -1118,7 +875,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": " (Intercept)            X \n-0.001037579  1.702867616"
+          "text": "(Intercept)           X \n 0.00189184  1.70041413"
         }
       ]
     },
@@ -1150,16 +907,16 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "(Intercept)           X           Z \n0.001234394 0.451622535 0.488258776"
+          "text": " (Intercept)            X            Z \n0.0004437392 0.4565570915 0.4866163308"
         }
       ]
     },
     "chunk-35": {
       "label": "chunk-35",
       "engine": "tikz",
-      "status": "ok",
+      "status": "skipped",
       "options": {
-        "echo": false,
+        "echo": true,
         "output": true,
         "results": "verbatim",
         "warning": true,
@@ -1178,16 +935,7 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-35.svg"
-            }
-          }
-        }
-      ]
+      "items": []
     },
     "chunk-36": {
       "label": "chunk-36",
@@ -1243,16 +991,16 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "(Intercept)           X          Z2 \n0.001738116 0.494500006 1.005319280"
+          "text": "(Intercept)           X          Z2 \n0.002248223 0.502959193 0.997896989"
         }
       ]
     },
     "chunk-38": {
       "label": "chunk-38",
       "engine": "tikz",
-      "status": "ok",
+      "status": "skipped",
       "options": {
-        "echo": false,
+        "echo": true,
         "output": true,
         "results": "verbatim",
         "warning": true,
@@ -1271,16 +1019,7 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "display",
-          "data": {
-            "image/svg+xml": {
-              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-38.svg"
-            }
-          }
-        }
-      ]
+      "items": []
     },
     "chunk-39": {
       "label": "chunk-39",
@@ -1362,12 +1101,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "\n\nTable: Results of eight linear regression models in a dataset where the true coefficient associated with variable $X$ is equal to 1.\n\n|Coefficients |M1  |M2  |M3  |M4   |M5  |M6   |M7   |M8   |\n|:------------|:---|:---|:---|:----|:---|:----|:----|:----|\n|Constant     |0.0 |0.0 |0.0 |0.0  |0.0 |0.0  |0.0  |0.0  |\n|$X$          |1.0 |1.5 |0.5 |-0.2 |0.0 |-0.2 |0.2  |-0.0 |\n|$Z_1$        |1.0 |    |    |     |1.0 |0.6  |     |0.5  |\n|$Z_2$        |    |    |0.5 |     |0.5 |     |-0.4 |-0.2 |\n|$Z_3$        |    |    |    |0.5  |    |0.4  |0.6  |0.5  |"
-        },
-        {
-          "type": "diagnostic",
-          "text": "package ‘ggplot2’ was built under R version 4.5.2\npackage ‘tibble’ was built under R version 4.5.2\npackage ‘tidyr’ was built under R version 4.5.2\npackage ‘readr’ was built under R version 4.5.2\npackage ‘purrr’ was built under R version 4.5.2\npackage ‘dplyr’ was built under R version 4.5.2\npackage ‘lubridate’ was built under R version 4.5.2\npackage ‘broom’ was built under R version 4.5.2",
-          "level": "warning"
+          "text": "\n\nTable: Results of eight linear regression models in a dataset where the true coefficient associated with variable $X$ is equal to 1.\n\n|Coefficients |M1  |M2  |M3  |M4   |M5   |M6   |M7   |M8   |\n|:------------|:---|:---|:---|:----|:----|:----|:----|:----|\n|Constant     |0.0 |0.0 |0.0 |0.0  |0.0  |0.0  |0.0  |0.0  |\n|$X$          |1.0 |1.5 |0.5 |-0.2 |-0.0 |-0.2 |0.2  |-0.0 |\n|$Z_1$        |1.0 |    |    |     |1.0  |0.6  |     |0.5  |\n|$Z_2$        |    |    |0.5 |     |0.5  |     |-0.4 |-0.2 |\n|$Z_3$        |    |    |    |0.5  |     |0.4  |0.6  |0.5  |"
         },
         {
           "type": "diagnostic",

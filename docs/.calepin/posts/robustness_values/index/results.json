@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.24",
+  "calepin_version": "0.0.32",
   "input": "posts/robustness_values/index.typ",
   "chunks": {
     "chunk-1": {
@@ -57,12 +57,12 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "        D \n-0.805952"
+          "text": "         D \n-0.7642594"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "        D \n-0.805952"
+          "text": "         D \n-0.7642594"
         }
       ]
     },
@@ -125,13 +125,7 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "diagnostic",
-          "text": "package ‘broom’ was built under R version 4.5.2",
-          "level": "warning"
-        }
-      ]
+      "items": []
     },
     "chunk-5": {
       "label": "chunk-5",
@@ -187,7 +181,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.2267569"
+          "text": "[1] 0.2159931"
         }
       ]
     },
@@ -219,7 +213,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.06242319"
+          "text": "[1] 0.05915334"
         }
       ]
     },
@@ -251,7 +245,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "Sensitivity Analysis to Unobserved Confounding\n\nModel Formula: Y ~ D\n\nNull hypothesis: q = 0.25 and reduce = TRUE \n\nUnadjusted Estimates of ' D ':\n  Coef. estimate: -0.80595 \n  Standard Error: 0.03126 \n  t-value: -6.44613 \n\nSensitivity Statistics:\n  Partial R2 of treatment with outcome: 0.06235 \n  Robustness Value, q = 0.25 : 0.06242 \n  Robustness Value, q = 0.25 alpha = 0.05 : 0.04387 \n\nFor more information, check summary."
+          "text": "Sensitivity Analysis to Unobserved Confounding\n\nModel Formula: Y ~ D\n\nNull hypothesis: q = 0.25 and reduce = TRUE \n\nUnadjusted Estimates of ' D ':\n  Coef. estimate: -0.76426 \n  Standard Error: 0.03133 \n  t-value: -6.09785 \n\nSensitivity Statistics:\n  Partial R2 of treatment with outcome: 0.05616 \n  Robustness Value, q = 0.25 : 0.05915 \n  Robustness Value, q = 0.25 alpha = 0.05 : 0.04053 \n\nFor more information, check summary."
         },
         {
           "type": "diagnostic",

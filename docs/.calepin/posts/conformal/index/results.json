@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.24",
+  "calepin_version": "0.0.32",
   "input": "posts/conformal/index.typ",
   "chunks": {
     "chunk-1": {
@@ -54,11 +54,6 @@
         "kind": null
       },
       "items": [
-        {
-          "type": "diagnostic",
-          "text": "package ‘ggplot2’ was built under R version 4.5.2",
-          "level": "warning"
-        },
         {
           "type": "diagnostic",
           "text": "Loading required package: SparseM",
@@ -120,17 +115,17 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] -1.864436  2.091074"
+          "text": "[1] -1.571169  2.284956"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1]  7.463007 11.823094"
+          "text": "[1]  7.901401 12.085137"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] -12.86152  16.32965"
+          "text": "[1] -27.58262  21.23747"
         }
       ]
     },
@@ -162,22 +157,22 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.950316"
+          "text": "[1] 0.949624"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.951096"
+          "text": "[1] 0.950039"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.950023"
+          "text": "[1] 0.950662"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.899928"
+          "text": "[1] 0.900802"
         }
       ]
     },

@@ -844,6 +844,49 @@ a:has(.calepin-nav-icon) {
   gap: 0.35rem;
 }
 
+/* ------------------------------------------------------------- Callouts */
+
+.calepin-callout {
+  --callout-accent: var(--calepin-callout-note-color);
+  margin: var(--calepin-block-gap, 1rem) 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--callout-accent);
+  border-left-width: 0.4rem;
+  border-radius: var(--calepin-radius-md, 0.5rem);
+  background: color-mix(in srgb, var(--callout-accent) 10%, var(--calepin-color-background));
+  color: var(--calepin-color-text);
+}
+
+.calepin-callout-title {
+  margin-bottom: 0.4rem;
+  color: var(--callout-accent);
+  font-weight: 700;
+}
+
+.calepin-callout-body > :last-child {
+  margin-bottom: 0;
+}
+
+.calepin-callout-note {
+  --callout-accent: var(--calepin-callout-note-color);
+}
+
+.calepin-callout-tip {
+  --callout-accent: var(--calepin-callout-tip-color);
+}
+
+.calepin-callout-important {
+  --callout-accent: var(--calepin-callout-important-color);
+}
+
+.calepin-callout-caution {
+  --callout-accent: var(--calepin-callout-caution-color);
+}
+
+.calepin-callout-warning {
+  --callout-accent: var(--calepin-callout-warning-color);
+}
+
 /* ------------------------------------------------------ Page navigation */
 
 .calepin-website-page-nav {
@@ -1458,7 +1501,7 @@ body:has(.academic-document-main .calepin-sidefigure) .academic-document-main {
     <div class="academic-page calepin-reading-page">
                 
         <main class="academic-main calepin-content" data-pagefind-body>
-            <h2 id="blog">Blog</h2><h3 id="posts">Posts</h3><table><tr><td><span style="white-space: nowrap">2024-11-29</span></td><td><a href="posts/money_and_power/index.html">Sample Size Calculations in `R`: Money vs. Power</a></td></tr><tr><td><span style="white-space: nowrap">2024-07-23</span></td><td><a href="posts/quarto_figures/index.html">Consistent figures in Quarto</a></td></tr><tr><td><span style="white-space: nowrap">2024-06-19</span></td><td><a href="posts/age_linear_discrete/index.html">What to do with age? Linear, Discrete, Both, or Spline</a></td></tr><tr><td><span style="white-space: nowrap">2023-08-05</span></td><td><a href="posts/acmq_en_06_dag/index.html">Directed Acyclic Graphs</a></td></tr><tr><td><span style="white-space: nowrap">2023-05-01</span></td><td><a href="posts/marginaleffects_priors/index.html">Prior Predictive Checks with `marginaleffects` and `brms`</a></td></tr><tr><td><span style="white-space: nowrap">2023-03-04</span></td><td><a href="posts/distribution_regression/index.html">Distribution regression in R</a></td></tr><tr><td><span style="white-space: nowrap">2023-01-24</span></td><td><a href="posts/non_linear_interactions/index.html">Notes on Hainmueller, Mummolo &amp; Xu: How Much Should we Trust Estimates from Multiplicative Interaction Models?</a></td></tr><tr><td><span style="white-space: nowrap">2023-01-13</span></td><td><a href="posts/dataverse_r/index.html">Which `R` packages do scientists use?</a></td></tr><tr><td><span style="white-space: nowrap">2022-09-09</span></td><td><a href="posts/conformal/index.html">Distribution-Free Prediction Intervals with Conformal Inference using `R`</a></td></tr><tr><td><span style="white-space: nowrap">2021-09-30</span></td><td><a href="posts/extendedtwfe/index.html">Staggered Difference-in-Differences with Two-Way Fixed Effects and Interactions</a></td></tr><tr><td><span style="white-space: nowrap">2021-09-05</span></td><td><a href="posts/vimbyobu/index.html">Analyzing data in the terminal with vim and byobu</a></td></tr><tr><td><span style="white-space: nowrap">2021-02-07</span></td><td><a href="posts/regression_adjustment/index.html">Regression adjustment in experiments</a></td></tr><tr><td><span style="white-space: nowrap">2021-02-04</span></td><td><a href="posts/declare_design/index.html">Simulation-based power calculations and model assessment with R and DeclareDesign</a></td></tr><tr><td><span style="white-space: nowrap">2021-01-24</span></td><td><a href="posts/frontdoor/index.html">Frontdoor adjustment for causal inference: A primer with examples in `R`</a></td></tr><tr><td><span style="white-space: nowrap">2021-01-22</span></td><td><a href="posts/robustness_values/index.html">Making Sense of Sensitivity: Extending Omitted Variable Bias</a></td></tr><tr><td><span style="white-space: nowrap">2021-01-15</span></td><td><a href="posts/marginal_structural_models/index.html">Marginal Structural Models: A Simulation With `R` and `data.table`</a></td></tr><tr><td><span style="white-space: nowrap">2020-12-27</span></td><td><a href="posts/dunning_kruger/index.html">Is Dunning-Kruger a statistical artefact?</a></td></tr><tr><td><span style="white-space: nowrap">2020-08-23</span></td><td><a href="posts/datatable_rowwise/index.html">Rowwise operations with data.table</a></td></tr><tr><td><span style="white-space: nowrap">2020-08-17</span></td><td><a href="posts/datatable_nesting/index.html">Nesting with data.table and tidyverse</a></td></tr><tr><td><span style="white-space: nowrap">2020-08-02</span></td><td><a href="posts/rethinking2/index.html">Statistical Rethinking 2 with Stan and the tidyverse</a></td></tr><tr><td><span style="white-space: nowrap">2020-08-02</span></td><td><a href="posts/dind/index.html">Event-study DiD with staggered treatment design</a></td></tr></table>
+            <h2 id="blog">Blog</h2><h3 id="posts">Posts</h3><table><tr><td><span style="white-space: nowrap">2025-05-23</span></td><td><a href="posts/dt_tb_df/index.html">`data.table` vs. `base` vs. `dplyr`</a></td></tr><tr><td><span style="white-space: nowrap">2024-11-29</span></td><td><a href="posts/money_and_power/index.html">Sample Size Calculations in `R`: Money vs. Power</a></td></tr><tr><td><span style="white-space: nowrap">2024-07-23</span></td><td><a href="posts/quarto_figures/index.html">Consistent figures in Quarto</a></td></tr><tr><td><span style="white-space: nowrap">2024-06-19</span></td><td><a href="posts/age_linear_discrete/index.html">What to do with age? Linear, Discrete, Both, or Spline</a></td></tr><tr><td><span style="white-space: nowrap">2023-08-05</span></td><td><a href="posts/acmq_en_06_dag/index.html">Directed Acyclic Graphs</a></td></tr><tr><td><span style="white-space: nowrap">2023-05-01</span></td><td><a href="posts/marginaleffects_priors/index.html">Prior Predictive Checks with `marginaleffects` and `brms`</a></td></tr><tr><td><span style="white-space: nowrap">2023-03-04</span></td><td><a href="posts/distribution_regression/index.html">Distribution regression in R</a></td></tr><tr><td><span style="white-space: nowrap">2023-01-24</span></td><td><a href="posts/non_linear_interactions/index.html">Notes on Hainmueller, Mummolo &amp; Xu: How Much Should we Trust Estimates from Multiplicative Interaction Models?</a></td></tr><tr><td><span style="white-space: nowrap">2023-01-13</span></td><td><a href="posts/dataverse_r/index.html">Which `R` packages do scientists use?</a></td></tr><tr><td><span style="white-space: nowrap">2022-09-09</span></td><td><a href="posts/conformal/index.html">Distribution-Free Prediction Intervals with Conformal Inference using `R`</a></td></tr><tr><td><span style="white-space: nowrap">2021-09-30</span></td><td><a href="posts/extendedtwfe/index.html">Staggered Difference-in-Differences with Two-Way Fixed Effects and Interactions</a></td></tr><tr><td><span style="white-space: nowrap">2021-09-05</span></td><td><a href="posts/vimbyobu/index.html">Analyzing data in the terminal with vim and byobu</a></td></tr><tr><td><span style="white-space: nowrap">2021-02-07</span></td><td><a href="posts/regression_adjustment/index.html">Regression adjustment in experiments</a></td></tr><tr><td><span style="white-space: nowrap">2021-02-04</span></td><td><a href="posts/declare_design/index.html">Simulation-based power calculations and model assessment with R and DeclareDesign</a></td></tr><tr><td><span style="white-space: nowrap">2021-01-24</span></td><td><a href="posts/frontdoor/index.html">Frontdoor adjustment for causal inference: A primer with examples in `R`</a></td></tr><tr><td><span style="white-space: nowrap">2021-01-22</span></td><td><a href="posts/robustness_values/index.html">Making Sense of Sensitivity: Extending Omitted Variable Bias</a></td></tr><tr><td><span style="white-space: nowrap">2021-01-15</span></td><td><a href="posts/marginal_structural_models/index.html">Marginal Structural Models: A Simulation With `R` and `data.table`</a></td></tr><tr><td><span style="white-space: nowrap">2020-12-27</span></td><td><a href="posts/dunning_kruger/index.html">Is Dunning-Kruger a statistical artefact?</a></td></tr><tr><td><span style="white-space: nowrap">2020-08-23</span></td><td><a href="posts/datatable_rowwise/index.html">Rowwise operations with data.table</a></td></tr><tr><td><span style="white-space: nowrap">2020-08-17</span></td><td><a href="posts/datatable_nesting/index.html">Nesting with data.table and tidyverse</a></td></tr><tr><td><span style="white-space: nowrap">2020-08-02</span></td><td><a href="posts/rethinking2/index.html">Statistical Rethinking 2 with Stan and the tidyverse</a></td></tr><tr><td><span style="white-space: nowrap">2020-08-02</span></td><td><a href="posts/dind/index.html">Event-study DiD with staggered treatment design</a></td></tr></table>
         </main>
     </div>
     

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.24",
+  "calepin_version": "0.0.32",
   "input": "posts/distribution_regression/index.typ",
   "chunks": {
     "chunk-1": {
@@ -53,13 +53,7 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "diagnostic",
-          "text": "package ‘ggplot2’ was built under R version 4.5.2",
-          "level": "warning"
-        }
-      ]
+      "items": []
     },
     "chunk-3": {
       "label": "chunk-3",
@@ -255,7 +249,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "\n       Hypothesis Estimate Std. Error     z Pr(>|z|)   S 2.5 % 97.5 %\n (FALSE) - (TRUE)    -1.18      0.499 -2.37    0.018 5.8 -2.16 -0.202\n\nType: response"
+          "text": "\n       Hypothesis Estimate Std. Error     z Pr(>|z|)   S 2.5 % 97.5 %\n (FALSE) - (TRUE)    -1.18      0.499 -2.36    0.018 5.8 -2.16 -0.202\n\nType: response"
         }
       ]
     },

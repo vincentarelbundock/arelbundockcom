@@ -44,6 +44,8 @@ block[ // start block
     tmp
   }
 
+  // tinytable align-figure before
+
   #table( // tinytable table start
     columns: (auto, auto, auto, auto, auto, auto, auto),
     stroke: none,
@@ -85,6 +87,8 @@ block[ // start block
     // tinytable footer after
 
   ) // end table
+
+  // tinytable align-figure after
 
 ] // end block
 ) // end figure

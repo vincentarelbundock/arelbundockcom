@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.24",
+  "calepin_version": "0.0.32",
   "input": "posts/dataverse_r/index.typ",
   "chunks": {
     "chunk-1": {
@@ -57,16 +57,16 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "      renv    ggplot2    anytime         DT       here   parallel  patchwork \n      TRUE       TRUE       TRUE       TRUE       TRUE       TRUE       TRUE \ndata.table \n      TRUE"
+          "text": "      renv    ggplot2    anytime         DT       here   parallel  patchwork \n     FALSE       TRUE       TRUE       TRUE       TRUE       TRUE       TRUE \ndata.table \n      TRUE"
         },
         {
           "type": "diagnostic",
-          "text": "package ‘renv’ was built under R version 4.5.2\npackage ‘ggplot2’ was built under R version 4.5.2\npackage ‘anytime’ was built under R version 4.5.2\npackage ‘data.table’ was built under R version 4.5.2",
+          "text": "there is no package called ‘renv’",
           "level": "warning"
         },
         {
           "type": "diagnostic",
-          "text": "Loading required package: renv\n\n\nAttaching package: ‘renv’\n\n\nThe following objects are masked from ‘package:stats’:\n\n    embed, update\n\n\nThe following objects are masked from ‘package:utils’:\n\n    history, upgrade\n\n\nThe following objects are masked from ‘package:base’:\n\n    autoload, load, remove, use\n\n\nLoading required package: ggplot2\n\nLoading required package: anytime\n\nLoading required package: DT\n\nLoading required package: here\n\nhere() starts at /Users/vincent/repos/arelbundockcom\n\nLoading required package: parallel\n\nLoading required package: patchwork\n\nLoading required package: data.table",
+          "text": "Loading required package: renv\n\nLoading required package: ggplot2\n\nLoading required package: anytime\n\nLoading required package: DT\n\nLoading required package: here\n\nhere() starts at /home/vincent/repos/arelbundockcom\n\nLoading required package: parallel\n\nLoading required package: patchwork\n\nLoading required package: data.table",
           "level": "message"
         }
       ]

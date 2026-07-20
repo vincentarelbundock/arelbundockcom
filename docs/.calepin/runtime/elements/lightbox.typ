@@ -1,5 +1,5 @@
 #import "../core/target.typ": _is-html, _is-query
-#import "../core/assets.typ": _resolve-asset-path
+#import "../core/assets.typ": _resolve-asset-href, _resolve-asset-path
 
 #let _dialog-close(label) = std.html.elem("button", attrs: (
   rel: "prev",
@@ -8,7 +8,8 @@
   "aria-label": label,
 ))
 
-#let lightbox-image(
+#let _lightbox-image(
+  config,
   id,
   src,
   alt,
@@ -20,8 +21,9 @@
     return none
   }
   if not _is-html() {
-    return image(_resolve-asset-path(src), width: width, alt: alt)
+    return image(_resolve-asset-path(src, config: config), width: width, alt: alt)
   }
+  let href = _resolve-asset-href(src, config: config)
 
   [
     #std.html.elem("div", attrs: (class: "calepin-screenshot-block"))[
@@ -32,7 +34,7 @@
         "aria-label": open-label,
       ))[
         #std.html.elem("img", attrs: (
-          src: src,
+          src: href,
           alt: alt,
           class: "calepin-screenshot-thumb__media",
         ))
@@ -49,7 +51,7 @@
         ]
         #std.html.elem("img", attrs: (
           class: "calepin-screenshot-dialog__media",
-          src: src,
+          src: href,
           alt: alt,
         ))
       ]
@@ -57,7 +59,10 @@
   ]
 }
 
-#let lightbox-video(
+#let lightbox-image(id, src, alt, ..args) = _lightbox-image(none, id, src, alt, ..args)
+
+#let _lightbox-video(
+  config,
   id,
   src,
   poster: none,
@@ -71,7 +76,7 @@
   if not _is-html() {
     if poster != none {
       return [
-        #image(_resolve-asset-path(poster), width: width)
+        #image(_resolve-asset-path(poster, config: config), width: width)
         #v(0.25em)
         #text(size: 0.82em, fill: luma(40%))[Video: #src]
       ]
@@ -87,15 +92,17 @@
     ]
   }
 
+  let href = _resolve-asset-href(src, config: config)
+
   let thumb-attrs = (
     class: "calepin-video-thumb__media",
-    src: src,
+    src: href,
     muted: "",
     playsinline: "",
     preload: "metadata",
   )
   if poster != none {
-    thumb-attrs.insert("poster", poster)
+    thumb-attrs.insert("poster", _resolve-asset-href(poster, config: config))
   }
 
   [
@@ -120,7 +127,7 @@
         ]
         #std.html.elem("video", attrs: (
           class: "calepin-video-dialog__media",
-          src: src,
+          src: href,
           muted: "",
           autoplay: "",
           controls: "",
@@ -131,3 +138,5 @@
     ]
   ]
 }
+
+#let lightbox-video(id, src, ..args) = _lightbox-video(none, id, src, ..args)

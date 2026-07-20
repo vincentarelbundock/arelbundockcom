@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.24",
+  "calepin_version": "0.0.32",
   "input": "posts/dunning_kruger/index.typ",
   "chunks": {
     "chunk-1": {
@@ -85,13 +85,7 @@
         "fig-layout-rows": null,
         "kind": null
       },
-      "items": [
-        {
-          "type": "diagnostic",
-          "text": "package ‘data.table’ was built under R version 4.5.2",
-          "level": "warning"
-        }
-      ]
+      "items": []
     },
     "chunk-4": {
       "label": "chunk-4",

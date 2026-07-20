@@ -353,6 +353,24 @@
     }
   },
   {
+    "href": "posts/dt_tb_df/index.html",
+    "language": "en",
+    "meta": {
+      "author": "Vincent Arel-Bundock",
+      "date": "2025-05-23",
+      "hidden": true,
+      "kind": "post",
+      "title": "`data.table` vs. `base` vs. `dplyr`"
+    },
+    "path": "posts/dt_tb_df/index.typ",
+    "pdf": null,
+    "title": "`data.table` vs. `base` vs. `dplyr`",
+    "translation_key": "posts/dt_tb_df/index",
+    "translations": {
+      "en": "posts/dt_tb_df/index.html"
+    }
+  },
+  {
     "href": "posts/dunning_kruger/index.html",
     "language": "en",
     "meta": {

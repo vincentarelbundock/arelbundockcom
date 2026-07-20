@@ -44,6 +44,8 @@ block[ // start block
     tmp
   }
 
+  // tinytable align-figure before
+
   #table( // tinytable table start
     columns: (auto, auto, auto, auto),
     stroke: none,
@@ -69,16 +71,18 @@ block[ // start block
     // tinytable header end
 
     // tinytable cell content after
-[(Intercept)], [-0.001], [2.414], [0.804],
-[], [(0.025)], [(0.022)], [(0.006)],
-[D], [0.997], [-0.806], [-0.601],
+[(Intercept)], [-0.018], [2.358], [0.789],
+[], [(0.024)], [(0.022)], [(0.006)],
+[D], [1.020], [-0.764], [-0.592],
 [], [(0.025)], [(0.031)], [(0.008)],
-[Z], [3.002], [], [],
+[Z], [3.014], [], [],
 [], [(0.025)], [], [],
 
     // tinytable footer after
 
   ) // end table
+
+  // tinytable align-figure after
 
 ] // end block
 ) // end figure

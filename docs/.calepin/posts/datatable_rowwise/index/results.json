@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.24",
+  "calepin_version": "0.0.32",
   "input": "posts/datatable_rowwise/index.typ",
   "chunks": {
     "chunk-1": {
@@ -84,11 +84,6 @@
           "type": "stream",
           "name": "stdout",
           "text": "       x     y\n   <int> <int>\n1:     9     1\n2:     2     4\n3:     3     9\n4:     1     6"
-        },
-        {
-          "type": "diagnostic",
-          "text": "package ‘data.table’ was built under R version 4.5.2",
-          "level": "warning"
         }
       ]
     },
@@ -456,12 +451,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "Unit: seconds\n    expr      min       lq     mean   median       uq      max neval cld\n f_map() 1.012496 1.031712 1.122165 1.050927 1.177000 1.303073     3   a\n  f_by() 1.047051 1.159400 1.264216 1.271749 1.372798 1.473847     3   a"
-        },
-        {
-          "type": "diagnostic",
-          "text": "less accurate nanosecond times to avoid potential integer overflows",
-          "level": "warning"
+          "text": "Unit: milliseconds\n    expr      min       lq     mean   median       uq      max neval cld\n f_map() 570.7124 572.6481 574.6828 574.5839 576.6679 578.7520     3   a\n  f_by() 555.6979 558.0519 592.6929 560.4059 611.1903 661.9748     3   a"
         }
       ]
     }
