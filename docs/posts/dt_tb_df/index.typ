@@ -9,7 +9,7 @@
 )
 
 #set document(title: [`data.table` vs. `base` vs. `dplyr`], author: "Vincent Arel-Bundock")
-#metadata((title: "`data.table` vs. `base` vs. `dplyr`", author: "Vincent Arel-Bundock", date: "2025-05-23", kind: "post", hidden: true)) <website-metadata>
+#metadata((title: "`data.table` vs. `base` vs. `dplyr`", author: "Vincent Arel-Bundock", date: "2025-05-23", kind: "post", hidden: true, toc: (enabled: true))) <website-metadata>
 
 #title()
 

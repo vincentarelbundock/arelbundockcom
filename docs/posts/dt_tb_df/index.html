@@ -1446,7 +1446,7 @@ body:has(.academic-document-main .calepin-sidefigure) .academic-document-main {
 
 
 
-<script id="calepin-website-source-data" type="application/json">"#import \"/.calepin/calepin.typ\" as calepin\n#show: calepin.document\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [`data.table` vs. `base` vs. `dplyr`], author: \"Vincent Arel-Bundock\")\n#metadata((title: \"`data.table` vs. `base` vs. `dplyr`\", author: \"Vincent Arel-Bundock\", date: \"2025-05-23\", kind: \"post\", hidden: true)) <website-metadata>\n\n#title()\n\n```r\n#| echo: false\n#| results: hide\n#| warning: false\n#| message: false\nlibrary(data.table)\nlibrary(dplyr)\n```\n\nThis page presents a side-by-side comparison of common data manipulation\noperations in R in three idioms: `data.table`, `base`, and `dplyr`. This\nallows you to compare syntax and understand how to accomplish tasks\nacross these popular frameworks.\n\nThis reference guide covers everything from basic filtering and sorting\nto advanced operations like joins and reshaping data. Many of these\nexamples were originally\n#link(\"https://atrebas.github.io/post/2019-03-03-datatable-dplyr/\")[crafted by Atrebas].\nThey were then reorganized and augmented with `base` examples by a team\nof contributors.\n\nTo begin, we create example data. The base `R` data frame is called\n`DF`, the `data.table` table is called `DT`, and the `dplyr` tibble is\ncalled `TB`. Data creation is wrapped in a `refresh_data()` function,\nwhich is called periodically throughout the document to ensure that the\ndata is reset after modifications.\n\n```r\n#| warning: false\n#| message: false\nrefresh_data = function() {\n    DT <<- data.table(\n        V1 = rep(1:2, 5)[-10],\n        V2 = 1:9,\n        V3 = c(0.5, 1.0, 1.5),\n        V4 = rep(LETTERS[1:3], 3)\n    )\n\n    DF <<- data.frame(\n        V1 = rep(1:2, 5)[-10],\n        V2 = 1:9,\n        V3 = c(0.5, 1.0, 1.5),\n        V4 = rep(LETTERS[1:3], 3)\n    )\n\n    TB <<- tibble(\n        V1 = rep(1:2, 5)[-10],\n        V2 = 1:9,\n        V3 = rep(c(0.5, 1.0, 1.5), 3),\n        V4 = rep(LETTERS[1:3], 3)\n    )\n}\n\nrefresh_data()\n```\n\nWhen using the `let()` and `set*()` functions or `:=` operator modifies\na `data.table` \"in place,\" which means that it does not copy the object\nat all. This is more efficient than re-assigning the entire data set.\nHowever, when modified in place, the data table will not be printed\nimmediately to the console after modification. You must call the object\nagain to see the changes.\n\n#include \"/posts/dt_tb_df/side_by_side_sections/filter.typ\"\n#include \"/posts/dt_tb_df/side_by_side_sections/sort.typ\"\n#include \"/posts/dt_tb_df/side_by_side_sections/select.typ\"\n#include \"/posts/dt_tb_df/side_by_side_sections/summarize.typ\"\n#include \"/posts/dt_tb_df/side_by_side_sections/modify.typ\"\n#include \"/posts/dt_tb_df/side_by_side_sections/chain.typ\"\n#include \"/posts/dt_tb_df/side_by_side_sections/join.typ\"\n#include \"/posts/dt_tb_df/side_by_side_sections/reshape.typ\"\n#include \"/posts/dt_tb_df/side_by_side_sections/set_operations.typ\"\n#include \"/posts/dt_tb_df/side_by_side_sections/read_write.typ\"\n"</script>
+<script id="calepin-website-source-data" type="application/json">"#import \"/.calepin/calepin.typ\" as calepin\n#show: calepin.document\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [`data.table` vs. `base` vs. `dplyr`], author: \"Vincent Arel-Bundock\")\n#metadata((title: \"`data.table` vs. `base` vs. `dplyr`\", author: \"Vincent Arel-Bundock\", date: \"2025-05-23\", kind: \"post\", hidden: true, toc: (enabled: true))) <website-metadata>\n\n#title()\n\n```r\n#| echo: false\n#| results: hide\n#| warning: false\n#| message: false\nlibrary(data.table)\nlibrary(dplyr)\n```\n\nThis page presents a side-by-side comparison of common data manipulation\noperations in R in three idioms: `data.table`, `base`, and `dplyr`. This\nallows you to compare syntax and understand how to accomplish tasks\nacross these popular frameworks.\n\nThis reference guide covers everything from basic filtering and sorting\nto advanced operations like joins and reshaping data. Many of these\nexamples were originally\n#link(\"https://atrebas.github.io/post/2019-03-03-datatable-dplyr/\")[crafted by Atrebas].\nThey were then reorganized and augmented with `base` examples by a team\nof contributors.\n\nTo begin, we create example data. The base `R` data frame is called\n`DF`, the `data.table` table is called `DT`, and the `dplyr` tibble is\ncalled `TB`. Data creation is wrapped in a `refresh_data()` function,\nwhich is called periodically throughout the document to ensure that the\ndata is reset after modifications.\n\n```r\n#| warning: false\n#| message: false\nrefresh_data = function() {\n    DT <<- data.table(\n        V1 = rep(1:2, 5)[-10],\n        V2 = 1:9,\n        V3 = c(0.5, 1.0, 1.5),\n        V4 = rep(LETTERS[1:3], 3)\n    )\n\n    DF <<- data.frame(\n        V1 = rep(1:2, 5)[-10],\n        V2 = 1:9,\n        V3 = c(0.5, 1.0, 1.5),\n        V4 = rep(LETTERS[1:3], 3)\n    )\n\n    TB <<- tibble(\n        V1 = rep(1:2, 5)[-10],\n        V2 = 1:9,\n        V3 = rep(c(0.5, 1.0, 1.5), 3),\n        V4 = rep(LETTERS[1:3], 3)\n    )\n}\n\nrefresh_data()\n```\n\nWhen using the `let()` and `set*()` functions or `:=` operator modifies\na `data.table` \"in place,\" which means that it does not copy the object\nat all. This is more efficient than re-assigning the entire data set.\nHowever, when modified in place, the data table will not be printed\nimmediately to the console after modification. You must call the object\nagain to see the changes.\n\n#include \"/posts/dt_tb_df/side_by_side_sections/filter.typ\"\n#include \"/posts/dt_tb_df/side_by_side_sections/sort.typ\"\n#include \"/posts/dt_tb_df/side_by_side_sections/select.typ\"\n#include \"/posts/dt_tb_df/side_by_side_sections/summarize.typ\"\n#include \"/posts/dt_tb_df/side_by_side_sections/modify.typ\"\n#include \"/posts/dt_tb_df/side_by_side_sections/chain.typ\"\n#include \"/posts/dt_tb_df/side_by_side_sections/join.typ\"\n#include \"/posts/dt_tb_df/side_by_side_sections/reshape.typ\"\n#include \"/posts/dt_tb_df/side_by_side_sections/set_operations.typ\"\n#include \"/posts/dt_tb_df/side_by_side_sections/read_write.typ\"\n"</script>
 </head><body>
     <header class="academic-topbar calepin-site-topbar">
         <nav class="academic-nav calepin-site-nav" aria-label="Site">
@@ -1496,8 +1496,91 @@ body:has(.academic-document-main .calepin-sidefigure) .academic-document-main {
             </div>
         </nav>
     </header>
-    <div class="academic-page calepin-reading-page">
+    <div class="academic-page calepin-reading-page has-toc">
                 
+        <aside class="calepin-website-toc">
+            <p class="calepin-website-toc-title">On this page</p>
+            <nav aria-label="On this page">
+                <ul>
+                    
+                    <li class="level-2"><a href="#filter">Filter</a></li>
+                    
+                    <li class="level-3"><a href="#integer-index">Integer index</a></li>
+                    
+                    <li class="level-3"><a href="#logical-index">Logical index</a></li>
+                    
+                    <li class="level-3"><a href="#unique">Unique</a></li>
+                    
+                    <li class="level-3"><a href="#missing-values">Missing values</a></li>
+                    
+                    <li class="level-3"><a href="#random-sample">Random sample</a></li>
+                    
+                    <li class="level-3"><a href="#other">Other</a></li>
+                    
+                    <li class="level-2"><a href="#sort">Sort</a></li>
+                    
+                    <li class="level-3"><a href="#rows">Rows</a></li>
+                    
+                    <li class="level-3"><a href="#columns">Columns</a></li>
+                    
+                    <li class="level-2"><a href="#select">Select</a></li>
+                    
+                    <li class="level-3"><a href="#keep">Keep</a></li>
+                    
+                    <li class="level-3"><a href="#drop">Drop</a></li>
+                    
+                    <li class="level-3"><a href="#rename">Rename</a></li>
+                    
+                    <li class="level-3"><a href="#advanced-selections">Advanced selections</a></li>
+                    
+                    <li class="level-2"><a href="#summarize">Summarize</a></li>
+                    
+                    <li class="level-3"><a href="#single-columns">Single columns</a></li>
+                    
+                    <li class="level-3"><a href="#multiple-columns">Multiple columns</a></li>
+                    
+                    <li class="level-3"><a href="#by-group">By group</a></li>
+                    
+                    <li class="level-2"><a href="#modify">Modify</a></li>
+                    
+                    <li class="level-3"><a href="#single-columns-2">Single columns</a></li>
+                    
+                    <li class="level-3"><a href="#multiple-columns-2">Multiple columns</a></li>
+                    
+                    <li class="level-3"><a href="#replace">Replace</a></li>
+                    
+                    <li class="level-3"><a href="#if-else-case">If, else, case</a></li>
+                    
+                    <li class="level-3"><a href="#modify-by-group">Modify by group</a></li>
+                    
+                    <li class="level-3"><a href="#advanced">Advanced</a></li>
+                    
+                    <li class="level-2"><a href="#chain-pipe">Chain (pipe)</a></li>
+                    
+                    <li class="level-2"><a href="#join">Join</a></li>
+                    
+                    <li class="level-3"><a href="#basic-joins">Basic Joins</a></li>
+                    
+                    <li class="level-2"><a href="#reshape">Reshape</a></li>
+                    
+                    <li class="level-3"><a href="#wide-to-long">Wide to long</a></li>
+                    
+                    <li class="level-3"><a href="#long-to-wide">Long to wide</a></li>
+                    
+                    <li class="level-3"><a href="#split-rows">Split rows</a></li>
+                    
+                    <li class="level-3"><a href="#split-columns">Split columns</a></li>
+                    
+                    <li class="level-3"><a href="#bind-rows">Bind rows</a></li>
+                    
+                    <li class="level-2"><a href="#set-operations">Set Operations</a></li>
+                    
+                    <li class="level-2"><a href="#read-and-write">Read and write</a></li>
+                    
+                </ul>
+            </nav>
+        </aside>
+        
         <main class="academic-main calepin-content" data-pagefind-body>
             <h1 id="data-table-vs-base-vs-dplyr"><code>data.table</code> vs. <code>base</code> vs. <code>dplyr</code></h1><p>This page presents a side-by-side comparison of common data manipulation operations in R in three idioms: <code>data.table</code>, <code>base</code>, and <code>dplyr</code>. This allows you to compare syntax and understand how to accomplish tasks across these popular frameworks.</p><p>This reference guide covers everything from basic filtering and sorting to advanced operations like joins and reshaping data. Many of these examples were originally <a href="https://atrebas.github.io/post/2019-03-03-datatable-dplyr/">crafted by Atrebas</a>. They were then reorganized and augmented with <code>base</code> examples by a team of contributors.</p><p>To begin, we create example data. The base <code>R</code> data frame is called <code>DF</code>, the <code>data.table</code> table is called <code>DT</code>, and the <code>dplyr</code> tibble is called <code>TB</code>. Data creation is wrapped in a <code>refresh_data()</code> function, which is called periodically throughout the document to ensure that the data is reset after modifications.</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-scope-1">refresh_data</span> <span class="calepin-syntax-scope-4">=</span> function() {
     DT <span class="calepin-syntax-scope-4">&lt;&lt;-</span> <span class="calepin-syntax-scope-1">data.table</span>(

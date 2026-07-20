@@ -360,7 +360,10 @@
       "date": "2025-05-23",
       "hidden": true,
       "kind": "post",
-      "title": "`data.table` vs. `base` vs. `dplyr`"
+      "title": "`data.table` vs. `base` vs. `dplyr`",
+      "toc": {
+        "enabled": true
+      }
     },
     "path": "posts/dt_tb_df/index.typ",
     "pdf": null,
