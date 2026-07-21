@@ -1,11 +1,12 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.32",
+  "calepin_version": "0.0.33",
   "input": "posts/dind/index.typ",
   "chunks": {
     "chunk-1": {
       "label": "chunk-1",
       "engine": "r",
+      "source": "noalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n",
       "status": "ok",
       "options": {
         "echo": false,
@@ -32,6 +33,7 @@
     "chunk-2": {
       "label": "chunk-2",
       "engine": "r",
+      "source": "library(data.table)\nlibrary(fixest)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -58,6 +60,7 @@
     "chunk-3": {
       "label": "chunk-3",
       "engine": "r",
+      "source": "make_data = function() {\n\n  # unit fixed effects\n  unit = data.table(\n    unit    = 1:1000,\n    unit_fe = rnorm(1000, 0, 1),                # unit fe\n    state   = sample(1:40, 1000, replace=TRUE), # state id\n    mu      = rnorm(1000, .3, .2)               # treatment effect\n  )                \n\n  # year fixed effects\n  year = data.table(\n    year    = 1980:2010,\n    year_fe = rnorm(31, 0, 1)\n  )\n\n  # treatment groups by state\n  treat_taus = data.table(\n    state       = sample(1:40, 40),\n    cohort_year = sort(rep(c(1986, 1992, 1998, 2004), 10))\n  )\n\n  # full interaction of unit X year\n  out = CJ(\n    unit = 1:1000,\n    year = 1980:2010\n  )\n  out = merge(out, unit, by=\"unit\")\n  out = merge(out, year, by=\"year\")\n  out = merge(out, treat_taus, by=\"state\")\n\n  # error term, treatment indicator, and treatment effects\n  out[, error := rnorm(31000, 0, .5)][\n      , treat := fifelse(year >= cohort_year, 1, 0)][\n      , tau   := fifelse(treat == 1, mu, 0)]\n\n  # cumulative treatment effects\n  setkey(out, unit, year)\n  out[, tau_cum := cumsum(tau), by=\"unit\"]\n\n  # dependent variable\n  out[, dep_var := unit_fe + year_fe + tau_cum + error]\n\n  return(out)\n\n}\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -84,6 +87,7 @@
     "chunk-4": {
       "label": "chunk-4",
       "engine": "r",
+      "source": "dat = make_data()\n\n# empty plot window\nplot(0,\n     type = \"n\",\n     ylim = c(-8, 20),\n     xlim = c(1980, 2010),\n     xlab = \"\",\n     ylab = \"Outcome variable\")\n\n# one line per firm\nfor (i in 1:1000) {\n  lines(x   = dat[unit==i]$year,\n        y   = dat[unit==i]$dep_var,\n        col = adjustcolor(\"grey\", alpha=.1))\n}\n\n# means by treatment cohort\ncohorts = dat[, .(dep_var = mean(dep_var)), by=.(cohort_year, year)]\n\nyears <- c(\n  \"#CC6677\" = 1986,\n  \"#332288\" = 1992,\n  \"#DDCC77\" = 1998,\n  \"#117733\" = 2004\n) \n\nfor (y in years) {\n  abline(v   = y,\n         col = names(years)[years==y],\n         lwd = 3)\n  lines(x   = cohorts[cohort_year==y]$year,\n        y   = cohorts[cohort_year==y]$dep_var,\n        col = names(years)[years==y],\n        lwd = 3)\n}\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -135,6 +139,7 @@
     "chunk-5": {
       "label": "chunk-5",
       "engine": "r",
+      "source": "# simulate data\ndat = make_data()\n\n# drop 2004 treatment\ndat = dat[year <= 2003]\n\n# years since/to treatment\ndat[, rel_year := year - cohort_year]\nmin_year = dat[cohort_year==2004, min(rel_year)]\nmax_year = dat[cohort_year==2004, max(rel_year)]\n\n# identification requires dropping two dummies\n# dat[, rel_year := fifelse(!rel_year %in% c(min_year, -1), as.character(rel_year), \"omitted\")][\n    # , rel_year := factor(rel_year)][\n    # , rel_year := relevel(rel_year, ref=c(\"omitted\")]\ndat[, rel_year := factor(rel_year, sort(unique(rel_year)))]\n\n# regression model\nf = dep_var ~ rel_year | unit + year\nmod = feols(f, data=dat)\n\n# clean results\nout = data.table(\"term\" = names(coef(mod)), \"estimate\" = coef(mod))\nout = out[ , term := as.numeric(gsub(\".*year\", \"\", term))]\nout = out[term %in% -5:5]\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -160,12 +165,12 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "Key: <unit, year>\n       state  year  unit    unit_fe        mu    year_fe cohort_year\n       <int> <int> <int>      <num>     <num>      <num>       <num>\n    1:    11  1980     1 0.09204139 0.2865072  1.0296714        2004\n    2:    11  1981     1 0.09204139 0.2865072  0.2231912        2004\n    3:    11  1982     1 0.09204139 0.2865072 -1.1833793        2004\n    4:    11  1983     1 0.09204139 0.2865072 -0.1070482        2004\n    5:    11  1984     1 0.09204139 0.2865072  0.9661864        2004\n   ---                                                              \n23996:    33  1999  1000 1.35567331 0.5557145  0.4091998        1986\n23997:    33  2000  1000 1.35567331 0.5557145  0.8133262        1986\n23998:    33  2001  1000 1.35567331 0.5557145 -0.2199498        1986\n23999:    33  2002  1000 1.35567331 0.5557145 -0.8881091        1986\n24000:    33  2003  1000 1.35567331 0.5557145  0.9801480        1986\n             error treat       tau   tau_cum     dep_var rel_year\n             <num> <num>     <num>     <num>       <num>    <num>\n    1: -1.14766475     0 0.0000000  0.000000 -0.02595199      -24\n    2:  0.14430514     0 0.0000000  0.000000  0.45953768      -23\n    3:  0.44479081     0 0.0000000  0.000000 -0.64654710      -22\n    4:  0.09737011     0 0.0000000  0.000000  0.08236332      -21\n    5:  0.43538712     0 0.0000000  0.000000  1.49361495      -20\n   ---                                                           \n23996: -0.39892913     1 0.5557145  7.780003  9.14594668       13\n23997: -0.45547797     1 0.5557145  8.335717 10.04923872       14\n23998:  0.06284480     1 0.5557145  8.891432 10.08999993       15\n23999:  0.32017041     1 0.5557145  9.447146 10.23488078       16\n24000:  0.13000043     1 0.5557145 10.002861 12.46868238       17"
+          "text": "Key: <unit, year>\n       state  year  unit   unit_fe          mu     year_fe cohort_year\n       <int> <int> <int>     <num>       <num>       <num>       <num>\n    1:    21  1980     1  1.330169  0.18608572 -1.17828960        1986\n    2:    21  1981     1  1.330169  0.18608572 -1.49936785        1986\n    3:    21  1982     1  1.330169  0.18608572 -1.14006289        1986\n    4:    21  1983     1  1.330169  0.18608572  0.13238495        1986\n    5:    21  1984     1  1.330169  0.18608572  0.02278451        1986\n   ---                                                                \n23996:    24  1999  1000 -0.148029 -0.03488289 -0.90645409        1992\n23997:    24  2000  1000 -0.148029 -0.03488289 -0.79801337        1992\n23998:    24  2001  1000 -0.148029 -0.03488289 -1.24629615        1992\n23999:    24  2002  1000 -0.148029 -0.03488289 -2.02311070        1992\n24000:    24  2003  1000 -0.148029 -0.03488289  1.66842492        1992\n             error treat         tau    tau_cum    dep_var rel_year\n             <num> <num>       <num>      <num>      <num>    <num>\n    1: -0.92759857     0  0.00000000  0.0000000 -0.7757188       -6\n    2:  1.09009908     0  0.00000000  0.0000000  0.9209006       -5\n    3: -0.38760411     0  0.00000000  0.0000000 -0.1974976       -4\n    4:  0.23688018     0  0.00000000  0.0000000  1.6994345       -3\n    5: -0.04173441     0  0.00000000  0.0000000  1.3112195       -2\n   ---                                                             \n23996: -0.65549519     1 -0.03488289 -0.2790631 -1.9890414        7\n23997: -0.06572098     1 -0.03488289 -0.3139460 -1.3257093        8\n23998: -0.49517770     1 -0.03488289 -0.3488289 -2.2383317        9\n23999:  0.56918943     1 -0.03488289 -0.3837118 -1.9856620       10\n24000:  0.12323341     1 -0.03488289 -0.4185946  1.2250347       11"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "Key: <unit, year>\nIndex: <cohort_year>\n       state  year  unit    unit_fe        mu    year_fe cohort_year\n       <int> <int> <int>      <num>     <num>      <num>       <num>\n    1:    11  1980     1 0.09204139 0.2865072  1.0296714        2004\n    2:    11  1981     1 0.09204139 0.2865072  0.2231912        2004\n    3:    11  1982     1 0.09204139 0.2865072 -1.1833793        2004\n    4:    11  1983     1 0.09204139 0.2865072 -0.1070482        2004\n    5:    11  1984     1 0.09204139 0.2865072  0.9661864        2004\n   ---                                                              \n23996:    33  1999  1000 1.35567331 0.5557145  0.4091998        1986\n23997:    33  2000  1000 1.35567331 0.5557145  0.8133262        1986\n23998:    33  2001  1000 1.35567331 0.5557145 -0.2199498        1986\n23999:    33  2002  1000 1.35567331 0.5557145 -0.8881091        1986\n24000:    33  2003  1000 1.35567331 0.5557145  0.9801480        1986\n             error treat       tau   tau_cum     dep_var rel_year\n             <num> <num>     <num>     <num>       <num>   <fctr>\n    1: -1.14766475     0 0.0000000  0.000000 -0.02595199      -24\n    2:  0.14430514     0 0.0000000  0.000000  0.45953768      -23\n    3:  0.44479081     0 0.0000000  0.000000 -0.64654710      -22\n    4:  0.09737011     0 0.0000000  0.000000  0.08236332      -21\n    5:  0.43538712     0 0.0000000  0.000000  1.49361495      -20\n   ---                                                           \n23996: -0.39892913     1 0.5557145  7.780003  9.14594668       13\n23997: -0.45547797     1 0.5557145  8.335717 10.04923872       14\n23998:  0.06284480     1 0.5557145  8.891432 10.08999993       15\n23999:  0.32017041     1 0.5557145  9.447146 10.23488078       16\n24000:  0.13000043     1 0.5557145 10.002861 12.46868238       17"
+          "text": "Key: <unit, year>\nIndex: <cohort_year>\n       state  year  unit   unit_fe          mu     year_fe cohort_year\n       <int> <int> <int>     <num>       <num>       <num>       <num>\n    1:    21  1980     1  1.330169  0.18608572 -1.17828960        1986\n    2:    21  1981     1  1.330169  0.18608572 -1.49936785        1986\n    3:    21  1982     1  1.330169  0.18608572 -1.14006289        1986\n    4:    21  1983     1  1.330169  0.18608572  0.13238495        1986\n    5:    21  1984     1  1.330169  0.18608572  0.02278451        1986\n   ---                                                                \n23996:    24  1999  1000 -0.148029 -0.03488289 -0.90645409        1992\n23997:    24  2000  1000 -0.148029 -0.03488289 -0.79801337        1992\n23998:    24  2001  1000 -0.148029 -0.03488289 -1.24629615        1992\n23999:    24  2002  1000 -0.148029 -0.03488289 -2.02311070        1992\n24000:    24  2003  1000 -0.148029 -0.03488289  1.66842492        1992\n             error treat         tau    tau_cum    dep_var rel_year\n             <num> <num>       <num>      <num>      <num>   <fctr>\n    1: -0.92759857     0  0.00000000  0.0000000 -0.7757188       -6\n    2:  1.09009908     0  0.00000000  0.0000000  0.9209006       -5\n    3: -0.38760411     0  0.00000000  0.0000000 -0.1974976       -4\n    4:  0.23688018     0  0.00000000  0.0000000  1.6994345       -3\n    5: -0.04173441     0  0.00000000  0.0000000  1.3112195       -2\n   ---                                                             \n23996: -0.65549519     1 -0.03488289 -0.2790631 -1.9890414        7\n23997: -0.06572098     1 -0.03488289 -0.3139460 -1.3257093        8\n23998: -0.49517770     1 -0.03488289 -0.3488289 -2.2383317        9\n23999:  0.56918943     1 -0.03488289 -0.3837118 -1.9856620       10\n24000:  0.12323341     1 -0.03488289 -0.4185946  1.2250347       11"
         },
         {
           "type": "diagnostic",
@@ -177,6 +182,7 @@
     "chunk-6": {
       "label": "chunk-6",
       "engine": "r",
+      "source": "# event study estimates\nplot(x    = out$term,\n     y    = out$estimate, \n     pch=20,\n     xlim = c(-5, 5),\n     ylim = c(-.5, 1.5),\n     xlab = \"Relative time\",\n     ylab = \"Estimate\")\n\n# truth\ntruth = data.table(term=-5:5)\ntruth[, estimate := fifelse(term >= 0, (term + 1) * .3, 0)]\nlines(x   = truth$term,\n      y   = truth$estimate,\n      col = \"#CC6677\",\n      lty = \"dashed\")\n",
       "status": "ok",
       "options": {
         "echo": true,

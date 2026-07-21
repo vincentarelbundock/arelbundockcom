@@ -24,6 +24,18 @@ DF[3:4,]
 TB |> slice(3:4)
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.slice(2, 2)
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.iloc[2:4]
+```
+  ]
 ]
 
 Negative indices exclude the specified rows.
@@ -44,6 +56,18 @@ DF[-(3:7),]
   #calepin.elements.tab("dplyr")[
 ```r
 TB |> slice(-(3:7))
+```
+  ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.filter(~pl.int_range(pl.len()).is_between(2, 6))
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.drop(PD.index[2:7])
 ```
   ]
 ]
@@ -76,6 +100,22 @@ TB |> filter(V4 %in% c("A", "C"))
 TB |> filter(grepl("A|C", V4))
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.filter(pl.col("V2") > 5)
+PL.filter(pl.col("V4").is_in(["A", "C"]))
+PL.filter(pl.col("V4").str.contains("A|C"))
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.loc[PD["V2"] > 5]
+PD.loc[PD["V4"].isin(["A", "C"])]
+PD.loc[PD["V4"].str.contains("A|C")]
+```
+  ]
 ]
 
 Filter rows based on multiple conditions.
@@ -96,6 +136,18 @@ subset(DF, V1 == 1 & V4 == "A")
   #calepin.elements.tab("dplyr")[
 ```r
 TB |> filter(V1 == 1, V4 == "A")
+```
+  ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.filter(pl.col("V1") == 1, pl.col("V4") == "A")
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.loc[(PD["V1"] == 1) & (PD["V4"] == "A")]
 ```
   ]
 ]
@@ -123,6 +175,20 @@ TB |> distinct()
 TB |> distinct(V1, V4, .keep_all = TRUE)
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.unique(maintain_order=True)
+PL.unique(subset=["V1", "V4"], maintain_order=True)
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.drop_duplicates()
+PD.drop_duplicates(subset=["V1", "V4"])
+```
+  ]
 ]
 
 == Missing values
@@ -145,6 +211,18 @@ DF[complete.cases(DF[, 1:4]), ]
   #calepin.elements.tab("dplyr")[
 ```r
 TB |> tidyr::drop_na(1:4)
+```
+  ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.drop_nulls(subset=["V1", "V2", "V3", "V4"])
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.dropna(subset=["V1", "V2", "V3", "V4"])
 ```
   ]
 ]
@@ -172,6 +250,20 @@ DF[sample(nrow(DF), nrow(DF) / 2), ]
 ```r
 TB |> slice_sample(n = 3)
 TB |> slice_sample(prop = 0.5)
+```
+  ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.sample(n=3)
+PL.sample(fraction=0.5)
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.sample(n=3)
+PD.sample(frac=0.5)
 ```
   ]
 ]
@@ -205,6 +297,22 @@ TB |> filter(grepl("^B", V4))
 TB |> filter(dplyr::between(V2, 3, 5))
 TB |> filter(V2 > 3 & V2 < 5)
 TB |> filter(V2 >= -1:1 & V2 <= 1:3)
+```
+  ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.filter(pl.col("V4").str.starts_with("B"))
+PL.filter(pl.col("V2").is_between(3, 5))
+PL.filter(pl.col("V2").is_between(3, 5, closed="none"))
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.loc[PD["V4"].str.startswith("B")]
+PD.loc[PD["V2"].between(3, 5)]
+PD.loc[PD["V2"].between(3, 5, inclusive="neither")]
 ```
   ]
 ]

@@ -1,11 +1,12 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.32",
+  "calepin_version": "0.0.33",
   "input": "posts/declare_design/index.typ",
   "chunks": {
     "chunk-1": {
       "label": "chunk-1",
       "engine": "r",
+      "source": "noalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n",
       "status": "ok",
       "options": {
         "echo": false,
@@ -32,6 +33,7 @@
     "chunk-2": {
       "label": "chunk-2",
       "engine": "r",
+      "source": "library(future.apply)\nplan(multicore, workers = 7)\n",
       "status": "ok",
       "options": {
         "echo": false,
@@ -64,6 +66,7 @@
     "chunk-3": {
       "label": "chunk-3",
       "engine": "r",
+      "source": "library(DeclareDesign)\nlibrary(tidyverse)\nset.seed(924033)\n\npopulation = declare_population(\n  N = 100, \n  e = rnorm(N),\n  W = rnorm(N))\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -96,6 +99,7 @@
     "chunk-4": {
       "label": "chunk-4",
       "engine": "r",
+      "source": "population() %>% \n  head()\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -128,6 +132,7 @@
     "chunk-5": {
       "label": "chunk-5",
       "engine": "r",
+      "source": "assignment = declare_assignment(Z = conduct_ra(N = N, prob = 0.45))\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -154,6 +159,7 @@
     "chunk-6": {
       "label": "chunk-6",
       "engine": "r",
+      "source": "population() %>% \n  assignment() %>%\n  head()\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -186,6 +192,7 @@
     "chunk-7": {
       "label": "chunk-7",
       "engine": "r",
+      "source": "potential_outcomes = declare_potential_outcomes(\n  Y ~ 0.31416 * Z + W + e,\n  conditions = list(Z = 0:1)\n)\n\npopulation() %>% \n  assignment() %>%\n  potential_outcomes() %>%\n  head()\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -218,6 +225,7 @@
     "chunk-8": {
       "label": "chunk-8",
       "engine": "r",
+      "source": "inquiry = declare_inquiry(\n  mean(Y_Z_1 - Y_Z_0)) \n\npopulation() %>% \n  assignment() %>%\n  potential_outcomes() %>% \n  inquiry()\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -250,6 +258,7 @@
     "chunk-9": {
       "label": "chunk-9",
       "engine": "r",
+      "source": "estimator = declare_estimator(\n  formula = Y ~ Z, \n  model = lm)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -276,6 +285,7 @@
     "chunk-10": {
       "label": "chunk-10",
       "engine": "r",
+      "source": "design = population +\n         assignment +\n         potential_outcomes +\n         declare_reveal(Y, Z) +\n         inquiry +\n         estimator\n\ndiagnose_design(design)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -301,13 +311,14 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 3 secs. Diagnosand estimates with bootstrapped standard errors in parentheses (100 replicates).\n\n Design Inquiry Estimator Term N Sims Mean Estimand Mean Estimate   Bias\n design inquiry estimator    Z    500          0.31          0.31  -0.00\n                                             (0.00)        (0.02) (0.02)\n SD Estimate   RMSE  Power Coverage\n        0.30   0.30   0.19     0.94\n      (0.01) (0.01) (0.02)   (0.01)"
+          "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 6 secs. Diagnosand estimates with bootstrapped standard errors in parentheses (100 replicates).\n\n Design Inquiry Estimator Term N Sims Mean Estimand Mean Estimate   Bias\n design inquiry estimator    Z    500          0.31          0.31  -0.00\n                                             (0.00)        (0.02) (0.02)\n SD Estimate   RMSE  Power Coverage\n        0.30   0.30   0.19     0.94\n      (0.01) (0.01) (0.02)   (0.01)"
         }
       ]
     },
     "chunk-11": {
       "label": "chunk-11",
       "engine": "r",
+      "source": "design = \n  declare_population(N = 100, e = rnorm(N), W = rnorm(N)) +\n  declare_assignment(assignment_variable = \"Z\", prob = 0.45) +\n  declare_potential_outcomes(Y ~ 0.31416 * Z + W + e) +\n  declare_inquiry(mean(Y_Z_1 - Y_Z_0)) +\n  declare_estimator(formula = Y ~ Z, model = lm)\n\ndiagnose_design(design)\n",
       "status": "skipped",
       "options": {
         "echo": true,
@@ -334,6 +345,7 @@
     "chunk-12": {
       "label": "chunk-12",
       "engine": "r",
+      "source": "estimator = declare_estimator(\n  formula = Y ~ Z, \n  model = lm, \n  label = \"LM\")\n\nestimator_w = declare_estimator(\n  formula = Y ~ Z + W, \n  model = lm, \n  label = \"LM w/ W\")\n\ndesign = population +\n         assignment +\n         potential_outcomes +\n         declare_reveal(Y, Z) +\n         inquiry +\n         estimator +\n         estimator_w\n\ndiagnose_design(design)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -366,6 +378,7 @@
     "chunk-13": {
       "label": "chunk-13",
       "engine": "r",
+      "source": "population = declare_population(\n  N = 1000,\n  W = rbinom(N, 1, .5),\n  e = rnorm(N))\n\n\npotential_outcomes = declare_potential_outcomes(\n  Y ~ 0.31416 * Z + 2 * W + e)\n\nestimand = declare_inquiry(\n  mean(Y_Z_1 - Y_Z_0))\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -392,6 +405,7 @@
     "chunk-14": {
       "label": "chunk-14",
       "engine": "r",
+      "source": "assignment = declare_assignment(\n  Z = conduct_ra(N = N, prob = .5))\n\nassignment_block = declare_assignment(\n  Z = block_ra(blocks = W, prob = .5))\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -418,6 +432,7 @@
     "chunk-15": {
       "label": "chunk-15",
       "engine": "r",
+      "source": "estimator = declare_estimator(\n  formula = Y ~ Z, \n  model = lm, \n  label = \"LM\")\n\nestimator_control = declare_estimator(\n  formula = Y ~ Z + W, \n  model = lm, \n  term = \"Z\", \n  label = \"LM + control\")\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -444,6 +459,7 @@
     "chunk-16": {
       "label": "chunk-16",
       "engine": "r",
+      "source": "design = population +\n         assignment + \n         potential_outcomes +\n         declare_reveal(Y, Z) +\n         estimand +\n         estimator +\n         estimator_control\n\ndesign_block = replace_step(\n  design, assignment, assignment_block)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -470,6 +486,7 @@
     "chunk-17": {
       "label": "chunk-17",
       "engine": "r",
+      "source": "sims = simulate_design(design, design_block) \n\nggplot(sims, aes(estimate)) +\n  geom_histogram() +\n  geom_vline(xintercept = 0.31416, color = \"red\") +\n  facet_grid(~design + estimator) +\n  theme_minimal()\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -510,6 +527,7 @@
     "chunk-18": {
       "label": "chunk-18",
       "engine": "r",
+      "source": "population_total = declare_population(\n  block = add_level(N = 1),\n  cluster = add_level(N = 1000),\n  subject = add_level(\n    N = 50,\n    latent = draw_normal_icc(mean = 0, N = N, clusters = cluster, ICC = 0.5),\n    Y = draw_ordered(x = latent, breaks = qnorm(seq(0, 1, length.out = 10)))))\n\npopulation_total() %>% \n  head\n\npopulation_total() %>%\n  nrow\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -547,6 +565,7 @@
     "chunk-19": {
       "label": "chunk-19",
       "engine": "r",
+      "source": "population_fixed = population_total()\n\npopulation = declare_population(\n  data = population_fixed)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -573,6 +592,7 @@
     "chunk-20": {
       "label": "chunk-20",
       "engine": "r",
+      "source": "sampling_stage1 <- declare_sampling(\n  Population = draw_rs(N = N, strata = block, clusters = cluster, n = 30),\n  filter = Population == 1)\n\nsampling_stage2 <- declare_sampling(\n  Cluster = draw_rs(N = N, strata = cluster, n = 20),\n  filter = Cluster == 1)\n\npopulation() %>%\n  sampling_stage1 %>%\n  sampling_stage2 %>%\n  nrow\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -605,6 +625,7 @@
     "chunk-21": {
       "label": "chunk-21",
       "engine": "r",
+      "source": "estimand = declare_inquiry(\n  mean(Y), label = \"Ybar\")\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -631,6 +652,7 @@
     "chunk-22": {
       "label": "chunk-22",
       "engine": "r",
+      "source": "estimator_cluster = declare_estimator(\n  formula = Y ~ 1, \n  model = lm_robust, \n  clusters = cluster,\n  label = \"Clustered\")\n\nestimator_classical = declare_estimator(\n  formula = Y ~ 1, \n  model = lm,\n  label = \"Classical\")\n\ndesign = \n  population + \n  sampling_stage1 + \n  sampling_stage2 + \n  estimand + \n  estimator_classical + \n  estimator_cluster\n\nsim = simulate_design(design)\n\nsim %>%\n  mutate(Covered = conf.low < 5 & conf.high > 5) %>%\n  arrange(estimator, conf.low) %>%\n  mutate(sim_ID = factor(sim_ID, unique(sim_ID))) %>%\n  ggplot(aes(x = sim_ID, ymin = conf.low, ymax = conf.high, color = Covered)) +\n    geom_linerange() +\n    geom_hline(yintercept = 5, color = \"red\") +\n    facet_wrap(~estimator) +\n    theme_minimal() +\n    theme(axis.text.x = element_blank(),\n          axis.ticks.x = element_blank(),\n          panel.grid = element_blank()) +\n    scale_colour_grey() +\n    xlab(\"500 Simulations\")\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -666,6 +688,7 @@
     "chunk-23": {
       "label": "chunk-23",
       "engine": "r",
+      "source": "estimand = declare_inquiry(\n  handler = function(data) {\n    data.frame(\n      estimand_label = \"ATE\",\n      estimand = mean(data$Y_Z_1 - data$Y_Z_0)\n    )\n  },\n  label = \"ATE\")\n",
       "status": "skipped",
       "options": {
         "echo": true,
@@ -692,6 +715,7 @@
     "chunk-24": {
       "label": "chunk-24",
       "engine": "r",
+      "source": "estimator = declare_estimator(\n  handler = label_estimator(function(data) {\n    mod = lm(Y ~ Z, data)\n    out = broom::tidy(mod, conf.int = TRUE)\n    out[out$term == \"Z\",]\n  }),\n  label = \"LM\")\n",
       "status": "skipped",
       "options": {
         "echo": true,

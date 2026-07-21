@@ -87,4 +87,30 @@ full_join(x, y, by = "Id")
 anti_join(x, y, by = "Id")
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+x = pl.DataFrame({"Id": ["A", "B", "C", "C"], "X1": [1, 3, 5, 7]})
+y = pl.DataFrame({"Id": ["A", "B", "B", "D"], "Y1": [1, 3, 5, 7]})
+
+x.join(y, on="Id", how="left")
+x.join(y, on="Id", how="right")
+x.join(y, on="Id", how="inner")
+x.join(y, on="Id", how="full", coalesce=True)
+x.join(y, on="Id", how="anti")
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+x = pd.DataFrame({"Id": ["A", "B", "C", "C"], "X1": [1, 3, 5, 7]})
+y = pd.DataFrame({"Id": ["A", "B", "B", "D"], "Y1": [1, 3, 5, 7]})
+
+x.merge(y, on="Id", how="left")
+x.merge(y, on="Id", how="right")
+x.merge(y, on="Id", how="inner")
+x.merge(y, on="Id", how="outer")
+x.loc[~x["Id"].isin(y["Id"])]
+```
+  ]
 ]

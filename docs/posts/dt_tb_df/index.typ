@@ -8,8 +8,8 @@
   fenced-chunks: true,
 )
 
-#set document(title: [`data.table` vs. `base` vs. `dplyr`], author: "Vincent Arel-Bundock")
-#metadata((title: "`data.table` vs. `base` vs. `dplyr`", author: "Vincent Arel-Bundock", date: "2025-05-23", kind: "post", hidden: true, toc: (enabled: true))) <website-metadata>
+#set document(title: [`data.table`, `base`, `dplyr`, `pandas`, and `polars`], author: "Vincent Arel-Bundock")
+#metadata((title: "`data.table`, `base`, `dplyr`, `pandas`, and `polars`", author: "Vincent Arel-Bundock", date: "2025-05-23", kind: "post", hidden: true, toc: (enabled: true))) <website-metadata>
 
 #title()
 
@@ -23,9 +23,9 @@ library(dplyr)
 ```
 
 This page presents a side-by-side comparison of common data manipulation
-operations in R in three idioms: `data.table`, `base`, and `dplyr`. This
-allows you to compare syntax and understand how to accomplish tasks
-across these popular frameworks.
+operations in five idioms: `data.table`, `base`, `dplyr`, `polars`, and
+`pandas`. This allows you to compare syntax and understand how to
+accomplish tasks across these popular frameworks.
 
 This reference guide covers everything from basic filtering and sorting
 to advanced operations like joins and reshaping data. Many of these
@@ -67,6 +67,28 @@ refresh_data = function() {
 }
 
 refresh_data()
+```
+
+The Python tabs use `PL` and `PD` for Polars and pandas data frames with
+the same columns and values:
+
+```python
+import numpy as np
+import pandas as pd
+import polars as pl
+
+def refresh_python():
+    global PL, PD
+    data = {
+        "V1": [1, 2, 1, 2, 1, 2, 1, 2, 1],
+        "V2": range(1, 10),
+        "V3": [0.5, 1.0, 1.5] * 3,
+        "V4": list("ABC") * 3,
+    }
+    PL = pl.DataFrame(data)
+    PD = pd.DataFrame(data)
+
+refresh_python()
 ```
 
 When using the `let()` and `set*()` functions or `:=` operator modifies

@@ -2,5 +2,5 @@
 
 render:
 	@echo "Building website..."
-	calepin compile docs
+	uv run calepin compile docs
 	@echo "Done."

@@ -1,11 +1,12 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.32",
+  "calepin_version": "0.0.33",
   "input": "posts/dataverse_r/index.typ",
   "chunks": {
     "chunk-1": {
       "label": "chunk-1",
       "engine": "r",
+      "source": "noalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n",
       "status": "ok",
       "options": {
         "echo": false,
@@ -32,6 +33,7 @@
     "chunk-2": {
       "label": "chunk-2",
       "engine": "r",
+      "source": "pkgs = c(\n    \"renv\",\n    \"ggplot2\",\n    \"anytime\",\n    \"DT\",\n    \"here\",\n    \"parallel\",\n    \"patchwork\",\n    \"data.table\"\n)\nsapply(pkgs, require, character.only = TRUE)\ntheme_set(theme_minimal())\ndat = readRDS(\"usage.rds\")\nn_projects = 4539\nn_scripts = 19162\n# n_projects = length(Sys.glob(\"~/Dropbox/research/dataverse/archive/*\"))\n# n_scripts = length(Sys.glob(\"~/Dropbox/research/dataverse/archive/**/*R\"))\n",
       "status": "ok",
       "options": {
         "echo": false,
@@ -74,6 +76,7 @@
     "chunk-3": {
       "label": "chunk-3",
       "engine": "r",
+      "source": "dat = dat[date > anytime(\"2013-12-31 UTC\")]\ndat[, month := anytime(format(date, \"%Y-%m-15\"))]\n\nprojects = dat[, .(N = length(unique(dataset_id))), by = \"month\"]\npackages = dat[, .N, by = \"month\"]\n\np1 = ggplot(projects, aes(month, N)) + \n    geom_line() +\n    labs(x = \"\", y = \"\", title = \"Projects\")\np2 = ggplot(packages, aes(month, N)) + \n    geom_line() +\n    labs(x = \"\", y = \"\", title = \"Packages\")\np1 + p2\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -119,6 +122,7 @@
     "chunk-4": {
       "label": "chunk-4",
       "engine": "r",
+      "source": "# count only one use per project\ndat_count = dat[, .(date = min(date)), by = c(\"dataset_id\", \"Package\")]\n\ndat_count = dat_count[, .(`Number of times loaded` = .N), by = \"Package\"]\ndat_count = dat_count[order(-`Number of times loaded`)]\ndat_count = dat_count[`Number of times loaded` > 1]\n\nDT::datatable(dat_count, options = list(pageLength = 50), rownames = FALSE, width = 300)\n",
       "status": "ok",
       "options": {
         "echo": true,

@@ -1,11 +1,12 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.32",
+  "calepin_version": "0.0.33",
   "input": "posts/datatable_rowwise/index.typ",
   "chunks": {
     "chunk-1": {
       "label": "chunk-1",
       "engine": "r",
+      "source": "noalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n",
       "status": "ok",
       "options": {
         "echo": false,
@@ -32,6 +33,7 @@
     "chunk-2": {
       "label": "chunk-2",
       "engine": "r",
+      "source": "f <- function(x, y) {\n  if (x > y) {\n    return(x)\n  } else {\n    return(y)\n  }\n}\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -58,6 +60,7 @@
     "chunk-3": {
       "label": "chunk-3",
       "engine": "r",
+      "source": "library(data.table)\nset.seed(6913)\n\ndat <- data.table(x = sample(1:10, 4), \n                  y = sample(1:10, 4))\ndat\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -90,6 +93,7 @@
     "chunk-4": {
       "label": "chunk-4",
       "engine": "r",
+      "source": "#dat[, z := f(x, y)][]\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -116,6 +120,7 @@
     "chunk-5": {
       "label": "chunk-5",
       "engine": "r",
+      "source": "dat[, z1 := f(x, y), by=1:nrow(dat)]\ndat[, z2 := Map(f, x, y)]\ndat\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -158,6 +163,7 @@
     "chunk-6": {
       "label": "chunk-6",
       "engine": "r",
+      "source": "library(ggdag)\ndag<- dagify(y ~ x,\n             z ~ x + y,\n             exposure = \"x\",\n             outcome = \"y\")\nggdag(dag)+theme_dag()\n",
       "status": "ok",
       "options": {
         "echo": false,
@@ -198,6 +204,7 @@
     "chunk-7": {
       "label": "chunk-7",
       "engine": "r",
+      "source": "simulation <- function(b_zx, b_zy) {\n  N <- 100                                   # 100 observations\n  x <- rnorm(N)                              # x has no ancestors\n  y <- 1 * x + rnorm(N)                      # x causes y\n  z <- b_zx * x + b_zy * y + rnorm(N)        # x and y cause z\n  out <- list(\"Biased\"=coef(lm(y~x+z))[\"x\"], # collider bias\n              \"Unbiased\"=coef(lm(y~x))[\"x\"]) # unbiased model\n  out\n}\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -224,6 +231,7 @@
     "chunk-8": {
       "label": "chunk-8",
       "engine": "r",
+      "source": "params <- CJ(replication = 1:100,\n             b_xz = -1:1,\n             b_yz = -1:1)\ndim(params)\ntail(params)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -261,6 +269,7 @@
     "chunk-9": {
       "label": "chunk-9",
       "engine": "r",
+      "source": "results <- params[, simulation(b_xz, b_yz), by=1:nrow(params)]\nhead(results)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -293,6 +302,7 @@
     "chunk-10": {
       "label": "chunk-10",
       "engine": "r",
+      "source": "results <- params[, simulation(b_xz, b_yz), by=list(replication, b_xz, b_yz)]\nhead(results)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -325,6 +335,7 @@
     "chunk-11": {
       "label": "chunk-11",
       "engine": "r",
+      "source": "results[, list(Biased=mean(Biased), Unbiased=mean(Unbiased)), by=list(b_xz, b_yz)][]\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -357,6 +368,7 @@
     "chunk-12": {
       "label": "chunk-12",
       "engine": "r",
+      "source": "params[, coefs := Map(simulation, b_xz, b_yz)]\nhead(params)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -394,6 +406,7 @@
     "chunk-13": {
       "label": "chunk-13",
       "engine": "r",
+      "source": "params[, coefs[[1]], by=list(replication, b_xz, b_yz)]\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -426,6 +439,7 @@
     "chunk-14": {
       "label": "chunk-14",
       "engine": "r",
+      "source": "library(microbenchmark)\n\nparams <- CJ(replication = 1:100,\n                         b_xz = -1:1,\n                         b_yz = -1:1)\n\nf_map <- function() {\n  out <- params[, coefs := Map(simulation, b_xz, b_yz)]\n  out <- out[, coefs[[1]], by=list(b_xz, b_yz)]\n  out\n}\n\nf_by <- function() {\n  out <- params[, simulation(b_xz, b_yz), by=list(replication, b_xz, b_yz)]\n  out\n}\n\nmicrobenchmark(f_map(), f_by(), times=3)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -451,7 +465,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "Unit: milliseconds\n    expr      min       lq     mean   median       uq      max neval cld\n f_map() 570.7124 572.6481 574.6828 574.5839 576.6679 578.7520     3   a\n  f_by() 555.6979 558.0519 592.6929 560.4059 611.1903 661.9748     3   a"
+          "text": "Unit: milliseconds\n    expr       min        lq     mean   median       uq      max neval cld\n f_map()  983.5947  996.6575 1044.479 1009.720 1074.921 1140.121     3   a\n  f_by() 1121.9861 1202.3206 1329.924 1282.655 1433.894 1585.132     3   a"
         }
       ]
     }

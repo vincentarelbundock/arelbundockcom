@@ -1,11 +1,12 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.32",
+  "calepin_version": "0.0.33",
   "input": "posts/quarto_figures/index.typ",
   "chunks": {
     "chunk-1": {
       "label": "chunk-1",
       "engine": "r",
+      "source": "noalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n",
       "status": "ok",
       "options": {
         "echo": false,
@@ -32,6 +33,7 @@
     "chunk-2": {
       "label": "chunk-2",
       "engine": "r",
+      "source": "knitr::opts_chunk$set(\n    out.width = \"70%\", # enough room to breath\n    fig.width = 6,     # reasonable size\n    fig.asp = 0.618,   # golden ratio\n    fig.align = \"center\" # mostly what I want\n)\n",
       "status": "skipped",
       "options": {
         "echo": true,
@@ -58,6 +60,7 @@
     "chunk-3": {
       "label": "chunk-3",
       "engine": "r",
+      "source": "out2fig = function(out.width, out.width.default = 0.7, fig.width.default = 6) {\n    fig.width.default * out.width / out.width.default \n}\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -84,6 +87,7 @@
     "chunk-4": {
       "label": "chunk-4",
       "engine": "r",
+      "source": "out2fig(0.95)\n",
       "status": "ok",
       "options": {
         "echo": true,

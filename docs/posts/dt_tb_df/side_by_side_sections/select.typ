@@ -30,6 +30,18 @@ DF[[3]]
 TB[[3]]
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.get_column("V3")
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD["V3"]
+```
+  ]
 ]
 
 Extract one column as a data frame.
@@ -53,6 +65,18 @@ DF[, 3, drop = FALSE]
 ```r
 # TB |> select(V3)
 TB[, "V3"]
+```
+  ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.select("V3")
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD[["V3"]]
 ```
   ]
 ]
@@ -93,6 +117,22 @@ cols = c("V2", "V3")
 DF |> select(!!cols)
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.select("V2", "V3", "V4")
+cols = ["V2", "V3"]
+PL.select(cols)
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD[["V2", "V3", "V4"]]
+cols = ["V2", "V3"]
+PD[cols]
+```
+  ]
 ]
 
 == Drop
@@ -118,6 +158,18 @@ DF[ , !(names(DF) %in% c("V2", "V3"))]
 TB |> select(-V2, -V3)
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.drop("V2", "V3")
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.drop(columns=["V2", "V3"])
+```
+  ]
 ]
 
 Remove a column from the data set. Using `let()` is efficient because it modifies the data set in place.  This code is not executed because the `V5` column is not present in the data set.
@@ -141,6 +193,18 @@ DF
 ```r
 TB = TB |> select(-V1)
 TB
+```
+  ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL = PL.drop("V1")
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD = PD.drop(columns="V1")
 ```
   ]
 ]
@@ -169,10 +233,28 @@ TB = TB |> select(-V2, -V3)
 TB
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+cols = ["V2", "V3"]
+PL = PL.drop(cols)
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+cols = ["V2", "V3"]
+PD = PD.drop(columns=cols)
+```
+  ]
 ]
 
 ```r
 refresh_data()
+```
+
+```python
+refresh_python()
 ```
 
 == Rename
@@ -197,6 +279,18 @@ setNames(
   #calepin.elements.tab("dplyr")[
 ```r
 TB |> select(X1 = V1, X2 = V2)
+```
+  ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.select(pl.col("V1").alias("X1"), pl.col("V2").alias("X2"))
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD[["V1", "V2"]].rename(columns={"V1": "X1", "V2": "X2"})
 ```
   ]
 ]
@@ -224,10 +318,26 @@ TB = TB |> rename(X1 = V1, X2 = V2)
 TB
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL = PL.rename({"V1": "X1", "V2": "X2"})
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD = PD.rename(columns={"V1": "X1", "V2": "X2"})
+```
+  ]
 ]
 
 ```r
 refresh_data()
+```
+
+```python
+refresh_python()
 ```
 
 == Advanced selections
@@ -272,6 +382,22 @@ TB |> select(ends_with("3"))
 TB |> select(matches(".2"))
 TB |> select(one_of(c("V1", "X")))
 TB |> select(-starts_with("V2"))
+```
+  ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.select(pl.col("^V[1-2]$"))
+PL.select(pl.col("^.*3$"))
+PL.select(pl.exclude("V2"))
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.filter(regex=r"^V[1-2]$")
+PD.filter(regex=r"3$")
+PD.drop(columns="V2")
 ```
   ]
 ]

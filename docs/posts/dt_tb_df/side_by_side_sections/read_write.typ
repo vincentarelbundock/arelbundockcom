@@ -65,10 +65,35 @@ c("TB.csv", "TB.csv") |>
   purrr::map_dfr(readr::read_csv)
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.write_csv("PL.csv")
+PL.write_csv("PL.txt", separator="\t")
+pl.read_csv("PL.csv")
+pl.read_csv("PL.csv", columns=["V1", "V4"])
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.to_csv("PD.csv", index=False)
+PD.to_csv("PD.txt", sep="\t", index=False)
+pd.read_csv("PD.csv")
+pd.read_csv("PD.csv", usecols=["V1", "V4"])
+```
+  ]
 ]
 
 Clean up local files.
 
 ```r
 file.remove(c("DT.csv", "TB.csv", "DF.csv", "DT.txt", "TB.txt", "DF.txt"))
+```
+
+```python
+from pathlib import Path
+
+for path in ("PL.csv", "PL.txt", "PD.csv", "PD.txt"):
+    Path(path).unlink(missing_ok=True)
 ```

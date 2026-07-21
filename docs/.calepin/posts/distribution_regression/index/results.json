@@ -1,11 +1,12 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.32",
+  "calepin_version": "0.0.33",
   "input": "posts/distribution_regression/index.typ",
   "chunks": {
     "chunk-1": {
       "label": "chunk-1",
       "engine": "r",
+      "source": "noalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n",
       "status": "ok",
       "options": {
         "echo": false,
@@ -32,6 +33,7 @@
     "chunk-2": {
       "label": "chunk-2",
       "engine": "r",
+      "source": "okabeito <- c('#E69F00', '#56B4E9', '#009E73', '#F0E442', '#0072B2', '#D55E00', '#CC79A7', '#999999', '#000000')\noptions(ggplot2.discrete.fill = okabeito)\noptions(ggplot2.discrete.colour = okabeito)\n# hrbrthemes::import_roboto_condensed()\nlibrary(ggplot2)\nggplot2::theme_set(ggplot2::theme_bw())\n",
       "status": "ok",
       "options": {
         "echo": false,
@@ -58,6 +60,7 @@
     "chunk-3": {
       "label": "chunk-3",
       "engine": "r",
+      "source": "library(ggplot2)\nlibrary(marginaleffects)\nlibrary(modelsummary)\n\ndat <- read.csv(\"https://vincentarelbundock.github.io/Rdatasets/csv/causaldata/restaurant_inspections.csv\")\nhead(dat)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -90,6 +93,7 @@
     "chunk-4": {
       "label": "chunk-4",
       "engine": "r",
+      "source": "ggplot(dat, aes(inspection_score, color = Weekend)) + stat_ecdf()\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -125,6 +129,7 @@
     "chunk-5": {
       "label": "chunk-5",
       "engine": "r",
+      "source": "mod <- lm(inspection_score ~ Weekend * (Year + NumberofLocations), data = dat)\nmodelsummary(mod)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -160,6 +165,7 @@
     "chunk-6": {
       "label": "chunk-6",
       "engine": "r",
+      "source": "avg_predictions(mod, by = \"Weekend\")\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -192,6 +198,7 @@
     "chunk-7": {
       "label": "chunk-7",
       "engine": "r",
+      "source": "avg_predictions(mod, variables = \"Weekend\", by = \"Weekend\")\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -224,6 +231,7 @@
     "chunk-8": {
       "label": "chunk-8",
       "engine": "r",
+      "source": "avg_predictions(mod,\n  variables = \"Weekend\",\n  by = \"Weekend\",\n  hypothesis = ~revpairwise)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -256,6 +264,7 @@
     "chunk-9": {
       "label": "chunk-9",
       "engine": "r",
+      "source": "avg_comparisons(mod, variables = \"Weekend\")\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -288,6 +297,7 @@
     "chunk-10": {
       "label": "chunk-10",
       "engine": "r",
+      "source": "qtile <- quantile(dat$inspection_score, prob = .30)\nqtile\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -320,6 +330,7 @@
     "chunk-11": {
       "label": "chunk-11",
       "engine": "r",
+      "source": "mod <- glm(inspection_score < qtile ~ Weekend * (Year + NumberofLocations), data = dat, family = binomial)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -346,6 +357,7 @@
     "chunk-12": {
       "label": "chunk-12",
       "engine": "r",
+      "source": "modelsummary(mod)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -386,6 +398,7 @@
     "chunk-13": {
       "label": "chunk-13",
       "engine": "r",
+      "source": "predictions(mod)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -418,6 +431,7 @@
     "chunk-14": {
       "label": "chunk-14",
       "engine": "r",
+      "source": "avg_predictions(mod, by = \"Weekend\", type = \"response\")\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -450,6 +464,7 @@
     "chunk-15": {
       "label": "chunk-15",
       "engine": "r",
+      "source": "avg_comparisons(mod, variables = \"Weekend\")\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -482,6 +497,7 @@
     "chunk-16": {
       "label": "chunk-16",
       "engine": "r",
+      "source": "# Average predictions for Weekend=TRUE and Weekend=FALSE\n# Covariates held at their subgroup-specific observed values\nFUN_pred_observed <- function(x) avg_predictions(x, by = \"Weekend\")\n\n# Average predictions for Weekend=TRUE and Weekend=FALSE\n# Covariates held at counterfactual values, identical in both subgroups\nFUN_pred_counterfactual <- function(x) avg_predictions(x, variables = \"Weekend\", by = \"Weekend\")\n\n# Average predictions for Weekend=TRUE and Weekend=FALSE\n# Covariates held at Year=2010 and NumberofLocations=30\nFUN_pred_fixed <- function(x) avg_predictions(x,\n  by = \"Weekend\",\n  newdata = datagrid(Weekend = c(TRUE, FALSE), NumberofLocations = 30, Year = 2010))\n\n# Average contrast between Weekend=TRUE and Weekend=FALSE\nFUN_comp <- function(x) avg_comparisons(x, variables = \"Weekend\")\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -508,6 +524,7 @@
     "chunk-17": {
       "label": "chunk-17",
       "engine": "r",
+      "source": "distreg <- function(FUN) {\n  out <- NULL\n  for (qtile in 1:9 / 10) {\n    # find quantile value\n    threshold <- quantile(dat$inspection_score, prob = qtile, na.rm = TRUE)\n    # model with binary dependent variable\n    f <- inspection_score < threshold ~ Weekend * (Year + NumberofLocations)\n    model <- glm(f, data = dat, family = binomial)\n    # quantity of interest\n    tmp <- FUN(model) \n    # save quantile for plotting\n    tmp$quantiles <- qtile\n    out <- rbind(out, tmp)\n  }\n  if (!\"Weekend\" %in% colnames(out)) out[[\"Weekend\"]] <- \"Difference\"\n  ggplot(out, aes(x = quantiles, y = estimate, ymin = conf.low, ymax = conf.high, fill = Weekend)) +\n    geom_ribbon(alpha = .3) +\n    geom_line()\n}\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -534,6 +551,7 @@
     "chunk-18": {
       "label": "chunk-18",
       "engine": "r",
+      "source": "distreg(FUN_pred_observed)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -574,6 +592,7 @@
     "chunk-19": {
       "label": "chunk-19",
       "engine": "r",
+      "source": "distreg(FUN_pred_counterfactual)\n\ndistreg(FUN_pred_fixed)\n\ndistreg(FUN_comp)\n",
       "status": "ok",
       "options": {
         "echo": true,

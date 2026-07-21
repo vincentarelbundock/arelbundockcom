@@ -360,14 +360,14 @@
       "date": "2025-05-23",
       "hidden": true,
       "kind": "post",
-      "title": "`data.table` vs. `base` vs. `dplyr`",
+      "title": "`data.table`, `base`, `dplyr`, `pandas`, and `polars`",
       "toc": {
         "enabled": true
       }
     },
     "path": "posts/dt_tb_df/index.typ",
     "pdf": null,
-    "title": "`data.table` vs. `base` vs. `dplyr`",
+    "title": "`data.table`, `base`, `dplyr`, `pandas`, and `polars`",
     "translation_key": "posts/dt_tb_df/index",
     "translations": {
       "en": "posts/dt_tb_df/index.html"

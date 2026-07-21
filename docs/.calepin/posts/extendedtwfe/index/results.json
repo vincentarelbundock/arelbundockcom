@@ -1,11 +1,12 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.32",
+  "calepin_version": "0.0.33",
   "input": "posts/extendedtwfe/index.typ",
   "chunks": {
     "chunk-1": {
       "label": "chunk-1",
       "engine": "r",
+      "source": "noalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n",
       "status": "ok",
       "options": {
         "echo": false,
@@ -32,6 +33,7 @@
     "chunk-2": {
       "label": "chunk-2",
       "engine": "r",
+      "source": "library(\"did\")\nlibrary(\"broom\")\nlibrary(\"fixest\")\nlibrary(\"ggplot2\")\nlibrary(\"data.table\")\n\nsimulation6 = function() {\n  dat = CJ(firm = 1:1000, year = 1980:2015)     [\n    , time_fe := rnorm(1, sd = .5), by = \"year\"][\n    , unit_fe := rnorm(1, sd = .5), by = \"firm\"][\n    , state := sample(1:50, 1), by = \"firm\"    ]\n\n  setkey(dat, state, firm, year)\n\n  treatment_groups = data.table(\n    state = c(1, 18, 35),\n    cohort = c(1989, 1998, 2007),\n    hat_gamma = c(.5, .3, .1))\n  dat = treatment_groups[dat, roll = TRUE, on = \"state\"]\n\n  dat                                                [\n    , treat  := as.numeric(year >= cohort)          ][\n    , gamma  := rnorm(.N, mean = hat_gamma, sd = .2)][\n    , tau    := fifelse(treat == 1, gamma, 0)       ][\n    , cumtau := cumsum(tau), by = \"firm\"            ][\n    , error  := rnorm(.N, 0, .5)                    ][\n    , y := unit_fe + time_fe + cumtau + error       ][\n    , time_to_treat := year - cohort                ]\n\n  return(dat)\n}\n\ndat = simulation6()\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -58,6 +60,7 @@
     "chunk-3": {
       "label": "chunk-3",
       "engine": "r",
+      "source": "etwfe = feols(y ~ treat : factor(time_to_treat) : factor(cohort) | firm + year, data = dat)\n\n# Clean the results\netwfe = as.data.table(tidy(etwfe))\netwfe = etwfe[\n    , .(term = term, etwfe = estimate)][\n    , group := as.numeric(gsub(\".*cohort.\", \"\", term))][\n    , year := as.numeric(gsub(\".*time_to_treat.(\\\\d+).*\", \"\\\\1\", term)) + group][\n    , .(group, year, etwfe)]\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -90,6 +93,7 @@
     "chunk-4": {
       "label": "chunk-4",
       "engine": "r",
+      "source": "csa = att_gt(\n    yname = \"y\",\n    gname = \"cohort\",\n    idname = \"firm\",\n    tname = \"year\",\n    control_group = \"notyettreated\",\n    data = dat)\n\n# Clean the results\ncsa = data.table(group = csa$group, year = csa$t, csa = csa$att)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -116,6 +120,7 @@
     "chunk-5": {
       "label": "chunk-5",
       "engine": "r",
+      "source": "# merge the TWFE and CSA results\nresults = merge(etwfe, csa, by = c(\"group\", \"year\"))\ncolnames(results) = c(\"Cohort\", \"Year\", \"TWFE w/ interactions\", \"CSA (2021)\")\nresults[, Cohort := factor(Cohort)]\n\ndat_plot = melt(results, id.vars = c(\"Cohort\", \"Year\"))\nggplot(dat_plot, aes(Year, value, color = variable, linetype = Cohort)) +\n  geom_line(size = 1.4) +\n  theme_minimal() +\n  labs(x = \"Year\", y = \"ATT\", color = \"Estimator\", linetype = \"Cohort\")\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -141,7 +146,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "    Cohort  Year TWFE w/ interactions CSA (2021)\n    <fctr> <num>                <num>      <num>\n 1:   1989  1989            0.4130844  0.4556530\n 2:   1989  1990            0.9543347  0.9969033\n 3:   1989  1991            1.4616228  1.5041914\n 4:   1989  1992            1.9536041  1.9961727\n 5:   1989  1993            2.4441751  2.4867437\n 6:   1989  1994            2.9549903  2.9975589\n 7:   1989  1995            3.4417036  3.4842722\n 8:   1989  1996            3.9130004  3.9555690\n 9:   1989  1997            4.4045128  4.4470814\n10:   1989  1998            4.9159235  5.0133341\n11:   1989  1999            5.3677059  5.4651166\n12:   1989  2000            5.9456249  6.0430355\n13:   1989  2001            6.4590448  6.5564554\n14:   1989  2002            6.9153969  7.0128075\n15:   1989  2003            7.3664401  7.4638508\n16:   1989  2004            7.8802681  7.9776788\n17:   1989  2005            8.3770038  8.4744144\n18:   1989  2006            8.8279615  8.9253721\n19:   1998  1998            0.2674919  0.2290074\n20:   1998  1999            0.5871366  0.5486521\n21:   1998  2000            0.8440546  0.8055701\n22:   1998  2001            1.1731120  1.1346274\n23:   1998  2002            1.4635846  1.4251001\n24:   1998  2003            1.6482885  1.6098039\n25:   1998  2004            2.0001967  1.9617121\n26:   1998  2005            2.3434059  2.3049213\n27:   1998  2006            2.6064159  2.5679313\n    Cohort  Year TWFE w/ interactions CSA (2021)\n    <fctr> <num>                <num>      <num>"
+          "text": "    Cohort  Year TWFE w/ interactions CSA (2021)\n    <fctr> <num>                <num>      <num>\n 1:   1989  1989            0.5112680  0.4911176\n 2:   1989  1990            0.9863111  0.9661607\n 3:   1989  1991            1.5050541  1.4849038\n 4:   1989  1992            1.9970423  1.9768919\n 5:   1989  1993            2.5232419  2.5030916\n 6:   1989  1994            3.0178608  2.9977104\n 7:   1989  1995            3.4839444  3.4637940\n 8:   1989  1996            3.9953057  3.9751553\n 9:   1989  1997            4.4696832  4.4495328\n10:   1989  1998            4.9873509  4.9489416\n11:   1989  1999            5.4942303  5.4558211\n12:   1989  2000            6.0135467  5.9751374\n13:   1989  2001            6.4491784  6.4107691\n14:   1989  2002            6.8940380  6.8556287\n15:   1989  2003            7.4092828  7.3708735\n16:   1989  2004            7.8766511  7.8382418\n17:   1989  2005            8.4537339  8.4153247\n18:   1989  2006            8.9399406  8.9015313\n19:   1998  1998            0.2818283  0.2916543\n20:   1998  1999            0.6353928  0.6452188\n21:   1998  2000            0.8522571  0.8620831\n22:   1998  2001            1.1679414  1.1777674\n23:   1998  2002            1.4306745  1.4405005\n24:   1998  2003            1.7044240  1.7142500\n25:   1998  2004            2.0354994  2.0453255\n26:   1998  2005            2.3275746  2.3374006\n27:   1998  2006            2.6375675  2.6473935\n    Cohort  Year TWFE w/ interactions CSA (2021)\n    <fctr> <num>                <num>      <num>"
         },
         {
           "type": "display",
@@ -161,6 +166,7 @@
     "chunk-6": {
       "label": "chunk-6",
       "engine": "r",
+      "source": "ggplot(results, aes(`TWFE w/ interactions`, `CSA (2021)`, color = Cohort)) +\n  geom_point(size = 2) +\n  geom_abline(intercept = 0, slope = 1) +\n  labs(title = \"On the 45 degree line, estimates of the group-time ATT\\nare identical under the two strategies.\") +\n  theme_minimal()\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -196,6 +202,7 @@
     "chunk-7": {
       "label": "chunk-7",
       "engine": "r",
+      "source": "library(fixest)\nlibrary(broom)\nlibrary(tidyverse)\nlibrary(ggokabeito)\ntheme_set(theme_minimal())\nscale_colour_discrete <- scale_colour_okabe_ito\nscale_fill_discrete <- scale_fill_okabe_ito\n\n# set seed\nset.seed(20200403)\n# Fixed Effects ------------------------------------------------\n# unit fixed effects\nunit <- tibble(\nunit = 1:1000, \nunit_fe = rnorm(1000, 0, 1),\n# generate state\nstate = sample(1:40, 1000, replace = TRUE),\n# generate treatment effect\nmu = rnorm(1000, 0.3, 0.2))\n\n# year fixed effects \nyear <- tibble(\nyear = 1980:2010,\nyear_fe = rnorm(31, 0, 1))\n\n# Trend Break -------------------------------------------------------------\n# Put the states into treatment groups\ntreat_taus <- tibble(\n  # sample the states randomly\n  state = sample(1:40, 40, replace = FALSE),\n  # place the randomly sampled states into five treatment groups G_g\n  cohort_year = sort(rep(c(1982, 1991, 1998, 2004), 10)))\n\n# make main dataset\n# full interaction of unit X year \ndat <- expand_grid(unit = 1:1000, year = 1980:2010) %>% \n  left_join(., unit, by = \"unit\") %>% \n  left_join(., year, by = \"year\") %>% \n  left_join(., treat_taus, by = \"state\") %>% \n  # make error term and get treatment indicators and treatment effects\n  mutate(error = rnorm(31000, 0, 0.5),\n         treat = ifelse(year >= cohort_year, 1, 0),\n         tau = ifelse(treat == 1, mu, 0)) %>% \n  # calculate cumulative treatment effects\n  group_by(unit) %>% \n  mutate(tau_cum = cumsum(tau)) %>% \n  ungroup() %>% \n  # calculate the dep variable\n  mutate(dep_var = unit_fe + year_fe + tau_cum + error,\n         w = as.numeric(year >= cohort_year))\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -228,6 +235,7 @@
     "chunk-8": {
       "label": "chunk-8",
       "engine": "r",
+      "source": "mod <- feols(dep_var ~\n             w : i(cohort_year, i.year) +\n             i(year) |\n             unit,\n             data = dat)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -260,6 +268,7 @@
     "chunk-9": {
       "label": "chunk-9",
       "engine": "r",
+      "source": "cohorts <- c(as.character(sort(unique(dat$cohort_year))), NA)\n\nres <- mod %>%\n    # extract\n    tidy(conf.int = TRUE) %>%\n    # ignore year dummies\n    filter(grepl(\"^w\", term)) %>%\n    # cleanup\n    separate(term, sep = \"::\", into = c(NA, \"cohort\", \"year\")) %>%\n    mutate(cohort = gsub(\":.*\", \"\", cohort),\n           year = as.numeric(year),\n           time_to_treatment = year - as.numeric(cohort)) %>%\n    # ATTs are available for a cohort only until the next cohort gets treated\n    mutate(cohort_next = as.numeric(cohorts[match(cohort, cohorts) + 1])) %>%\n    filter(year < cohort_next)\n\nggplot(res, aes(x = time_to_treatment,\n                y = estimate,\n                ymin = conf.low,\n                ymax = conf.high,\n                color = cohort)) +\n    # Baker simulation:\n    # tau is a random variable equal with mean 0.3\n    # cumsum(tau) = ATT\n    geom_abline(intercept = .3, slope = .3) +\n    geom_pointrange() +\n    labs(x = \"Time to treatment\",\n         y = \"ATT\",\n         color = \"Cohort\",\n         title = \"Group-Time ATTs estimated using TWFE & Interactions.\",\n         subtitle = \"The black line shows the truth.\")\n",
       "status": "ok",
       "options": {
         "echo": true,

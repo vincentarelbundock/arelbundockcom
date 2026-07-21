@@ -1,11 +1,12 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.32",
+  "calepin_version": "0.0.33",
   "input": "posts/money_and_power/index.typ",
   "chunks": {
     "chunk-1": {
       "label": "chunk-1",
       "engine": "r",
+      "source": "noalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n",
       "status": "ok",
       "options": {
         "echo": false,
@@ -32,6 +33,7 @@
     "chunk-2": {
       "label": "chunk-2",
       "engine": "r",
+      "source": "knitr::opts_chunk$set(warning = FALSE)\noptions(marginaleffects_print_style = \"data.frame\")\noptions(width = 200)\nlibrary(future)\nlibrary(DeclareDesign)\nlibrary(ggplot2)\nplan(multisession)\ndiagnose_design = function(...) {\n  DeclareDesign::diagnose_design(..., sims = 500, bootstrap_sims = 0)\n}\ntheme_set(theme_bw())\n",
       "status": "ok",
       "options": {
         "echo": false,
@@ -64,6 +66,7 @@
     "chunk-3": {
       "label": "chunk-3",
       "engine": "r",
+      "source": "library(MASS)\nlibrary(ggplot2)\nlibrary(fabricatr)\nlibrary(patchwork)\nlibrary(DeclareDesign)\nlibrary(marginaleffects)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -96,6 +99,7 @@
     "chunk-4": {
       "label": "chunk-4",
       "engine": "r",
+      "source": "sample_size = 100\ntreatment_effect = 0.2\n\ndgp = declare_model(\n  N = sample_size,\n\n  # standard normal noise\n  e = rnorm(N, mean = 0, sd = 1),\n\n  # random dummy treatment with equal probability of treatment and control\n  D = rbinom(N, size = 1, prob = 0.5),\n\n  # intercept\n  b0 = 0,\n\n  # outcome equation\n  Y = b0 + treatment_effect * D + e\n)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -122,6 +126,7 @@
     "chunk-5": {
       "label": "chunk-5",
       "engine": "r",
+      "source": "d = dgp()\nhead(d, 3)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -147,13 +152,14 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "   ID           e D b0         Y\n1 001 -0.02888301 1  0 0.1711170\n2 002  0.82230765 0  0 0.8223077\n3 003  0.15905487 0  0 0.1590549"
+          "text": "   ID          e D b0         Y\n1 001 -2.1815699 1  0 -1.981570\n2 002  0.9635736 1  0  1.163574\n3 003  1.8188232 0  0  1.818823"
         }
       ]
     },
     "chunk-6": {
       "label": "chunk-6",
       "engine": "r",
+      "source": "d = dgp()\nhead(d, 3)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -179,13 +185,14 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "   ID          e D b0           Y\n1 001 -0.2981419 1  0 -0.09814192\n2 002  0.7695417 1  0  0.96954172\n3 003 -1.1041526 0  0 -1.10415263"
+          "text": "   ID          e D b0          Y\n1 001  1.1139948 0  0  1.1139948\n2 002 -1.0383359 0  0 -1.0383359\n3 003 -0.7028685 1  0 -0.5028685"
         }
       ]
     },
     "chunk-7": {
       "label": "chunk-7",
       "engine": "r",
+      "source": "fit = function(data) {\n  model = lm(Y ~ D, data = data)\n  out = data.frame(\n    \"term\" = \"OLS\",\n    \"estimate\" = coef(model)[\"D\"]\n  )\n  return(out)\n}\n\n# simulate\nd = dgp()\n\n# estimate\nfit(d)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -211,13 +218,14 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "  term  estimate\nD  OLS 0.4066373"
+          "text": "  term   estimate\nD  OLS -0.4210659"
         }
       ]
     },
     "chunk-8": {
       "label": "chunk-8",
       "engine": "r",
+      "source": "fit = function(data) {\n  model = lm(Y ~ D, data = data)\n  out = marginaleffects::avg_comparisons(model, variables = \"D\")\n  return(out)\n}\n\nfit(d)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -243,13 +251,14 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "  term contrast  estimate std.error statistic    p.value  s.value    conf.low conf.high\n1    D    1 - 0 0.4066373 0.2053047  1.980653 0.04763021 4.391979 0.004247534 0.8090271"
+          "text": "  term contrast   estimate std.error statistic    p.value  s.value   conf.low   conf.high\n1    D    1 - 0 -0.4210659 0.1956282 -2.152378 0.03136759 4.994582 -0.8044902 -0.03764163"
         }
       ]
     },
     "chunk-9": {
       "label": "chunk-9",
       "engine": "r",
+      "source": "library(DeclareDesign)\nlibrary(marginaleffects)\n\nsample_size = 100\ntreatment_effect = 0.2\n\ndgp = declare_model(\n  N = sample_size,\n  e = rnorm(N, mean = 0, sd = 1),\n  D = rbinom(N, size = 1, prob = 0.5),\n  Y = treatment_effect * D + e\n)\n\nestimator = declare_estimator(handler = \n  function(data) {\n    model = lm(Y ~ D, data = data)\n    out = marginaleffects::avg_comparisons(model, variables = \"D\")\n    return(out)\n  }\n)\n\ntruth = declare_inquiry(ATE = treatment_effect)\n\ndesign = dgp + estimator + truth\n\ndiagnose_design(design)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -275,13 +284,14 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 12 secs.\n\n Design Inquiry Term Mean Estimand Mean Estimate Bias SD Estimate RMSE Power Coverage N Sims\n design     ATE    D          0.20          0.21 0.01        0.20 0.20  0.17     0.94    500"
+          "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 12 secs.\n\n Design Inquiry Term Mean Estimand Mean Estimate Bias SD Estimate RMSE Power Coverage N Sims\n design     ATE    D          0.20          0.21 0.01        0.21 0.21  0.18     0.94    500"
         }
       ]
     },
     "chunk-10": {
       "label": "chunk-10",
       "engine": "r",
+      "source": "design_list = redesign(design,\n  sample_size = c(100, 500),\n  treatment_effect = c(0.2, 0.5)\n)\n\ndiagnose_design(design_list)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -307,13 +317,14 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 31 secs.\n\n   Design sample_size treatment_effect Inquiry Term Mean Estimand Mean Estimate  Bias SD Estimate RMSE Power Coverage N Sims\n design_1         100              0.2     ATE    D          0.20          0.21  0.01        0.19 0.19  0.16     0.95    500\n design_2         500              0.2     ATE    D          0.20          0.20  0.00        0.09 0.09  0.60     0.95    500\n design_3         100              0.5     ATE    D          0.50          0.48 -0.02        0.21 0.21  0.64     0.95    500\n design_4         500              0.5     ATE    D          0.50          0.50 -0.00        0.09 0.09  1.00     0.94    500"
+          "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 19 secs.\n\n   Design sample_size treatment_effect Inquiry Term Mean Estimand Mean Estimate  Bias SD Estimate RMSE Power Coverage N Sims\n design_1         100              0.2     ATE    D          0.20          0.19 -0.01        0.21 0.21  0.17     0.95    500\n design_2         500              0.2     ATE    D          0.20          0.20 -0.00        0.09 0.09  0.58     0.94    500\n design_3         100              0.5     ATE    D          0.50          0.50  0.00        0.20 0.20  0.70     0.95    500\n design_4         500              0.5     ATE    D          0.50          0.50 -0.00        0.08 0.08  1.00     0.97    500"
         }
       ]
     },
     "chunk-11": {
       "label": "chunk-11",
       "engine": "r",
+      "source": "sample_size = 100\ntreatment_effect = 0.2\n\ndgp = declare_model(\n  N = sample_size,\n  e = rnorm(N, mean = 0, sd = 1),\n  D = rbinom(N, size = 1, prob = 0.5),\n\n  # random normal covariates\n  fabricatr::draw_multivariate(c(X1, X2) ~ MASS::mvrnorm(\n    n = N,\n    mu = c(0, 0),\n    Sigma = matrix(c(1, 0.5, 0.5, 1), 2, 2)\n  )),\n\n  Y = 1 + treatment_effect * D + 1 * X1 + 1 * X2 + e\n)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -340,6 +351,7 @@
     "chunk-12": {
       "label": "chunk-12",
       "engine": "r",
+      "source": "fit = function(data) {\n  # Linear model with regression adjustement for covariates\n  adjusted =  lm(Y ~ D * (X1 + X2), data = data)\n  adjusted = marginaleffects::avg_comparisons(adjusted, variables = \"D\", vcov = \"HC3\")\n\n  # Linear model with a single binary predictor\n  unadjusted =  lm(Y ~ D, data = data)\n  unadjusted = marginaleffects::avg_comparisons(unadjusted, variables = \"D\", vcov = \"HC3\")\n\n  # Combine the results\n  out = rbind(adjusted, unadjusted)\n\n  # Label the results\n  out$term = c(\"Adjusted\", \"Unadjusted\")\n  return(out)\n}\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -366,6 +378,7 @@
     "chunk-13": {
       "label": "chunk-13",
       "engine": "r",
+      "source": "dgp() |> fit()\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -391,13 +404,14 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "        term contrast   estimate std.error statistic   p.value   s.value   conf.low conf.high\n1   Adjusted    1 - 0 0.07221308 0.1905199 0.3790316 0.7046644 0.5049918 -0.3011991 0.4456253\n2 Unadjusted    1 - 0 0.32554536 0.3822755 0.8515987 0.3944368 1.3421338 -0.4237009 1.0747916"
+          "text": "        term contrast  estimate std.error statistic   p.value  s.value   conf.low conf.high\n1   Adjusted    1 - 0 0.2480379 0.2279032  1.088348 0.2764415 1.854954 -0.1986441 0.6947199\n2 Unadjusted    1 - 0 0.3732595 0.4055150  0.920458 0.3573335 1.484657 -0.4215352 1.1680542"
         }
       ]
     },
     "chunk-14": {
       "label": "chunk-14",
       "engine": "r",
+      "source": "truth = declare_inquiry(ATE = treatment_effect)\nestimators = declare_estimator(handler = fit)\ndesign = dgp + truth + estimators\ndiagnose_design(design)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -423,13 +437,14 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 16 secs.\n\n Design Inquiry       Term Mean Estimand Mean Estimate Bias SD Estimate RMSE Power Coverage N Sims\n design     ATE   Adjusted          0.20          0.20 0.00        0.20 0.20  0.17     0.96    500\n design     ATE Unadjusted          0.20          0.21 0.01        0.42 0.42  0.09     0.95    500"
+          "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 7 secs.\n\n Design Inquiry       Term Mean Estimand Mean Estimate  Bias SD Estimate RMSE Power Coverage N Sims\n design     ATE   Adjusted          0.20          0.19 -0.01        0.20 0.20  0.14     0.96    500\n design     ATE Unadjusted          0.20          0.16 -0.04        0.42 0.42  0.09     0.94    500"
         }
       ]
     },
     "chunk-15": {
       "label": "chunk-15",
       "engine": "r",
+      "source": "library(DeclareDesign)\nlibrary(marginaleffects)\n\nsample_size = 100\ntreatment_effect = 0.2\n\ndgp = declare_model(\n  N = sample_size,\n  e = rnorm(N, mean = 0, sd = 1),\n  D = rbinom(N, size = 1, prob = 0.5),\n  Y = treatment_effect * D + e\n)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -456,6 +471,7 @@
     "chunk-16": {
       "label": "chunk-16",
       "engine": "r",
+      "source": "estimator = declare_estimator(handler = \n  function(data) {\n    # average treatment effect\n    model = lm(Y ~ D, data = data)\n    out = marginaleffects::avg_comparisons(model, variables = \"D\")\n\n    # fixed cost\n    fixed = 1000\n\n    # marginal cost\n    marginal_0 = 5\n    marginal_1 = 10\n\n    # total cost\n    out$cost = fixed + sum(ifelse(data$D == 1, marginal_1, marginal_0))\n\n    return(out)\n  }\n)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -482,6 +498,7 @@
     "chunk-17": {
       "label": "chunk-17",
       "engine": "r",
+      "source": "diagnosands = declare_diagnosands(\n  power = mean(p.value <= 0.05),\n  cost = max(cost)\n)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -508,6 +525,7 @@
     "chunk-18": {
       "label": "chunk-18",
       "engine": "r",
+      "source": "truth = declare_inquiry(ATE = treatment_effect)\n\ndesign = dgp + estimator + truth\n\ndesign_list = redesign(\n  design, \n  sample_size = round(seq(100, 3000, length.out = 25))\n)\n\nresults = diagnose_design(design_list, diagnosands = diagnosands)\n\np = results$diagnosands_df\n\npar(mfrow = 1:2)\nplot(power ~ sample_size, data = p, type = \"l\")\nplot(cost ~ sample_size, data = p, type = \"l\")\n",
       "status": "ok",
       "options": {
         "echo": true,

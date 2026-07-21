@@ -1,11 +1,12 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.32",
+  "calepin_version": "0.0.33",
   "input": "posts/dunning_kruger/index.typ",
   "chunks": {
     "chunk-1": {
       "label": "chunk-1",
       "engine": "r",
+      "source": "noalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n",
       "status": "ok",
       "options": {
         "echo": false,
@@ -32,6 +33,7 @@
     "chunk-2": {
       "label": "chunk-2",
       "engine": "r",
+      "source": "knitr::include_graphics(\"dunning_kruger.png\")\n",
       "status": "ok",
       "options": {
         "echo": false,
@@ -64,6 +66,7 @@
     "chunk-3": {
       "label": "chunk-3",
       "engine": "r",
+      "source": "library(data.table)\n\nset.seed(1024)\n\n# utility function to assign quantile labels\nget_quantiles = function(x, ngroups) {\n  cut(x, quantile(x, probs=seq(0, 1, length.out=ngroups+1)), \n      include.lowest=TRUE, labels=FALSE)\n}\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -90,6 +93,7 @@
     "chunk-4": {
       "label": "chunk-4",
       "engine": "r",
+      "source": "N = 1000\nSkill = rnorm(N)\ngroups = get_quantiles(Skill, 50)\nPerception = rnorm(N, \n                    mean = Skill,                   \n                    sd = .3 * (max(groups)-groups+3))\n\nplot(Skill, Perception, \n     main = sprintf(\"Correlation between actual and perceived skills: %s\", \n                    round(cor(Skill, Perception), 2)))\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -125,6 +129,7 @@
     "chunk-5": {
       "label": "chunk-5",
       "engine": "r",
+      "source": "cols = c(\"Skill\", \"Perception\")\ndat = data.table(Skill, Perception)                         [\n  , x := get_quantiles(Skill, 4)                            ][\n  , (cols) := lapply(.SD, get_quantiles, 100), .SDcols=cols ][\n  , lapply(.SD, mean), by = .(x)                            ][\n  order(x)                                                  ]\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -151,6 +156,7 @@
     "chunk-6": {
       "label": "chunk-6",
       "engine": "r",
+      "source": "plot(\n  x    = dat$x,\n  y    = dat$Skill,\n  type = \"b\",\n  xaxt = \"n\",\n  xlab = \"Skill\",\n  ylab = \"Percentiles\")\nlines(\n  x    = dat$x,\n  y    = dat$Perception,\n  type = \"b\",\n  col  = \"red\")\naxis(1, at=c(1, 2, 3, 4), labels=c(\"Q1\", \"Q2\", \"Q3\", \"Q4\"), las=1) \ntext(3, 70, labels=\"Actual\")\ntext(3.5, 58, labels=\"Perceived\", col=\"red\")\n",
       "status": "ok",
       "options": {
         "echo": true,

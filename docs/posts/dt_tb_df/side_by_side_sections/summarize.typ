@@ -27,6 +27,20 @@ TB |> pull(V1) |> sum()
 TB |> summarise(sumV1 = sum(V1))
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.select(pl.col("V1").sum())
+PL.select(sumV1=pl.col("V1").sum())
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD["V1"].sum()
+pd.DataFrame({"sumV1": [PD["V1"].sum()]})
+```
+  ]
 ]
 
 Create a new data frame with a single row and two columns, summarizing the information of two manually specified columns.
@@ -47,6 +61,18 @@ data.frame(sumV1 = sum(DF$V1), sdV3 = sd(DF$V3))
   #calepin.elements.tab("dplyr")[
 ```r
 TB |> summarise(sumV1 = sum(V1), sdV3 = sd(V3))
+```
+  ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.select(sumV1=pl.col("V1").sum(), sdV3=pl.col("V3").std())
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.agg(sumV1=("V1", "sum"), sdV3=("V3", "std"))
 ```
   ]
 ]
@@ -73,6 +99,18 @@ data.frame(lapply(DF, head, 1))
 TB |> summarize(across(everything(), \(x) head(x, 1)))
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.head(1)
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.head(1)
+```
+  ]
 ]
 
 Apply a function to each column that matches a specific type.
@@ -93,6 +131,18 @@ data.frame(lapply(DF[sapply(DF, is.numeric)], mean))
   #calepin.elements.tab("dplyr")[
 ```r
 TB |> summarize(across(where(is.numeric), mean))
+```
+  ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.select(pl.col(pl.NUMERIC_DTYPES).mean())
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.select_dtypes("number").mean().to_frame().T
 ```
   ]
 ]
@@ -119,6 +169,18 @@ as.data.frame(table(DF$V4))
 TB |>
   group_by(V4) |>
   tally()
+```
+  ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.group_by("V4").len()
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.groupby("V4", as_index=False).size()
 ```
   ]
 ]
@@ -149,6 +211,18 @@ TB |>
   ungroup()
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.group_by("V4").agg(nobs=pl.len(), meanV1=pl.col("V1").mean())
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.groupby("V4", as_index=False).agg(nobs=("V1", "size"), meanV1=("V1", "mean"))
+```
+  ]
 ]
 
 Apply a function to the full data frame in each group. Here, we return the first row in each group using the `head()` function.
@@ -171,6 +245,18 @@ do.call(rbind, by(DF, DF$V4, \(x) head(x, 1)))
 TB |>
   group_by(V4) |>
   summarize(across(everything(), head, 1))
+```
+  ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.group_by("V4", maintain_order=True).first()
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.groupby("V4", as_index=False).first()
 ```
   ]
 ]
@@ -204,6 +290,21 @@ TB |>
   ungroup()
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.with_row_index().group_by("V4").agg(
+  first_index=pl.col("index").first(),
+  last_index=pl.col("index").last(),
+)
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.reset_index().groupby("V4")["index"].agg(["first", "last"])
+```
+  ]
 ]
 
 List-columns are columns where each element is a vector, data frame, or other object.
@@ -232,6 +333,20 @@ TB |>
 TB |>
   group_by(V4) |>
   group_nest()
+```
+  ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.group_by("V4").agg(pl.col("V1"))
+PL.partition_by("V4", as_dict=True)
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.groupby("V4")["V1"].agg(list)
+{key: value for key, value in PD.groupby("V4")}
 ```
   ]
 ]

@@ -1621,9 +1621,9 @@ dat_tb <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax
 
 <span class="calepin-syntax-scope-1">microbenchmark</span>(<span class="calepin-syntax-scope-1">unnest_dt</span>()<span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-1">unnest_tb</span>()<span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-5">times</span><span class="calepin-syntax-scope-4">=</span><span class="calepin-syntax-scope-2">5</span>)
 </code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Unit: milliseconds
-        expr       min        lq      mean    median       uq      max neval
- unnest_dt() 169.32389 219.66786 222.63248 228.63149 242.8921 252.6471     5
- unnest_tb()  58.86338  64.20483  94.66744  73.76122 135.3619 141.1459     5
+        expr       min        lq      mean    median        uq       max neval
+ unnest_dt() 106.71258 108.96671 140.92831 142.24304 143.99191 202.72730     5
+ unnest_tb()  54.47908  61.52589  64.22998  62.64272  64.31737  78.18486     5
  cld
   a 
    b</code></pre></div><p>Note that in the code above, I merged the original dataset back into data.table for a fairer comparison (<code>tidyr::unnest</code> returns all the original data).</p>

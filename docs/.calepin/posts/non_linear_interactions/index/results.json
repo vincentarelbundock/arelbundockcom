@@ -1,11 +1,12 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.32",
+  "calepin_version": "0.0.33",
   "input": "posts/non_linear_interactions/index.typ",
   "chunks": {
     "chunk-1": {
       "label": "chunk-1",
       "engine": "r",
+      "source": "noalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n",
       "status": "ok",
       "options": {
         "echo": false,
@@ -32,6 +33,7 @@
     "chunk-2": {
       "label": "chunk-2",
       "engine": "r",
+      "source": "okabeito <- c('#E69F00', '#56B4E9', '#009E73', '#F0E442', '#0072B2', '#D55E00', '#CC79A7', '#999999', '#000000')\noptions(ggplot2.discrete.fill = okabeito)\noptions(ggplot2.discrete.colour = okabeito)\noptions(width = 120)\nlibrary(ggplot2)\nggplot2::theme_set(theme_bw())\n",
       "status": "ok",
       "options": {
         "echo": false,
@@ -58,6 +60,7 @@
     "chunk-3": {
       "label": "chunk-3",
       "engine": "r",
+      "source": "library(mgcv)\nlibrary(ggplot2)\nlibrary(data.table)\nlibrary(marginaleffects)\nset.seed(1024)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -90,6 +93,7 @@
     "chunk-4": {
       "label": "chunk-4",
       "engine": "r",
+      "source": "N <- 1e3\nFUN <- function(D, X) 2.5 - X^2 - 5 * D + 2 * D * X^2\n\ndat <- data.table(\n    X = runif(N, min = -3, max = 3),\n    D = rbinom(N, size = 1, prob = .5),\n    z = rnorm(N, mean = 0, sd = 2))[\n    , truth := FUN(D, X)           ][\n    , Y := truth + z               ]\n\nhead(dat)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -122,6 +126,7 @@
     "chunk-5": {
       "label": "chunk-5",
       "engine": "r",
+      "source": "ggplot(dat, aes(X, Y)) +\n    geom_point(alpha = .2) +\n    geom_smooth(se = FALSE, method = \"lm\", color = \"#E69F00\") +\n    geom_smooth(se = FALSE, color = \"#56B4E9\") +\n    facet_wrap(~ D)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -162,6 +167,7 @@
     "chunk-6": {
       "label": "chunk-6",
       "engine": "r",
+      "source": "# create equal-sized bins \nbin <- seq(0, 1, length.out = 4)\ndat[, bin := cut(X, quantile(X, prob = bin), include.lowest = TRUE)]\n\n# midpoints of each bin\nmid <- dat[, .(X = median(X), D = 0), by = \"bin\"]\ndat <- merge(dat, mid[, .(mid = X, bin)])\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -194,6 +200,7 @@
     "chunk-7": {
       "label": "chunk-7",
       "engine": "r",
+      "source": "lm(Y ~ (1 + D + I(X - mid) + D:I(X - mid)) : bin + bin,\n   data = dat)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -226,6 +233,7 @@
     "chunk-8": {
       "label": "chunk-8",
       "engine": "r",
+      "source": "mod <- lm(Y ~ D * X * bin, data = dat)\n\nslopes(mod,             # model with interactions\n       variables = \"D\", # slope of Y with respect to D: dY/dD\n       newdata = mid)   # values of the bin midpoints where we want to evaluate dY/dD\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -258,6 +266,7 @@
     "chunk-9": {
       "label": "chunk-9",
       "engine": "r",
+      "source": "library(interflex)\nint <- interflex(\n    Y = \"Y\",\n    D = \"D\",\n    X = \"X\",\n    data = data.frame(dat),\n    estimator = \"binning\",\n    X.eval = mid$X)\nint$est.bin[[1]]\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -300,6 +309,7 @@
     "chunk-10": {
       "label": "chunk-10",
       "engine": "r",
+      "source": "dat$D <- factor(dat$D)\nmod <- gam(Y ~ s(X, by = D) + D, data = dat)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -326,6 +336,7 @@
     "chunk-11": {
       "label": "chunk-11",
       "engine": "r",
+      "source": "avg_slopes(mod, by = \"mid\", variables = \"D\")\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -358,6 +369,7 @@
     "chunk-12": {
       "label": "chunk-12",
       "engine": "r",
+      "source": "plot_predictions(mod, condition = c(\"X\", \"D\")) +\n    geom_line(data = dat, aes(x = X, y = truth, group = D), linetype = 3)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -393,6 +405,7 @@
     "chunk-13": {
       "label": "chunk-13",
       "engine": "r",
+      "source": "plot_slopes(mod, variables = \"D\", condition = \"X\")\n",
       "status": "ok",
       "options": {
         "echo": true,

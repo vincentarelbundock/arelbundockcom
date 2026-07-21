@@ -1,11 +1,12 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.32",
+  "calepin_version": "0.0.33",
   "input": "posts/vimbyobu/index.typ",
   "chunks": {
     "chunk-1": {
       "label": "chunk-1",
       "engine": "r",
+      "source": "noalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n",
       "status": "ok",
       "options": {
         "echo": false,
@@ -32,6 +33,7 @@
     "chunk-2": {
       "label": "chunk-2",
       "engine": "sh",
+      "source": "sudo apt install nvim byobu\n",
       "status": "skipped",
       "options": {
         "echo": true,
@@ -58,6 +60,7 @@
     "chunk-3": {
       "label": "chunk-3",
       "engine": "sh",
+      "source": "call plug#begin('$HOME/.config/nvim/plugged')\nPlug 'neovim/nvim-lspconfig'     \" neovim-specific\nPlug 'nvim-lua/completion-nvim'\nPlug 'tpope/vim-tbone'           \" tmux interaction\nPlug 'jpalardy/vim-slime'\ncall plug#end()\n",
       "status": "skipped",
       "options": {
         "echo": true,
@@ -84,6 +87,7 @@
     "chunk-4": {
       "label": "chunk-4",
       "engine": "sh",
+      "source": "lua << EOF\nrequire'lspconfig'.r_language_server.setup{\n  on_attach=require'completion'.on_attach\n}\nEOF\n",
       "status": "skipped",
       "options": {
         "echo": true,
@@ -110,6 +114,7 @@
     "chunk-5": {
       "label": "chunk-5",
       "engine": "r",
+      "source": "install.packages(\"languageserver\")\n",
       "status": "skipped",
       "options": {
         "echo": true,
@@ -136,6 +141,7 @@
     "chunk-6": {
       "label": "chunk-6",
       "engine": "sh",
+      "source": "let g:slime_target = \"tmux\"\nlet g:slime_default_config = {\"socket_name\": \"default\", \"target_pane\": \":.1\"}\n",
       "status": "skipped",
       "options": {
         "echo": true,
@@ -162,6 +168,7 @@
     "chunk-7": {
       "label": "chunk-7",
       "engine": "sh",
+      "source": "let mapleader = \",\"     \n\n\" vim-slime\nlet g:slime_no_mappings = 1\nxmap <C-k> <Plug>SlimeRegionSend\nnmap <C-k> <Plug>SlimeParagraphSend\nnmap <Space> <Plug>SlimeLineSend<CR>\nnmap ,t1 :let b:slime_config[\"target_pane\"] = \":.1\"<CR>\nnmap ,t2 :let b:slime_config[\"target_pane\"] = \":.2\"<CR>\nnmap ,t3 :let b:slime_config[\"target_pane\"] = \":.3\"<CR>\nnmap ,t4 :let b:slime_config[\"target_pane\"] = \":.4\"<CR>\nnmap ,t5 :let b:slime_config[\"target_pane\"] = \":.5\"<CR>\n\n\" vim-tbone\nnmap ,tr :Tmux split-window -dh 'R'<CR>\n",
       "status": "skipped",
       "options": {
         "echo": true,
@@ -188,6 +195,7 @@
     "chunk-8": {
       "label": "chunk-8",
       "engine": "sh",
+      "source": "byobu\nvim tmp.R\n,tr\n",
       "status": "skipped",
       "options": {
         "echo": true,

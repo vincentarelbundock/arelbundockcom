@@ -1,11 +1,12 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.32",
+  "calepin_version": "0.0.33",
   "input": "posts/datatable_nesting/index.typ",
   "chunks": {
     "chunk-1": {
       "label": "chunk-1",
       "engine": "r",
+      "source": "noalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n",
       "status": "ok",
       "options": {
         "echo": false,
@@ -32,6 +33,7 @@
     "chunk-2": {
       "label": "chunk-2",
       "engine": "r",
+      "source": "library(data.table)\nlibrary(tidyverse)\nlibrary(broom)\nlibrary(modelsummary)\nlibrary(microbenchmark)\n\nurl <- \"https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv\"\ndat <- fread(url)\ndat <- na.omit(dat)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -64,6 +66,7 @@
     "chunk-3": {
       "label": "chunk-3",
       "engine": "r",
+      "source": "dat[, list(clergy_sd=sd(Clergy)), by=Region]\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -96,6 +99,7 @@
     "chunk-4": {
       "label": "chunk-4",
       "engine": "r",
+      "source": "dat = dat[, list(data=list(.SD)), by=Region]\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -122,6 +126,7 @@
     "chunk-5": {
       "label": "chunk-5",
       "engine": "r",
+      "source": "dat\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -154,6 +159,7 @@
     "chunk-6": {
       "label": "chunk-6",
       "engine": "r",
+      "source": "dat[, model := lapply(data, function(x) lm(Donations ~ Clergy, x))]\ndat\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -191,6 +197,7 @@
     "chunk-7": {
       "label": "chunk-7",
       "engine": "r",
+      "source": "modelsummary(dat$model)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -236,6 +243,7 @@
     "chunk-8": {
       "label": "chunk-8",
       "engine": "r",
+      "source": "dat[, result := lapply(model, tidy)]\ndat\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -273,6 +281,7 @@
     "chunk-9": {
       "label": "chunk-9",
       "engine": "r",
+      "source": "dat[, result[[1]], by=Region]\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -305,6 +314,7 @@
     "chunk-10": {
       "label": "chunk-10",
       "engine": "r",
+      "source": "# Nest\ndat = dat[, list(data=list(.SD)), by=Region]\n\n# Operations\ndat[, model := lapply(data, function(x) lm(Donations ~ Clergy, x))]\ndat[, result := lapply(model, tidy)]\n\n# Unnest\ndat[, result[[1]], by=Region]\n",
       "status": "skipped",
       "options": {
         "echo": true,
@@ -331,6 +341,7 @@
     "chunk-11": {
       "label": "chunk-11",
       "engine": "r",
+      "source": "dat <- \"https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv\" %>%\n       read_csv %>%\n       drop_na %>%\n       nest_by(Region) %>%\n       mutate(model = list(lm(Donations ~ Clergy, data)),\n              result = list(tidy(model))) %>%\n       unnest(result)\ndat\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -368,6 +379,7 @@
     "chunk-12": {
       "label": "chunk-12",
       "engine": "r",
+      "source": "fit = function(k) lm(y ~ x, k)\ndat_dt = data.table(group=sample(1:5000, 1e4, replace=TRUE),\n                    y=rnorm(1e4), \n                    x=rnorm(1e4))\ndat_dt = dat_dt[, .(data=.(.SD)), by=group][\n                , model := lapply(data, fit)][\n                , result := lapply(model, tidy)]\ndat_tb = tibble(dat_dt)\n\nunnest_dt = function() {\n  dat_dt[, result[[1L]], by=group][dat_dt, on='group']\n}\nunnest_tb = function() {\n  dat_dt %>% unnest(result)\n}\n\nmicrobenchmark(unnest_dt(), unnest_tb(), times=5)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -393,7 +405,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "Unit: milliseconds\n        expr       min        lq      mean    median       uq      max neval\n unnest_dt() 169.32389 219.66786 222.63248 228.63149 242.8921 252.6471     5\n unnest_tb()  58.86338  64.20483  94.66744  73.76122 135.3619 141.1459     5\n cld\n  a \n   b"
+          "text": "Unit: milliseconds\n        expr       min        lq      mean    median        uq       max neval\n unnest_dt() 106.71258 108.96671 140.92831 142.24304 143.99191 202.72730     5\n unnest_tb()  54.47908  61.52589  64.22998  62.64272  64.31737  78.18486     5\n cld\n  a \n   b"
         }
       ]
     }

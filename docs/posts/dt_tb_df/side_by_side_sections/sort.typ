@@ -24,6 +24,18 @@ sort_by(DF, ~V3)
 TB |> arrange(V3)
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.sort("V3")
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.sort_values("V3")
+```
+  ]
 ]
 
 Sort rows in decreasing order.
@@ -46,6 +58,18 @@ sort_by(DF, ~list(-V3))
 TB |> arrange(desc(V3))
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.sort("V3", descending=True)
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.sort_values("V3", ascending=False)
+```
+  ]
 ]
 
 Sort rows by multiple columns.
@@ -66,6 +90,18 @@ sort_by(DF, ~list(V1, -V2))
   #calepin.elements.tab("dplyr")[
 ```r
 TB |> arrange(V1, desc(V2))
+```
+  ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.sort(["V1", "V2"], descending=[False, True])
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.sort_values(["V1", "V2"], ascending=[True, False])
 ```
   ]
 ]
@@ -94,10 +130,26 @@ DF = DF[order(DF$V4, -DF$V1), ]
 TB = TB |> arrange(V4, desc(V1))
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL = PL.sort(["V4", "V1"], descending=[False, True])
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD = PD.sort_values(["V4", "V1"], ascending=[True, False])
+```
+  ]
 ]
 
 ```r
 refresh_data()
+```
+
+```python
+refresh_python()
 ```
 
 == Columns
@@ -125,9 +177,25 @@ TB = TB |> select(V4, V1, V2)
 TB
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL = PL.select("V4", "V1", "V2")
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD = PD[["V4", "V1", "V2"]]
+```
+  ]
 ]
 
 
 ```r
 refresh_data()
+```
+
+```python
+refresh_python()
 ```

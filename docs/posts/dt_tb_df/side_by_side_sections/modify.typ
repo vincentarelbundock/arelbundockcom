@@ -27,6 +27,18 @@ TB = TB |> mutate(V5 = V1^2)
 TB
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL = PL.with_columns(V5=pl.col("V1") ** 2)
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD = PD.assign(V5=PD["V1"] ** 2)
+```
+  ]
 ]
 
 Create several new columns, each named explicitly.
@@ -57,6 +69,18 @@ TB = TB |> mutate(
 TB
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL = PL.with_columns(V5=pl.col("V1").sqrt(), V6=pl.lit("X"))
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD = PD.assign(V5=PD["V1"] ** 0.5, V6="X")
+```
+  ]
 ]
 
 == Multiple columns
@@ -82,10 +106,26 @@ TB = TB |>
 TB
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL = PL.with_columns(pl.col(pl.NUMERIC_DTYPES) ** 2)
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD[PD.select_dtypes("number").columns] **= 2
+```
+  ]
 ]
 
 ```r
 refresh_data()
+```
+
+```python
+refresh_python()
 ```
 
 == Replace
@@ -114,10 +154,26 @@ TB = DF |>
 TB
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL = PL.with_columns(pl.when(pl.col("V2") <= 4).then(0).otherwise(pl.col("V2")))
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD["V2"] = PD["V2"].mask(PD["V2"] <= 4, 0)
+```
+  ]
 ]
 
 ```r
 refresh_data()
+```
+
+```python
+refresh_python()
 ```
 
 == If, else, case
@@ -152,6 +208,18 @@ if_else(condition = x < 0,
   true      = "neg",
   false     = "pos",
   missing   = "NA")
+```
+  ]
+
+  #calepin.elements.tab("polars")[
+```python
+pl.Series("x", range(-3, 4)).replace_strict({-3:"neg", -2:"neg", -1:"neg"}, default="pos")
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+np.where(pd.Series(range(-3, 4)) < 0, "neg", "pos")
 ```
   ]
 ]
@@ -192,6 +260,20 @@ case_when(
 )
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+x = pl.Series(range(1, 11))
+pl.when(x % 6 == 0).then(pl.lit("fizz buzz")).when(x % 2 == 0).then(pl.lit("fizz")).otherwise(pl.lit("buzz"))
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+x = pd.Series(range(1, 11))
+np.select([x % 6 == 0, x % 2 == 0, x % 3 == 0], ["fizz buzz", "fizz", "buzz"], default=x.astype(str))
+```
+  ]
 ]
 
 == Modify by group
@@ -217,6 +299,18 @@ TB |>
   group_by(V4) |>
   summarise(sumV2 = sum(V2)) |>
   ungroup()
+```
+  ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.group_by("V4").agg(sumV2=pl.col("V2").sum())
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.groupby("V4", as_index=False).agg(sumV2=("V2", "sum"))
 ```
   ]
 ]
@@ -248,6 +342,18 @@ TB |>
   summarise(sumV1 = sum(V1))
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.group_by(pl.col("V4").str.to_lowercase()).agg(sumV1=pl.col("V1").sum())
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.groupby(PD["V4"].str.lower())["V1"].sum()
+```
+  ]
 ]
 
 Group values of a column in two categories, TRUE (for rows matching the condition) and FALSE (For rows not matching the condition).
@@ -274,6 +380,18 @@ aggregate(V1 ~ groupA,
 TB |>
   group_by(V4 == "A") |>
   summarise(sum(V1))
+```
+  ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.group_by(pl.col("V4") == "A").agg(pl.col("V1").sum())
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.groupby(PD["V4"] == "A")["V1"].sum()
 ```
   ]
 ]
@@ -303,6 +421,18 @@ TB |>
   slice(1:5) |>
   group_by(V4) |>
   summarise(sumV1 = sum(V1))
+```
+  ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.filter(pl.col("V2") > 2).group_by("V4").agg(pl.col("V1").sum())
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.query("V2 > 2").groupby("V4")["V1"].sum()
 ```
   ]
 ]
@@ -335,10 +465,26 @@ TB = TB |>
 TB
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.with_columns(n=pl.len().over("V4"))
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.assign(n=PD.groupby("V4")["V4"].transform("size"))
+```
+  ]
 ]
 
 ```r
 refresh_data()
+```
+
+```python
+refresh_python()
 ```
 
 == Advanced
@@ -363,6 +509,18 @@ apply(DF, 2, max)
 TB |> summarise(across(everything(), max))
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.select(pl.all().first())
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.head(1)
+```
+  ]
 ]
 
 Summarise several columns, typically using an aggregation function.
@@ -385,6 +543,18 @@ data.frame(
 
   #calepin.elements.tab("dplyr")[
 TODO
+  ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.select(pl.col("V1", "V2").sum())
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD[["V1", "V2"]].sum().to_frame().T
+```
   ]
 ]
 
@@ -417,6 +587,18 @@ TB |>
   ungroup()
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.group_by("V4").agg(pl.col("V1", "V2").sum())
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.groupby("V4")[["V1", "V2"]].sum()
+```
+  ]
 ]
 
 Summarise several columns by group using multiple aggregation functions, grouping by one or more variables.
@@ -444,6 +626,18 @@ TB |>
   group_by(V4) |>
   summarise(across(everything(),
   list(sum = sum, mean = mean)))
+```
+  ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.group_by("V4").agg(pl.col("V1", "V2").agg_groups())
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.groupby("V4")[["V1", "V2"]].agg(["mean", "sum"])
 ```
   ]
 ]
@@ -478,6 +672,18 @@ TB |> summarise(across(
   where(~ is.numeric(.x) && mean(.x) > 3), mean))
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.select(pl.col(pl.NUMERIC_DTYPES).mean())
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.select_dtypes("number").mean()
+```
+  ]
 ]
 
 Modify all the columns using the same function.
@@ -498,6 +704,18 @@ data.frame(lapply(DF, rev))
   #calepin.elements.tab("dplyr")[
 ```r
 TB |> mutate(across(everything(), rev))
+```
+  ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.with_columns(pl.all().reverse())
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.iloc[::-1].reset_index(drop=True)
 ```
   ]
 ]
@@ -521,6 +739,18 @@ TODO
 
 TODO
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.with_columns(pl.col("V1", "V2") * 2)
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.assign(V1=PD["V1"] * 2, V2=PD["V2"] * 2)
+```
+  ]
 ]
 
 Apply a transformation for each element of the variables selected.
@@ -539,6 +769,18 @@ TODO
 
   #calepin.elements.tab("dplyr")[
 TODO
+  ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.with_columns(pl.col("V1", "V2").cast(pl.Float64))
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.astype({"V1": float, "V2": float})
+```
   ]
 ]
 
@@ -563,6 +805,18 @@ data.frame(lapply(DF,
 TB |>
   transmute(across(where(is.numeric),
   ~ '-'(., 1L)))
+```
+  ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.with_columns(pl.col(pl.NUMERIC_DTYPES) * 2)
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.select_dtypes("number").mul(2)
 ```
   ]
 ]
@@ -593,6 +847,18 @@ TB = TB |>
   mutate(across(where(is.numeric),
   as.integer))
 TB
+```
+  ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.with_columns(pl.col(pl.NUMERIC_DTYPES).fill_null(0))
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.fillna({c: 0 for c in PD.select_dtypes("number")})
 ```
   ]
 ]
@@ -626,9 +892,25 @@ TB |>
   V2 = "X")
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.with_columns(pl.col("V1").sum().alias("sumV1"), pl.col("V2").mean().alias("meanV2"))
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.assign(sumV1=PD["V1"].sum(), meanV2=PD["V2"].mean())
+```
+  ]
 ]
 
 
 ```r
 refresh_data()
+```
+
+```python
+refresh_python()
 ```

@@ -1,11 +1,12 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.32",
+  "calepin_version": "0.0.33",
   "input": "posts/conformal/index.typ",
   "chunks": {
     "chunk-1": {
       "label": "chunk-1",
       "engine": "r",
+      "source": "noalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n",
       "status": "ok",
       "options": {
         "echo": false,
@@ -32,6 +33,7 @@
     "chunk-2": {
       "label": "chunk-2",
       "engine": "r",
+      "source": "library(ggplot2)\nlibrary(insight)\nlibrary(quantreg)\nlibrary(patchwork)\nlibrary(marginaleffects)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -64,6 +66,7 @@
     "chunk-3": {
       "label": "chunk-3",
       "engine": "r",
+      "source": "conformal <- function(X, alpha = 0.05) {\n    # split the original data randomly in two roughly equal parts\n    idx <- sample(c(rep(FALSE, floor(length(X) / 2)), rep(TRUE, ceiling(length(X) / 2))))\n    X_train <- X[idx]\n    X_calib <- X[!idx]\n    # fit a new model in the training set\n    X_bar <- mean(X_train)\n    # conformity score in calibration set: squared residual\n    # d: absolute residual\n    conf <- data.frame(\n        d = abs(X_calib - X_bar),\n        score = (X_calib - X_bar)^2)\n    # nth conformity score and d\n    conf <- conf[order(conf$score), ]\n    idx <- ceiling(((length(X) / 2) + 1) * (1 - alpha))\n    d <- conf$d[idx]\n    # bounds\n    out <- c(X_bar - d, X_bar + d)\n    return(out)\n}\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -90,6 +93,7 @@
     "chunk-4": {
       "label": "chunk-4",
       "engine": "r",
+      "source": "conformal(rnorm(100, mean = 0, sd = 1))\nconformal(rnorm(100, mean = 10, sd = 1))\nconformal(rnorm(100, mean = 0, sd = 10))\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -115,23 +119,24 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] -1.571169  2.284956"
+          "text": "[1] -2.244481  2.038231"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1]  7.901401 12.085137"
+          "text": "[1]  7.394497 12.637719"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] -27.58262  21.23747"
+          "text": "[1] -17.01056  16.64201"
         }
       ]
     },
     "chunk-5": {
       "label": "chunk-5",
       "engine": "r",
+      "source": "simulate <- function(mean = 0, sd = 1, N = 1000, alpha = .05) {\n    X <- rnorm(N, mean = mean, sd = sd)\n    Z <- rnorm(N, mean = mean, sd = sd)\n    bounds <- conformal(X, alpha = alpha)\n    out <- Z > bounds[1] & Z < bounds[2]\n    return(out)\n}\n\n# Different DGP parameters\nmean(replicate(1000, simulate()))\n\nmean(replicate(1000, simulate(mean = 10, sd = 1)))\n\nmean(replicate(1000, simulate(mean = 0, sd = 10)))\n\n# Different error rate\nmean(replicate(1000, simulate(alpha = .1)))\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -157,28 +162,29 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.949624"
+          "text": "[1] 0.949969"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.950039"
+          "text": "[1] 0.949755"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.950662"
+          "text": "[1] 0.949511"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.900802"
+          "text": "[1] 0.900771"
         }
       ]
     },
     "chunk-6": {
       "label": "chunk-6",
       "engine": "r",
+      "source": "conformal <- function(model, newdata, alpha = 0.05) {\n    # compute bounds using the original data and model\n    dat <- insight::get_data(model)\n    response <- insight::find_response(model)\n    # split the original data randomly in two roughly equal parts\n    idx <- sample(c(rep(FALSE, floor(nrow(dat) / 2)), rep(TRUE, ceiling(nrow(dat) / 2))))\n    dat_train <- dat[idx, ]\n    dat_calib <- dat[!idx, ]\n    # fit a new model in training split\n    mod <- update(model, data = dat_train)\n    # conformity score in calibration split: squared residuals\n    # d: absolute residuals\n    conf <- predictions(\n        mod,\n        vcov = FALSE,\n        newdata = dat_calib)\n    conf$score <- residuals(mod)^2\n    conf$d <- abs(residuals(mod))\n    # nth conformity score and d\n    conf <- conf[order(conf$score), ]\n    idx <- ceiling(((nrow(dat) / 2) + 1) * (1 - alpha))\n    d <- conf$d[idx]\n    # add bounds around predictions made on new data\n    out <- predictions(\n        mod,\n        vcov = FALSE,\n        newdata = newdata)\n    out$conf.low <- out$estimate - d\n    out$conf.high <- out$estimate + d\n    return(out)\n}\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -205,6 +211,7 @@
     "chunk-7": {
       "label": "chunk-7",
       "engine": "r",
+      "source": "set.seed(1024)\n\n# simulate two datasets\nN <- 100\n\nX <- rnorm(N)\npast <- data.frame(\n    X = X,\n    Y = X + X^2 + X^3 + rnorm(N))\n\nX <- rnorm(N)\nfuture <- data.frame(\n    X = X,\n    Y = X + X^2 + X^3 + rnorm(N))\n\n# fit model\nmodel <- lm(Y ~ X + I(X^2) + I(X^3), data = past)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -231,6 +238,7 @@
     "chunk-8": {
       "label": "chunk-8",
       "engine": "r",
+      "source": "# predictions on a grid of predictions, using the original model\npred <- predictions(model)\n\n# use conformal inference to build prediction sets\nconf <- conformal(model, newdata = future)\n\n# display results\nggplot(pred) +\n    geom_ribbon(data = conf, aes(x = X, ymin = conf.low, ymax = conf.high), alpha = .1, fill = \"black\") +\n    geom_ribbon(aes(x = X, ymin = conf.low, ymax = conf.high), fill = \"orange\") +\n    geom_point(aes(X, Y), alpha = .5) +\n    geom_line(aes(X, estimate)) +\n    xlim(-2, 2)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -271,6 +279,7 @@
     "chunk-9": {
       "label": "chunk-9",
       "engine": "r",
+      "source": "simulate <- function(misspecified = FALSE, N = 1000) {\n    # past: data used to compute bounds \n    X <- rnorm(N)\n    past <- data.frame(\n        X = X,\n        Y = X + X^2 + X^3 + rnorm(N))\n    # future: data we want to predict on\n    X <- rnorm(N)\n    future <- data.frame(\n        X = X,\n        Y = X + X^2 + X^3 + rnorm(N))\n    # misspecified model excludes polynomial terms\n    if (isTRUE(misspecified)) {\n        model <- lm(Y ~ X + I(X^2) + I(X^3), data = past)\n    } else {\n        model <- lm(Y ~ X, data = past)\n    }\n    pred <- conformal(\n        model = model,\n        newdata = future,\n        alpha = .05)\n    coverage <- pred$Y > pred$conf.low & pred$Y < pred$conf.high\n    return(coverage)\n}\n\n# correct model\ncoverage <- replicate(1000, simulate())\nmean(coverage)\n\n# misspecified model\ncoverage <- replicate(1000, simulate(misspecified = TRUE))\nmean(coverage)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -308,6 +317,7 @@
     "chunk-10": {
       "label": "chunk-10",
       "engine": "r",
+      "source": "conformal <- function(model, newdata, alpha = 0.05) {\n    dat <- insight::get_data(model)\n    # split the original data randomly in two roughly equal parts\n    idx <- sample(c(rep(FALSE, floor(nrow(dat) / 2)), rep(TRUE, ceiling(nrow(dat) / 2))))\n    dat_train <- dat[idx, ]\n    dat_calib <- dat[!idx, ]\n    # fit a new model on split 1\n    mod <- update(model, data = dat_train)\n    # conformity score in split 2: absolute residuals\n    conf <- predictions(\n        mod,\n        vcov = FALSE,\n        newdata = dat_calib)\n    conf$score <- abs(residuals(mod, type = \"deviance\"))\n    conf$d <- abs(residuals(mod, type = \"partial\"))\n    # nth conformity score and d\n    conf <- conf[order(conf$score), ]\n    idx <- ceiling(((nrow(dat) / 2) + 1) * (1 - alpha))\n    d <- conf$d[idx]\n    # bounds around link scale predictions on `newdata`\n    out <- predictions(\n        mod,\n        type = \"link\",\n        vcov = FALSE,\n        newdata = newdata)\n    out$conf.low <- out$estimate - d\n    out$conf.high <- out$estimate + d\n    # backtransform\n    link_inv <- insight::link_inverse(model)\n    out$conf.low <- link_inv(out$conf.low)\n    out$conf.high <- link_inv(out$conf.high)\n    return(out)\n}\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -334,6 +344,7 @@
     "chunk-11": {
       "label": "chunk-11",
       "engine": "r",
+      "source": "N <- 1000\nX <- rnorm(N)\nZ <- rnorm(N)\nY <- rbinom(N, 1, plogis(5 * X))\ndat <- data.frame(Y, X)\nmodel <- glm(Y ~ X, data = dat, family = binomial)\nnewdata <- data.frame(Y, X)\n\n# conformal inference\nconf <- conformal(model, newdata = newdata)\n\n# confidence intervals around predicted values\npred <- predictions(model, newdata = datagrid(X = seq(-3, 3, length.out = 200)))\n\np1 <- ggplot(conf, aes(x = X, y = Y, ymin = conf.low, ymax = conf.high)) + \n    geom_ribbon(aes(x = X, ymin = conf.low, ymax = conf.high), alpha = .2) +\n    geom_point(alpha = .1) +\n    ylab(\"Conformal interval\")\n\np2 <- ggplot(pred, aes(x = X, y = estimate, ymin = conf.low, ymax = conf.high)) +\n    geom_ribbon(alpha = .2) +\n    geom_line() +\n    ylab(\"Confidence interval\")\n\np1 / p2\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -369,6 +380,7 @@
     "chunk-12": {
       "label": "chunk-12",
       "engine": "r",
+      "source": "set.seed(1024)\n\nconformal <- function(model, newdata, alpha = 0.05) {\n    # get the original data and the name of the response variable\n    dat <- insight::get_data(model)\n    response <- insight::find_response(model)\n    # split the original data randomly in two roughly equal parts\n    idx <- sample(c(rep(FALSE, floor(nrow(dat) / 2)), rep(TRUE, ceiling(nrow(dat) / 2))))\n    dat_train <- dat[idx, ]\n    dat_calib <- dat[!idx, ]\n    # fit two conditional quantile functions in the training split\n    mod.low <- update(model, tau = alpha / 2, data = dat_train)\n    mod.high <- update(model, tau = (1 - alpha / 2), data = dat_train)\n    # conformity score in calibration split: absolute residuals\n    # d and score are the same\n    pred.low <- predictions(mod.low, vcov = FALSE, newdata = dat_calib)\n    pred.high <- predictions(mod.high, vcov = FALSE, newdata = dat_calib)\n    conf <- predictions(model, vcov = FALSE, newdata = dat_calib)\n    conf$predicted.low <- pred.low$estimate\n    conf$predicted.high <- pred.high$estimate\n    conf$d <- conf$score <- pmax(\n        conf[[\"predicted.low\"]] - conf[[response]],\n        conf[[response]] - conf[[\"predicted.high\"]])\n    # nth conformity score and d\n    conf <- conf[order(conf$score), ]\n    idx <- ceiling(((nrow(dat) / 2) + 1) * (1 - alpha))\n    d <- conf$d[idx]\n    # bounds around predictions on `newdata`\n    conf$conf.low <- conf$predicted.low - d\n    conf$conf.high <- conf$predicted.high + d\n    return(conf)\n}\n\nsimulate <- function(N = 1000) {\n    # data used to compute bounds \n    X <- rnorm(N)\n    dat_past <- data.frame(\n        X = X,\n        Y = X + X^2 + X^3 + rnorm(N))\n    # data we want to predict on\n    X <- rnorm(N)\n    dat_future <- data.frame(\n        X = X,\n        Y = X + X^2 + X^3 + rnorm(N))\n    model <- rq(Y ~ X + I(X^2) + I(X^3), data = dat_past)\n    pred <- conformal(\n        model = model,\n        newdata = dat_future,\n        alpha = .05)\n    coverage <- pred$Y > pred$conf.low & pred$Y < pred$conf.high\n    return(coverage)\n}\n\ncoverage <- replicate(1000, simulate())\nmean(coverage)\n\nN <- 1000\nX <- seq(-3, 3, length.out = N)\npast <- data.frame(\n    X = X,\n    Y = X + X^2 + X^3 + rnorm(N))\n\nX <- seq(-3, 3, length.out = N)\nfuture <- data.frame(\n    X = X,\n    Y = X + X^2 + X^3 + rnorm(N))\nmodel <- rq(Y ~ X + I(X^2) + I(X^3), data = past)\nconf <- conformal(model, newdata = future)\n\nggplot(conf) +\n    geom_ribbon(aes(x = X, ymin = conf.low, ymax = conf.high), alpha = .3) +\n    geom_ribbon(aes(x = X, ymin = predicted.low, ymax = predicted.high), fill = \"orange\") +\n    geom_point(aes(x = X, y = Y), alpha = .3) +\n    ggtitle(\"Grey: Conformal prediction set\\nOrange: Quantile regression interval\")\n",
       "status": "ok",
       "options": {
         "echo": true,

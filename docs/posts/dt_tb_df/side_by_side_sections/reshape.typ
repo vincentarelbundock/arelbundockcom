@@ -37,6 +37,18 @@ TB |> tidyr::pivot_longer(
   values_to = "Value")
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.unpivot(index="V4", variable_name="Variable", value_name="Value")
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.melt(id_vars="V4", var_name="Variable", value_name="Value")
+```
+  ]
 ]
 
 == Long to wide
@@ -81,6 +93,26 @@ tidyr::pivot_wider(long,
   values_from = "d")
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+long = pl.DataFrame({
+  "a": [1, 1, 2, 2], "b": [1, 2, 1, 2],
+  "c": ["x", "y", "x", "y"], "d": [0.1, 0.2, 0.3, 0.4],
+})
+long.pivot(on="c", index=["a", "b"], values="d")
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+long = pd.DataFrame({
+  "a": [1, 1, 2, 2], "b": [1, 2, 1, 2],
+  "c": ["x", "y", "x", "y"], "d": [0.1, 0.2, 0.3, 0.4],
+})
+long.pivot(index=["a", "b"], columns="c", values="d")
+```
+  ]
 ]
 
 == Split rows
@@ -105,6 +137,18 @@ split(DF, DF$V4)
   #calepin.elements.tab("dplyr")[
 ```r
 TB |> group_split(V4)
+```
+  ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.partition_by("V4", as_dict=True)
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+{key: value for key, value in PD.groupby("V4")}
 ```
   ]
 ]
@@ -144,6 +188,20 @@ tmp = tibble(a = c("A:a", "B:b", "C:c"))
 
 tmp = tidyr::separate(tmp, a, c("w", "z"), remove = FALSE)
 tmp
+```
+  ]
+
+  #calepin.elements.tab("polars")[
+```python
+tmp = pl.DataFrame({"a": ["A:a", "B:b", "C:c"]})
+tmp.with_columns(pl.col("a").str.split_exact(":", 1).struct.rename_fields(["w", "z"])).unnest("a")
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+tmp = pd.DataFrame({"a": ["A:a", "B:b", "C:c"]})
+tmp[["w", "z"]] = tmp["a"].str.split(":", expand=True)
 ```
   ]
 ]
@@ -208,6 +266,26 @@ bind_rows(x, z)
 bind_rows(list(x, y), .id = "id")
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+x = pl.DataFrame({"value": [1, 2, 3]})
+y = pl.DataFrame({"value": [4, 5, 6]})
+z = pl.DataFrame({"value": [7, 8, 9], "other": [0, 0, 0]})
+pl.concat([x, y])
+pl.concat([x, z], how="diagonal")
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+x = pd.DataFrame({"value": [1, 2, 3]})
+y = pd.DataFrame({"value": [4, 5, 6]})
+z = pd.DataFrame({"value": [7, 8, 9], "other": [0, 0, 0]})
+pd.concat([x, y], ignore_index=True)
+pd.concat([x, z], ignore_index=True)
+```
+  ]
 ]
 
 === Bind columns
@@ -233,6 +311,22 @@ cbind(x, y)
 ```r
 # Column bind
 bind_cols(x, y)
+```
+  ]
+
+  #calepin.elements.tab("polars")[
+```python
+x = pl.DataFrame({"x": [1, 2, 3]})
+y = pl.DataFrame({"y": [4, 5, 6]})
+pl.concat([x, y], how="horizontal")
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+x = pd.DataFrame({"x": [1, 2, 3]})
+y = pd.DataFrame({"y": [4, 5, 6]})
+pd.concat([x, y], axis="columns")
 ```
   ]
 ]

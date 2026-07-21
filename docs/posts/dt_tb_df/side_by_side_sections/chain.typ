@@ -46,8 +46,24 @@ TB |>
   arrange(desc(V1sum))
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+PL.group_by("V4").agg(V1sum=pl.col("V1").sum()).filter(pl.col("V1sum") > 4).sort("V1sum", descending=True)
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+PD.groupby("V4", as_index=False).agg(V1sum=("V1", "sum")).query("V1sum > 4").sort_values("V1sum", ascending=False)
+```
+  ]
 ]
 
 ```r
 refresh_data()
+```
+
+```python
+refresh_python()
 ```

@@ -70,4 +70,26 @@ setequal(x, x[order(-V1),])
 all.equal(x, x)
 ```
   ]
+
+  #calepin.elements.tab("polars")[
+```python
+x = pl.DataFrame({"value": [1, 2, 2, 3, 3]})
+y = pl.DataFrame({"value": [2, 2, 3, 4, 4]})
+x.join(y, on=x.columns, how="semi").unique()
+x.join(y, on=x.columns, how="anti")
+pl.concat([x, y]).unique()
+x.equals(y)
+```
+  ]
+
+  #calepin.elements.tab("pandas")[
+```python
+x = pd.DataFrame({"value": [1, 2, 2, 3, 3]})
+y = pd.DataFrame({"value": [2, 2, 3, 4, 4]})
+x.merge(y, how="inner").drop_duplicates()
+x.merge(y, how="left", indicator=True).query("_merge == 'left_only'")
+pd.concat([x, y]).drop_duplicates()
+x.equals(y)
+```
+  ]
 ]

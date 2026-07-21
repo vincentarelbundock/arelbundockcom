@@ -1,11 +1,12 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.32",
+  "calepin_version": "0.0.33",
   "input": "posts/frontdoor/index.typ",
   "chunks": {
     "chunk-1": {
       "label": "chunk-1",
       "engine": "r",
+      "source": "noalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n",
       "status": "ok",
       "options": {
         "echo": false,
@@ -32,6 +33,7 @@
     "chunk-2": {
       "label": "chunk-2",
       "engine": "r",
+      "source": "library(ggdag)\n#theme_set(theme_dag_blank())\nco = read.table(header = TRUE, text = \"\n  x y name\n  0 0 X\n  1 0 Z\n  2 0 Y\n  1 1 U\")\nd = dagify(\n  X ~ U,\n  Z ~ X,\n  Y ~ Z,\n  Y ~ U,\n  coords = co)\nggdag(d)\n",
       "status": "ok",
       "options": {
         "echo": false,
@@ -72,6 +74,7 @@
     "chunk-3": {
       "label": "chunk-3",
       "engine": "r",
+      "source": "library(data.table)\nset.seed(731460)\n\nN = 1e5\nU = rbinom(N, 1, prob = .2)\nX = rbinom(N, 1, prob = .1 + U * .6)\nZ = rbinom(N, 1, prob = .3 + X * .5)\nY = rbinom(N, 1, prob = .1 + U * .3 + Z * .5)\ndat = data.table(X, Z, Y)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -98,6 +101,7 @@
     "chunk-4": {
       "label": "chunk-4",
       "engine": "r",
+      "source": "step1 = lm(Z ~ X, dat)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -124,6 +128,7 @@
     "chunk-5": {
       "label": "chunk-5",
       "engine": "r",
+      "source": "step2 = lm(Y ~ Z + X, dat)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -150,6 +155,7 @@
     "chunk-6": {
       "label": "chunk-6",
       "engine": "r",
+      "source": "coef(step1)[\"X\"] * coef(step2)[\"Z\"] \n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -182,6 +188,7 @@
     "chunk-7": {
       "label": "chunk-7",
       "engine": "r",
+      "source": "library('dosearch')\n\ndata1 = \"P(X, Y, Z)\"\n\nquery1 = \"P(Y | do(X))\"\n\ngraph1 = \"\nU -> X\nU -> Y\nX -> Z\nZ -> Y\n\"\n\n# compute\nfrontdoor = dosearch(data1, query1, graph1)\n\n# convert to Rmarkdown equation\ncat(paste(\"$$\", frontdoor$formula, \"$$\"))\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -217,6 +224,7 @@
     "chunk-8": {
       "label": "chunk-8",
       "engine": "r",
+      "source": "\ndat[, `P(X)`     := fifelse(X == 1, mean(X), 1 - mean(X)) ][\n    , `P(Z|X)`   := mean(Z), by = X                       ][\n    , `P(Y|Z,X)` := mean(Y), by = .(Z, X)                 ][\n    , `P(Z|X)`   := mean(Z), by = X                       ][\n    , Y := NULL                                           ]\ndat = unique(dat)\ndat[, `P(Y|do(Z))` := sum(`P(Y|Z,X)` * `P(X)`), by = Z]\n\n`P(Y|do(X=0))` = with(dat[X == 0], \n  `P(Z|X)`           [Z == 1] * \n  `P(Y|do(Z))`       [Z == 1] +\n  (1 - `P(Z|X)`)     [Z == 0] * \n  `P(Y|do(Z))`       [Z == 0]\n)\n\n`P(Y|do(X=1))` = with(dat[X == 1], {\n  `P(Z|X)`           [Z == 1] * \n  `P(Y|do(Z))`       [Z == 1] +\n  (1 - `P(Z|X)`)     [Z == 0] * \n  `P(Y|do(Z))`       [Z == 0]\n})\n\n`P(Y|do(X=1))` - `P(Y|do(X=0))`\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -259,6 +267,7 @@
     "chunk-9": {
       "label": "chunk-9",
       "engine": "r",
+      "source": "coef(lm(Y ~ Z + X))[\"Z\"] * coef(lm(Z ~ X))[\"X\"]\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -291,6 +300,7 @@
     "chunk-10": {
       "label": "chunk-10",
       "engine": "r",
+      "source": "coef(lm(Y ~ X + U))[\"X\"]\n",
       "status": "ok",
       "options": {
         "echo": true,

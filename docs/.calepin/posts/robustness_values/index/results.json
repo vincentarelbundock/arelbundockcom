@@ -1,11 +1,12 @@
 {
   "schema": 1,
-  "calepin_version": "0.0.32",
+  "calepin_version": "0.0.33",
   "input": "posts/robustness_values/index.typ",
   "chunks": {
     "chunk-1": {
       "label": "chunk-1",
       "engine": "r",
+      "source": "noalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n",
       "status": "ok",
       "options": {
         "echo": false,
@@ -32,6 +33,7 @@
     "chunk-2": {
       "label": "chunk-2",
       "engine": "r",
+      "source": "library(modelsummary)\n\nN = 10000\nZ = rbinom(N, 1, prob = .5)\nD = rbinom(N, 1, prob = .8 - .6 * Z)\nY = 1 * D + 3 * Z + rnorm(N)\n\nmod = list(\n  \"Correct\" = lm(Y ~ D + Z),\n  \"Confounded\" = lm(Y ~ D),\n  \"Auxiliary\" = lm(Z ~ D))\n\ncoef(mod$Confounded)[\"D\"] \n\ncoef(mod$Correct)[\"D\"] + coef(mod$Correct)[\"Z\"] * coef(mod$Auxiliary)[\"D\"]\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -57,18 +59,19 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "         D \n-0.7642594"
+          "text": "         D \n-0.7549314"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "         D \n-0.7642594"
+          "text": "         D \n-0.7549314"
         }
       ]
     },
     "chunk-3": {
       "label": "chunk-3",
       "engine": "r",
+      "source": "modelsummary(mod, gof_omit = \".*\")\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -104,6 +107,7 @@
     "chunk-4": {
       "label": "chunk-4",
       "engine": "r",
+      "source": "library(broom)\n\nget_RV = function(mod, treatment = \"D\", q = 1) {\n  ti = tidy(mod)\n  gl = glance(mod)\n  tvalue = ti$statistic[ti$term == treatment]\n  df = gl$df.residual\n  fq = abs(tvalue / sqrt(df)) * q\n  RV = 1/2 * (sqrt(fq^4 + 4 * fq^2) - fq^2)\n  RV\n}\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -130,6 +134,7 @@
     "chunk-5": {
       "label": "chunk-5",
       "engine": "r",
+      "source": "RV100 = get_RV(mod$Confounded, treatment = \"D\", q = 1) * 100\nRV25 = get_RV(mod$Confounded, treatment = \"D\", q = .25) * 100\n",
       "status": "ok",
       "options": {
         "echo": false,
@@ -156,6 +161,7 @@
     "chunk-6": {
       "label": "chunk-6",
       "engine": "r",
+      "source": "get_RV(mod$Confounded, treatment = \"D\", q = 1)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -181,13 +187,14 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.2159931"
+          "text": "[1] 0.21392"
         }
       ]
     },
     "chunk-7": {
       "label": "chunk-7",
       "engine": "r",
+      "source": "get_RV(mod$Confounded, treatment = \"D\", q = .25)\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -213,13 +220,14 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.05915334"
+          "text": "[1] 0.05852776"
         }
       ]
     },
     "chunk-8": {
       "label": "chunk-8",
       "engine": "r",
+      "source": "library(sensemakr)\n\ns = sensemakr(mod$Confounded, treatment = \"D\", q = .25)\n\ns\n",
       "status": "ok",
       "options": {
         "echo": true,
@@ -245,7 +253,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "Sensitivity Analysis to Unobserved Confounding\n\nModel Formula: Y ~ D\n\nNull hypothesis: q = 0.25 and reduce = TRUE \n\nUnadjusted Estimates of ' D ':\n  Coef. estimate: -0.76426 \n  Standard Error: 0.03133 \n  t-value: -6.09785 \n\nSensitivity Statistics:\n  Partial R2 of treatment with outcome: 0.05616 \n  Robustness Value, q = 0.25 : 0.05915 \n  Robustness Value, q = 0.25 alpha = 0.05 : 0.04053 \n\nFor more information, check summary."
+          "text": "Sensitivity Analysis to Unobserved Confounding\n\nModel Formula: Y ~ D\n\nNull hypothesis: q = 0.25 and reduce = TRUE \n\nUnadjusted Estimates of ' D ':\n  Coef. estimate: -0.75493 \n  Standard Error: 0.03129 \n  t-value: -6.03135 \n\nSensitivity Statistics:\n  Partial R2 of treatment with outcome: 0.05501 \n  Robustness Value, q = 0.25 : 0.05853 \n  Robustness Value, q = 0.25 alpha = 0.05 : 0.03989 \n\nFor more information, check summary."
         },
         {
           "type": "diagnostic",
@@ -257,6 +265,7 @@
     "chunk-9": {
       "label": "chunk-9",
       "engine": "r",
+      "source": "plot(s)\n",
       "status": "ok",
       "options": {
         "echo": true,
