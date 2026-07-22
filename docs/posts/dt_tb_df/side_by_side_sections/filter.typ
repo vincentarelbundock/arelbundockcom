@@ -2,7 +2,7 @@
 
 = Filter
 
-== Integer index
+== Integer index with a very long arbitrary title
 
 Positive indices keep the specified rows.
 
