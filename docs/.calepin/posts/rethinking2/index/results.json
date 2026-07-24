@@ -1,7 +1,9 @@
 {
-  "schema": 1,
-  "calepin_version": "0.0.33",
+  "schema": 2,
+  "calepin_version": "0.0.36",
   "input": "posts/rethinking2/index.typ",
+  "generation": "b3cb4b0a21ee17dd-1349cde127705c16",
+  "store": {},
   "chunks": {
     "chunk-1": {
       "label": "chunk-1",

@@ -1,7 +1,9 @@
 {
-  "schema": 1,
-  "calepin_version": "0.0.33",
+  "schema": 2,
+  "calepin_version": "0.0.36",
   "input": "posts/distribution_regression/index.typ",
+  "generation": "b2c9ab7d900d2878-1349cde127705c16",
+  "store": {},
   "chunks": {
     "chunk-1": {
       "label": "chunk-1",

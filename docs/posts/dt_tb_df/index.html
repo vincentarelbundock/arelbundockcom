@@ -2080,33 +2080,33 @@ PD.<span class="calepin-syntax-scope-1">drop_duplicates</span>(<span class="cale
 8   1   9  1.5  C</code></pre></div></wa-tab-panel></wa-tab-group><h3 id="random-sample">Random sample</h3><p>Draw a random sample of rows.</p><wa-tab-group class="calepin-elements-tabs" data-calepin-tab-group="idiom"><wa-tab panel="calepin-tab-data-table-31" data-calepin-tab-key="data.table" active>data.table</wa-tab><wa-tab-panel name="calepin-tab-data-table-31" active><div class="sourceCode" data-lang="R"><pre><code data-lang="r">DT[<span class="calepin-syntax-scope-1">sample</span>(.N<span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">3</span>)]
 DT[<span class="calepin-syntax-scope-1">sample</span>(.N<span class="calepin-syntax-scope-3">,</span> .N <span class="calepin-syntax-scope-3">/</span> <span class="calepin-syntax-scope-2">2</span>)]</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>      V1    V2    V3     V4
    &lt;int> &lt;int> &lt;num> &lt;char>
-1:     2     6   1.5      C
-2:     2     4   0.5      A
-3:     1     9   1.5      C</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>      V1    V2    V3     V4
-   &lt;int> &lt;int> &lt;num> &lt;char>
-1:     2     4   0.5      A
+1:     1     5   1.0      B
 2:     2     2   1.0      B
-3:     1     7   0.5      A
-4:     1     1   0.5      A</code></pre></div></wa-tab-panel><wa-tab panel="calepin-tab-base-32" data-calepin-tab-key="base">base</wa-tab><wa-tab-panel name="calepin-tab-base-32"><div class="sourceCode" data-lang="R"><pre><code data-lang="r">DF[<span class="calepin-syntax-scope-1">sample</span>(<span class="calepin-syntax-scope-1">nrow</span>(DF)<span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">3</span>)<span class="calepin-syntax-scope-3">,</span> ]
+3:     1     7   0.5      A</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>      V1    V2    V3     V4
+   &lt;int> &lt;int> &lt;num> &lt;char>
+1:     1     3   1.5      C
+2:     2     2   1.0      B
+3:     1     5   1.0      B
+4:     2     6   1.5      C</code></pre></div></wa-tab-panel><wa-tab panel="calepin-tab-base-32" data-calepin-tab-key="base">base</wa-tab><wa-tab-panel name="calepin-tab-base-32"><div class="sourceCode" data-lang="R"><pre><code data-lang="r">DF[<span class="calepin-syntax-scope-1">sample</span>(<span class="calepin-syntax-scope-1">nrow</span>(DF)<span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">3</span>)<span class="calepin-syntax-scope-3">,</span> ]
 DF[<span class="calepin-syntax-scope-1">sample</span>(<span class="calepin-syntax-scope-1">nrow</span>(DF)<span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-1">nrow</span>(DF) <span class="calepin-syntax-scope-3">/</span> <span class="calepin-syntax-scope-2">2</span>)<span class="calepin-syntax-scope-3">,</span> ]</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>  V1 V2  V3 V4
+9  1  9 1.5  C
 4  2  4 0.5  A
+5  1  5 1.0  B</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>  V1 V2  V3 V4
+5  1  5 1.0  B
 1  1  1 0.5  A
-2  2  2 1.0  B</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>  V1 V2  V3 V4
-8  2  8 1.0  B
-6  2  6 1.5  C
-3  1  3 1.5  C
+7  1  7 0.5  A
 9  1  9 1.5  C</code></pre></div></wa-tab-panel><wa-tab panel="calepin-tab-dplyr-33" data-calepin-tab-key="dplyr">dplyr</wa-tab><wa-tab-panel name="calepin-tab-dplyr-33"><div class="sourceCode" data-lang="R"><pre><code data-lang="r">TB <span class="calepin-syntax-scope-3">|</span><span class="calepin-syntax-scope-3">></span> <span class="calepin-syntax-scope-1">slice_sample</span>(<span class="calepin-syntax-scope-5">n</span> <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-2">3</span>)
 TB <span class="calepin-syntax-scope-3">|</span><span class="calepin-syntax-scope-3">></span> <span class="calepin-syntax-scope-1">slice_sample</span>(<span class="calepin-syntax-scope-5">prop</span> <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-2">0</span><span class="calepin-syntax-scope-3">.</span><span class="calepin-syntax-scope-2">5</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code># A tibble: 3 × 4
      V1    V2    V3 V4   
   &lt;int> &lt;int> &lt;dbl> &lt;chr>
-1     1     7   0.5 A    
-2     1     1   0.5 A    
-3     2     6   1.5 C</code></pre></div><div class="cell-output cell-output-stdout"><pre><code># A tibble: 4 × 4
+1     2     6   1.5 C    
+2     2     8   1   B    
+3     1     1   0.5 A</code></pre></div><div class="cell-output cell-output-stdout"><pre><code># A tibble: 4 × 4
      V1    V2    V3 V4   
   &lt;int> &lt;int> &lt;dbl> &lt;chr>
-1     2     4   0.5 A    
-2     1     3   1.5 C    
-3     2     6   1.5 C    
+1     1     3   1.5 C    
+2     1     1   0.5 A    
+3     1     7   0.5 A    
 4     1     9   1.5 C</code></pre></div></wa-tab-panel><wa-tab panel="calepin-tab-polars-34" data-calepin-tab-key="polars">polars</wa-tab><wa-tab-panel name="calepin-tab-polars-34"><div class="sourceCode" data-lang="python"><pre><code data-lang="python">PL.<span class="calepin-syntax-scope-1">sample</span>(<span class="calepin-syntax-scope-5">n</span><span class="calepin-syntax-scope-4">=</span><span class="calepin-syntax-scope-2">3</span>)
 PL.<span class="calepin-syntax-scope-1">sample</span>(<span class="calepin-syntax-scope-5">fraction</span><span class="calepin-syntax-scope-4">=</span><span class="calepin-syntax-scope-2">0</span><span class="calepin-syntax-scope-3">.</span><span class="calepin-syntax-scope-2">5</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>shape: (3, 4)
 ┌─────┬─────┬─────┬─────┐
@@ -2114,28 +2114,28 @@ PL.<span class="calepin-syntax-scope-1">sample</span>(<span class="calepin-synta
 │ --- ┆ --- ┆ --- ┆ --- │
 │ i64 ┆ i64 ┆ f64 ┆ str │
 ╞═════╪═════╪═════╪═════╡
-│ 1   ┆ 3   ┆ 1.5 ┆ C   │
-│ 1   ┆ 7   ┆ 0.5 ┆ A   │
-│ 1   ┆ 1   ┆ 0.5 ┆ A   │
+│ 2   ┆ 2   ┆ 1.0 ┆ B   │
+│ 2   ┆ 4   ┆ 0.5 ┆ A   │
+│ 2   ┆ 8   ┆ 1.0 ┆ B   │
 └─────┴─────┴─────┴─────┘</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>shape: (4, 4)
 ┌─────┬─────┬─────┬─────┐
 │ V1  ┆ V2  ┆ V3  ┆ V4  │
 │ --- ┆ --- ┆ --- ┆ --- │
 │ i64 ┆ i64 ┆ f64 ┆ str │
 ╞═════╪═════╪═════╪═════╡
-│ 1   ┆ 1   ┆ 0.5 ┆ A   │
-│ 2   ┆ 4   ┆ 0.5 ┆ A   │
-│ 1   ┆ 9   ┆ 1.5 ┆ C   │
 │ 1   ┆ 5   ┆ 1.0 ┆ B   │
+│ 1   ┆ 3   ┆ 1.5 ┆ C   │
+│ 1   ┆ 7   ┆ 0.5 ┆ A   │
+│ 1   ┆ 1   ┆ 0.5 ┆ A   │
 └─────┴─────┴─────┴─────┘</code></pre></div></wa-tab-panel><wa-tab panel="calepin-tab-pandas-35" data-calepin-tab-key="pandas">pandas</wa-tab><wa-tab-panel name="calepin-tab-pandas-35"><div class="sourceCode" data-lang="python"><pre><code data-lang="python">PD.<span class="calepin-syntax-scope-1">sample</span>(<span class="calepin-syntax-scope-5">n</span><span class="calepin-syntax-scope-4">=</span><span class="calepin-syntax-scope-2">3</span>)
 PD.<span class="calepin-syntax-scope-1">sample</span>(<span class="calepin-syntax-scope-5">frac</span><span class="calepin-syntax-scope-4">=</span><span class="calepin-syntax-scope-2">0</span><span class="calepin-syntax-scope-3">.</span><span class="calepin-syntax-scope-2">5</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   V1  V2   V3 V4
-3   2   4  0.5  A
-0   1   1  0.5  A
-1   2   2  1.0  B</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   V1  V2   V3 V4
+7   2   8  1.0  B
+1   2   2  1.0  B
+8   1   9  1.5  C</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   V1  V2   V3 V4
 5   2   6  1.5  C
-3   2   4  0.5  A
-6   1   7  0.5  A
-7   2   8  1.0  B</code></pre></div></wa-tab-panel></wa-tab-group><h3 id="other">Other</h3><wa-tab-group class="calepin-elements-tabs" data-calepin-tab-group="idiom"><wa-tab panel="calepin-tab-data-table-36" data-calepin-tab-key="data.table" active>data.table</wa-tab><wa-tab-panel name="calepin-tab-data-table-36" active><div class="sourceCode" data-lang="R"><pre><code data-lang="r">DT[V2 <span class="calepin-syntax-scope-3">%between%</span> <span class="calepin-syntax-scope-1">c</span>(<span class="calepin-syntax-scope-2">3</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">5</span>)]
+2   1   3  1.5  C
+7   2   8  1.0  B
+4   1   5  1.0  B</code></pre></div></wa-tab-panel></wa-tab-group><h3 id="other">Other</h3><wa-tab-group class="calepin-elements-tabs" data-calepin-tab-group="idiom"><wa-tab panel="calepin-tab-data-table-36" data-calepin-tab-key="data.table" active>data.table</wa-tab><wa-tab-panel name="calepin-tab-data-table-36" active><div class="sourceCode" data-lang="R"><pre><code data-lang="r">DT[V2 <span class="calepin-syntax-scope-3">%between%</span> <span class="calepin-syntax-scope-1">c</span>(<span class="calepin-syntax-scope-2">3</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">5</span>)]
 DT[data.table::<span class="calepin-syntax-scope-1">between</span>(V2<span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">3</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">5</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-5">incbounds</span> <span class="calepin-syntax-scope-4">=</span> FALSE)]
 DT[V2 %inrange% list(<span class="calepin-syntax-scope-3">-</span><span class="calepin-syntax-scope-2">1</span>:<span class="calepin-syntax-scope-2">1</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">1</span>:<span class="calepin-syntax-scope-2">3</span>)]</code></pre></div></wa-tab-panel><wa-tab panel="calepin-tab-base-37" data-calepin-tab-key="base">base</wa-tab><wa-tab-panel name="calepin-tab-base-37"><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-scope-1">subset</span>(DF<span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-1">grepl</span>(<span class="calepin-syntax-scope-3">"</span>^B<span class="calepin-syntax-scope-3">"</span><span class="calepin-syntax-scope-3">,</span> V4))
 <span class="calepin-syntax-scope-1">subset</span>(DF<span class="calepin-syntax-scope-3">,</span> V2 <span class="calepin-syntax-scope-3">>=</span> <span class="calepin-syntax-scope-2">3</span> <span class="calepin-syntax-scope-3">&amp;</span> V2 <span class="calepin-syntax-scope-3">&lt;=</span> <span class="calepin-syntax-scope-2">5</span>)
@@ -2932,9 +2932,9 @@ sdV3    NaN  0.433013</code></pre></div></wa-tab-panel></wa-tab-group><h3 id="mu
 │ --- ┆ --- │
 │ str ┆ u32 │
 ╞═════╪═════╡
-│ C   ┆ 3   │
-│ B   ┆ 3   │
 │ A   ┆ 3   │
+│ B   ┆ 3   │
+│ C   ┆ 3   │
 └─────┴─────┘</code></pre></div></wa-tab-panel><wa-tab panel="calepin-tab-pandas-135" data-calepin-tab-key="pandas">pandas</wa-tab><wa-tab-panel name="calepin-tab-pandas-135"><div class="sourceCode" data-lang="python"><pre><code data-lang="python">PD.<span class="calepin-syntax-scope-1">groupby</span>(<span class="calepin-syntax-scope-3">"</span>V4<span class="calepin-syntax-scope-3">"</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-5">as_index</span><span class="calepin-syntax-scope-4">=</span>False).<span class="calepin-syntax-scope-1">size</span>()</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>  V4  size
 0  A     3
 1  B     3
@@ -2963,8 +2963,8 @@ C    3 1.333333</code></pre></div></wa-tab-panel><wa-tab panel="calepin-tab-dply
 │ str ┆ u32  ┆ f64      │
 ╞═════╪══════╪══════════╡
 │ C   ┆ 3    ┆ 1.333333 │
-│ B   ┆ 3    ┆ 1.666667 │
 │ A   ┆ 3    ┆ 1.333333 │
+│ B   ┆ 3    ┆ 1.666667 │
 └─────┴──────┴──────────┘</code></pre></div></wa-tab-panel><wa-tab panel="calepin-tab-pandas-140" data-calepin-tab-key="pandas">pandas</wa-tab><wa-tab-panel name="calepin-tab-pandas-140"><div class="sourceCode" data-lang="python"><pre><code data-lang="python">PD.<span class="calepin-syntax-scope-1">groupby</span>(<span class="calepin-syntax-scope-3">"</span>V4<span class="calepin-syntax-scope-3">"</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-5">as_index</span><span class="calepin-syntax-scope-4">=</span>False).<span class="calepin-syntax-scope-1">agg</span>(<span class="calepin-syntax-scope-5">nobs</span><span class="calepin-syntax-scope-4">=</span>(<span class="calepin-syntax-scope-3">"</span>V1<span class="calepin-syntax-scope-3">"</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-3">"</span>size<span class="calepin-syntax-scope-3">"</span>)<span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-5">meanV1</span><span class="calepin-syntax-scope-4">=</span>(<span class="calepin-syntax-scope-3">"</span>V1<span class="calepin-syntax-scope-3">"</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-3">"</span>mean<span class="calepin-syntax-scope-3">"</span>))</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>  V4  nobs    meanV1
 0  A     3  1.333333
 1  B     3  1.666667
@@ -3056,9 +3056,9 @@ TB <span class="calepin-syntax-scope-3">|</span><span class="calepin-syntax-scop
 │ --- ┆ ---         ┆ ---        │
 │ str ┆ u32         ┆ u32        │
 ╞═════╪═════════════╪════════════╡
-│ A   ┆ 0           ┆ 6          │
 │ B   ┆ 1           ┆ 7          │
 │ C   ┆ 2           ┆ 8          │
+│ A   ┆ 0           ┆ 6          │
 └─────┴─────────────┴────────────┘</code></pre></div></wa-tab-panel><wa-tab panel="calepin-tab-pandas-150" data-calepin-tab-key="pandas">pandas</wa-tab><wa-tab-panel name="calepin-tab-pandas-150"><div class="sourceCode" data-lang="python"><pre><code data-lang="python">PD.<span class="calepin-syntax-scope-1">reset_index</span>().<span class="calepin-syntax-scope-1">groupby</span>(<span class="calepin-syntax-scope-3">"</span>V4<span class="calepin-syntax-scope-3">"</span>)[<span class="calepin-syntax-scope-3">"</span>index<span class="calepin-syntax-scope-3">"</span>].<span class="calepin-syntax-scope-1">agg</span>([<span class="calepin-syntax-scope-3">"</span>first<span class="calepin-syntax-scope-3">"</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-3">"</span>last<span class="calepin-syntax-scope-3">"</span>])</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>    first  last
 V4             
 A       0     6
@@ -3119,9 +3119,9 @@ PL.<span class="calepin-syntax-scope-1">partition_by</span>(<span class="calepin
 │ --- ┆ ---       │
 │ str ┆ list[i64] │
 ╞═════╪═══════════╡
-│ B   ┆ [2, 1, 2] │
-│ C   ┆ [1, 2, 1] │
 │ A   ┆ [1, 2, 1] │
+│ C   ┆ [1, 2, 1] │
+│ B   ┆ [2, 1, 2] │
 └─────┴───────────┘</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>{('A',): shape: (3, 4)
 ┌─────┬─────┬─────┬─────┐
 │ V1  ┆ V2  ┆ V3  ┆ V4  │
@@ -3372,7 +3372,7 @@ result</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>
   TRUE ~ <span class="calepin-syntax-scope-1">as.character</span>(x)
 )</code></pre></div><div class="cell-output cell-output-stdout"><pre><code> [1] "1"         "fizz"      "buzz"      "fizz"      "5"         "fizz buzz"
  [7] "7"         "fizz"      "buzz"      "fizz"</code></pre></div></wa-tab-panel><wa-tab panel="calepin-tab-polars-184" data-calepin-tab-key="polars">polars</wa-tab><wa-tab-panel name="calepin-tab-polars-184"><div class="sourceCode" data-lang="python"><pre><code data-lang="python">x <span class="calepin-syntax-scope-4">=</span> pl.<span class="calepin-syntax-scope-1">Series</span>(<span class="calepin-syntax-scope-1">range</span>(<span class="calepin-syntax-scope-2">1</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">11</span>))
-pl.<span class="calepin-syntax-scope-1">when</span>(x <span class="calepin-syntax-scope-3">%</span> <span class="calepin-syntax-scope-2">6</span> <span class="calepin-syntax-scope-3">==</span> <span class="calepin-syntax-scope-2">0</span>).<span class="calepin-syntax-scope-1">then</span>(pl.<span class="calepin-syntax-scope-1">lit</span>(<span class="calepin-syntax-scope-3">"</span>fizz buzz<span class="calepin-syntax-scope-3">"</span>)).<span class="calepin-syntax-scope-1">when</span>(x <span class="calepin-syntax-scope-3">%</span> <span class="calepin-syntax-scope-2">2</span> <span class="calepin-syntax-scope-3">==</span> <span class="calepin-syntax-scope-2">0</span>).<span class="calepin-syntax-scope-1">then</span>(pl.<span class="calepin-syntax-scope-1">lit</span>(<span class="calepin-syntax-scope-3">"</span>fizz<span class="calepin-syntax-scope-3">"</span>)).<span class="calepin-syntax-scope-1">otherwise</span>(pl.<span class="calepin-syntax-scope-1">lit</span>(<span class="calepin-syntax-scope-3">"</span>buzz<span class="calepin-syntax-scope-3">"</span>))</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>&lt;Expr ['.when(Series).then("fizz buzz"…'] at 0x7158521FC350></code></pre></div></wa-tab-panel><wa-tab panel="calepin-tab-pandas-185" data-calepin-tab-key="pandas">pandas</wa-tab><wa-tab-panel name="calepin-tab-pandas-185"><div class="sourceCode" data-lang="python"><pre><code data-lang="python">x <span class="calepin-syntax-scope-4">=</span> pd.<span class="calepin-syntax-scope-1">Series</span>(<span class="calepin-syntax-scope-1">range</span>(<span class="calepin-syntax-scope-2">1</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">11</span>))
+pl.<span class="calepin-syntax-scope-1">when</span>(x <span class="calepin-syntax-scope-3">%</span> <span class="calepin-syntax-scope-2">6</span> <span class="calepin-syntax-scope-3">==</span> <span class="calepin-syntax-scope-2">0</span>).<span class="calepin-syntax-scope-1">then</span>(pl.<span class="calepin-syntax-scope-1">lit</span>(<span class="calepin-syntax-scope-3">"</span>fizz buzz<span class="calepin-syntax-scope-3">"</span>)).<span class="calepin-syntax-scope-1">when</span>(x <span class="calepin-syntax-scope-3">%</span> <span class="calepin-syntax-scope-2">2</span> <span class="calepin-syntax-scope-3">==</span> <span class="calepin-syntax-scope-2">0</span>).<span class="calepin-syntax-scope-1">then</span>(pl.<span class="calepin-syntax-scope-1">lit</span>(<span class="calepin-syntax-scope-3">"</span>fizz<span class="calepin-syntax-scope-3">"</span>)).<span class="calepin-syntax-scope-1">otherwise</span>(pl.<span class="calepin-syntax-scope-1">lit</span>(<span class="calepin-syntax-scope-3">"</span>buzz<span class="calepin-syntax-scope-3">"</span>))</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>&lt;Expr ['.when(Series).then("fizz buzz"…'] at 0x7D84E0EFC250></code></pre></div></wa-tab-panel><wa-tab panel="calepin-tab-pandas-185" data-calepin-tab-key="pandas">pandas</wa-tab><wa-tab-panel name="calepin-tab-pandas-185"><div class="sourceCode" data-lang="python"><pre><code data-lang="python">x <span class="calepin-syntax-scope-4">=</span> pd.<span class="calepin-syntax-scope-1">Series</span>(<span class="calepin-syntax-scope-1">range</span>(<span class="calepin-syntax-scope-2">1</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">11</span>))
 np.<span class="calepin-syntax-scope-1">select</span>([x <span class="calepin-syntax-scope-3">%</span> <span class="calepin-syntax-scope-2">6</span> <span class="calepin-syntax-scope-3">==</span> <span class="calepin-syntax-scope-2">0</span><span class="calepin-syntax-scope-3">,</span> x <span class="calepin-syntax-scope-3">%</span> <span class="calepin-syntax-scope-2">2</span> <span class="calepin-syntax-scope-3">==</span> <span class="calepin-syntax-scope-2">0</span><span class="calepin-syntax-scope-3">,</span> x <span class="calepin-syntax-scope-3">%</span> <span class="calepin-syntax-scope-2">3</span> <span class="calepin-syntax-scope-3">==</span> <span class="calepin-syntax-scope-2">0</span>]<span class="calepin-syntax-scope-3">,</span> [<span class="calepin-syntax-scope-3">"</span>fizz buzz<span class="calepin-syntax-scope-3">"</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-3">"</span>fizz<span class="calepin-syntax-scope-3">"</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-3">"</span>buzz<span class="calepin-syntax-scope-3">"</span>]<span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-5">default</span><span class="calepin-syntax-scope-4">=</span>x.<span class="calepin-syntax-scope-1">astype</span>(str))</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>array(['1', 'fizz', 'buzz', 'fizz', '5', 'fizz buzz', '7', 'fizz', 'buzz',
        'fizz'], dtype=object)</code></pre></div></wa-tab-panel></wa-tab-group><h3 id="modify-by-group">Modify by group</h3><p>Group summaries of a column in categories.</p><wa-tab-group class="calepin-elements-tabs" data-calepin-tab-group="idiom"><wa-tab panel="calepin-tab-data-table-186" data-calepin-tab-key="data.table" active>data.table</wa-tab><wa-tab-panel name="calepin-tab-data-table-186" active><div class="sourceCode" data-lang="R"><pre><code data-lang="r">DT[<span class="calepin-syntax-scope-3">,</span> by <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-3">"</span>V4<span class="calepin-syntax-scope-3">"</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-1">.</span>(<span class="calepin-syntax-scope-5">sumV2</span> <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-1">sum</span>(V2))]</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>       V4 sumV2
    &lt;char> &lt;int>
@@ -3395,9 +3395,9 @@ np.<span class="calepin-syntax-scope-1">select</span>([x <span class="calepin-sy
 │ --- ┆ ---   │
 │ str ┆ i64   │
 ╞═════╪═══════╡
-│ B   ┆ 15    │
 │ A   ┆ 12    │
 │ C   ┆ 18    │
+│ B   ┆ 15    │
 └─────┴───────┘</code></pre></div></wa-tab-panel><wa-tab panel="calepin-tab-pandas-190" data-calepin-tab-key="pandas">pandas</wa-tab><wa-tab-panel name="calepin-tab-pandas-190"><div class="sourceCode" data-lang="python"><pre><code data-lang="python">PD.<span class="calepin-syntax-scope-1">groupby</span>(<span class="calepin-syntax-scope-3">"</span>V4<span class="calepin-syntax-scope-3">"</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-5">as_index</span><span class="calepin-syntax-scope-4">=</span>False).<span class="calepin-syntax-scope-1">agg</span>(<span class="calepin-syntax-scope-5">sumV2</span><span class="calepin-syntax-scope-4">=</span>(<span class="calepin-syntax-scope-3">"</span>V2<span class="calepin-syntax-scope-3">"</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-3">"</span>sum<span class="calepin-syntax-scope-3">"</span>))</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>  V4  sumV2
 0  A     12
 1  B     15
@@ -3426,9 +3426,9 @@ np.<span class="calepin-syntax-scope-1">select</span>([x <span class="calepin-sy
 │ --- ┆ ---   │
 │ str ┆ i64   │
 ╞═════╪═══════╡
-│ a   ┆ 4     │
-│ c   ┆ 4     │
 │ b   ┆ 5     │
+│ c   ┆ 4     │
+│ a   ┆ 4     │
 └─────┴───────┘</code></pre></div></wa-tab-panel><wa-tab panel="calepin-tab-pandas-195" data-calepin-tab-key="pandas">pandas</wa-tab><wa-tab-panel name="calepin-tab-pandas-195"><div class="sourceCode" data-lang="python"><pre><code data-lang="python">PD.<span class="calepin-syntax-scope-1">groupby</span>(PD[<span class="calepin-syntax-scope-3">"</span>V4<span class="calepin-syntax-scope-3">"</span>].str.<span class="calepin-syntax-scope-1">lower</span>())[<span class="calepin-syntax-scope-3">"</span>V1<span class="calepin-syntax-scope-3">"</span>].<span class="calepin-syntax-scope-1">sum</span>()</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>V4
 a    4
 b    5
@@ -3455,8 +3455,8 @@ Name: V1, dtype: int64</code></pre></div></wa-tab-panel></wa-tab-group><p>Group 
 │ ---   ┆ --- │
 │ bool  ┆ i64 │
 ╞═══════╪═════╡
-│ false ┆ 9   │
 │ true  ┆ 4   │
+│ false ┆ 9   │
 └───────┴─────┘</code></pre></div></wa-tab-panel><wa-tab panel="calepin-tab-pandas-200" data-calepin-tab-key="pandas">pandas</wa-tab><wa-tab-panel name="calepin-tab-pandas-200"><div class="sourceCode" data-lang="python"><pre><code data-lang="python">PD.<span class="calepin-syntax-scope-1">groupby</span>(PD[<span class="calepin-syntax-scope-3">"</span>V4<span class="calepin-syntax-scope-3">"</span>] <span class="calepin-syntax-scope-3">==</span> <span class="calepin-syntax-scope-3">"</span>A<span class="calepin-syntax-scope-3">"</span>)[<span class="calepin-syntax-scope-3">"</span>V1<span class="calepin-syntax-scope-3">"</span>].<span class="calepin-syntax-scope-1">sum</span>()</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>V4
 False    9
 True     4
@@ -3486,8 +3486,8 @@ Name: V1, dtype: int64</code></pre></div></wa-tab-panel></wa-tab-group><p>Group 
 │ str ┆ i64 │
 ╞═════╪═════╡
 │ B   ┆ 3   │
-│ A   ┆ 3   │
 │ C   ┆ 4   │
+│ A   ┆ 3   │
 └─────┴─────┘</code></pre></div></wa-tab-panel><wa-tab panel="calepin-tab-pandas-205" data-calepin-tab-key="pandas">pandas</wa-tab><wa-tab-panel name="calepin-tab-pandas-205"><div class="sourceCode" data-lang="python"><pre><code data-lang="python">PD.<span class="calepin-syntax-scope-1">query</span>(<span class="calepin-syntax-scope-3">"</span>V2 > 2<span class="calepin-syntax-scope-3">"</span>).<span class="calepin-syntax-scope-1">groupby</span>(<span class="calepin-syntax-scope-3">"</span>V4<span class="calepin-syntax-scope-3">"</span>)[<span class="calepin-syntax-scope-3">"</span>V1<span class="calepin-syntax-scope-3">"</span>].<span class="calepin-syntax-scope-1">sum</span>()</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>V4
 A    3
 B    3
@@ -3624,9 +3624,9 @@ DT[<span class="calepin-syntax-scope-3">,</span> by <span class="calepin-syntax-
 │ --- ┆ --- ┆ --- │
 │ str ┆ i64 ┆ i64 │
 ╞═════╪═════╪═════╡
-│ A   ┆ 4   ┆ 12  │
-│ B   ┆ 5   ┆ 15  │
 │ C   ┆ 4   ┆ 18  │
+│ B   ┆ 5   ┆ 15  │
+│ A   ┆ 4   ┆ 12  │
 └─────┴─────┴─────┘</code></pre></div></wa-tab-panel><wa-tab panel="calepin-tab-pandas-225" data-calepin-tab-key="pandas">pandas</wa-tab><wa-tab-panel name="calepin-tab-pandas-225"><div class="sourceCode" data-lang="python"><pre><code data-lang="python">PD.<span class="calepin-syntax-scope-1">groupby</span>(<span class="calepin-syntax-scope-3">"</span>V4<span class="calepin-syntax-scope-3">"</span>)[[<span class="calepin-syntax-scope-3">"</span>V1<span class="calepin-syntax-scope-3">"</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-3">"</span>V2<span class="calepin-syntax-scope-3">"</span>]].<span class="calepin-syntax-scope-1">sum</span>()</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>    V1  V2
 V4        
 A    4  12
@@ -3656,9 +3656,9 @@ C    4  18</code></pre></div></wa-tab-panel></wa-tab-group><p>Summarise several 
 │ --- ┆ ---       ┆ ---       │
 │ str ┆ list[u32] ┆ list[u32] │
 ╞═════╪═══════════╪═══════════╡
+│ C   ┆ [2, 5, 8] ┆ [2, 5, 8] │
 │ B   ┆ [1, 4, 7] ┆ [1, 4, 7] │
 │ A   ┆ [0, 3, 6] ┆ [0, 3, 6] │
-│ C   ┆ [2, 5, 8] ┆ [2, 5, 8] │
 └─────┴───────────┴───────────┘</code></pre></div><div class="cell-output cell-output-stderr"><pre><code>agg_groups() is deprecated and will be removed in Polars 2.0. Use df.with_row_index().group_by(...).agg(pl.col('index')) instead.</code></pre></div></wa-tab-panel><wa-tab panel="calepin-tab-pandas-230" data-calepin-tab-key="pandas">pandas</wa-tab><wa-tab-panel name="calepin-tab-pandas-230"><div class="sourceCode" data-lang="python"><pre><code data-lang="python">PD.<span class="calepin-syntax-scope-1">groupby</span>(<span class="calepin-syntax-scope-3">"</span>V4<span class="calepin-syntax-scope-3">"</span>)[[<span class="calepin-syntax-scope-3">"</span>V1<span class="calepin-syntax-scope-3">"</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-3">"</span>V2<span class="calepin-syntax-scope-3">"</span>]].<span class="calepin-syntax-scope-1">agg</span>([<span class="calepin-syntax-scope-3">"</span>mean<span class="calepin-syntax-scope-3">"</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-3">"</span>sum<span class="calepin-syntax-scope-3">"</span>])</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>          V1       V2    
         mean sum mean sum
 V4                       
@@ -4397,33 +4397,33 @@ long <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-s
 long[<span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-1">let</span>(<span class="calepin-syntax-scope-5">d</span> <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-1">rnorm</span>(<span class="calepin-syntax-scope-2">8</span>))]
 
 <span class="calepin-syntax-scope-1">dcast</span>(long<span class="calepin-syntax-scope-3">,</span> a <span class="calepin-syntax-scope-3">+</span> b ~ c)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Key: &lt;a, b, c>
-       a     b      c          d
-   &lt;int> &lt;int> &lt;char>      &lt;num>
-1:     1     1      x  1.3504122
-2:     1     1      y -0.3519300
-3:     1     2      x  1.9409463
-4:     1     2      y  0.5940328
-5:     2     1      x -1.0924732
-6:     2     1      y  0.5881013
-7:     2     2      x -0.7519816
-8:     2     2      y -0.7113496</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Key: &lt;a, b>
-       a     b          x          y
-   &lt;int> &lt;int>      &lt;num>      &lt;num>
-1:     1     1  1.3504122 -0.3519300
-2:     1     2  1.9409463  0.5940328
-3:     2     1 -1.0924732  0.5881013
-4:     2     2 -0.7519816 -0.7113496</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Using 'd' as value column. Use 'value.var' to override</code></pre></div></wa-tab-panel><wa-tab panel="calepin-tab-base-282" data-calepin-tab-key="base">base</wa-tab><wa-tab-panel name="calepin-tab-base-282"><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-scope-3">#</span> Create example long data
+       a     b      c           d
+   &lt;int> &lt;int> &lt;char>       &lt;num>
+1:     1     1      x -0.02338218
+2:     1     1      y  0.42891442
+3:     1     2      x  0.70248790
+4:     1     2      y  0.86931623
+5:     2     1      x  0.38553837
+6:     2     1      y -1.41591750
+7:     2     2      x -0.09252323
+8:     2     2      y -0.88496360</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Key: &lt;a, b>
+       a     b           x          y
+   &lt;int> &lt;int>       &lt;num>      &lt;num>
+1:     1     1 -0.02338218  0.4289144
+2:     1     2  0.70248790  0.8693162
+3:     2     1  0.38553837 -1.4159175
+4:     2     2 -0.09252323 -0.8849636</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Using 'd' as value column. Use 'value.var' to override</code></pre></div></wa-tab-panel><wa-tab panel="calepin-tab-base-282" data-calepin-tab-key="base">base</wa-tab><wa-tab-panel name="calepin-tab-base-282"><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-scope-3">#</span> Create example long data
 long <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-1">expand.grid</span>(<span class="calepin-syntax-scope-5">a</span> <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-2">1</span>:<span class="calepin-syntax-scope-2">2</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-5">b</span> <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-2">1</span>:<span class="calepin-syntax-scope-2">2</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-5">c</span> <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-1">c</span>(<span class="calepin-syntax-scope-3">"</span>x<span class="calepin-syntax-scope-3">"</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-3">"</span>y<span class="calepin-syntax-scope-3">"</span>))
 long$d <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-1">rnorm</span>(<span class="calepin-syntax-scope-2">8</span>)
 
 <span class="calepin-syntax-scope-1">reshape</span>(long<span class="calepin-syntax-scope-3">,</span> 
   <span class="calepin-syntax-scope-5">idvar</span> <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-1">c</span>(<span class="calepin-syntax-scope-3">"</span>a<span class="calepin-syntax-scope-3">"</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-3">"</span>b<span class="calepin-syntax-scope-3">"</span>)<span class="calepin-syntax-scope-3">,</span>
   <span class="calepin-syntax-scope-5">timevar</span> <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-3">"</span>c<span class="calepin-syntax-scope-3">"</span><span class="calepin-syntax-scope-3">,</span>
-  <span class="calepin-syntax-scope-5">direction</span> <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-3">"</span>wide<span class="calepin-syntax-scope-3">"</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>  a b         d.x       d.y
-1 1 1  1.61639671 0.1075915
-2 2 1  0.52578093 0.8432936
-3 1 2 -1.26671502 1.0464799
-4 2 2  0.09503007 0.1465237</code></pre></div></wa-tab-panel><wa-tab panel="calepin-tab-dplyr-283" data-calepin-tab-key="dplyr">dplyr</wa-tab><wa-tab-panel name="calepin-tab-dplyr-283"><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-scope-3">#</span> Create example long data
+  <span class="calepin-syntax-scope-5">direction</span> <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-3">"</span>wide<span class="calepin-syntax-scope-3">"</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>  a b         d.x        d.y
+1 1 1 -0.35219467 -0.4503642
+2 2 1 -0.92816489  0.3570645
+3 1 2  0.67548182  1.4765579
+4 2 2  0.01580377  0.4535436</code></pre></div></wa-tab-panel><wa-tab panel="calepin-tab-dplyr-283" data-calepin-tab-key="dplyr">dplyr</wa-tab><wa-tab-panel name="calepin-tab-dplyr-283"><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-scope-3">#</span> Create example long data
 long <span class="calepin-syntax-scope-4">=</span> tidyr::<span class="calepin-syntax-scope-1">expand_grid</span>(<span class="calepin-syntax-scope-5">a</span> <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-2">1</span>:<span class="calepin-syntax-scope-2">2</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-5">b</span> <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-2">1</span>:<span class="calepin-syntax-scope-2">2</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-5">c</span> <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-1">c</span>(<span class="calepin-syntax-scope-3">"</span>x<span class="calepin-syntax-scope-3">"</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-3">"</span>y<span class="calepin-syntax-scope-3">"</span>))
 long$d <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-1">rnorm</span>(<span class="calepin-syntax-scope-2">8</span>)
 
@@ -4431,12 +4431,12 @@ tidyr::<span class="calepin-syntax-scope-1">pivot_wider</span>(long<span class="
   <span class="calepin-syntax-scope-5">id_cols</span> <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-1">c</span>(<span class="calepin-syntax-scope-3">"</span>a<span class="calepin-syntax-scope-3">"</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-3">"</span>b<span class="calepin-syntax-scope-3">"</span>)<span class="calepin-syntax-scope-3">,</span>
   <span class="calepin-syntax-scope-5">names_from</span> <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-3">"</span>c<span class="calepin-syntax-scope-3">"</span><span class="calepin-syntax-scope-3">,</span>
   <span class="calepin-syntax-scope-5">values_from</span> <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-3">"</span>d<span class="calepin-syntax-scope-3">"</span>)</code></pre></div><div class="cell-output cell-output-stdout"><pre><code># A tibble: 4 × 4
-      a     b      x      y
-  &lt;int> &lt;int>  &lt;dbl>  &lt;dbl>
-1     1     1  0.938 -1.14 
-2     1     2 -1.49   1.03 
-3     2     1 -0.744 -0.537
-4     2     2 -0.763 -0.889</code></pre></div></wa-tab-panel><wa-tab panel="calepin-tab-polars-284" data-calepin-tab-key="polars">polars</wa-tab><wa-tab-panel name="calepin-tab-polars-284"><div class="sourceCode" data-lang="python"><pre><code data-lang="python">long <span class="calepin-syntax-scope-4">=</span> pl.<span class="calepin-syntax-scope-1">DataFrame</span>({
+      a     b       x      y
+  &lt;int> &lt;int>   &lt;dbl>  &lt;dbl>
+1     1     1  0.127   0.415
+2     1     2 -0.0540 -1.22 
+3     2     1  0.596  -0.672
+4     2     2  1.15    1.21</code></pre></div></wa-tab-panel><wa-tab panel="calepin-tab-polars-284" data-calepin-tab-key="polars">polars</wa-tab><wa-tab-panel name="calepin-tab-polars-284"><div class="sourceCode" data-lang="python"><pre><code data-lang="python">long <span class="calepin-syntax-scope-4">=</span> pl.<span class="calepin-syntax-scope-1">DataFrame</span>({
   <span class="calepin-syntax-scope-3">"</span>a<span class="calepin-syntax-scope-3">"</span><span class="calepin-syntax-scope-3">:</span> [<span class="calepin-syntax-scope-2">1</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">1</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">2</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">2</span>]<span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-3">"</span>b<span class="calepin-syntax-scope-3">"</span><span class="calepin-syntax-scope-3">:</span> [<span class="calepin-syntax-scope-2">1</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">2</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">1</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">2</span>]<span class="calepin-syntax-scope-3">,</span>
   <span class="calepin-syntax-scope-3">"</span>c<span class="calepin-syntax-scope-3">"</span><span class="calepin-syntax-scope-3">:</span> [<span class="calepin-syntax-scope-3">"</span>x<span class="calepin-syntax-scope-3">"</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-3">"</span>y<span class="calepin-syntax-scope-3">"</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-3">"</span>x<span class="calepin-syntax-scope-3">"</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-3">"</span>y<span class="calepin-syntax-scope-3">"</span>]<span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-3">"</span>d<span class="calepin-syntax-scope-3">"</span><span class="calepin-syntax-scope-3">:</span> [<span class="calepin-syntax-scope-2">0</span><span class="calepin-syntax-scope-3">.</span><span class="calepin-syntax-scope-2">1</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">0</span><span class="calepin-syntax-scope-3">.</span><span class="calepin-syntax-scope-2">2</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">0</span><span class="calepin-syntax-scope-3">.</span><span class="calepin-syntax-scope-2">3</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">0</span><span class="calepin-syntax-scope-3">.</span><span class="calepin-syntax-scope-2">4</span>]<span class="calepin-syntax-scope-3">,</span>
 })
@@ -4905,8 +4905,8 @@ x.<span class="calepin-syntax-scope-1">equals</span>(y)</code></pre></div><div c
 │ ---   │
 │ i64   │
 ╞═══════╡
-│ 2     │
 │ 3     │
+│ 2     │
 └───────┘</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>shape: (1, 1)
 ┌───────┐
 │ value │
@@ -4920,10 +4920,10 @@ x.<span class="calepin-syntax-scope-1">equals</span>(y)</code></pre></div><div c
 │ ---   │
 │ i64   │
 ╞═══════╡
-│ 4     │
+│ 3     │
 │ 2     │
 │ 1     │
-│ 3     │
+│ 4     │
 └───────┘</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>False</code></pre></div></wa-tab-panel><wa-tab panel="calepin-tab-pandas-310" data-calepin-tab-key="pandas">pandas</wa-tab><wa-tab-panel name="calepin-tab-pandas-310"><div class="sourceCode" data-lang="python"><pre><code data-lang="python">x <span class="calepin-syntax-scope-4">=</span> pd.<span class="calepin-syntax-scope-1">DataFrame</span>({<span class="calepin-syntax-scope-3">"</span>value<span class="calepin-syntax-scope-3">"</span><span class="calepin-syntax-scope-3">:</span> [<span class="calepin-syntax-scope-2">1</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">2</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">2</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">3</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">3</span>]})
 y <span class="calepin-syntax-scope-4">=</span> pd.<span class="calepin-syntax-scope-1">DataFrame</span>({<span class="calepin-syntax-scope-3">"</span>value<span class="calepin-syntax-scope-3">"</span><span class="calepin-syntax-scope-3">:</span> [<span class="calepin-syntax-scope-2">2</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">2</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">3</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">4</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">4</span>]})
 x.<span class="calepin-syntax-scope-1">merge</span>(y<span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-5">how</span><span class="calepin-syntax-scope-4">=</span><span class="calepin-syntax-scope-3">"</span>inner<span class="calepin-syntax-scope-3">"</span>).<span class="calepin-syntax-scope-1">drop_duplicates</span>()

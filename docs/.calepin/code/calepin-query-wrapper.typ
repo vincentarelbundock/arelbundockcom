@@ -1,0 +1,141 @@
+#let _calepin-document-element = document
+#import "/.calepin/calepin.typ": *
+#let document = _calepin-document-element
+
+
+
+#let _raw-chunk-langs = ("python", "r", "mermaid", "dot", "tikz", "d2")
+#show raw.where(block: true, lang: "typ", theme: auto): it => _without-raw-chunk-transforms(() => _html-themed-raw-block(it))
+#show raw.where(block: true, lang: "typst", theme: auto): it => _without-raw-chunk-transforms(() => _html-themed-raw-block(it))
+#show raw.where(block: true, lang: "python", theme: auto): it => if _disable-raw-chunk-transforms.get() { _html-themed-raw-block(it) } else { chunk_from_raw_plain("python", it) }
+#show raw.where(block: true, lang: "r", theme: auto): it => if _disable-raw-chunk-transforms.get() { _html-themed-raw-block(it) } else { chunk_from_raw_plain("r", it) }
+#show raw.where(block: true, lang: "mermaid", theme: auto): it => if _disable-raw-chunk-transforms.get() { _html-themed-raw-block(it) } else { chunk_from_raw_plain("mermaid", it) }
+#show raw.where(block: true, lang: "dot", theme: auto): it => if _disable-raw-chunk-transforms.get() { _html-themed-raw-block(it) } else { chunk_from_raw_plain("dot", it) }
+#show raw.where(block: true, lang: "tikz", theme: auto): it => if _disable-raw-chunk-transforms.get() { _html-themed-raw-block(it) } else { chunk_from_raw_plain("tikz", it) }
+#show raw.where(block: true, lang: "d2", theme: auto): it => if _disable-raw-chunk-transforms.get() { _html-themed-raw-block(it) } else { chunk_from_raw_plain("d2", it) }
+
+#show raw.where(block: true, theme: auto): it => {
+  if _is-query() {
+    it
+  } else if _disable-raw-chunk-transforms.get() {
+    _html-themed-raw-block(it)
+  } else if it.has("lang") and it.lang != none and _raw-chunk-langs.contains(it.lang) and _fenced-chunks-runs(
+    it.lang,
+    _resolve-options(it.lang, _call-defaults).at("fenced-chunks"),
+  ) {
+    chunk_from_raw_plain(it.lang, it)
+  } else {
+    _html-themed-raw-block(it)
+  }
+}
+
+#show heading: it => {
+  if _is-html() and "label" in it.fields() {
+    std.html.elem("calepin-heading-anchor", attrs: (data-id: str(it.label)))
+  }
+  it
+}
+
+// Notebook theme
+#import "/.calepin/calepin.typ": _html-themed-raw-block, _is-query, chunk_from_raw_plain
+#import "/.calepin/calepin.typ" as calepin
+#import "@preview/marginalia:0.3.1" as marginalia
+
+#let _superscript-numbering(pattern, ..i) = super(numbering(pattern, ..i))
+
+// Place margin elements with marginalia in paged output. Page geometry stays
+// under author control; add `marginalia.setup` in the document or a local theme
+// when you want to reserve margin space.
+#calepin.elements.set-margin-impl(
+  note: (body, numbering: auto, side: auto) => {
+    let note-numbering = if numbering == auto { "1" } else { numbering }
+    let marker-numbering = if type(note-numbering) == str {
+      (..i) => _superscript-numbering(note-numbering, ..i)
+    } else if type(note-numbering) == function {
+      (..i) => super(note-numbering(..i))
+    } else {
+      note-numbering
+    }
+    let args = (numbering: marker-numbering)
+    if marker-numbering != none {
+      args.insert("anchor-numbering", marker-numbering)
+    }
+    if side != auto { args.insert("side", side) }
+    marginalia.note(body, ..args)
+  },
+  figure: (body, caption: none, side: auto) => {
+    let args = (:)
+    if side != auto { args.insert("side", side) }
+    marginalia.notefigure(body, caption: caption, ..args)
+  },
+)
+
+// Body text size, captured below at document-body level. Code blocks are sized
+// relative to this rather than to `1em`, which would compound: a literal
+// ```typ block is rendered by replacing its source `raw` element, so it renders
+// inside Typst's already-reduced raw text context, whereas executed chunks are
+// emitted as ordinary calls at body size. Anchoring to the captured body size
+// gives both paths a single, matching reduction instead of shrinking twice.
+#let _calepin-body-size = std.state("calepin-body-size", 11pt)
+
+#show raw.where(block: true): it => {
+  if it.theme != auto {
+    context {
+      set text(size: _calepin-body-size.get() * 0.8)
+      it
+    }
+  } else if it.lang != none and (_is-query() or _raw-chunk-langs.contains(it.lang)) and _fenced-chunks-runs(
+    it.lang,
+    _resolve-options(it.lang, _call-defaults).at("fenced-chunks"),
+  ) {
+    chunk_from_raw_plain(it.lang, it)
+  } else {
+    _html-themed-raw-block(it)
+  }
+}
+
+#context _calepin-body-size.update(text.size)
+
+#import "/.calepin/calepin.typ" as calepin
+
+#calepin.setup(
+  echo: true,
+  eval: true,
+  results: "verbatim",
+  fenced-chunks: true,
+)
+
+#set document(title: [Code])
+#metadata((title: "Code", lang: "en", translation_key: "code")) <website-metadata>
+
+= Code
+- #link("https://marginaleffects.com")[marginaleffects]: R package to
+  compute and plot predictions, slopes, marginal means, and comparisons
+  (contrasts, risk ratios, odds ratios, etc.) for over 70 classes of
+  statistical models in R. Conduct linear and non-linear hypothesis
+  tests, as well as equivalence tests using the delta method.
+- #link("https://modelsummary.com")[modelsummary]: Beautiful,
+  customizable, publication-ready data and model summaries in R.
+- #link("https://vincentarelbundock.github.io/tinytable/")[tinytable]: A
+  small but powerful R package to draw beautiful tables in a variety of
+  formats: HTML, LaTeX, Word, PDF, PNG, Markdown, and Typst. The user
+  interface is minimalist and easy to learn, while giving users access
+  to powerful frameworks to create endlessly customizable tables.
+- #link("http://vincentarelbundock.github.io/countrycode")[countrycode]:
+  R package to convert country codes and country names.
+- #link("https://cran.r-project.org/package=softbib")[softbib]: Software
+  Bibliographies for R Projects. Automatically detect libraries used in
+  a project and create software bibliographies in PDF, Word, Rmarkdown,
+  and BibTeX.
+- #link("https://altdoc.etiennebacher.com")[altdoc]: A simple and
+  powerful package to create documentation websites for R packages.
+- #link("http://vincentarelbundock.github.io/vincentarelbundock/WDI")[WDI]:
+  R package to search and download thousands of panel data series from
+  the World Bank's World Development Indicators.
+- #link("https://github.com/vincentarelbundock/tinysnapshot")[tinysnapshot]:
+  Snapshots for unit tests using the tinytest framework for R.
+- #link("https://github.com/vincentarelbundock/regrets")[regrets]: R
+  package to print facts and pictures of egrets (h/t Jane Sumner)
+- #link("https://github.com/vincentarelbundock/violets")[violets]:
+  Violets are BLUE. OLS is too. An R package which re-estimates fancy
+  statistical models using simple OLS. (h/t Alton BH Worthington)

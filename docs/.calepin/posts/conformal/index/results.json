@@ -1,7 +1,9 @@
 {
-  "schema": 1,
-  "calepin_version": "0.0.33",
+  "schema": 2,
+  "calepin_version": "0.0.36",
   "input": "posts/conformal/index.typ",
+  "generation": "26abb34b8af55aee-1349cde127705c16",
+  "store": {},
   "chunks": {
     "chunk-1": {
       "label": "chunk-1",
@@ -119,17 +121,17 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] -2.244481  2.038231"
+          "text": "[1] -2.126303  2.073502"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1]  7.394497 12.637719"
+          "text": "[1]  6.963019 12.911024"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] -17.01056  16.64201"
+          "text": "[1] -19.76242  20.95869"
         }
       ]
     },
@@ -162,22 +164,22 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.949969"
+          "text": "[1] 0.950057"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.949755"
+          "text": "[1] 0.950357"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.949511"
+          "text": "[1] 0.950581"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.900771"
+          "text": "[1] 0.900382"
         }
       ]
     },

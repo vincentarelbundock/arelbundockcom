@@ -1,7 +1,9 @@
 {
-  "schema": 1,
-  "calepin_version": "0.0.33",
+  "schema": 2,
+  "calepin_version": "0.0.36",
   "input": "posts/datatable_nesting/index.typ",
+  "generation": "a4dff6da9dd8f758-1349cde127705c16",
+  "store": {},
   "chunks": {
     "chunk-1": {
       "label": "chunk-1",
@@ -405,7 +407,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "Unit: milliseconds\n        expr       min        lq      mean    median        uq       max neval\n unnest_dt() 106.71258 108.96671 140.92831 142.24304 143.99191 202.72730     5\n unnest_tb()  54.47908  61.52589  64.22998  62.64272  64.31737  78.18486     5\n cld\n  a \n   b"
+          "text": "Unit: milliseconds\n        expr      min       lq     mean   median       uq      max neval cld\n unnest_dt() 165.2415 216.5976 227.6804 227.5669 254.9614 274.0344     5  a \n unnest_tb() 127.4540 176.0471 170.7819 178.8206 180.6306 190.9570     5   b"
         }
       ]
     }

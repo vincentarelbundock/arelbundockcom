@@ -2,6 +2,7 @@
 #let _auto-inline-label-index = state("calepin-auto-inline-label-index", 1)
 
 #let _base-options = (
+  script: true,
   echo: true,
   eval: true,
   results: "render",
@@ -34,6 +35,8 @@
 #let _call-extra-defaults = (
   label: none,
   inline-output: false,
+  store-get: none,
+  store-set: none,
   auto-label-prefix: "chunk",
   auto-label-state: _auto-label-index,
 )

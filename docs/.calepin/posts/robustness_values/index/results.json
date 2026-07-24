@@ -1,7 +1,9 @@
 {
-  "schema": 1,
-  "calepin_version": "0.0.33",
+  "schema": 2,
+  "calepin_version": "0.0.36",
   "input": "posts/robustness_values/index.typ",
+  "generation": "6d3bfec4f6f9d322-1349cde127705c16",
+  "store": {},
   "chunks": {
     "chunk-1": {
       "label": "chunk-1",
@@ -59,12 +61,12 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "         D \n-0.7549314"
+          "text": "         D \n-0.8500368"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "         D \n-0.7549314"
+          "text": "         D \n-0.8500368"
         }
       ]
     },
@@ -187,7 +189,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.21392"
+          "text": "[1] 0.2389167"
         }
       ]
     },
@@ -220,7 +222,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.05852776"
+          "text": "[1] 0.06616164"
         }
       ]
     },
@@ -253,7 +255,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "Sensitivity Analysis to Unobserved Confounding\n\nModel Formula: Y ~ D\n\nNull hypothesis: q = 0.25 and reduce = TRUE \n\nUnadjusted Estimates of ' D ':\n  Coef. estimate: -0.75493 \n  Standard Error: 0.03129 \n  t-value: -6.03135 \n\nSensitivity Statistics:\n  Partial R2 of treatment with outcome: 0.05501 \n  Robustness Value, q = 0.25 : 0.05853 \n  Robustness Value, q = 0.25 alpha = 0.05 : 0.03989 \n\nFor more information, check summary."
+          "text": "Sensitivity Analysis to Unobserved Confounding\n\nModel Formula: Y ~ D\n\nNull hypothesis: q = 0.25 and reduce = TRUE \n\nUnadjusted Estimates of ' D ':\n  Coef. estimate: -0.85004 \n  Standard Error: 0.03104 \n  t-value: -6.84584 \n\nSensitivity Statistics:\n  Partial R2 of treatment with outcome: 0.06977 \n  Robustness Value, q = 0.25 : 0.06616 \n  Robustness Value, q = 0.25 alpha = 0.05 : 0.04768 \n\nFor more information, check summary."
         },
         {
           "type": "diagnostic",
