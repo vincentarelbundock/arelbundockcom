@@ -26,7 +26,7 @@ In that class, one thing we often struggle with is what I like to call the #link
 
 Back in 2021, I was a regular user of the `margins` package, by the great Thomas Leeper. That package was _excellent_. It was a total game changer for me, because I could fit a bunch of different models, plug them into a common post-estimation machinery, and get results that were easy to intepret. But in one particular application, my laptop hung, and I just couldn't get `margins` to spit out the results I needed. After looking at the internals of the package for a bit, I found #link("https://github.com/leeper/margins/issues/178")[a simple algebra trick] to speed up computation significantly. And after some more poking around, I got ideas for a fundamental rethink of the approach, and a complete re-write of the package. That was the birth of `marginaleffects`.
 
-That side quest got out of hand. Honestly, I completely lost control and got obsessed. So here we are, five years later. I probably spent hundreds (thousands?) of hours working on `marginaleffects`, #link("https://marginaleffects.com")[wrote a (free) book], an #link("https://doi.org/10.1177/251524592614248")[article with Julia], and another one with #link("https://doi.org/10.18637/jss.v111.i09")[Noah and Andrew].
+That side quest got out of hand. Honestly, I completely lost control and got obsessed. So here we are, five years later. I probably spent hundreds (thousands?) of hours working on `marginaleffects`, #link("https://marginaleffects.com")[wrote a (free) book], an #link("https://doi.org/10.1177/25152459261424825")[article with Julia], and another one with #link("https://doi.org/10.18637/jss.v111.i09")[Noah and Andrew].
 
 And `marginaleffects` version 1.0.0 is now out on CRAN! What does it mean?
 
