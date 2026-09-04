@@ -1,8 +1,7 @@
 #show figure: set block(breakable: false)
 #figure( // start preamble figure
   
-  kind: "tinytable",
-  supplement: "Table", // end preamble figure
+  kind: table, // end preamble figure
 
 block[ // start block
 
@@ -23,8 +22,6 @@ block[ // start block
     if key in style-dict { style-array.at(style-dict.at(key)) } else { none }
   }
 
-  // tinytable align-default-array before
-  #let align-default-array = ( left, left, left, left, left, left, left, ) // tinytable align-default-array here
   #show table.cell: it => {
     if style-array.len() == 0 { return it }
     
@@ -58,10 +55,10 @@ block[ // start block
       let style = get-style(x, y)
       if style != none and "background" in style { style.background }
     },
- table.hline(y: 1, start: 0, end: 7, stroke: 0.05em + black),
- table.hline(y: 5, start: 0, end: 7, stroke: 0.05em + black),
- table.hline(y: 12, start: 0, end: 7, stroke: 0.08em + black),
- table.hline(y: 0, start: 0, end: 7, stroke: 0.08em + black),
+ table.hline(y: 1, start: 0, end: 7, stroke: 0.05em),
+ table.hline(y: 5, start: 0, end: 7, stroke: 0.05em),
+ table.hline(y: 12, start: 0, end: 7, stroke: 0.08em),
+ table.hline(y: 0, start: 0, end: 7, stroke: 0.08em),
     // tinytable lines before
 
     // tinytable header start

@@ -1,5 +1,6 @@
 [
   {
+    "excerpt": null,
     "href": "blog.html",
     "language": "en",
     "meta": {
@@ -17,6 +18,7 @@
     }
   },
   {
+    "excerpt": "Arel-Bundock, Vincent. 2026. CRC Press.",
     "href": "books.html",
     "language": "en",
     "meta": {
@@ -34,6 +36,7 @@
     }
   },
   {
+    "excerpt": "compute and plot predictions, slopes, marginal means, and comparisons (contrasts, risk ratios, odds ratios, etc.) for over 70 classes of statistical models in R. Conduct linear and non-linear hypothesis tests, as well as equivalence tests using the delta method.",
     "href": "code.html",
     "language": "en",
     "meta": {
@@ -51,6 +54,7 @@
     }
   },
   {
+    "excerpt": "This project aims to make available firm-level information about every insurance contract issued, financing project initiated, and insurance claim settled by the US Overseas Private Investment Corporation.",
     "href": "data.html",
     "language": "en",
     "meta": {
@@ -68,6 +72,7 @@
     }
   },
   {
+    "excerpt": "Tous les billets, du plus recent au plus ancien.",
     "href": "fr/blogue.html",
     "language": "fr",
     "meta": {
@@ -86,6 +91,7 @@
     }
   },
   {
+    "excerpt": "Arel-Bundock, Vincent. 2026. CRC Press.",
     "href": "fr/livres.html",
     "language": "fr",
     "meta": {
@@ -104,6 +110,7 @@
     }
   },
   {
+    "excerpt": "pour calculer et visualiser des prédictions, des pentes, des moyennes marginales et des comparaisons (contrastes, rapports de risque, rapports de cotes, etc.) pour plus de 70 classes de modèles statistiques en R. Permet de réaliser des tests d'hypothèses linéaires et non…",
     "href": "fr/code.html",
     "language": "fr",
     "meta": {
@@ -121,6 +128,7 @@
     }
   },
   {
+    "excerpt": "Ce projet vise à rendre accessible l'information au niveau de l'entreprise sur chaque contrat d'assurance émis, chaque projet de financement initié et chaque réclamation réglée par l'Overseas Private Investment Corporation des États-Unis.",
     "href": "fr/donnees.html",
     "language": "fr",
     "meta": {
@@ -139,6 +147,7 @@
     }
   },
   {
+    "excerpt": "Je suis professeur à l'Université de Montréal, où j'enseigne l'économie politique comparée et internationale. Je m'intéresse particulièrement à la politique de la fiscalité internationale et de l'investissement direct à l'étranger, mais j'ai aussi travaillé sur la politique…",
     "href": "fr/index.html",
     "language": "fr",
     "meta": {
@@ -156,6 +165,7 @@
     }
   },
   {
+    "excerpt": "Les données et le code utilisés dans mes recherches sont généralement archivés par l'Open Science Foundation.",
     "href": "fr/recherche.html",
     "language": "fr",
     "meta": {
@@ -174,6 +184,7 @@
     }
   },
   {
+    "excerpt": "I am a Professor of Political Science at the Universite de Montreal, where I read on comparative and international political economy. I am particularly interested in the politics of international taxation and foreign direct investment, but I have also worked on monetary policy…",
     "href": "index.html",
     "language": "en",
     "meta": {
@@ -191,6 +202,7 @@
     }
   },
   {
+    "excerpt": "This notebook offers an ultra-simple overview of Directed Acyclic Graphs (DAGs). My goal is to introduce readers who are unfamiliar with DAGs to tools which can help answer three critical questions:",
     "href": "posts/acmq_en_06_dag/index.html",
     "language": "en",
     "meta": {
@@ -209,6 +221,7 @@
     }
   },
   {
+    "excerpt": "In",
     "href": "posts/age_linear_discrete/index.html",
     "language": "en",
     "meta": {
@@ -227,6 +240,7 @@
     }
   },
   {
+    "excerpt": "Warning: This notebook is not authoritative. I am very new to conformal inference, and this is just my attempt to work things out (in public). Let me know if you spot mistakes.",
     "href": "posts/conformal/index.html",
     "language": "en",
     "meta": {
@@ -245,6 +259,7 @@
     }
   },
   {
+    "excerpt": "The nest/unnest programming pattern can be a useful way to organize your data analyses in R. The idea is to store a series of objects (e.g., datasets, models, summaries) in a \"list-column.\" A list-column is simply a column in your data frame where each entry is a list. Each of…",
     "href": "posts/datatable_nesting/index.html",
     "language": "en",
     "meta": {
@@ -263,6 +278,7 @@
     }
   },
   {
+    "excerpt": "This notebook illustrates how one can apply a function to every",
     "href": "posts/datatable_rowwise/index.html",
     "language": "en",
     "meta": {
@@ -281,6 +297,7 @@
     }
   },
   {
+    "excerpt": "I downloaded r n_scripts R scripts from r n_projects projects hosted by the The Dataverse Project. This notebook reports usage statistics for R packages in this large sample of real-life scientific applications.",
     "href": "posts/dataverse_r/index.html",
     "language": "en",
     "meta": {
@@ -299,6 +316,7 @@
     }
   },
   {
+    "excerpt": "The DeclareDesign package for R is a flexible tool to",
     "href": "posts/declare_design/index.html",
     "language": "en",
     "meta": {
@@ -317,6 +335,7 @@
     }
   },
   {
+    "excerpt": "This is another post in my series of attempts to learn the data.table package for R and to get more comfortable with base R graphics. Today, I reimplement the data generating process and one of the models in this excellent blog post by Andrew Baker:",
     "href": "posts/dind/index.html",
     "language": "en",
     "meta": {
@@ -335,6 +354,7 @@
     }
   },
   {
+    "excerpt": "This notebook introduces \"Distribution Regression\", an alternative to quantile regression which can be used to explore treatment effect heterogeneity.",
     "href": "posts/distribution_regression/index.html",
     "language": "en",
     "meta": {
@@ -353,6 +373,7 @@
     }
   },
   {
+    "excerpt": "This page presents a side-by-side comparison of common data manipulation operations in five idioms: data.table, base, dplyr, polars, and pandas. This allows you to compare syntax and understand how to accomplish tasks across these popular frameworks.",
     "href": "posts/dt_tb_df/index.html",
     "language": "en",
     "meta": {
@@ -374,6 +395,7 @@
     }
   },
   {
+    "excerpt": "In a seminal study, @Kruger_Dunning_1999 found that:",
     "href": "posts/dunning_kruger/index.html",
     "language": "en",
     "meta": {
@@ -392,6 +414,7 @@
     }
   },
   {
+    "excerpt": "Recently, Wooldridge shared a working paper titled",
     "href": "posts/extendedtwfe/index.html",
     "language": "en",
     "meta": {
@@ -410,6 +433,7 @@
     }
   },
   {
+    "excerpt": "This notebook has 3 objectives:",
     "href": "posts/frontdoor/index.html",
     "language": "en",
     "meta": {
@@ -428,6 +452,7 @@
     }
   },
   {
+    "excerpt": "Andrew Heiss recently published a series of",
     "href": "posts/marginal_structural_models/index.html",
     "language": "en",
     "meta": {
@@ -446,6 +471,26 @@
     }
   },
   {
+    "excerpt": "Big news! marginaleffects 1.0.0 for R is out. It's a big number and it feels like an important moment, so I wrote a blog.",
+    "href": "posts/marginaleffects100/index.html",
+    "language": "en",
+    "meta": {
+      "author": "Vincent Arel-Bundock",
+      "date": "2026-09-04",
+      "hidden": true,
+      "kind": "post",
+      "title": "`marginaleffects` 1.0.0"
+    },
+    "path": "posts/marginaleffects100/index.typ",
+    "pdf": null,
+    "title": "`marginaleffects` 1.0.0",
+    "translation_key": "posts/marginaleffects100/index",
+    "translations": {
+      "en": "posts/marginaleffects100/index.html"
+    }
+  },
+  {
+    "excerpt": null,
     "href": "posts/marginaleffects_priors/index.html",
     "language": "en",
     "meta": {
@@ -464,6 +509,7 @@
     }
   },
   {
+    "excerpt": "My colleagues and I have argued that",
     "href": "posts/money_and_power/index.html",
     "language": "en",
     "meta": {
@@ -482,6 +528,7 @@
     }
   },
   {
+    "excerpt": "Political Scientists absolutely looove regression models with multiplicative interactions [@brambor2006;@Bra2004]. In \"How Much Should we Trust Estimates from Multiplicative Interaction Models?\" Hainmueller, Mummolo, and Xu (HMX) criticize the standard practice of entering these…",
     "href": "posts/non_linear_interactions/index.html",
     "language": "en",
     "meta": {
@@ -500,6 +547,7 @@
     }
   },
   {
+    "excerpt": "I've been struggling to correctly size my ggplot2 or base plots in Quarto documents. The main problem I encounter is that when I change the width or size of a figure, the text in figures also changes in size, which makes the document look very inconsistent.",
     "href": "posts/quarto_figures/index.html",
     "language": "en",
     "meta": {
@@ -518,6 +566,7 @@
     }
   },
   {
+    "excerpt": "The other day,",
     "href": "posts/regression_adjustment/index.html",
     "language": "en",
     "meta": {
@@ -536,6 +585,7 @@
     }
   },
   {
+    "excerpt": "I've been trying to replicate (nearly) all the models in Richard McElreath's",
     "href": "posts/rethinking2/index.html",
     "language": "en",
     "meta": {
@@ -554,6 +604,7 @@
     }
   },
   {
+    "excerpt": "@CinHaz2020 ask: How strong do omitted confounders have to be in order to change our coefficient estimate by q%? To answer this question, we start with a familiar setup, where we want to estimate the effect of treatment $D$ on outcome $Y$ in the presence of confounder $Z$. The…",
     "href": "posts/robustness_values/index.html",
     "language": "en",
     "meta": {
@@ -572,6 +623,7 @@
     }
   },
   {
+    "excerpt": "This post describes how I conduct interactive data analysis from the terminal using vim and byobu. Check out this YouTube video to see the setup in action:",
     "href": "posts/vimbyobu/index.html",
     "language": "en",
     "meta": {
@@ -590,6 +642,7 @@
     }
   },
   {
+    "excerpt": "The data and code used in my research are usually archived by the",
     "href": "research.html",
     "language": "en",
     "meta": {

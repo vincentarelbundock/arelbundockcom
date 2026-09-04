@@ -77,8 +77,11 @@ mover[accent="true" i] > :not(:first-child) {
 }</style>
     
     
-    <meta name="description" content="Academic website and blog of Vincent Arel-Bundock.">
-    <meta property="og:description" content="Academic website and blog of Vincent Arel-Bundock.">
+    
+    <meta name="description" content="This notebook offers an ultra-simple overview of Directed Acyclic Graphs (DAGs). My goal is to introduce readers who are unfamiliar with DAGs to tools which can help answer three critical questions:">
+    <meta property="og:description" content="This notebook offers an ultra-simple overview of Directed Acyclic Graphs (DAGs). My goal is to introduce readers who are unfamiliar with DAGs to tools which can help answer three critical questions:">
+    <meta name="twitter:description" content="This notebook offers an ultra-simple overview of Directed Acyclic Graphs (DAGs). My goal is to introduce readers who are unfamiliar with DAGs to tools which can help answer three critical questions:">
+    
     
     
     <meta property="og:site_name" content="Vincent Arel-Bundock">
@@ -89,7 +92,12 @@ mover[accent="true" i] > :not(:first-child) {
     
     
     <meta property="og:title" content="Directed Acyclic Graphs | Vincent Arel-Bundock">
+    <meta name="twitter:title" content="Directed Acyclic Graphs | Vincent Arel-Bundock">
     
+    
+    <meta property="og:type" content="article">
+    
+    <meta name="twitter:card" content="summary">
     
     
     <link rel="canonical" href="https://arelbundock.com/posts/acmq_en_06_dag/">
@@ -176,6 +184,14 @@ mover[accent="true" i] > :not(:first-child) {
   --calepin-color-border: #d8dee6;
   --calepin-color-accent: #1c9bad;
   --calepin-color-accent-hover: #16808f;
+  /* Accent as a filled background behind `--calepin-color-accent-contrast`
+     text. Darker than the accent used for links and borders, so white label
+     text clears the WCAG AA 4.5:1 ratio. Derived from the accent so a theme
+     that sets only `--calepin-color-accent` keeps its buttons in family. */
+  --calepin-color-accent-strong: #167987;
+  --calepin-color-accent-strong: color-mix(in srgb, var(--calepin-color-accent) 78%, #000000);
+  --calepin-color-accent-strong-hover: #11606b;
+  --calepin-color-accent-strong-hover: color-mix(in srgb, var(--calepin-color-accent) 62%, #000000);
   --calepin-color-accent-soft: rgba(28, 155, 173, 0.12);
   --calepin-color-accent-soft: color-mix(in srgb, var(--calepin-color-accent) 12%, transparent);
   --calepin-color-accent-contrast: #ffffff;
@@ -274,6 +290,8 @@ html[data-theme="dark"] {
   --calepin-color-border: #344252;
   --calepin-color-accent: #67d4df;
   --calepin-color-accent-hover: #8be4ec;
+  --calepin-color-accent-strong: var(--calepin-color-accent);
+  --calepin-color-accent-strong-hover: var(--calepin-color-accent-hover);
   --calepin-color-accent-contrast: #071316;
   --calepin-color-link: var(--calepin-color-accent);
   --calepin-color-link-hover: var(--calepin-color-accent-hover);
@@ -307,6 +325,8 @@ html[data-theme="dark"] {
     --calepin-color-border: #344252;
     --calepin-color-accent: #67d4df;
     --calepin-color-accent-hover: #8be4ec;
+    --calepin-color-accent-strong: var(--calepin-color-accent);
+    --calepin-color-accent-strong-hover: var(--calepin-color-accent-hover);
     --calepin-color-accent-contrast: #071316;
     --calepin-color-link: var(--calepin-color-accent);
     --calepin-color-link-hover: var(--calepin-color-accent-hover);
@@ -326,7 +346,11 @@ html[data-theme="dark"] {
   }
 }
 
-:root,
+/* `:root:root` matches the specificity Pico uses for its own light palette
+   (`:root:not([data-theme=dark])`), which otherwise wins over a plain `:root`
+   and leaves a visitor who has not picked a theme with stock Pico colors
+   instead of the theme's. */
+:root:root,
 html[data-theme="light"],
 html[data-theme="dark"] {
   --pico-background-color: var(--calepin-color-background);
@@ -338,12 +362,12 @@ html[data-theme="dark"] {
   --pico-code-background-color: var(--calepin-surface-code);
   --pico-code-color: var(--calepin-color-text);
   --pico-primary: var(--calepin-color-accent);
-  --pico-primary-background: var(--calepin-color-accent);
-  --pico-primary-border: var(--calepin-color-accent);
+  --pico-primary-background: var(--calepin-color-accent-strong);
+  --pico-primary-border: var(--calepin-color-accent-strong);
   --pico-primary-underline: transparent;
   --pico-primary-hover: var(--calepin-color-accent-hover);
-  --pico-primary-hover-background: var(--calepin-color-accent-hover);
-  --pico-primary-hover-border: var(--calepin-color-accent-hover);
+  --pico-primary-hover-background: var(--calepin-color-accent-strong-hover);
+  --pico-primary-hover-border: var(--calepin-color-accent-strong-hover);
   --pico-primary-hover-underline: transparent;
   --pico-primary-focus: color-mix(in srgb, var(--calepin-color-focus) 40%, transparent);
   --pico-primary-inverse: var(--calepin-color-accent-contrast);
@@ -422,6 +446,13 @@ h3 {
 
 .calepin-content > :first-child {
   margin-top: 0;
+}
+
+/* Fragment navigation (TOC links, cross-references) must land anchor targets
+   below the sticky topbar, not underneath it. Standalone documents have no
+   topbar and keep the default scroll position. */
+body:has(.calepin-site-topbar) [id] {
+  scroll-margin-top: calc(var(--calepin-topbar-height) + 1rem);
 }
 
 .calepin-content img,
@@ -532,15 +563,15 @@ figure > img {
 
 .landing-button-primary,
 .landing-button-primary:visited {
-  border-color: var(--calepin-color-accent);
-  background: var(--calepin-color-accent);
+  border-color: var(--calepin-color-accent-strong);
+  background: var(--calepin-color-accent-strong);
   color: var(--calepin-color-accent-contrast);
 }
 
 .landing-button-primary:hover,
 .landing-button-primary:focus-visible {
-  border-color: var(--calepin-color-accent-hover);
-  background: var(--calepin-color-accent-hover);
+  border-color: var(--calepin-color-accent-strong-hover);
+  background: var(--calepin-color-accent-strong-hover);
   color: var(--calepin-color-accent-contrast);
 }
 
@@ -620,19 +651,44 @@ figure > img {
   --calepin-syntax-foreground: #003b4f;
   --calepin-syntax-background: #f7f7f5;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --scope-1-foreground: #4759ab;
-  --scope-2-foreground: #ad0000;
-  --scope-3-foreground: #5e5e5e;
-  --scope-4-foreground: #5e5e5e;
-  --scope-5-foreground: #667321;
-  --scope-6-foreground: #003b4f;
-  --scope-6-font-weight: 700;
-  --fallback-7-foreground: #003b4f;
-  --fallback-8-foreground: #003b4f;
-  --fallback-9-foreground: #ad0000;
-  --fallback-10-foreground: #003b4f;
-  --fallback-11-foreground: #5e5e5e;
-  --fallback-12-foreground: #667321;
+  --scope-1-foreground: #5e5e5e;
+  --scope-2-foreground: #5e5e5e;
+  --scope-3-foreground: #20794d;
+  --scope-4-foreground: #20794d;
+  --scope-5-foreground: #8f5902;
+  --scope-6-foreground: #8b41b1;
+  --scope-7-foreground: #8b41b1;
+  --scope-8-foreground: #8b41b1;
+  --scope-9-foreground: #8b41b1;
+  --scope-10-foreground: #8b41b1;
+  --scope-11-foreground: #8f5902;
+  --scope-12-foreground: #8f5902;
+  --scope-13-foreground: #8f5902;
+  --scope-14-foreground: #0b6e79;
+  --scope-15-foreground: #0b6e79;
+  --scope-16-foreground: #0b6e79;
+  --scope-17-foreground: #0b6e79;
+  --scope-18-foreground: #0b6e79;
+  --scope-19-foreground: #8b41b1;
+  --scope-20-foreground: #4759ab;
+  --scope-21-foreground: #4759ab;
+  --scope-22-foreground: #4759ab;
+  --scope-23-foreground: #ad0000;
+  --scope-24-foreground: #5e5e5e;
+  --scope-25-foreground: #5e5e5e;
+  --scope-26-foreground: #5e5e5e;
+  --scope-27-foreground: #003b4f;
+  --scope-28-foreground: #667321;
+  --scope-29-foreground: #667321;
+  --scope-30-foreground: #667321;
+  --scope-31-foreground: #003b4f;
+  --scope-31-font-weight: 700;
+  --fallback-32-foreground: #5e5e5e;
+  --fallback-33-foreground: #20794d;
+  --fallback-34-foreground: #ad0000;
+  --fallback-35-foreground: #0b6e79;
+  --fallback-36-foreground: #8b41b1;
+  --fallback-37-foreground: #667321;
 
 }
 
@@ -687,37 +743,162 @@ pre code .calepin-syntax-scope-5 {
 .sourceCode .calepin-syntax-scope-6,
 pre code .calepin-syntax-scope-6 {
   color: var(--scope-6-foreground);
-  font-weight: var(--scope-6-font-weight);
 }
 
-.sourceCode .calepin-syntax-fallback-7,
-pre code .calepin-syntax-fallback-7 {
-  color: var(--fallback-7-foreground);
+.sourceCode .calepin-syntax-scope-7,
+pre code .calepin-syntax-scope-7 {
+  color: var(--scope-7-foreground);
 }
 
-.sourceCode .calepin-syntax-fallback-8,
-pre code .calepin-syntax-fallback-8 {
-  color: var(--fallback-8-foreground);
+.sourceCode .calepin-syntax-scope-8,
+pre code .calepin-syntax-scope-8 {
+  color: var(--scope-8-foreground);
 }
 
-.sourceCode .calepin-syntax-fallback-9,
-pre code .calepin-syntax-fallback-9 {
-  color: var(--fallback-9-foreground);
+.sourceCode .calepin-syntax-scope-9,
+pre code .calepin-syntax-scope-9 {
+  color: var(--scope-9-foreground);
 }
 
-.sourceCode .calepin-syntax-fallback-10,
-pre code .calepin-syntax-fallback-10 {
-  color: var(--fallback-10-foreground);
+.sourceCode .calepin-syntax-scope-10,
+pre code .calepin-syntax-scope-10 {
+  color: var(--scope-10-foreground);
 }
 
-.sourceCode .calepin-syntax-fallback-11,
-pre code .calepin-syntax-fallback-11 {
-  color: var(--fallback-11-foreground);
+.sourceCode .calepin-syntax-scope-11,
+pre code .calepin-syntax-scope-11 {
+  color: var(--scope-11-foreground);
 }
 
-.sourceCode .calepin-syntax-fallback-12,
-pre code .calepin-syntax-fallback-12 {
-  color: var(--fallback-12-foreground);
+.sourceCode .calepin-syntax-scope-12,
+pre code .calepin-syntax-scope-12 {
+  color: var(--scope-12-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-13,
+pre code .calepin-syntax-scope-13 {
+  color: var(--scope-13-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-14,
+pre code .calepin-syntax-scope-14 {
+  color: var(--scope-14-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-15,
+pre code .calepin-syntax-scope-15 {
+  color: var(--scope-15-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-16,
+pre code .calepin-syntax-scope-16 {
+  color: var(--scope-16-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-17,
+pre code .calepin-syntax-scope-17 {
+  color: var(--scope-17-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-18,
+pre code .calepin-syntax-scope-18 {
+  color: var(--scope-18-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-19,
+pre code .calepin-syntax-scope-19 {
+  color: var(--scope-19-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-20,
+pre code .calepin-syntax-scope-20 {
+  color: var(--scope-20-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-21,
+pre code .calepin-syntax-scope-21 {
+  color: var(--scope-21-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-22,
+pre code .calepin-syntax-scope-22 {
+  color: var(--scope-22-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-23,
+pre code .calepin-syntax-scope-23 {
+  color: var(--scope-23-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-24,
+pre code .calepin-syntax-scope-24 {
+  color: var(--scope-24-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-25,
+pre code .calepin-syntax-scope-25 {
+  color: var(--scope-25-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-26,
+pre code .calepin-syntax-scope-26 {
+  color: var(--scope-26-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-27,
+pre code .calepin-syntax-scope-27 {
+  color: var(--scope-27-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-28,
+pre code .calepin-syntax-scope-28 {
+  color: var(--scope-28-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-29,
+pre code .calepin-syntax-scope-29 {
+  color: var(--scope-29-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-30,
+pre code .calepin-syntax-scope-30 {
+  color: var(--scope-30-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-31,
+pre code .calepin-syntax-scope-31 {
+  color: var(--scope-31-foreground);
+  font-weight: var(--scope-31-font-weight);
+}
+
+.sourceCode .calepin-syntax-fallback-32,
+pre code .calepin-syntax-fallback-32 {
+  color: var(--fallback-32-foreground);
+}
+
+.sourceCode .calepin-syntax-fallback-33,
+pre code .calepin-syntax-fallback-33 {
+  color: var(--fallback-33-foreground);
+}
+
+.sourceCode .calepin-syntax-fallback-34,
+pre code .calepin-syntax-fallback-34 {
+  color: var(--fallback-34-foreground);
+}
+
+.sourceCode .calepin-syntax-fallback-35,
+pre code .calepin-syntax-fallback-35 {
+  color: var(--fallback-35-foreground);
+}
+
+.sourceCode .calepin-syntax-fallback-36,
+pre code .calepin-syntax-fallback-36 {
+  color: var(--fallback-36-foreground);
+}
+
+.sourceCode .calepin-syntax-fallback-37,
+pre code .calepin-syntax-fallback-37 {
+  color: var(--fallback-37-foreground);
 }
 
 
@@ -778,19 +959,44 @@ html[data-theme="dark"] {
   --calepin-syntax-foreground: #d8e7ef;
   --calepin-syntax-background: #161b22;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --scope-1-foreground: #9db8ff;
-  --scope-2-foreground: #ffb3a7;
-  --scope-3-foreground: #b5bdc9;
-  --scope-4-foreground: #b5bdc9;
-  --scope-5-foreground: #c3d86c;
-  --scope-6-foreground: #d8e7ef;
-  --scope-6-font-weight: 700;
-  --fallback-7-foreground: #d8e7ef;
-  --fallback-8-foreground: #d8e7ef;
-  --fallback-9-foreground: #ffb3a7;
-  --fallback-10-foreground: #d8e7ef;
-  --fallback-11-foreground: #b5bdc9;
-  --fallback-12-foreground: #c3d86c;
+  --scope-1-foreground: #8b949e;
+  --scope-2-foreground: #8b949e;
+  --scope-3-foreground: #8fd694;
+  --scope-4-foreground: #8fd694;
+  --scope-5-foreground: #ffcc9c;
+  --scope-6-foreground: #c8a2f0;
+  --scope-7-foreground: #c8a2f0;
+  --scope-8-foreground: #c8a2f0;
+  --scope-9-foreground: #c8a2f0;
+  --scope-10-foreground: #c8a2f0;
+  --scope-11-foreground: #ffcc9c;
+  --scope-12-foreground: #ffcc9c;
+  --scope-13-foreground: #ffcc9c;
+  --scope-14-foreground: #7fd1de;
+  --scope-15-foreground: #7fd1de;
+  --scope-16-foreground: #7fd1de;
+  --scope-17-foreground: #7fd1de;
+  --scope-18-foreground: #7fd1de;
+  --scope-19-foreground: #c8a2f0;
+  --scope-20-foreground: #9db8ff;
+  --scope-21-foreground: #9db8ff;
+  --scope-22-foreground: #9db8ff;
+  --scope-23-foreground: #ffb3a7;
+  --scope-24-foreground: #b5bdc9;
+  --scope-25-foreground: #b5bdc9;
+  --scope-26-foreground: #b5bdc9;
+  --scope-27-foreground: #d8e7ef;
+  --scope-28-foreground: #c3d86c;
+  --scope-29-foreground: #c3d86c;
+  --scope-30-foreground: #c3d86c;
+  --scope-31-foreground: #d8e7ef;
+  --scope-31-font-weight: 700;
+  --fallback-32-foreground: #8b949e;
+  --fallback-33-foreground: #8fd694;
+  --fallback-34-foreground: #ffb3a7;
+  --fallback-35-foreground: #7fd1de;
+  --fallback-36-foreground: #c8a2f0;
+  --fallback-37-foreground: #c3d86c;
 
 }
 
@@ -813,19 +1019,44 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   --calepin-syntax-foreground: #d8e7ef;
   --calepin-syntax-background: #161b22;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --scope-1-foreground: #9db8ff;
-  --scope-2-foreground: #ffb3a7;
-  --scope-3-foreground: #b5bdc9;
-  --scope-4-foreground: #b5bdc9;
-  --scope-5-foreground: #c3d86c;
-  --scope-6-foreground: #d8e7ef;
-  --scope-6-font-weight: 700;
-  --fallback-7-foreground: #d8e7ef;
-  --fallback-8-foreground: #d8e7ef;
-  --fallback-9-foreground: #ffb3a7;
-  --fallback-10-foreground: #d8e7ef;
-  --fallback-11-foreground: #b5bdc9;
-  --fallback-12-foreground: #c3d86c;
+  --scope-1-foreground: #8b949e;
+  --scope-2-foreground: #8b949e;
+  --scope-3-foreground: #8fd694;
+  --scope-4-foreground: #8fd694;
+  --scope-5-foreground: #ffcc9c;
+  --scope-6-foreground: #c8a2f0;
+  --scope-7-foreground: #c8a2f0;
+  --scope-8-foreground: #c8a2f0;
+  --scope-9-foreground: #c8a2f0;
+  --scope-10-foreground: #c8a2f0;
+  --scope-11-foreground: #ffcc9c;
+  --scope-12-foreground: #ffcc9c;
+  --scope-13-foreground: #ffcc9c;
+  --scope-14-foreground: #7fd1de;
+  --scope-15-foreground: #7fd1de;
+  --scope-16-foreground: #7fd1de;
+  --scope-17-foreground: #7fd1de;
+  --scope-18-foreground: #7fd1de;
+  --scope-19-foreground: #c8a2f0;
+  --scope-20-foreground: #9db8ff;
+  --scope-21-foreground: #9db8ff;
+  --scope-22-foreground: #9db8ff;
+  --scope-23-foreground: #ffb3a7;
+  --scope-24-foreground: #b5bdc9;
+  --scope-25-foreground: #b5bdc9;
+  --scope-26-foreground: #b5bdc9;
+  --scope-27-foreground: #d8e7ef;
+  --scope-28-foreground: #c3d86c;
+  --scope-29-foreground: #c3d86c;
+  --scope-30-foreground: #c3d86c;
+  --scope-31-foreground: #d8e7ef;
+  --scope-31-font-weight: 700;
+  --fallback-32-foreground: #8b949e;
+  --fallback-33-foreground: #8fd694;
+  --fallback-34-foreground: #ffb3a7;
+  --fallback-35-foreground: #7fd1de;
+  --fallback-36-foreground: #c8a2f0;
+  --fallback-37-foreground: #c3d86c;
 
   }
 
@@ -1199,6 +1430,14 @@ a:has(.calepin-nav-icon) {
 
 .calepin-language-picker-menu a[aria-current="true"] {
   background: var(--calepin-surface-muted);
+}
+
+/* calepin.elements.columns: honor the requested column count above Pico's
+   .grid breakpoint. Falls back to Pico's auto-fit when no count is set. */
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(var(--calepin-grid-columns, auto-fit), minmax(0%, 1fr));
+  }
 }
 
     </style>
@@ -1870,8 +2109,8 @@ body:has(.academic-document-main .calepin-sidefigure) .academic-document-main {
 \node (Y) at (2,0) {$Y$};
 \path (X) edge node[pil] {1.7} (Y);
 \end{tikzpicture}
-</code></pre></div><p>To create synthetic data that conforms to this model, we use the <code>rnorm(n)</code> function, which draws <math><mi>𝑛</mi></math> random numbers from a normal distribution. Since <math><mi>𝑋</mi></math> has no ancestors, this variable is purely random. <math><mi>𝑌</mi></math>, on the other hand, is equal to <math><mn>1.7</mn><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mi>𝑋</mi></math>, plus a random component:</p><p>Un bon modèle statistique devrait estimer que l’effet causal de <math><mi>𝑋</mi></math> sur <math><mi>𝑌</mi></math> est (approximativement) égal à 1,7. Comme prévu, le modèle de régression linéaire estime le bon coefficient:</p><div class="cell-output cell-output-stdout"><pre><code> (Intercept)            X 
--0.003015578  1.699571932</code></pre></div><h3 id="simulation-2-chain">Simulation 2: Chain</h3><p>The previous example consisted of a single causal relationship. When we study a chain of causal relationships, where each component of the chain is linear, the causal effect is equal to the product of the individual effects. For example, the true effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math> in this DAG is <math><mn>3</mn><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mn>0.5</mn><mo>=</mo><mn>1.5</mn></math>:</p><div class="sourceCode" data-lang="tikz"><pre><code data-lang="tikz">\tikzset{pil/.style={->,thick,shorten &lt;=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}
+</code></pre></div><p>To create synthetic data that conforms to this model, we use the <code>rnorm(n)</code> function, which draws <math><mi>𝑛</mi></math> random numbers from a normal distribution. Since <math><mi>𝑋</mi></math> has no ancestors, this variable is purely random. <math><mi>𝑌</mi></math>, on the other hand, is equal to <math><mn>1.7</mn><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mi>𝑋</mi></math>, plus a random component:</p><p>Un bon modèle statistique devrait estimer que l’effet causal de <math><mi>𝑋</mi></math> sur <math><mi>𝑌</mi></math> est (approximativement) égal à 1,7. Comme prévu, le modèle de régression linéaire estime le bon coefficient:</p><div class="cell-output cell-output-stdout"><pre><code>(Intercept)           X 
+0.001371253 1.700100383</code></pre></div><h3 id="simulation-2-chain">Simulation 2: Chain</h3><p>The previous example consisted of a single causal relationship. When we study a chain of causal relationships, where each component of the chain is linear, the causal effect is equal to the product of the individual effects. For example, the true effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math> in this DAG is <math><mn>3</mn><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mn>0.5</mn><mo>=</mo><mn>1.5</mn></math>:</p><div class="sourceCode" data-lang="tikz"><pre><code data-lang="tikz">\tikzset{pil/.style={->,thick,shorten &lt;=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}
 \begin{tikzpicture}[->]
 \node (X) at (0,0) {$X$};
 \node (Z) at (2,0) {$Z$};
@@ -1880,7 +2119,7 @@ body:has(.academic-document-main .calepin-sidefigure) .academic-document-main {
 \path (Z) edge node[pil] {0.5} (Y);
 \end{tikzpicture}
 </code></pre></div><p>It is easy to verify this result by simulation:</p><div class="cell-output cell-output-stdout"><pre><code> (Intercept)            X 
--0.001430572  1.497323223</code></pre></div><h3 id="simulation-3-collider">Simulation 3: Collider</h3><p>Now, consider a DAG with a collider:</p><div class="sourceCode" data-lang="tikz"><pre><code data-lang="tikz">\tikzset{pil/.style={->,thick,shorten &lt;=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}
+0.0007610032 1.4993793320</code></pre></div><h3 id="simulation-3-collider">Simulation 3: Collider</h3><p>Now, consider a DAG with a collider:</p><div class="sourceCode" data-lang="tikz"><pre><code data-lang="tikz">\tikzset{pil/.style={->,thick,shorten &lt;=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}
 \begin{tikzpicture}[->]
 \node (X) at (0,0) {$X$};
 \node (Y) at (4,0) {$Y$};
@@ -1889,9 +2128,9 @@ body:has(.academic-document-main .calepin-sidefigure) .academic-document-main {
 \path (X) edge node[pil] {1.2} (Z);
 \path (Y) edge node[pil] {0.8} (Z);
 \end{tikzpicture}
-</code></pre></div><p>We can simulate data that conforms to this DAG as follows:</p><p>In this model, there is no backdoor path. Therefore, we do not need to control for anything. In fact, since <math><mi>𝑍</mi></math> is a descendant of <math><mi>𝑋</mi></math>, it is important not to control for this variable. The model without a control variable produces a good estimate of the causal effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math>, which is about 1.7:</p><div class="cell-output cell-output-stdout"><pre><code> (Intercept)            X 
--0.001402937  1.694255157</code></pre></div><p>The model with the control variable produces a biased estimate of the causal effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math>, which is about 0.45:</p><div class="cell-output cell-output-stdout"><pre><code> (Intercept)            X            Z 
--0.001452348  0.446999623  0.487958854</code></pre></div><h3 id="simulation-4-fork">Simulation 4: Fork</h3><p>This DAG encodes relations between 4 variables:</p><div class="sourceCode" data-lang="tikz"><pre><code data-lang="tikz">\tikzset{pil/.style={->,thick,shorten &lt;=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}
+</code></pre></div><p>We can simulate data that conforms to this DAG as follows:</p><p>In this model, there is no backdoor path. Therefore, we do not need to control for anything. In fact, since <math><mi>𝑍</mi></math> is a descendant of <math><mi>𝑋</mi></math>, it is important not to control for this variable. The model without a control variable produces a good estimate of the causal effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math>, which is about 1.7:</p><div class="cell-output cell-output-stdout"><pre><code>(Intercept)           X 
+0.002493042 1.698242044</code></pre></div><p>The model with the control variable produces a biased estimate of the causal effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math>, which is about 0.45:</p><div class="cell-output cell-output-stdout"><pre><code>  (Intercept)             X             Z 
+-0.0007085632  0.4473911642  0.4891444578</code></pre></div><h3 id="simulation-4-fork">Simulation 4: Fork</h3><p>This DAG encodes relations between 4 variables:</p><div class="sourceCode" data-lang="tikz"><pre><code data-lang="tikz">\tikzset{pil/.style={->,thick,shorten &lt;=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}
 \begin{tikzpicture}[->]
 \node (X) at (0,0) {$X$};
 \node (Z1) at (2,0) {$Z_1$};
@@ -1902,8 +2141,8 @@ body:has(.academic-document-main .calepin-sidefigure) .academic-document-main {
 \path (Z2) edge node[pil] {1} (X);
 \path (Z2) edge node[pil] {1} (Y);
 \end{tikzpicture}
-</code></pre></div><p>These commands simulate data which conform to the DAG above:</p><p>In this DAG, we need to close the backdoor path by controlling for <math><msub><mi>𝑍</mi><mn>2</mn></msub></math> and avoid controlling for the descendant <math><msub><mi>𝑍</mi><mn>1</mn></msub></math>:</p><div class="cell-output cell-output-stdout"><pre><code>(Intercept)           X          Z2 
-0.006345202 0.501567798 0.997390817</code></pre></div><h3 id="simulation-5-complex-model">Simulation 5: Complex Model</h3><p>The following DAG reproduces the structure studied in panel (G).</p><div class="sourceCode" data-lang="tikz"><pre><code data-lang="tikz">\tikzset{pil/.style={->,thick,shorten &lt;=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}
+</code></pre></div><p>These commands simulate data which conform to the DAG above:</p><p>In this DAG, we need to close the backdoor path by controlling for <math><msub><mi>𝑍</mi><mn>2</mn></msub></math> and avoid controlling for the descendant <math><msub><mi>𝑍</mi><mn>1</mn></msub></math>:</p><div class="cell-output cell-output-stdout"><pre><code> (Intercept)            X           Z2 
+-0.002788853  0.498484371  0.997930451</code></pre></div><h3 id="simulation-5-complex-model">Simulation 5: Complex Model</h3><p>The following DAG reproduces the structure studied in panel (G).</p><div class="sourceCode" data-lang="tikz"><pre><code data-lang="tikz">\tikzset{pil/.style={->,thick,shorten &lt;=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}
 \begin{tikzpicture}[->]
 \node (X) at (0,0) {$X$};
 \node (Y) at (4,0) {$Y$};
@@ -1917,17 +2156,17 @@ body:has(.academic-document-main .calepin-sidefigure) .academic-document-main {
 \path (Z2) edge node[pil] {1} (Z3);
 \path (Y) edge node[pil] {1} (Z3);
 \end{tikzpicture}
-</code></pre></div><p>This code simulates data that conforms to the theoretical model:</p><p>Since we created this dataset ourselves, following exactly the relationships encoded in the DAG, we know that the true causal effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math> in this data is equal to <math><mn>2</mn><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mn>0.5</mn><mo>=</mo><mn>1</mn></math>. The theoretical analysis of the DAG that we conducted earlier also showed that an unbiased statistical model should <em>include</em> <math><msub><mi>𝑍</mi><mn>1</mn></msub></math>, but <em>exclude</em> <math><msub><mi>𝑍</mi><mn>2</mn></msub></math> and <math><msub><mi>𝑍</mi><mn>3</mn></msub></math>.</p><p>To verify the conclusion of our theoretical analysis, we estimate eight models with different combinations of the three control variables <math><msub><mi>𝑍</mi><mn>1</mn></msub></math>, <math><msub><mi>𝑍</mi><mn>2</mn></msub></math>, and <math><msub><mi>𝑍</mi><mn>3</mn></msub></math>:</p><p>The next table shows the results of these eight models. As expected, the model with control over the variable <math><msub><mi>𝑍</mi><mn>1</mn></msub></math> only is accurate (coefficient of 1 for the variable <math><mi>𝑋</mi></math>). On the other hand, <em>the other seven models produce incorrect results.</em> Choosing the right variables to include and exclude from our statistical model is crucial.</p><div class="cell-output cell-output-stdout"><pre><code>
+</code></pre></div><p>This code simulates data that conforms to the theoretical model:</p><p>Since we created this dataset ourselves, following exactly the relationships encoded in the DAG, we know that the true causal effect of <math><mi>𝑋</mi></math> on <math><mi>𝑌</mi></math> in this data is equal to <math><mn>2</mn><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mn>0.5</mn><mo>=</mo><mn>1</mn></math>. The theoretical analysis of the DAG that we conducted earlier also showed that an unbiased statistical model should <em>include</em> <math><msub><mi>𝑍</mi><mn>1</mn></msub></math>, but <em>exclude</em> <math><msub><mi>𝑍</mi><mn>2</mn></msub></math> and <math><msub><mi>𝑍</mi><mn>3</mn></msub></math>.</p><p>To verify the conclusion of our theoretical analysis, we estimate eight models with different combinations of the three control variables <math><msub><mi>𝑍</mi><mn>1</mn></msub></math>, <math><msub><mi>𝑍</mi><mn>2</mn></msub></math>, and <math><msub><mi>𝑍</mi><mn>3</mn></msub></math>:</p><p>The next table shows the results of these eight models. As expected, the model with control over the variable <math><msub><mi>𝑍</mi><mn>1</mn></msub></math> only is accurate (coefficient of 1 for the variable <math><mi>𝑋</mi></math>). On the other hand, <em>the other seven models produce incorrect results.</em> Choosing the right variables to include and exclude from our statistical model is crucial.</p><figure><div class="cell-output cell-output-stdout"><pre><code>
 
 Table: Results of eight linear regression models in a dataset where the true coefficient associated with variable $X$ is equal to 1.
 
 |Coefficients |M1   |M2   |M3   |M4   |M5   |M6   |M7   |M8   |
 |:------------|:----|:----|:----|:----|:----|:----|:----|:----|
-|Constant     |-0.0 |-0.0 |-0.0 |-0.0 |0.0  |-0.0 |-0.0 |-0.0 |
-|$X$          |1.0  |1.5  |0.5  |-0.2 |-0.0 |-0.2 |0.2  |0.0  |
+|Constant     |-0.0 |-0.0 |-0.0 |0.0  |-0.0 |-0.0 |0.0  |-0.0 |
+|$X$          |1.0  |1.5  |0.5  |-0.2 |0.0  |-0.2 |0.2  |0.0  |
 |$Z_1$        |1.0  |     |     |     |1.0  |0.6  |     |0.5  |
 |$Z_2$        |     |     |0.5  |     |0.5  |     |-0.4 |-0.3 |
-|$Z_3$        |     |     |     |0.5  |     |0.4  |0.6  |0.5  |</code></pre></div><h2 id="references">References</h2><section role="doc-endnotes"><ol style="list-style-type: none"><li id="loc-8"><sup role="doc-backlink"><a href="#loc-1">1</a></sup>A later chapter discusses bidirectional causality.</li><li id="loc-9"><sup role="doc-backlink"><a href="#loc-2">2</a></sup>More formally, we say that statistical information flows between two variables <math><mi>𝐴</mi></math> and <math><mi>𝐶</mi></math> if observing the value of <math><mi>𝐴</mi></math> changes our estimate of <math><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝐶</mi><mo>=</mo><mi>𝑐</mi><mo stretchy="false">)</mo></math>, and if observing the value of <math><mi>𝐶</mi></math> changes our estimate of <math><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝐴</mi><mo>=</mo><mi>𝑎</mi><mo stretchy="false">)</mo></math>.</li><li id="loc-10"><sup role="doc-backlink"><a href="#loc-3">3</a></sup>This requires that referees do not systematically try to help winning or losing teams.</li><li id="loc-11"><sup role="doc-backlink"><a href="#loc-4">4</a></sup>Sometimes, when a descendant is <em>not</em> on a path that connects cause <math><mi>𝑋</mi></math> to effect <math><mi>𝑌</mi></math>, controlling for this variable will not affect the estimates produced by our model. This control would then be harmless but unnecessary.</li><li id="loc-12"><sup role="doc-backlink"><a href="#loc-5">5</a></sup>In a later chapter, we will see how to study “partial” effects, which we will then call “direct” and “indirect” effects.</li><li id="loc-13"><sup role="doc-backlink"><a href="#loc-6">6</a></sup>Since <math><mi>𝑋</mi><mo stretchy="false">→</mo><mi>𝑍</mi><mo stretchy="false">←</mo><mi>𝑌</mi></math> is a collider, controlling <math><mi>𝑍</mi></math> would open the flow of information on this non-causal path and bias our results.</li><li id="loc-14"><sup role="doc-backlink"><a href="#loc-7">7</a></sup>For more details on the concept of “total” effect, see the chapter on mediation analysis.</li></ol></section>
+|$Z_3$        |     |     |     |0.5  |     |0.4  |0.6  |0.5  |</code></pre></div></figure><h2 id="references">References</h2><section role="doc-endnotes"><ol style="list-style-type: none"><li id="loc-8"><sup role="doc-backlink"><a href="#loc-1">1</a></sup>A later chapter discusses bidirectional causality.</li><li id="loc-9"><sup role="doc-backlink"><a href="#loc-2">2</a></sup>More formally, we say that statistical information flows between two variables <math><mi>𝐴</mi></math> and <math><mi>𝐶</mi></math> if observing the value of <math><mi>𝐴</mi></math> changes our estimate of <math><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝐶</mi><mo>=</mo><mi>𝑐</mi><mo stretchy="false">)</mo></math>, and if observing the value of <math><mi>𝐶</mi></math> changes our estimate of <math><mi>𝑃</mi><mo form="prefix" stretchy="false">(</mo><mi>𝐴</mi><mo>=</mo><mi>𝑎</mi><mo stretchy="false">)</mo></math>.</li><li id="loc-10"><sup role="doc-backlink"><a href="#loc-3">3</a></sup>This requires that referees do not systematically try to help winning or losing teams.</li><li id="loc-11"><sup role="doc-backlink"><a href="#loc-4">4</a></sup>Sometimes, when a descendant is <em>not</em> on a path that connects cause <math><mi>𝑋</mi></math> to effect <math><mi>𝑌</mi></math>, controlling for this variable will not affect the estimates produced by our model. This control would then be harmless but unnecessary.</li><li id="loc-12"><sup role="doc-backlink"><a href="#loc-5">5</a></sup>In a later chapter, we will see how to study “partial” effects, which we will then call “direct” and “indirect” effects.</li><li id="loc-13"><sup role="doc-backlink"><a href="#loc-6">6</a></sup>Since <math><mi>𝑋</mi><mo stretchy="false">→</mo><mi>𝑍</mi><mo stretchy="false">←</mo><mi>𝑌</mi></math> is a collider, controlling <math><mi>𝑍</mi></math> would open the flow of information on this non-causal path and bias our results.</li><li id="loc-14"><sup role="doc-backlink"><a href="#loc-7">7</a></sup>For more details on the concept of “total” effect, see the chapter on mediation analysis.</li></ol></section>
         </main>
     </div>
     

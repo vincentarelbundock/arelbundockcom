@@ -85,6 +85,13 @@
       "width": 1031,
       "height": 1047
     },
+    "/posts/marginaleffects100/benchmark-speedup.png": {
+      "path": "posts/marginaleffects100/benchmark-speedup.png",
+      "xxh3": "4461465ec2b79078",
+      "bytes": 75498,
+      "width": 1500,
+      "height": 900
+    },
     "files/acmq_couverture.png": {
       "path": "files/acmq_couverture.png",
       "xxh3": "eb2177525fcd226e",
@@ -168,6 +175,13 @@
       "bytes": 156983,
       "width": 1031,
       "height": 1047
+    },
+    "posts/marginaleffects100/benchmark-speedup.png": {
+      "path": "posts/marginaleffects100/benchmark-speedup.png",
+      "xxh3": "4461465ec2b79078",
+      "bytes": 75498,
+      "width": 1500,
+      "height": 900
     }
   }
 }

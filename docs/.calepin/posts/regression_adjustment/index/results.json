@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "calepin_version": "0.0.36",
+  "calepin_version": "0.0.56",
   "input": "posts/regression_adjustment/index.typ",
-  "generation": "ee65dea353495253-1349cde127705c16",
+  "generation": "a546446843f59985-1349cde127705c16",
   "store": {},
   "chunks": {
     "chunk-1": {
@@ -14,6 +14,7 @@
         "echo": false,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -28,9 +29,16 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "noalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)"
+        }
+      ]
     },
     "chunk-2": {
       "label": "chunk-2",
@@ -41,6 +49,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -55,6 +64,8 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": []
@@ -68,6 +79,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -82,6 +94,8 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": []
@@ -95,6 +109,7 @@
         "echo": false,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -109,9 +124,15 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
+        {
+          "type": "source",
+          "text": "library(data.table)\nlibrary(ggplot2)\nlibrary(wesanderson)\n\ndat = fread(\"regression_adjustment.csv\")[\n  , N := factor(paste0(\"N = \", N), \n                c(\"N = 100\", \"N = 500\", \"N = 1000\"))][\n  , heterogeneity := factor(heterogeneity, \n                            c(\"None\", \"Mild\", \"Strong\"))][\n  , model := fcase(model == \"sdim\", \"Difference in Means\",\n                   model == \"ra\", \"Regression Adjustment\",\n                   model == \"lin\", \"Lin (2013)\")]\n\nggplot(dat, aes(rho, rmse, color = model)) +\n  geom_line() +\n  facet_grid(heterogeneity ~ N, scales = \"free_y\") +\n  labs(x = \"ρ\", y = \"RMSE\", color = \"\") +\n  theme_minimal() +\n  theme(legend.position = \"top\") +\n  scale_color_manual(values = wes_palette(\"BottleRocket2\"))"
+        },
         {
           "type": "display",
           "data": {
@@ -142,6 +163,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -156,6 +178,8 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": []

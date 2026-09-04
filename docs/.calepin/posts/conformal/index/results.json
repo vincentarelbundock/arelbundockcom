@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "calepin_version": "0.0.36",
+  "calepin_version": "0.0.56",
   "input": "posts/conformal/index.typ",
-  "generation": "26abb34b8af55aee-1349cde127705c16",
+  "generation": "2148a4479eb47e05-1349cde127705c16",
   "store": {},
   "chunks": {
     "chunk-1": {
@@ -14,6 +14,7 @@
         "echo": false,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -28,9 +29,16 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "noalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)"
+        }
+      ]
     },
     "chunk-2": {
       "label": "chunk-2",
@@ -41,6 +49,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": false,
         "placeholder": true,
@@ -55,9 +64,15 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
+        {
+          "type": "source",
+          "text": "library(ggplot2)\nlibrary(insight)\nlibrary(quantreg)\nlibrary(patchwork)\nlibrary(marginaleffects)"
+        },
         {
           "type": "diagnostic",
           "text": "Loading required package: SparseM",
@@ -74,6 +89,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -88,9 +104,16 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "conformal <- function(X, alpha = 0.05) {\n    # split the original data randomly in two roughly equal parts\n    idx <- sample(c(rep(FALSE, floor(length(X) / 2)), rep(TRUE, ceiling(length(X) / 2))))\n    X_train <- X[idx]\n    X_calib <- X[!idx]\n    # fit a new model in the training set\n    X_bar <- mean(X_train)\n    # conformity score in calibration set: squared residual\n    # d: absolute residual\n    conf <- data.frame(\n        d = abs(X_calib - X_bar),\n        score = (X_calib - X_bar)^2)\n    # nth conformity score and d\n    conf <- conf[order(conf$score), ]\n    idx <- ceiling(((length(X) / 2) + 1) * (1 - alpha))\n    d <- conf$d[idx]\n    # bounds\n    out <- c(X_bar - d, X_bar + d)\n    return(out)\n}"
+        }
+      ]
     },
     "chunk-4": {
       "label": "chunk-4",
@@ -101,6 +124,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -115,23 +139,37 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
         {
-          "type": "stream",
-          "name": "stdout",
-          "text": "[1] -2.126303  2.073502"
+          "type": "source",
+          "text": "conformal(rnorm(100, mean = 0, sd = 1))"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1]  6.963019 12.911024"
+          "text": "[1] -2.046444  1.983394"
+        },
+        {
+          "type": "source",
+          "text": "conformal(rnorm(100, mean = 10, sd = 1))"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] -19.76242  20.95869"
+          "text": "[1]  7.59690 12.43416"
+        },
+        {
+          "type": "source",
+          "text": "conformal(rnorm(100, mean = 0, sd = 10))"
+        },
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "[1] -20.49688  23.07632"
         }
       ]
     },
@@ -144,6 +182,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -158,28 +197,46 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
         {
-          "type": "stream",
-          "name": "stdout",
-          "text": "[1] 0.950057"
+          "type": "source",
+          "text": "simulate <- function(mean = 0, sd = 1, N = 1000, alpha = .05) {\n    X <- rnorm(N, mean = mean, sd = sd)\n    Z <- rnorm(N, mean = mean, sd = sd)\n    bounds <- conformal(X, alpha = alpha)\n    out <- Z > bounds[1] & Z < bounds[2]\n    return(out)\n}\n\n# Different DGP parameters\nmean(replicate(1000, simulate()))"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.950357"
+          "text": "[1] 0.95061"
+        },
+        {
+          "type": "source",
+          "text": "\nmean(replicate(1000, simulate(mean = 10, sd = 1)))"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.950581"
+          "text": "[1] 0.949976"
+        },
+        {
+          "type": "source",
+          "text": "\nmean(replicate(1000, simulate(mean = 0, sd = 10)))"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.900382"
+          "text": "[1] 0.950285"
+        },
+        {
+          "type": "source",
+          "text": "\n# Different error rate\nmean(replicate(1000, simulate(alpha = .1)))"
+        },
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "[1] 0.901088"
         }
       ]
     },
@@ -192,6 +249,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -206,9 +264,16 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "conformal <- function(model, newdata, alpha = 0.05) {\n    # compute bounds using the original data and model\n    dat <- insight::get_data(model)\n    response <- insight::find_response(model)\n    # split the original data randomly in two roughly equal parts\n    idx <- sample(c(rep(FALSE, floor(nrow(dat) / 2)), rep(TRUE, ceiling(nrow(dat) / 2))))\n    dat_train <- dat[idx, ]\n    dat_calib <- dat[!idx, ]\n    # fit a new model in training split\n    mod <- update(model, data = dat_train)\n    # conformity score in calibration split: squared residuals\n    # d: absolute residuals\n    conf <- predictions(\n        mod,\n        vcov = FALSE,\n        newdata = dat_calib)\n    conf$score <- residuals(mod)^2\n    conf$d <- abs(residuals(mod))\n    # nth conformity score and d\n    conf <- conf[order(conf$score), ]\n    idx <- ceiling(((nrow(dat) / 2) + 1) * (1 - alpha))\n    d <- conf$d[idx]\n    # add bounds around predictions made on new data\n    out <- predictions(\n        mod,\n        vcov = FALSE,\n        newdata = newdata)\n    out$conf.low <- out$estimate - d\n    out$conf.high <- out$estimate + d\n    return(out)\n}"
+        }
+      ]
     },
     "chunk-7": {
       "label": "chunk-7",
@@ -219,6 +284,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": false,
         "message": true,
         "placeholder": true,
@@ -233,9 +299,16 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "set.seed(1024)\n\n# simulate two datasets\nN <- 100\n\nX <- rnorm(N)\npast <- data.frame(\n    X = X,\n    Y = X + X^2 + X^3 + rnorm(N))\n\nX <- rnorm(N)\nfuture <- data.frame(\n    X = X,\n    Y = X + X^2 + X^3 + rnorm(N))\n\n# fit model\nmodel <- lm(Y ~ X + I(X^2) + I(X^3), data = past)"
+        }
+      ]
     },
     "chunk-8": {
       "label": "chunk-8",
@@ -246,6 +319,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": false,
         "message": true,
         "placeholder": true,
@@ -260,9 +334,15 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
+        {
+          "type": "source",
+          "text": "# predictions on a grid of predictions, using the original model\npred <- predictions(model)\n\n# use conformal inference to build prediction sets\nconf <- conformal(model, newdata = future)\n\n# display results\nggplot(pred) +\n    geom_ribbon(data = conf, aes(x = X, ymin = conf.low, ymax = conf.high), alpha = .1, fill = \"black\") +\n    geom_ribbon(aes(x = X, ymin = conf.low, ymax = conf.high), fill = \"orange\") +\n    geom_point(aes(X, Y), alpha = .5) +\n    geom_line(aes(X, estimate)) +\n    xlim(-2, 2)"
+        },
         {
           "type": "display",
           "data": {
@@ -287,6 +367,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -301,13 +382,23 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
         {
+          "type": "source",
+          "text": "simulate <- function(misspecified = FALSE, N = 1000) {\n    # past: data used to compute bounds \n    X <- rnorm(N)\n    past <- data.frame(\n        X = X,\n        Y = X + X^2 + X^3 + rnorm(N))\n    # future: data we want to predict on\n    X <- rnorm(N)\n    future <- data.frame(\n        X = X,\n        Y = X + X^2 + X^3 + rnorm(N))\n    # misspecified model excludes polynomial terms\n    if (isTRUE(misspecified)) {\n        model <- lm(Y ~ X + I(X^2) + I(X^3), data = past)\n    } else {\n        model <- lm(Y ~ X, data = past)\n    }\n    pred <- conformal(\n        model = model,\n        newdata = future,\n        alpha = .05)\n    coverage <- pred$Y > pred$conf.low & pred$Y < pred$conf.high\n    return(coverage)\n}\n\n# correct model\ncoverage <- replicate(1000, simulate())\nmean(coverage)"
+        },
+        {
           "type": "stream",
           "name": "stdout",
           "text": "[1] 0.948552"
+        },
+        {
+          "type": "source",
+          "text": "\n# misspecified model\ncoverage <- replicate(1000, simulate(misspecified = TRUE))\nmean(coverage)"
         },
         {
           "type": "stream",
@@ -325,6 +416,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -339,9 +431,16 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "conformal <- function(model, newdata, alpha = 0.05) {\n    dat <- insight::get_data(model)\n    # split the original data randomly in two roughly equal parts\n    idx <- sample(c(rep(FALSE, floor(nrow(dat) / 2)), rep(TRUE, ceiling(nrow(dat) / 2))))\n    dat_train <- dat[idx, ]\n    dat_calib <- dat[!idx, ]\n    # fit a new model on split 1\n    mod <- update(model, data = dat_train)\n    # conformity score in split 2: absolute residuals\n    conf <- predictions(\n        mod,\n        vcov = FALSE,\n        newdata = dat_calib)\n    conf$score <- abs(residuals(mod, type = \"deviance\"))\n    conf$d <- abs(residuals(mod, type = \"partial\"))\n    # nth conformity score and d\n    conf <- conf[order(conf$score), ]\n    idx <- ceiling(((nrow(dat) / 2) + 1) * (1 - alpha))\n    d <- conf$d[idx]\n    # bounds around link scale predictions on `newdata`\n    out <- predictions(\n        mod,\n        type = \"link\",\n        vcov = FALSE,\n        newdata = newdata)\n    out$conf.low <- out$estimate - d\n    out$conf.high <- out$estimate + d\n    # backtransform\n    link_inv <- insight::link_inverse(model)\n    out$conf.low <- link_inv(out$conf.low)\n    out$conf.high <- link_inv(out$conf.high)\n    return(out)\n}"
+        }
+      ]
     },
     "chunk-11": {
       "label": "chunk-11",
@@ -352,6 +451,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -366,9 +466,15 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
+        {
+          "type": "source",
+          "text": "N <- 1000\nX <- rnorm(N)\nZ <- rnorm(N)\nY <- rbinom(N, 1, plogis(5 * X))\ndat <- data.frame(Y, X)\nmodel <- glm(Y ~ X, data = dat, family = binomial)\nnewdata <- data.frame(Y, X)\n\n# conformal inference\nconf <- conformal(model, newdata = newdata)\n\n# confidence intervals around predicted values\npred <- predictions(model, newdata = datagrid(X = seq(-3, 3, length.out = 200)))\n\np1 <- ggplot(conf, aes(x = X, y = Y, ymin = conf.low, ymax = conf.high)) + \n    geom_ribbon(aes(x = X, ymin = conf.low, ymax = conf.high), alpha = .2) +\n    geom_point(alpha = .1) +\n    ylab(\"Conformal interval\")\n\np2 <- ggplot(pred, aes(x = X, y = estimate, ymin = conf.low, ymax = conf.high)) +\n    geom_ribbon(alpha = .2) +\n    geom_line() +\n    ylab(\"Confidence interval\")\n\np1 / p2"
+        },
         {
           "type": "display",
           "data": {
@@ -388,6 +494,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": false,
         "message": true,
         "placeholder": true,
@@ -402,13 +509,23 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
         {
+          "type": "source",
+          "text": "set.seed(1024)\n\nconformal <- function(model, newdata, alpha = 0.05) {\n    # get the original data and the name of the response variable\n    dat <- insight::get_data(model)\n    response <- insight::find_response(model)\n    # split the original data randomly in two roughly equal parts\n    idx <- sample(c(rep(FALSE, floor(nrow(dat) / 2)), rep(TRUE, ceiling(nrow(dat) / 2))))\n    dat_train <- dat[idx, ]\n    dat_calib <- dat[!idx, ]\n    # fit two conditional quantile functions in the training split\n    mod.low <- update(model, tau = alpha / 2, data = dat_train)\n    mod.high <- update(model, tau = (1 - alpha / 2), data = dat_train)\n    # conformity score in calibration split: absolute residuals\n    # d and score are the same\n    pred.low <- predictions(mod.low, vcov = FALSE, newdata = dat_calib)\n    pred.high <- predictions(mod.high, vcov = FALSE, newdata = dat_calib)\n    conf <- predictions(model, vcov = FALSE, newdata = dat_calib)\n    conf$predicted.low <- pred.low$estimate\n    conf$predicted.high <- pred.high$estimate\n    conf$d <- conf$score <- pmax(\n        conf[[\"predicted.low\"]] - conf[[response]],\n        conf[[response]] - conf[[\"predicted.high\"]])\n    # nth conformity score and d\n    conf <- conf[order(conf$score), ]\n    idx <- ceiling(((nrow(dat) / 2) + 1) * (1 - alpha))\n    d <- conf$d[idx]\n    # bounds around predictions on `newdata`\n    conf$conf.low <- conf$predicted.low - d\n    conf$conf.high <- conf$predicted.high + d\n    return(conf)\n}\n\nsimulate <- function(N = 1000) {\n    # data used to compute bounds \n    X <- rnorm(N)\n    dat_past <- data.frame(\n        X = X,\n        Y = X + X^2 + X^3 + rnorm(N))\n    # data we want to predict on\n    X <- rnorm(N)\n    dat_future <- data.frame(\n        X = X,\n        Y = X + X^2 + X^3 + rnorm(N))\n    model <- rq(Y ~ X + I(X^2) + I(X^3), data = dat_past)\n    pred <- conformal(\n        model = model,\n        newdata = dat_future,\n        alpha = .05)\n    coverage <- pred$Y > pred$conf.low & pred$Y < pred$conf.high\n    return(coverage)\n}\n\ncoverage <- replicate(1000, simulate())\nmean(coverage)"
+        },
+        {
           "type": "stream",
           "name": "stdout",
           "text": "[1] 0.95"
+        },
+        {
+          "type": "source",
+          "text": "\nN <- 1000\nX <- seq(-3, 3, length.out = N)\npast <- data.frame(\n    X = X,\n    Y = X + X^2 + X^3 + rnorm(N))\n\nX <- seq(-3, 3, length.out = N)\nfuture <- data.frame(\n    X = X,\n    Y = X + X^2 + X^3 + rnorm(N))\nmodel <- rq(Y ~ X + I(X^2) + I(X^3), data = past)\nconf <- conformal(model, newdata = future)\n\nggplot(conf) +\n    geom_ribbon(aes(x = X, ymin = conf.low, ymax = conf.high), alpha = .3) +\n    geom_ribbon(aes(x = X, ymin = predicted.low, ymax = predicted.high), fill = \"orange\") +\n    geom_point(aes(x = X, y = Y), alpha = .3) +\n    ggtitle(\"Grey: Conformal prediction set\\nOrange: Quantile regression interval\")"
         },
         {
           "type": "display",

@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "calepin_version": "0.0.36",
+  "calepin_version": "0.0.56",
   "input": "posts/datatable_rowwise/index.typ",
-  "generation": "7485c13e999af7c7-1349cde127705c16",
+  "generation": "4652a4937198156e-1349cde127705c16",
   "store": {},
   "chunks": {
     "chunk-1": {
@@ -14,6 +14,7 @@
         "echo": false,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -28,9 +29,16 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "noalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)"
+        }
+      ]
     },
     "chunk-2": {
       "label": "chunk-2",
@@ -41,6 +49,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -55,9 +64,16 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "f <- function(x, y) {\n  if (x > y) {\n    return(x)\n  } else {\n    return(y)\n  }\n}"
+        }
+      ]
     },
     "chunk-3": {
       "label": "chunk-3",
@@ -68,6 +84,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -82,9 +99,15 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
+        {
+          "type": "source",
+          "text": "library(data.table)\nset.seed(6913)\n\ndat <- data.table(x = sample(1:10, 4), \n                  y = sample(1:10, 4))\ndat"
+        },
         {
           "type": "stream",
           "name": "stdout",
@@ -101,6 +124,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -115,9 +139,16 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "#dat[, z := f(x, y)][]"
+        }
+      ]
     },
     "chunk-5": {
       "label": "chunk-5",
@@ -128,6 +159,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -142,18 +174,32 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
+        {
+          "type": "source",
+          "text": "dat[, z1 := f(x, y), by=1:nrow(dat)]"
+        },
         {
           "type": "stream",
           "name": "stdout",
           "text": "       x     y    z1\n   <int> <int> <int>\n1:     9     1     9\n2:     2     4     4\n3:     3     9     9\n4:     1     6     6"
         },
         {
+          "type": "source",
+          "text": "dat[, z2 := Map(f, x, y)]"
+        },
+        {
           "type": "stream",
           "name": "stdout",
           "text": "       x     y    z1     z2\n   <int> <int> <int> <list>\n1:     9     1     9      9\n2:     2     4     4      4\n3:     3     9     9      9\n4:     1     6     6      6"
+        },
+        {
+          "type": "source",
+          "text": "dat"
         },
         {
           "type": "stream",
@@ -171,6 +217,7 @@
         "echo": false,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": false,
         "message": false,
         "placeholder": true,
@@ -185,9 +232,15 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
+        {
+          "type": "source",
+          "text": "library(ggdag)\ndag<- dagify(y ~ x,\n             z ~ x + y,\n             exposure = \"x\",\n             outcome = \"y\")\nggdag(dag)+theme_dag()"
+        },
         {
           "type": "display",
           "data": {
@@ -212,6 +265,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -226,9 +280,16 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "simulation <- function(b_zx, b_zy) {\n  N <- 100                                   # 100 observations\n  x <- rnorm(N)                              # x has no ancestors\n  y <- 1 * x + rnorm(N)                      # x causes y\n  z <- b_zx * x + b_zy * y + rnorm(N)        # x and y cause z\n  out <- list(\"Biased\"=coef(lm(y~x+z))[\"x\"], # collider bias\n              \"Unbiased\"=coef(lm(y~x))[\"x\"]) # unbiased model\n  out\n}"
+        }
+      ]
     },
     "chunk-8": {
       "label": "chunk-8",
@@ -239,6 +300,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -253,13 +315,23 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
         {
+          "type": "source",
+          "text": "params <- CJ(replication = 1:100,\n             b_xz = -1:1,\n             b_yz = -1:1)\ndim(params)"
+        },
+        {
           "type": "stream",
           "name": "stdout",
           "text": "[1] 900   3"
+        },
+        {
+          "type": "source",
+          "text": "tail(params)"
         },
         {
           "type": "stream",
@@ -277,6 +349,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -291,9 +364,15 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
+        {
+          "type": "source",
+          "text": "results <- params[, simulation(b_xz, b_yz), by=1:nrow(params)]\nhead(results)"
+        },
         {
           "type": "stream",
           "name": "stdout",
@@ -310,6 +389,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -324,9 +404,15 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
+        {
+          "type": "source",
+          "text": "results <- params[, simulation(b_xz, b_yz), by=list(replication, b_xz, b_yz)]\nhead(results)"
+        },
         {
           "type": "stream",
           "name": "stdout",
@@ -343,6 +429,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -357,9 +444,15 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
+        {
+          "type": "source",
+          "text": "results[, list(Biased=mean(Biased), Unbiased=mean(Unbiased)), by=list(b_xz, b_yz)][]"
+        },
         {
           "type": "stream",
           "name": "stdout",
@@ -376,6 +469,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -390,13 +484,23 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
         {
+          "type": "source",
+          "text": "params[, coefs := Map(simulation, b_xz, b_yz)]"
+        },
+        {
           "type": "stream",
           "name": "stdout",
           "text": "Key: <replication, b_xz, b_yz>\n     replication  b_xz  b_yz     coefs\n           <int> <int> <int>    <list>\n  1:           1    -1    -1 <list[2]>\n  2:           1    -1     0 <list[2]>\n  3:           1    -1     1 <list[2]>\n  4:           1     0    -1 <list[2]>\n  5:           1     0     0 <list[2]>\n ---                                  \n896:         100     0     0 <list[2]>\n897:         100     0     1 <list[2]>\n898:         100     1    -1 <list[2]>\n899:         100     1     0 <list[2]>\n900:         100     1     1 <list[2]>"
+        },
+        {
+          "type": "source",
+          "text": "head(params)"
         },
         {
           "type": "stream",
@@ -414,6 +518,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -428,9 +533,15 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
+        {
+          "type": "source",
+          "text": "params[, coefs[[1]], by=list(replication, b_xz, b_yz)]"
+        },
         {
           "type": "stream",
           "name": "stdout",
@@ -447,6 +558,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -461,13 +573,19 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
         {
+          "type": "source",
+          "text": "library(microbenchmark)\n\nparams <- CJ(replication = 1:100,\n                         b_xz = -1:1,\n                         b_yz = -1:1)\n\nf_map <- function() {\n  out <- params[, coefs := Map(simulation, b_xz, b_yz)]\n  out <- out[, coefs[[1]], by=list(b_xz, b_yz)]\n  out\n}\n\nf_by <- function() {\n  out <- params[, simulation(b_xz, b_yz), by=list(replication, b_xz, b_yz)]\n  out\n}\n\nmicrobenchmark(f_map(), f_by(), times=3)"
+        },
+        {
           "type": "stream",
           "name": "stdout",
-          "text": "Unit: milliseconds\n    expr       min       lq     mean   median       uq      max neval cld\n f_map() 1887.7343 1975.615 2103.944 2063.495 2212.048 2360.601     3   a\n  f_by()  696.9349 1311.670 1947.200 1926.406 2572.332 3218.259     3   a"
+          "text": "Unit: seconds\n    expr      min       lq     mean   median       uq      max neval cld\n f_map() 1.171960 1.299084 1.501544 1.426208 1.666335 1.906463     3   a\n  f_by() 1.521075 2.030047 3.182368 2.539019 4.013014 5.487008     3   a"
         }
       ]
     }

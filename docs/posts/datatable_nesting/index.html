@@ -3,8 +3,11 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nesting with data.table and tidyverse</title><meta name="authors" content="Vincent Arel-Bundock">
     
     
-    <meta name="description" content="Academic website and blog of Vincent Arel-Bundock.">
-    <meta property="og:description" content="Academic website and blog of Vincent Arel-Bundock.">
+    
+    <meta name="description" content="The nest/unnest programming pattern can be a useful way to organize your data analyses in R. The idea is to store a series of objects (e.g., datasets, models, summaries) in a &quot;list-column.&quot; A list-column is simply a column in your data frame where each entry is a list. Each of…">
+    <meta property="og:description" content="The nest/unnest programming pattern can be a useful way to organize your data analyses in R. The idea is to store a series of objects (e.g., datasets, models, summaries) in a &quot;list-column.&quot; A list-column is simply a column in your data frame where each entry is a list. Each of…">
+    <meta name="twitter:description" content="The nest/unnest programming pattern can be a useful way to organize your data analyses in R. The idea is to store a series of objects (e.g., datasets, models, summaries) in a &quot;list-column.&quot; A list-column is simply a column in your data frame where each entry is a list. Each of…">
+    
     
     
     <meta property="og:site_name" content="Vincent Arel-Bundock">
@@ -15,7 +18,12 @@
     
     
     <meta property="og:title" content="Nesting with data.table and tidyverse | Vincent Arel-Bundock">
+    <meta name="twitter:title" content="Nesting with data.table and tidyverse | Vincent Arel-Bundock">
     
+    
+    <meta property="og:type" content="article">
+    
+    <meta name="twitter:card" content="summary">
     
     
     <link rel="canonical" href="https://arelbundock.com/posts/datatable_nesting/">
@@ -102,6 +110,14 @@
   --calepin-color-border: #d8dee6;
   --calepin-color-accent: #1c9bad;
   --calepin-color-accent-hover: #16808f;
+  /* Accent as a filled background behind `--calepin-color-accent-contrast`
+     text. Darker than the accent used for links and borders, so white label
+     text clears the WCAG AA 4.5:1 ratio. Derived from the accent so a theme
+     that sets only `--calepin-color-accent` keeps its buttons in family. */
+  --calepin-color-accent-strong: #167987;
+  --calepin-color-accent-strong: color-mix(in srgb, var(--calepin-color-accent) 78%, #000000);
+  --calepin-color-accent-strong-hover: #11606b;
+  --calepin-color-accent-strong-hover: color-mix(in srgb, var(--calepin-color-accent) 62%, #000000);
   --calepin-color-accent-soft: rgba(28, 155, 173, 0.12);
   --calepin-color-accent-soft: color-mix(in srgb, var(--calepin-color-accent) 12%, transparent);
   --calepin-color-accent-contrast: #ffffff;
@@ -200,6 +216,8 @@ html[data-theme="dark"] {
   --calepin-color-border: #344252;
   --calepin-color-accent: #67d4df;
   --calepin-color-accent-hover: #8be4ec;
+  --calepin-color-accent-strong: var(--calepin-color-accent);
+  --calepin-color-accent-strong-hover: var(--calepin-color-accent-hover);
   --calepin-color-accent-contrast: #071316;
   --calepin-color-link: var(--calepin-color-accent);
   --calepin-color-link-hover: var(--calepin-color-accent-hover);
@@ -233,6 +251,8 @@ html[data-theme="dark"] {
     --calepin-color-border: #344252;
     --calepin-color-accent: #67d4df;
     --calepin-color-accent-hover: #8be4ec;
+    --calepin-color-accent-strong: var(--calepin-color-accent);
+    --calepin-color-accent-strong-hover: var(--calepin-color-accent-hover);
     --calepin-color-accent-contrast: #071316;
     --calepin-color-link: var(--calepin-color-accent);
     --calepin-color-link-hover: var(--calepin-color-accent-hover);
@@ -252,7 +272,11 @@ html[data-theme="dark"] {
   }
 }
 
-:root,
+/* `:root:root` matches the specificity Pico uses for its own light palette
+   (`:root:not([data-theme=dark])`), which otherwise wins over a plain `:root`
+   and leaves a visitor who has not picked a theme with stock Pico colors
+   instead of the theme's. */
+:root:root,
 html[data-theme="light"],
 html[data-theme="dark"] {
   --pico-background-color: var(--calepin-color-background);
@@ -264,12 +288,12 @@ html[data-theme="dark"] {
   --pico-code-background-color: var(--calepin-surface-code);
   --pico-code-color: var(--calepin-color-text);
   --pico-primary: var(--calepin-color-accent);
-  --pico-primary-background: var(--calepin-color-accent);
-  --pico-primary-border: var(--calepin-color-accent);
+  --pico-primary-background: var(--calepin-color-accent-strong);
+  --pico-primary-border: var(--calepin-color-accent-strong);
   --pico-primary-underline: transparent;
   --pico-primary-hover: var(--calepin-color-accent-hover);
-  --pico-primary-hover-background: var(--calepin-color-accent-hover);
-  --pico-primary-hover-border: var(--calepin-color-accent-hover);
+  --pico-primary-hover-background: var(--calepin-color-accent-strong-hover);
+  --pico-primary-hover-border: var(--calepin-color-accent-strong-hover);
   --pico-primary-hover-underline: transparent;
   --pico-primary-focus: color-mix(in srgb, var(--calepin-color-focus) 40%, transparent);
   --pico-primary-inverse: var(--calepin-color-accent-contrast);
@@ -348,6 +372,13 @@ h3 {
 
 .calepin-content > :first-child {
   margin-top: 0;
+}
+
+/* Fragment navigation (TOC links, cross-references) must land anchor targets
+   below the sticky topbar, not underneath it. Standalone documents have no
+   topbar and keep the default scroll position. */
+body:has(.calepin-site-topbar) [id] {
+  scroll-margin-top: calc(var(--calepin-topbar-height) + 1rem);
 }
 
 .calepin-content img,
@@ -458,15 +489,15 @@ figure > img {
 
 .landing-button-primary,
 .landing-button-primary:visited {
-  border-color: var(--calepin-color-accent);
-  background: var(--calepin-color-accent);
+  border-color: var(--calepin-color-accent-strong);
+  background: var(--calepin-color-accent-strong);
   color: var(--calepin-color-accent-contrast);
 }
 
 .landing-button-primary:hover,
 .landing-button-primary:focus-visible {
-  border-color: var(--calepin-color-accent-hover);
-  background: var(--calepin-color-accent-hover);
+  border-color: var(--calepin-color-accent-strong-hover);
+  background: var(--calepin-color-accent-strong-hover);
   color: var(--calepin-color-accent-contrast);
 }
 
@@ -546,19 +577,44 @@ figure > img {
   --calepin-syntax-foreground: #003b4f;
   --calepin-syntax-background: #f7f7f5;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --scope-1-foreground: #4759ab;
-  --scope-2-foreground: #ad0000;
-  --scope-3-foreground: #5e5e5e;
-  --scope-4-foreground: #5e5e5e;
-  --scope-5-foreground: #667321;
-  --scope-6-foreground: #003b4f;
-  --scope-6-font-weight: 700;
-  --fallback-7-foreground: #003b4f;
-  --fallback-8-foreground: #003b4f;
-  --fallback-9-foreground: #ad0000;
-  --fallback-10-foreground: #003b4f;
-  --fallback-11-foreground: #5e5e5e;
-  --fallback-12-foreground: #667321;
+  --scope-1-foreground: #5e5e5e;
+  --scope-2-foreground: #5e5e5e;
+  --scope-3-foreground: #20794d;
+  --scope-4-foreground: #20794d;
+  --scope-5-foreground: #8f5902;
+  --scope-6-foreground: #8b41b1;
+  --scope-7-foreground: #8b41b1;
+  --scope-8-foreground: #8b41b1;
+  --scope-9-foreground: #8b41b1;
+  --scope-10-foreground: #8b41b1;
+  --scope-11-foreground: #8f5902;
+  --scope-12-foreground: #8f5902;
+  --scope-13-foreground: #8f5902;
+  --scope-14-foreground: #0b6e79;
+  --scope-15-foreground: #0b6e79;
+  --scope-16-foreground: #0b6e79;
+  --scope-17-foreground: #0b6e79;
+  --scope-18-foreground: #0b6e79;
+  --scope-19-foreground: #8b41b1;
+  --scope-20-foreground: #4759ab;
+  --scope-21-foreground: #4759ab;
+  --scope-22-foreground: #4759ab;
+  --scope-23-foreground: #ad0000;
+  --scope-24-foreground: #5e5e5e;
+  --scope-25-foreground: #5e5e5e;
+  --scope-26-foreground: #5e5e5e;
+  --scope-27-foreground: #003b4f;
+  --scope-28-foreground: #667321;
+  --scope-29-foreground: #667321;
+  --scope-30-foreground: #667321;
+  --scope-31-foreground: #003b4f;
+  --scope-31-font-weight: 700;
+  --fallback-32-foreground: #5e5e5e;
+  --fallback-33-foreground: #20794d;
+  --fallback-34-foreground: #ad0000;
+  --fallback-35-foreground: #0b6e79;
+  --fallback-36-foreground: #8b41b1;
+  --fallback-37-foreground: #667321;
 
 }
 
@@ -613,37 +669,162 @@ pre code .calepin-syntax-scope-5 {
 .sourceCode .calepin-syntax-scope-6,
 pre code .calepin-syntax-scope-6 {
   color: var(--scope-6-foreground);
-  font-weight: var(--scope-6-font-weight);
 }
 
-.sourceCode .calepin-syntax-fallback-7,
-pre code .calepin-syntax-fallback-7 {
-  color: var(--fallback-7-foreground);
+.sourceCode .calepin-syntax-scope-7,
+pre code .calepin-syntax-scope-7 {
+  color: var(--scope-7-foreground);
 }
 
-.sourceCode .calepin-syntax-fallback-8,
-pre code .calepin-syntax-fallback-8 {
-  color: var(--fallback-8-foreground);
+.sourceCode .calepin-syntax-scope-8,
+pre code .calepin-syntax-scope-8 {
+  color: var(--scope-8-foreground);
 }
 
-.sourceCode .calepin-syntax-fallback-9,
-pre code .calepin-syntax-fallback-9 {
-  color: var(--fallback-9-foreground);
+.sourceCode .calepin-syntax-scope-9,
+pre code .calepin-syntax-scope-9 {
+  color: var(--scope-9-foreground);
 }
 
-.sourceCode .calepin-syntax-fallback-10,
-pre code .calepin-syntax-fallback-10 {
-  color: var(--fallback-10-foreground);
+.sourceCode .calepin-syntax-scope-10,
+pre code .calepin-syntax-scope-10 {
+  color: var(--scope-10-foreground);
 }
 
-.sourceCode .calepin-syntax-fallback-11,
-pre code .calepin-syntax-fallback-11 {
-  color: var(--fallback-11-foreground);
+.sourceCode .calepin-syntax-scope-11,
+pre code .calepin-syntax-scope-11 {
+  color: var(--scope-11-foreground);
 }
 
-.sourceCode .calepin-syntax-fallback-12,
-pre code .calepin-syntax-fallback-12 {
-  color: var(--fallback-12-foreground);
+.sourceCode .calepin-syntax-scope-12,
+pre code .calepin-syntax-scope-12 {
+  color: var(--scope-12-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-13,
+pre code .calepin-syntax-scope-13 {
+  color: var(--scope-13-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-14,
+pre code .calepin-syntax-scope-14 {
+  color: var(--scope-14-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-15,
+pre code .calepin-syntax-scope-15 {
+  color: var(--scope-15-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-16,
+pre code .calepin-syntax-scope-16 {
+  color: var(--scope-16-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-17,
+pre code .calepin-syntax-scope-17 {
+  color: var(--scope-17-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-18,
+pre code .calepin-syntax-scope-18 {
+  color: var(--scope-18-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-19,
+pre code .calepin-syntax-scope-19 {
+  color: var(--scope-19-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-20,
+pre code .calepin-syntax-scope-20 {
+  color: var(--scope-20-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-21,
+pre code .calepin-syntax-scope-21 {
+  color: var(--scope-21-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-22,
+pre code .calepin-syntax-scope-22 {
+  color: var(--scope-22-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-23,
+pre code .calepin-syntax-scope-23 {
+  color: var(--scope-23-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-24,
+pre code .calepin-syntax-scope-24 {
+  color: var(--scope-24-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-25,
+pre code .calepin-syntax-scope-25 {
+  color: var(--scope-25-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-26,
+pre code .calepin-syntax-scope-26 {
+  color: var(--scope-26-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-27,
+pre code .calepin-syntax-scope-27 {
+  color: var(--scope-27-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-28,
+pre code .calepin-syntax-scope-28 {
+  color: var(--scope-28-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-29,
+pre code .calepin-syntax-scope-29 {
+  color: var(--scope-29-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-30,
+pre code .calepin-syntax-scope-30 {
+  color: var(--scope-30-foreground);
+}
+
+.sourceCode .calepin-syntax-scope-31,
+pre code .calepin-syntax-scope-31 {
+  color: var(--scope-31-foreground);
+  font-weight: var(--scope-31-font-weight);
+}
+
+.sourceCode .calepin-syntax-fallback-32,
+pre code .calepin-syntax-fallback-32 {
+  color: var(--fallback-32-foreground);
+}
+
+.sourceCode .calepin-syntax-fallback-33,
+pre code .calepin-syntax-fallback-33 {
+  color: var(--fallback-33-foreground);
+}
+
+.sourceCode .calepin-syntax-fallback-34,
+pre code .calepin-syntax-fallback-34 {
+  color: var(--fallback-34-foreground);
+}
+
+.sourceCode .calepin-syntax-fallback-35,
+pre code .calepin-syntax-fallback-35 {
+  color: var(--fallback-35-foreground);
+}
+
+.sourceCode .calepin-syntax-fallback-36,
+pre code .calepin-syntax-fallback-36 {
+  color: var(--fallback-36-foreground);
+}
+
+.sourceCode .calepin-syntax-fallback-37,
+pre code .calepin-syntax-fallback-37 {
+  color: var(--fallback-37-foreground);
 }
 
 
@@ -704,19 +885,44 @@ html[data-theme="dark"] {
   --calepin-syntax-foreground: #d8e7ef;
   --calepin-syntax-background: #161b22;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --scope-1-foreground: #9db8ff;
-  --scope-2-foreground: #ffb3a7;
-  --scope-3-foreground: #b5bdc9;
-  --scope-4-foreground: #b5bdc9;
-  --scope-5-foreground: #c3d86c;
-  --scope-6-foreground: #d8e7ef;
-  --scope-6-font-weight: 700;
-  --fallback-7-foreground: #d8e7ef;
-  --fallback-8-foreground: #d8e7ef;
-  --fallback-9-foreground: #ffb3a7;
-  --fallback-10-foreground: #d8e7ef;
-  --fallback-11-foreground: #b5bdc9;
-  --fallback-12-foreground: #c3d86c;
+  --scope-1-foreground: #8b949e;
+  --scope-2-foreground: #8b949e;
+  --scope-3-foreground: #8fd694;
+  --scope-4-foreground: #8fd694;
+  --scope-5-foreground: #ffcc9c;
+  --scope-6-foreground: #c8a2f0;
+  --scope-7-foreground: #c8a2f0;
+  --scope-8-foreground: #c8a2f0;
+  --scope-9-foreground: #c8a2f0;
+  --scope-10-foreground: #c8a2f0;
+  --scope-11-foreground: #ffcc9c;
+  --scope-12-foreground: #ffcc9c;
+  --scope-13-foreground: #ffcc9c;
+  --scope-14-foreground: #7fd1de;
+  --scope-15-foreground: #7fd1de;
+  --scope-16-foreground: #7fd1de;
+  --scope-17-foreground: #7fd1de;
+  --scope-18-foreground: #7fd1de;
+  --scope-19-foreground: #c8a2f0;
+  --scope-20-foreground: #9db8ff;
+  --scope-21-foreground: #9db8ff;
+  --scope-22-foreground: #9db8ff;
+  --scope-23-foreground: #ffb3a7;
+  --scope-24-foreground: #b5bdc9;
+  --scope-25-foreground: #b5bdc9;
+  --scope-26-foreground: #b5bdc9;
+  --scope-27-foreground: #d8e7ef;
+  --scope-28-foreground: #c3d86c;
+  --scope-29-foreground: #c3d86c;
+  --scope-30-foreground: #c3d86c;
+  --scope-31-foreground: #d8e7ef;
+  --scope-31-font-weight: 700;
+  --fallback-32-foreground: #8b949e;
+  --fallback-33-foreground: #8fd694;
+  --fallback-34-foreground: #ffb3a7;
+  --fallback-35-foreground: #7fd1de;
+  --fallback-36-foreground: #c8a2f0;
+  --fallback-37-foreground: #c3d86c;
 
 }
 
@@ -739,19 +945,44 @@ html[data-theme="dark"] .calepin-copy-code:focus-visible {
   --calepin-syntax-foreground: #d8e7ef;
   --calepin-syntax-background: #161b22;
   --calepin-syntax-border: color-mix(in srgb, var(--calepin-syntax-foreground) 18%, var(--calepin-syntax-background));
-  --scope-1-foreground: #9db8ff;
-  --scope-2-foreground: #ffb3a7;
-  --scope-3-foreground: #b5bdc9;
-  --scope-4-foreground: #b5bdc9;
-  --scope-5-foreground: #c3d86c;
-  --scope-6-foreground: #d8e7ef;
-  --scope-6-font-weight: 700;
-  --fallback-7-foreground: #d8e7ef;
-  --fallback-8-foreground: #d8e7ef;
-  --fallback-9-foreground: #ffb3a7;
-  --fallback-10-foreground: #d8e7ef;
-  --fallback-11-foreground: #b5bdc9;
-  --fallback-12-foreground: #c3d86c;
+  --scope-1-foreground: #8b949e;
+  --scope-2-foreground: #8b949e;
+  --scope-3-foreground: #8fd694;
+  --scope-4-foreground: #8fd694;
+  --scope-5-foreground: #ffcc9c;
+  --scope-6-foreground: #c8a2f0;
+  --scope-7-foreground: #c8a2f0;
+  --scope-8-foreground: #c8a2f0;
+  --scope-9-foreground: #c8a2f0;
+  --scope-10-foreground: #c8a2f0;
+  --scope-11-foreground: #ffcc9c;
+  --scope-12-foreground: #ffcc9c;
+  --scope-13-foreground: #ffcc9c;
+  --scope-14-foreground: #7fd1de;
+  --scope-15-foreground: #7fd1de;
+  --scope-16-foreground: #7fd1de;
+  --scope-17-foreground: #7fd1de;
+  --scope-18-foreground: #7fd1de;
+  --scope-19-foreground: #c8a2f0;
+  --scope-20-foreground: #9db8ff;
+  --scope-21-foreground: #9db8ff;
+  --scope-22-foreground: #9db8ff;
+  --scope-23-foreground: #ffb3a7;
+  --scope-24-foreground: #b5bdc9;
+  --scope-25-foreground: #b5bdc9;
+  --scope-26-foreground: #b5bdc9;
+  --scope-27-foreground: #d8e7ef;
+  --scope-28-foreground: #c3d86c;
+  --scope-29-foreground: #c3d86c;
+  --scope-30-foreground: #c3d86c;
+  --scope-31-foreground: #d8e7ef;
+  --scope-31-font-weight: 700;
+  --fallback-32-foreground: #8b949e;
+  --fallback-33-foreground: #8fd694;
+  --fallback-34-foreground: #ffb3a7;
+  --fallback-35-foreground: #7fd1de;
+  --fallback-36-foreground: #c8a2f0;
+  --fallback-37-foreground: #c3d86c;
 
   }
 
@@ -1125,6 +1356,14 @@ a:has(.calepin-nav-icon) {
 
 .calepin-language-picker-menu a[aria-current="true"] {
   background: var(--calepin-surface-muted);
+}
+
+/* calepin.elements.columns: honor the requested column count above Pico's
+   .grid breakpoint. Falls back to Pico's auto-fit when no count is set. */
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(var(--calepin-grid-columns, auto-fit), minmax(0%, 1fr));
+  }
 }
 
     </style>
@@ -1561,16 +1800,16 @@ body:has(.academic-document-main .calepin-sidefigure) .academic-document-main {
     <div class="academic-page calepin-reading-page">
                 
         <main class="academic-main calepin-content" data-pagefind-body>
-            <h2 id="nesting-with-data-table-and-tidyverse">Nesting with data.table and tidyverse</h2><p>The <code>nest</code>/<code>unnest</code> programming pattern can be a useful way to organize your data analyses in <code>R</code>. The idea is to store a series of objects (e.g., datasets, models, summaries) in a “list-column.” A list-column is simply a column in your data frame where each entry is a list. Each of the lists in your list-column can itself contain any object you want, including other datasets or statistical model objects. The benefit of a list columns is that analysts can operate on them using standard tools such as <code>lapply</code> or <code>purrr::map</code>.</p><p>One common use-case is to split a dataset into subgroups, and to “nest” those subgroups of the data into a list-column. Then, we can estimate models and summarize the data easily by operating on that list column.</p><p>I could not find an easy introductory tutorial for nesting list-columns in <code>data.table</code>, so I decided to write this notebook. In it, I compare how list-columns can be created in both <code>data.table</code> and <code>tidyverse</code>.</p><p>To begin, we load libraries and download the Guerry data from <a href="vincentarelbundock.github.io/Rdatasets/">Rdatasets</a>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-scope-1">library</span>(data.table)
-<span class="calepin-syntax-scope-1">library</span>(tidyverse)
-<span class="calepin-syntax-scope-1">library</span>(broom)
-<span class="calepin-syntax-scope-1">library</span>(modelsummary)
-<span class="calepin-syntax-scope-1">library</span>(microbenchmark)
+            <h2 id="nesting-with-data-table-and-tidyverse">Nesting with data.table and tidyverse</h2><p>The <code>nest</code>/<code>unnest</code> programming pattern can be a useful way to organize your data analyses in <code>R</code>. The idea is to store a series of objects (e.g., datasets, models, summaries) in a “list-column.” A list-column is simply a column in your data frame where each entry is a list. Each of the lists in your list-column can itself contain any object you want, including other datasets or statistical model objects. The benefit of a list columns is that analysts can operate on them using standard tools such as <code>lapply</code> or <code>purrr::map</code>.</p><p>One common use-case is to split a dataset into subgroups, and to “nest” those subgroups of the data into a list-column. Then, we can estimate models and summarize the data easily by operating on that list column.</p><p>I could not find an easy introductory tutorial for nesting list-columns in <code>data.table</code>, so I decided to write this notebook. In it, I compare how list-columns can be created in both <code>data.table</code> and <code>tidyverse</code>.</p><p>To begin, we load libraries and download the Guerry data from <a href="vincentarelbundock.github.io/Rdatasets/">Rdatasets</a>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-scope-21">library</span>(data.table)
+<span class="calepin-syntax-scope-21">library</span>(tidyverse)
+<span class="calepin-syntax-scope-21">library</span>(broom)
+<span class="calepin-syntax-scope-21">library</span>(modelsummary)
+<span class="calepin-syntax-scope-21">library</span>(microbenchmark)
 
-url <span class="calepin-syntax-scope-4">&lt;-</span> <span class="calepin-syntax-scope-3">"</span>https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv<span class="calepin-syntax-scope-3">"</span>
-dat <span class="calepin-syntax-scope-4">&lt;-</span> <span class="calepin-syntax-scope-1">fread</span>(url)
-dat <span class="calepin-syntax-scope-4">&lt;-</span> <span class="calepin-syntax-scope-1">na.omit</span>(dat)
-</code></pre></div><h3 id="data.table"><code>data.table</code></h3><p>In <code>data.table</code>, we can split our dataset using the <code>by</code> argument, and return any summary of the data we want inside a list object. For instance, we calculate the standard deviation of the “Clergy” variable for each region by typing:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat[<span class="calepin-syntax-scope-3">,</span> list(<span class="calepin-syntax-scope-5">clergy_sd</span><span class="calepin-syntax-scope-4">=</span><span class="calepin-syntax-scope-1">sd</span>(Clergy))<span class="calepin-syntax-scope-3">,</span> by<span class="calepin-syntax-scope-4">=</span>Region]
+url <span class="calepin-syntax-scope-27">&lt;-</span> <span class="calepin-syntax-scope-4">"</span><span class="calepin-syntax-scope-3">https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv</span><span class="calepin-syntax-scope-4">"</span>
+dat <span class="calepin-syntax-scope-27">&lt;-</span> <span class="calepin-syntax-scope-22">fread</span>(url)
+dat <span class="calepin-syntax-scope-27">&lt;-</span> <span class="calepin-syntax-scope-21">na.omit</span>(dat)
+</code></pre></div><h3 id="data.table"><code>data.table</code></h3><p>In <code>data.table</code>, we can split our dataset using the <code>by</code> argument, and return any summary of the data we want inside a list object. For instance, we calculate the standard deviation of the “Clergy” variable for each region by typing:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat[<span class="calepin-syntax-scope-26">,</span> <span class="calepin-syntax-scope-8">list</span>(<span class="calepin-syntax-scope-28">clergy_sd</span><span class="calepin-syntax-scope-27">=</span><span class="calepin-syntax-scope-21">sd</span>(Clergy))<span class="calepin-syntax-scope-26">,</span> by<span class="calepin-syntax-scope-27">=</span>Region]
 </code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   Region clergy_sd
    &lt;char>     &lt;num>
 1:      E  19.04754
@@ -1578,7 +1817,7 @@ dat <span class="calepin-syntax-scope-4">&lt;-</span> <span class="calepin-synta
 3:      C  25.03527
 4:      S  25.76706
 5:      W  20.29181
-6:               NA</code></pre></div><p>To create a list-column, we use the same syntax, but instead of returning a single numeric value (<code>sd(Clergy)</code>), we return a list with the <a href="https://cran.r-project.org/web/packages/data.table/vignettes/datatable-sd-usage.html">“Subset of Data”</a> special object (<code>.SD</code>) inside:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat <span class="calepin-syntax-scope-4">=</span> dat[<span class="calepin-syntax-scope-3">,</span> list(<span class="calepin-syntax-scope-5">data</span><span class="calepin-syntax-scope-4">=</span>list(.SD))<span class="calepin-syntax-scope-3">,</span> by<span class="calepin-syntax-scope-4">=</span>Region]
+6:               NA</code></pre></div><p>To create a list-column, we use the same syntax, but instead of returning a single numeric value (<code>sd(Clergy)</code>), we return a list with the <a href="https://cran.r-project.org/web/packages/data.table/vignettes/datatable-sd-usage.html">“Subset of Data”</a> special object (<code>.SD</code>) inside:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat <span class="calepin-syntax-scope-27">=</span> dat[<span class="calepin-syntax-scope-26">,</span> <span class="calepin-syntax-scope-8">list</span>(<span class="calepin-syntax-scope-28">data</span><span class="calepin-syntax-scope-27">=</span><span class="calepin-syntax-scope-8">list</span>(.SD))<span class="calepin-syntax-scope-26">,</span> by<span class="calepin-syntax-scope-27">=</span>Region]
 </code></pre></div><p>The result is a data table with a new list-column called <code>data</code>. Each element of the <code>data</code> column is now a list, with a data table inside, and each of those data tables has 17 rows and 23 columns:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat
 </code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   Region                data
    &lt;char>              &lt;list>
@@ -1587,41 +1826,37 @@ dat <span class="calepin-syntax-scope-4">&lt;-</span> <span class="calepin-synta
 3:      C &lt;data.table[17x23]>
 4:      S &lt;data.table[17x23]>
 5:      W &lt;data.table[17x23]>
-6:         &lt;data.table[1x23]></code></pre></div><p>This is a convenient data structure, because it allows us to operate on the data subsets with standard commands like <code>lapply</code> or <code>purrr::map</code>. For instance, this estimates a separate linear regression model in each subset of the data:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat[<span class="calepin-syntax-scope-3">,</span> model <span class="calepin-syntax-scope-3">:=</span> <span class="calepin-syntax-scope-1">lapply</span>(data<span class="calepin-syntax-scope-3">,</span> function(<span class="calepin-syntax-scope-5">x</span>) <span class="calepin-syntax-scope-1">lm</span>(Donations ~ Clergy<span class="calepin-syntax-scope-3">,</span> x))]
-dat
-</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   Region                data    model
+6:         &lt;data.table[1x23]></code></pre></div><p>This is a convenient data structure, because it allows us to operate on the data subsets with standard commands like <code>lapply</code> or <code>purrr::map</code>. For instance, this estimates a separate linear regression model in each subset of the data:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat[<span class="calepin-syntax-scope-26">,</span> model <span class="calepin-syntax-scope-24">:=</span> <span class="calepin-syntax-scope-21">lapply</span>(data<span class="calepin-syntax-scope-26">,</span> <span class="calepin-syntax-scope-8">function</span>(<span class="calepin-syntax-scope-28">x</span>) <span class="calepin-syntax-scope-21">lm</span>(Donations <span class="calepin-syntax-scope-6">~</span> Clergy<span class="calepin-syntax-scope-26">,</span> x))]</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   Region                data    model
    &lt;char>              &lt;list>   &lt;list>
 1:      E &lt;data.table[17x23]> &lt;lm[12]>
 2:      N &lt;data.table[17x23]> &lt;lm[12]>
 3:      C &lt;data.table[17x23]> &lt;lm[12]>
 4:      S &lt;data.table[17x23]> &lt;lm[12]>
 5:      W &lt;data.table[17x23]> &lt;lm[12]>
-6:         &lt;data.table[1x23]> &lt;lm[12]></code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   Region                data    model
+6:         &lt;data.table[1x23]> &lt;lm[12]></code></pre></div><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   Region                data    model
    &lt;char>              &lt;list>   &lt;list>
 1:      E &lt;data.table[17x23]> &lt;lm[12]>
 2:      N &lt;data.table[17x23]> &lt;lm[12]>
 3:      C &lt;data.table[17x23]> &lt;lm[12]>
 4:      S &lt;data.table[17x23]> &lt;lm[12]>
 5:      W &lt;data.table[17x23]> &lt;lm[12]>
-6:         &lt;data.table[1x23]> &lt;lm[12]></code></pre></div><p>Above, we see that the dataset now includes a new list-column called “model”. Each element of that column is a list, with a <code>lm</code> object inside. We can do cool things with this list-column. For example, we can pass it directly to <code>modelsummary</code>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-scope-1">modelsummary</span>(dat$model)
+6:         &lt;data.table[1x23]> &lt;lm[12]></code></pre></div><p>Above, we see that the dataset now includes a new list-column called “model”. Each element of that column is a list, with a <code>lm</code> object inside. We can do cool things with this list-column. For example, we can pass it directly to <code>modelsummary</code>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-scope-22">modelsummary</span>(dat<span class="calepin-syntax-scope-6">$</span>model)
 </code></pre></div><figure><table><thead><tr><th></th><th>(1)</th><th>(2)</th><th>(3)</th><th>(4)</th><th>(5)</th><th>(6)</th></tr></thead><tbody><tr><td>(Intercept)</td><td>3459.206</td><td>12616.594</td><td>1906.380</td><td>4792.878</td><td>4646.248</td><td>37015.000</td></tr><tr><td></td><td>(1698.357)</td><td>(2708.688)</td><td>(1719.969)</td><td>(869.711)</td><td>(4255.843)</td><td></td></tr><tr><td>Clergy</td><td>43.731</td><td>−110.731</td><td>107.241</td><td>−38.621</td><td>91.106</td><td></td></tr><tr><td></td><td>(43.830)</td><td>(53.525)</td><td>(29.720)</td><td>(21.940)</td><td>(70.121)</td><td></td></tr><tr><td>Num.Obs.</td><td>17</td><td>17</td><td>17</td><td>17</td><td>17</td><td>1</td></tr><tr><td>R2</td><td>0.062</td><td>0.222</td><td>0.465</td><td>0.171</td><td>0.101</td><td>0.000</td></tr><tr><td>R2 Adj.</td><td>−0.000</td><td>0.170</td><td>0.429</td><td>0.116</td><td>0.041</td><td>0.000</td></tr><tr><td>AIC</td><td>328.0</td><td>342.8</td><td>324.1</td><td>314.7</td><td>346.1</td><td></td></tr><tr><td>BIC</td><td>330.5</td><td>345.3</td><td>326.6</td><td>317.2</td><td>348.6</td><td></td></tr><tr><td>Log.Lik.</td><td>−160.988</td><td>−168.384</td><td>−159.031</td><td>−154.361</td><td>−170.052</td><td></td></tr><tr><td>RMSE</td><td>3136.83</td><td>4846.46</td><td>2795.64</td><td>2124.14</td><td>5346.24</td><td>0.00</td></tr></tbody></table></figure><div class="cell-output cell-output-stderr"><pre><code>Model has zero degrees of freedom!
-Model has zero degrees of freedom!</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Model matrix is rank deficient. Parameters `Clergy` were not estimable.</code></pre></div><p>We could also use the <code>broom::tidy</code> function to extract model estimates in a tidy format:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat[<span class="calepin-syntax-scope-3">,</span> result <span class="calepin-syntax-scope-3">:=</span> <span class="calepin-syntax-scope-1">lapply</span>(model<span class="calepin-syntax-scope-3">,</span> tidy)]
-dat
-</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   Region                data    model        result
+Model has zero degrees of freedom!</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Model matrix is rank deficient. Parameters `Clergy` were not estimable.</code></pre></div><p>We could also use the <code>broom::tidy</code> function to extract model estimates in a tidy format:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat[<span class="calepin-syntax-scope-26">,</span> result <span class="calepin-syntax-scope-24">:=</span> <span class="calepin-syntax-scope-21">lapply</span>(model<span class="calepin-syntax-scope-26">,</span> tidy)]</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   Region                data    model        result
    &lt;char>              &lt;list>   &lt;list>        &lt;list>
 1:      E &lt;data.table[17x23]> &lt;lm[12]> &lt;tbl_df[2x5]>
 2:      N &lt;data.table[17x23]> &lt;lm[12]> &lt;tbl_df[2x5]>
 3:      C &lt;data.table[17x23]> &lt;lm[12]> &lt;tbl_df[2x5]>
 4:      S &lt;data.table[17x23]> &lt;lm[12]> &lt;tbl_df[2x5]>
 5:      W &lt;data.table[17x23]> &lt;lm[12]> &lt;tbl_df[2x5]>
-6:         &lt;data.table[1x23]> &lt;lm[12]> &lt;tbl_df[2x5]></code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   Region                data    model        result
+6:         &lt;data.table[1x23]> &lt;lm[12]> &lt;tbl_df[2x5]></code></pre></div><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat</code></pre></div><div class="cell-output cell-output-stdout"><pre><code>   Region                data    model        result
    &lt;char>              &lt;list>   &lt;list>        &lt;list>
 1:      E &lt;data.table[17x23]> &lt;lm[12]> &lt;tbl_df[2x5]>
 2:      N &lt;data.table[17x23]> &lt;lm[12]> &lt;tbl_df[2x5]>
 3:      C &lt;data.table[17x23]> &lt;lm[12]> &lt;tbl_df[2x5]>
 4:      S &lt;data.table[17x23]> &lt;lm[12]> &lt;tbl_df[2x5]>
 5:      W &lt;data.table[17x23]> &lt;lm[12]> &lt;tbl_df[2x5]>
-6:         &lt;data.table[1x23]> &lt;lm[12]> &lt;tbl_df[2x5]></code></pre></div><p>In this new “result” list-column, each entry is a list with a data frame-like object inside (a <code>tibble</code>). This data frame includes information about coefficient estimates, standard errors, etc. To extract that information from the list-column we move to the final step of today’s demonstration: unnesting.</p><p>Since each element of the <code>result</code> column is a list with a single data frame inside, we simply extract that single element with brackets <code>[[1]]</code>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat[<span class="calepin-syntax-scope-3">,</span> result[[<span class="calepin-syntax-scope-2">1</span>]]<span class="calepin-syntax-scope-3">,</span> by<span class="calepin-syntax-scope-4">=</span>Region]
+6:         &lt;data.table[1x23]> &lt;lm[12]> &lt;tbl_df[2x5]></code></pre></div><p>In this new “result” list-column, each entry is a list with a data frame-like object inside (a <code>tibble</code>). This data frame includes information about coefficient estimates, standard errors, etc. To extract that information from the list-column we move to the final step of today’s demonstration: unnesting.</p><p>Since each element of the <code>result</code> column is a list with a single data frame inside, we simply extract that single element with brackets <code>[[1]]</code>:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat[<span class="calepin-syntax-scope-26">,</span> result[[<span class="calepin-syntax-scope-23">1</span>]]<span class="calepin-syntax-scope-26">,</span> by<span class="calepin-syntax-scope-27">=</span>Region]
 </code></pre></div><div class="cell-output cell-output-stdout"><pre><code>    Region        term    estimate  std.error  statistic      p.value
     &lt;char>      &lt;char>       &lt;num>      &lt;num>      &lt;num>        &lt;num>
  1:      E (Intercept)  3459.20615 1698.35697  2.0367957 5.972055e-02
@@ -1635,22 +1870,22 @@ dat
  9:      W (Intercept)  4646.24822 4255.84350  1.0917338 2.921758e-01
 10:      W      Clergy    91.10633   70.12076  1.2992775 2.134648e-01
 11:        (Intercept) 37015.00000        NaN        NaN          NaN
-12:             Clergy          NA         NA         NA           NA</code></pre></div><p>Putting everything together, we have:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-scope-3">#</span> Nest
-dat <span class="calepin-syntax-scope-4">=</span> dat[<span class="calepin-syntax-scope-3">,</span> list(<span class="calepin-syntax-scope-5">data</span><span class="calepin-syntax-scope-4">=</span>list(.SD))<span class="calepin-syntax-scope-3">,</span> by<span class="calepin-syntax-scope-4">=</span>Region]
+12:             Clergy          NA         NA         NA           NA</code></pre></div><p>Putting everything together, we have:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-scope-2">#</span><span class="calepin-syntax-scope-1"> Nest</span>
+dat <span class="calepin-syntax-scope-27">=</span> dat[<span class="calepin-syntax-scope-26">,</span> <span class="calepin-syntax-scope-8">list</span>(<span class="calepin-syntax-scope-28">data</span><span class="calepin-syntax-scope-27">=</span><span class="calepin-syntax-scope-8">list</span>(.SD))<span class="calepin-syntax-scope-26">,</span> by<span class="calepin-syntax-scope-27">=</span>Region]
 
-<span class="calepin-syntax-scope-3">#</span> Operations
-dat[<span class="calepin-syntax-scope-3">,</span> model <span class="calepin-syntax-scope-3">:=</span> <span class="calepin-syntax-scope-1">lapply</span>(data<span class="calepin-syntax-scope-3">,</span> function(<span class="calepin-syntax-scope-5">x</span>) <span class="calepin-syntax-scope-1">lm</span>(Donations ~ Clergy<span class="calepin-syntax-scope-3">,</span> x))]
-dat[<span class="calepin-syntax-scope-3">,</span> result <span class="calepin-syntax-scope-3">:=</span> <span class="calepin-syntax-scope-1">lapply</span>(model<span class="calepin-syntax-scope-3">,</span> tidy)]
+<span class="calepin-syntax-scope-2">#</span><span class="calepin-syntax-scope-1"> Operations</span>
+dat[<span class="calepin-syntax-scope-26">,</span> model <span class="calepin-syntax-scope-24">:=</span> <span class="calepin-syntax-scope-21">lapply</span>(data<span class="calepin-syntax-scope-26">,</span> <span class="calepin-syntax-scope-8">function</span>(<span class="calepin-syntax-scope-28">x</span>) <span class="calepin-syntax-scope-21">lm</span>(Donations <span class="calepin-syntax-scope-6">~</span> Clergy<span class="calepin-syntax-scope-26">,</span> x))]
+dat[<span class="calepin-syntax-scope-26">,</span> result <span class="calepin-syntax-scope-24">:=</span> <span class="calepin-syntax-scope-21">lapply</span>(model<span class="calepin-syntax-scope-26">,</span> tidy)]
 
-<span class="calepin-syntax-scope-3">#</span> Unnest
-dat[<span class="calepin-syntax-scope-3">,</span> result[[<span class="calepin-syntax-scope-2">1</span>]]<span class="calepin-syntax-scope-3">,</span> by<span class="calepin-syntax-scope-4">=</span>Region]
-</code></pre></div><h3 id="tidyverse"><code>tidyverse</code></h3><p>The same result can be achieved in a <code>tidyverse</code> style:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat <span class="calepin-syntax-scope-4">&lt;-</span> <span class="calepin-syntax-scope-3">"</span>https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv<span class="calepin-syntax-scope-3">"</span> <span class="calepin-syntax-scope-3">%>%</span>
-       read_csv <span class="calepin-syntax-scope-3">%>%</span>
-       drop_na <span class="calepin-syntax-scope-3">%>%</span>
-       <span class="calepin-syntax-scope-1">nest_by</span>(Region) <span class="calepin-syntax-scope-3">%>%</span>
-       <span class="calepin-syntax-scope-1">mutate</span>(<span class="calepin-syntax-scope-5">model</span> <span class="calepin-syntax-scope-4">=</span> list(<span class="calepin-syntax-scope-1">lm</span>(Donations ~ Clergy<span class="calepin-syntax-scope-3">,</span> data))<span class="calepin-syntax-scope-3">,</span>
-              <span class="calepin-syntax-scope-5">result</span> <span class="calepin-syntax-scope-4">=</span> list(<span class="calepin-syntax-scope-1">tidy</span>(model))) <span class="calepin-syntax-scope-3">%>%</span>
-       <span class="calepin-syntax-scope-1">unnest</span>(result)
+<span class="calepin-syntax-scope-2">#</span><span class="calepin-syntax-scope-1"> Unnest</span>
+dat[<span class="calepin-syntax-scope-26">,</span> result[[<span class="calepin-syntax-scope-23">1</span>]]<span class="calepin-syntax-scope-26">,</span> by<span class="calepin-syntax-scope-27">=</span>Region]
+</code></pre></div><h3 id="tidyverse"><code>tidyverse</code></h3><p>The same result can be achieved in a <code>tidyverse</code> style:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r">dat <span class="calepin-syntax-scope-27">&lt;-</span> <span class="calepin-syntax-scope-4">"</span><span class="calepin-syntax-scope-3">https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv</span><span class="calepin-syntax-scope-4">"</span> <span class="calepin-syntax-scope-24">%>%</span>
+       read_csv <span class="calepin-syntax-scope-24">%>%</span>
+       drop_na <span class="calepin-syntax-scope-24">%>%</span>
+       <span class="calepin-syntax-scope-22">nest_by</span>(Region) <span class="calepin-syntax-scope-24">%>%</span>
+       <span class="calepin-syntax-scope-22">mutate</span>(<span class="calepin-syntax-scope-28">model</span> <span class="calepin-syntax-scope-27">=</span> <span class="calepin-syntax-scope-8">list</span>(<span class="calepin-syntax-scope-21">lm</span>(Donations <span class="calepin-syntax-scope-6">~</span> Clergy<span class="calepin-syntax-scope-26">,</span> data))<span class="calepin-syntax-scope-26">,</span>
+              <span class="calepin-syntax-scope-28">result</span> <span class="calepin-syntax-scope-27">=</span> <span class="calepin-syntax-scope-8">list</span>(<span class="calepin-syntax-scope-22">tidy</span>(model))) <span class="calepin-syntax-scope-24">%>%</span>
+       <span class="calepin-syntax-scope-22">unnest</span>(result)
 dat
 </code></pre></div><div class="cell-output cell-output-stdout"><pre><code># A tibble: 10 × 8
 # Groups:   Region [5]
@@ -1665,27 +1900,27 @@ dat
  7 S                [17 × 23] &lt;lm>   (Inte…   4793.      870.      5.51  5.98e-5
  8 S                [17 × 23] &lt;lm>   Clergy    -38.6      21.9    -1.76  9.87e-2
  9 W                [17 × 23] &lt;lm>   (Inte…   4646.     4256.      1.09  2.92e-1
-10 W                [17 × 23] &lt;lm>   Clergy     91.1      70.1     1.30  2.13e-1</code></pre></div><h3 id="benchmarking">Benchmarking</h3><p>Admittedly, benchmarks are pretty useless in this context, because unnesting is unlikely to be your major bottleneck unless you are dealing with a ton of subgroups. Still, it is interesting to note that unnesting <code>data.table</code> is about 8x faster than <code>tidyverse</code> in my naive tests:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-scope-1">fit</span> <span class="calepin-syntax-scope-4">=</span> function(<span class="calepin-syntax-scope-5">k</span>) <span class="calepin-syntax-scope-1">lm</span>(y ~ x<span class="calepin-syntax-scope-3">,</span> k)
-dat_dt <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-1">data.table</span>(<span class="calepin-syntax-scope-5">group</span><span class="calepin-syntax-scope-4">=</span><span class="calepin-syntax-scope-1">sample</span>(<span class="calepin-syntax-scope-2">1</span>:<span class="calepin-syntax-scope-2">5000</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-2">1e4</span><span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-5">replace</span><span class="calepin-syntax-scope-4">=</span>TRUE)<span class="calepin-syntax-scope-3">,</span>
-                    <span class="calepin-syntax-scope-5">y</span><span class="calepin-syntax-scope-4">=</span><span class="calepin-syntax-scope-1">rnorm</span>(<span class="calepin-syntax-scope-2">1e4</span>)<span class="calepin-syntax-scope-3">,</span> 
-                    <span class="calepin-syntax-scope-5">x</span><span class="calepin-syntax-scope-4">=</span><span class="calepin-syntax-scope-1">rnorm</span>(<span class="calepin-syntax-scope-2">1e4</span>))
-dat_dt <span class="calepin-syntax-scope-4">=</span> dat_dt[<span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-1">.</span>(<span class="calepin-syntax-scope-5">data</span><span class="calepin-syntax-scope-4">=</span><span class="calepin-syntax-scope-1">.</span>(.SD))<span class="calepin-syntax-scope-3">,</span> by<span class="calepin-syntax-scope-4">=</span>group][
-                <span class="calepin-syntax-scope-3">,</span> model <span class="calepin-syntax-scope-3">:=</span> <span class="calepin-syntax-scope-1">lapply</span>(data<span class="calepin-syntax-scope-3">,</span> fit)][
-                <span class="calepin-syntax-scope-3">,</span> result <span class="calepin-syntax-scope-3">:=</span> <span class="calepin-syntax-scope-1">lapply</span>(model<span class="calepin-syntax-scope-3">,</span> tidy)]
-dat_tb <span class="calepin-syntax-scope-4">=</span> <span class="calepin-syntax-scope-1">tibble</span>(dat_dt)
+10 W                [17 × 23] &lt;lm>   Clergy     91.1      70.1     1.30  2.13e-1</code></pre></div><h3 id="benchmarking">Benchmarking</h3><p>Admittedly, benchmarks are pretty useless in this context, because unnesting is unlikely to be your major bottleneck unless you are dealing with a ton of subgroups. Still, it is interesting to note that unnesting <code>data.table</code> is about 8x faster than <code>tidyverse</code> in my naive tests:</p><div class="sourceCode" data-lang="R"><pre><code data-lang="r"><span class="calepin-syntax-scope-20">fit</span> <span class="calepin-syntax-scope-27">=</span> <span class="calepin-syntax-scope-8">function</span>(<span class="calepin-syntax-scope-28">k</span>) <span class="calepin-syntax-scope-21">lm</span>(y <span class="calepin-syntax-scope-6">~</span> x<span class="calepin-syntax-scope-26">,</span> k)
+dat_dt <span class="calepin-syntax-scope-27">=</span> <span class="calepin-syntax-scope-22">data.table</span>(<span class="calepin-syntax-scope-28">group</span><span class="calepin-syntax-scope-27">=</span><span class="calepin-syntax-scope-21">sample</span>(<span class="calepin-syntax-scope-23">1</span><span class="calepin-syntax-scope-6">:</span><span class="calepin-syntax-scope-23">5000</span><span class="calepin-syntax-scope-26">,</span> <span class="calepin-syntax-scope-23">1e4</span><span class="calepin-syntax-scope-26">,</span> <span class="calepin-syntax-scope-28">replace</span><span class="calepin-syntax-scope-27">=</span><span class="calepin-syntax-scope-11">TRUE</span>)<span class="calepin-syntax-scope-26">,</span>
+                    <span class="calepin-syntax-scope-28">y</span><span class="calepin-syntax-scope-27">=</span><span class="calepin-syntax-scope-21">rnorm</span>(<span class="calepin-syntax-scope-23">1e4</span>)<span class="calepin-syntax-scope-26">,</span> 
+                    <span class="calepin-syntax-scope-28">x</span><span class="calepin-syntax-scope-27">=</span><span class="calepin-syntax-scope-21">rnorm</span>(<span class="calepin-syntax-scope-23">1e4</span>))
+dat_dt <span class="calepin-syntax-scope-27">=</span> dat_dt[<span class="calepin-syntax-scope-26">,</span> <span class="calepin-syntax-scope-22">.</span>(<span class="calepin-syntax-scope-28">data</span><span class="calepin-syntax-scope-27">=</span><span class="calepin-syntax-scope-22">.</span>(.SD))<span class="calepin-syntax-scope-26">,</span> by<span class="calepin-syntax-scope-27">=</span>group][
+                <span class="calepin-syntax-scope-26">,</span> model <span class="calepin-syntax-scope-24">:=</span> <span class="calepin-syntax-scope-21">lapply</span>(data<span class="calepin-syntax-scope-26">,</span> fit)][
+                <span class="calepin-syntax-scope-26">,</span> result <span class="calepin-syntax-scope-24">:=</span> <span class="calepin-syntax-scope-21">lapply</span>(model<span class="calepin-syntax-scope-26">,</span> tidy)]
+dat_tb <span class="calepin-syntax-scope-27">=</span> <span class="calepin-syntax-scope-22">tibble</span>(dat_dt)
 
-<span class="calepin-syntax-scope-1">unnest_dt</span> <span class="calepin-syntax-scope-4">=</span> function() {
-  dat_dt[<span class="calepin-syntax-scope-3">,</span> result[[<span class="calepin-syntax-scope-2">1</span><span class="calepin-syntax-scope-2">L</span>]]<span class="calepin-syntax-scope-3">,</span> by<span class="calepin-syntax-scope-4">=</span>group][dat_dt<span class="calepin-syntax-scope-3">,</span> on<span class="calepin-syntax-scope-4">=</span><span class="calepin-syntax-scope-3">'</span>group<span class="calepin-syntax-scope-3">'</span>]
+<span class="calepin-syntax-scope-20">unnest_dt</span> <span class="calepin-syntax-scope-27">=</span> <span class="calepin-syntax-scope-8">function</span>() {
+  dat_dt[<span class="calepin-syntax-scope-26">,</span> result[[<span class="calepin-syntax-scope-23">1</span><span class="calepin-syntax-scope-8">L</span>]]<span class="calepin-syntax-scope-26">,</span> by<span class="calepin-syntax-scope-27">=</span>group][dat_dt<span class="calepin-syntax-scope-26">,</span> on<span class="calepin-syntax-scope-27">=</span><span class="calepin-syntax-scope-4">'</span><span class="calepin-syntax-scope-3">group</span><span class="calepin-syntax-scope-4">'</span>]
 }
-<span class="calepin-syntax-scope-1">unnest_tb</span> <span class="calepin-syntax-scope-4">=</span> function() {
-  dat_dt <span class="calepin-syntax-scope-3">%>%</span> <span class="calepin-syntax-scope-1">unnest</span>(result)
+<span class="calepin-syntax-scope-20">unnest_tb</span> <span class="calepin-syntax-scope-27">=</span> <span class="calepin-syntax-scope-8">function</span>() {
+  dat_dt <span class="calepin-syntax-scope-24">%>%</span> <span class="calepin-syntax-scope-22">unnest</span>(result)
 }
 
-<span class="calepin-syntax-scope-1">microbenchmark</span>(<span class="calepin-syntax-scope-1">unnest_dt</span>()<span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-1">unnest_tb</span>()<span class="calepin-syntax-scope-3">,</span> <span class="calepin-syntax-scope-5">times</span><span class="calepin-syntax-scope-4">=</span><span class="calepin-syntax-scope-2">5</span>)
+<span class="calepin-syntax-scope-22">microbenchmark</span>(<span class="calepin-syntax-scope-22">unnest_dt</span>()<span class="calepin-syntax-scope-26">,</span> <span class="calepin-syntax-scope-22">unnest_tb</span>()<span class="calepin-syntax-scope-26">,</span> <span class="calepin-syntax-scope-28">times</span><span class="calepin-syntax-scope-27">=</span><span class="calepin-syntax-scope-23">5</span>)
 </code></pre></div><div class="cell-output cell-output-stdout"><pre><code>Unit: milliseconds
-        expr      min       lq     mean   median       uq      max neval cld
- unnest_dt() 165.2415 216.5976 227.6804 227.5669 254.9614 274.0344     5  a 
- unnest_tb() 127.4540 176.0471 170.7819 178.8206 180.6306 190.9570     5   b</code></pre></div><p>Note that in the code above, I merged the original dataset back into data.table for a fairer comparison (<code>tidyr::unnest</code> returns all the original data).</p>
+        expr       min       lq     mean  median       uq      max neval cld
+ unnest_dt() 184.65757 196.9322 230.9322 211.328 272.6964 289.0467     5  a 
+ unnest_tb()  60.07896 109.2265 125.2119 132.888 158.5020 165.3642     5   b</code></pre></div><p>Note that in the code above, I merged the original dataset back into data.table for a fairer comparison (<code>tidyr::unnest</code> returns all the original data).</p>
         </main>
     </div>
     

@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "calepin_version": "0.0.36",
+  "calepin_version": "0.0.56",
   "input": "posts/datatable_nesting/index.typ",
-  "generation": "a4dff6da9dd8f758-1349cde127705c16",
+  "generation": "fd5175e3a2a48ef7-1349cde127705c16",
   "store": {},
   "chunks": {
     "chunk-1": {
@@ -14,6 +14,7 @@
         "echo": false,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -28,9 +29,16 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "noalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)"
+        }
+      ]
     },
     "chunk-2": {
       "label": "chunk-2",
@@ -41,6 +49,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": false,
         "placeholder": true,
@@ -55,9 +64,15 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
+        {
+          "type": "source",
+          "text": "library(data.table)\nlibrary(tidyverse)\nlibrary(broom)\nlibrary(modelsummary)\nlibrary(microbenchmark)\n\nurl <- \"https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv\"\ndat <- fread(url)\ndat <- na.omit(dat)"
+        },
         {
           "type": "diagnostic",
           "text": "── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──\n✔ dplyr     1.2.1     ✔ readr     2.2.0\n✔ forcats   1.0.1     ✔ stringr   1.6.0\n✔ ggplot2   4.0.3     ✔ tibble    3.3.1\n✔ lubridate 1.9.5     ✔ tidyr     1.3.2\n✔ purrr     1.2.2     \n── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──\n✖ dplyr::between()     masks data.table::between()\n✖ dplyr::filter()      masks stats::filter()\n✖ dplyr::first()       masks data.table::first()\n✖ lubridate::hour()    masks data.table::hour()\n✖ lubridate::isoweek() masks data.table::isoweek()\n✖ lubridate::isoyear() masks data.table::isoyear()\n✖ dplyr::lag()         masks stats::lag()\n✖ dplyr::last()        masks data.table::last()\n✖ lubridate::mday()    masks data.table::mday()\n✖ lubridate::minute()  masks data.table::minute()\n✖ lubridate::month()   masks data.table::month()\n✖ lubridate::quarter() masks data.table::quarter()\n✖ lubridate::second()  masks data.table::second()\n✖ purrr::transpose()   masks data.table::transpose()\n✖ lubridate::wday()    masks data.table::wday()\n✖ lubridate::week()    masks data.table::week()\n✖ lubridate::yday()    masks data.table::yday()\n✖ lubridate::year()    masks data.table::year()\nℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors",
@@ -74,6 +89,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -88,9 +104,15 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
+        {
+          "type": "source",
+          "text": "dat[, list(clergy_sd=sd(Clergy)), by=Region]"
+        },
         {
           "type": "stream",
           "name": "stdout",
@@ -107,6 +129,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -121,9 +144,16 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "dat = dat[, list(data=list(.SD)), by=Region]"
+        }
+      ]
     },
     "chunk-5": {
       "label": "chunk-5",
@@ -134,6 +164,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -148,9 +179,15 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
+        {
+          "type": "source",
+          "text": "dat"
+        },
         {
           "type": "stream",
           "name": "stdout",
@@ -167,6 +204,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -181,13 +219,23 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
         {
+          "type": "source",
+          "text": "dat[, model := lapply(data, function(x) lm(Donations ~ Clergy, x))]"
+        },
+        {
           "type": "stream",
           "name": "stdout",
           "text": "   Region                data    model\n   <char>              <list>   <list>\n1:      E <data.table[17x23]> <lm[12]>\n2:      N <data.table[17x23]> <lm[12]>\n3:      C <data.table[17x23]> <lm[12]>\n4:      S <data.table[17x23]> <lm[12]>\n5:      W <data.table[17x23]> <lm[12]>\n6:         <data.table[1x23]> <lm[12]>"
+        },
+        {
+          "type": "source",
+          "text": "dat"
         },
         {
           "type": "stream",
@@ -205,6 +253,7 @@
         "echo": true,
         "output": true,
         "results": "typst",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -219,9 +268,15 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
+        {
+          "type": "source",
+          "text": "modelsummary(dat$model)"
+        },
         {
           "type": "display",
           "data": {
@@ -251,6 +306,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -265,13 +321,23 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
         {
+          "type": "source",
+          "text": "dat[, result := lapply(model, tidy)]"
+        },
+        {
           "type": "stream",
           "name": "stdout",
           "text": "   Region                data    model        result\n   <char>              <list>   <list>        <list>\n1:      E <data.table[17x23]> <lm[12]> <tbl_df[2x5]>\n2:      N <data.table[17x23]> <lm[12]> <tbl_df[2x5]>\n3:      C <data.table[17x23]> <lm[12]> <tbl_df[2x5]>\n4:      S <data.table[17x23]> <lm[12]> <tbl_df[2x5]>\n5:      W <data.table[17x23]> <lm[12]> <tbl_df[2x5]>\n6:         <data.table[1x23]> <lm[12]> <tbl_df[2x5]>"
+        },
+        {
+          "type": "source",
+          "text": "dat"
         },
         {
           "type": "stream",
@@ -289,6 +355,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -303,9 +370,15 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
+        {
+          "type": "source",
+          "text": "dat[, result[[1]], by=Region]"
+        },
         {
           "type": "stream",
           "name": "stdout",
@@ -322,6 +395,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -336,6 +410,8 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": []
@@ -349,6 +425,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": false,
         "message": false,
         "placeholder": true,
@@ -363,9 +440,15 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
+        {
+          "type": "source",
+          "text": "dat <- \"https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv\" %>%\n       read_csv %>%\n       drop_na %>%\n       nest_by(Region) %>%\n       mutate(model = list(lm(Donations ~ Clergy, data)),\n              result = list(tidy(model))) %>%\n       unnest(result)\ndat"
+        },
         {
           "type": "stream",
           "name": "stdout",
@@ -387,6 +470,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -401,13 +485,19 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
         {
+          "type": "source",
+          "text": "fit = function(k) lm(y ~ x, k)\ndat_dt = data.table(group=sample(1:5000, 1e4, replace=TRUE),\n                    y=rnorm(1e4), \n                    x=rnorm(1e4))\ndat_dt = dat_dt[, .(data=.(.SD)), by=group][\n                , model := lapply(data, fit)][\n                , result := lapply(model, tidy)]\ndat_tb = tibble(dat_dt)\n\nunnest_dt = function() {\n  dat_dt[, result[[1L]], by=group][dat_dt, on='group']\n}\nunnest_tb = function() {\n  dat_dt %>% unnest(result)\n}\n\nmicrobenchmark(unnest_dt(), unnest_tb(), times=5)"
+        },
+        {
           "type": "stream",
           "name": "stdout",
-          "text": "Unit: milliseconds\n        expr      min       lq     mean   median       uq      max neval cld\n unnest_dt() 165.2415 216.5976 227.6804 227.5669 254.9614 274.0344     5  a \n unnest_tb() 127.4540 176.0471 170.7819 178.8206 180.6306 190.9570     5   b"
+          "text": "Unit: milliseconds\n        expr       min       lq     mean  median       uq      max neval cld\n unnest_dt() 184.65757 196.9322 230.9322 211.328 272.6964 289.0467     5  a \n unnest_tb()  60.07896 109.2265 125.2119 132.888 158.5020 165.3642     5   b"
         }
       ]
     }

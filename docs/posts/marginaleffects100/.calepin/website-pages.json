@@ -1,0 +1,662 @@
+[
+  {
+    "excerpt": null,
+    "href": "blog.html",
+    "language": "en",
+    "meta": {
+      "lang": "en",
+      "title": "Blog",
+      "translation_key": "blog"
+    },
+    "path": "blog.typ",
+    "pdf": null,
+    "title": "Blog",
+    "translation_key": "blog",
+    "translations": {
+      "en": "blog.html",
+      "fr": "fr/blogue.html"
+    }
+  },
+  {
+    "excerpt": "Arel-Bundock, Vincent. 2026. CRC Press.",
+    "href": "books.html",
+    "language": "en",
+    "meta": {
+      "lang": "en",
+      "title": "Books",
+      "translation_key": "books"
+    },
+    "path": "books.typ",
+    "pdf": null,
+    "title": "Books",
+    "translation_key": "books",
+    "translations": {
+      "en": "books.html",
+      "fr": "fr/livres.html"
+    }
+  },
+  {
+    "excerpt": "compute and plot predictions, slopes, marginal means, and comparisons (contrasts, risk ratios, odds ratios, etc.) for over 70 classes of statistical models in R. Conduct linear and non-linear hypothesis tests, as well as equivalence tests using the delta method.",
+    "href": "code.html",
+    "language": "en",
+    "meta": {
+      "lang": "en",
+      "title": "Code",
+      "translation_key": "code"
+    },
+    "path": "code.typ",
+    "pdf": null,
+    "title": "Code",
+    "translation_key": "code",
+    "translations": {
+      "en": "code.html",
+      "fr": "fr/code.html"
+    }
+  },
+  {
+    "excerpt": "This project aims to make available firm-level information about every insurance contract issued, financing project initiated, and insurance claim settled by the US Overseas Private Investment Corporation.",
+    "href": "data.html",
+    "language": "en",
+    "meta": {
+      "lang": "en",
+      "title": "Data",
+      "translation_key": "data"
+    },
+    "path": "data.typ",
+    "pdf": null,
+    "title": "Data",
+    "translation_key": "data",
+    "translations": {
+      "en": "data.html",
+      "fr": "fr/donnees.html"
+    }
+  },
+  {
+    "excerpt": "Tous les billets, du plus recent au plus ancien.",
+    "href": "fr/blogue.html",
+    "language": "fr",
+    "meta": {
+      "lang": "fr",
+      "slug": "blogue",
+      "title": "Blogue",
+      "translation_key": "blog"
+    },
+    "path": "fr/blog.typ",
+    "pdf": null,
+    "title": "Blogue",
+    "translation_key": "blog",
+    "translations": {
+      "en": "blog.html",
+      "fr": "fr/blogue.html"
+    }
+  },
+  {
+    "excerpt": "Arel-Bundock, Vincent. 2026. CRC Press.",
+    "href": "fr/livres.html",
+    "language": "fr",
+    "meta": {
+      "lang": "fr",
+      "slug": "livres",
+      "title": "Livres",
+      "translation_key": "books"
+    },
+    "path": "fr/books.typ",
+    "pdf": null,
+    "title": "Livres",
+    "translation_key": "books",
+    "translations": {
+      "en": "books.html",
+      "fr": "fr/livres.html"
+    }
+  },
+  {
+    "excerpt": "pour calculer et visualiser des prédictions, des pentes, des moyennes marginales et des comparaisons (contrastes, rapports de risque, rapports de cotes, etc.) pour plus de 70 classes de modèles statistiques en R. Permet de réaliser des tests d'hypothèses linéaires et non…",
+    "href": "fr/code.html",
+    "language": "fr",
+    "meta": {
+      "lang": "fr",
+      "title": "Code",
+      "translation_key": "code"
+    },
+    "path": "fr/code.typ",
+    "pdf": null,
+    "title": "Code",
+    "translation_key": "code",
+    "translations": {
+      "en": "code.html",
+      "fr": "fr/code.html"
+    }
+  },
+  {
+    "excerpt": "Ce projet vise à rendre accessible l'information au niveau de l'entreprise sur chaque contrat d'assurance émis, chaque projet de financement initié et chaque réclamation réglée par l'Overseas Private Investment Corporation des États-Unis.",
+    "href": "fr/donnees.html",
+    "language": "fr",
+    "meta": {
+      "lang": "fr",
+      "slug": "donnees",
+      "title": "Donnees",
+      "translation_key": "data"
+    },
+    "path": "fr/data.typ",
+    "pdf": null,
+    "title": "Donnees",
+    "translation_key": "data",
+    "translations": {
+      "en": "data.html",
+      "fr": "fr/donnees.html"
+    }
+  },
+  {
+    "excerpt": "Je suis professeur à l'Université de Montréal, où j'enseigne l'économie politique comparée et internationale. Je m'intéresse particulièrement à la politique de la fiscalité internationale et de l'investissement direct à l'étranger, mais j'ai aussi travaillé sur la politique…",
+    "href": "fr/index.html",
+    "language": "fr",
+    "meta": {
+      "lang": "fr",
+      "title": "Vincent Arel-Bundock",
+      "translation_key": "home"
+    },
+    "path": "fr/index.typ",
+    "pdf": null,
+    "title": "Vincent Arel-Bundock",
+    "translation_key": "home",
+    "translations": {
+      "en": "index.html",
+      "fr": "fr/index.html"
+    }
+  },
+  {
+    "excerpt": "Les données et le code utilisés dans mes recherches sont généralement archivés par l'Open Science Foundation.",
+    "href": "fr/recherche.html",
+    "language": "fr",
+    "meta": {
+      "lang": "fr",
+      "slug": "recherche",
+      "title": "Recherche",
+      "translation_key": "research"
+    },
+    "path": "fr/research.typ",
+    "pdf": null,
+    "title": "Recherche",
+    "translation_key": "research",
+    "translations": {
+      "en": "research.html",
+      "fr": "fr/recherche.html"
+    }
+  },
+  {
+    "excerpt": "I am a Professor of Political Science at the Universite de Montreal, where I read on comparative and international political economy. I am particularly interested in the politics of international taxation and foreign direct investment, but I have also worked on monetary policy…",
+    "href": "index.html",
+    "language": "en",
+    "meta": {
+      "lang": "en",
+      "title": "Vincent Arel-Bundock",
+      "translation_key": "home"
+    },
+    "path": "index.typ",
+    "pdf": null,
+    "title": "Vincent Arel-Bundock",
+    "translation_key": "home",
+    "translations": {
+      "en": "index.html",
+      "fr": "fr/index.html"
+    }
+  },
+  {
+    "excerpt": "This notebook offers an ultra-simple overview of Directed Acyclic Graphs (DAGs). My goal is to introduce readers who are unfamiliar with DAGs to tools which can help answer three critical questions:",
+    "href": "posts/acmq_en_06_dag/index.html",
+    "language": "en",
+    "meta": {
+      "author": "Vincent Arel-Bundock",
+      "date": "2023-08-05",
+      "hidden": true,
+      "kind": "post",
+      "title": "Directed Acyclic Graphs"
+    },
+    "path": "posts/acmq_en_06_dag/index.typ",
+    "pdf": null,
+    "title": "Directed Acyclic Graphs",
+    "translation_key": "posts/acmq_en_06_dag/index",
+    "translations": {
+      "en": "posts/acmq_en_06_dag/index.html"
+    }
+  },
+  {
+    "excerpt": "In",
+    "href": "posts/age_linear_discrete/index.html",
+    "language": "en",
+    "meta": {
+      "author": "Vincent Arel-Bundock",
+      "date": "2024-06-19",
+      "hidden": true,
+      "kind": "post",
+      "title": "What to do with age? Linear, Discrete, Both, or Spline"
+    },
+    "path": "posts/age_linear_discrete/index.typ",
+    "pdf": null,
+    "title": "What to do with age? Linear, Discrete, Both, or Spline",
+    "translation_key": "posts/age_linear_discrete/index",
+    "translations": {
+      "en": "posts/age_linear_discrete/index.html"
+    }
+  },
+  {
+    "excerpt": "Warning: This notebook is not authoritative. I am very new to conformal inference, and this is just my attempt to work things out (in public). Let me know if you spot mistakes.",
+    "href": "posts/conformal/index.html",
+    "language": "en",
+    "meta": {
+      "author": "Vincent Arel-Bundock",
+      "date": "2022-09-09",
+      "hidden": true,
+      "kind": "post",
+      "title": "Distribution-Free Prediction Intervals with Conformal Inference using `R`"
+    },
+    "path": "posts/conformal/index.typ",
+    "pdf": null,
+    "title": "Distribution-Free Prediction Intervals with Conformal Inference using `R`",
+    "translation_key": "posts/conformal/index",
+    "translations": {
+      "en": "posts/conformal/index.html"
+    }
+  },
+  {
+    "excerpt": "The nest/unnest programming pattern can be a useful way to organize your data analyses in R. The idea is to store a series of objects (e.g., datasets, models, summaries) in a \"list-column.\" A list-column is simply a column in your data frame where each entry is a list. Each of…",
+    "href": "posts/datatable_nesting/index.html",
+    "language": "en",
+    "meta": {
+      "author": "Vincent Arel-Bundock",
+      "date": "2020-08-17",
+      "hidden": true,
+      "kind": "post",
+      "title": "Nesting with data.table and tidyverse"
+    },
+    "path": "posts/datatable_nesting/index.typ",
+    "pdf": null,
+    "title": "Nesting with data.table and tidyverse",
+    "translation_key": "posts/datatable_nesting/index",
+    "translations": {
+      "en": "posts/datatable_nesting/index.html"
+    }
+  },
+  {
+    "excerpt": "This notebook illustrates how one can apply a function to every",
+    "href": "posts/datatable_rowwise/index.html",
+    "language": "en",
+    "meta": {
+      "author": "Vincent Arel-Bundock",
+      "date": "2020-08-23",
+      "hidden": true,
+      "kind": "post",
+      "title": "Rowwise operations with data.table"
+    },
+    "path": "posts/datatable_rowwise/index.typ",
+    "pdf": null,
+    "title": "Rowwise operations with data.table",
+    "translation_key": "posts/datatable_rowwise/index",
+    "translations": {
+      "en": "posts/datatable_rowwise/index.html"
+    }
+  },
+  {
+    "excerpt": "I downloaded r n_scripts R scripts from r n_projects projects hosted by the The Dataverse Project. This notebook reports usage statistics for R packages in this large sample of real-life scientific applications.",
+    "href": "posts/dataverse_r/index.html",
+    "language": "en",
+    "meta": {
+      "author": "Vincent Arel-Bundock",
+      "date": "2023-01-13",
+      "hidden": true,
+      "kind": "post",
+      "title": "Which `R` packages do scientists use?"
+    },
+    "path": "posts/dataverse_r/index.typ",
+    "pdf": null,
+    "title": "Which `R` packages do scientists use?",
+    "translation_key": "posts/dataverse_r/index",
+    "translations": {
+      "en": "posts/dataverse_r/index.html"
+    }
+  },
+  {
+    "excerpt": "The DeclareDesign package for R is a flexible tool to",
+    "href": "posts/declare_design/index.html",
+    "language": "en",
+    "meta": {
+      "author": "Vincent Arel-Bundock",
+      "date": "2021-02-04",
+      "hidden": true,
+      "kind": "post",
+      "title": "Simulation-based power calculations and model assessment with R and DeclareDesign"
+    },
+    "path": "posts/declare_design/index.typ",
+    "pdf": null,
+    "title": "Simulation-based power calculations and model assessment with R and DeclareDesign",
+    "translation_key": "posts/declare_design/index",
+    "translations": {
+      "en": "posts/declare_design/index.html"
+    }
+  },
+  {
+    "excerpt": "This is another post in my series of attempts to learn the data.table package for R and to get more comfortable with base R graphics. Today, I reimplement the data generating process and one of the models in this excellent blog post by Andrew Baker:",
+    "href": "posts/dind/index.html",
+    "language": "en",
+    "meta": {
+      "author": "Vincent Arel-Bundock",
+      "date": "2020-08-02",
+      "hidden": true,
+      "kind": "post",
+      "title": "Event-study DiD with staggered treatment design"
+    },
+    "path": "posts/dind/index.typ",
+    "pdf": null,
+    "title": "Event-study DiD with staggered treatment design",
+    "translation_key": "posts/dind/index",
+    "translations": {
+      "en": "posts/dind/index.html"
+    }
+  },
+  {
+    "excerpt": "This notebook introduces \"Distribution Regression\", an alternative to quantile regression which can be used to explore treatment effect heterogeneity.",
+    "href": "posts/distribution_regression/index.html",
+    "language": "en",
+    "meta": {
+      "author": "Vincent Arel-Bundock",
+      "date": "2023-03-04",
+      "hidden": true,
+      "kind": "post",
+      "title": "Distribution regression in R"
+    },
+    "path": "posts/distribution_regression/index.typ",
+    "pdf": null,
+    "title": "Distribution regression in R",
+    "translation_key": "posts/distribution_regression/index",
+    "translations": {
+      "en": "posts/distribution_regression/index.html"
+    }
+  },
+  {
+    "excerpt": "This page presents a side-by-side comparison of common data manipulation operations in five idioms: data.table, base, dplyr, polars, and pandas. This allows you to compare syntax and understand how to accomplish tasks across these popular frameworks.",
+    "href": "posts/dt_tb_df/index.html",
+    "language": "en",
+    "meta": {
+      "author": "Vincent Arel-Bundock",
+      "date": "2025-05-23",
+      "hidden": true,
+      "kind": "post",
+      "title": "`data.table`, `base`, `dplyr`, `pandas`, and `polars`",
+      "toc": {
+        "enabled": true
+      }
+    },
+    "path": "posts/dt_tb_df/index.typ",
+    "pdf": null,
+    "title": "`data.table`, `base`, `dplyr`, `pandas`, and `polars`",
+    "translation_key": "posts/dt_tb_df/index",
+    "translations": {
+      "en": "posts/dt_tb_df/index.html"
+    }
+  },
+  {
+    "excerpt": "In a seminal study, @Kruger_Dunning_1999 found that:",
+    "href": "posts/dunning_kruger/index.html",
+    "language": "en",
+    "meta": {
+      "author": "Vincent Arel-Bundock",
+      "date": "2020-12-27",
+      "hidden": true,
+      "kind": "post",
+      "title": "Is Dunning-Kruger a statistical artefact?"
+    },
+    "path": "posts/dunning_kruger/index.typ",
+    "pdf": null,
+    "title": "Is Dunning-Kruger a statistical artefact?",
+    "translation_key": "posts/dunning_kruger/index",
+    "translations": {
+      "en": "posts/dunning_kruger/index.html"
+    }
+  },
+  {
+    "excerpt": "Recently, Wooldridge shared a working paper titled",
+    "href": "posts/extendedtwfe/index.html",
+    "language": "en",
+    "meta": {
+      "author": "Vincent Arel-Bundock",
+      "date": "2021-09-30",
+      "hidden": true,
+      "kind": "post",
+      "title": "Staggered Difference-in-Differences with Two-Way Fixed Effects and Interactions"
+    },
+    "path": "posts/extendedtwfe/index.typ",
+    "pdf": null,
+    "title": "Staggered Difference-in-Differences with Two-Way Fixed Effects and Interactions",
+    "translation_key": "posts/extendedtwfe/index",
+    "translations": {
+      "en": "posts/extendedtwfe/index.html"
+    }
+  },
+  {
+    "excerpt": "This notebook has 3 objectives:",
+    "href": "posts/frontdoor/index.html",
+    "language": "en",
+    "meta": {
+      "author": "Vincent Arel-Bundock",
+      "date": "2021-01-24",
+      "hidden": true,
+      "kind": "post",
+      "title": "Frontdoor adjustment for causal inference: A primer with examples in `R`"
+    },
+    "path": "posts/frontdoor/index.typ",
+    "pdf": null,
+    "title": "Frontdoor adjustment for causal inference: A primer with examples in `R`",
+    "translation_key": "posts/frontdoor/index",
+    "translations": {
+      "en": "posts/frontdoor/index.html"
+    }
+  },
+  {
+    "excerpt": "Andrew Heiss recently published a series of",
+    "href": "posts/marginal_structural_models/index.html",
+    "language": "en",
+    "meta": {
+      "author": "Vincent Arel-Bundock",
+      "date": "2021-01-15",
+      "hidden": true,
+      "kind": "post",
+      "title": "Marginal Structural Models: A Simulation With `R` and `data.table`"
+    },
+    "path": "posts/marginal_structural_models/index.typ",
+    "pdf": null,
+    "title": "Marginal Structural Models: A Simulation With `R` and `data.table`",
+    "translation_key": "posts/marginal_structural_models/index",
+    "translations": {
+      "en": "posts/marginal_structural_models/index.html"
+    }
+  },
+  {
+    "excerpt": "Big news! marginaleffects 1.0.0 for R is out. It's a big number and it feels like an important moment, so I wrote a blog.",
+    "href": "posts/marginaleffects100/index.html",
+    "language": "en",
+    "meta": {
+      "author": "Vincent Arel-Bundock",
+      "date": "2026-09-04",
+      "hidden": true,
+      "kind": "post",
+      "title": "`marginaleffects` 1.0.0"
+    },
+    "path": "posts/marginaleffects100/index.typ",
+    "pdf": null,
+    "title": "`marginaleffects` 1.0.0",
+    "translation_key": "posts/marginaleffects100/index",
+    "translations": {
+      "en": "posts/marginaleffects100/index.html"
+    }
+  },
+  {
+    "excerpt": null,
+    "href": "posts/marginaleffects_priors/index.html",
+    "language": "en",
+    "meta": {
+      "author": "Vincent Arel-Bundock",
+      "date": "2023-05-01",
+      "hidden": true,
+      "kind": "post",
+      "title": "Prior Predictive Checks with `marginaleffects` and `brms`"
+    },
+    "path": "posts/marginaleffects_priors/index.typ",
+    "pdf": null,
+    "title": "Prior Predictive Checks with `marginaleffects` and `brms`",
+    "translation_key": "posts/marginaleffects_priors/index",
+    "translations": {
+      "en": "posts/marginaleffects_priors/index.html"
+    }
+  },
+  {
+    "excerpt": "My colleagues and I have argued that",
+    "href": "posts/money_and_power/index.html",
+    "language": "en",
+    "meta": {
+      "author": "Vincent Arel-Bundock",
+      "date": "2024-11-29",
+      "hidden": true,
+      "kind": "post",
+      "title": "Sample Size Calculations in `R`: Money vs. Power"
+    },
+    "path": "posts/money_and_power/index.typ",
+    "pdf": null,
+    "title": "Sample Size Calculations in `R`: Money vs. Power",
+    "translation_key": "posts/money_and_power/index",
+    "translations": {
+      "en": "posts/money_and_power/index.html"
+    }
+  },
+  {
+    "excerpt": "Political Scientists absolutely looove regression models with multiplicative interactions [@brambor2006;@Bra2004]. In \"How Much Should we Trust Estimates from Multiplicative Interaction Models?\" Hainmueller, Mummolo, and Xu (HMX) criticize the standard practice of entering these…",
+    "href": "posts/non_linear_interactions/index.html",
+    "language": "en",
+    "meta": {
+      "author": "Vincent Arel-Bundock",
+      "date": "2023-01-24",
+      "hidden": true,
+      "kind": "post",
+      "title": "Notes on Hainmueller, Mummolo & Xu: How Much Should we Trust Estimates from Multiplicative Interaction Models?"
+    },
+    "path": "posts/non_linear_interactions/index.typ",
+    "pdf": null,
+    "title": "Notes on Hainmueller, Mummolo & Xu: How Much Should we Trust Estimates from Multiplicative Interaction Models?",
+    "translation_key": "posts/non_linear_interactions/index",
+    "translations": {
+      "en": "posts/non_linear_interactions/index.html"
+    }
+  },
+  {
+    "excerpt": "I've been struggling to correctly size my ggplot2 or base plots in Quarto documents. The main problem I encounter is that when I change the width or size of a figure, the text in figures also changes in size, which makes the document look very inconsistent.",
+    "href": "posts/quarto_figures/index.html",
+    "language": "en",
+    "meta": {
+      "author": "Vincent Arel-Bundock",
+      "date": "2024-07-23",
+      "hidden": true,
+      "kind": "post",
+      "title": "Consistent figures in Quarto"
+    },
+    "path": "posts/quarto_figures/index.typ",
+    "pdf": null,
+    "title": "Consistent figures in Quarto",
+    "translation_key": "posts/quarto_figures/index",
+    "translations": {
+      "en": "posts/quarto_figures/index.html"
+    }
+  },
+  {
+    "excerpt": "The other day,",
+    "href": "posts/regression_adjustment/index.html",
+    "language": "en",
+    "meta": {
+      "author": "Vincent Arel-Bundock",
+      "date": "2021-02-07",
+      "hidden": true,
+      "kind": "post",
+      "title": "Regression adjustment in experiments"
+    },
+    "path": "posts/regression_adjustment/index.typ",
+    "pdf": null,
+    "title": "Regression adjustment in experiments",
+    "translation_key": "posts/regression_adjustment/index",
+    "translations": {
+      "en": "posts/regression_adjustment/index.html"
+    }
+  },
+  {
+    "excerpt": "I've been trying to replicate (nearly) all the models in Richard McElreath's",
+    "href": "posts/rethinking2/index.html",
+    "language": "en",
+    "meta": {
+      "author": "Vincent Arel-Bundock",
+      "date": "2020-08-02",
+      "hidden": true,
+      "kind": "post",
+      "title": "Statistical Rethinking 2 with Stan and the tidyverse"
+    },
+    "path": "posts/rethinking2/index.typ",
+    "pdf": null,
+    "title": "Statistical Rethinking 2 with Stan and the tidyverse",
+    "translation_key": "posts/rethinking2/index",
+    "translations": {
+      "en": "posts/rethinking2/index.html"
+    }
+  },
+  {
+    "excerpt": "@CinHaz2020 ask: How strong do omitted confounders have to be in order to change our coefficient estimate by q%? To answer this question, we start with a familiar setup, where we want to estimate the effect of treatment $D$ on outcome $Y$ in the presence of confounder $Z$. The…",
+    "href": "posts/robustness_values/index.html",
+    "language": "en",
+    "meta": {
+      "author": "Vincent Arel-Bundock",
+      "date": "2021-01-22",
+      "hidden": true,
+      "kind": "post",
+      "title": "Making Sense of Sensitivity: Extending Omitted Variable Bias"
+    },
+    "path": "posts/robustness_values/index.typ",
+    "pdf": null,
+    "title": "Making Sense of Sensitivity: Extending Omitted Variable Bias",
+    "translation_key": "posts/robustness_values/index",
+    "translations": {
+      "en": "posts/robustness_values/index.html"
+    }
+  },
+  {
+    "excerpt": "This post describes how I conduct interactive data analysis from the terminal using vim and byobu. Check out this YouTube video to see the setup in action:",
+    "href": "posts/vimbyobu/index.html",
+    "language": "en",
+    "meta": {
+      "author": "Vincent Arel-Bundock",
+      "date": "2021-09-05",
+      "hidden": true,
+      "kind": "post",
+      "title": "Analyzing data in the terminal with vim and byobu"
+    },
+    "path": "posts/vimbyobu/index.typ",
+    "pdf": null,
+    "title": "Analyzing data in the terminal with vim and byobu",
+    "translation_key": "posts/vimbyobu/index",
+    "translations": {
+      "en": "posts/vimbyobu/index.html"
+    }
+  },
+  {
+    "excerpt": "The data and code used in my research are usually archived by the",
+    "href": "research.html",
+    "language": "en",
+    "meta": {
+      "lang": "en",
+      "title": "Research",
+      "translation_key": "research"
+    },
+    "path": "research.typ",
+    "pdf": null,
+    "title": "Research",
+    "translation_key": "research",
+    "translations": {
+      "en": "research.html",
+      "fr": "fr/recherche.html"
+    }
+  }
+]

@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "calepin_version": "0.0.36",
+  "calepin_version": "0.0.56",
   "input": "posts/frontdoor/index.typ",
-  "generation": "c7e77a06f975cd33-1349cde127705c16",
+  "generation": "546b4c8da1aaaec8-1349cde127705c16",
   "store": {},
   "chunks": {
     "chunk-1": {
@@ -14,6 +14,7 @@
         "echo": false,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -28,9 +29,16 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "noalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)"
+        }
+      ]
     },
     "chunk-2": {
       "label": "chunk-2",
@@ -41,6 +49,7 @@
         "echo": false,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": false,
         "placeholder": true,
@@ -55,9 +64,15 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
+        {
+          "type": "source",
+          "text": "library(ggdag)\n#theme_set(theme_dag_blank())\nco = read.table(header = TRUE, text = \"\n  x y name\n  0 0 X\n  1 0 Z\n  2 0 Y\n  1 1 U\")\nd = dagify(\n  X ~ U,\n  Z ~ X,\n  Y ~ Z,\n  Y ~ U,\n  coords = co)\nggdag(d)"
+        },
         {
           "type": "display",
           "data": {
@@ -82,6 +97,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": false,
         "placeholder": true,
@@ -96,9 +112,16 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "library(data.table)\nset.seed(731460)\n\nN = 1e5\nU = rbinom(N, 1, prob = .2)\nX = rbinom(N, 1, prob = .1 + U * .6)\nZ = rbinom(N, 1, prob = .3 + X * .5)\nY = rbinom(N, 1, prob = .1 + U * .3 + Z * .5)\ndat = data.table(X, Z, Y)"
+        }
+      ]
     },
     "chunk-4": {
       "label": "chunk-4",
@@ -109,6 +132,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -123,9 +147,16 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "step1 = lm(Z ~ X, dat)"
+        }
+      ]
     },
     "chunk-5": {
       "label": "chunk-5",
@@ -136,6 +167,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -150,9 +182,16 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "step2 = lm(Y ~ Z + X, dat)"
+        }
+      ]
     },
     "chunk-6": {
       "label": "chunk-6",
@@ -163,6 +202,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -177,9 +217,15 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
+        {
+          "type": "source",
+          "text": "coef(step1)[\"X\"] * coef(step2)[\"Z\"]"
+        },
         {
           "type": "stream",
           "name": "stdout",
@@ -196,6 +242,7 @@
         "echo": true,
         "output": true,
         "results": "typst",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -210,9 +257,15 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
+        {
+          "type": "source",
+          "text": "library('dosearch')\n\ndata1 = \"P(X, Y, Z)\"\n\nquery1 = \"P(Y | do(X))\"\n\ngraph1 = \"\nU -> X\nU -> Y\nX -> Z\nZ -> Y\n\"\n\n# compute\nfrontdoor = dosearch(data1, query1, graph1)\n\n# convert to Rmarkdown equation\ncat(paste(\"$$\", frontdoor$formula, \"$$\"))"
+        },
         {
           "type": "display",
           "data": {
@@ -232,6 +285,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -246,18 +300,32 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
+        {
+          "type": "source",
+          "text": "\ndat[, `P(X)`     := fifelse(X == 1, mean(X), 1 - mean(X)) ][\n    , `P(Z|X)`   := mean(Z), by = X                       ][\n    , `P(Y|Z,X)` := mean(Y), by = .(Z, X)                 ][\n    , `P(Z|X)`   := mean(Z), by = X                       ][\n    , Y := NULL                                           ]"
+        },
         {
           "type": "stream",
           "name": "stdout",
           "text": "            X     Z    P(X)    P(Z|X)  P(Y|Z,X)\n        <int> <int>   <num>     <num>     <num>\n     1:     0     0 0.78018 0.2993796 0.1245495\n     2:     0     0 0.78018 0.2993796 0.1245495\n     3:     0     0 0.78018 0.2993796 0.1245495\n     4:     1     1 0.21982 0.7977436 0.7966469\n     5:     0     0 0.78018 0.2993796 0.1245495\n    ---                                        \n 99996:     0     1 0.78018 0.2993796 0.6239671\n 99997:     1     1 0.21982 0.7977436 0.7966469\n 99998:     0     0 0.78018 0.2993796 0.1245495\n 99999:     0     1 0.78018 0.2993796 0.6239671\n100000:     1     1 0.21982 0.7977436 0.7966469"
         },
         {
+          "type": "source",
+          "text": "dat = unique(dat)\ndat[, `P(Y|do(Z))` := sum(`P(Y|Z,X)` * `P(X)`), by = Z]"
+        },
+        {
           "type": "stream",
           "name": "stdout",
           "text": "       X     Z    P(X)    P(Z|X)  P(Y|Z,X) P(Y|do(Z))\n   <int> <int>   <num>     <num>     <num>      <num>\n1:     0     0 0.78018 0.2993796 0.1245495  0.1607537\n2:     1     1 0.21982 0.7977436 0.7966469  0.6619256\n3:     0     1 0.78018 0.2993796 0.6239671  0.6619256\n4:     1     0 0.21982 0.7977436 0.2892488  0.1607537"
+        },
+        {
+          "type": "source",
+          "text": "\n`P(Y|do(X=0))` = with(dat[X == 0], \n  `P(Z|X)`           [Z == 1] * \n  `P(Y|do(Z))`       [Z == 1] +\n  (1 - `P(Z|X)`)     [Z == 0] * \n  `P(Y|do(Z))`       [Z == 0]\n)\n\n`P(Y|do(X=1))` = with(dat[X == 1], {\n  `P(Z|X)`           [Z == 1] * \n  `P(Y|do(Z))`       [Z == 1] +\n  (1 - `P(Z|X)`)     [Z == 0] * \n  `P(Y|do(Z))`       [Z == 0]\n})\n\n`P(Y|do(X=1))` - `P(Y|do(X=0))`"
         },
         {
           "type": "stream",
@@ -275,6 +343,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -289,9 +358,15 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
+        {
+          "type": "source",
+          "text": "coef(lm(Y ~ Z + X))[\"Z\"] * coef(lm(Z ~ X))[\"X\"]"
+        },
         {
           "type": "stream",
           "name": "stdout",
@@ -308,6 +383,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -322,9 +398,15 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
+        {
+          "type": "source",
+          "text": "coef(lm(Y ~ X + U))[\"X\"]"
+        },
         {
           "type": "stream",
           "name": "stdout",

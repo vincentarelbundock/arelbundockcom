@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "calepin_version": "0.0.36",
+  "calepin_version": "0.0.56",
   "input": "posts/robustness_values/index.typ",
-  "generation": "6d3bfec4f6f9d322-1349cde127705c16",
+  "generation": "d56741f523c340f4-1349cde127705c16",
   "store": {},
   "chunks": {
     "chunk-1": {
@@ -14,6 +14,7 @@
         "echo": false,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -28,9 +29,16 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "noalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)"
+        }
+      ]
     },
     "chunk-2": {
       "label": "chunk-2",
@@ -41,6 +49,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -55,18 +64,28 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
         {
-          "type": "stream",
-          "name": "stdout",
-          "text": "         D \n-0.8500368"
+          "type": "source",
+          "text": "library(modelsummary)\n\nN = 10000\nZ = rbinom(N, 1, prob = .5)\nD = rbinom(N, 1, prob = .8 - .6 * Z)\nY = 1 * D + 3 * Z + rnorm(N)\n\nmod = list(\n  \"Correct\" = lm(Y ~ D + Z),\n  \"Confounded\" = lm(Y ~ D),\n  \"Auxiliary\" = lm(Z ~ D))\n\ncoef(mod$Confounded)[\"D\"]"
         },
         {
           "type": "stream",
           "name": "stdout",
-          "text": "         D \n-0.8500368"
+          "text": "         D \n-0.8287573"
+        },
+        {
+          "type": "source",
+          "text": "\ncoef(mod$Correct)[\"D\"] + coef(mod$Correct)[\"Z\"] * coef(mod$Auxiliary)[\"D\"]"
+        },
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "         D \n-0.8287573"
         }
       ]
     },
@@ -79,6 +98,7 @@
         "echo": true,
         "output": true,
         "results": "typst",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -93,9 +113,15 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
+        {
+          "type": "source",
+          "text": "modelsummary(mod, gof_omit = \".*\")"
+        },
         {
           "type": "display",
           "data": {
@@ -115,6 +141,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -129,9 +156,16 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "library(broom)\n\nget_RV = function(mod, treatment = \"D\", q = 1) {\n  ti = tidy(mod)\n  gl = glance(mod)\n  tvalue = ti$statistic[ti$term == treatment]\n  df = gl$df.residual\n  fq = abs(tvalue / sqrt(df)) * q\n  RV = 1/2 * (sqrt(fq^4 + 4 * fq^2) - fq^2)\n  RV\n}"
+        }
+      ]
     },
     "chunk-5": {
       "label": "chunk-5",
@@ -142,6 +176,7 @@
         "echo": false,
         "output": true,
         "results": "hide",
+        "results-location": "statement",
         "warning": false,
         "message": false,
         "placeholder": true,
@@ -156,9 +191,16 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "RV100 = get_RV(mod$Confounded, treatment = \"D\", q = 1) * 100\nRV25 = get_RV(mod$Confounded, treatment = \"D\", q = .25) * 100"
+        }
+      ]
     },
     "chunk-6": {
       "label": "chunk-6",
@@ -169,6 +211,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -183,13 +226,19 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
         {
+          "type": "source",
+          "text": "get_RV(mod$Confounded, treatment = \"D\", q = 1)"
+        },
+        {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.2389167"
+          "text": "[1] 0.2335035"
         }
       ]
     },
@@ -202,6 +251,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -216,13 +266,19 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
         {
+          "type": "source",
+          "text": "get_RV(mod$Confounded, treatment = \"D\", q = .25)"
+        },
+        {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.06616164"
+          "text": "[1] 0.06449147"
         }
       ]
     },
@@ -235,6 +291,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": false,
         "placeholder": true,
@@ -249,13 +306,19 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
         {
+          "type": "source",
+          "text": "library(sensemakr)\n\ns = sensemakr(mod$Confounded, treatment = \"D\", q = .25)\n\ns"
+        },
+        {
           "type": "stream",
           "name": "stdout",
-          "text": "Sensitivity Analysis to Unobserved Confounding\n\nModel Formula: Y ~ D\n\nNull hypothesis: q = 0.25 and reduce = TRUE \n\nUnadjusted Estimates of ' D ':\n  Coef. estimate: -0.85004 \n  Standard Error: 0.03104 \n  t-value: -6.84584 \n\nSensitivity Statistics:\n  Partial R2 of treatment with outcome: 0.06977 \n  Robustness Value, q = 0.25 : 0.06616 \n  Robustness Value, q = 0.25 alpha = 0.05 : 0.04768 \n\nFor more information, check summary."
+          "text": "Sensitivity Analysis to Unobserved Confounding\n\nModel Formula: Y ~ D\n\nNull hypothesis: q = 0.25 and reduce = TRUE \n\nUnadjusted Estimates of ' D ':\n  Coef. estimate: -0.82876 \n  Standard Error: 0.03108 \n  t-value: -6.66707 \n\nSensitivity Statistics:\n  Partial R2 of treatment with outcome: 0.06641 \n  Robustness Value, q = 0.25 : 0.06449 \n  Robustness Value, q = 0.25 alpha = 0.05 : 0.04598 \n\nFor more information, check summary."
         },
         {
           "type": "diagnostic",
@@ -273,6 +336,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -287,9 +351,15 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
+        {
+          "type": "source",
+          "text": "plot(s)"
+        },
         {
           "type": "display",
           "data": {

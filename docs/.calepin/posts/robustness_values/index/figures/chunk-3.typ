@@ -1,8 +1,7 @@
 #show figure: set block(breakable: false)
 #figure( // start preamble figure
   
-  kind: "tinytable",
-  supplement: "Table", // end preamble figure
+  kind: table, // end preamble figure
 
 block[ // start block
 
@@ -23,8 +22,6 @@ block[ // start block
     if key in style-dict { style-array.at(style-dict.at(key)) } else { none }
   }
 
-  // tinytable align-default-array before
-  #let align-default-array = ( left, left, left, left, ) // tinytable align-default-array here
   #show table.cell: it => {
     if style-array.len() == 0 { return it }
     
@@ -58,9 +55,9 @@ block[ // start block
       let style = get-style(x, y)
       if style != none and "background" in style { style.background }
     },
- table.hline(y: 1, start: 0, end: 4, stroke: 0.05em + black),
- table.hline(y: 7, start: 0, end: 4, stroke: 0.08em + black),
- table.hline(y: 0, start: 0, end: 4, stroke: 0.08em + black),
+ table.hline(y: 1, start: 0, end: 4, stroke: 0.05em),
+ table.hline(y: 7, start: 0, end: 4, stroke: 0.08em),
+ table.hline(y: 0, start: 0, end: 4, stroke: 0.08em),
     // tinytable lines before
 
     // tinytable header start
@@ -71,12 +68,12 @@ block[ // start block
     // tinytable header end
 
     // tinytable cell content after
-[(Intercept)], [-0.009], [2.421], [0.808],
-[], [(0.025)], [(0.022)], [(0.006)],
-[D], [1.007], [-0.850], [-0.618],
-[], [(0.026)], [(0.031)], [(0.008)],
-[Z], [3.007], [], [],
-[], [(0.026)], [], [],
+[(Intercept)], [-0.011], [2.387], [0.799],
+[], [(0.024)], [(0.022)], [(0.006)],
+[D], [0.991], [-0.829], [-0.606],
+[], [(0.025)], [(0.031)], [(0.008)],
+[Z], [3.001], [], [],
+[], [(0.025)], [], [],
 
     // tinytable footer after
 

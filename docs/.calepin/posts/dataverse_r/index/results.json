@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "calepin_version": "0.0.36",
+  "calepin_version": "0.0.56",
   "input": "posts/dataverse_r/index.typ",
-  "generation": "14e572268f24d333-1349cde127705c16",
+  "generation": "54bf1f365cedf3f0-1349cde127705c16",
   "store": {},
   "chunks": {
     "chunk-1": {
@@ -14,6 +14,7 @@
         "echo": false,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -28,9 +29,16 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "noalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)"
+        }
+      ]
     },
     "chunk-2": {
       "label": "chunk-2",
@@ -41,6 +49,7 @@
         "echo": false,
         "output": true,
         "results": "hide",
+        "results-location": "statement",
         "warning": false,
         "message": false,
         "placeholder": true,
@@ -55,13 +64,23 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
         {
+          "type": "source",
+          "text": "pkgs = c(\n    \"renv\",\n    \"ggplot2\",\n    \"anytime\",\n    \"DT\",\n    \"here\",\n    \"parallel\",\n    \"patchwork\",\n    \"data.table\"\n)\nsapply(pkgs, require, character.only = TRUE)"
+        },
+        {
           "type": "stream",
           "name": "stdout",
           "text": "      renv    ggplot2    anytime         DT       here   parallel  patchwork \n     FALSE       TRUE       TRUE       TRUE       TRUE       TRUE       TRUE \ndata.table \n      TRUE"
+        },
+        {
+          "type": "source",
+          "text": "theme_set(theme_minimal())\ndat = readRDS(\"usage.rds\")\nn_projects = 4539\nn_scripts = 19162\n# n_projects = length(Sys.glob(\"~/Dropbox/research/dataverse/archive/*\"))\n# n_scripts = length(Sys.glob(\"~/Dropbox/research/dataverse/archive/**/*R\"))"
         },
         {
           "type": "diagnostic",
@@ -84,6 +103,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -98,13 +118,23 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "items": [
         {
+          "type": "source",
+          "text": "dat = dat[date > anytime(\"2013-12-31 UTC\")]\ndat[, month := anytime(format(date, \"%Y-%m-15\"))]"
+        },
+        {
           "type": "stream",
           "name": "stdout",
           "text": "       dataset_id   Package                date\n            <int>    <char>              <POSc>\n    1:      46760       car 2015-07-29 11:32:37\n    2:      46890      epiR 2016-03-11 17:54:53\n    3:      46890       irr 2016-03-11 17:54:53\n    4:      46890    austin 2016-03-11 17:54:53\n    5:      46935  MCMCpack 2016-03-11 17:33:12\n   ---                                         \n41818:    6789403   sjstats 2022-12-06 10:41:05\n41819:    6789403     srvyr 2022-12-06 10:41:05\n41820:    6789403 tidyverse 2022-12-06 10:41:05\n41821:    6789403   weights 2022-12-06 10:41:05\n41822:    6789403   writexl 2022-12-06 10:41:05\n                                                                                                                                                                                                                                                                                      dataset_citation\n                                                                                                                                                                                                                                                                                                <char>\n    1:    Simons, Joseph; Mallinson, Daniel J., 2015, \"\"Replication data for: Party Control and Perverse Effects in Majority-Minority Districting: Replication Challenges When Using DW-NOMINATE\"\", https://doi.org/10.7910/DVN/28763, Harvard Dataverse, V1, UNF:6:COakdf2t21U/4QgnYTB5cQ== [fileUNF]\n    2: Dolezal, Martin; Ennser-Jedenastik, Laurenz; MÃ¼ller, Wolfgang C.; Winkler, Anna Katharina, 2016, \"\"Replication data for: Analyzing Manifestos in their Electoral Context: A New Approach Applied to Austria, 2002â\\u0080\\u00932008\"\", https://doi.org/10.7910/DVN/27864, Harvard Dataverse, V1\n    3: Dolezal, Martin; Ennser-Jedenastik, Laurenz; MÃ¼ller, Wolfgang C.; Winkler, Anna Katharina, 2016, \"\"Replication data for: Analyzing Manifestos in their Electoral Context: A New Approach Applied to Austria, 2002â\\u0080\\u00932008\"\", https://doi.org/10.7910/DVN/27864, Harvard Dataverse, V1\n    4: Dolezal, Martin; Ennser-Jedenastik, Laurenz; MÃ¼ller, Wolfgang C.; Winkler, Anna Katharina, 2016, \"\"Replication data for: Analyzing Manifestos in their Electoral Context: A New Approach Applied to Austria, 2002â\\u0080\\u00932008\"\", https://doi.org/10.7910/DVN/27864, Harvard Dataverse, V1\n    5:                                           Schwarz, Daniel; Traber, Denise; Benoit, Kenneth, 2016, \"\"Replication data for: Estimating Intra-Party Preferences: Comparing Speeches to Votes\"\", https://doi.org/10.7910/DVN/27702, Harvard Dataverse, V1, UNF:6:lzjSYjrMMhScH7QDurVAAw== [fileUNF]\n   ---                                                                                                                                                                                                                                                                                                \n41818:                     Stefkovics, Adam, 2022, \"\"Global warming vs. climate change frames. Revisiting framing effects based on new experimental evidence collected in 30 European countries\"\", https://doi.org/10.7910/DVN/OYWFB9, Harvard Dataverse, V1, UNF:6:q7NQHWV34EwjSer8wMmT+g== [fileUNF]\n41819:                     Stefkovics, Adam, 2022, \"\"Global warming vs. climate change frames. Revisiting framing effects based on new experimental evidence collected in 30 European countries\"\", https://doi.org/10.7910/DVN/OYWFB9, Harvard Dataverse, V1, UNF:6:q7NQHWV34EwjSer8wMmT+g== [fileUNF]\n41820:                     Stefkovics, Adam, 2022, \"\"Global warming vs. climate change frames. Revisiting framing effects based on new experimental evidence collected in 30 European countries\"\", https://doi.org/10.7910/DVN/OYWFB9, Harvard Dataverse, V1, UNF:6:q7NQHWV34EwjSer8wMmT+g== [fileUNF]\n41821:                     Stefkovics, Adam, 2022, \"\"Global warming vs. climate change frames. Revisiting framing effects based on new experimental evidence collected in 30 European countries\"\", https://doi.org/10.7910/DVN/OYWFB9, Harvard Dataverse, V1, UNF:6:q7NQHWV34EwjSer8wMmT+g== [fileUNF]\n41822:                     Stefkovics, Adam, 2022, \"\"Global warming vs. climate change frames. Revisiting framing effects based on new experimental evidence collected in 30 European countries\"\", https://doi.org/10.7910/DVN/OYWFB9, Harvard Dataverse, V1, UNF:6:q7NQHWV34EwjSer8wMmT+g== [fileUNF]\n            month\n           <POSc>\n    1: 2015-07-15\n    2: 2016-03-15\n    3: 2016-03-15\n    4: 2016-03-15\n    5: 2016-03-15\n   ---           \n41818: 2022-12-15\n41819: 2022-12-15\n41820: 2022-12-15\n41821: 2022-12-15\n41822: 2022-12-15"
+        },
+        {
+          "type": "source",
+          "text": "\nprojects = dat[, .(N = length(unique(dataset_id))), by = \"month\"]\npackages = dat[, .N, by = \"month\"]\n\np1 = ggplot(projects, aes(month, N)) + \n    geom_line() +\n    labs(x = \"\", y = \"\", title = \"Projects\")\np2 = ggplot(packages, aes(month, N)) + \n    geom_line() +\n    labs(x = \"\", y = \"\", title = \"Packages\")\np1 + p2"
         },
         {
           "type": "display",
@@ -130,6 +160,7 @@
         "echo": true,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -144,9 +175,16 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "# count only one use per project\ndat_count = dat[, .(date = min(date)), by = c(\"dataset_id\", \"Package\")]\n\ndat_count = dat_count[, .(`Number of times loaded` = .N), by = \"Package\"]\ndat_count = dat_count[order(-`Number of times loaded`)]\ndat_count = dat_count[`Number of times loaded` > 1]\n\nDT::datatable(dat_count, options = list(pageLength = 50), rownames = FALSE, width = 300)"
+        }
+      ]
     }
   }
 }

@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "images": {
+    "/files/acmq_couverture.png": {
+      "path": "files/acmq_couverture.png",
+      "xxh3": "eb2177525fcd226e",
+      "bytes": 337260,
+      "width": 795,
+      "height": 1129
+    },
+    "/files/model_to_meaning_cover.png": {
+      "path": "files/model_to_meaning_cover.png",
+      "xxh3": "b821153ac1663ef8",
+      "bytes": 405323,
+      "width": 840,
+      "height": 1236
+    },
+    "/files/profile.png": {
+      "path": "files/profile.png",
+      "xxh3": "a573fe5f0c642674",
+      "bytes": 112026,
+      "width": 266,
+      "height": 317
+    },
+    "/files/vincent.jpg": {
+      "path": "files/vincent.jpg",
+      "xxh3": "8476ec587b821aab",
+      "bytes": 831044,
+      "width": 2000,
+      "height": 3000
+    },
+    "/fr/files/acmq_couverture.png": {
+      "path": "fr/files/acmq_couverture.png",
+      "xxh3": "eb2177525fcd226e",
+      "bytes": 337260,
+      "width": 795,
+      "height": 1129
+    },
+    "/fr/files/model_to_meaning_cover.png": {
+      "path": "fr/files/model_to_meaning_cover.png",
+      "xxh3": "b821153ac1663ef8",
+      "bytes": 405323,
+      "width": 840,
+      "height": 1236
+    },
+    "/posts/acmq_en_06_dag/seven_dags.png": {
+      "path": "posts/acmq_en_06_dag/seven_dags.png",
+      "xxh3": "3904de4437be5a64",
+      "bytes": 117753,
+      "width": 2979,
+      "height": 1677
+    },
+    "/posts/dind/distill-preview.png": {
+      "path": "posts/dind/distill-preview.png",
+      "xxh3": "6127711cc0b2ea55",
+      "bytes": 45469,
+      "width": 1248,
+      "height": 768
+    },
+    "/posts/dunning_kruger/dunning_kruger.png": {
+      "path": "posts/dunning_kruger/dunning_kruger.png",
+      "xxh3": "bd443192113e3c9a",
+      "bytes": 138561,
+      "width": 579,
+      "height": 556
+    },
+    "/posts/marginal_structural_models/BlaGly_dag.png": {
+      "path": "posts/marginal_structural_models/BlaGly_dag.png",
+      "xxh3": "10b22accf389f6b2",
+      "bytes": 29436,
+      "width": 758,
+      "height": 261
+    },
+    "/posts/marginal_structural_models/BlaGly_equations.png": {
+      "path": "posts/marginal_structural_models/BlaGly_equations.png",
+      "xxh3": "9dfc517a8bcf9407",
+      "bytes": 46258,
+      "width": 583,
+      "height": 380
+    },
+    "/posts/marginal_structural_models/BlaGly_replication.png": {
+      "path": "posts/marginal_structural_models/BlaGly_replication.png",
+      "xxh3": "d8aacbf67fdf1a1a",
+      "bytes": 156983,
+      "width": 1031,
+      "height": 1047
+    },
+    "/posts/marginaleffects100/benchmark-speedup.png": {
+      "path": "posts/marginaleffects100/benchmark-speedup.png",
+      "xxh3": "4461465ec2b79078",
+      "bytes": 75498,
+      "width": 1500,
+      "height": 900
+    },
+    "benchmark-speedup.png": {
+      "path": "posts/marginaleffects100/benchmark-speedup.png",
+      "xxh3": "4461465ec2b79078",
+      "bytes": 75498,
+      "width": 1500,
+      "height": 900
+    },
+    "files/acmq_couverture.png": {
+      "path": "files/acmq_couverture.png",
+      "xxh3": "eb2177525fcd226e",
+      "bytes": 337260,
+      "width": 795,
+      "height": 1129
+    },
+    "files/model_to_meaning_cover.png": {
+      "path": "files/model_to_meaning_cover.png",
+      "xxh3": "b821153ac1663ef8",
+      "bytes": 405323,
+      "width": 840,
+      "height": 1236
+    },
+    "files/profile.png": {
+      "path": "files/profile.png",
+      "xxh3": "a573fe5f0c642674",
+      "bytes": 112026,
+      "width": 266,
+      "height": 317
+    },
+    "files/vincent.jpg": {
+      "path": "files/vincent.jpg",
+      "xxh3": "8476ec587b821aab",
+      "bytes": 831044,
+      "width": 2000,
+      "height": 3000
+    },
+    "fr/files/acmq_couverture.png": {
+      "path": "fr/files/acmq_couverture.png",
+      "xxh3": "eb2177525fcd226e",
+      "bytes": 337260,
+      "width": 795,
+      "height": 1129
+    },
+    "fr/files/model_to_meaning_cover.png": {
+      "path": "fr/files/model_to_meaning_cover.png",
+      "xxh3": "b821153ac1663ef8",
+      "bytes": 405323,
+      "width": 840,
+      "height": 1236
+    },
+    "posts/acmq_en_06_dag/seven_dags.png": {
+      "path": "posts/acmq_en_06_dag/seven_dags.png",
+      "xxh3": "3904de4437be5a64",
+      "bytes": 117753,
+      "width": 2979,
+      "height": 1677
+    },
+    "posts/dind/distill-preview.png": {
+      "path": "posts/dind/distill-preview.png",
+      "xxh3": "6127711cc0b2ea55",
+      "bytes": 45469,
+      "width": 1248,
+      "height": 768
+    },
+    "posts/dunning_kruger/dunning_kruger.png": {
+      "path": "posts/dunning_kruger/dunning_kruger.png",
+      "xxh3": "bd443192113e3c9a",
+      "bytes": 138561,
+      "width": 579,
+      "height": 556
+    },
+    "posts/marginal_structural_models/BlaGly_dag.png": {
+      "path": "posts/marginal_structural_models/BlaGly_dag.png",
+      "xxh3": "10b22accf389f6b2",
+      "bytes": 29436,
+      "width": 758,
+      "height": 261
+    },
+    "posts/marginal_structural_models/BlaGly_equations.png": {
+      "path": "posts/marginal_structural_models/BlaGly_equations.png",
+      "xxh3": "9dfc517a8bcf9407",
+      "bytes": 46258,
+      "width": 583,
+      "height": 380
+    },
+    "posts/marginal_structural_models/BlaGly_replication.png": {
+      "path": "posts/marginal_structural_models/BlaGly_replication.png",
+      "xxh3": "d8aacbf67fdf1a1a",
+      "bytes": 156983,
+      "width": 1031,
+      "height": 1047
+    },
+    "posts/marginaleffects100/benchmark-speedup.png": {
+      "path": "posts/marginaleffects100/benchmark-speedup.png",
+      "xxh3": "4461465ec2b79078",
+      "bytes": 75498,
+      "width": 1500,
+      "height": 900
+    }
+  }
+}

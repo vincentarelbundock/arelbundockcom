@@ -6,6 +6,7 @@
   echo: true,
   eval: true,
   results: "render",
+  "results-location": "statement",
   warning: true,
   message: true,
   error: false,
@@ -26,6 +27,8 @@
   "fig-subcaptions": none,
   "fig-layout-columns": auto,
   "fig-layout-rows": auto,
+  "tbl-caption": none,
+  "lst-caption": none,
   kind: auto,
   "fenced-chunks": true,
 )

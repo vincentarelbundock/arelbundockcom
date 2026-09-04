@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "fingerprint": 12955531259952371677,
-  "generation": "b3cb4b0a21ee17dd-1349cde127705c16",
+  "fingerprint": 16696001842781481872,
+  "generation": "e7b41d378041eb90-1349cde127705c16",
   "completed_store": {},
   "stabilized_chunks": [
     {
@@ -24,6 +24,7 @@
         "echo": false,
         "output": true,
         "results": "verbatim",
+        "results-location": "statement",
         "warning": true,
         "message": true,
         "placeholder": true,
@@ -38,6 +39,8 @@
         "fig-subcaptions": null,
         "fig-layout-columns": null,
         "fig-layout-rows": null,
+        "tbl-caption": null,
+        "lst-caption": null,
         "kind": null
       },
       "ordinal": 0,

@@ -85,6 +85,13 @@
       "width": 1031,
       "height": 1047
     },
+    "/posts/marginaleffects100/benchmark-speedup.png": {
+      "path": "posts/marginaleffects100/benchmark-speedup.png",
+      "xxh3": "4461465ec2b79078",
+      "bytes": 75498,
+      "width": 1500,
+      "height": 900
+    },
     "dunning_kruger.png": {
       "path": "posts/dunning_kruger/dunning_kruger.png",
       "xxh3": "bd443192113e3c9a",
@@ -175,6 +182,13 @@
       "bytes": 156983,
       "width": 1031,
       "height": 1047
+    },
+    "posts/marginaleffects100/benchmark-speedup.png": {
+      "path": "posts/marginaleffects100/benchmark-speedup.png",
+      "xxh3": "4461465ec2b79078",
+      "bytes": 75498,
+      "width": 1500,
+      "height": 900
     }
   }
 }

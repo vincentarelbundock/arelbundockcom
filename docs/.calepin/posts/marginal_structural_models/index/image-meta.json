@@ -85,6 +85,13 @@
       "width": 1031,
       "height": 1047
     },
+    "/posts/marginaleffects100/benchmark-speedup.png": {
+      "path": "posts/marginaleffects100/benchmark-speedup.png",
+      "xxh3": "4461465ec2b79078",
+      "bytes": 75498,
+      "width": 1500,
+      "height": 900
+    },
     "BlaGly_dag.png": {
       "path": "posts/marginal_structural_models/BlaGly_dag.png",
       "xxh3": "10b22accf389f6b2",
@@ -189,6 +196,13 @@
       "bytes": 156983,
       "width": 1031,
       "height": 1047
+    },
+    "posts/marginaleffects100/benchmark-speedup.png": {
+      "path": "posts/marginaleffects100/benchmark-speedup.png",
+      "xxh3": "4461465ec2b79078",
+      "bytes": 75498,
+      "width": 1500,
+      "height": 900
     }
   }
 }
