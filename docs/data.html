@@ -197,6 +197,9 @@
   --calepin-border: var(--calepin-border-width) solid var(--calepin-color-border);
   --calepin-topbar-height: 3.5rem;
   --calepin-sidebar-width: 12rem;
+  /* Right-hand table-of-contents column. Defaults to the sidebar width, so
+   * overriding --calepin-sidebar-width alone still resizes both columns. */
+  --calepin-toc-width: var(--calepin-sidebar-width);
   --calepin-shell-gap: 1.5rem;
   --calepin-shadow-card: 0 10px 30px color-mix(in srgb, var(--calepin-color-text) 8%, transparent);
   --calepin-focus-ring: 0 0 0 3px color-mix(in srgb, var(--calepin-color-focus) 28%, transparent);
@@ -1749,7 +1752,7 @@ body:has(.academic-document-main .calepin-sidefigure) .academic-document-main {
 
 
 
-<script id="calepin-website-source-data" type="application/json">"#import \"/.calepin/calepin.typ\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Data])\n#metadata((title: \"Data\", lang: \"en\", translation_key: \"data\")) <website-metadata>\n\n= Data\n- #link(\"https://github.com/vincentarelbundock/opic\")[Political Risk Insurance and Finance]:\n  This project aims to make available firm-level information about every\n  insurance contract issued, financing project initiated, and insurance\n  claim settled by the US Overseas Private Investment Corporation.\n- #link(\"https://osf.io/preprints/socarxiv/bms5n/\")[Central Bankers' speeches]:\n  A collection of 14601 speeches given by central bankers between 1997\n  and 2018. Collected in preparation for the article 'Adding rooms onto\n  a house we love: Central banking after the global financial crisis',\n  with Juliet Johnson and Vlad Portniaguine.\n- #link(\"http://vincentarelbundock.github.io/Rdatasets\")[Rdatasets]: A\n  collection of 2000+ datasets that were originally distributed\n  alongside the statistical software environment R and some of its\n  add-on packages. The goal is to make these data more broadly\n  accessible for teaching and statistical software development. Each\n  dataset is distributed in comma-separated values format, with detailed\n  html documentation.\n"</script>
+<script id="calepin-website-source-data" type="application/json">"#import \"/.calepin/calepin.typ\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Data])\n#metadata((title: \"Data\", lang: \"en\", translation_key: \"data\")) \u003cwebsite-metadata\u003e\n\n= Data\n- #link(\"https://github.com/vincentarelbundock/opic\")[Political Risk Insurance and Finance]:\n  This project aims to make available firm-level information about every\n  insurance contract issued, financing project initiated, and insurance\n  claim settled by the US Overseas Private Investment Corporation.\n- #link(\"https://osf.io/preprints/socarxiv/bms5n/\")[Central Bankers' speeches]:\n  A collection of 14601 speeches given by central bankers between 1997\n  and 2018. Collected in preparation for the article 'Adding rooms onto\n  a house we love: Central banking after the global financial crisis',\n  with Juliet Johnson and Vlad Portniaguine.\n- #link(\"http://vincentarelbundock.github.io/Rdatasets\")[Rdatasets]: A\n  collection of 2000+ datasets that were originally distributed\n  alongside the statistical software environment R and some of its\n  add-on packages. The goal is to make these data more broadly\n  accessible for teaching and statistical software development. Each\n  dataset is distributed in comma-separated values format, with detailed\n  html documentation.\n"</script>
 </head><body>
     <header class="academic-topbar calepin-site-topbar">
         <nav class="academic-nav calepin-site-nav" aria-label="Site">
@@ -1830,7 +1833,11 @@ body:has(.academic-document-main .calepin-sidefigure) .academic-document-main {
   const root = document.documentElement;
   const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   const storageKey = (button) => button.dataset.calepinThemeStorageKey || "calepin-theme";
-  const urlParam = (button) => button.dataset.calepinThemeParam || "";
+  // Matches theme-init.js's default so the two scripts agree on which URL
+  // param to honor when a theme omits `data-calepin-theme-param`: otherwise
+  // the init script paints the theme from `?theme=`, and the toggle button's
+  // own read (used to sync its label/icon) silently ignores it, flashing.
+  const urlParam = (button) => button.dataset.calepinThemeParam || "theme";
   const systemTheme = () => media && media.matches ? "dark" : "light";
 
   function readUrl(button) {
@@ -1987,14 +1994,11 @@ body:has(.academic-document-main .calepin-sidefigure) .academic-document-main {
       menu.appendChild(li);
     });
 
-    summary.addEventListener("click", () => {
-      const open = !picker.open;
-      closeAll(open ? picker : null);
-      picker.classList.toggle("is-open", open);
-      summary.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-
+    // The native <details> toggle owns the open state. While open, Pico's
+    // full-viewport summary::before overlay turns any outside click into a
+    // summary click, which closes the menu without reaching the page below.
     picker.addEventListener("toggle", () => {
+      if (picker.open) closeAll(picker);
       picker.classList.toggle("is-open", picker.open);
       summary.setAttribute("aria-expanded", picker.open ? "true" : "false");
     });

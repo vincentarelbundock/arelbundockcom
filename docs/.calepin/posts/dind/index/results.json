@@ -1,8 +1,8 @@
 {
-  "schema": 2,
-  "calepin_version": "0.0.56",
+  "schema": 3,
+  "calepin_version": "0.0.60",
   "input": "posts/dind/index.typ",
-  "generation": "ee072be3b15dfd16-1349cde127705c16",
+  "generation": "f548e07d13761da1-1349cde127705c16",
   "store": {},
   "chunks": {
     "chunk-1": {
@@ -12,12 +12,10 @@
       "status": "ok",
       "options": {
         "echo": false,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -47,12 +45,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -82,12 +78,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -117,12 +111,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -140,12 +132,20 @@
       },
       "items": [
         {
+          "type": "source",
+          "text": "dat = make_data()\n\n# empty plot window\nplot(0,\n     type = \"n\",\n     ylim = c(-8, 20),\n     xlim = c(1980, 2010),\n     xlab = \"\",\n     ylab = \"Outcome variable\")"
+        },
+        {
           "type": "display",
           "data": {
             "image/svg+xml": {
               "path": "/.calepin/posts/dind/index/figures/chunk-4.svg"
             }
           }
+        },
+        {
+          "type": "source",
+          "text": "\n# one line per firm\nfor (i in 1:1000) {\n  lines(x   = dat[unit==i]$year,\n        y   = dat[unit==i]$dep_var,\n        col = adjustcolor(\"grey\", alpha=.1))\n}"
         },
         {
           "type": "display",
@@ -157,7 +157,7 @@
         },
         {
           "type": "source",
-          "text": "dat = make_data()\n\n# empty plot window\nplot(0,\n     type = \"n\",\n     ylim = c(-8, 20),\n     xlim = c(1980, 2010),\n     xlab = \"\",\n     ylab = \"Outcome variable\")\n\n# one line per firm\nfor (i in 1:1000) {\n  lines(x   = dat[unit==i]$year,\n        y   = dat[unit==i]$dep_var,\n        col = adjustcolor(\"grey\", alpha=.1))\n}\n\n# means by treatment cohort\ncohorts = dat[, .(dep_var = mean(dep_var)), by=.(cohort_year, year)]\n\nyears <- c(\n  \"#CC6677\" = 1986,\n  \"#332288\" = 1992,\n  \"#DDCC77\" = 1998,\n  \"#117733\" = 2004\n) \n\nfor (y in years) {\n  abline(v   = y,\n         col = names(years)[years==y],\n         lwd = 3)\n  lines(x   = cohorts[cohort_year==y]$year,\n        y   = cohorts[cohort_year==y]$dep_var,\n        col = names(years)[years==y],\n        lwd = 3)\n}"
+          "text": "\n# means by treatment cohort\ncohorts = dat[, .(dep_var = mean(dep_var)), by=.(cohort_year, year)]\n\nyears <- c(\n  \"#CC6677\" = 1986,\n  \"#332288\" = 1992,\n  \"#DDCC77\" = 1998,\n  \"#117733\" = 2004\n) \n\nfor (y in years) {\n  abline(v   = y,\n         col = names(years)[years==y],\n         lwd = 3)\n  lines(x   = cohorts[cohort_year==y]$year,\n        y   = cohorts[cohort_year==y]$dep_var,\n        col = names(years)[years==y],\n        lwd = 3)\n}"
         },
         {
           "type": "display",
@@ -176,12 +176,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -205,7 +203,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "Key: <unit, year>\n       state  year  unit   unit_fe        mu    year_fe cohort_year       error\n       <int> <int> <int>     <num>     <num>      <num>       <num>       <num>\n    1:     6  1980     1 -1.417197 0.1374545 -1.3580499        2004 -0.07519122\n    2:     6  1981     1 -1.417197 0.1374545 -0.3608727        2004  0.30984150\n    3:     6  1982     1 -1.417197 0.1374545 -1.2235355        2004 -0.06593915\n    4:     6  1983     1 -1.417197 0.1374545  1.4031991        2004 -0.30330399\n    5:     6  1984     1 -1.417197 0.1374545 -0.9009871        2004  0.06370896\n   ---                                                                         \n23996:    10  1999  1000  1.370580 0.4780503 -1.1471077        1998  0.49442966\n23997:    10  2000  1000  1.370580 0.4780503 -0.5022661        1998 -0.23497044\n23998:    10  2001  1000  1.370580 0.4780503 -0.3010575        1998  0.55013550\n23999:    10  2002  1000  1.370580 0.4780503  1.1113182        1998 -0.70267427\n24000:    10  2003  1000  1.370580 0.4780503  1.1865747        1998 -0.44038857\n       treat       tau   tau_cum    dep_var rel_year\n       <num>     <num>     <num>      <num>    <num>\n    1:     0 0.0000000 0.0000000 -2.8504377      -24\n    2:     0 0.0000000 0.0000000 -1.4682278      -23\n    3:     0 0.0000000 0.0000000 -2.7066712      -22\n    4:     0 0.0000000 0.0000000 -0.3173014      -21\n    5:     0 0.0000000 0.0000000 -2.2544747      -20\n   ---                                              \n23996:     1 0.4780503 0.9561006  1.6740026        1\n23997:     1 0.4780503 1.4341509  2.0674944        2\n23998:     1 0.4780503 1.9122012  3.5318592        3\n23999:     1 0.4780503 2.3902515  4.1694755        4\n24000:     1 0.4780503 2.8683018  4.9850680        5"
+          "text": "Key: <unit, year>\n       state  year  unit     unit_fe        mu    year_fe cohort_year\n       <int> <int> <int>       <num>     <num>      <num>       <num>\n    1:    11  1980     1 -0.04631847 0.4615441  0.2959346        1986\n    2:    11  1981     1 -0.04631847 0.4615441 -1.0652574        1986\n    3:    11  1982     1 -0.04631847 0.4615441 -0.3628674        1986\n    4:    11  1983     1 -0.04631847 0.4615441 -0.1634250        1986\n    5:    11  1984     1 -0.04631847 0.4615441  1.0544857        1986\n   ---                                                               \n23996:    31  1999  1000 -0.05591745 0.1891050 -0.1626917        1992\n23997:    31  2000  1000 -0.05591745 0.1891050 -0.1442567        1992\n23998:    31  2001  1000 -0.05591745 0.1891050 -0.3652008        1992\n23999:    31  2002  1000 -0.05591745 0.1891050 -0.1195964        1992\n24000:    31  2003  1000 -0.05591745 0.1891050  0.8530383        1992\n             error treat      tau  tau_cum    dep_var rel_year\n             <num> <num>    <num>    <num>      <num>    <num>\n    1: -0.47852364     0 0.000000 0.000000 -0.2289076       -6\n    2:  0.84156247     0 0.000000 0.000000 -0.2700134       -5\n    3: -0.03442815     0 0.000000 0.000000 -0.4436141       -4\n    4: -0.44210733     0 0.000000 0.000000 -0.6518508       -3\n    5: -0.14797137     0 0.000000 0.000000  0.8601959       -2\n   ---                                                        \n23996:  0.74896593     1 0.189105 1.512840  2.0431968        7\n23997:  0.42331233     1 0.189105 1.701945  1.9250833        8\n23998:  0.08581866     1 0.189105 1.891050  1.5557506        9\n23999: -0.36823398     1 0.189105 2.080155  1.5364073       10\n24000:  0.02637994     1 0.189105 2.269260  3.0927610       11"
         },
         {
           "type": "source",
@@ -214,7 +212,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "Key: <unit, year>\nIndex: <cohort_year>\n       state  year  unit   unit_fe        mu    year_fe cohort_year       error\n       <int> <int> <int>     <num>     <num>      <num>       <num>       <num>\n    1:     6  1980     1 -1.417197 0.1374545 -1.3580499        2004 -0.07519122\n    2:     6  1981     1 -1.417197 0.1374545 -0.3608727        2004  0.30984150\n    3:     6  1982     1 -1.417197 0.1374545 -1.2235355        2004 -0.06593915\n    4:     6  1983     1 -1.417197 0.1374545  1.4031991        2004 -0.30330399\n    5:     6  1984     1 -1.417197 0.1374545 -0.9009871        2004  0.06370896\n   ---                                                                         \n23996:    10  1999  1000  1.370580 0.4780503 -1.1471077        1998  0.49442966\n23997:    10  2000  1000  1.370580 0.4780503 -0.5022661        1998 -0.23497044\n23998:    10  2001  1000  1.370580 0.4780503 -0.3010575        1998  0.55013550\n23999:    10  2002  1000  1.370580 0.4780503  1.1113182        1998 -0.70267427\n24000:    10  2003  1000  1.370580 0.4780503  1.1865747        1998 -0.44038857\n       treat       tau   tau_cum    dep_var rel_year\n       <num>     <num>     <num>      <num>   <fctr>\n    1:     0 0.0000000 0.0000000 -2.8504377      -24\n    2:     0 0.0000000 0.0000000 -1.4682278      -23\n    3:     0 0.0000000 0.0000000 -2.7066712      -22\n    4:     0 0.0000000 0.0000000 -0.3173014      -21\n    5:     0 0.0000000 0.0000000 -2.2544747      -20\n   ---                                              \n23996:     1 0.4780503 0.9561006  1.6740026        1\n23997:     1 0.4780503 1.4341509  2.0674944        2\n23998:     1 0.4780503 1.9122012  3.5318592        3\n23999:     1 0.4780503 2.3902515  4.1694755        4\n24000:     1 0.4780503 2.8683018  4.9850680        5"
+          "text": "Key: <unit, year>\nIndex: <cohort_year>\n       state  year  unit     unit_fe        mu    year_fe cohort_year\n       <int> <int> <int>       <num>     <num>      <num>       <num>\n    1:    11  1980     1 -0.04631847 0.4615441  0.2959346        1986\n    2:    11  1981     1 -0.04631847 0.4615441 -1.0652574        1986\n    3:    11  1982     1 -0.04631847 0.4615441 -0.3628674        1986\n    4:    11  1983     1 -0.04631847 0.4615441 -0.1634250        1986\n    5:    11  1984     1 -0.04631847 0.4615441  1.0544857        1986\n   ---                                                               \n23996:    31  1999  1000 -0.05591745 0.1891050 -0.1626917        1992\n23997:    31  2000  1000 -0.05591745 0.1891050 -0.1442567        1992\n23998:    31  2001  1000 -0.05591745 0.1891050 -0.3652008        1992\n23999:    31  2002  1000 -0.05591745 0.1891050 -0.1195964        1992\n24000:    31  2003  1000 -0.05591745 0.1891050  0.8530383        1992\n             error treat      tau  tau_cum    dep_var rel_year\n             <num> <num>    <num>    <num>      <num>   <fctr>\n    1: -0.47852364     0 0.000000 0.000000 -0.2289076       -6\n    2:  0.84156247     0 0.000000 0.000000 -0.2700134       -5\n    3: -0.03442815     0 0.000000 0.000000 -0.4436141       -4\n    4: -0.44210733     0 0.000000 0.000000 -0.6518508       -3\n    5: -0.14797137     0 0.000000 0.000000  0.8601959       -2\n   ---                                                        \n23996:  0.74896593     1 0.189105 1.512840  2.0431968        7\n23997:  0.42331233     1 0.189105 1.701945  1.9250833        8\n23998:  0.08581866     1 0.189105 1.891050  1.5557506        9\n23999: -0.36823398     1 0.189105 2.080155  1.5364073       10\n24000:  0.02637994     1 0.189105 2.269260  3.0927610       11"
         },
         {
           "type": "source",
@@ -234,12 +232,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -257,6 +253,10 @@
       },
       "items": [
         {
+          "type": "source",
+          "text": "# event study estimates\nplot(x    = out$term,\n     y    = out$estimate, \n     pch=20,\n     xlim = c(-5, 5),\n     ylim = c(-.5, 1.5),\n     xlab = \"Relative time\",\n     ylab = \"Estimate\")"
+        },
+        {
           "type": "display",
           "data": {
             "image/svg+xml": {
@@ -266,7 +266,7 @@
         },
         {
           "type": "source",
-          "text": "# event study estimates\nplot(x    = out$term,\n     y    = out$estimate, \n     pch=20,\n     xlim = c(-5, 5),\n     ylim = c(-.5, 1.5),\n     xlab = \"Relative time\",\n     ylab = \"Estimate\")\n\n# truth\ntruth = data.table(term=-5:5)\ntruth[, estimate := fifelse(term >= 0, (term + 1) * .3, 0)]"
+          "text": "\n# truth\ntruth = data.table(term=-5:5)\ntruth[, estimate := fifelse(term >= 0, (term + 1) * .3, 0)]"
         },
         {
           "type": "stream",

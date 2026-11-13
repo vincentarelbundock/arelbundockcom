@@ -1,8 +1,8 @@
 {
-  "schema": 2,
-  "calepin_version": "0.0.56",
+  "schema": 3,
+  "calepin_version": "0.0.60",
   "input": "posts/conformal/index.typ",
-  "generation": "2148a4479eb47e05-1349cde127705c16",
+  "generation": "1f635cc91a67ca52-1349cde127705c16",
   "store": {},
   "chunks": {
     "chunk-1": {
@@ -12,12 +12,10 @@
       "status": "ok",
       "options": {
         "echo": false,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -47,12 +45,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": false,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -71,7 +67,11 @@
       "items": [
         {
           "type": "source",
-          "text": "library(ggplot2)\nlibrary(insight)\nlibrary(quantreg)\nlibrary(patchwork)\nlibrary(marginaleffects)"
+          "text": "library(ggplot2)"
+        },
+        {
+          "type": "source",
+          "text": "library(insight)\nlibrary(quantreg)\nlibrary(patchwork)\nlibrary(marginaleffects)"
         },
         {
           "type": "diagnostic",
@@ -87,12 +87,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -122,12 +120,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -151,7 +147,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] -2.046444  1.983394"
+          "text": "[1] -1.992641  1.969151"
         },
         {
           "type": "source",
@@ -160,7 +156,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1]  7.59690 12.43416"
+          "text": "[1]  7.682311 12.376328"
         },
         {
           "type": "source",
@@ -169,7 +165,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] -20.49688  23.07632"
+          "text": "[1] -26.66437  23.99135"
         }
       ]
     },
@@ -180,12 +176,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -209,7 +203,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.95061"
+          "text": "[1] 0.949978"
         },
         {
           "type": "source",
@@ -218,7 +212,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.949976"
+          "text": "[1] 0.950312"
         },
         {
           "type": "source",
@@ -227,7 +221,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.950285"
+          "text": "[1] 0.950389"
         },
         {
           "type": "source",
@@ -236,7 +230,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.901088"
+          "text": "[1] 0.899987"
         }
       ]
     },
@@ -247,12 +241,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -282,12 +274,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": false,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -317,12 +307,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": false,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -353,7 +341,7 @@
         },
         {
           "type": "diagnostic",
-          "text": "Removed 5 rows containing missing values or values outside the scale range\n(`geom_ribbon()`).\nRemoved 5 rows containing missing values or values outside the scale range\n(`geom_ribbon()`).\nRemoved 5 rows containing missing values or values outside the scale range\n(`geom_point()`).\nRemoved 5 rows containing missing values or values outside the scale range\n(`geom_line()`).",
+          "text": "Warning: Removed 5 rows containing missing values or values outside the scale range\n(`geom_ribbon()`).\nWarning: Removed 5 rows containing missing values or values outside the scale range\n(`geom_ribbon()`).\nWarning: Removed 5 rows containing missing values or values outside the scale range\n(`geom_point()`).\nWarning: Removed 5 rows containing missing values or values outside the scale range\n(`geom_line()`).",
           "level": "warning"
         }
       ]
@@ -365,12 +353,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -414,12 +400,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -449,12 +433,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -492,12 +474,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": false,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",

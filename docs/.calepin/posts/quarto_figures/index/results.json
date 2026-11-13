@@ -1,8 +1,8 @@
 {
-  "schema": 2,
-  "calepin_version": "0.0.56",
+  "schema": 3,
+  "calepin_version": "0.0.60",
   "input": "posts/quarto_figures/index.typ",
-  "generation": "0144a78b4b98afc3-1349cde127705c16",
+  "generation": "91b090dcc9ddf5cd-1349cde127705c16",
   "store": {},
   "chunks": {
     "chunk-1": {
@@ -12,12 +12,10 @@
       "status": "ok",
       "options": {
         "echo": false,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -47,12 +45,10 @@
       "status": "skipped",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -77,12 +73,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -112,12 +106,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",

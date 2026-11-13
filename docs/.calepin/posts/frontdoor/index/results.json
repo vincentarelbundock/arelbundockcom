@@ -1,8 +1,8 @@
 {
-  "schema": 2,
-  "calepin_version": "0.0.56",
+  "schema": 3,
+  "calepin_version": "0.0.60",
   "input": "posts/frontdoor/index.typ",
-  "generation": "546b4c8da1aaaec8-1349cde127705c16",
+  "generation": "d0d6b363e4de24bd-1349cde127705c16",
   "store": {},
   "chunks": {
     "chunk-1": {
@@ -12,12 +12,10 @@
       "status": "ok",
       "options": {
         "echo": false,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -47,12 +45,10 @@
       "status": "ok",
       "options": {
         "echo": false,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": false,
-        "placeholder": true,
         "fig-width": "80%",
         "fig-height": null,
         "fig-align": "center",
@@ -71,7 +67,11 @@
       "items": [
         {
           "type": "source",
-          "text": "library(ggdag)\n#theme_set(theme_dag_blank())\nco = read.table(header = TRUE, text = \"\n  x y name\n  0 0 X\n  1 0 Z\n  2 0 Y\n  1 1 U\")\nd = dagify(\n  X ~ U,\n  Z ~ X,\n  Y ~ Z,\n  Y ~ U,\n  coords = co)\nggdag(d)"
+          "text": "library(ggdag)"
+        },
+        {
+          "type": "source",
+          "text": "#theme_set(theme_dag_blank())\nco = read.table(header = TRUE, text = \"\n  x y name\n  0 0 X\n  1 0 Z\n  2 0 Y\n  1 1 U\")\nd = dagify(\n  X ~ U,\n  Z ~ X,\n  Y ~ Z,\n  Y ~ U,\n  coords = co)\nggdag(d)"
         },
         {
           "type": "display",
@@ -95,12 +95,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": false,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -130,12 +128,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -165,12 +161,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -200,12 +194,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -240,12 +232,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "typst",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -283,12 +273,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -341,12 +329,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -381,12 +367,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",

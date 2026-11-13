@@ -1,8 +1,8 @@
 {
-  "schema": 2,
-  "calepin_version": "0.0.56",
+  "schema": 3,
+  "calepin_version": "0.0.60",
   "input": "posts/datatable_rowwise/index.typ",
-  "generation": "4652a4937198156e-1349cde127705c16",
+  "generation": "42a3d323451f0267-1349cde127705c16",
   "store": {},
   "chunks": {
     "chunk-1": {
@@ -12,12 +12,10 @@
       "status": "ok",
       "options": {
         "echo": false,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -47,12 +45,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -82,12 +78,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -122,12 +116,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -157,12 +149,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -215,12 +205,10 @@
       "status": "ok",
       "options": {
         "echo": false,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": false,
         "message": false,
-        "placeholder": true,
         "fig-width": "50%",
         "fig-height": null,
         "fig-align": "center",
@@ -239,7 +227,11 @@
       "items": [
         {
           "type": "source",
-          "text": "library(ggdag)\ndag<- dagify(y ~ x,\n             z ~ x + y,\n             exposure = \"x\",\n             outcome = \"y\")\nggdag(dag)+theme_dag()"
+          "text": "library(ggdag)"
+        },
+        {
+          "type": "source",
+          "text": "dag<- dagify(y ~ x,\n             z ~ x + y,\n             exposure = \"x\",\n             outcome = \"y\")\nggdag(dag)+theme_dag()"
         },
         {
           "type": "display",
@@ -263,12 +255,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -298,12 +288,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -347,12 +335,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -387,12 +373,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -427,12 +411,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -467,12 +449,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -516,12 +496,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -556,12 +534,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -585,7 +561,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "Unit: seconds\n    expr      min       lq     mean   median       uq      max neval cld\n f_map() 1.171960 1.299084 1.501544 1.426208 1.666335 1.906463     3   a\n  f_by() 1.521075 2.030047 3.182368 2.539019 4.013014 5.487008     3   a"
+          "text": "Unit: seconds\n    expr      min       lq     mean   median       uq      max neval cld\n f_map() 1.630971 1.927485 2.516208 2.223999 2.958826 3.693652     3   a\n  f_by() 1.756929 2.676538 4.098303 3.596147 5.268990 6.941833     3   a"
         }
       ]
     }

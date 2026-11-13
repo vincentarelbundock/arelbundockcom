@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "fingerprint": 16696001842781481872,
-  "generation": "e7b41d378041eb90-1349cde127705c16",
+  "fingerprint": 1677932869087825521,
+  "generation": "1749370deaee8e71-1349cde127705c16",
   "completed_store": {},
   "stabilized_chunks": [
     {
@@ -22,12 +22,10 @@
       },
       "display_options": {
         "echo": false,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",

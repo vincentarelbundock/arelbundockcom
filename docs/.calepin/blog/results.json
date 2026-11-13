@@ -1,8 +1,8 @@
 {
-  "schema": 2,
-  "calepin_version": "0.0.56",
+  "schema": 3,
+  "calepin_version": "0.0.60",
   "input": "blog.typ",
-  "generation": "11c8c95b3f40398c-1349cde127705c16",
+  "generation": "e9a25ccdd2486c19-1349cde127705c16",
   "store": {},
   "chunks": {}
 }

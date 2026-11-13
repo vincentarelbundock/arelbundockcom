@@ -1,8 +1,8 @@
 {
-  "schema": 2,
-  "calepin_version": "0.0.56",
+  "schema": 3,
+  "calepin_version": "0.0.60",
   "input": "posts/declare_design/index.typ",
-  "generation": "0523c9571cb76d61-1349cde127705c16",
+  "generation": "b8df7c70d128990b-1349cde127705c16",
   "store": {},
   "chunks": {
     "chunk-1": {
@@ -12,12 +12,10 @@
       "status": "ok",
       "options": {
         "echo": false,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -47,12 +45,10 @@
       "status": "ok",
       "options": {
         "echo": false,
-        "output": true,
         "results": "hide",
         "results-location": "statement",
         "warning": false,
         "message": false,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -87,12 +83,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": false,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -111,7 +105,11 @@
       "items": [
         {
           "type": "source",
-          "text": "library(DeclareDesign)\nlibrary(tidyverse)\nset.seed(924033)\n\npopulation = declare_population(\n  N = 100, \n  e = rnorm(N),\n  W = rnorm(N))"
+          "text": "library(DeclareDesign)"
+        },
+        {
+          "type": "source",
+          "text": "library(tidyverse)\nset.seed(924033)\n\npopulation = declare_population(\n  N = 100, \n  e = rnorm(N),\n  W = rnorm(N))"
         },
         {
           "type": "diagnostic",
@@ -127,12 +125,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -167,12 +163,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -202,12 +196,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -242,12 +234,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -282,12 +272,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -322,12 +310,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -357,12 +343,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -386,7 +370,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 5 secs. Diagnosand estimates with bootstrapped standard errors in parentheses (100 replicates).\n\n Design Inquiry Estimator Term N Sims Mean Estimand Mean Estimate   Bias\n design inquiry estimator    Z    500          0.31          0.31  -0.00\n                                             (0.00)        (0.02) (0.02)\n SD Estimate   RMSE  Power Coverage\n        0.30   0.30   0.19     0.94\n      (0.01) (0.01) (0.02)   (0.01)"
+          "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 6 secs. Diagnosand estimates with bootstrapped standard errors in parentheses (100 replicates).\n\n Design Inquiry Estimator Term N Sims Mean Estimand Mean Estimate   Bias\n design inquiry estimator    Z    500          0.31          0.31  -0.00\n                                             (0.00)        (0.02) (0.02)\n SD Estimate   RMSE  Power Coverage\n        0.30   0.30   0.19     0.94\n      (0.01) (0.01) (0.02)   (0.01)"
         }
       ]
     },
@@ -397,12 +381,10 @@
       "status": "skipped",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -427,12 +409,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -456,7 +436,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 5 secs. Diagnosand estimates with bootstrapped standard errors in parentheses (100 replicates).\n\n Design Inquiry Estimator Term N Sims Mean Estimand Mean Estimate   Bias\n design inquiry        LM    Z    500          0.31          0.32   0.01\n                                             (0.00)        (0.01) (0.01)\n design inquiry   LM w/ W    Z    500          0.31          0.32   0.01\n                                             (0.00)        (0.01) (0.01)\n SD Estimate   RMSE  Power Coverage\n        0.28   0.28   0.20     0.96\n      (0.01) (0.01) (0.02)   (0.01)\n        0.20   0.20   0.33     0.94\n      (0.01) (0.01) (0.02)   (0.01)"
+          "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 10 secs. Diagnosand estimates with bootstrapped standard errors in parentheses (100 replicates).\n\n Design Inquiry Estimator Term N Sims Mean Estimand Mean Estimate   Bias\n design inquiry        LM    Z    500          0.31          0.32   0.01\n                                             (0.00)        (0.01) (0.01)\n design inquiry   LM w/ W    Z    500          0.31          0.32   0.01\n                                             (0.00)        (0.01) (0.01)\n SD Estimate   RMSE  Power Coverage\n        0.28   0.28   0.20     0.96\n      (0.01) (0.01) (0.02)   (0.01)\n        0.20   0.20   0.33     0.94\n      (0.01) (0.01) (0.02)   (0.01)"
         }
       ]
     },
@@ -467,12 +447,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -502,12 +480,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -537,12 +513,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -572,12 +546,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -607,12 +579,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": false,
-        "placeholder": true,
         "fig-width": "100%",
         "fig-height": null,
         "fig-align": "center",
@@ -655,12 +625,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -704,12 +672,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -739,12 +705,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -779,12 +743,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -814,12 +776,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "100%",
         "fig-height": null,
         "fig-align": "center",
@@ -857,12 +817,10 @@
       "status": "skipped",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -887,12 +845,10 @@
       "status": "skipped",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",

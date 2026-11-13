@@ -1,8 +1,8 @@
 {
-  "schema": 2,
-  "calepin_version": "0.0.56",
+  "schema": 3,
+  "calepin_version": "0.0.60",
   "input": "posts/dunning_kruger/index.typ",
-  "generation": "42038fc89db25c2d-1349cde127705c16",
+  "generation": "35ce69b27eb4b43f-1349cde127705c16",
   "store": {},
   "chunks": {
     "chunk-1": {
@@ -12,12 +12,10 @@
       "status": "ok",
       "options": {
         "echo": false,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -47,12 +45,10 @@
       "status": "ok",
       "options": {
         "echo": false,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "50%",
         "fig-height": null,
         "fig-align": "center",
@@ -87,12 +83,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -122,12 +116,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -165,12 +157,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -200,12 +190,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -223,12 +211,20 @@
       },
       "items": [
         {
+          "type": "source",
+          "text": "plot(\n  x    = dat$x,\n  y    = dat$Skill,\n  type = \"b\",\n  xaxt = \"n\",\n  xlab = \"Skill\",\n  ylab = \"Percentiles\")"
+        },
+        {
           "type": "display",
           "data": {
             "image/svg+xml": {
               "path": "/.calepin/posts/dunning_kruger/index/figures/chunk-6.svg"
             }
           }
+        },
+        {
+          "type": "source",
+          "text": "lines(\n  x    = dat$x,\n  y    = dat$Perception,\n  type = \"b\",\n  col  = \"red\")"
         },
         {
           "type": "display",
@@ -239,12 +235,20 @@
           }
         },
         {
+          "type": "source",
+          "text": "axis(1, at=c(1, 2, 3, 4), labels=c(\"Q1\", \"Q2\", \"Q3\", \"Q4\"), las=1)"
+        },
+        {
           "type": "display",
           "data": {
             "image/svg+xml": {
               "path": "/.calepin/posts/dunning_kruger/index/figures/chunk-6-3.svg"
             }
           }
+        },
+        {
+          "type": "source",
+          "text": "text(3, 70, labels=\"Actual\")"
         },
         {
           "type": "display",
@@ -256,7 +260,7 @@
         },
         {
           "type": "source",
-          "text": "plot(\n  x    = dat$x,\n  y    = dat$Skill,\n  type = \"b\",\n  xaxt = \"n\",\n  xlab = \"Skill\",\n  ylab = \"Percentiles\")\nlines(\n  x    = dat$x,\n  y    = dat$Perception,\n  type = \"b\",\n  col  = \"red\")\naxis(1, at=c(1, 2, 3, 4), labels=c(\"Q1\", \"Q2\", \"Q3\", \"Q4\"), las=1) \ntext(3, 70, labels=\"Actual\")\ntext(3.5, 58, labels=\"Perceived\", col=\"red\")"
+          "text": "text(3.5, 58, labels=\"Perceived\", col=\"red\")"
         },
         {
           "type": "display",

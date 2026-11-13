@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "fingerprint": 91382109164842947,
-  "generation": "0144a78b4b98afc3-1349cde127705c16",
+  "fingerprint": 10498050009354597837,
+  "generation": "91b090dcc9ddf5cd-1349cde127705c16",
   "completed_store": {},
   "stabilized_chunks": [
     {
@@ -22,12 +22,10 @@
       },
       "display_options": {
         "echo": false,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -64,12 +62,10 @@
       },
       "display_options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -106,12 +102,10 @@
       },
       "display_options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -148,12 +142,10 @@
       },
       "display_options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",

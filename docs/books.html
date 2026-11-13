@@ -197,6 +197,9 @@
   --calepin-border: var(--calepin-border-width) solid var(--calepin-color-border);
   --calepin-topbar-height: 3.5rem;
   --calepin-sidebar-width: 12rem;
+  /* Right-hand table-of-contents column. Defaults to the sidebar width, so
+   * overriding --calepin-sidebar-width alone still resizes both columns. */
+  --calepin-toc-width: var(--calepin-sidebar-width);
   --calepin-shell-gap: 1.5rem;
   --calepin-shadow-card: 0 10px 30px color-mix(in srgb, var(--calepin-color-text) 8%, transparent);
   --calepin-focus-ring: 0 0 0 3px color-mix(in srgb, var(--calepin-color-focus) 28%, transparent);
@@ -1749,7 +1752,7 @@ body:has(.academic-document-main .calepin-sidefigure) .academic-document-main {
 
 
 
-<script id="calepin-website-source-data" type="application/json">"#import \"/.calepin/calepin.typ\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Books])\n#metadata((title: \"Books\", lang: \"en\", translation_key: \"books\")) <website-metadata>\n\n= Books\n== Model to Meaning\n<model-to-meaning>\n#figure(image(\"/files/model_to_meaning_cover.png\", width: 14em, alt: \"Model to Meaning cover\"),\n  caption: [\n    Model to Meaning cover\n  ]\n)\n\n#emph[How to Interpret Statistical Models in R and Python]\n\nArel-Bundock, Vincent. 2026. CRC Press.\n#link(\"https://www.routledge.com/9781032908724\")[Available in print from Routledge.]\n\n#link(\"https://marginaleffects.com\")[Free HTML version at marginaleffects.com]\n\nOur world is complex. To make sense of it, data analysts routinely fit\nsophisticated statistical or machine learning models. Interpreting the\nresults produced by such models can be challenging, and researchers\noften struggle to communicate their findings to colleagues and\nstakeholders.\n\nThis book presents a simple but powerful conceptual framework to help\nanalysts make sense of complex models. It offers detailed tutorials on\n`marginaleffects`, a free software library for R and Python that can\ncompute and plot predictions, comparisons (contrasts, risk ratios,\netc.), slopes, and conduct hypothesis and equivalence tests for\n#link(\"https://marginaleffects.com/bonus/supported_models.html\")[over 100 different types of models].\n\n- #link(\"https://marginaleffects.com/data/model_to_meaning_r_scripts.zip\")[Full R scripts for the book]\n- #link(\"https://marginaleffects.com/chapters/python.html\")[Python code]\n- #link(\"https://marginaleffects.com/bonus/get_started.html\")[Quick Start vignette]\n- #link(\"https://www.jstatsoft.org/article/view/v111i09\")[Journal of Statistical Software article (open access)]\n- #link(\"https://github.com/vincentarelbundock/marginaleffects-SKILL\")[LLM-friendly documentation]\n\nAuthor royalties are donated to the\n#link(\"https://www.nwsm.info/\")[Native Women's Shelter of Montreal] and\nthe\n#link(\"https://www.againstmalaria.com/\")[Against Malaria Foundation].\n\n== Analyse Causale et Methodes Quantitatives\n<analyse-causale-et-methodes-quantitatives>\n#figure(image(\"/files/acmq_couverture.png\", width: 14em, alt: \"ACMQ cover\"),\n  caption: [\n    ACMQ cover\n  ]\n)\n\n#emph[Une introduction avec R, Stata et SPSS]\n\nThis French-language textbook introduces causal analysis and\nquantitative methods for social science. It covers descriptive\nstatistics, causal inference (Neyman-Rubin framework, DAGs), common\nbiases, and strategies to address them, with complete code examples in\nR, Stata, and SPSS.\n\n- #link(\"https://www.pum.umontreal.ca/catalogue/analyse_causale_et_methodes_quantitatives\")[Free electronic version]\n- #link(\"https://www.leslibraires.ca/livres/analyse-causale-et-methodes-quantitatives-une-vincent-arel-bundock-9782760643215.html\")[Paper version]\n- #link(\"https://youtube.com/playlist?list=PLwV5Cyu4EJ1BviLt-nWJFSTjW30Tawv2R\")[Video lectures on Youtube (13 hours)]\n- #link(\"https://github.com/vincentarelbundock/ACMQ\")[Slides and exercises]\n"</script>
+<script id="calepin-website-source-data" type="application/json">"#import \"/.calepin/calepin.typ\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Books])\n#metadata((title: \"Books\", lang: \"en\", translation_key: \"books\")) \u003cwebsite-metadata\u003e\n\n= Books\n== Model to Meaning\n\u003cmodel-to-meaning\u003e\n#figure(image(\"/files/model_to_meaning_cover.png\", width: 14em, alt: \"Model to Meaning cover\"),\n  caption: [\n    Model to Meaning cover\n  ]\n)\n\n#emph[How to Interpret Statistical Models in R and Python]\n\nArel-Bundock, Vincent. 2026. CRC Press.\n#link(\"https://www.routledge.com/9781032908724\")[Available in print from Routledge.]\n\n#link(\"https://marginaleffects.com\")[Free HTML version at marginaleffects.com]\n\nOur world is complex. To make sense of it, data analysts routinely fit\nsophisticated statistical or machine learning models. Interpreting the\nresults produced by such models can be challenging, and researchers\noften struggle to communicate their findings to colleagues and\nstakeholders.\n\nThis book presents a simple but powerful conceptual framework to help\nanalysts make sense of complex models. It offers detailed tutorials on\n`marginaleffects`, a free software library for R and Python that can\ncompute and plot predictions, comparisons (contrasts, risk ratios,\netc.), slopes, and conduct hypothesis and equivalence tests for\n#link(\"https://marginaleffects.com/bonus/supported_models.html\")[over 100 different types of models].\n\n- #link(\"https://marginaleffects.com/data/model_to_meaning_r_scripts.zip\")[Full R scripts for the book]\n- #link(\"https://marginaleffects.com/chapters/python.html\")[Python code]\n- #link(\"https://marginaleffects.com/bonus/get_started.html\")[Quick Start vignette]\n- #link(\"https://www.jstatsoft.org/article/view/v111i09\")[Journal of Statistical Software article (open access)]\n- #link(\"https://github.com/vincentarelbundock/marginaleffects-SKILL\")[LLM-friendly documentation]\n\nAuthor royalties are donated to the\n#link(\"https://www.nwsm.info/\")[Native Women's Shelter of Montreal] and\nthe\n#link(\"https://www.againstmalaria.com/\")[Against Malaria Foundation].\n\n== Analyse Causale et Methodes Quantitatives\n\u003canalyse-causale-et-methodes-quantitatives\u003e\n#figure(image(\"/files/acmq_couverture.png\", width: 14em, alt: \"ACMQ cover\"),\n  caption: [\n    ACMQ cover\n  ]\n)\n\n#emph[Une introduction avec R, Stata et SPSS]\n\nThis French-language textbook introduces causal analysis and\nquantitative methods for social science. It covers descriptive\nstatistics, causal inference (Neyman-Rubin framework, DAGs), common\nbiases, and strategies to address them, with complete code examples in\nR, Stata, and SPSS.\n\n- #link(\"https://www.pum.umontreal.ca/catalogue/analyse_causale_et_methodes_quantitatives\")[Free electronic version]\n- #link(\"https://www.leslibraires.ca/livres/analyse-causale-et-methodes-quantitatives-une-vincent-arel-bundock-9782760643215.html\")[Paper version]\n- #link(\"https://youtube.com/playlist?list=PLwV5Cyu4EJ1BviLt-nWJFSTjW30Tawv2R\")[Video lectures on Youtube (13 hours)]\n- #link(\"https://github.com/vincentarelbundock/ACMQ\")[Slides and exercises]\n"</script>
 </head><body>
     <header class="academic-topbar calepin-site-topbar">
         <nav class="academic-nav calepin-site-nav" aria-label="Site">
@@ -1830,7 +1833,11 @@ body:has(.academic-document-main .calepin-sidefigure) .academic-document-main {
   const root = document.documentElement;
   const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   const storageKey = (button) => button.dataset.calepinThemeStorageKey || "calepin-theme";
-  const urlParam = (button) => button.dataset.calepinThemeParam || "";
+  // Matches theme-init.js's default so the two scripts agree on which URL
+  // param to honor when a theme omits `data-calepin-theme-param`: otherwise
+  // the init script paints the theme from `?theme=`, and the toggle button's
+  // own read (used to sync its label/icon) silently ignores it, flashing.
+  const urlParam = (button) => button.dataset.calepinThemeParam || "theme";
   const systemTheme = () => media && media.matches ? "dark" : "light";
 
   function readUrl(button) {
@@ -1987,14 +1994,11 @@ body:has(.academic-document-main .calepin-sidefigure) .academic-document-main {
       menu.appendChild(li);
     });
 
-    summary.addEventListener("click", () => {
-      const open = !picker.open;
-      closeAll(open ? picker : null);
-      picker.classList.toggle("is-open", open);
-      summary.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-
+    // The native <details> toggle owns the open state. While open, Pico's
+    // full-viewport summary::before overlay turns any outside click into a
+    // summary click, which closes the menu without reaching the page below.
     picker.addEventListener("toggle", () => {
+      if (picker.open) closeAll(picker);
       picker.classList.toggle("is-open", picker.open);
       summary.setAttribute("aria-expanded", picker.open ? "true" : "false");
     });

@@ -4,9 +4,9 @@
     
     
     
-    <meta name="description" content="pour calculer et visualiser des prédictions, des pentes, des moyennes marginales et des comparaisons (contrastes, rapports de risque, rapports de cotes, etc.) pour plus de 70 classes de modèles statistiques en R. Permet de réaliser des tests d'hypothèses linéaires et non…">
-    <meta property="og:description" content="pour calculer et visualiser des prédictions, des pentes, des moyennes marginales et des comparaisons (contrastes, rapports de risque, rapports de cotes, etc.) pour plus de 70 classes de modèles statistiques en R. Permet de réaliser des tests d'hypothèses linéaires et non…">
-    <meta name="twitter:description" content="pour calculer et visualiser des prédictions, des pentes, des moyennes marginales et des comparaisons (contrastes, rapports de risque, rapports de cotes, etc.) pour plus de 70 classes de modèles statistiques en R. Permet de réaliser des tests d'hypothèses linéaires et non…">
+    <meta name="description" content="pour calculer et visualiser des prédictions, des pentes, des moyennes marginales et des comparaisons (contrastes, rapports de risque, rapports de cotes, etc.) pour plus de 70 classes de modèles statistiques en R. Permet de réaliser des tests d&#39;hypothèses linéaires et non…">
+    <meta property="og:description" content="pour calculer et visualiser des prédictions, des pentes, des moyennes marginales et des comparaisons (contrastes, rapports de risque, rapports de cotes, etc.) pour plus de 70 classes de modèles statistiques en R. Permet de réaliser des tests d&#39;hypothèses linéaires et non…">
+    <meta name="twitter:description" content="pour calculer et visualiser des prédictions, des pentes, des moyennes marginales et des comparaisons (contrastes, rapports de risque, rapports de cotes, etc.) pour plus de 70 classes de modèles statistiques en R. Permet de réaliser des tests d&#39;hypothèses linéaires et non…">
     
     
     
@@ -197,6 +197,9 @@
   --calepin-border: var(--calepin-border-width) solid var(--calepin-color-border);
   --calepin-topbar-height: 3.5rem;
   --calepin-sidebar-width: 12rem;
+  /* Right-hand table-of-contents column. Defaults to the sidebar width, so
+   * overriding --calepin-sidebar-width alone still resizes both columns. */
+  --calepin-toc-width: var(--calepin-sidebar-width);
   --calepin-shell-gap: 1.5rem;
   --calepin-shadow-card: 0 10px 30px color-mix(in srgb, var(--calepin-color-text) 8%, transparent);
   --calepin-focus-ring: 0 0 0 3px color-mix(in srgb, var(--calepin-color-focus) 28%, transparent);
@@ -1749,7 +1752,7 @@ body:has(.academic-document-main .calepin-sidefigure) .academic-document-main {
 
 
 
-<script id="calepin-website-source-data" type="application/json">"#import \"/.calepin/calepin.typ\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Code])\n#metadata((title: \"Code\", lang: \"fr\", translation_key: \"code\")) <website-metadata>\n\n= Code\n- #link(\"https://marginaleffects.com\")[marginaleffects]: Extension R\n  pour calculer et visualiser des prédictions, des pentes, des moyennes\n  marginales et des comparaisons (contrastes, rapports de risque,\n  rapports de cotes, etc.) pour plus de 70 classes de modèles\n  statistiques en R. Permet de réaliser des tests d'hypothèses linéaires\n  et non linéaires, ainsi que des tests d'équivalence par la méthode\n  delta.\n- #link(\"https://modelsummary.com\")[modelsummary]: Résumés de données et\n  de modèles élégants, personnalisables et prêts à publier en R.\n- #link(\"https://vincentarelbundock.github.io/tinytable/\")[tinytable]:\n  Une petite mais puissante extension R pour créer de beaux tableaux\n  dans plusieurs formats: HTML, LaTeX, Word, PDF, PNG, Markdown et\n  Typst. L'interface est minimaliste et facile à apprendre, tout en\n  donnant accès à des outils puissants pour créer des tableaux\n  infiniment personnalisables.\n- #link(\"http://vincentarelbundock.github.io/countrycode\")[countrycode]:\n  Extension R pour convertir les codes et les noms de pays.\n- #link(\"https://cran.r-project.org/package=softbib\")[softbib]:\n  Bibliographies logicielles pour les projets R. Détection automatique\n  des bibliothèques utilisées dans un projet et création de\n  bibliographies logicielles en PDF, Word, Rmarkdown et BibTeX.\n- #link(\"https://altdoc.etiennebacher.com\")[altdoc]: Une extension\n  simple et puissante pour créer des sites web de documentation pour les\n  extensions R.\n- #link(\"http://vincentarelbundock.github.io/vincentarelbundock/WDI\")[WDI]:\n  Extension R pour rechercher et télécharger des milliers de séries de\n  données de panel à partir des Indicateurs du développement dans le\n  monde de la Banque mondiale.\n- #link(\"https://github.com/vincentarelbundock/tinysnapshot\")[tinysnapshot]:\n  Instantanés pour les tests unitaires utilisant le cadre tinytest pour\n  R.\n- #link(\"https://github.com/vincentarelbundock/regrets\")[regrets]:\n  Extension R pour afficher des faits et des photos d'aigrettes (h/t\n  Jane Sumner)\n- #link(\"https://github.com/vincentarelbundock/violets\")[violets]: Les\n  violettes sont BLEUES. Les MCO aussi. Une extension R qui ré-estime\n  des modèles statistiques sophistiqués avec de simples MCO. (h/t Alton\n  BH Worthington)\n"</script>
+<script id="calepin-website-source-data" type="application/json">"#import \"/.calepin/calepin.typ\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Code])\n#metadata((title: \"Code\", lang: \"fr\", translation_key: \"code\")) \u003cwebsite-metadata\u003e\n\n= Code\n- #link(\"https://marginaleffects.com\")[marginaleffects]: Extension R\n  pour calculer et visualiser des prédictions, des pentes, des moyennes\n  marginales et des comparaisons (contrastes, rapports de risque,\n  rapports de cotes, etc.) pour plus de 70 classes de modèles\n  statistiques en R. Permet de réaliser des tests d'hypothèses linéaires\n  et non linéaires, ainsi que des tests d'équivalence par la méthode\n  delta.\n- #link(\"https://modelsummary.com\")[modelsummary]: Résumés de données et\n  de modèles élégants, personnalisables et prêts à publier en R.\n- #link(\"https://vincentarelbundock.github.io/tinytable/\")[tinytable]:\n  Une petite mais puissante extension R pour créer de beaux tableaux\n  dans plusieurs formats: HTML, LaTeX, Word, PDF, PNG, Markdown et\n  Typst. L'interface est minimaliste et facile à apprendre, tout en\n  donnant accès à des outils puissants pour créer des tableaux\n  infiniment personnalisables.\n- #link(\"http://vincentarelbundock.github.io/countrycode\")[countrycode]:\n  Extension R pour convertir les codes et les noms de pays.\n- #link(\"https://cran.r-project.org/package=softbib\")[softbib]:\n  Bibliographies logicielles pour les projets R. Détection automatique\n  des bibliothèques utilisées dans un projet et création de\n  bibliographies logicielles en PDF, Word, Rmarkdown et BibTeX.\n- #link(\"https://altdoc.etiennebacher.com\")[altdoc]: Une extension\n  simple et puissante pour créer des sites web de documentation pour les\n  extensions R.\n- #link(\"http://vincentarelbundock.github.io/vincentarelbundock/WDI\")[WDI]:\n  Extension R pour rechercher et télécharger des milliers de séries de\n  données de panel à partir des Indicateurs du développement dans le\n  monde de la Banque mondiale.\n- #link(\"https://github.com/vincentarelbundock/tinysnapshot\")[tinysnapshot]:\n  Instantanés pour les tests unitaires utilisant le cadre tinytest pour\n  R.\n- #link(\"https://github.com/vincentarelbundock/regrets\")[regrets]:\n  Extension R pour afficher des faits et des photos d'aigrettes (h/t\n  Jane Sumner)\n- #link(\"https://github.com/vincentarelbundock/violets\")[violets]: Les\n  violettes sont BLEUES. Les MCO aussi. Une extension R qui ré-estime\n  des modèles statistiques sophistiqués avec de simples MCO. (h/t Alton\n  BH Worthington)\n"</script>
 </head><body>
     <header class="academic-topbar calepin-site-topbar">
         <nav class="academic-nav calepin-site-nav" aria-label="Site">
@@ -1830,7 +1833,11 @@ body:has(.academic-document-main .calepin-sidefigure) .academic-document-main {
   const root = document.documentElement;
   const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   const storageKey = (button) => button.dataset.calepinThemeStorageKey || "calepin-theme";
-  const urlParam = (button) => button.dataset.calepinThemeParam || "";
+  // Matches theme-init.js's default so the two scripts agree on which URL
+  // param to honor when a theme omits `data-calepin-theme-param`: otherwise
+  // the init script paints the theme from `?theme=`, and the toggle button's
+  // own read (used to sync its label/icon) silently ignores it, flashing.
+  const urlParam = (button) => button.dataset.calepinThemeParam || "theme";
   const systemTheme = () => media && media.matches ? "dark" : "light";
 
   function readUrl(button) {
@@ -1987,14 +1994,11 @@ body:has(.academic-document-main .calepin-sidefigure) .academic-document-main {
       menu.appendChild(li);
     });
 
-    summary.addEventListener("click", () => {
-      const open = !picker.open;
-      closeAll(open ? picker : null);
-      picker.classList.toggle("is-open", open);
-      summary.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-
+    // The native <details> toggle owns the open state. While open, Pico's
+    // full-viewport summary::before overlay turns any outside click into a
+    // summary click, which closes the menu without reaching the page below.
     picker.addEventListener("toggle", () => {
+      if (picker.open) closeAll(picker);
       picker.classList.toggle("is-open", picker.open);
       summary.setAttribute("aria-expanded", picker.open ? "true" : "false");
     });

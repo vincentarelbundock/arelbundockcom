@@ -1,8 +1,8 @@
 {
-  "schema": 2,
-  "calepin_version": "0.0.56",
+  "schema": 3,
+  "calepin_version": "0.0.60",
   "input": "posts/extendedtwfe/index.typ",
-  "generation": "b3feaba08eebbb6e-1349cde127705c16",
+  "generation": "60fb988ac39cdcf6-1349cde127705c16",
   "store": {},
   "chunks": {
     "chunk-1": {
@@ -12,12 +12,10 @@
       "status": "ok",
       "options": {
         "echo": false,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -47,12 +45,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": false,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -71,7 +67,11 @@
       "items": [
         {
           "type": "source",
-          "text": "library(\"did\")\nlibrary(\"broom\")\nlibrary(\"fixest\")\nlibrary(\"ggplot2\")\nlibrary(\"data.table\")\n\nsimulation6 = function() {\n  dat = CJ(firm = 1:1000, year = 1980:2015)     [\n    , time_fe := rnorm(1, sd = .5), by = \"year\"][\n    , unit_fe := rnorm(1, sd = .5), by = \"firm\"][\n    , state := sample(1:50, 1), by = \"firm\"    ]\n\n  setkey(dat, state, firm, year)\n\n  treatment_groups = data.table(\n    state = c(1, 18, 35),\n    cohort = c(1989, 1998, 2007),\n    hat_gamma = c(.5, .3, .1))\n  dat = treatment_groups[dat, roll = TRUE, on = \"state\"]\n\n  dat                                                [\n    , treat  := as.numeric(year >= cohort)          ][\n    , gamma  := rnorm(.N, mean = hat_gamma, sd = .2)][\n    , tau    := fifelse(treat == 1, gamma, 0)       ][\n    , cumtau := cumsum(tau), by = \"firm\"            ][\n    , error  := rnorm(.N, 0, .5)                    ][\n    , y := unit_fe + time_fe + cumtau + error       ][\n    , time_to_treat := year - cohort                ]\n\n  return(dat)\n}\n\ndat = simulation6()"
+          "text": "library(\"did\")"
+        },
+        {
+          "type": "source",
+          "text": "library(\"broom\")\nlibrary(\"fixest\")\nlibrary(\"ggplot2\")\nlibrary(\"data.table\")\n\nsimulation6 = function() {\n  dat = CJ(firm = 1:1000, year = 1980:2015)     [\n    , time_fe := rnorm(1, sd = .5), by = \"year\"][\n    , unit_fe := rnorm(1, sd = .5), by = \"firm\"][\n    , state := sample(1:50, 1), by = \"firm\"    ]\n\n  setkey(dat, state, firm, year)\n\n  treatment_groups = data.table(\n    state = c(1, 18, 35),\n    cohort = c(1989, 1998, 2007),\n    hat_gamma = c(.5, .3, .1))\n  dat = treatment_groups[dat, roll = TRUE, on = \"state\"]\n\n  dat                                                [\n    , treat  := as.numeric(year >= cohort)          ][\n    , gamma  := rnorm(.N, mean = hat_gamma, sd = .2)][\n    , tau    := fifelse(treat == 1, gamma, 0)       ][\n    , cumtau := cumsum(tau), by = \"firm\"            ][\n    , error  := rnorm(.N, 0, .5)                    ][\n    , y := unit_fe + time_fe + cumtau + error       ][\n    , time_to_treat := year - cohort                ]\n\n  return(dat)\n}\n\ndat = simulation6()"
         }
       ]
     },
@@ -82,12 +82,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -122,12 +120,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -157,12 +153,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -186,7 +180,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "    Cohort  Year TWFE w/ interactions CSA (2021)\n    <fctr> <num>                <num>      <num>\n 1:   1989  1989            0.5510279  0.5567658\n 2:   1989  1990            1.0139068  1.0196447\n 3:   1989  1991            1.5542308  1.5599687\n 4:   1989  1992            2.0004431  2.0061810\n 5:   1989  1993            2.5291781  2.5349160\n 6:   1989  1994            3.0379580  3.0436960\n 7:   1989  1995            3.5280300  3.5337679\n 8:   1989  1996            4.0299842  4.0357222\n 9:   1989  1997            4.4842765  4.4900144\n10:   1989  1998            4.9402515  4.9564112\n11:   1989  1999            5.4541949  5.4703547\n12:   1989  2000            5.9695757  5.9857355\n13:   1989  2001            6.5385650  6.5547248\n14:   1989  2002            6.9806506  6.9968104\n15:   1989  2003            7.5058165  7.5219763\n16:   1989  2004            8.0049674  8.0211272\n17:   1989  2005            8.5546665  8.5708263\n18:   1989  2006            8.9901660  9.0063258\n19:   1998  1998            0.2920446  0.2958057\n20:   1998  1999            0.4994837  0.5032448\n21:   1998  2000            0.8704927  0.8742538\n22:   1998  2001            1.2239084  1.2276695\n23:   1998  2002            1.4073999  1.4111610\n24:   1998  2003            1.7001272  1.7038884\n25:   1998  2004            1.9393943  1.9431554\n26:   1998  2005            2.2875614  2.2913225\n27:   1998  2006            2.5584546  2.5622157\n    Cohort  Year TWFE w/ interactions CSA (2021)\n    <fctr> <num>                <num>      <num>"
+          "text": "    Cohort  Year TWFE w/ interactions CSA (2021)\n    <fctr> <num>                <num>      <num>\n 1:   1989  1989            0.4935432  0.5015465\n 2:   1989  1990            0.9892155  0.9972188\n 3:   1989  1991            1.4512643  1.4592676\n 4:   1989  1992            1.9386790  1.9466823\n 5:   1989  1993            2.4715791  2.4795824\n 6:   1989  1994            2.9888717  2.9968750\n 7:   1989  1995            3.4515314  3.4595347\n 8:   1989  1996            3.9049672  3.9129705\n 9:   1989  1997            4.4712292  4.4792325\n10:   1989  1998            4.9748847  4.9977943\n11:   1989  1999            5.5243030  5.5472126\n12:   1989  2000            6.0147951  6.0377046\n13:   1989  2001            6.4380595  6.4609691\n14:   1989  2002            6.9928051  7.0157147\n15:   1989  2003            7.4279865  7.4508961\n16:   1989  2004            7.9230078  7.9459174\n17:   1989  2005            8.5281967  8.5511063\n18:   1989  2006            8.9898319  9.0127415\n19:   1998  1998            0.3095159  0.3120882\n20:   1998  1999            0.6234362  0.6260085\n21:   1998  2000            0.9294834  0.9320557\n22:   1998  2001            1.1923761  1.1949484\n23:   1998  2002            1.4776414  1.4802137\n24:   1998  2003            1.8187354  1.8213077\n25:   1998  2004            2.0730176  2.0755899\n26:   1998  2005            2.4476093  2.4501816\n27:   1998  2006            2.7214469  2.7240192\n    Cohort  Year TWFE w/ interactions CSA (2021)\n    <fctr> <num>                <num>      <num>"
         },
         {
           "type": "source",
@@ -202,7 +196,7 @@
         },
         {
           "type": "diagnostic",
-          "text": "Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.\nℹ Please use `linewidth` instead.",
+          "text": "Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.\nℹ Please use `linewidth` instead.",
           "level": "warning"
         }
       ]
@@ -214,12 +208,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -257,12 +249,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": false,
         "message": false,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -297,12 +287,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": false,
         "message": false,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -337,12 +325,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": false,
         "message": false,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -373,7 +359,7 @@
         },
         {
           "type": "diagnostic",
-          "text": "The `scale_name` argument of `discrete_scale()` is deprecated as of ggplot2\n3.5.0.",
+          "text": "Warning: The `scale_name` argument of `discrete_scale()` is deprecated as of ggplot2\n3.5.0.",
           "level": "warning"
         }
       ]

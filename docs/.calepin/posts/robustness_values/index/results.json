@@ -1,8 +1,8 @@
 {
-  "schema": 2,
-  "calepin_version": "0.0.56",
+  "schema": 3,
+  "calepin_version": "0.0.60",
   "input": "posts/robustness_values/index.typ",
-  "generation": "d56741f523c340f4-1349cde127705c16",
+  "generation": "1de3b29c7fcf9808-1349cde127705c16",
   "store": {},
   "chunks": {
     "chunk-1": {
@@ -12,12 +12,10 @@
       "status": "ok",
       "options": {
         "echo": false,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -47,12 +45,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -76,7 +72,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "         D \n-0.8287573"
+          "text": "         D \n-0.7567371"
         },
         {
           "type": "source",
@@ -85,7 +81,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "         D \n-0.8287573"
+          "text": "         D \n-0.7567371"
         }
       ]
     },
@@ -96,12 +92,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "typst",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -139,12 +133,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -174,12 +166,10 @@
       "status": "ok",
       "options": {
         "echo": false,
-        "output": true,
         "results": "hide",
         "results-location": "statement",
         "warning": false,
         "message": false,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -209,12 +199,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -238,7 +226,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.2335035"
+          "text": "[1] 0.2133056"
         }
       ]
     },
@@ -249,12 +237,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -278,7 +264,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.06449147"
+          "text": "[1] 0.0583426"
         }
       ]
     },
@@ -289,12 +275,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": false,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",
@@ -318,7 +302,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "Sensitivity Analysis to Unobserved Confounding\n\nModel Formula: Y ~ D\n\nNull hypothesis: q = 0.25 and reduce = TRUE \n\nUnadjusted Estimates of ' D ':\n  Coef. estimate: -0.82876 \n  Standard Error: 0.03108 \n  t-value: -6.66707 \n\nSensitivity Statistics:\n  Partial R2 of treatment with outcome: 0.06641 \n  Robustness Value, q = 0.25 : 0.06449 \n  Robustness Value, q = 0.25 alpha = 0.05 : 0.04598 \n\nFor more information, check summary."
+          "text": "Sensitivity Analysis to Unobserved Confounding\n\nModel Formula: Y ~ D\n\nNull hypothesis: q = 0.25 and reduce = TRUE \n\nUnadjusted Estimates of ' D ':\n  Coef. estimate: -0.75674 \n  Standard Error: 0.03147 \n  t-value: -6.01168 \n\nSensitivity Statistics:\n  Partial R2 of treatment with outcome: 0.05467 \n  Robustness Value, q = 0.25 : 0.05834 \n  Robustness Value, q = 0.25 alpha = 0.05 : 0.03971 \n\nFor more information, check summary."
         },
         {
           "type": "diagnostic",
@@ -334,12 +318,10 @@
       "status": "ok",
       "options": {
         "echo": true,
-        "output": true,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
         "message": true,
-        "placeholder": true,
         "fig-width": "70%",
         "fig-height": null,
         "fig-align": "center",

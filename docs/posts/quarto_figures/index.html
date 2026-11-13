@@ -4,9 +4,9 @@
     
     
     
-    <meta name="description" content="I've been struggling to correctly size my ggplot2 or base plots in Quarto documents. The main problem I encounter is that when I change the width or size of a figure, the text in figures also changes in size, which makes the document look very inconsistent.">
-    <meta property="og:description" content="I've been struggling to correctly size my ggplot2 or base plots in Quarto documents. The main problem I encounter is that when I change the width or size of a figure, the text in figures also changes in size, which makes the document look very inconsistent.">
-    <meta name="twitter:description" content="I've been struggling to correctly size my ggplot2 or base plots in Quarto documents. The main problem I encounter is that when I change the width or size of a figure, the text in figures also changes in size, which makes the document look very inconsistent.">
+    <meta name="description" content="I&#39;ve been struggling to correctly size my ggplot2 or base plots in Quarto documents. The main problem I encounter is that when I change the width or size of a figure, the text in figures also changes in size, which makes the document look very inconsistent.">
+    <meta property="og:description" content="I&#39;ve been struggling to correctly size my ggplot2 or base plots in Quarto documents. The main problem I encounter is that when I change the width or size of a figure, the text in figures also changes in size, which makes the document look very inconsistent.">
+    <meta name="twitter:description" content="I&#39;ve been struggling to correctly size my ggplot2 or base plots in Quarto documents. The main problem I encounter is that when I change the width or size of a figure, the text in figures also changes in size, which makes the document look very inconsistent.">
     
     
     
@@ -195,6 +195,9 @@
   --calepin-border: var(--calepin-border-width) solid var(--calepin-color-border);
   --calepin-topbar-height: 3.5rem;
   --calepin-sidebar-width: 12rem;
+  /* Right-hand table-of-contents column. Defaults to the sidebar width, so
+   * overriding --calepin-sidebar-width alone still resizes both columns. */
+  --calepin-toc-width: var(--calepin-sidebar-width);
   --calepin-shell-gap: 1.5rem;
   --calepin-shadow-card: 0 10px 30px color-mix(in srgb, var(--calepin-color-text) 8%, transparent);
   --calepin-focus-ring: 0 0 0 3px color-mix(in srgb, var(--calepin-color-focus) 28%, transparent);
@@ -1747,7 +1750,7 @@ body:has(.academic-document-main .calepin-sidefigure) .academic-document-main {
 
 
 
-<script id="calepin-website-source-data" type="application/json">"#import \"/.calepin/calepin.typ\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Consistent figures in Quarto], author: \"Vincent Arel-Bundock\")\n#metadata((title: \"Consistent figures in Quarto\", author: \"Vincent Arel-Bundock\", date: \"2024-07-23\", kind: \"post\", hidden: true)) <website-metadata>\n```r\n#| echo: false\nnoalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n```\n\n= Consistent figures in Quarto\nI've been struggling to correctly size my `ggplot2` or `base` plots in\nQuarto documents. The main problem I encounter is that when I change the\nwidth or size of a figure, the text in figures also changes in size,\nwhich makes the document look very inconsistent.\n\nThis post documents\n#link(\"https://r4ds.had.co.nz/graphics-for-communication.html#figure-sizing\")[the (awesome) solution]\nI stumbled upon and settled on. There is no explanation, just a series\nof steps. For discussion, see the links at the bottom of the post.\n\n= Step 1: Defaults\n<step-1-defaults>\nSet reasonable document-wide defaults:\n\n```r\n#| eval: false\nknitr::opts_chunk$set(\n    out.width = \"70%\", # enough room to breath\n    fig.width = 6,     # reasonable size\n    fig.asp = 0.618,   # golden ratio\n    fig.align = \"center\" # mostly what I want\n)\n```\n\n= Step 2: Aspect ratio\n<step-2-aspect-ratio>\nFor each figure, adjust the `fig-asp` code chunk as appropriate. For\nexample:\n\n#raw(\"{verbatim} ```r #| fig-device-aspect: .7 plot(hp ~ mpg, data = mtcars) ```\")\n\n`fig-asp` is a \"free\" parameter. You can adjust it as you please without\na second thought.\n\n= Step 3: Width\n<step-3-width>\nFinally, set the width of your figure. This is a two step process:\n\n+ Set `out-width`\n+ Set `fig-width` based on the value of `out-width`\n\nFirst, you decide what percentage of the horizontal space you want the\nfigure to take. This is defined in terms of percentage by the\n`out-width` chunk option.\n\nSecond, use the `out2fig()` calculator to figure out what value of\n`fig-width` to select:\n\n```r\nout2fig = function(out.width, out.width.default = 0.7, fig.width.default = 6) {\n    fig.width.default * out.width / out.width.default \n}\n```\n\nFor example, if you use the same defaults as me and want a figure to\ntake up 95% of horizontal space in your document, set the `fig-width`\nchunk option to:\n\n```r\nout2fig(0.95)\n```\n\n#raw(\"{verbatim} ```r #| fig-device-aspect: .7 #| fig-width: 95% #| fig-device-width: 8.142857 plot(hp ~ mpg, data = mtcars) ```\")\n\n= References\n<references>\n- #link(\"https://r4ds.had.co.nz/graphics-for-communication.html#figure-sizing\")[Figure sizing in R for Data Science]\n- #link(\"https://www.tidyverse.org/blog/2020/08/taking-control-of-plot-scaling/\")[Taking control of plot scaling]\n"</script>
+<script id="calepin-website-source-data" type="application/json">"#import \"/.calepin/calepin.typ\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Consistent figures in Quarto], author: \"Vincent Arel-Bundock\")\n#metadata((title: \"Consistent figures in Quarto\", author: \"Vincent Arel-Bundock\", date: \"2024-07-23\", kind: \"post\", hidden: true)) \u003cwebsite-metadata\u003e\n```r\n#| echo: false\nnoalign \u003c- function(x) {\n    x \u003c- tinytable::theme_tinytable(x)\n    fn \u003c- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab \u003c- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx \u003c- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string \u003c- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x \u003c- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n```\n\n= Consistent figures in Quarto\nI've been struggling to correctly size my `ggplot2` or `base` plots in\nQuarto documents. The main problem I encounter is that when I change the\nwidth or size of a figure, the text in figures also changes in size,\nwhich makes the document look very inconsistent.\n\nThis post documents\n#link(\"https://r4ds.had.co.nz/graphics-for-communication.html#figure-sizing\")[the (awesome) solution]\nI stumbled upon and settled on. There is no explanation, just a series\nof steps. For discussion, see the links at the bottom of the post.\n\n= Step 1: Defaults\n\u003cstep-1-defaults\u003e\nSet reasonable document-wide defaults:\n\n```r\n#| eval: false\nknitr::opts_chunk$set(\n    out.width = \"70%\", # enough room to breath\n    fig.width = 6,     # reasonable size\n    fig.asp = 0.618,   # golden ratio\n    fig.align = \"center\" # mostly what I want\n)\n```\n\n= Step 2: Aspect ratio\n\u003cstep-2-aspect-ratio\u003e\nFor each figure, adjust the `fig-asp` code chunk as appropriate. For\nexample:\n\n#raw(\"{verbatim} ```r #| fig-device-aspect: .7 plot(hp ~ mpg, data = mtcars) ```\")\n\n`fig-asp` is a \"free\" parameter. You can adjust it as you please without\na second thought.\n\n= Step 3: Width\n\u003cstep-3-width\u003e\nFinally, set the width of your figure. This is a two step process:\n\n+ Set `out-width`\n+ Set `fig-width` based on the value of `out-width`\n\nFirst, you decide what percentage of the horizontal space you want the\nfigure to take. This is defined in terms of percentage by the\n`out-width` chunk option.\n\nSecond, use the `out2fig()` calculator to figure out what value of\n`fig-width` to select:\n\n```r\nout2fig = function(out.width, out.width.default = 0.7, fig.width.default = 6) {\n    fig.width.default * out.width / out.width.default \n}\n```\n\nFor example, if you use the same defaults as me and want a figure to\ntake up 95% of horizontal space in your document, set the `fig-width`\nchunk option to:\n\n```r\nout2fig(0.95)\n```\n\n#raw(\"{verbatim} ```r #| fig-device-aspect: .7 #| fig-width: 95% #| fig-device-width: 8.142857 plot(hp ~ mpg, data = mtcars) ```\")\n\n= References\n\u003creferences\u003e\n- #link(\"https://r4ds.had.co.nz/graphics-for-communication.html#figure-sizing\")[Figure sizing in R for Data Science]\n- #link(\"https://www.tidyverse.org/blog/2020/08/taking-control-of-plot-scaling/\")[Taking control of plot scaling]\n"</script>
 </head><body>
     <header class="academic-topbar calepin-site-topbar">
         <nav class="academic-nav calepin-site-nav" aria-label="Site">
@@ -1838,7 +1841,11 @@ body:has(.academic-document-main .calepin-sidefigure) .academic-document-main {
   const root = document.documentElement;
   const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   const storageKey = (button) => button.dataset.calepinThemeStorageKey || "calepin-theme";
-  const urlParam = (button) => button.dataset.calepinThemeParam || "";
+  // Matches theme-init.js's default so the two scripts agree on which URL
+  // param to honor when a theme omits `data-calepin-theme-param`: otherwise
+  // the init script paints the theme from `?theme=`, and the toggle button's
+  // own read (used to sync its label/icon) silently ignores it, flashing.
+  const urlParam = (button) => button.dataset.calepinThemeParam || "theme";
   const systemTheme = () => media && media.matches ? "dark" : "light";
 
   function readUrl(button) {
@@ -1995,14 +2002,11 @@ body:has(.academic-document-main .calepin-sidefigure) .academic-document-main {
       menu.appendChild(li);
     });
 
-    summary.addEventListener("click", () => {
-      const open = !picker.open;
-      closeAll(open ? picker : null);
-      picker.classList.toggle("is-open", open);
-      summary.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-
+    // The native <details> toggle owns the open state. While open, Pico's
+    // full-viewport summary::before overlay turns any outside click into a
+    // summary click, which closes the menu without reaching the page below.
     picker.addEventListener("toggle", () => {
+      if (picker.open) closeAll(picker);
       picker.classList.toggle("is-open", picker.open);
       summary.setAttribute("aria-expanded", picker.open ? "true" : "false");
     });

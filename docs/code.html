@@ -197,6 +197,9 @@
   --calepin-border: var(--calepin-border-width) solid var(--calepin-color-border);
   --calepin-topbar-height: 3.5rem;
   --calepin-sidebar-width: 12rem;
+  /* Right-hand table-of-contents column. Defaults to the sidebar width, so
+   * overriding --calepin-sidebar-width alone still resizes both columns. */
+  --calepin-toc-width: var(--calepin-sidebar-width);
   --calepin-shell-gap: 1.5rem;
   --calepin-shadow-card: 0 10px 30px color-mix(in srgb, var(--calepin-color-text) 8%, transparent);
   --calepin-focus-ring: 0 0 0 3px color-mix(in srgb, var(--calepin-color-focus) 28%, transparent);
@@ -1749,7 +1752,7 @@ body:has(.academic-document-main .calepin-sidefigure) .academic-document-main {
 
 
 
-<script id="calepin-website-source-data" type="application/json">"#import \"/.calepin/calepin.typ\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Code])\n#metadata((title: \"Code\", lang: \"en\", translation_key: \"code\")) <website-metadata>\n\n= Code\n- #link(\"https://marginaleffects.com\")[marginaleffects]: R package to\n  compute and plot predictions, slopes, marginal means, and comparisons\n  (contrasts, risk ratios, odds ratios, etc.) for over 70 classes of\n  statistical models in R. Conduct linear and non-linear hypothesis\n  tests, as well as equivalence tests using the delta method.\n- #link(\"https://modelsummary.com\")[modelsummary]: Beautiful,\n  customizable, publication-ready data and model summaries in R.\n- #link(\"https://vincentarelbundock.github.io/tinytable/\")[tinytable]: A\n  small but powerful R package to draw beautiful tables in a variety of\n  formats: HTML, LaTeX, Word, PDF, PNG, Markdown, and Typst. The user\n  interface is minimalist and easy to learn, while giving users access\n  to powerful frameworks to create endlessly customizable tables.\n- #link(\"http://vincentarelbundock.github.io/countrycode\")[countrycode]:\n  R package to convert country codes and country names.\n- #link(\"https://cran.r-project.org/package=softbib\")[softbib]: Software\n  Bibliographies for R Projects. Automatically detect libraries used in\n  a project and create software bibliographies in PDF, Word, Rmarkdown,\n  and BibTeX.\n- #link(\"https://altdoc.etiennebacher.com\")[altdoc]: A simple and\n  powerful package to create documentation websites for R packages.\n- #link(\"http://vincentarelbundock.github.io/vincentarelbundock/WDI\")[WDI]:\n  R package to search and download thousands of panel data series from\n  the World Bank's World Development Indicators.\n- #link(\"https://github.com/vincentarelbundock/tinysnapshot\")[tinysnapshot]:\n  Snapshots for unit tests using the tinytest framework for R.\n- #link(\"https://github.com/vincentarelbundock/regrets\")[regrets]: R\n  package to print facts and pictures of egrets (h/t Jane Sumner)\n- #link(\"https://github.com/vincentarelbundock/violets\")[violets]:\n  Violets are BLUE. OLS is too. An R package which re-estimates fancy\n  statistical models using simple OLS. (h/t Alton BH Worthington)\n"</script>
+<script id="calepin-website-source-data" type="application/json">"#import \"/.calepin/calepin.typ\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Code])\n#metadata((title: \"Code\", lang: \"en\", translation_key: \"code\")) \u003cwebsite-metadata\u003e\n\n= Code\n- #link(\"https://marginaleffects.com\")[marginaleffects]: R package to\n  compute and plot predictions, slopes, marginal means, and comparisons\n  (contrasts, risk ratios, odds ratios, etc.) for over 70 classes of\n  statistical models in R. Conduct linear and non-linear hypothesis\n  tests, as well as equivalence tests using the delta method.\n- #link(\"https://modelsummary.com\")[modelsummary]: Beautiful,\n  customizable, publication-ready data and model summaries in R.\n- #link(\"https://vincentarelbundock.github.io/tinytable/\")[tinytable]: A\n  small but powerful R package to draw beautiful tables in a variety of\n  formats: HTML, LaTeX, Word, PDF, PNG, Markdown, and Typst. The user\n  interface is minimalist and easy to learn, while giving users access\n  to powerful frameworks to create endlessly customizable tables.\n- #link(\"http://vincentarelbundock.github.io/countrycode\")[countrycode]:\n  R package to convert country codes and country names.\n- #link(\"https://cran.r-project.org/package=softbib\")[softbib]: Software\n  Bibliographies for R Projects. Automatically detect libraries used in\n  a project and create software bibliographies in PDF, Word, Rmarkdown,\n  and BibTeX.\n- #link(\"https://altdoc.etiennebacher.com\")[altdoc]: A simple and\n  powerful package to create documentation websites for R packages.\n- #link(\"http://vincentarelbundock.github.io/vincentarelbundock/WDI\")[WDI]:\n  R package to search and download thousands of panel data series from\n  the World Bank's World Development Indicators.\n- #link(\"https://github.com/vincentarelbundock/tinysnapshot\")[tinysnapshot]:\n  Snapshots for unit tests using the tinytest framework for R.\n- #link(\"https://github.com/vincentarelbundock/regrets\")[regrets]: R\n  package to print facts and pictures of egrets (h/t Jane Sumner)\n- #link(\"https://github.com/vincentarelbundock/violets\")[violets]:\n  Violets are BLUE. OLS is too. An R package which re-estimates fancy\n  statistical models using simple OLS. (h/t Alton BH Worthington)\n"</script>
 </head><body>
     <header class="academic-topbar calepin-site-topbar">
         <nav class="academic-nav calepin-site-nav" aria-label="Site">
@@ -1830,7 +1833,11 @@ body:has(.academic-document-main .calepin-sidefigure) .academic-document-main {
   const root = document.documentElement;
   const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   const storageKey = (button) => button.dataset.calepinThemeStorageKey || "calepin-theme";
-  const urlParam = (button) => button.dataset.calepinThemeParam || "";
+  // Matches theme-init.js's default so the two scripts agree on which URL
+  // param to honor when a theme omits `data-calepin-theme-param`: otherwise
+  // the init script paints the theme from `?theme=`, and the toggle button's
+  // own read (used to sync its label/icon) silently ignores it, flashing.
+  const urlParam = (button) => button.dataset.calepinThemeParam || "theme";
   const systemTheme = () => media && media.matches ? "dark" : "light";
 
   function readUrl(button) {
@@ -1987,14 +1994,11 @@ body:has(.academic-document-main .calepin-sidefigure) .academic-document-main {
       menu.appendChild(li);
     });
 
-    summary.addEventListener("click", () => {
-      const open = !picker.open;
-      closeAll(open ? picker : null);
-      picker.classList.toggle("is-open", open);
-      summary.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-
+    // The native <details> toggle owns the open state. While open, Pico's
+    // full-viewport summary::before overlay turns any outside click into a
+    // summary click, which closes the menu without reaching the page below.
     picker.addEventListener("toggle", () => {
+      if (picker.open) closeAll(picker);
       picker.classList.toggle("is-open", picker.open);
       summary.setAttribute("aria-expanded", picker.open ? "true" : "false");
     });

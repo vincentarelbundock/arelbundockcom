@@ -1,8 +1,8 @@
 {
-  "schema": 2,
-  "calepin_version": "0.0.56",
+  "schema": 3,
+  "calepin_version": "0.0.60",
   "input": "fr/books.typ",
-  "generation": "b3c3fdc8578be632-1349cde127705c16",
+  "generation": "3e9c7e491e46741e-1349cde127705c16",
   "store": {},
   "chunks": {}
 }

@@ -4,9 +4,9 @@
     
     
     
-    <meta name="description" content="I've been trying to replicate (nearly) all the models in Richard McElreath's">
-    <meta property="og:description" content="I've been trying to replicate (nearly) all the models in Richard McElreath's">
-    <meta name="twitter:description" content="I've been trying to replicate (nearly) all the models in Richard McElreath's">
+    <meta name="description" content="I&#39;ve been trying to replicate (nearly) all the models in Richard McElreath&#39;s">
+    <meta property="og:description" content="I&#39;ve been trying to replicate (nearly) all the models in Richard McElreath&#39;s">
+    <meta name="twitter:description" content="I&#39;ve been trying to replicate (nearly) all the models in Richard McElreath&#39;s">
     
     
     
@@ -195,6 +195,9 @@
   --calepin-border: var(--calepin-border-width) solid var(--calepin-color-border);
   --calepin-topbar-height: 3.5rem;
   --calepin-sidebar-width: 12rem;
+  /* Right-hand table-of-contents column. Defaults to the sidebar width, so
+   * overriding --calepin-sidebar-width alone still resizes both columns. */
+  --calepin-toc-width: var(--calepin-sidebar-width);
   --calepin-shell-gap: 1.5rem;
   --calepin-shadow-card: 0 10px 30px color-mix(in srgb, var(--calepin-color-text) 8%, transparent);
   --calepin-focus-ring: 0 0 0 3px color-mix(in srgb, var(--calepin-color-focus) 28%, transparent);
@@ -1747,7 +1750,7 @@ body:has(.academic-document-main .calepin-sidefigure) .academic-document-main {
 
 
 
-<script id="calepin-website-source-data" type="application/json">"#import \"/.calepin/calepin.typ\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Statistical Rethinking 2 with Stan and the tidyverse], author: \"Vincent Arel-Bundock\")\n#metadata((title: \"Statistical Rethinking 2 with Stan and the tidyverse\", author: \"Vincent Arel-Bundock\", date: \"2020-08-02\", kind: \"post\", hidden: true)) <website-metadata>\n```r\n#| echo: false\nnoalign <- function(x) {\n    x <- tinytable::theme_tinytable(x)\n    fn <- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab <- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx <- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string <- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x <- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n```\n\n= Statistical Rethinking 2 with Stan and the tidyverse\nI've been trying to replicate (nearly) all the models in Richard\nMcElreath's\n#link(\"https://xcelab.net/rm/statistical-rethinking/\")[#emph[Statistical Rethinking (2nd ed.)]]\nbook using `Stan`, `R`, `rstan`, `tidybayes`, and `ggplot2`. #emph[This\nis work in progress.]\n\nRendered `Rmarkdown` notebooks can be viewed here:\n\n- #link(\"https://vincentarelbundock.github.io/rethinking2/04.html\")[Chapter 04]\n- #link(\"https://vincentarelbundock.github.io/rethinking2/05.html\")[Chapter 05]\n- #link(\"https://vincentarelbundock.github.io/rethinking2/06.html\")[Chapter 06]\n- #link(\"https://vincentarelbundock.github.io/rethinking2/07.html\")[Chapter 07]\n- #link(\"https://vincentarelbundock.github.io/rethinking2/08.html\")[Chapter 08]\n- #link(\"https://vincentarelbundock.github.io/rethinking2/09.html\")[Chapter 09]\n- #link(\"https://vincentarelbundock.github.io/rethinking2/11.html\")[Chapter 11]\n- #link(\"https://vincentarelbundock.github.io/rethinking2/12.html\")[Chapter 12]\n- #link(\"https://vincentarelbundock.github.io/rethinking2/13.html\")[Chapter 13]\n- #link(\"https://vincentarelbundock.github.io/rethinking2/14.html\")[Chapter 14]\n- #link(\"https://vincentarelbundock.github.io/rethinking2/15.html\")[Chapter 15]\n- #link(\"https://vincentarelbundock.github.io/rethinking2/16.html\")[Chapter 16]\n\nAll data and code can be downloaded from Github:\n#link(\"https://github.com/vincentarelbundock/rethinking2\")\n\n= Caveat\n<caveat>\nI make no claim to expertise. This project was started as a way to learn\nStan and Bayesian statistics. If you find bad code or inacurate content,\nplease send me an email or file an issue on Github.\n"</script>
+<script id="calepin-website-source-data" type="application/json">"#import \"/.calepin/calepin.typ\" as calepin\n\n#calepin.setup(\n  echo: true,\n  eval: true,\n  results: \"verbatim\",\n  fenced-chunks: true,\n)\n\n#set document(title: [Statistical Rethinking 2 with Stan and the tidyverse], author: \"Vincent Arel-Bundock\")\n#metadata((title: \"Statistical Rethinking 2 with Stan and the tidyverse\", author: \"Vincent Arel-Bundock\", date: \"2020-08-02\", kind: \"post\", hidden: true)) \u003cwebsite-metadata\u003e\n```r\n#| echo: false\nnoalign \u003c- function(x) {\n    x \u003c- tinytable::theme_tinytable(x)\n    fn \u003c- function(table) {\n        if (table@output != \"typst\") {\n            return(table)\n        }\n        tab \u003c- unlist(strsplit(table@table_string, \"\\\\n\"))\n        idx \u003c- grepl(\"^\\\\s*#align\\\\(center, \\\\[\\\\s*$|^\\\\s*\\\\]\\\\) // end align\\\\s*$\", tab)\n        table@table_string \u003c- paste(tab[!idx], collapse = \"\\n\")\n        return(table)\n    }\n    x \u003c- tinytable::style_tt(x, finalize = fn)\n    return(x)\n}\noptions(tinytable_tt_theme = noalign)\n```\n\n= Statistical Rethinking 2 with Stan and the tidyverse\nI've been trying to replicate (nearly) all the models in Richard\nMcElreath's\n#link(\"https://xcelab.net/rm/statistical-rethinking/\")[#emph[Statistical Rethinking (2nd ed.)]]\nbook using `Stan`, `R`, `rstan`, `tidybayes`, and `ggplot2`. #emph[This\nis work in progress.]\n\nRendered `Rmarkdown` notebooks can be viewed here:\n\n- #link(\"https://vincentarelbundock.github.io/rethinking2/04.html\")[Chapter 04]\n- #link(\"https://vincentarelbundock.github.io/rethinking2/05.html\")[Chapter 05]\n- #link(\"https://vincentarelbundock.github.io/rethinking2/06.html\")[Chapter 06]\n- #link(\"https://vincentarelbundock.github.io/rethinking2/07.html\")[Chapter 07]\n- #link(\"https://vincentarelbundock.github.io/rethinking2/08.html\")[Chapter 08]\n- #link(\"https://vincentarelbundock.github.io/rethinking2/09.html\")[Chapter 09]\n- #link(\"https://vincentarelbundock.github.io/rethinking2/11.html\")[Chapter 11]\n- #link(\"https://vincentarelbundock.github.io/rethinking2/12.html\")[Chapter 12]\n- #link(\"https://vincentarelbundock.github.io/rethinking2/13.html\")[Chapter 13]\n- #link(\"https://vincentarelbundock.github.io/rethinking2/14.html\")[Chapter 14]\n- #link(\"https://vincentarelbundock.github.io/rethinking2/15.html\")[Chapter 15]\n- #link(\"https://vincentarelbundock.github.io/rethinking2/16.html\")[Chapter 16]\n\nAll data and code can be downloaded from Github:\n#link(\"https://github.com/vincentarelbundock/rethinking2\")\n\n= Caveat\n\u003ccaveat\u003e\nI make no claim to expertise. This project was started as a way to learn\nStan and Bayesian statistics. If you find bad code or inacurate content,\nplease send me an email or file an issue on Github.\n"</script>
 </head><body>
     <header class="academic-topbar calepin-site-topbar">
         <nav class="academic-nav calepin-site-nav" aria-label="Site">
@@ -1828,7 +1831,11 @@ body:has(.academic-document-main .calepin-sidefigure) .academic-document-main {
   const root = document.documentElement;
   const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   const storageKey = (button) => button.dataset.calepinThemeStorageKey || "calepin-theme";
-  const urlParam = (button) => button.dataset.calepinThemeParam || "";
+  // Matches theme-init.js's default so the two scripts agree on which URL
+  // param to honor when a theme omits `data-calepin-theme-param`: otherwise
+  // the init script paints the theme from `?theme=`, and the toggle button's
+  // own read (used to sync its label/icon) silently ignores it, flashing.
+  const urlParam = (button) => button.dataset.calepinThemeParam || "theme";
   const systemTheme = () => media && media.matches ? "dark" : "light";
 
   function readUrl(button) {
@@ -1985,14 +1992,11 @@ body:has(.academic-document-main .calepin-sidefigure) .academic-document-main {
       menu.appendChild(li);
     });
 
-    summary.addEventListener("click", () => {
-      const open = !picker.open;
-      closeAll(open ? picker : null);
-      picker.classList.toggle("is-open", open);
-      summary.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-
+    // The native <details> toggle owns the open state. While open, Pico's
+    // full-viewport summary::before overlay turns any outside click into a
+    // summary click, which closes the menu without reaching the page below.
     picker.addEventListener("toggle", () => {
+      if (picker.open) closeAll(picker);
       picker.classList.toggle("is-open", picker.open);
       summary.setAttribute("aria-expanded", picker.open ? "true" : "false");
     });
