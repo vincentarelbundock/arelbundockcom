@@ -2,7 +2,7 @@
   "schema": 3,
   "calepin_version": "0.0.60",
   "input": "posts/dataverse_r/index.typ",
-  "generation": "7a03dae95f6dc1c1-1349cde127705c16",
+  "generation": "eb90375ed2f3393b-1349cde127705c16",
   "store": {},
   "chunks": {
     "chunk-1": {
@@ -72,7 +72,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "      renv    ggplot2    anytime         DT       here   parallel  patchwork \n     FALSE       TRUE       TRUE       TRUE       TRUE       TRUE       TRUE \ndata.table \n      TRUE"
+          "text": "      renv    ggplot2    anytime         DT       here   parallel  patchwork \n      TRUE       TRUE       TRUE       TRUE       TRUE       TRUE       TRUE \ndata.table \n      TRUE"
         },
         {
           "type": "source",
@@ -80,12 +80,7 @@
         },
         {
           "type": "diagnostic",
-          "text": "Warning in library(package, lib.loc = lib.loc, character.only = TRUE, logical.return = TRUE, : there is no package called ‘renv’",
-          "level": "warning"
-        },
-        {
-          "type": "diagnostic",
-          "text": "Loading required package: renv\n\nLoading required package: ggplot2\n\nLoading required package: anytime\n\nLoading required package: DT\n\nLoading required package: here\n\nhere() starts at /home/vincent/repos/arelbundockcom\n\nLoading required package: parallel\n\nLoading required package: patchwork\n\nLoading required package: data.table",
+          "text": "Loading required package: renv\n\n\nAttaching package: ‘renv’\n\n\nThe following objects are masked from ‘package:stats’:\n\n    embed, update\n\n\nThe following objects are masked from ‘package:utils’:\n\n    history, upgrade\n\n\nThe following objects are masked from ‘package:base’:\n\n    autoload, load, remove, use\n\n\nLoading required package: ggplot2\n\nLoading required package: anytime\n\nLoading required package: DT\n\nLoading required package: here\n\nhere() starts at /home/vincent/repos/arelbundockcom\n\nLoading required package: parallel\n\nLoading required package: patchwork\n\nLoading required package: data.table",
           "level": "message"
         }
       ]

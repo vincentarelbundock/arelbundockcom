@@ -2,7 +2,7 @@
   "schema": 3,
   "calepin_version": "0.0.60",
   "input": "posts/distribution_regression/index.typ",
-  "generation": "c9824186d26b9667-1349cde127705c16",
+  "generation": "7397f92d6516f59b-1349cde127705c16",
   "store": {},
   "chunks": {
     "chunk-1": {
@@ -267,7 +267,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "\n Weekend Estimate Std. Error    z Pr(>|z|)   S 2.5 % 97.5 %\n   FALSE     93.6     0.0368 2546   <0.001 Inf  93.6   93.7\n    TRUE     94.8     0.4977  190   <0.001 Inf  93.8   95.8\n\nType: response"
+          "text": "\n Weekend Estimate Std. Error    z Pr(>|z|)   S 2.5 % 97.5 %\n   FALSE     93.6     0.0368 2546   <0.001 Inf  93.6   93.7\n    TRUE     94.8     0.4977  191   <0.001 Inf  93.8   95.8\n\nType: response"
         }
       ]
     },
@@ -305,7 +305,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "\n       Hypothesis Estimate Std. Error     z Pr(>|z|)   S 2.5 % 97.5 %\n (FALSE) - (TRUE)    -1.18      0.499 -2.36    0.018 5.8 -2.16 -0.202\n\nType: response"
+          "text": "\n       Hypothesis Estimate Std. Error     z Pr(>|z|)   S 2.5 % 97.5 %\n (FALSE) - (TRUE)    -1.18      0.499 -2.37    0.018 5.8 -2.16 -0.202\n\nType: response"
         }
       ]
     },

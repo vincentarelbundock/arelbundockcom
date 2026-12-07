@@ -2,7 +2,7 @@
   "schema": 3,
   "calepin_version": "0.0.60",
   "input": "posts/conformal/index.typ",
-  "generation": "1f635cc91a67ca52-1349cde127705c16",
+  "generation": "1dd0720d565ad0e2-1349cde127705c16",
   "store": {},
   "chunks": {
     "chunk-1": {
@@ -147,7 +147,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] -1.992641  1.969151"
+          "text": "[1] -2.605650  2.862897"
         },
         {
           "type": "source",
@@ -156,7 +156,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1]  7.682311 12.376328"
+          "text": "[1]  7.754643 12.095159"
         },
         {
           "type": "source",
@@ -165,7 +165,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] -26.66437  23.99135"
+          "text": "[1] -17.05742  18.45480"
         }
       ]
     },
@@ -203,7 +203,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.949978"
+          "text": "[1] 0.949754"
         },
         {
           "type": "source",
@@ -212,7 +212,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.950312"
+          "text": "[1] 0.950218"
         },
         {
           "type": "source",
@@ -221,7 +221,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.950389"
+          "text": "[1] 0.950003"
         },
         {
           "type": "source",
@@ -230,7 +230,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.899987"
+          "text": "[1] 0.899639"
         }
       ]
     },

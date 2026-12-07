@@ -2,7 +2,7 @@
   "schema": 3,
   "calepin_version": "0.0.60",
   "input": "posts/declare_design/index.typ",
-  "generation": "b8df7c70d128990b-1349cde127705c16",
+  "generation": "3f23d803c5c680eb-1349cde127705c16",
   "store": {},
   "chunks": {
     "chunk-1": {
@@ -105,11 +105,11 @@
       "items": [
         {
           "type": "source",
-          "text": "library(DeclareDesign)"
+          "text": "library(DeclareDesign)\nlibrary(tidyverse)"
         },
         {
           "type": "source",
-          "text": "library(tidyverse)\nset.seed(924033)\n\npopulation = declare_population(\n  N = 100, \n  e = rnorm(N),\n  W = rnorm(N))"
+          "text": "set.seed(924033)\n\npopulation = declare_population(\n  N = 100, \n  e = rnorm(N),\n  W = rnorm(N))"
         },
         {
           "type": "diagnostic",
@@ -152,7 +152,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "   ID          e           W\n1 001  0.3780865  0.79871157\n2 002  0.8795205 -0.64124924\n3 003  1.0258454  0.03580886\n4 004 -0.9988735  0.46703447\n5 005  0.5194171  1.22085659\n6 006  0.6018485 -0.65019074"
+          "text": "# A tibble: 6 × 3\n  ID         e       W\n  <chr>  <dbl>   <dbl>\n1 001    0.378  0.799 \n2 002    0.880 -0.641 \n3 003    1.03   0.0358\n4 004   -0.999  0.467 \n5 005    0.519  1.22  \n6 006    0.602 -0.650"
         }
       ]
     },
@@ -223,7 +223,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "   ID           e          W Z\n1 001 -0.90802590  1.3979111 1\n2 002  1.87353318  0.3681868 0\n3 003  0.25383880  1.0398030 0\n4 004  1.18620026 -0.6756406 1\n5 005  0.04633063  0.9697663 0\n6 006  0.02695792 -0.4390266 0"
+          "text": "# A tibble: 6 × 4\n  ID          e      W     Z\n  <chr>   <dbl>  <dbl> <int>\n1 001   -0.908   1.40      0\n2 002    1.87    0.368     0\n3 003    0.254   1.04      1\n4 004    1.19   -0.676     0\n5 005    0.0463  0.970     0\n6 006    0.0270 -0.439     1"
         }
       ]
     },
@@ -261,7 +261,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "   ID          e         W Z     Y_Z_0     Y_Z_1\n1 001 -0.0301615 0.6814670 0 0.6513055 0.9654655\n2 002  0.6005652 0.3532419 1 0.9538071 1.2679671\n3 003  0.4977127 1.4589256 1 1.9566383 2.2707983\n4 004  0.8799200 1.1666211 1 2.0465411 2.3607011\n5 005  0.7868867 0.1957344 0 0.9826211 1.2967811\n6 006  1.5831428 2.0717843 0 3.6549272 3.9690872"
+          "text": "# A tibble: 6 × 6\n  ID         e      W     Z   Y_Z_0  Y_Z_1\n  <chr>  <dbl>  <dbl> <int>   <dbl>  <dbl>\n1 001    0.830 -0.778     1  0.0520  0.366\n2 002    1.11  -0.688     1  0.426   0.740\n3 003    1.60  -1.02      0  0.576   0.890\n4 004   -0.267  0.171     1 -0.0966  0.218\n5 005   -0.939 -1.20      1 -2.13   -1.82 \n6 006   -1.01  -0.926     0 -1.94   -1.62"
         }
       ]
     },
@@ -370,7 +370,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 6 secs. Diagnosand estimates with bootstrapped standard errors in parentheses (100 replicates).\n\n Design Inquiry Estimator Term N Sims Mean Estimand Mean Estimate   Bias\n design inquiry estimator    Z    500          0.31          0.31  -0.00\n                                             (0.00)        (0.02) (0.02)\n SD Estimate   RMSE  Power Coverage\n        0.30   0.30   0.19     0.94\n      (0.01) (0.01) (0.02)   (0.01)"
+          "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 1 secs. Diagnosand estimates with bootstrapped standard errors in parentheses (100 replicates).\n\n Design Inquiry Estimator Term N Sims Mean Estimand Mean Estimate   Bias\n design inquiry estimator    Z    500          0.31          0.31  -0.01\n                                             (0.00)        (0.01) (0.01)\n SD Estimate   RMSE  Power Coverage\n        0.28   0.28   0.18     0.96\n      (0.01) (0.01) (0.02)   (0.01)"
         }
       ]
     },
@@ -436,7 +436,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 10 secs. Diagnosand estimates with bootstrapped standard errors in parentheses (100 replicates).\n\n Design Inquiry Estimator Term N Sims Mean Estimand Mean Estimate   Bias\n design inquiry        LM    Z    500          0.31          0.32   0.01\n                                             (0.00)        (0.01) (0.01)\n design inquiry   LM w/ W    Z    500          0.31          0.32   0.01\n                                             (0.00)        (0.01) (0.01)\n SD Estimate   RMSE  Power Coverage\n        0.28   0.28   0.20     0.96\n      (0.01) (0.01) (0.02)   (0.01)\n        0.20   0.20   0.33     0.94\n      (0.01) (0.01) (0.02)   (0.01)"
+          "text": "\nResearch design diagnosis based on 500 simulations. Diagnosis completed in 1 secs. Diagnosand estimates with bootstrapped standard errors in parentheses (100 replicates).\n\n Design Inquiry Estimator Term N Sims Mean Estimand Mean Estimate   Bias\n design inquiry        LM    Z    500          0.31          0.30  -0.01\n                                             (0.00)        (0.01) (0.01)\n design inquiry   LM w/ W    Z    500          0.31          0.31  -0.00\n                                             (0.00)        (0.01) (0.01)\n SD Estimate   RMSE  Power Coverage\n        0.29   0.29   0.18     0.96\n      (0.01) (0.01) (0.02)   (0.01)\n        0.22   0.22   0.33     0.93\n      (0.01) (0.01) (0.02)   (0.01)"
         }
       ]
     },
@@ -652,7 +652,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "  block cluster subject     latent Y\n1     1    0001   00001 -1.8909168 1\n2     1    0001   00002 -2.3684342 1\n3     1    0001   00003 -0.4404240 3\n4     1    0001   00004 -2.5420079 1\n5     1    0001   00005 -1.6946567 1\n6     1    0001   00006 -0.6603045 3"
+          "text": "# A tibble: 6 × 5\n  block cluster subject latent     Y\n  <chr> <chr>   <chr>    <dbl> <int>\n1 1     0001    00001    0.540     7\n2 1     0001    00002    0.737     7\n3 1     0001    00003    1.13      8\n4 1     0001    00004    1.51      9\n5 1     0001    00005    1.15      8\n6 1     0001    00006    1.14      8"
         },
         {
           "type": "source",

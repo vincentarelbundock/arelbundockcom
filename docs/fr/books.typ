@@ -141,6 +141,9 @@ statistiques viennent ici soutenir les explications données.
   #link("https://en.wikipedia.org/wiki/Bessel%27s_correction")[la correction de Bessel]
   au calcul de la variance. Sans cette correction, l'estimé de la
   variance échantillonale serait 5.
+- p.192 Chapitre 12, section « Biais de simultanéité »: il faudrait lire
+  « le coefficient $alpha_1$ est égal à zéro » plutôt que $alpha_0$. Dans
+  une expérience aléatoire, $Y$ n'influence plus $X$.
 - Dans la version papier je recommande un livre de Monogan. L'auteur a
   depuis plaidé coupable d'un crime grave. Je ne recommande #emph[pas]
   d'acheter ou de consulter son livre.

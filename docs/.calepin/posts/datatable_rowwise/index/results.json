@@ -2,7 +2,7 @@
   "schema": 3,
   "calepin_version": "0.0.60",
   "input": "posts/datatable_rowwise/index.typ",
-  "generation": "42a3d323451f0267-1349cde127705c16",
+  "generation": "bcf27001d8bf8ea4-1349cde127705c16",
   "store": {},
   "chunks": {
     "chunk-1": {
@@ -561,7 +561,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "Unit: seconds\n    expr      min       lq     mean   median       uq      max neval cld\n f_map() 1.630971 1.927485 2.516208 2.223999 2.958826 3.693652     3   a\n  f_by() 1.756929 2.676538 4.098303 3.596147 5.268990 6.941833     3   a"
+          "text": "Unit: milliseconds\n    expr      min       lq     mean    median       uq      max neval\n f_map() 677.5260 1001.608 1119.265 1325.6892 1340.134 1354.578     3\n  f_by() 565.7853  606.493 1151.479  647.2007 1444.325 2241.450     3"
         }
       ]
     }

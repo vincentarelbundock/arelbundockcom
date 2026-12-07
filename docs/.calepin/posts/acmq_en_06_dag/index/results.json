@@ -2,7 +2,7 @@
   "schema": 3,
   "calepin_version": "0.0.60",
   "input": "posts/acmq_en_06_dag/index.typ",
-  "generation": "a5ffd7fe8a110207-1349cde127705c16",
+  "generation": "8278ffd363d199e7-1349cde127705c16",
   "store": {},
   "chunks": {
     "chunk-1": {
@@ -42,9 +42,9 @@
       "label": "chunk-2",
       "engine": "tikz",
       "source": "\\usetikzlibrary{graphs,arrows,positioning}\n\\tikzset{main node/.style={circle,draw,minimum size=1cm,inner sep=0pt}}\n\\tikzset{\n    >=stealth',\n    punkt/.style={\n           rectangle,\n           rounded corners,\n           draw=black, very thick,\n           text width=6.5em,\n           minimum height=2em,\n           text centered},\n    pil/.style={\n           ->,\n           thick,\n           shorten <=2pt,\n           shorten >=2pt,\n           sloped,\n           anchor=south,\n           auto=false}\n}\n\n\\begin{tikzpicture}[->, x=3cm, y=2cm]\n\\node (E) at (0,0) {Education};\n\\node (R) at (1,0) [align=center] {Individual\\\\ income};\n\\node (P) at (0,-1) [align=center] {Parental\\\\ income};\n\\node (G) at (2,0) [align=center] {Political\\\\ ideology};\n\\path (E) edge (R);\n\\path (R) edge (G);\n\\path (P) edge (E);\n\\path (P) edge (R);\n\\path (E) edge [bend left=25] (G);\n\\end{tikzpicture}\n",
-      "status": "skipped",
+      "status": "ok",
       "options": {
-        "echo": true,
+        "echo": false,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
@@ -64,15 +64,28 @@
         "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "\\usetikzlibrary{graphs,arrows,positioning}\n\\tikzset{main node/.style={circle,draw,minimum size=1cm,inner sep=0pt}}\n\\tikzset{\n    >=stealth',\n    punkt/.style={\n           rectangle,\n           rounded corners,\n           draw=black, very thick,\n           text width=6.5em,\n           minimum height=2em,\n           text centered},\n    pil/.style={\n           ->,\n           thick,\n           shorten <=2pt,\n           shorten >=2pt,\n           sloped,\n           anchor=south,\n           auto=false}\n}\n\n\\begin{tikzpicture}[->, x=3cm, y=2cm]\n\\node (E) at (0,0) {Education};\n\\node (R) at (1,0) [align=center] {Individual\\\\ income};\n\\node (P) at (0,-1) [align=center] {Parental\\\\ income};\n\\node (G) at (2,0) [align=center] {Political\\\\ ideology};\n\\path (E) edge (R);\n\\path (R) edge (G);\n\\path (P) edge (E);\n\\path (P) edge (R);\n\\path (E) edge [bend left=25] (G);\n\\end{tikzpicture}"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-2.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-3": {
       "label": "chunk-3",
       "engine": "tikz",
       "source": "\\begin{tikzpicture}[->, x=1cm, y=1cm]\n\\node (X) at (0,0) {$A$};\n\\node (Z1) at (1,0) {$B$};\n\\node (Z2) at (1,-1) {$C$};\n\\node (Y) at (2,0) {$D$};\n\\path (X) edge (Z1);\n\\path (Z1) edge (Y);\n\\path (Z1) edge (Z2);\n\\end{tikzpicture}\n",
-      "status": "skipped",
+      "status": "ok",
       "options": {
-        "echo": true,
+        "echo": false,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
@@ -92,15 +105,28 @@
         "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "\\begin{tikzpicture}[->, x=1cm, y=1cm]\n\\node (X) at (0,0) {$A$};\n\\node (Z1) at (1,0) {$B$};\n\\node (Z2) at (1,-1) {$C$};\n\\node (Y) at (2,0) {$D$};\n\\path (X) edge (Z1);\n\\path (Z1) edge (Y);\n\\path (Z1) edge (Z2);\n\\end{tikzpicture}"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-3.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-4": {
       "label": "chunk-4",
       "engine": "tikz",
       "source": "\\begin{tikzpicture}[->, x=1cm, y=1cm]\n\\node (X) at (0,0) {$A$};\n\\node (Z1) at (1,0) {$B$};\n\\node (Z2) at (1,-1) {$C$};\n\\node (Y) at (2,0) {$D$};\n\\path (X) edge (Z1);\n\\path (Z1) edge (Y);\n\\path (Z1) edge (Z2);\n\\path (Z2) edge (X);\n\\end{tikzpicture}\n",
-      "status": "skipped",
+      "status": "ok",
       "options": {
-        "echo": true,
+        "echo": false,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
@@ -120,15 +146,28 @@
         "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "\\begin{tikzpicture}[->, x=1cm, y=1cm]\n\\node (X) at (0,0) {$A$};\n\\node (Z1) at (1,0) {$B$};\n\\node (Z2) at (1,-1) {$C$};\n\\node (Y) at (2,0) {$D$};\n\\path (X) edge (Z1);\n\\path (Z1) edge (Y);\n\\path (Z1) edge (Z2);\n\\path (Z2) edge (X);\n\\end{tikzpicture}"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-4.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-5": {
       "label": "chunk-5",
       "engine": "tikz",
       "source": "\\begin{tikzpicture}[->, x=3cm]\n\\node (X) at (0,0) {Rain};\n\\node (Y) at (1,0) {Soil Moisture};\n\\path (X) edge (Y);\n\\end{tikzpicture}\n",
-      "status": "skipped",
+      "status": "ok",
       "options": {
-        "echo": true,
+        "echo": false,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
@@ -148,15 +187,28 @@
         "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "\\begin{tikzpicture}[->, x=3cm]\n\\node (X) at (0,0) {Rain};\n\\node (Y) at (1,0) {Soil Moisture};\n\\path (X) edge (Y);\n\\end{tikzpicture}"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-5.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-6": {
       "label": "chunk-6",
       "engine": "tikz",
       "source": "\\begin{tikzpicture}[->, x=3cm]\n\\node (X) at (0,0) [align=center] {Risky\\\\Behavior};\n\\node (Y) at (1,0) {Infection};\n\\node (Z) at (2,0) {Burning};\n\\path (X) edge (Y);\n\\path (Y) edge (Z);\n\\end{tikzpicture}\n",
-      "status": "skipped",
+      "status": "ok",
       "options": {
-        "echo": true,
+        "echo": false,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
@@ -176,15 +228,28 @@
         "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "\\begin{tikzpicture}[->, x=3cm]\n\\node (X) at (0,0) [align=center] {Risky\\\\Behavior};\n\\node (Y) at (1,0) {Infection};\n\\node (Z) at (2,0) {Burning};\n\\path (X) edge (Y);\n\\path (Y) edge (Z);\n\\end{tikzpicture}"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-6.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-7": {
       "label": "chunk-7",
       "engine": "tikz",
       "source": "\\begin{tikzpicture}[->, x=3cm]\n\\node (X) at (0,0) {Mercury};\n\\node (Y) at (1,0) {Temperature};\n\\node (Z) at (2,0) {Ice cream};\n\\path (Y) edge (X);\n\\path (Y) edge (Z);\n\\end{tikzpicture}\n",
-      "status": "skipped",
+      "status": "ok",
       "options": {
-        "echo": true,
+        "echo": false,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
@@ -204,15 +269,28 @@
         "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "\\begin{tikzpicture}[->, x=3cm]\n\\node (X) at (0,0) {Mercury};\n\\node (Y) at (1,0) {Temperature};\n\\node (Z) at (2,0) {Ice cream};\n\\path (Y) edge (X);\n\\path (Y) edge (Z);\n\\end{tikzpicture}"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-7.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-8": {
       "label": "chunk-8",
       "engine": "tikz",
       "source": "\\begin{tikzpicture}[->, x=3cm]\n\\node (X) at (0,0) [align=center] {Risky behavior};\n\\node (Y) at (1,0) {Infection};\n\\node (Z) at (2,0) {Burning sensation};\n\\path (X) edge (Y);\n\\path (Y) edge (Z);\n\\end{tikzpicture}\n",
-      "status": "skipped",
+      "status": "ok",
       "options": {
-        "echo": true,
+        "echo": false,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
@@ -232,15 +310,28 @@
         "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "\\begin{tikzpicture}[->, x=3cm]\n\\node (X) at (0,0) [align=center] {Risky behavior};\n\\node (Y) at (1,0) {Infection};\n\\node (Z) at (2,0) {Burning sensation};\n\\path (X) edge (Y);\n\\path (Y) edge (Z);\n\\end{tikzpicture}"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-8.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-9": {
       "label": "chunk-9",
       "engine": "tikz",
       "source": "\\begin{tikzpicture}[->, x=3cm]\n\\node (X) at (0,0)  [align=center] {Team\\\\Performance};\n\\node (Y) at (1,0)  [align=center] {Victory};\n\\node (Z) at (2,0)  [align=center] {Referee\\\\Bias};\n\\path (X) edge (Y);\n\\path (Z) edge (Y);\n\\end{tikzpicture}\n",
-      "status": "skipped",
+      "status": "ok",
       "options": {
-        "echo": true,
+        "echo": false,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
@@ -260,15 +351,28 @@
         "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "\\begin{tikzpicture}[->, x=3cm]\n\\node (X) at (0,0)  [align=center] {Team\\\\Performance};\n\\node (Y) at (1,0)  [align=center] {Victory};\n\\node (Z) at (2,0)  [align=center] {Referee\\\\Bias};\n\\path (X) edge (Y);\n\\path (Z) edge (Y);\n\\end{tikzpicture}"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-9.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-10": {
       "label": "chunk-10",
       "engine": "tikz",
       "source": "\\begin{tikzpicture}[->, x=1cm, y=1cm]\n\\node (X) at (0,0) {$A$};\n\\node (Y) at (1,0) {$B$};\n\\node (Z) at (2,0) {$C$};\n\\node[draw,rectangle] (W) at (1,-1) {$D$};\n\\path (X) edge (Y);\n\\path (Z) edge (Y);\n\\path (Y) edge (W);\n\\end{tikzpicture}\n",
-      "status": "skipped",
+      "status": "ok",
       "options": {
-        "echo": true,
+        "echo": false,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
@@ -288,15 +392,28 @@
         "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "\\begin{tikzpicture}[->, x=1cm, y=1cm]\n\\node (X) at (0,0) {$A$};\n\\node (Y) at (1,0) {$B$};\n\\node (Z) at (2,0) {$C$};\n\\node[draw,rectangle] (W) at (1,-1) {$D$};\n\\path (X) edge (Y);\n\\path (Z) edge (Y);\n\\path (Y) edge (W);\n\\end{tikzpicture}"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-10.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-11": {
       "label": "chunk-11",
       "engine": "tikz",
       "source": "\\begin{tikzpicture}[->, x=1cm, y=1cm]\n\\node (V) at (0,0) {$A$};\n\\node (W) at (1,0) {$B$};\n\\node (X) at (2,0) {$C$};\n\\node (Y) at (3,0) {$D$};\n\\node (Z) at (4,0) {$E$};\n\\node [draw,rectangle] (K) at (1,-1) {$F$};\n\\path (V) edge (W);\n\\path (X) edge (W);\n\\path (X) edge (Y);\n\\path (Y) edge (Z);\n\\path (W) edge (K);\n\\end{tikzpicture}\n",
-      "status": "skipped",
+      "status": "ok",
       "options": {
-        "echo": true,
+        "echo": false,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
@@ -316,15 +433,28 @@
         "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "\\begin{tikzpicture}[->, x=1cm, y=1cm]\n\\node (V) at (0,0) {$A$};\n\\node (W) at (1,0) {$B$};\n\\node (X) at (2,0) {$C$};\n\\node (Y) at (3,0) {$D$};\n\\node (Z) at (4,0) {$E$};\n\\node [draw,rectangle] (K) at (1,-1) {$F$};\n\\path (V) edge (W);\n\\path (X) edge (W);\n\\path (X) edge (Y);\n\\path (Y) edge (Z);\n\\path (W) edge (K);\n\\end{tikzpicture}"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-11.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-12": {
       "label": "chunk-12",
       "engine": "tikz",
       "source": "\\begin{tikzpicture}[->]\n\\node (G) at (0,0) {Gender};\n\\node (O) at (1,-1) {Occupation};\n\\node (S) at (2,0) {Wage};\n\\path (G) edge (O);\n\\path (G) edge (S);\n\\path (O) edge (S);\n\\end{tikzpicture}\n",
-      "status": "skipped",
+      "status": "ok",
       "options": {
-        "echo": true,
+        "echo": false,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
@@ -344,15 +474,28 @@
         "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "\\begin{tikzpicture}[->]\n\\node (G) at (0,0) {Gender};\n\\node (O) at (1,-1) {Occupation};\n\\node (S) at (2,0) {Wage};\n\\path (G) edge (O);\n\\path (G) edge (S);\n\\path (O) edge (S);\n\\end{tikzpicture}"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-12.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-13": {
       "label": "chunk-13",
       "engine": "tikz",
       "source": "\\begin{tikzpicture}[->, x=2cm]\n\\node (X) at (0,0) [align=center] {Family Breakdown};\n\\node (Y) at (2,0) [align=center] {Homelessness};\n\\node (Z) at (0,-1) [align=center] {Mental Health};\n\\path (X) edge (Y);\n\\path (Z) edge (Y);\n\\path (Z) edge (X);\n\\end{tikzpicture}\n",
-      "status": "skipped",
+      "status": "ok",
       "options": {
-        "echo": true,
+        "echo": false,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
@@ -372,15 +515,28 @@
         "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "\\begin{tikzpicture}[->, x=2cm]\n\\node (X) at (0,0) [align=center] {Family Breakdown};\n\\node (Y) at (2,0) [align=center] {Homelessness};\n\\node (Z) at (0,-1) [align=center] {Mental Health};\n\\path (X) edge (Y);\n\\path (Z) edge (Y);\n\\path (Z) edge (X);\n\\end{tikzpicture}"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-13.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-14": {
       "label": "chunk-14",
       "engine": "tikz",
       "source": "\\begin{tikzpicture}[->, x=3cm, y=2cm]\n\\node (E) at (0,0) {Education};\n\\node (R) at (1,0) [align=center] {Individual\\\\ Income};\n\\node (P) at (0,-1) [align=center] {Parents'\\\\ Income};\n\\node (G) at (2,0) [align=center] {Political\\\\ Ideology};\n\\path (E) edge (R);\n\\path (R) edge (G);\n\\path (P) edge (E);\n\\path (P) edge (R);\n\\path (E) edge [bend left=25] (G);\n\\end{tikzpicture}\n",
-      "status": "skipped",
+      "status": "ok",
       "options": {
-        "echo": true,
+        "echo": false,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
@@ -400,15 +556,28 @@
         "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "\\begin{tikzpicture}[->, x=3cm, y=2cm]\n\\node (E) at (0,0) {Education};\n\\node (R) at (1,0) [align=center] {Individual\\\\ Income};\n\\node (P) at (0,-1) [align=center] {Parents'\\\\ Income};\n\\node (G) at (2,0) [align=center] {Political\\\\ Ideology};\n\\path (E) edge (R);\n\\path (R) edge (G);\n\\path (P) edge (E);\n\\path (P) edge (R);\n\\path (E) edge [bend left=25] (G);\n\\end{tikzpicture}"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-14.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-15": {
       "label": "chunk-15",
       "engine": "tikz",
       "source": "\\begin{tikzpicture}[->, x=2.8cm]\n\\node (E) at (0,0) {Education};\n\\node (P) at (1,0) [align=center] {Parents'\\\\ Income};\n\\node (R) at (2,0) [align=center] {Individual\\\\ Income};\n\\node (G) at (3,0) [align=center] {Political\\\\ Ideology};\n\\path (R) edge (G);\n\\path (P) edge (E);\n\\path (P) edge (R);\n\\end{tikzpicture}\n",
-      "status": "skipped",
+      "status": "ok",
       "options": {
-        "echo": true,
+        "echo": false,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
@@ -428,15 +597,28 @@
         "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "\\begin{tikzpicture}[->, x=2.8cm]\n\\node (E) at (0,0) {Education};\n\\node (P) at (1,0) [align=center] {Parents'\\\\ Income};\n\\node (R) at (2,0) [align=center] {Individual\\\\ Income};\n\\node (G) at (3,0) [align=center] {Political\\\\ Ideology};\n\\path (R) edge (G);\n\\path (P) edge (E);\n\\path (P) edge (R);\n\\end{tikzpicture}"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-15.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-16": {
       "label": "chunk-16",
       "engine": "tikz",
       "source": "\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (1,0) {$Y$};\n\\node (Z) at (0,-1) {$Z$};\n\\path (X) edge (Y);\n\\path (Z) edge (X);\n\\end{tikzpicture}\n",
-      "status": "skipped",
+      "status": "ok",
       "options": {
-        "echo": true,
+        "echo": false,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
@@ -456,15 +638,28 @@
         "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (1,0) {$Y$};\n\\node (Z) at (0,-1) {$Z$};\n\\path (X) edge (Y);\n\\path (Z) edge (X);\n\\end{tikzpicture}"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-16.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-17": {
       "label": "chunk-17",
       "engine": "tikz",
       "source": "\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (1,0) {$Y$};\n\\node (Z) at (0,-1) {$Z$};\n\\path (X) edge (Y);\n\\path (Z) edge (Y);\n\\end{tikzpicture}\n",
-      "status": "skipped",
+      "status": "ok",
       "options": {
-        "echo": true,
+        "echo": false,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
@@ -484,15 +679,28 @@
         "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (1,0) {$Y$};\n\\node (Z) at (0,-1) {$Z$};\n\\path (X) edge (Y);\n\\path (Z) edge (Y);\n\\end{tikzpicture}"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-17.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-18": {
       "label": "chunk-18",
       "engine": "tikz",
       "source": "\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (1,0) {$Y$};\n\\node (Z) at (0,-1) {$Z$};\n\\path (X) edge (Y);\n\\path (X) edge (Z);\n\\path (Y) edge (Z);\n\\end{tikzpicture}\n",
-      "status": "skipped",
+      "status": "ok",
       "options": {
-        "echo": true,
+        "echo": false,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
@@ -512,15 +720,28 @@
         "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (1,0) {$Y$};\n\\node (Z) at (0,-1) {$Z$};\n\\path (X) edge (Y);\n\\path (X) edge (Z);\n\\path (Y) edge (Z);\n\\end{tikzpicture}"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-18.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-19": {
       "label": "chunk-19",
       "engine": "tikz",
       "source": "\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (1,0) {$Y$};\n\\node (Z) at (0,-1) {$\\boxed{Z}$};\n\\path (X) edge (Y);\n\\path (Z) edge (X);\n\\path (Z) edge (Y);\n\\end{tikzpicture}\n",
-      "status": "skipped",
+      "status": "ok",
       "options": {
-        "echo": true,
+        "echo": false,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
@@ -540,15 +761,28 @@
         "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (1,0) {$Y$};\n\\node (Z) at (0,-1) {$\\boxed{Z}$};\n\\path (X) edge (Y);\n\\path (Z) edge (X);\n\\path (Z) edge (Y);\n\\end{tikzpicture}"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-19.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-20": {
       "label": "chunk-20",
       "engine": "tikz",
       "source": "\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (2,0) {$Y$};\n\\node (Z1) at (1,0) {$Z_1$};\n\\node (Z2) at (0,-1) {$\\boxed{Z_2}$};\n\\path (X) edge (Z1);\n\\path (Z1) edge (Y);\n\\path (Z2) edge (X);\n\\path (Z2) edge (Y);\n\\end{tikzpicture}\n",
-      "status": "skipped",
+      "status": "ok",
       "options": {
-        "echo": true,
+        "echo": false,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
@@ -568,15 +802,28 @@
         "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (2,0) {$Y$};\n\\node (Z1) at (1,0) {$Z_1$};\n\\node (Z2) at (0,-1) {$\\boxed{Z_2}$};\n\\path (X) edge (Z1);\n\\path (Z1) edge (Y);\n\\path (Z2) edge (X);\n\\path (Z2) edge (Y);\n\\end{tikzpicture}"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-20.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-21": {
       "label": "chunk-21",
       "engine": "tikz",
       "source": "\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (2,0) {$Y$};\n\\node (Z1) at (1,0) {$Z_1$};\n\\node (Z2) at (1,-1) {$Z_2$};\n\\path (X) edge (Z1);\n\\path (Z1) edge (Y);\n\\path (Z2) edge (Z1);\n\\path (Z2) edge (Y);\n\\end{tikzpicture}\n",
-      "status": "skipped",
+      "status": "ok",
       "options": {
-        "echo": true,
+        "echo": false,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
@@ -596,15 +843,28 @@
         "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (2,0) {$Y$};\n\\node (Z1) at (1,0) {$Z_1$};\n\\node (Z2) at (1,-1) {$Z_2$};\n\\path (X) edge (Z1);\n\\path (Z1) edge (Y);\n\\path (Z2) edge (Z1);\n\\path (Z2) edge (Y);\n\\end{tikzpicture}"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-21.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-22": {
       "label": "chunk-22",
       "engine": "tikz",
       "source": "\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (2,0) {$Y$};\n\\node (Z1) at (1,1) {$\\boxed{Z_1}$};\n\\node (Z2) at (1,0) {$Z_2$};\n\\node (Z3) at (1,-1) {$Z_3$};\n\\path (X) edge (Z2);\n\\path (Z1) edge (X);\n\\path (Z1) edge (Y);\n\\path (Z2) edge (Y);\n\\path (Z2) edge (Z3);\n\\path (Y) edge (Z3);\n\\end{tikzpicture}\n",
-      "status": "skipped",
+      "status": "ok",
       "options": {
-        "echo": true,
+        "echo": false,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
@@ -624,15 +884,28 @@
         "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (2,0) {$Y$};\n\\node (Z1) at (1,1) {$\\boxed{Z_1}$};\n\\node (Z2) at (1,0) {$Z_2$};\n\\node (Z3) at (1,-1) {$Z_3$};\n\\path (X) edge (Z2);\n\\path (Z1) edge (X);\n\\path (Z1) edge (Y);\n\\path (Z2) edge (Y);\n\\path (Z2) edge (Z3);\n\\path (Y) edge (Z3);\n\\end{tikzpicture}"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-22.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-23": {
       "label": "chunk-23",
       "engine": "tikz",
       "source": "\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (1,0) {$Y$};\n\\node (Z) at (0.5,-1) {$\\boxed{Z}$};\n\\path (X) edge (Y);\n\\path (X) edge (Z);\n\\path (Z) edge (Y);\n\\end{tikzpicture}\n",
-      "status": "skipped",
+      "status": "ok",
       "options": {
-        "echo": true,
+        "echo": false,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
@@ -652,15 +925,28 @@
         "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (1,0) {$Y$};\n\\node (Z) at (0.5,-1) {$\\boxed{Z}$};\n\\path (X) edge (Y);\n\\path (X) edge (Z);\n\\path (Z) edge (Y);\n\\end{tikzpicture}"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-23.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-24": {
       "label": "chunk-24",
       "engine": "tikz",
       "source": "\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (1,0) {$Y$};\n\\node (Z) at (0.5,-1) {$\\boxed{Z}$};\n\\path (X) edge (Y);\n\\path (Y) edge (Z);\n\\path (X) edge (Z);\n\\end{tikzpicture}\n",
-      "status": "skipped",
+      "status": "ok",
       "options": {
-        "echo": true,
+        "echo": false,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
@@ -680,15 +966,28 @@
         "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (1,0) {$Y$};\n\\node (Z) at (0.5,-1) {$\\boxed{Z}$};\n\\path (X) edge (Y);\n\\path (Y) edge (Z);\n\\path (X) edge (Z);\n\\end{tikzpicture}"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-24.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-25": {
       "label": "chunk-25",
       "engine": "tikz",
       "source": "\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (1,0) {$Y$};\n\\node (Z) at (0,-1) {$Z$};\n\\path (X) edge (Y);\n\\path (Z) edge (X);\n\\path (Z) edge (Y);\n\\end{tikzpicture}\n",
-      "status": "skipped",
+      "status": "ok",
       "options": {
-        "echo": true,
+        "echo": false,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
@@ -708,15 +1007,28 @@
         "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (1,0) {$Y$};\n\\node (Z) at (0,-1) {$Z$};\n\\path (X) edge (Y);\n\\path (Z) edge (X);\n\\path (Z) edge (Y);\n\\end{tikzpicture}"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-25.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-26": {
       "label": "chunk-26",
       "engine": "tikz",
       "source": "\\tikzset{pil/.style={->,thick,shorten <=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}\n\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (2,0) {$Y$};\n\\path (X) edge node[pil] {1.7} (Y);\n\\end{tikzpicture}\n",
-      "status": "skipped",
+      "status": "ok",
       "options": {
-        "echo": true,
+        "echo": false,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
@@ -736,7 +1048,20 @@
         "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "\\tikzset{pil/.style={->,thick,shorten <=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}\n\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (2,0) {$Y$};\n\\path (X) edge node[pil] {1.7} (Y);\n\\end{tikzpicture}"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-26.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-27": {
       "label": "chunk-27",
@@ -805,7 +1130,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "(Intercept)           X \n0.001720907 1.703866973"
+          "text": "  (Intercept)             X \n-0.0001240644  1.6977290348"
         }
       ]
     },
@@ -813,9 +1138,9 @@
       "label": "chunk-29",
       "engine": "tikz",
       "source": "\\tikzset{pil/.style={->,thick,shorten <=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}\n\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Z) at (2,0) {$Z$};\n\\node (Y) at (4,0) {$Y$};\n\\path (X) edge node[pil] {3} (Z);\n\\path (Z) edge node[pil] {0.5} (Y);\n\\end{tikzpicture}\n",
-      "status": "skipped",
+      "status": "ok",
       "options": {
-        "echo": true,
+        "echo": false,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
@@ -835,7 +1160,20 @@
         "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "\\tikzset{pil/.style={->,thick,shorten <=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}\n\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Z) at (2,0) {$Z$};\n\\node (Y) at (4,0) {$Y$};\n\\path (X) edge node[pil] {3} (Z);\n\\path (Z) edge node[pil] {0.5} (Y);\n\\end{tikzpicture}"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-29.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-30": {
       "label": "chunk-30",
@@ -871,7 +1209,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": " (Intercept)            X \n-0.002346543  1.494444172"
+          "text": " (Intercept)            X \n0.0006747807 1.4974102188"
         }
       ]
     },
@@ -879,9 +1217,9 @@
       "label": "chunk-31",
       "engine": "tikz",
       "source": "\\tikzset{pil/.style={->,thick,shorten <=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}\n\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (4,0) {$Y$};\n\\node (Z) at (2,-2) {$Z$};\n\\path (X) edge node[pil] {1.7} (Y);\n\\path (X) edge node[pil] {1.2} (Z);\n\\path (Y) edge node[pil] {0.8} (Z);\n\\end{tikzpicture}\n",
-      "status": "skipped",
+      "status": "ok",
       "options": {
-        "echo": true,
+        "echo": false,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
@@ -901,7 +1239,20 @@
         "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "\\tikzset{pil/.style={->,thick,shorten <=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}\n\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (4,0) {$Y$};\n\\node (Z) at (2,-2) {$Z$};\n\\path (X) edge node[pil] {1.7} (Y);\n\\path (X) edge node[pil] {1.2} (Z);\n\\path (Y) edge node[pil] {0.8} (Z);\n\\end{tikzpicture}"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-31.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-32": {
       "label": "chunk-32",
@@ -970,7 +1321,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": " (Intercept)            X \n-0.002998204  1.699547545"
+          "text": "(Intercept)           X \n0.002117765 1.698571570"
         }
       ]
     },
@@ -1008,7 +1359,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": " (Intercept)            X            Z \n-0.002917203  0.438717901  0.492745753"
+          "text": "(Intercept)           X           Z \n0.002793097 0.445570126 0.489875634"
         }
       ]
     },
@@ -1016,9 +1367,9 @@
       "label": "chunk-35",
       "engine": "tikz",
       "source": "\\tikzset{pil/.style={->,thick,shorten <=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}\n\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Z1) at (2,0) {$Z_1$};\n\\node (Y) at (4,0) {$Y$};\n\\node (Z2) at (0,-2) {$Z_2$};\n\\path (X) edge node[pil] {2} (Z1);\n\\path (Z1) edge node[pil] {0,25} (Y);\n\\path (Z2) edge node[pil] {1} (X);\n\\path (Z2) edge node[pil] {1} (Y);\n\\end{tikzpicture}\n",
-      "status": "skipped",
+      "status": "ok",
       "options": {
-        "echo": true,
+        "echo": false,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
@@ -1038,7 +1389,20 @@
         "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "\\tikzset{pil/.style={->,thick,shorten <=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}\n\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Z1) at (2,0) {$Z_1$};\n\\node (Y) at (4,0) {$Y$};\n\\node (Z2) at (0,-2) {$Z_2$};\n\\path (X) edge node[pil] {2} (Z1);\n\\path (Z1) edge node[pil] {0,25} (Y);\n\\path (Z2) edge node[pil] {1} (X);\n\\path (Z2) edge node[pil] {1} (Y);\n\\end{tikzpicture}"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-35.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-36": {
       "label": "chunk-36",
@@ -1107,7 +1471,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": " (Intercept)            X           Z2 \n-0.006777205  0.498915330  1.002035405"
+          "text": " (Intercept)            X           Z2 \n-0.002304811  0.498886019  1.004483923"
         }
       ]
     },
@@ -1115,9 +1479,9 @@
       "label": "chunk-38",
       "engine": "tikz",
       "source": "\\tikzset{pil/.style={->,thick,shorten <=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}\n\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (4,0) {$Y$};\n\\node (Z1) at (2,2) {$Z_1$};\n\\node (Z2) at (2,0) {$Z_2$};\n\\node (Z3) at (2,-2) {$Z_3$};\n\\path (X) edge node[pil] {2} (Z2);\n\\path (Z1) edge node[pil] {1} (X);\n\\path (Z1) edge node[pil] {1} (Y);\n\\path (Z2) edge node[pil] {0.5} (Y);\n\\path (Z2) edge node[pil] {1} (Z3);\n\\path (Y) edge node[pil] {1} (Z3);\n\\end{tikzpicture}\n",
-      "status": "skipped",
+      "status": "ok",
       "options": {
-        "echo": true,
+        "echo": false,
         "results": "verbatim",
         "results-location": "statement",
         "warning": true,
@@ -1137,7 +1501,20 @@
         "lst-caption": null,
         "kind": null
       },
-      "items": []
+      "items": [
+        {
+          "type": "source",
+          "text": "\\tikzset{pil/.style={->,thick,shorten <=2pt,shorten >=2pt,sloped,anchor=south,auto=false}}\n\\begin{tikzpicture}[->]\n\\node (X) at (0,0) {$X$};\n\\node (Y) at (4,0) {$Y$};\n\\node (Z1) at (2,2) {$Z_1$};\n\\node (Z2) at (2,0) {$Z_2$};\n\\node (Z3) at (2,-2) {$Z_3$};\n\\path (X) edge node[pil] {2} (Z2);\n\\path (Z1) edge node[pil] {1} (X);\n\\path (Z1) edge node[pil] {1} (Y);\n\\path (Z2) edge node[pil] {0.5} (Y);\n\\path (Z2) edge node[pil] {1} (Z3);\n\\path (Y) edge node[pil] {1} (Z3);\n\\end{tikzpicture}"
+        },
+        {
+          "type": "display",
+          "data": {
+            "image/svg+xml": {
+              "path": "/.calepin/posts/acmq_en_06_dag/index/figures/chunk-38.svg"
+            }
+          }
+        }
+      ]
     },
     "chunk-39": {
       "label": "chunk-39",
@@ -1243,7 +1620,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "\n\nTable: Results of eight linear regression models in a dataset where the true coefficient associated with variable $X$ is equal to 1.\n\n|Coefficients |M1  |M2  |M3  |M4   |M5  |M6   |M7   |M8   |\n|:------------|:---|:---|:---|:----|:---|:----|:----|:----|\n|Constant     |0.0 |0.0 |0.0 |0.0  |0.0 |0.0  |0.0  |0.0  |\n|$X$          |1.0 |1.5 |0.5 |-0.2 |0.0 |-0.2 |0.2  |0.0  |\n|$Z_1$        |1.0 |    |    |     |1.0 |0.6  |     |0.5  |\n|$Z_2$        |    |    |0.5 |     |0.5 |     |-0.4 |-0.2 |\n|$Z_3$        |    |    |    |0.5  |    |0.4  |0.6  |0.5  |"
+          "text": "\n\nTable: Results of eight linear regression models in a dataset where the true coefficient associated with variable $X$ is equal to 1.\n\n|Coefficients |M1  |M2  |M3   |M4   |M5   |M6   |M7   |M8   |\n|:------------|:---|:---|:----|:----|:----|:----|:----|:----|\n|Constant     |0.0 |0.0 |-0.0 |-0.0 |-0.0 |0.0  |0.0  |0.0  |\n|$X$          |1.0 |1.5 |0.5  |-0.2 |0.0  |-0.2 |0.2  |0.0  |\n|$Z_1$        |1.0 |    |     |     |1.0  |0.6  |     |0.5  |\n|$Z_2$        |    |    |0.5  |     |0.5  |     |-0.4 |-0.2 |\n|$Z_3$        |    |    |     |0.5  |     |0.4  |0.6  |0.5  |"
         },
         {
           "type": "diagnostic",

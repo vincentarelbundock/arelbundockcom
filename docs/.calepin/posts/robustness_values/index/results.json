@@ -2,7 +2,7 @@
   "schema": 3,
   "calepin_version": "0.0.60",
   "input": "posts/robustness_values/index.typ",
-  "generation": "1de3b29c7fcf9808-1349cde127705c16",
+  "generation": "b4f83335e4758c4a-1349cde127705c16",
   "store": {},
   "chunks": {
     "chunk-1": {
@@ -72,7 +72,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "         D \n-0.7567371"
+          "text": "         D \n-0.8113203"
         },
         {
           "type": "source",
@@ -81,7 +81,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "         D \n-0.7567371"
+          "text": "         D \n-0.8113203"
         }
       ]
     },
@@ -226,7 +226,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.2133056"
+          "text": "[1] 0.2313662"
         }
       ]
     },
@@ -264,7 +264,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "[1] 0.0583426"
+          "text": "[1] 0.06383463"
         }
       ]
     },
@@ -302,7 +302,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "Sensitivity Analysis to Unobserved Confounding\n\nModel Formula: Y ~ D\n\nNull hypothesis: q = 0.25 and reduce = TRUE \n\nUnadjusted Estimates of ' D ':\n  Coef. estimate: -0.75674 \n  Standard Error: 0.03147 \n  t-value: -6.01168 \n\nSensitivity Statistics:\n  Partial R2 of treatment with outcome: 0.05467 \n  Robustness Value, q = 0.25 : 0.05834 \n  Robustness Value, q = 0.25 alpha = 0.05 : 0.03971 \n\nFor more information, check summary."
+          "text": "Sensitivity Analysis to Unobserved Confounding\n\nModel Formula: Y ~ D\n\nNull hypothesis: q = 0.25 and reduce = TRUE \n\nUnadjusted Estimates of ' D ':\n  Coef. estimate: -0.81132 \n  Standard Error: 0.03075 \n  t-value: -6.59685 \n\nSensitivity Statistics:\n  Partial R2 of treatment with outcome: 0.06511 \n  Robustness Value, q = 0.25 : 0.06383 \n  Robustness Value, q = 0.25 alpha = 0.05 : 0.04531 \n\nFor more information, check summary."
         },
         {
           "type": "diagnostic",
